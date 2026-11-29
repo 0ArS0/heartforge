@@ -97,6 +97,7 @@ public final class ModItems {
                 out.accept(RESPEC.get());
                 out.accept(RESET.get());
                 dev.porting.balance.statue.BossStatue.fillTab(out);
+                AncientSaplings.fillTab(out);
             })
             .build());
 

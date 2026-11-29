@@ -27,6 +27,7 @@ public class ComamigosBalance {
         container.registerConfig(ModConfig.Type.COMMON, BalanceConfig.SPEC);
         ModItems.register(modBus);
         dev.porting.balance.statue.BossStatue.register(modBus);   // estátuas-troféu dos chefes
+        dev.porting.balance.tier.AncientSaplings.register(modBus);   // mudas das bétulas gigantes do Bosque Exuberante
         if (ModList.get().isLoaded("ftbquests") && ModList.get().isLoaded("ftbteams"))
             dev.porting.balance.tier.QuestKeep.register();   // quem sai da companhia leva o livro de missões
         dev.porting.balance.tier.TierSync.register(modBus);
