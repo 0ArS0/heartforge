@@ -6,11 +6,12 @@ Aqui fica tudo o que é preciso para **modificar** o Heartforge: o código do no
 Quem só quer **jogar** não precisa de nada daqui: o pack se atualiza sozinho pelo repositório
 [`0ArS0/heartforge`](https://github.com/0ArS0/heartforge).
 
-> **ATENÇÃO: nunca envie nada desta oficina para o ramo `main`.**
+> **ATENÇÃO com o ramo `main`.**
 > O `main` deste repositório é o pack que o jogo de todos os jogadores baixa ao abrir. Se o conteúdo da oficina for
 > parar lá, o atualizador de todo mundo deixa de achar o pack e ninguém recebe mais atualização até alguém restaurar o
-> ramo. A oficina vive no ramo `oficina`; o `main` só muda pela publicação ([docs/PUBLICAR.md](docs/PUBLICAR.md)).
-> Ative a trava que recusa esse envio logo depois de clonar (está nos passos abaixo).
+> ramo. A oficina vive no ramo `oficina`; o `main` normalmente só muda pela publicação
+> ([docs/PUBLICAR.md](docs/PUBLICAR.md)). Não é proibido enviar para lá, mas o git vai avisar e pedir confirmação
+> antes. Ative esse aviso logo depois de clonar (está nos passos abaixo).
 
 ## Antes de mexer em qualquer coisa
 
@@ -57,7 +58,7 @@ recusa caminhos acima de 260 caracteres; se o clone reclamar de "Filename too lo
 ```bash
 git clone --single-branch -b oficina https://github.com/0ArS0/heartforge.git hf
 cd hf
-git config core.hooksPath heartforge-pack-tools/hooks    # a trava: recusa envio da oficina para o main
+git config core.hooksPath heartforge-pack-tools/hooks    # o aviso: pede confirmação antes de enviar a oficina para o main
 
 cd neoforge-ports/comamigos_balance
 python fetch_libs.py            # copia da sua instância os jars usados só para compilar

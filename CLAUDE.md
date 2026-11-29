@@ -24,16 +24,22 @@ Este repositório tem dois ramos com papéis opostos:
 - `oficina` (este): código, geradores, ferramentas, documentos. É onde você trabalha.
 - `main`: o pack publicado. O jogo de **todos** os jogadores lê `pack.toml` na raiz desse ramo a cada abertura.
 
-**Nunca envie commits da oficina para `main`, nunca force envio para `main`, nunca faça merge de `oficina` em
-`main`.** Se isso acontecer, o atualizador de todos os jogadores deixa de encontrar o pack e ninguém recebe mais
-atualização até o ramo ser restaurado. O `main` só muda por `heartforge-pack-tools/publish.sh`, rodado por quem
-publica, a partir da pasta `heartforge-pack/`.
+**Enviar a oficina para `main` não é proibido, mas nunca é feito sem perguntar.** Se um envio, merge ou envio
+forçado for parar em `main` fora da publicação normal, pare antes e:
 
-Ao começar a trabalhar num clone, confira que a trava está ativa e ative se não estiver:
-`git config core.hooksPath heartforge-pack-tools/hooks`. Envie sempre para um ramo próprio
-(`git push origin HEAD:<nome-da-mudanca>`) e abra o pull request com base em `oficina` (o GitHub sugere `main`;
-troque). Se a pessoa pedir algo que implique enviar para `main` fora da publicação, explique o que acontece e
-confirme antes.
+1. diga à pessoa, com estas palavras ou equivalentes, o que acontece: o `main` é o pack que o jogo de todos os
+   jogadores baixa ao abrir; com o conteúdo da oficina lá, o atualizador de todo mundo deixa de encontrar o pack e
+   ninguém recebe mais atualização até o ramo ser restaurado;
+2. pergunte se ela tem certeza de que quer enviar para `main`;
+3. só prossiga se ela confirmar depois desse aviso. Uma autorização antiga ou genérica ("pode subir") não vale: a
+   confirmação é para aquele envio. Para prosseguir, repita o comando com `HF_CONFIRMO_MAIN=1`.
+
+Pergunte toda vez, mesmo que a pessoa já tenha confirmado em outra ocasião.
+
+Ao começar a trabalhar num clone, confira que o aviso automático está ativo e ative se não estiver:
+`git config core.hooksPath heartforge-pack-tools/hooks`. Ele mostra o mesmo aviso e interrompe o envio até haver
+confirmação. O caminho normal continua sendo enviar para um ramo próprio (`git push origin HEAD:<nome-da-mudanca>`)
+e abrir o pull request com base em `oficina` (o GitHub sugere `main`; troque).
 
 ## Regras fixas
 

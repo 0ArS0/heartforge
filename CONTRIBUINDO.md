@@ -12,7 +12,8 @@ publicado quebra o jogo de todo mundo na próxima abertura**. As regras abaixo e
 
 **Enviar a oficina para o `main` quebra a atualização automática de todo mundo.** Por isso:
 
-- ative a trava depois de clonar: `git config core.hooksPath heartforge-pack-tools/hooks`;
+- ative o aviso depois de clonar: `git config core.hooksPath heartforge-pack-tools/hooks`. Ele não proíbe: explica o
+  que acontece e pede confirmação antes de qualquer envio da oficina para o `main`;
 - envie sempre para um ramo seu (`git push origin HEAD:minha-mudanca`);
 - ao abrir o pull request, **troque a base para `oficina`**: o GitHub sugere `main` por padrão.
 
@@ -42,7 +43,7 @@ não se publica o pack.
 
 1. **Combine antes, se for grande.** Mod novo, mod removido, mudança de regra de progressão ou qualquer coisa que
    mexa no mundo: abra uma issue ou fale com o grupo antes de programar.
-2. **Crie um ramo** a partir do `oficina` atualizado. Nunca envie direto para `oficina`, e jamais para `main`.
+2. **Crie um ramo** a partir do `oficina` atualizado. Não envie direto para `oficina`; envio para `main` só com o aviso lido e confirmado.
 3. **Faça a mudança pequena.** Um assunto por pull request. Mudança pequena é fácil de testar e de desfazer.
 4. **Passe pelo balanceamento** ([docs/BALANCEAMENTO.md](docs/BALANCEAMENTO.md)). Se a mudança dá poder, facilidade
    ou item a alguém, escreva os números de antes e depois.

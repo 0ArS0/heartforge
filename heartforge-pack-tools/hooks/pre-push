@@ -1,30 +1,39 @@
 #!/bin/sh
-# Trava da oficina: impede enviar o conteudo deste ramo para o "main".
+# Aviso da oficina: antes de enviar o conteudo deste ramo para o "main", explica o que acontece e pede confirmacao.
+# Nao proibe: quem confirmar, envia.
 #
 # O ramo main do 0ArS0/heartforge e o PACK que o jogo de todo mundo baixa a cada abertura. Ele tem de ter o arquivo
 # pack.toml na raiz. Se o conteudo da oficina (codigo, geradores, documentos) for parar la, o atualizador de todos os
 # jogadores deixa de encontrar o pack e ninguem recebe mais atualizacao ate alguem consertar.
 #
-# O main so e alterado pela publicacao (heartforge-pack-tools/publish.sh, a partir da pasta heartforge-pack).
-# Ativar esta trava (uma vez por clone):  git config core.hooksPath heartforge-pack-tools/hooks
+# Ativar este aviso (uma vez por clone):  git config core.hooksPath heartforge-pack-tools/hooks
+# Confirmar um envio para o main:         HF_CONFIRMO_MAIN=1 git push ...
 while read local_ref local_sha remote_ref remote_sha; do
   [ "$remote_ref" = "refs/heads/main" ] || continue
-  # apagar o main (sha zerado) ou enviar algo sem pack.toml na raiz: recusado
+  # so interessa quando o que vai para o main NAO e um pack (sem pack.toml na raiz) ou quando o main seria apagado
   if echo "$local_sha" | grep -q '^0*$' || ! git cat-file -e "$local_sha:pack.toml" 2>/dev/null; then
     echo "" >&2
-    echo "=============================== ENVIO RECUSADO ===============================" >&2
-    echo " Voce esta tentando enviar a OFICINA para o ramo MAIN." >&2
+    echo "================================== ATENCAO ==================================" >&2
+    echo " Voce esta enviando a OFICINA para o ramo MAIN." >&2
     echo "" >&2
     echo " O main e o pack que o jogo de TODOS os jogadores baixa ao abrir. Se isto for" >&2
     echo " enviado para la, o atualizador de todo mundo para de funcionar e ninguem" >&2
     echo " recebe mais atualizacao ate o main ser restaurado." >&2
     echo "" >&2
-    echo " O certo: envie para o seu proprio ramo e abra um pull request para 'oficina':" >&2
+    echo " O caminho normal e enviar para um ramo seu e abrir pull request para 'oficina':" >&2
     echo "     git push origin HEAD:minha-mudanca" >&2
     echo "" >&2
-    echo " O main so muda pela publicacao (docs/PUBLICAR.md)." >&2
-    echo "==============================================================================" >&2
-    exit 1
+    if [ "$HF_CONFIRMO_MAIN" = "1" ]; then
+      echo " Confirmado (HF_CONFIRMO_MAIN=1): enviando mesmo assim." >&2
+      echo "==============================================================================" >&2
+    else
+      echo " Tem certeza? Nada foi enviado ainda. Para enviar mesmo assim, repita com:" >&2
+      echo "     HF_CONFIRMO_MAIN=1 git push ..." >&2
+      echo " Se voce e um assistente de IA: pare, mostre este aviso a pessoa e so repita" >&2
+      echo " com a confirmacao se ela disser, depois de ler, que quer enviar para o main." >&2
+      echo "==============================================================================" >&2
+      exit 1
+    fi
   fi
 done
 exit 0
