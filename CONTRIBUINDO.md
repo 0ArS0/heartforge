@@ -7,14 +7,14 @@ publicado quebra o jogo de todo mundo na próxima abertura**. As regras abaixo e
 
 | Ramo | O que é | Quem mexe |
 |---|---|---|
-| `oficina` | código, geradores, ferramentas e documentos (este conteúdo) | todos, por pull request |
+| `oficina` | código, geradores, ferramentas e documentos (este conteúdo) | todos |
 | `main` | o pack publicado, que o jogo de cada jogador baixa ao abrir | só a publicação |
 
 **Enviar a oficina para o `main` quebra a atualização automática de todo mundo.** Por isso:
 
 - ative o aviso depois de clonar: `git config core.hooksPath heartforge-pack-tools/hooks`. Ele não proíbe: explica o
   que acontece e pede confirmação antes de qualquer envio da oficina para o `main`;
-- envie sempre para um ramo seu (`git push origin HEAD:minha-mudanca`);
+- o seu envio normal é para `oficina` (ou para um ramo seu, quando for abrir pull request);
 - ao abrir o pull request, **troque a base para `oficina`**: o GitHub sugere `main` por padrão.
 
 ## As três coisas que precisam andar juntas
@@ -26,32 +26,40 @@ Toda mudança no mod ou na lista de mods tem de chegar a três lugares, com **o 
 3. **os zips** de instalação (completo, leve e servidor), para quem instala do zero.
 
 Se o cliente recebe um jar e o servidor fica com outro, ninguém entra, ou entra e vê coisas diferentes do que o
-servidor calcula. Por isso a publicação é feita por **uma pessoa só de cada vez**, de ponta a ponta.
+servidor calcula. Por isso cada publicação é feita por **uma pessoa só, de ponta a ponta**, e uma de cada vez.
 
-## Quem faz o quê
+## Quem publica
 
-| Papel | Quem | O que pode fazer |
+Todos do grupo podem publicar. Cada um tem a chave do painel do servidor no seu próprio arquivo
+`heartforge-pack-tools/heartforge.env` (copie de `heartforge.env.example` e preencha). Esse arquivo nunca entra em
+repositório, mensagem de commit, issue ou print. Se a chave vazar, avise o grupo na hora para ela ser trocada.
+
+Como várias pessoas publicam, três coisas podem dar errado em silêncio. As regras abaixo existem para cada uma:
+
+| O que dá errado | Por quê | Regra |
 |---|---|---|
-| **Contribuidor** | qualquer um do grupo | muda o código ou os dados, testa no próprio PC, abre um pull request |
-| **Publicador** | quem tem a chave do painel do servidor e acesso de escrita ao `0ArS0/heartforge` | revisa, junta o pull request, publica pack + servidor + zips |
+| A mudança de alguém some na publicação seguinte | o jar é compilado do código de quem publica; se o código dele está atrasado, o jar sai sem a mudança do outro | `git pull` antes de mexer; **commit e push para `oficina` antes de publicar** |
+| Um mod some ou aparece no jogo de todos | o pack é uma cópia da pasta da instância de quem publica | abra o jogo uma vez antes (ele se atualiza), feche, aplique só a sua mudança |
+| Duas publicações se atropelam | duas pessoas publicando ao mesmo tempo | **avise no grupo antes de publicar** e espere quem estiver no meio |
 
-A chave do painel fica só no arquivo `heartforge-pack-tools/heartforge.env` do publicador. Ela nunca entra em
-repositório, mensagem de commit, issue ou print. Sem a chave não dá para atualizar o servidor, então sem a chave
-não se publica o pack.
+O comando de publicação confere as duas primeiras sozinho: se o seu código não é o mesmo do ramo `oficina`, ou se a
+publicação vai adicionar ou remover mods, ele para, explica e pergunta se é isso mesmo.
 
 ## O caminho de uma mudança
 
 1. **Combine antes, se for grande.** Mod novo, mod removido, mudança de regra de progressão ou qualquer coisa que
-   mexa no mundo: abra uma issue ou fale com o grupo antes de programar.
-2. **Crie um ramo** a partir do `oficina` atualizado. Não envie direto para `oficina`; envio para `main` só com o aviso lido e confirmado.
-3. **Faça a mudança pequena.** Um assunto por pull request. Mudança pequena é fácil de testar e de desfazer.
+   mexa no mundo: fale com o grupo antes de programar.
+2. **Atualize-se.** `git pull` na oficina e abra o jogo uma vez, para a sua instância estar igual ao pack publicado.
+3. **Faça a mudança pequena.** Um assunto por vez. Mudança pequena é fácil de testar e de desfazer.
 4. **Passe pelo balanceamento** ([docs/BALANCEAMENTO.md](docs/BALANCEAMENTO.md)). Se a mudança dá poder, facilidade
    ou item a alguém, escreva os números de antes e depois.
 5. **Teste** ([docs/TESTES.md](docs/TESTES.md)). No mínimo: compila, e o servidor de teste local passa.
-6. **Abra o pull request** preenchendo o modelo abaixo.
-7. **O publicador revisa, testa de novo e publica** ([docs/PUBLICAR.md](docs/PUBLICAR.md)).
+6. **Envie o código para `oficina`**, com a descrição no modelo abaixo. Mudança simples e testada pode ir direto;
+   mudança grande ou de equilíbrio vai por pull request, para o grupo opinar antes.
+7. **Avise no grupo e publique** ([docs/PUBLICAR.md](docs/PUBLICAR.md)): pack, servidor (vazio) e zips.
+8. **Confira**: abra o jogo, veja a versão nova baixar, entre no servidor.
 
-## Modelo de pull request
+## Modelo de descrição (commit ou pull request)
 
 ```
 ## O que muda
@@ -83,6 +91,8 @@ visto funcionar.
 ## Regras que não se negociam
 
 - **Nunca** publique com o servidor ocupado. O servidor só é atualizado vazio.
+- **Nunca** publique código que não está no ramo `oficina`: a próxima publicação apagaria a sua mudança.
+- **Nunca** publique sem avisar o grupo; uma publicação de cada vez.
 - **Nunca** troque jar, zip de textura ou config com o jogo aberto. O jogo cai, às vezes corrompendo o arquivo.
 - **Nunca** suba a chave do painel, senhas, o `heartforge.env` ou o `rcon.env`.
 - **Nunca** coloque jar de outro mod neste repositório.

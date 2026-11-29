@@ -1,7 +1,7 @@
-# Publicar (só para quem tem a chave do servidor)
+# Publicar
 
 Publicar é levar a mesma versão a três lugares: o pack de atualização automática, o servidor e os zips. Quem
-publica responde por deixar os três iguais.
+publica responde por deixar os três iguais. Qualquer um do grupo pode publicar, um de cada vez.
 
 ## O que você precisa ter
 
@@ -13,11 +13,15 @@ publica responde por deixar os três iguais.
 
 ## Antes de começar
 
-1. **Instância limpa.** O pack é uma cópia da sua pasta da instância. Abra o jogo uma vez para sincronizar com a
+0. **Avise no grupo** que vai publicar e confirme que ninguém está no meio de outra publicação.
+1. **Código no ramo `oficina`.** `git pull`, depois commit e `git push` da sua mudança, e compile de novo. O jar que
+   você publica tem de sair exatamente do código que está no GitHub; senão a próxima pessoa a publicar apaga a sua
+   mudança sem perceber. O comando de publicação confere isso e para se não bater.
+2. **Instância limpa.** O pack é uma cópia da sua pasta da instância. Abra o jogo uma vez para sincronizar com a
    versão publicada, feche, e aplique **somente** a mudança que vai publicar. Mod de teste esquecido ali vai para
    todo mundo.
-2. **Jogo fechado.** Nada é copiado para a instância com o jogo aberto.
-3. **Teste aprovado.** `test-server/testar-heartforge.ps1` precisa ter passado com este jar. O fluxo confere o hash
+3. **Jogo fechado.** Nada é copiado para a instância com o jogo aberto.
+4. **Teste aprovado.** `test-server/testar-heartforge.ps1` precisa ter passado com este jar. O fluxo confere o hash
    e para se não bater.
 
 ## Mudança só no nosso mod
@@ -39,6 +43,21 @@ Depois, refaça os zips:
 python heartforge-pack-tools/zips/make_export.py     # completo e servidor
 python heartforge-pack-tools/zips/make_lite.py       # leve
 ```
+
+## Os avisos do comando de publicação
+
+O comando para e pergunta em dois casos. Leia o que ele mostra antes de confirmar:
+
+- **"o código desta pasta não é o mesmo que está no ramo oficina"**: envie o seu código (ou atualize-se) e compile
+  de novo. Só confirme com `HF_CONFIRMO_FONTE=1` se souber exatamente por que a diferença existe.
+- **"esta publicação adiciona ou remove mods"**: confira a lista. Se for a mudança que você queria, repita com
+  `HF_CONFIRMO_MODS=1`. Se aparecer mod que você não mexeu, a sua instância está diferente do pack: abra o jogo para
+  sincronizar e tente de novo.
+
+Para ver o que seria publicado sem publicar nada: `HF_ENSAIO=1 sh publish.sh "ensaio"`.
+
+Se o envio for recusado porque alguém publicou enquanto você preparava, não force: abra o jogo para receber a versão
+da outra pessoa, confira que a sua mudança continua lá e publique de novo.
 
 ## Mod adicionado ou removido
 

@@ -38,8 +38,8 @@ Pergunte toda vez, mesmo que a pessoa já tenha confirmado em outra ocasião.
 
 Ao começar a trabalhar num clone, confira que o aviso automático está ativo e ative se não estiver:
 `git config core.hooksPath heartforge-pack-tools/hooks`. Ele mostra o mesmo aviso e interrompe o envio até haver
-confirmação. O caminho normal continua sendo enviar para um ramo próprio (`git push origin HEAD:<nome-da-mudanca>`)
-e abrir o pull request com base em `oficina` (o GitHub sugere `main`; troque).
+confirmação. O envio normal é para `oficina`; quando for pull request, envie para um ramo próprio
+(`git push origin HEAD:<nome-da-mudanca>`) e abra com base em `oficina` (o GitHub sugere `main`; troque).
 
 ## Regras fixas
 
@@ -52,9 +52,17 @@ e abrir o pull request com base em `oficina` (o GitHub sugere `main`; troque).
 - Nunca adicione jar de terceiros ao repositório. `libs/` é montada por `fetch_libs.py`.
 - Nunca use caminho fixo de uma máquina em script. Use `neoforge-ports/comamigos_balance/hfpaths.py`.
 - Nunca publique (pack, servidor, zips) sem a pessoa pedir. Publicar é sempre os três, pela mesma pessoa.
+- Várias pessoas publicam este pack. Antes de mexer: `git pull` na oficina. Antes de publicar: o código tem de estar
+  commitado e enviado para `oficina` e o jar recompilado a partir dele; a pessoa tem de ter avisado o grupo. Sem isso,
+  a próxima publicação de outra pessoa apaga a mudança em silêncio.
+- Os avisos de `publish.sh` (código diferente do ramo `oficina`; mods adicionados ou removidos) existem para a
+  pessoa ler. Mostre o aviso inteiro, explique o que significa e só repita com a variável de confirmação se ela
+  disser, depois de ler, que é isso mesmo. Nunca defina essas variáveis por conta própria para "destravar".
+- Se o envio do pack for recusado porque outra pessoa publicou antes, nunca force: atualize, confira e publique de novo.
 - Não rode jar recém-baixado de terceiros sem a pessoa autorizar aquele jar.
 - Prefira versões de mods com pelo menos duas semanas.
-- Toda mudança vai em ramo próprio e pull request para `oficina`, com o modelo de `CONTRIBUINDO.md` preenchido.
+- Mudança simples e testada pode ir direto para `oficina`; mudança grande ou de equilíbrio vai por pull request para
+  `oficina`. Em ambos os casos, a descrição segue o modelo de `CONTRIBUINDO.md`, com a seção "Não testei".
 
 ## Textos que o jogador lê
 

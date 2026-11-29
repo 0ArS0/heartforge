@@ -20,8 +20,8 @@ while read local_ref local_sha remote_ref remote_sha; do
     echo " enviado para la, o atualizador de todo mundo para de funcionar e ninguem" >&2
     echo " recebe mais atualizacao ate o main ser restaurado." >&2
     echo "" >&2
-    echo " O caminho normal e enviar para um ramo seu e abrir pull request para 'oficina':" >&2
-    echo "     git push origin HEAD:minha-mudanca" >&2
+    echo " O envio normal do codigo e para o ramo oficina:" >&2
+    echo "     git push origin oficina" >&2
     echo "" >&2
     if [ "$HF_CONFIRMO_MAIN" = "1" ]; then
       echo " Confirmado (HF_CONFIRMO_MAIN=1): enviando mesmo assim." >&2
