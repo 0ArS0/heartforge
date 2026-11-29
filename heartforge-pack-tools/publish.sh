@@ -32,6 +32,8 @@ if git -C "$ROOT" rev-parse --abbrev-ref HEAD >/dev/null 2>&1 && [ "$(cd "$(git 
 fi
 
 # ---- 2. start from the pack as it is published now (somebody else may have published since your last one)
+# heartforge-pack only ever holds generated files: leftovers of an interrupted or rehearsed run are dropped first
+git -C "$REPO" reset -q --hard && git -C "$REPO" clean -fdq
 if ! GIT_TERMINAL_PROMPT=0 git -C "$REPO" pull -q --ff-only origin main; then
   echo "nao consegui atualizar heartforge-pack a partir do GitHub (git pull --ff-only falhou): resolva antes de publicar"; exit 1
 fi
@@ -51,10 +53,10 @@ if [ -n "$MODS" ]; then
   echo " O pack e uma copia da SUA instancia. Mod de teste esquecido ali vai para todos; mod que falta ai some"
   echo " do jogo de todos. Mod que roda no servidor tambem precisa ser colocado ou tirado do servidor, senao"
   echo " ninguem entra."
-  if [ "$HF_CONFIRMO_MODS" = "1" ]; then echo " Confirmado (HF_CONFIRMO_MODS=1): seguindo."; else git reset -q; echo " Tem certeza? Se e isso mesmo, repita com HF_CONFIRMO_MODS=1."; exit 1; fi
+  if [ "$HF_CONFIRMO_MODS" = "1" ]; then echo " Confirmado (HF_CONFIRMO_MODS=1): seguindo."; else git reset -q --hard; git clean -fdq; echo " Tem certeza? Se e isso mesmo, repita com HF_CONFIRMO_MODS=1."; exit 1; fi
 fi
 echo "resumo: $(git diff --cached --shortstat)"
-if [ "$HF_ENSAIO" = "1" ]; then git diff --cached --stat | tail -15; git reset -q; echo "ensaio: nada foi publicado (versao seria $NEW)"; exit 0; fi
+if [ "$HF_ENSAIO" = "1" ]; then git diff --cached --stat | tail -15; git reset -q --hard; git clean -fdq; echo "ensaio: nada foi publicado (versao seria $NEW)"; exit 0; fi
 
 git -c core.autocrlf=false commit -q -m "$MSG ($NEW)
 
