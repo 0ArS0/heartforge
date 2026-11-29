@@ -24,6 +24,13 @@ acrescente-o aqui no mesmo pull request que o corrige.
 
 ## Coisas que quebram em silêncio
 
+- **Pacote de textura com condições antigas do respackopts.** O Bray's Bow & Arrows v1.2.2 usa, em 43 arquivos,
+  condições que o respackopts 4.x não aceita (uma categoria ou uma escolha tratada como liga/desliga). Não quebra o
+  visual, mas cada recarga de texturas registra um erro com rastro completo por arquivo: mais de 20 mil linhas por
+  abertura e log de 13 MB, que escondem os erros de verdade. `heartforge-pack-tools/corrigir_brays.py` corrige o zip
+  da instância (rode de novo se o pacote for trocado ou baixado outra vez). Ao atualizar um pacote com `.rpo`, rode o
+  jogo e procure `respackopts` no log.
+
 - **Comando de jogador atrás de permissão de operador.** O comando raiz `/heartforge` estava restrito, e todos os
   comandos de jogador embaixo dele falhavam com "comando desconhecido" para quem não era operador. Quem testava era
   sempre operador, então ninguém via. **Teste comandos e habilidades com um jogador sem permissão.** A restrição
