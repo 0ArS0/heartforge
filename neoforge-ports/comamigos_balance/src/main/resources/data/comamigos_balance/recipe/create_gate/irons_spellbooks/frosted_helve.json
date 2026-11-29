@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "irons_spellbooks:frozen_bone"
+    },
+    "I": {
+      "item": "irons_spellbooks:arcane_ingot"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " BI",
+    "BIB",
+    "IB ",
+    " $ "
+  ],
+  "result": {
+    "id": "irons_spellbooks:frosted_helve",
+    "count": 1
+  },
+  "show_notification": false
+}

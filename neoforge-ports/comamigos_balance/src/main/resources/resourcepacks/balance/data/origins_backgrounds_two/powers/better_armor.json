@@ -1,0 +1,19 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "minecraft:generic.armor",
+  "amount": 2.0,
+  "operation": "add_value",
+  "condition": {
+    "type": "neoorigins:armor_value",
+    "comparison": ">=",
+    "compare_to": 10
+  },
+  "name": "Better Armor",
+  "description": "Você sabe ajustar uma armadura: +2 de armadura usando 10 ou mais de armadura.",
+  "badges": [
+    {
+      "sprite": "minecraft:textures/item/diamond_chestplate.png",
+      "text": "Stop Calling Me a Perfectionist. Does it Look Perfect Yet?"
+    }
+  ]
+}

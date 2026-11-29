@@ -1,0 +1,46 @@
+{
+  "powers": [
+    "comamigos_balance:sig_fae_g",
+    "origins_fantasy:fae_sized",
+    "origins_fantasy:forest_spirit",
+    "origins_fantasy:fae_spryness",
+    "origins_fantasy:fae_immunity",
+    "origins_fantasy:spell_resist_iss",
+    "origins_fantasy:bonemeal",
+    "origins_fantasy:fae_weakness",
+    "origins_fantasy:iron_restriction",
+    "comamigos_balance:afinidade_fantasy_fae"
+  ],
+  "icon": {
+    "id": "minecraft:birch_sapling"
+  },
+  "order": 12,
+  "impact": 2,
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [],
+      "remove": [
+        "origins_fantasy:fae_weakness"
+      ]
+    },
+    {
+      "tier": 2,
+      "add": [
+        "origins_fantasy:evolved_hp"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 3,
+      "add": [
+        "origins_fantasy:ascended_hp",
+        "origins_fantasy:fae_wither_immunity",
+        "origins_fantasy:fae_flight"
+      ],
+      "remove": []
+    }
+  ],
+  "name": "origins.origins_fantasy.fae.name",
+  "description": "origins.origins_fantasy.fae.description"
+}

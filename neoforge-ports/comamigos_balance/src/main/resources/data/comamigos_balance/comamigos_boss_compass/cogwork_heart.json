@@ -1,0 +1,16 @@
+{
+  "boss": "cogwork_heart",
+  "entity": "mythsandlegends:cogwork_construct",
+  "tier": 5,
+  "name": "Construto de Engrenagens (Myths & Legends)",
+  "mode": "summon",
+  "targets": [],
+  "dimension": "minecraft:overworld",
+  "ingredient": "create:cogwheel",
+  "attune_text": "A engrenagem gira sozinha, mas a agulha não encontra a máquina: o Construto não tem covil conhecido.",
+  "book": [
+    "O Construto de Engrenagens não tem covil conhecido nesta era do mundo. A agulha não tem para onde apontar.",
+    "Ele começa inerte. Desperto, investe, esmaga o chão, dispara um laser e solta Engrenoides que explodem. Destrua os pequenos antes."
+  ],
+  "key": false
+}

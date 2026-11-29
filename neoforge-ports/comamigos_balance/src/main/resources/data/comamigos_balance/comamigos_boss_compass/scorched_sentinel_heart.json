@@ -1,0 +1,17 @@
+{
+  "boss": "scorched_sentinel_heart",
+  "entity": "mythsandlegends:scorched_sentinel",
+  "tier": 4,
+  "name": "Sentinela Chamuscada (Myths & Legends)",
+  "mode": "structure",
+  "targets": [
+    "mythsandlegends:scorched_nest"
+  ],
+  "dimension": "minecraft:the_nether",
+  "ingredient": "minecraft:magma_cream",
+  "attune_text": "O creme de magma escorre para um lado, e a agulha aponta para o Ninho Chamuscado nos Deltas de Basalto.",
+  "book": [
+    "O Ninho Chamuscado fica nos Deltas de Basalto. A Sentinela que o guarda não dorme e sempre deixa Lingotes de Infernum."
+  ],
+  "key": false
+}

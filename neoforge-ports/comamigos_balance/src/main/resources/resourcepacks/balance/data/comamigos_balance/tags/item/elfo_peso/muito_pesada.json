@@ -1,0 +1,169 @@
+{
+    "replace":  false,
+    "values":  [
+                   {
+                       "id":  "cataclysm:cursium_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "cataclysm:cursium_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "cataclysm:cursium_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "cataclysm:cursium_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "cataclysm:ignitium_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "cataclysm:ignitium_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "cataclysm:ignitium_elytra_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "cataclysm:ignitium_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "cataclysm:ignitium_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "create:netherite_diving_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "create:netherite_diving_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:dwarf_netherite_armor_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:dwarf_netherite_armor_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:dwarf_netherite_armor_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:dwarf_netherite_armor_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:dragonsteel_fire_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:dragonsteel_fire_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:dragonsteel_fire_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:dragonsteel_fire_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:dragonsteel_ice_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:dragonsteel_ice_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:dragonsteel_ice_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:dragonsteel_ice_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:dragonsteel_lightning_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:dragonsteel_lightning_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:dragonsteel_lightning_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:dragonsteel_lightning_leggings",
+                       "required":  false
+                   },
+                   "minecraft:netherite_boots",
+                   "minecraft:netherite_chestplate",
+                   "minecraft:netherite_helmet",
+                   "minecraft:netherite_leggings",
+                   {
+                       "id":  "mowziesmobs:wrought_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "mythsandlegends:infernum_warplate_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "mythsandlegends:infernum_warplate_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "mythsandlegends:infernum_warplate_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "mythsandlegends:infernum_warplate_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "stellarity:chorus_champion_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "stellarity:chorus_champion_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "stellarity:chorus_champion_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "stellarity:chorus_champion_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "vampirism:obsidian_armor_chest",
+                       "required":  false
+                   },
+                   {
+                       "id":  "vampirism:obsidian_armor_feet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "vampirism:obsidian_armor_head",
+                       "required":  false
+                   },
+                   {
+                       "id":  "vampirism:obsidian_armor_legs",
+                       "required":  false
+                   }
+               ]
+}

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "vampirism:pure_blood_0",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_intel_1",
+      "required": false
+    },
+    {
+      "id": "werewolves:dark_pelt",
+      "required": false
+    }
+  ]
+}

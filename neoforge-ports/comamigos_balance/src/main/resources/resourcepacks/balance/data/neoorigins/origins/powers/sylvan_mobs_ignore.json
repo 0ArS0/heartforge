@@ -1,0 +1,16 @@
+{
+  "type": "neoorigins:mobs_ignore_player",
+  "entity_types": [
+    "minecraft:wolf",
+    "minecraft:polar_bear",
+    "minecraft:bee",
+    "minecraft:fox",
+    "minecraft:panda",
+    "minecraft:llama",
+    "minecraft:trader_llama",
+    "minecraft:goat"
+  ],
+  "description": {
+    "text": "Feras da floresta só te atacam se você atacar primeiro; monstros não te respeitam."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "neoorigins:thorns_on_hit",
+  "name": {
+    "text": "Qigong Duro"
+  },
+  "description": {
+    "text": "Os golpes contra seu corpo temperado voltam para o atacante."
+  },
+  "damage": 4,
+  "fire_ticks": 0
+}

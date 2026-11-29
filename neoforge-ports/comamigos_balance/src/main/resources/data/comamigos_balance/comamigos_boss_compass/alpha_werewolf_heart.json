@@ -1,0 +1,18 @@
+{
+  "boss": "alpha_werewolf_heart",
+  "entity": "werewolves:alpha_werewolf",
+  "tier": 1,
+  "name": "Lobisomem Alfa (Werewolves)",
+  "mode": "biome",
+  "targets": [
+    "werewolves:werewolf_heaven"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "werewolves:wolfsbane",
+  "attune_text": "O acônito se fecha como um punho e a agulha segue o uivo mais velho da Floresta dos Lobisomens.",
+  "book": [
+    "O Lobisomem Alfa lidera as matilhas da Floresta dos Lobisomens. À noite, siga os uivos.",
+    "Prata e acônito o enfraquecem; ferido, ele chama a matilha. Não lute sozinho."
+  ],
+  "key": false
+}

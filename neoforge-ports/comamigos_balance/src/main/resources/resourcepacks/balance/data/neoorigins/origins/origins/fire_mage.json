@@ -1,0 +1,52 @@
+{
+  "name": "origins.neoorigins.fire_mage.name",
+  "description": "origins.neoorigins.fire_mage.description",
+  "icon": "minecraft:fire_charge",
+  "impact": "high",
+  "order": 42,
+  "powers": [
+    "comamigos_balance:sig_fire_mage",
+    "neoorigins:fire_mage_coldsweat_heat_resist",
+    "neoorigins:fire_mage_coldsweat_cold_weakness",
+    "neoorigins:fire_mage_fireball",
+    "neoorigins:fire_mage_inferno_burst",
+    "neoorigins:fire_mage_flame_cloak",
+    "neoorigins:fire_mage_fire_immunity",
+    "neoorigins:fire_mage_water_weakness",
+    "neoorigins:fire_mage_hunger",
+    "neoorigins:fire_mage_mana",
+    "neoorigins:fire_mage_irons_attunement",
+    "neoorigins:fire_mage_irons_cooldown",
+    "neoorigins:fire_mage_irons_max_mana",
+    "comamigos_balance:interdito_fire_mage"
+  ],
+  "upgrades": [],
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "neoorigins:fire_mage_evolved_hp"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "neoorigins:fire_mage_ascended_hp"
+      ],
+      "remove": [
+        "neoorigins:fire_mage_evolved_hp"
+      ]
+    },
+    {
+      "tier": 3,
+      "add": [
+        "neoorigins:fire_mage_apex_hp",
+        "neoorigins:fire_mage_apex_attack"
+      ],
+      "remove": [
+        "neoorigins:fire_mage_ascended_hp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "powers": [
+    "origins_classes_iss:shadowcaster_dark_power",
+    "origins_classes_iss:shadowcaster_dark_resist",
+    "origins_classes_iss:shadowcaster_dusk_vision",
+    "origins_classes_iss:shadowcaster_ender_power",
+    "origins_classes_iss:shadowcaster_day_weakness"
+  ],
+  "description": "origins.origins_classes_iss.shadowcaster.description",
+  "icon": {
+    "id": "minecraft:black_dye"
+  },
+  "order": 33,
+  "impact": 2,
+  "name": "origins.origins_classes_iss.shadowcaster.name"
+}

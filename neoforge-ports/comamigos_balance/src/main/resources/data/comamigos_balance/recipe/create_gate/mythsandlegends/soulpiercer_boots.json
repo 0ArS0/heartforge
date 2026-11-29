@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mythsandlegends"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "mythsandlegends:bound_soul_ingot"
+    },
+    "B": {
+      "item": "minecraft:blue_wool"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "B B",
+    "A A",
+    " $ "
+  ],
+  "result": {
+    "id": "mythsandlegends:soulpiercer_boots",
+    "count": 1
+  },
+  "show_notification": false
+}

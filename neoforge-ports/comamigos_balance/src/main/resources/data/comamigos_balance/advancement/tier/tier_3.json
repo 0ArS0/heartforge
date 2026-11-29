@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "comamigos_balance:tier_heart_3"
+    },
+    "title": {
+      "translate": "advancements.comamigos_balance.tier_3.title",
+      "fallback": "Tier III - Cavaleiro"
+    },
+    "description": {
+      "translate": "advancements.comamigos_balance.tier_3.desc",
+      "fallback": "Comer o Coração do Tier III"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "reached"
+    ]
+  ],
+  "parent": "comamigos_balance:tier/tier_2"
+}

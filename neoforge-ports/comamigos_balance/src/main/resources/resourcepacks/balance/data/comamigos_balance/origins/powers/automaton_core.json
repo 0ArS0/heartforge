@@ -1,0 +1,11 @@
+{
+  "type": "neoorigins:active_ability",
+  "cooldown_ticks": 10,
+  "cooldown_icon": "minecraft:redstone",
+  "entity_action": {
+    "type": "neoorigins:execute_command",
+    "command": "heartforge nucleo"
+  },
+  "name": "power.comamigos_balance.automaton_core.name",
+  "description": "power.comamigos_balance.automaton_core.description"
+}

@@ -1,0 +1,15 @@
+{
+  "required_mods": [
+    "somakespells"
+  ],
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "somakespells:aqua_magic_resist",
+  "amount": -0.5,
+  "operation": "add_multiplied_total",
+  "name": {
+    "text": "Fraqueza à Água"
+  },
+  "description": {
+    "text": "Magias de água causam muito mais dano em você."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "minecraft:generic.attack_damage",
+  "amount": 0.05,
+  "operation": "add_multiplied_total",
+  "equipment_condition": {
+    "slot": "mainhand",
+    "tag": "minecraft:swords"
+  }
+}

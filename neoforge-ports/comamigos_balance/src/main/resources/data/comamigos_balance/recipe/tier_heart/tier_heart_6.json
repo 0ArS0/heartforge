@@ -1,0 +1,132 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "comamigos_balance:dragon_hearts"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "comamigos_balance:tier_heart_6"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_6"
+        },
+        {
+          "item": "botania:terrasteel_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_6"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_6"
+        },
+        {
+          "item": "occultism:marid_essence"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_6"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_6"
+        },
+        {
+          "item": "cataclysm:cursium_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_6"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_6"
+        },
+        {
+          "tag": "comamigos_balance:dragonsteel_ingots"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_6"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_6"
+        },
+        {
+          "item": "irons_spellbooks:epic_ink"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_6"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_6"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_6"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "comamigos_balance:incomplete_tier_heart_6"
+  }
+}

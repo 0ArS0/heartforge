@@ -1,0 +1,46 @@
+{
+  "name": {
+    "text": "Monge de Ferro"
+  },
+  "description": {
+    "text": "Um monge defensor cujas artes bebem de uma só reserva de vigor, e cuja guarda erguida é quase impenetrável."
+  },
+  "icon": "minecraft:shield",
+  "impact": "medium",
+  "order": 104,
+  "powers": [
+    "comamigos_balance:sig_iron_monk",
+    "neoorigins:iron_monk_stamina",
+    "neoorigins:iron_monk_guard",
+    "neoorigins:iron_monk_guard_drain",
+    "neoorigins:iron_monk_guard_block",
+    "neoorigins:iron_monk_guard_react",
+    "neoorigins:iron_monk_palm_strike",
+    "neoorigins:iron_monk_iron_resolve",
+    "comamigos_balance:fardo_iron_monk"
+  ],
+  "upgrades": [],
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "neoorigins:iron_monk_counter_stance"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "neoorigins:iron_monk_sea_of_stamina"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 3,
+      "add": [
+        "neoorigins:iron_monk_lohan_palm"
+      ],
+      "remove": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "powers": [
+    "origins_classes_iss:warlock_eldritch_spell_power",
+    "origins_classes_iss:warlock_magic_missile",
+    "origins_classes_iss:warlock_retribution",
+    "origins_classes_iss:warlock_penalties",
+    "origins_classes_iss:warlock_golden_apple",
+    "origins_classes_iss:warlock_cooldown",
+    "origins_classes_iss:warlock_starter_apple",
+    "origins_classes_iss:max_mana_boost"
+  ],
+  "description": "origins.origins_classes_iss.warlock.description",
+  "icon": {
+    "id": "minecraft:golden_apple"
+  },
+  "order": 35,
+  "impact": 2,
+  "name": "origins.origins_classes_iss.warlock.name"
+}

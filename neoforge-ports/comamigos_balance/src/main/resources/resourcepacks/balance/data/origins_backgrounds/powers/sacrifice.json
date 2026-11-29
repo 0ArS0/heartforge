@@ -1,0 +1,9 @@
+{
+  "type": "neoorigins:action_on_event",
+  "event": "kill",
+  "entity_action": {
+    "type": "neoorigins:add_xp",
+    "points": 2
+  },
+  "description": "Cada vida tirada é uma oferenda: +2 de experiência por abate."
+}

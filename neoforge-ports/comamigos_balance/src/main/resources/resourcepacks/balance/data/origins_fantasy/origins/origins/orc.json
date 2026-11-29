@@ -1,0 +1,50 @@
+{
+  "powers": [
+    "comamigos_balance:sig_orc_g",
+    "origins_fantasy:tall",
+    "origins_fantasy:slow",
+    "origins_fantasy:sluggish_attacks",
+    "origins_fantasy:tiring",
+    "origins_fantasy:heavy_armor",
+    "origins_fantasy:tough",
+    "origins_fantasy:illager_bane",
+    "origins_fantasy:strong",
+    "origins_fantasy:day_blindness",
+    "origins_fantasy:starting_gear_orc",
+    "comamigos_balance:afinidade_fantasy_orc"
+  ],
+  "icon": {
+    "id": "minecraft:leather_helmet"
+  },
+  "order": 19,
+  "impact": 2,
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "origins_fantasy:evolved_hp"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "origins_fantasy:ascended_hp"
+      ],
+      "remove": [
+        "origins_fantasy:tiring",
+        "origins_fantasy:slow"
+      ]
+    },
+    {
+      "tier": 3,
+      "add": [
+        "origins_fantasy:apex_hp",
+        "origins_fantasy:orc_wolf_buff"
+      ],
+      "remove": []
+    }
+  ],
+  "name": "origins.origins_fantasy.orc.name",
+  "description": "origins.origins_fantasy.orc.description"
+}

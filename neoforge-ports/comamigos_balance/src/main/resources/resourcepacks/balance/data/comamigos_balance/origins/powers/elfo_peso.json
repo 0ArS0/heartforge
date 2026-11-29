@@ -1,0 +1,180 @@
+{
+  "type": "neoorigins:multiple",
+  "descricao": {
+    "type": "neoorigins:simple",
+    "name": {
+      "text": "Passos Leves"
+    },
+    "description": {
+      "text": "Armadura de metal pesa: cada peça te deixa de 3% a 10% mais lento, conforme o peso; no Ápice isso some."
+    }
+  },
+  "media_head": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "minecraft:generic.movement_speed",
+    "operation": "add_multiplied_total",
+    "amount": -0.03,
+    "condition": {
+      "type": "neoorigins:equipped_item",
+      "equipment_slot": "head",
+      "item_condition": {
+        "tag": "comamigos_balance:elfo_peso/media"
+      }
+    }
+  },
+  "media_chest": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "minecraft:generic.movement_speed",
+    "operation": "add_multiplied_total",
+    "amount": -0.03,
+    "condition": {
+      "type": "neoorigins:equipped_item",
+      "equipment_slot": "chest",
+      "item_condition": {
+        "tag": "comamigos_balance:elfo_peso/media"
+      }
+    }
+  },
+  "media_legs": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "minecraft:generic.movement_speed",
+    "operation": "add_multiplied_total",
+    "amount": -0.03,
+    "condition": {
+      "type": "neoorigins:equipped_item",
+      "equipment_slot": "legs",
+      "item_condition": {
+        "tag": "comamigos_balance:elfo_peso/media"
+      }
+    }
+  },
+  "media_feet": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "minecraft:generic.movement_speed",
+    "operation": "add_multiplied_total",
+    "amount": -0.03,
+    "condition": {
+      "type": "neoorigins:equipped_item",
+      "equipment_slot": "feet",
+      "item_condition": {
+        "tag": "comamigos_balance:elfo_peso/media"
+      }
+    }
+  },
+  "pesada_head": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "minecraft:generic.movement_speed",
+    "operation": "add_multiplied_total",
+    "amount": -0.06,
+    "condition": {
+      "type": "neoorigins:equipped_item",
+      "equipment_slot": "head",
+      "item_condition": {
+        "tag": "comamigos_balance:elfo_peso/pesada"
+      }
+    }
+  },
+  "pesada_chest": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "minecraft:generic.movement_speed",
+    "operation": "add_multiplied_total",
+    "amount": -0.06,
+    "condition": {
+      "type": "neoorigins:equipped_item",
+      "equipment_slot": "chest",
+      "item_condition": {
+        "tag": "comamigos_balance:elfo_peso/pesada"
+      }
+    }
+  },
+  "pesada_legs": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "minecraft:generic.movement_speed",
+    "operation": "add_multiplied_total",
+    "amount": -0.06,
+    "condition": {
+      "type": "neoorigins:equipped_item",
+      "equipment_slot": "legs",
+      "item_condition": {
+        "tag": "comamigos_balance:elfo_peso/pesada"
+      }
+    }
+  },
+  "pesada_feet": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "minecraft:generic.movement_speed",
+    "operation": "add_multiplied_total",
+    "amount": -0.06,
+    "condition": {
+      "type": "neoorigins:equipped_item",
+      "equipment_slot": "feet",
+      "item_condition": {
+        "tag": "comamigos_balance:elfo_peso/pesada"
+      }
+    }
+  },
+  "muito_pesada_head": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "minecraft:generic.movement_speed",
+    "operation": "add_multiplied_total",
+    "amount": -0.1,
+    "condition": {
+      "type": "neoorigins:equipped_item",
+      "equipment_slot": "head",
+      "item_condition": {
+        "tag": "comamigos_balance:elfo_peso/muito_pesada"
+      }
+    }
+  },
+  "muito_pesada_chest": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "minecraft:generic.movement_speed",
+    "operation": "add_multiplied_total",
+    "amount": -0.1,
+    "condition": {
+      "type": "neoorigins:equipped_item",
+      "equipment_slot": "chest",
+      "item_condition": {
+        "tag": "comamigos_balance:elfo_peso/muito_pesada"
+      }
+    }
+  },
+  "muito_pesada_legs": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "minecraft:generic.movement_speed",
+    "operation": "add_multiplied_total",
+    "amount": -0.1,
+    "condition": {
+      "type": "neoorigins:equipped_item",
+      "equipment_slot": "legs",
+      "item_condition": {
+        "tag": "comamigos_balance:elfo_peso/muito_pesada"
+      }
+    }
+  },
+  "muito_pesada_feet": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "minecraft:generic.movement_speed",
+    "operation": "add_multiplied_total",
+    "amount": -0.1,
+    "condition": {
+      "type": "neoorigins:equipped_item",
+      "equipment_slot": "feet",
+      "item_condition": {
+        "tag": "comamigos_balance:elfo_peso/muito_pesada"
+      }
+    }
+  }
+}

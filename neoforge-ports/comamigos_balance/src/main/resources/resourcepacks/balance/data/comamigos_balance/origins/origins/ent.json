@@ -1,0 +1,59 @@
+{
+  "name": {
+    "text": "Ent"
+  },
+  "description": {
+    "text": "Guardião ancestral de madeira viva. Pacífico, vive de sol, água e terra; nas florestas desperta todo o seu poder, mas teme o fogo, os machados e a seca."
+  },
+  "icon": {
+    "id": "minecraft:dark_oak_sapling"
+  },
+  "impact": "medium",
+  "order": 70,
+  "powers": [
+    "comamigos_balance:sig_ent_g",
+    "comamigos_balance:ent_raizes",
+    "comamigos_balance:ent_hidratacao",
+    "comamigos_balance:ent_dominio",
+    "comamigos_balance:ent_fotossintese",
+    "comamigos_balance:ent_conexao",
+    "comamigos_balance:ent_toque",
+    "comamigos_balance:ent_frutificacao",
+    "comamigos_balance:ent_seiva_arcana",
+    "comamigos_balance:ent_dieta",
+    "comamigos_balance:ent_inflamavel",
+    "comamigos_balance:ent_lenhoso",
+    "comamigos_balance:ent_seca",
+    "comamigos_balance:afinidade_ent",
+    "comamigos_balance:interdito_ent"
+  ],
+  "upgrades": [],
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "neoorigins:sylvan_evolved_hp"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "neoorigins:sylvan_ascended_hp"
+      ],
+      "remove": [
+        "neoorigins:sylvan_evolved_hp"
+      ]
+    },
+    {
+      "tier": 3,
+      "add": [
+        "neoorigins:sylvan_apex_hp",
+        "comamigos_balance:ent_casca_espinhosa"
+      ],
+      "remove": [
+        "neoorigins:sylvan_ascended_hp"
+      ]
+    }
+  ]
+}

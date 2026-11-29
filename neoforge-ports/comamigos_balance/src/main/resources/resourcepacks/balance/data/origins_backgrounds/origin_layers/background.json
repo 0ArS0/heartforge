@@ -1,0 +1,349 @@
+{
+  "replace": true,
+  "order": 15,
+  "enabled": true,
+  "allow_random": true,
+  "origins": [
+    {
+      "origin": "origins_backgrounds:fresh_face",
+      "condition": {
+        "type": "neoorigins:and",
+        "conditions": [
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:skeleton",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:revenant",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:necromancer",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:wraith",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:phantom",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:vampire",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:lich",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:lich_two",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:automaton",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:golem",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:stoneguard",
+            "inverted": true
+          }
+        ]
+      }
+    },
+    {
+      "origin": "origins_backgrounds:acolyte",
+      "condition": {
+        "type": "neoorigins:and",
+        "conditions": [
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:skeleton",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:revenant",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:necromancer",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:wraith",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:phantom",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:vampire",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:lich",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:lich_two",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:fiend",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:fiend_two",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:fiend_three",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:hag",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:hag_two",
+            "inverted": true
+          }
+        ]
+      }
+    },
+    "origins_backgrounds:athlete",
+    {
+      "origin": "origins_backgrounds:farmhand",
+      "condition": {
+        "type": "neoorigins:and",
+        "conditions": [
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:skeleton",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:revenant",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:necromancer",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:wraith",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:phantom",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:vampire",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:lich",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:lich_two",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:automaton",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:golem",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:stoneguard",
+            "inverted": true
+          }
+        ]
+      }
+    },
+    {
+      "origin": "origins_backgrounds:fisher",
+      "condition": {
+        "type": "neoorigins:and",
+        "conditions": [
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:blazeling",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:cinderborn",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:fire_mage",
+            "inverted": true
+          }
+        ]
+      }
+    },
+    "origins_backgrounds:guard",
+    "origins_backgrounds:haunted",
+    "origins_backgrounds:retainer",
+    "origins_backgrounds:novice_mage",
+    "origins_backgrounds:sailor",
+    "origins_backgrounds:pirate",
+    "origins_backgrounds:cultist",
+    "origins_backgrounds:scribe",
+    "origins_backgrounds:soldier",
+    "origins_backgrounds:coalminer",
+    "origins_backgrounds:cryptkeeper",
+    "origins_backgrounds_two:greenwitch",
+    "origins_backgrounds_two:hunter",
+    "origins_backgrounds_two:trader",
+    "origins_backgrounds_two:swashbuckler",
+    "origins_backgrounds_two:deep_miner",
+    "origins_backgrounds_two:miner",
+    "origins_backgrounds_two:blacksmith",
+    "origins_backgrounds_two:cook",
+    "origins_backgrounds_two:sentry",
+    "origins_backgrounds_two:bounty_hunter",
+    "origins_backgrounds_two:disenchanter",
+    "origins_backgrounds_two:pickpocket",
+    {
+      "origin": "origins_backgrounds_two:woodsman",
+      "condition": {
+        "type": "neoorigins:and",
+        "conditions": [
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "comamigos_balance:ent",
+            "inverted": true
+          }
+        ]
+      }
+    },
+    {
+      "origin": "origins_backgrounds_two:angler",
+      "condition": {
+        "type": "neoorigins:and",
+        "conditions": [
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:blazeling",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:cinderborn",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:fire_mage",
+            "inverted": true
+          }
+        ]
+      }
+    },
+    "origins_backgrounds_two:acrobat",
+    {
+      "origin": "origins_backgrounds_two:butcher",
+      "condition": {
+        "type": "neoorigins:and",
+        "conditions": [
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "comamigos_balance:ent",
+            "inverted": true
+          }
+        ]
+      }
+    },
+    "origins_backgrounds_two:alchemist",
+    "origins_backgrounds_two:street_rat"
+  ]
+}

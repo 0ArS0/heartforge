@@ -1,0 +1,226 @@
+{
+  "replace": true,
+  "order": 2,
+  "name": "origins.layer.class",
+  "allow_random": true,
+  "auto_choose": false,
+  "hidden": false,
+  "enabled": true,
+  "origins": [
+    "neoorigins:class_warrior",
+    "neoorigins:class_archer",
+    "neoorigins:class_miner",
+    "neoorigins:class_beastmaster",
+    "neoorigins:class_explorer",
+    "neoorigins:class_sentinel",
+    "neoorigins:class_blacksmith",
+    "neoorigins:class_cleric",
+    {
+      "origin": "neoorigins:class_cook",
+      "condition": {
+        "type": "neoorigins:and",
+        "conditions": [
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:automaton",
+            "inverted": true
+          }
+        ]
+      }
+    },
+    {
+      "origin": "neoorigins:class_farmer",
+      "condition": {
+        "type": "neoorigins:and",
+        "conditions": [
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:automaton",
+            "inverted": true
+          }
+        ]
+      }
+    },
+    {
+      "origin": "neoorigins:class_fisher",
+      "condition": {
+        "type": "neoorigins:and",
+        "conditions": [
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:blazeling",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:cinderborn",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:fire_mage",
+            "inverted": true
+          }
+        ]
+      }
+    },
+    "neoorigins:class_herbalist",
+    {
+      "origin": "neoorigins:class_lumberjack",
+      "condition": {
+        "type": "neoorigins:and",
+        "conditions": [
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "comamigos_balance:ent",
+            "inverted": true
+          }
+        ]
+      }
+    },
+    "neoorigins:class_mason",
+    "neoorigins:class_merchant",
+    "neoorigins:class_nitwit",
+    {
+      "origin": "neoorigins:class_paladin",
+      "condition": {
+        "type": "neoorigins:and",
+        "conditions": [
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:skeleton",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:revenant",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:necromancer",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:wraith",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:phantom",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:vampire",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:lich",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:lich_two",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:fiend",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:fiend_two",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:fiend_three",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:hag",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:hag_two",
+            "inverted": true
+          }
+        ]
+      }
+    },
+    "neoorigins:class_rancher",
+    {
+      "origin": "neoorigins:class_rogue",
+      "condition": {
+        "type": "neoorigins:and",
+        "conditions": [
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:ogre",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "origins_fantasy:troll",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:golem",
+            "inverted": true
+          }
+        ]
+      }
+    },
+    "neoorigins:class_scout",
+    {
+      "origin": "neoorigins:class_titan",
+      "condition": {
+        "type": "neoorigins:and",
+        "conditions": [
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:tiny",
+            "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "neoorigins:inchling",
+            "inverted": true
+          }
+        ]
+      }
+    },
+    "neoorigins:class_berserker"
+  ]
+}

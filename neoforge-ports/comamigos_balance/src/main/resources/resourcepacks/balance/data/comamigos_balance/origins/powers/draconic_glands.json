@@ -1,0 +1,16 @@
+{
+  "type": "neoorigins:resource",
+  "min": 0,
+  "max": 50,
+  "start_value": 50,
+  "regen_rate": 0,
+  "regen_interval": 20,
+  "hud_render": {
+    "label": "Glândulas",
+    "color": "#D8B040",
+    "animated": "neoorigins:tinted",
+    "tint_end": "#FFE890"
+  },
+  "name": "power.comamigos_balance.draconic_glands.name",
+  "description": "power.comamigos_balance.draconic_glands.description"
+}

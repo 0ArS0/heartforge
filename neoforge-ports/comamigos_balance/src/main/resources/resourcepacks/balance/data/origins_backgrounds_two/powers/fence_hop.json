@@ -1,0 +1,14 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "minecraft:generic.jump_strength",
+  "amount": 0.2,
+  "operation": "add_multiplied_base",
+  "name": "Fence Hop",
+  "description": "Seu pulo é 20% mais alto: dá para pular cercas.",
+  "badges": [
+    {
+      "sprite": "minecraft:textures/item/rabbit_foot.png",
+      "text": "Boing!"
+    }
+  ]
+}

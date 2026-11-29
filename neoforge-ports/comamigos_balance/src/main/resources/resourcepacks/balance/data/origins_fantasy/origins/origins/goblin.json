@@ -1,0 +1,46 @@
+{
+  "powers": [
+    "comamigos_balance:sig_goblin",
+    "origins_fantasy:tnt",
+    "origins_fantasy:gob_weakness",
+    "origins_fantasy:speedy",
+    "origins_fantasy:goblin_skin",
+    "origins_fantasy:goblin_sized",
+    "origins_fantasy:goblin_legs",
+    "origins_fantasy:lucky",
+    "comamigos_balance:fardo_fantasy_goblin",
+    "comamigos_balance:afinidade_fantasy_goblin"
+  ],
+  "icon": {
+    "id": "minecraft:tnt"
+  },
+  "order": 13,
+  "impact": 2,
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [],
+      "remove": [
+        "origins_fantasy:gob_weakness"
+      ]
+    },
+    {
+      "tier": 2,
+      "add": [
+        "origins_fantasy:evolved_hp",
+        "origins_fantasy:goblin_sneaky"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 3,
+      "add": [
+        "origins_fantasy:ascended_hp",
+        "origins_fantasy:goblin_natural_armor"
+      ],
+      "remove": []
+    }
+  ],
+  "name": "origins.origins_fantasy.goblin.name",
+  "description": "origins.origins_fantasy.goblin.description"
+}

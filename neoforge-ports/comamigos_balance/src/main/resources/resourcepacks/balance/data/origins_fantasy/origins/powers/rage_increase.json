@@ -1,0 +1,13 @@
+{
+  "type": "neoorigins:action_on_event",
+  "event": "kill",
+  "entity_action": {
+    "type": "neoorigins:change_resource",
+    "resource": "origins_fantasy:rage_counter",
+    "operation": "add_value",
+    "change": 1
+  },
+  "description": {
+    "text": "Matar 5 criaturas seguidas desperta a fúria: Força II por 30 s."
+  }
+}

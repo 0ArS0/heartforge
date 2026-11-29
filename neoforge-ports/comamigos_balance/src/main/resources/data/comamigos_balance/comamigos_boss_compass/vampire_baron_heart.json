@@ -1,0 +1,18 @@
+{
+  "boss": "vampire_baron_heart",
+  "entity": "vampirism:vampire_baron",
+  "tier": 1,
+  "name": "Barão Vampiro (Vampirism)",
+  "mode": "biome",
+  "targets": [
+    "vampirism:vampire_forest"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "vampirism:garlic",
+  "attune_text": "O alho murcha diante da agulha, que aponta para onde a névoa nunca se levanta: a Floresta Vampírica.",
+  "book": [
+    "O Barão surge raramente na Floresta Vampírica, quase sempre perto de construções de pedra escura.",
+    "Ele cresce com quem o desafia e invoca lacaios. Lute de dia ou com alho por perto, e leve estacas."
+  ],
+  "key": false
+}

@@ -1,0 +1,43 @@
+view 0
+cmd gamemode survival
+cmd gamerule doImmediateRespawn true
+cmd time set noon
+cmd weather clear
+wait 130
+cmd item replace entity @s weapon.mainhand with minecraft:bread
+hold on
+wait 6
+hold off
+wait 20
+cmd tp @s 0.5 -60 0.5
+wait 10
+cmd give @s minecraft:cobblestone 32
+wait 10
+cmd kill @s
+wait 80
+cmd give @s minecraft:cobblestone 32
+cmd tp @s ~120 ~ ~
+wait 40
+cmd kill @s
+wait 100
+cmd tp @s ~ ~ ~-5 0 20
+wait 50
+shot d_far_selected
+cmd item replace entity @s weapon.offhand with minecraft:paper[minecraft:custom_data={hf_death:"ledger"}]
+cmd item replace entity @s weapon.mainhand with minecraft:stick
+wait 10
+hold on
+wait 1
+hold off
+wait 20
+clickchat 0
+wait 20
+cmd tp @s 0.5 -60 -4.5 0 25
+wait 10
+shot d_tmp
+wait 240
+shot d_nohand
+cmd item replace entity @s weapon.mainhand from entity @s hotbar.2
+wait 60
+shot d_inhand
+quit

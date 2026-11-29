@@ -1,0 +1,17 @@
+{
+  "boss": "sandworm_heart",
+  "entity": "block_factorys_bosses:sandworm",
+  "tier": 3,
+  "name": "Sirok, o Verme da Areia (BFB)",
+  "mode": "structure",
+  "targets": [
+    "block_factorys_bosses:sandworm_nest"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:cactus",
+  "attune_text": "O cacto se inclina contra o vento, e a agulha aponta para o ninho cercado de ossadas onde a areia respira.",
+  "book": [
+    "O Ninho do Verme fica no Deserto, cercado de ossadas. A armadura de Sirok é alta: armas de dano bruto rendem mais que golpes rápidos."
+  ],
+  "key": false
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "comamigos_balance:tier_heart_7"
+    },
+    "title": {
+      "translate": "advancements.comamigos_balance.tier_7.title",
+      "fallback": "Tier VII - Mito"
+    },
+    "description": {
+      "translate": "advancements.comamigos_balance.tier_7.desc",
+      "fallback": "Comer o Coração do Tier VII"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "reached"
+    ]
+  ],
+  "parent": "comamigos_balance:tier/tier_6"
+}

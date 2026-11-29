@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:gold_nugget"
+    },
+    "X": {
+      "item": "minecraft:gold_ingot"
+    },
+    "Z": {
+      "item": "cataclysm:lacrima"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "#Z#",
+    "ZXZ",
+    "#Z#",
+    " $ "
+  ],
+  "result": {
+    "id": "cataclysm:azure_sea_shield",
+    "count": 1
+  },
+  "show_notification": false
+}

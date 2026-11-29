@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aquamirae"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "0": {
+      "item": "minecraft:stick"
+    },
+    "1": {
+      "item": "minecraft:diamond"
+    },
+    "2": {
+      "item": "aquamirae:abyssal_amethyst"
+    },
+    "3": {
+      "item": "aquamirae:ship_graveyard_echo"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "321",
+    "212",
+    "023",
+    " $ "
+  ],
+  "result": {
+    "id": "aquamirae:shatterblade",
+    "count": 1
+  },
+  "show_notification": false
+}

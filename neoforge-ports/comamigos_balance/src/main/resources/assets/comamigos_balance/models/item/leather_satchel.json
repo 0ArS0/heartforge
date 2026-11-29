@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "side",
+  "textures": { "particle": "comamigos_balance:item/leather_satchel" },
+  "display": {
+    "gui": { "rotation": [12, 200, 0], "translation": [0.6, -0.4, 0], "scale": [0.86, 0.86, 0.86] },
+    "ground": { "rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5] },
+    "fixed": { "rotation": [0, 0, 0], "translation": [0, -1, 0], "scale": [0.9, 0.9, 0.9] },
+    "firstperson_righthand": { "rotation": [0, 160, 0], "translation": [0, 4.5, 0], "scale": [0.46, 0.46, 0.46] },
+    "thirdperson_righthand": { "rotation": [90, -90, 0], "translation": [0.3, -1.0, -3.8], "scale": [0.55, 0.55, 0.55] }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "boss": "wroughtnaut_heart",
+  "entity": "mowziesmobs:ferrous_wroughtnaut",
+  "tier": 1,
+  "name": "Colosso Ferroso",
+  "mode": "structure",
+  "targets": [
+    "mowziesmobs:wrought_chamber"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:iron_block",
+  "attune_text": "O bloco de ferro ressoa como um sino, e a agulha aponta para a câmara onde o guardião de metal dorme de pé.",
+  "book": [
+    "A Câmara Forjada é uma sala de pedra enterrada pouco abaixo da superfície, fechada por uma grande porta de ferro. Quase todo bioma terrestre esconde uma.",
+    "Golpes de frente não fazem nada: espere o machado cravar no chão e ataque pelas costas. Levem escudo e espaço para correr.",
+    "O coração dele é o primeiro selo da Forja: sem ele, o Coração do Tier II não bate."
+  ],
+  "key": true
+}

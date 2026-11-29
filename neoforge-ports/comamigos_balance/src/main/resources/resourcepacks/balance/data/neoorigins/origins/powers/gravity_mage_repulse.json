@@ -1,0 +1,12 @@
+{
+  "type": "neoorigins:repulse",
+  "cooldown_icon": "minecraft:wind_charge",
+  "strength": 2.5,
+  "radius": 8.0,
+  "cooldown_ticks": 80,
+  "resource_cost": "neoorigins:gravity_mage_mana",
+  "resource_cost_amount": 30,
+  "description": {
+    "text": "Uma onda de choque arremessa para longe tudo o que está por perto. Custa 30 de mana. Recarga de 4 s."
+  }
+}

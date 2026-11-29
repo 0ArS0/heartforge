@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "block_factorys_bosses"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "a": {
+      "item": "block_factorys_bosses:dragon_bone"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "a a",
+    "a a",
+    " $ "
+  ],
+  "result": {
+    "id": "block_factorys_bosses:dragon_bones_boots",
+    "count": 1
+  },
+  "show_notification": false
+}

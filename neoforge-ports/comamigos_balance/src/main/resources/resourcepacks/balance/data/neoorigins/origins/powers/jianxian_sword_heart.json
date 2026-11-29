@@ -1,0 +1,19 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "name": {
+    "text": "Coração da Espada"
+  },
+  "description": {
+    "text": "Com uma lâmina na mão você golpeia muito mais forte; de mãos vazias, é só um mortal."
+  },
+  "attribute": "minecraft:generic.attack_damage",
+  "amount": 4,
+  "operation": "add_value",
+  "condition": {
+    "type": "neoorigins:equipped_item",
+    "equipment_slot": "mainhand",
+    "item_condition": {
+      "tag": "minecraft:swords"
+    }
+  }
+}

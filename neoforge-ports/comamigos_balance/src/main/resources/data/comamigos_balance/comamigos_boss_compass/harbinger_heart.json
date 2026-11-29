@@ -1,0 +1,18 @@
+{
+  "boss": "harbinger_heart",
+  "entity": "cataclysm:the_harbinger",
+  "tier": 6,
+  "name": "O Arauto (Cataclysm)",
+  "mode": "structure",
+  "targets": [
+    "cataclysm:ancient_factory"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:redstone_block",
+  "attune_text": "O bloco de redstone pulsa em compasso, e a agulha aponta para a Fábrica Antiga onde o colosso dorme.",
+  "book": [
+    "No salão central da Fábrica Antiga, use uma Estrela do Nether no colosso adormecido para despertar o Arauto.",
+    "Ele voa e dispara mísseis de wither e um raio da morte. Ligue os EMPs com redstone para derrubá-lo por instantes."
+  ],
+  "key": false
+}

@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mythsandlegends"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "mythsandlegends:scorched_bone"
+    },
+    "C": {
+      "item": "mythsandlegends:core_of_abaddon"
+    },
+    "S": {
+      "item": "mythsandlegends:scorched_skin"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " BB",
+    "BCS",
+    "SSS",
+    " $ "
+  ],
+  "result": {
+    "id": "mythsandlegends:molten_fist",
+    "count": 1
+  },
+  "show_notification": false
+}

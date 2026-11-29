@@ -1,0 +1,14 @@
+{
+  "type": "neoorigins:effect_immunity",
+  "effects": [
+    "minecraft:hunger"
+  ],
+  "name": "Just Pull the Larvae Out.",
+  "description": "Estômago de rua: imune ao efeito Fome (carne podre não faz mal).",
+  "badges": [
+    {
+      "sprite": "minecraft:textures/item/rotten_flesh.png",
+      "text": "Add Some Vinegar!"
+    }
+  ]
+}

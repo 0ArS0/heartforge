@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "botania:ancient_will_ahrim",
+      "required": false
+    },
+    {
+      "id": "botania:ancient_will_dharok",
+      "required": false
+    },
+    {
+      "id": "botania:ancient_will_guthan",
+      "required": false
+    },
+    {
+      "id": "botania:ancient_will_torag",
+      "required": false
+    },
+    {
+      "id": "botania:ancient_will_verac",
+      "required": false
+    },
+    {
+      "id": "botania:ancient_will_karil",
+      "required": false
+    }
+  ]
+}

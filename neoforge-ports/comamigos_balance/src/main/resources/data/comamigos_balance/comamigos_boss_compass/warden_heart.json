@@ -1,0 +1,18 @@
+{
+  "boss": "warden_heart",
+  "entity": "minecraft:warden",
+  "tier": 7,
+  "name": "Warden",
+  "mode": "structure",
+  "targets": [
+    "minecraft:ancient_city"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:echo_shard",
+  "attune_text": "O fragmento de eco devolve um sussurro, e a agulha desce até a Cidade Antiga no Escuro Profundo.",
+  "book": [
+    "As Cidades Antigas ficam no Escuro Profundo, bem abaixo da superfície. Os guinchadores de sculk chamam o Warden quando ouvem barulho.",
+    "Lã abafa os passos e agachar não faz vibrações. Fuja quando o grito carregar."
+  ],
+  "key": false
+}

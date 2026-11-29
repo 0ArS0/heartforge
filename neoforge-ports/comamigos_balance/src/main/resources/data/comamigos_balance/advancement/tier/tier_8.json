@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "comamigos_balance:tier_heart_8"
+    },
+    "title": {
+      "translate": "advancements.comamigos_balance.tier_8.title",
+      "fallback": "Tier VIII - Divino"
+    },
+    "description": {
+      "translate": "advancements.comamigos_balance.tier_8.desc",
+      "fallback": "Comer o Coração do Tier VIII"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "reached"
+    ]
+  ],
+  "parent": "comamigos_balance:tier/tier_7"
+}

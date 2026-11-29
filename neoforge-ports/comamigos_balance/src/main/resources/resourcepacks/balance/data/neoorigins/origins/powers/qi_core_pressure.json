@@ -1,0 +1,17 @@
+{
+  "type": "neoorigins:modify_damage",
+  "name": {
+    "text": "Pressão do Núcleo"
+  },
+  "description": {
+    "text": "Com o Qi pelo menos pela metade, suas palmas causam +30% de dano."
+  },
+  "direction": "out",
+  "multiplier": 1.3,
+  "condition": {
+    "type": "neoorigins:resource",
+    "resource": "neoorigins:qi_resource",
+    "comparison": ">=",
+    "compare_to": 50
+  }
+}

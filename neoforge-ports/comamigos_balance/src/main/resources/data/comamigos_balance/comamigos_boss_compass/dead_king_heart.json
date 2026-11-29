@@ -1,0 +1,18 @@
+{
+  "boss": "dead_king_heart",
+  "entity": "irons_spellbooks:dead_king",
+  "tier": 3,
+  "name": "Rei Morto",
+  "mode": "structure",
+  "targets": [
+    "irons_spellbooks:catacombs"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:bone_block",
+  "attune_text": "O bloco de ossos esfria na mão, e a agulha desce rumo às Catacumbas onde um rei coroado ainda espera.",
+  "book": [
+    "No salão mais fundo das Catacumbas, um esqueleto coroado repousa no trono. Toque o cadáver e o Rei Morto desperta.",
+    "Ele rouba vida, invoca súditos e corta em arco com a foice. Lutem em grupo, com poções de cura e elixires de pele de carvalho."
+  ],
+  "key": true
+}

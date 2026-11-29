@@ -1,0 +1,57 @@
+{
+    "powers":  [
+                   "comamigos_balance:sig_elf",
+                   "comamigos_balance:elfo_peso",
+                   "origins_fantasy:bow_proficiency",
+                   "origins_fantasy:speedy",
+                   "origins_fantasy:elf_weakness",
+                   "origins_fantasy:elf_eyes",
+                   "comamigos_balance:fardo_fantasy_elf",
+                   "comamigos_balance:afinidade_fantasy_elf",
+                   "comamigos_balance:elfo_lua",
+                   "comamigos_balance:elfo_arco_arcano"
+               ],
+    "icon":  {
+                 "id":  "minecraft:bow"
+             },
+    "order":  14,
+    "impact":  1,
+    "tier_powers":  [
+                        {
+                            "tier":  1,
+                            "add":  [
+
+                                    ],
+                            "remove":  [
+                                           "origins_fantasy:elf_weakness"
+                                       ]
+                        },
+                        {
+                            "tier":  2,
+                            "add":  [
+                                        "origins_fantasy:evolved_hp",
+                                        "origins_fantasy:elf_bow_explosion",
+                                        "comamigos_balance:elfo_arco_arcano_2"
+                                    ],
+                            "remove":  [
+                                           "comamigos_balance:elfo_arco_arcano"
+                                       ]
+                        },
+                        {
+                            "tier":  3,
+                            "add":  [
+                                        "origins_fantasy:ascended_hp",
+                                        "origins_fantasy:elf_magic_power",
+                                        "origins_fantasy:elf_indirect_magic_power",
+                                        "origins_fantasy:elf_spell_power",
+                                        "comamigos_balance:elfo_arco_arcano_3"
+                                    ],
+                            "remove":  [
+                                           "comamigos_balance:elfo_peso",
+                                           "comamigos_balance:elfo_arco_arcano_2"
+                                       ]
+                        }
+                    ],
+    "name":  "origins.origins_fantasy.elf.name",
+    "description":  "origins.origins_fantasy.elf.description"
+}

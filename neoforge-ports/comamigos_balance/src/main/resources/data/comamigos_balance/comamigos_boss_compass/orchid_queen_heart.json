@@ -1,0 +1,18 @@
+{
+  "boss": "orchid_queen_heart",
+  "entity": "oddities:queen_of_orchid",
+  "tier": 2,
+  "name": "Rainha das Orquídeas (Bosses Oddities)",
+  "mode": "structure",
+  "targets": [
+    "oddities:orchid_shrine"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:blue_orchid",
+  "attune_text": "A orquídea se abre sobre a agulha e se vira, perfumada, para um santuário escondido entre as árvores.",
+  "book": [
+    "O Santuário das Orquídeas floresce no fundo das matas. No centro há um altar de pétalas que dorme até receber um Coração de Orquídea, trançado com ouro, ametista, um diamante e as duas orquídeas gigantes do próprio santuário.",
+    "Ofereça o coração ao altar e a Rainha desperta: rápida, cortante e cada vez mais furiosa quando ferida, já na metade da vida e de novo perto do fim. Lute em campo aberto e não deixe de se mexer. Da carapaça dela se forja o Coração do Tier III."
+  ],
+  "key": false
+}

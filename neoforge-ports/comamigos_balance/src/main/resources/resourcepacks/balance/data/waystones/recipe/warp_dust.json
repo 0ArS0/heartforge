@@ -1,0 +1,11 @@
+{
+  "_comment": "Heartforge: shaped instead of shapeless, so a basin holding a pearl and amethyst for a bigger mix (the boss compass) does not turn them into warp dust first.",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [ "P", "A" ],
+  "key": {
+    "P": { "item": "minecraft:ender_pearl" },
+    "A": { "item": "minecraft:amethyst_shard" }
+  },
+  "result": { "count": 4, "id": "waystones:warp_dust" }
+}

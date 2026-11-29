@@ -1,0 +1,18 @@
+{
+  "boss": "ignis_heart",
+  "entity": "cataclysm:ignis",
+  "tier": 4,
+  "name": "Ignis (Cataclysm)",
+  "mode": "structure",
+  "targets": [
+    "cataclysm:burning_arena"
+  ],
+  "dimension": "minecraft:the_nether",
+  "ingredient": "minecraft:blaze_rod",
+  "attune_text": "A vara de blaze arde mais forte, e a agulha aponta para a Arena Ardente nas planícies do Nether.",
+  "book": [
+    "As Cinzas Ardentes caem dos Revenants Inflamados da arena; também se juntam 4 Brasas Moribundas numa bancada.",
+    "Coloque as cinzas no Altar do Fogo, no centro da Arena Ardente, e Ignis desperta. A cada fase ele fica mais rápido."
+  ],
+  "key": false
+}

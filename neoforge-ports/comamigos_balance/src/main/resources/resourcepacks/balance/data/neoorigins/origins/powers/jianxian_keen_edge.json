@@ -1,0 +1,19 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "name": {
+    "text": "Fio Afiado"
+  },
+  "description": {
+    "text": "Sua espada se recupera quase na hora entre um corte e outro."
+  },
+  "attribute": "minecraft:generic.attack_speed",
+  "amount": 1,
+  "operation": "add_value",
+  "condition": {
+    "type": "neoorigins:equipped_item",
+    "equipment_slot": "mainhand",
+    "item_condition": {
+      "tag": "minecraft:swords"
+    }
+  }
+}

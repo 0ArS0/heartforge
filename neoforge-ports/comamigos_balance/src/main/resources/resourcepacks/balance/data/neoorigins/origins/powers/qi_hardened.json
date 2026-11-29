@@ -1,0 +1,19 @@
+{
+  "type": "neoorigins:active_ability",
+  "cooldown_icon": "minecraft:shield",
+  "name": {
+    "text": "Qi Endurecido"
+  },
+  "description": {
+    "text": "Endurece o corpo com Resistência II por 6 s; custa 30 de Qi."
+  },
+  "cooldown_ticks": 160,
+  "resource_cost": "neoorigins:qi_resource",
+  "resource_cost_amount": 30,
+  "entity_action": {
+    "type": "neoorigins:apply_effect",
+    "effect": "minecraft:resistance",
+    "amplifier": 1,
+    "duration": 120
+  }
+}

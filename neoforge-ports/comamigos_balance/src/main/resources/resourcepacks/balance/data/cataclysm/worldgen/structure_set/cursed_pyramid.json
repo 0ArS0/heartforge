@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "cataclysm:cursed_pyramid",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "cataclysm:cataclysm_random_spread",
+    "salt": 9167234589,
+    "spacing": 92,
+    "separation": 57,
+    "super_exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "#cataclysm:cursed_pyramid_avoid"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "origins.neoorigins.draconic.name",
+  "description": "origins.neoorigins.draconic.description",
+  "icon": "minecraft:dragon_breath",
+  "impact": "high",
+  "order": 14,
+  "powers": [
+    "neoorigins:draconic_fire_immunity",
+    "neoorigins:draconic_lava_swimming",
+    "neoorigins:draconic_lava_vision",
+    "neoorigins:draconic_slow_fall",
+    "neoorigins:draconic_scare_mobs",
+    "neoorigins:draconic_size",
+    "neoorigins:draconic_attack_bonus",
+    "comamigos_balance:draconic_waterlogged",
+    "neoorigins:draconic_hunger_drain",
+    "comamigos_balance:draconic_fire_breath",
+    "comamigos_balance:draconic_glands",
+    "neoorigins:draconic_stamina",
+    "comamigos_balance:fire_body",
+    "comamigos_balance:draconic_wing_dash",
+    "comamigos_balance:draconic_eruption",
+    "comamigos_balance:interdito_carnivoro",
+    "comamigos_balance:afinidade_draconic",
+    "comamigos_balance:interdito_draconic"
+  ],
+  "upgrades": [],
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "neoorigins:draconic_evolved_hp"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "neoorigins:draconic_ascended_hp",
+        "neoorigins:draconic_ascended_attack"
+      ],
+      "remove": [
+        "neoorigins:draconic_evolved_hp"
+      ]
+    },
+    {
+      "tier": 3,
+      "add": [
+        "neoorigins:draconic_apex_hp",
+        "neoorigins:draconic_apex_attack",
+        "neoorigins:draconic_apex_speed"
+      ],
+      "remove": [
+        "neoorigins:draconic_ascended_hp",
+        "neoorigins:draconic_ascended_attack"
+      ]
+    }
+  ]
+}

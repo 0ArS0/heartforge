@@ -1,0 +1,17 @@
+{
+  "boss": "abaddon_heart",
+  "entity": "mythsandlegends:abaddon",
+  "tier": 6,
+  "name": "Abaddon (Myths & Legends)",
+  "mode": "biome",
+  "targets": [
+    "#c:is_nether_forest"
+  ],
+  "dimension": "minecraft:the_nether",
+  "ingredient": "minecraft:shroomlight",
+  "attune_text": "A luz-de-cogumelo tremula, e a agulha aponta para as florestas carmesim e distorcida do Nether.",
+  "book": [
+    "Abaddon vaga pelas florestas carmesim e distorcida do Nether, abrindo a terra com espinhos derretidos."
+  ],
+  "key": false
+}

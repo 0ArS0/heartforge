@@ -1,0 +1,20 @@
+{
+  "boss": "bonescaller_heart",
+  "entity": "born_in_chaos_v1:supreme_bonescaller_stage_2",
+  "tier": 1,
+  "name": "Invocador de Ossos Supremo (Born in Chaos)",
+  "mode": "structure",
+  "targets": [
+    "born_in_chaos_v1:dark_tower_forest",
+    "born_in_chaos_v1:dark_tower_plain",
+    "born_in_chaos_v1:dark_tower_taiga"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "born_in_chaos_v1:shattered_skull",
+  "attune_text": "O crânio partido range os dentes e aponta para a Torre Sombria onde o mestre dos ossos ainda prega aos mortos.",
+  "book": [
+    "As Torres Sombrias de argila negra se erguem em florestas, planícies e taigas. Dentro delas vigia o Invocador de Ossos Supremo, que também ronda a noite em qualquer terra.",
+    "Caído, ele se levanta numa segunda forma, mais alta e faminta: é dela que sai o troféu. Ataque o invocador, não os servos, que voltam enquanto ele vive."
+  ],
+  "key": false
+}

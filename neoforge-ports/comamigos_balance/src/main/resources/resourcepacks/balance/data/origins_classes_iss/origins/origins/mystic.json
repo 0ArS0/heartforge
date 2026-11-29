@@ -1,0 +1,15 @@
+{
+  "powers": [
+    "origins_classes_iss:mystic_holy_spell_power",
+    "origins_classes_iss:mystic_scroll_health",
+    "origins_classes_iss:mystic_turn_undead",
+    "origins_classes_iss:mystic_illager_damage"
+  ],
+  "description": "origins.origins_classes_iss.mystic.description",
+  "icon": {
+    "id": "minecraft:nether_star"
+  },
+  "order": 32,
+  "impact": 2,
+  "name": "origins.origins_classes_iss.mystic.name"
+}

@@ -1,0 +1,128 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "darkdoppelganger"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "comamigos_balance:ender_dragon_heart"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "comamigos_balance:tier_heart_8"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_8"
+        },
+        {
+          "item": "minecraft:dragon_breath"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_8"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_8"
+        },
+        {
+          "item": "irons_spellbooks:dragonskin"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_8"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_8"
+        },
+        {
+          "item": "cataclysm:void_core"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_8"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_8"
+        },
+        {
+          "item": "darkdoppelganger:doppelganger_ring"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_8"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_8"
+        },
+        {
+          "tag": "comamigos_balance:ancient_wills"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_8"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_8"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_8"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "comamigos_balance:incomplete_tier_heart_8"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "powers": [
+    "origins_classes_iss:warmage_cooldown",
+    "origins_classes_iss:warmage_regen",
+    "origins_classes_iss:warmage_scroll_charge",
+    "origins_classes_iss:warmage_spell_power",
+    "origins_classes_iss:warmage_spell_resist"
+  ],
+  "description": "origins.origins_classes_iss.warmage.description",
+  "icon": {
+    "id": "minecraft:wither_rose"
+  },
+  "order": 36,
+  "impact": 2,
+  "name": "origins.origins_classes_iss.warmage.name"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "name": {
+    "text": "Corpo de Diamante"
+  },
+  "description": {
+    "text": "Os golpes mal são sentidos: +6 de dureza de armadura."
+  },
+  "attribute": "minecraft:generic.armor_toughness",
+  "amount": 6,
+  "operation": "add_value"
+}

@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "V": {
+      "item": "irons_spellbooks:bloody_vellum"
+    },
+    "A": {
+      "item": "irons_spellbooks:arcane_rune"
+    },
+    "T": {
+      "item": "irons_spellbooks:conjurers_talisman"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " V ",
+    "VTV",
+    "AV ",
+    " $ "
+  ],
+  "result": {
+    "id": "irons_spellbooks:greater_conjurers_talisman",
+    "count": 1
+  },
+  "show_notification": false
+}

@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mythsandlegends"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "mythsandlegends:bound_soul_ingot"
+    },
+    "B": {
+      "item": "mythsandlegends:amarok_essence"
+    },
+    "C": {
+      "item": "minecraft:iron_nugget"
+    },
+    "D": {
+      "item": "minecraft:emerald"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "CDC",
+    " $ "
+  ],
+  "result": {
+    "id": "mythsandlegends:necklace_of_torngarsuk",
+    "count": 1
+  },
+  "show_notification": false
+}

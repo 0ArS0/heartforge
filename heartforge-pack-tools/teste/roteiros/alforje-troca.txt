@@ -1,0 +1,21 @@
+view 0
+cmd gamemode survival
+cmd time set noon
+wait 130
+cmd item replace entity @s container.20 with comamigos_balance:leather_satchel[minecraft:container=[{slot:8,item:{id:"minecraft:crafting_table",count:1}},{slot:0,item:{id:"minecraft:apple",count:1}}]]
+cmd item replace entity @s hotbar.8 with supplementaries:lunch_basket[minecraft:container=[{slot:0,item:{id:"minecraft:cooked_porkchop",count:64}}]]
+cmd item replace entity @s hotbar.0 with minecraft:stick
+wait 30
+shot s_before
+satchelswap
+wait 30
+shot s_after
+cmd data get entity @s Inventory
+wait 10
+satchelswap
+wait 30
+shot s_back
+inv
+wait 10
+shotgui s_inv
+quit

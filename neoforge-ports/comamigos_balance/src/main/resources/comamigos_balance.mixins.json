@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.porting.balance.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ItemStackDurabilityMixin",
+    "AnvilFreeRepairMixin",
+    "ChunkGeneratorStructureStateAccessor",
+    "MobTargetSelectorAccessor",
+    "StructurePlacementMixin",
+    "EntityBroadcastMixin",
+    "LanternStandMixin",
+    "LavaSwimMixin",
+    "LivingJumpAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "NameTagBrightMixin",
+    "NeoForgeLoadingOverlayMixin",
+    "LoadingOverlayMixin",
+    "HumanoidModelCorkMixin"
+  ]
+}

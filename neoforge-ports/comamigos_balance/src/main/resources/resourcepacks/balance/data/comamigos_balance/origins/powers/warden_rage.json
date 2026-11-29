@@ -1,0 +1,20 @@
+{
+  "type": "neoorigins:resource",
+  "min": 0,
+  "max": 100,
+  "start_value": 0,
+  "regen_rate": 0,
+  "regen_interval": 20,
+  "hud_render": {
+    "label": "Raiva",
+    "color": "#3FA8C8",
+    "animated": "neoorigins:tinted",
+    "tint_end": "#8FF0FF"
+  },
+  "name": {
+    "text": "Raiva Ancestral"
+  },
+  "description": {
+    "text": "Enche com cada dano recebido; cheia, o próximo golpe causa o dobro e cega o alvo."
+  }
+}

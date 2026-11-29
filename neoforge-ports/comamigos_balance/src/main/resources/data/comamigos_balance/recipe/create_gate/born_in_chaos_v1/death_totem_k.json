@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "born_in_chaos_v1"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "a": {
+      "item": "born_in_chaos_v1:shattered_skull"
+    },
+    "b": {
+      "tag": "d_dub"
+    },
+    "c": {
+      "item": "born_in_chaos_v1:ethereal_spirit"
+    },
+    "d": {
+      "item": "born_in_chaos_v1:seedof_chaos"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " a ",
+    "bcb",
+    " d ",
+    " $ "
+  ],
+  "result": {
+    "id": "born_in_chaos_v1:death_totem",
+    "count": 1
+  },
+  "show_notification": false
+}

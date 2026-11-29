@@ -1,0 +1,17 @@
+{
+  "boss": "gaia_heart",
+  "entity": "botania:doppleganger",
+  "tier": 5,
+  "name": "Guardião de Gaia (Botania)",
+  "mode": "summon",
+  "targets": [],
+  "dimension": "minecraft:overworld",
+  "ingredient": "botania:terrasteel_ingot",
+  "attune_text": "O aço-terra aquece como seiva viva, mas a agulha gira: a deusa vem a quem a chama, não a quem a procura.",
+  "book": [
+    "O Guardião de Gaia é chamado por um ritual. Crie 4 Pilones de Gaia (Pilone de Mana, 2 elementium e 2 pós de fada) e tenha um Farol ativo.",
+    "Ponha os pilones a 4 blocos do farol na diagonal, um bloco acima. A arena, num raio de 12 blocos, precisa estar limpa e plana.",
+    "Agachado, use um lingote de aço-terra no farol. A dificuldade cresce com quem está perto: até 5 pessoas é o limite seguro."
+  ],
+  "key": false
+}

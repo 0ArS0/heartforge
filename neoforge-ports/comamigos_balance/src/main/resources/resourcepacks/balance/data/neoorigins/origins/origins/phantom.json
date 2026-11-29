@@ -1,0 +1,54 @@
+{
+  "name": "origins.neoorigins.phantom.name",
+  "description": "origins.neoorigins.phantom.description",
+  "icon": "minecraft:phantom_membrane",
+  "impact": "high",
+  "order": 9,
+  "powers": [
+    "comamigos_balance:sig_phantom_g",
+    "neoorigins:phantom_night_vision",
+    "neoorigins:phantom_water_breathing",
+    "neoorigins:phantom_flight",
+    "neoorigins:phantom_elytra_boost",
+    "neoorigins:phantom_moon_armor",
+    "neoorigins:phantom_soul_drain",
+    "neoorigins:phantom_no_fall",
+    "neoorigins:phantom_sunburn",
+    "neoorigins:phantom_fragile",
+    "neoorigins:phantom_no_sleep",
+    "comamigos_balance:afinidade_phantom",
+    "comamigos_balance:interdito_phantom"
+  ],
+  "upgrades": [],
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "neoorigins:phantom_evolved_hp"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "neoorigins:phantom_ascended_hp",
+        "neoorigins:phantom_ascended_speed"
+      ],
+      "remove": [
+        "neoorigins:phantom_evolved_hp"
+      ]
+    },
+    {
+      "tier": 3,
+      "add": [
+        "neoorigins:phantom_apex_hp",
+        "neoorigins:phantom_apex_daylight",
+        "neoorigins:phantom_apex_spectral_dodge"
+      ],
+      "remove": [
+        "neoorigins:phantom_ascended_hp",
+        "neoorigins:phantom_sunburn"
+      ]
+    }
+  ]
+}

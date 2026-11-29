@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "botania:module_enabled",
+      "module": "botania_extras"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "botania:rune_air"
+    },
+    "D": {
+      "item": "botania:dreamwood_twig"
+    },
+    "P": {
+      "item": "botania:rune_pride"
+    },
+    "S": {
+      "item": "botania:tornado_rod"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " AS",
+    " DA",
+    "P  ",
+    " $ "
+  ],
+  "result": {
+    "id": "botania:stormy_sea_rod",
+    "count": 1
+  },
+  "show_notification": false
+}

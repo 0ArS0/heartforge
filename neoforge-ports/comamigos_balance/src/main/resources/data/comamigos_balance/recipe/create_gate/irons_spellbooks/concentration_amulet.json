@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "irons_spellbooks:mithril_ingot"
+    },
+    "S": {
+      "item": "minecraft:chain"
+    },
+    "X": {
+      "item": "irons_spellbooks:mithril_scrap"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SXS",
+    " M ",
+    " $ "
+  ],
+  "result": {
+    "id": "irons_spellbooks:concentration_amulet",
+    "count": 1
+  },
+  "show_notification": false
+}

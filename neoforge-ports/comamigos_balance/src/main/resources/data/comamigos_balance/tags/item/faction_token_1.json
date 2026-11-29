@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "vampirism:vampire_fang",
+      "required": false
+    },
+    {
+      "id": "vampirism:human_heart",
+      "required": false
+    },
+    {
+      "id": "werewolves:werewolf_tooth",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "minecraft:movement_speed",
+  "amount": -0.3,
+  "operation": "add_multiplied_base",
+  "name": "power.comamigos_balance.automaton_heavy_chassis.name",
+  "description": "power.comamigos_balance.automaton_heavy_chassis.description"
+}

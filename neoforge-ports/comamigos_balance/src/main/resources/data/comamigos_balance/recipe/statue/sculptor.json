@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mowziesmobs"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SMS",
+    "SHS",
+    "BBB"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:chiseled_stone_bricks"
+    },
+    "M": {
+      "item": "minecraft:diamond_block"
+    },
+    "H": {
+      "item": "comamigos_balance:sculptor_heart"
+    },
+    "B": {
+      "item": "minecraft:polished_deepslate"
+    }
+  },
+  "result": {
+    "id": "comamigos_balance:boss_statue",
+    "count": 1,
+    "components": {
+      "minecraft:block_entity_data": {
+        "id": "comamigos_balance:boss_statue",
+        "entity": "mowziesmobs:sculptor"
+      }
+    }
+  }
+}

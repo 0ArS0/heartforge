@@ -1,0 +1,17 @@
+{
+  "type": "neoorigins:resource",
+  "min": 0,
+  "max": 300,
+  "start_value": 300,
+  "regen_rate": 0,
+  "regen_interval": 20,
+  "hud_render": {
+    "label": "Núcleo",
+    "color": "#E0A030",
+    "animated": "neoorigins:tinted",
+    "tint_end": "#FFE08A",
+    "always_render": true
+  },
+  "name": "power.comamigos_balance.automaton_energy.name",
+  "description": "power.comamigos_balance.automaton_energy.description"
+}

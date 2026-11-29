@@ -1,0 +1,18 @@
+{
+  "boss": "hydra_heart",
+  "entity": "iceandfire:hydra",
+  "tier": 3,
+  "name": "Hidra (Ice and Fire)",
+  "mode": "structure",
+  "targets": [
+    "iceandfire:hydra_cave"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:lily_pad",
+  "attune_text": "A vitória-régia afunda na mão, e a agulha segue para a toca do pântano onde três cabeças respiram.",
+  "book": [
+    "A caverna da hidra se esconde sob colinas nos pântanos e manguezais.",
+    "Corte as cabeças com dano de fogo para que não voltem, e leve leite ou antídotos contra o veneno."
+  ],
+  "key": false
+}

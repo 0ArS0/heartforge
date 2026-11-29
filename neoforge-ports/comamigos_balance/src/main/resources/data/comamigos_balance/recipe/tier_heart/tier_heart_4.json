@@ -1,0 +1,154 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_enchantment_industry"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "comamigos_balance:dead_king_heart"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "comamigos_balance:tier_heart_4"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_4"
+        },
+        {
+          "item": "botania:elementium_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_4"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_4"
+        },
+        {
+          "item": "irons_spellbooks:rare_ink"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_4"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_4"
+        },
+        {
+          "item": "cataclysm:ancient_metal_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_4"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_4"
+        },
+        {
+          "item": "occultism:iesnium_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_4"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_4"
+        },
+        {
+          "tag": "comamigos_balance:faction_token_3"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_4"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_4"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 100,
+          "fluid": "create_enchantment_industry:experience"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_4"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_4"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_4"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "comamigos_balance:incomplete_tier_heart_4"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "boss": "scylla_heart",
+  "entity": "cataclysm:scylla",
+  "tier": 6,
+  "name": "Scylla",
+  "mode": "structure",
+  "targets": [
+    "cataclysm:acropolis"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:lightning_rod",
+  "attune_text": "O para-raios zumbe, e a agulha aponta para a Acrópole nos mares quentes, onde Scylla chama a tempestade.",
+  "book": [
+    "A Acrópole se ergue nos oceanos quentes. Suba até o topo: basta chegar perto para que Scylla apareça.",
+    "Ela lança relâmpagos, atira a âncora e invoca ondas. Para-raios e blocos de cobertura ajudam."
+  ],
+  "key": true
+}

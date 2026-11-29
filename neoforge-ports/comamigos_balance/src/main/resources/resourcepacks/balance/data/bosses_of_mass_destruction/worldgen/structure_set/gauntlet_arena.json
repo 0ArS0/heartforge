@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bosses_of_mass_destruction"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "integrated_bosses_of_mass_destruction"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "bosses_of_mass_destruction:gauntlet_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 499672,
+    "spacing": 40,
+    "separation": 20,
+    "type": "minecraft:random_spread"
+  }
+}

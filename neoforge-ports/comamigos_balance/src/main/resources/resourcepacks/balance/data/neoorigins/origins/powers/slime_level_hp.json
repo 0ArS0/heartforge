@@ -1,0 +1,8 @@
+{
+  "type": "neoorigins:slime_level_hp",
+  "levels_per_hp": 10,
+  "max_bonus_hp": 20,
+  "description": {
+    "text": "Meio coração de vida máxima a cada 10 níveis de experiência; você perde tudo ao morrer."
+  }
+}

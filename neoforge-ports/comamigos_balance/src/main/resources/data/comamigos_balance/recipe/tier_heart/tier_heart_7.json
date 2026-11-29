@@ -1,0 +1,128 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "comamigos_balance:scylla_heart"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "comamigos_balance:tier_heart_7"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_7"
+        },
+        {
+          "item": "botania:gaia_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_7"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_7"
+        },
+        {
+          "item": "irons_spellbooks:legendary_ink"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_7"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_7"
+        },
+        {
+          "item": "cataclysm:essence_of_the_storm"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_7"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_7"
+        },
+        {
+          "item": "cataclysm:abyssal_sacrifice"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_7"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_7"
+        },
+        {
+          "item": "minecraft:nether_star"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_7"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_7"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_7"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "comamigos_balance:incomplete_tier_heart_7"
+  }
+}

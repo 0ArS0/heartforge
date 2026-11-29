@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "T": {
+      "tag": "botania:terrasteel_ingots"
+    },
+    "V": {
+      "item": "minecraft:vine"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "VVV",
+    "VTV",
+    "VVV",
+    " $ "
+  ],
+  "result": {
+    "id": "botania:thorn_chakram",
+    "count": 2
+  },
+  "show_notification": false
+}

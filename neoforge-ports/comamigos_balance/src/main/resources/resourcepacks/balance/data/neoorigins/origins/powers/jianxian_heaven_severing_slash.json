@@ -1,0 +1,37 @@
+{
+  "type": "neoorigins:active_ability",
+  "cooldown_icon": "minecraft:netherite_sword",
+  "name": {
+    "text": "Corte que Divide o Céu"
+  },
+  "description": {
+    "text": "Toda a energia da espada vira um crescente imenso que atravessa tudo; exige espada na mão."
+  },
+  "cooldown_ticks": 300,
+  "condition": {
+    "type": "neoorigins:equipped_item",
+    "equipment_slot": "mainhand",
+    "item_condition": {
+      "tag": "minecraft:swords"
+    }
+  },
+  "entity_action": {
+    "type": "neoorigins:spawn_projectile",
+    "entity_type": "neoorigins:magic_orb",
+    "speed": 2.2,
+    "shape": "cross",
+    "orb_color": "#9CE8FF",
+    "glow_alpha": 102,
+    "trail_particle": "minecraft:sweep_attack",
+    "on_hit_action": {
+      "type": "neoorigins:area_of_effect",
+      "radius": 3.5,
+      "include_source": false,
+      "entity_action": {
+        "type": "neoorigins:damage",
+        "amount": 14,
+        "weapon_damage_scale": 1.5
+      }
+    }
+  }
+}

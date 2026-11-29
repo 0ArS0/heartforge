@@ -1,0 +1,18 @@
+{
+  "boss": "dread_lich_heart",
+  "entity": "iceandfire:dread_lich",
+  "tier": 5,
+  "name": "Lich do Pavor (Ice and Fire)",
+  "mode": "structure",
+  "targets": [
+    "iceandfire:mausoleum"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "iceandfire:dread_shard",
+  "attune_text": "O fragmento do pavor arde em chama azul, e a agulha aponta para o Mausoléu nas terras de neve.",
+  "book": [
+    "O Mausoléu do Pavor fica nos biomas frios e nevados. No coração dele, o Lich ergue os servos de novo e de novo.",
+    "Ignore os servos e derrube o lich primeiro. Prata e lâminas fantasmagóricas ferem mais os mortos."
+  ],
+  "key": false
+}

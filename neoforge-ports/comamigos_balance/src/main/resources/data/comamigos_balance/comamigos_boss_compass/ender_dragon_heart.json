@@ -1,0 +1,20 @@
+{
+  "boss": "ender_dragon_heart",
+  "entity": "minecraft:ender_dragon",
+  "tier": 7,
+  "name": "Dragão do Fim",
+  "mode": "structure",
+  "targets": [
+    "minecraft:stronghold"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:ender_eye",
+  "attune_text": "O Olho do Ender estremece, e a agulha aponta para a Fortaleza onde dorme o portal do Fim.",
+  "book": [
+    "O Dragão do Fim vive além do portal escondido numa Fortaleza subterrânea. A agulha leva à Fortaleza mais próxima.",
+    "Na sala do portal, encaixe Olhos do Ender nas 12 molduras. O portal se abre para o End, que o grupo só alcança no Tier VII.",
+    "No End, destrua os Cristais do End no alto das torres (alguns presos em gaiolas) antes de focar no dragão.",
+    "Camas explodem no End. Leve arco, muitas flechas e blocos para subir nas torres."
+  ],
+  "key": true
+}

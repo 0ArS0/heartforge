@@ -1,0 +1,74 @@
+{
+  "item.comamigos_balance.loot_bag_comum": [
+    "Bolsa Comum",
+    "Bolsa Comum"
+  ],
+  "item.comamigos_balance.loot_bag_incomum": [
+    "Bolsa Incomum",
+    "Bolsa Incomum"
+  ],
+  "item.comamigos_balance.loot_bag_rara": [
+    "Bolsa Rara",
+    "Bolsa Rara"
+  ],
+  "item.comamigos_balance.loot_bag_epica": [
+    "Bolsa Épica",
+    "Bolsa Épica"
+  ],
+  "item.comamigos_balance.loot_bag_lendaria": [
+    "Bolsa Lendária",
+    "Bolsa Lendária"
+  ],
+  "item.comamigos_balance.loot_bag_mitica": [
+    "Bolsa Mítica",
+    "Bolsa Mítica"
+  ],
+  "comamigos_balance.bag.slot.suprimento": [
+    "Suprimento",
+    "Suprimento"
+  ],
+  "comamigos_balance.bag.slot.material": [
+    "Material",
+    "Material"
+  ],
+  "comamigos_balance.bag.slot.tesouro": [
+    "Tesouro",
+    "Tesouro"
+  ],
+  "comamigos_balance.bag.use": [
+    "Clique direito para abrir (agachado: abre a pilha toda)",
+    "Clique direito para abrir (agachado: abre a pilha toda)"
+  ],
+  "comamigos_balance.bag.shift": [
+    "Segure Shift para ver o que pode sair",
+    "Segure Shift para ver o que pode sair"
+  ],
+  "comamigos_balance.bag.header": [
+    "Sai 1 item de cada grupo:",
+    "Sai 1 item de cada grupo:"
+  ],
+  "comamigos_balance.bag.book": [
+    "Livro Encantado (nível %s)",
+    "Livro Encantado (nível %s)"
+  ],
+  "comamigos_balance.bag.treasure": [
+    "Livro Encantado raro (nível %s)",
+    "Livro Encantado raro (nível %s)"
+  ],
+  "comamigos_balance.bag.artifact": [
+    "Artefato aleatório",
+    "Artefato aleatório"
+  ],
+  "comamigos_balance.bag.close": [
+    "Clique para fechar",
+    "Clique para fechar"
+  ],
+  "comamigos_balance.bag.skip": [
+    "Clique para revelar tudo",
+    "Clique para revelar tudo"
+  ],
+  "comamigos_balance.bag.many": [
+    "%s bolsas abertas",
+    "%s bolsas abertas"
+  ]
+}

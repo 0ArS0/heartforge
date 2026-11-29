@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "comamigos_balance:item/incomplete_tier_heart_5"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "boss": "cyclops_heart",
+  "entity": "iceandfire:cyclops",
+  "tier": 2,
+  "name": "Ciclope (Ice and Fire)",
+  "mode": "structure",
+  "targets": [
+    "iceandfire:cyclops_cave"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:white_wool",
+  "attune_text": "A lã branca cheira a ovelha, e a agulha corre para a caverna do litoral onde um olho único espera o jantar.",
+  "book": [
+    "A caverna do ciclope fica no litoral, entre rochas e ovelhas presas. Alguns ciclopes também vagam pelas planícies e prados abertos.",
+    "Acerte flechas no olho para cegá-lo. Fique longe da mão que agarra: a mordida vem logo depois."
+  ],
+  "key": false
+}

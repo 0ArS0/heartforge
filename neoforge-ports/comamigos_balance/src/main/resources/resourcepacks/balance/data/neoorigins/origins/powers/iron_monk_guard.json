@@ -1,0 +1,18 @@
+{
+  "type": "neoorigins:persistent_effect",
+  "name": {
+    "text": "Guarda"
+  },
+  "description": {
+    "text": "Erga a guarda para absorver quase todo dano gastando vigor, mas fica lento; aperte de novo para baixar."
+  },
+  "toggleable": true,
+  "default_off": true,
+  "effects": [
+    {
+      "effect": "minecraft:slowness",
+      "amplifier": 0,
+      "show_icon": true
+    }
+  ]
+}

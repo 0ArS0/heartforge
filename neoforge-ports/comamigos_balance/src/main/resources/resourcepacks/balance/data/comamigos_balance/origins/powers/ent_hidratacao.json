@@ -1,0 +1,21 @@
+{
+  "type": "neoorigins:resource",
+  "min": 0,
+  "max": 100,
+  "start_value": 100,
+  "regen_rate": 0,
+  "regen_interval": 20,
+  "hud_render": {
+    "label": "Hidratação",
+    "color": "#3F8FD8",
+    "animated": "neoorigins:tinted",
+    "tint_end": "#6FD08A",
+    "always_render": true
+  },
+  "name": {
+    "text": "Hidratação"
+  },
+  "description": {
+    "text": "Sua seiva, de 0 a 100, no lugar da sede. Seca com o tempo, mais rápido no calor seco, no Nether e em chamas. Volta na água, na tempestade, na chuva ou com uma garrafa d'água; só a fonte mais forte conta."
+  }
+}

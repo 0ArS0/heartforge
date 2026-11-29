@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "irons_spellbooks:frosted_helve"
+    },
+    "B": {
+      "item": "irons_spellbooks:permafrost_shard"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "AB",
+    " $"
+  ],
+  "result": {
+    "id": "irons_spellbooks:ice_staff",
+    "count": 1
+  },
+  "show_notification": false
+}

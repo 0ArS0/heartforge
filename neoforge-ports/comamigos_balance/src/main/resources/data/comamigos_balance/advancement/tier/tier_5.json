@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "comamigos_balance:tier_heart_5"
+    },
+    "title": {
+      "translate": "advancements.comamigos_balance.tier_5.title",
+      "fallback": "Tier V - Campeão"
+    },
+    "description": {
+      "translate": "advancements.comamigos_balance.tier_5.desc",
+      "fallback": "Comer o Coração do Tier V"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "reached"
+    ]
+  ],
+  "parent": "comamigos_balance:tier/tier_4"
+}

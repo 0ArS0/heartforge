@@ -1,0 +1,21 @@
+{
+  "type": "neoorigins:creative_flight",
+  "name": {
+    "text": "Montado na Espada"
+  },
+  "description": {
+    "text": "Ative a arte e aperte pular duas vezes para voar na lâmina; pular sobe, agachar desce."
+  },
+  "hunger_cost": 1,
+  "upkeep_interval": 60,
+  "upkeep_condition": {
+    "type": "neoorigins:creative_flying"
+  },
+  "condition": {
+    "type": "neoorigins:equipped_item",
+    "equipment_slot": "mainhand",
+    "item_condition": {
+      "tag": "minecraft:swords"
+    }
+  }
+}

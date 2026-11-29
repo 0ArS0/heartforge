@@ -1,0 +1,10 @@
+{
+  "type": "neoorigins:action_on_event",
+  "event": "mod_enchant_level",
+  "modifier": {
+    "operation": "add_base",
+    "value": 2
+  },
+  "name": "Erudito",
+  "description": "Anos copiando tomos: +2 níveis na mesa de encantamento."
+}

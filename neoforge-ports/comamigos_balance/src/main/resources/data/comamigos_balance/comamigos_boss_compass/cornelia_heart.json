@@ -1,0 +1,19 @@
+{
+  "boss": "cornelia_heart",
+  "entity": "aquamirae:captain_cornelia",
+  "tier": 2,
+  "name": "Capitã Cornelia",
+  "mode": "biome",
+  "targets": [
+    "#aquamirae:ice_maze"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "aquamirae:pirate_pouch",
+  "attune_text": "A bolsa de pirata pesa para o norte, e a agulha a acompanha até as águas geladas do Labirinto de Gelo.",
+  "book": [
+    "A Capitã Cornelia não navega mais: espera ser chamada. A agulha leva ao Labirinto de Gelo, nos oceanos frios e congelados profundos.",
+    "A Trompa de Concha cai dos capitães piratas do labirinto e é achada nos navios congelados. Sopre-a perto da água, dentro do labirinto.",
+    "Lute numa plataforma de gelo, não dentro da água, que congela quem demora. Leve comida quente e mate os piratas antes."
+  ],
+  "key": true
+}

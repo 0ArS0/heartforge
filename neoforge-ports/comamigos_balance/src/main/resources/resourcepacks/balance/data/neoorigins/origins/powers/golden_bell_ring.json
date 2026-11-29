@@ -1,0 +1,17 @@
+{
+  "type": "neoorigins:active_ability",
+  "cooldown_icon": "minecraft:bell",
+  "name": {
+    "text": "Corpo Dourado"
+  },
+  "description": {
+    "text": "Forje o corpo dourado: proteção quase total (Resistência V) por 5 s."
+  },
+  "cooldown_ticks": 600,
+  "entity_action": {
+    "type": "neoorigins:apply_effect",
+    "effect": "minecraft:resistance",
+    "amplifier": 4,
+    "duration": 100
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "name": {
+    "text": "Camisa de Ferro"
+  },
+  "description": {
+    "text": "Sua carne treinada desvia lâminas: +8 de armadura."
+  },
+  "attribute": "minecraft:generic.armor",
+  "amount": 8,
+  "operation": "add_value"
+}

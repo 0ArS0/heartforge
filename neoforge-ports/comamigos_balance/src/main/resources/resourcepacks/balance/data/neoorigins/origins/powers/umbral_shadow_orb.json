@@ -1,0 +1,11 @@
+{
+  "type": "neoorigins:shadow_orb",
+  "cooldown_icon": "minecraft:ender_eye",
+  "max_orbs": 4,
+  "radius": 28.0,
+  "cooldown_ticks": 60,
+  "tick_interval": 20,
+  "description": {
+    "text": "Deixa um orbe invisível que cobre 28 blocos de Escuridão, até 4 ao mesmo tempo; recarga de 3 s."
+  }
+}

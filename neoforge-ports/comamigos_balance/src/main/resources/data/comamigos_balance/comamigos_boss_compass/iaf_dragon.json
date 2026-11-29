@@ -1,0 +1,16 @@
+{
+  "boss": "iaf_dragon",
+  "entity": "iceandfire:fire_dragon",
+  "tier": 5,
+  "name": "Dragão Adulto",
+  "mode": "structure",
+  "targets": [
+    "#iceandfire:dragon_roost",
+    "#iceandfire:dragon_cave"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "iceandfire:dragonbone",
+  "attune_text": "Osso de dragão chama osso de dragão: a agulha estremece na direção do ninho mais próximo.",
+  "book": [],
+  "key": true
+}

@@ -1,0 +1,15 @@
+{
+  "type": "neoorigins:active_ability",
+  "cooldown_ticks": 10,
+  "cooldown_icon": "minecraft:apple",
+  "entity_action": {
+    "type": "neoorigins:execute_command",
+    "command": "heartforge ent frutos"
+  },
+  "name": {
+    "text": "Frutificação"
+  },
+  "description": {
+    "text": "Habilidade: liga ou desliga. Ligada, a cada 10 a 15 min o corpo solta uma fruta do mundo (maçãs, bagas e outras), se a hidratação passar de 30. Cada fruta custa 5 de hidratação."
+  }
+}

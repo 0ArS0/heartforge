@@ -1,0 +1,9 @@
+{
+  "type": "neoorigins:size_scaling",
+  "scale": 0.5,
+  "modify_reach": false,
+  "reach_bonus": 0.5,
+  "description": {
+    "text": "Você tem metade do tamanho de um humano."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "neoorigins:action_on_event",
+  "event": "food_finished",
+  "item_condition": {
+    "id": "minecraft:golden_apple"
+  },
+  "entity_action": {
+    "type": "neoorigins:and",
+    "actions": [
+      {
+        "type": "neoorigins:apply_effect",
+        "effect": "minecraft:weakness",
+        "duration": 24000,
+        "amplifier": 1
+      },
+      {
+        "type": "neoorigins:apply_effect",
+        "effect": "minecraft:slowness",
+        "duration": 24000,
+        "amplifier": 1
+      }
+    ]
+  }
+}

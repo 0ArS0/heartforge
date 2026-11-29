@@ -1,0 +1,188 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "born_in_chaos_v1"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mowziesmobs"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mythsandlegends"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "comamigos_balance:wither_heart"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "comamigos_balance:tier_heart_5"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_5"
+        },
+        {
+          "item": "minecraft:netherite_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_5"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_5"
+        },
+        {
+          "item": "occultism:afrit_essence"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_5"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_5"
+        },
+        {
+          "item": "cataclysm:ignitium_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_5"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_5"
+        },
+        {
+          "item": "irons_spellbooks:epic_ink"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_5"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_5"
+        },
+        {
+          "item": "born_in_chaos_v1:krampus_horn"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_5"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_5"
+        },
+        {
+          "item": "mowziesmobs:ice_crystal"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_5"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_5"
+        },
+        {
+          "item": "mythsandlegends:infernum_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_5"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_5"
+        },
+        {
+          "item": "comamigos_balance:minotaur_heart"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_5"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_5"
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_5"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "comamigos_balance:incomplete_tier_heart_5"
+  }
+}

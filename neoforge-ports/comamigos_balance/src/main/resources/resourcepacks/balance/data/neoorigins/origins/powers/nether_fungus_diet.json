@@ -1,0 +1,13 @@
+{
+  "type": "neoorigins:edible_item",
+  "items": [
+    "minecraft:warped_fungus",
+    "minecraft:crimson_fungus"
+  ],
+  "nutrition": 5,
+  "saturation": 0.6,
+  "always_edible": false,
+  "description": {
+    "text": "Fungos carmesins e distorcidos te alimentam: cada um sacia 2,5 coxas."
+  }
+}

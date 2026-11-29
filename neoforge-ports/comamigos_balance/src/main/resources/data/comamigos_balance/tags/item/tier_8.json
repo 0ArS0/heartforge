@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "botania:dice",
+      "required": false
+    },
+    {
+      "id": "botania:flugel_eye",
+      "required": false
+    },
+    {
+      "id": "botania:infinite_fruit",
+      "required": false
+    },
+    {
+      "id": "botania:king_key",
+      "required": false
+    },
+    {
+      "id": "botania:loki_ring",
+      "required": false
+    },
+    {
+      "id": "botania:odin_ring",
+      "required": false
+    },
+    {
+      "id": "botania:thor_ring",
+      "required": false
+    },
+    {
+      "id": "botania:aesir_emblem",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:supreme_measure",
+      "required": false
+    }
+  ]
+}

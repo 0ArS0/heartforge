@@ -1,0 +1,61 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.148' apply false
+}
+
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'net.neoforged.moddev'
+
+    version = project.mod_version
+    group = project.mod_group_id
+
+    base {
+        archivesName = "${project.mod_id}-neoforge-${rootProject.minecraft_version}"
+    }
+
+    java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+    repositories {
+        mavenCentral()
+    }
+
+    neoForge {
+        version = rootProject.neo_version
+
+        runs {
+            client {
+                client()
+            }
+        }
+
+        mods {
+            "${project.mod_id}" {
+                sourceSet(sourceSets.main)
+            }
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 21
+    }
+
+    tasks.withType(ProcessResources).configureEach {
+        def props = [mod_version: project.mod_version, minecraft_version: rootProject.minecraft_version, neo_version: rootProject.neo_version]
+        inputs.properties(props)
+        filesMatching('META-INF/neoforge.mods.toml') {
+            expand(props)
+        }
+    }
+
+    // Copy the finished jar into the shared output folder.
+    tasks.named('jar') {
+        doLast {
+            copy {
+                from archiveFile
+                into rootProject.file('../NeoForge-jars')
+            }
+        }
+    }
+}
+

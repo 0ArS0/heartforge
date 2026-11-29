@@ -1,0 +1,11 @@
+{
+  "type": "neoorigins:sneaky",
+  "name": "Mãos Leves",
+  "description": "Você passa despercebido: mobs só te notam de mais perto.",
+  "badges": [
+    {
+      "sprite": "minecraft:textures/item/emerald.png",
+      "text": "Look Over There!"
+    }
+  ]
+}

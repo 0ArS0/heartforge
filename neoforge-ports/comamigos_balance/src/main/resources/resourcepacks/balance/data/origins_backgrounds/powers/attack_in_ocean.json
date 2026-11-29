@@ -1,0 +1,11 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "minecraft:generic.attack_speed",
+  "amount": 0.25,
+  "operation": "add_multiplied_total",
+  "condition": {
+    "type": "neoorigins:biome",
+    "tag": "minecraft:is_ocean"
+  },
+  "description": "No mar você luta melhor: +25% de velocidade de ataque em biomas oceânicos."
+}

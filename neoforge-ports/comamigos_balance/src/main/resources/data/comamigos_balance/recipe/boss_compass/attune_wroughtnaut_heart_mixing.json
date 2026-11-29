@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    [
+      {
+        "item": "comamigos_balance:boss_compass"
+      },
+      {
+        "item": "comamigos_balance:boss_compass_attuned"
+      }
+    ],
+    {
+      "item": "minecraft:iron_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "comamigos_balance:boss_compass_attuned",
+      "count": 1,
+      "components": {
+        "minecraft:custom_data": {
+          "heartforge_boss": "wroughtnaut_heart",
+          "heartforge_name": "Colosso Ferroso"
+        }
+      }
+    }
+  ]
+}

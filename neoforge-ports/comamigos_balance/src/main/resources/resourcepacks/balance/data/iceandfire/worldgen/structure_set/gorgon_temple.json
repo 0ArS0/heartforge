@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 76489509,
+    "separation": 36,
+    "spacing": 72
+  },
+  "structures": [
+    {
+      "structure": "iceandfire:gorgon_temple",
+      "weight": 1
+    }
+  ]
+}

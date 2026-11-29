@@ -1,0 +1,12 @@
+{
+  "type": "neoorigins:simple",
+  "hidden": true,
+  "name": "Green Veggies Are Good For You!",
+  "description": "The Player Can Safely Eat Poisonous Potatoes.",
+  "badges": [
+    {
+      "sprite": "minecraft:textures/item/poisonous_potato.png",
+      "text": "Tasty!"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "neoorigins:active_teleport",
+  "cooldown_icon": "minecraft:ender_pearl",
+  "range": 24.0,
+  "cooldown_ticks": 80,
+  "mode": "target",
+  "description": {
+    "text": "Você pisca até 24 blocos para onde olha; recarga de 4 s."
+  }
+}

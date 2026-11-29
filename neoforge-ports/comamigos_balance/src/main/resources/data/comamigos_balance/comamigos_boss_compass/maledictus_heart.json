@@ -1,0 +1,18 @@
+{
+  "boss": "maledictus_heart",
+  "entity": "cataclysm:maledictus",
+  "tier": 5,
+  "name": "Maledictus (Cataclysm)",
+  "mode": "structure",
+  "targets": [
+    "cataclysm:frosted_prison"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "cataclysm:aptrgangr_head",
+  "attune_text": "A cabeça do Aptrgangr range os dentes congelados, e a agulha volta à Prisão Congelada.",
+  "book": [
+    "A Prisão Congelada fica nas Planícies Nevadas. O Aptrgangr, carcereiro do lugar, deixa a Chave Estranha.",
+    "A chave abre a Porta do Selo. Atrás dela, use a Lápide Amaldiçoada para invocar o Maledictus. Olhe as sombras no chão: ele mergulha do alto."
+  ],
+  "key": false
+}

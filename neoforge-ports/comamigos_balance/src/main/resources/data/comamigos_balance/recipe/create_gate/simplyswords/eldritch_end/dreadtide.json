@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "eldritch_end"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "simplyswords"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "eldritch_end:aberration_heart"
+    },
+    "X": {
+      "item": "simplyswords:runic_twinblade"
+    },
+    "O": {
+      "item": "simplyswords:runic_tablet"
+    },
+    "S": {
+      "item": "simplyswords:empowered_remnant"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "#O#",
+    "OXO",
+    "#S#",
+    " $ "
+  ],
+  "result": {
+    "id": "simplyswords:dreadtide",
+    "count": 1
+  },
+  "show_notification": false
+}

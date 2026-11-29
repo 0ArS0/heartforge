@@ -1,0 +1,318 @@
+{
+    "replace":  false,
+    "values":  [
+                   {
+                       "id":  "aquamirae:terrible_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "aquamirae:terrible_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "aquamirae:terrible_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "aquamirae:terrible_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "born_in_chaos_v1:spiny_shell_armor_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "born_in_chaos_v1:spiny_shell_armor_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "cataclysm:bone_reptile_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "cataclysm:bone_reptile_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:corroded_mythril_armor_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:corroded_mythril_armor_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:corroded_mythril_armor_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:corroded_mythril_armor_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:mythril_armor_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:mythril_armor_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:mythril_armor_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:mythril_armor_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_copper_metal_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_copper_metal_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_copper_metal_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_copper_metal_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:deathworm_red_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:deathworm_red_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:deathworm_red_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:deathworm_red_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:deathworm_white_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:deathworm_white_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:deathworm_white_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:deathworm_white_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:deathworm_yellow_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:deathworm_yellow_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:deathworm_yellow_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:deathworm_yellow_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_blue_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_blue_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_blue_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_blue_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_bronze_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_bronze_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_bronze_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_bronze_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_deepblue_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_deepblue_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_deepblue_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_deepblue_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_green_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_green_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_green_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_green_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_purple_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_purple_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_purple_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_purple_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_red_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_red_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_red_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_red_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_teal_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_teal_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_teal_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:tide_teal_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "irons_spellbooks:netherite_mage_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "irons_spellbooks:netherite_mage_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "irons_spellbooks:netherite_mage_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "irons_spellbooks:netherite_mage_leggings",
+                       "required":  false
+                   },
+                   "minecraft:chainmail_boots",
+                   "minecraft:chainmail_chestplate",
+                   "minecraft:chainmail_helmet",
+                   "minecraft:chainmail_leggings",
+                   "minecraft:golden_boots",
+                   "minecraft:golden_chestplate",
+                   "minecraft:golden_helmet",
+                   "minecraft:golden_leggings",
+                   "minecraft:turtle_helmet",
+                   {
+                       "id":  "mythsandlegends:soulpiercer_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "mythsandlegends:soulpiercer_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "mythsandlegends:soulpiercer_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "mythsandlegends:soulpiercer_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "stellarity:shulker_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "stellarity:shulker_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "stellarity:shulker_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "stellarity:shulker_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "vampirism:hunter_coat_chest",
+                       "required":  false
+                   },
+                   {
+                       "id":  "vampirism:hunter_coat_feet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "vampirism:hunter_coat_head",
+                       "required":  false
+                   },
+                   {
+                       "id":  "vampirism:hunter_coat_legs",
+                       "required":  false
+                   }
+               ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "neoorigins:persistent_effect",
+  "name": {
+    "text": "Fúria de Sangue III"
+  },
+  "description": {
+    "text": "Com 25% da vida, à beira da morte, você vira um Asura: Força III e Velocidade III."
+  },
+  "toggleable": false,
+  "condition": {
+    "type": "neoorigins:relative_health",
+    "comparison": "<=",
+    "compare_to": 0.25
+  },
+  "effects": [
+    {
+      "effect": "minecraft:strength",
+      "amplifier": 2,
+      "show_icon": true
+    },
+    {
+      "effect": "minecraft:speed",
+      "amplifier": 2,
+      "show_icon": true
+    }
+  ]
+}

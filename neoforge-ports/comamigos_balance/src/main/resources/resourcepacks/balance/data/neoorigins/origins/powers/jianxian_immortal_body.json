@@ -1,0 +1,10 @@
+{
+  "type": "neoorigins:prevent_action",
+  "name": {
+    "text": "Corpo Imortal"
+  },
+  "description": {
+    "text": "Você não sofre dano de queda."
+  },
+  "action": "fall_damage"
+}

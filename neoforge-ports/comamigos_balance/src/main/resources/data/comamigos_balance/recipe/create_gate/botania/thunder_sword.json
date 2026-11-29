@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "botania:ender_air_bottle"
+    },
+    "D": {
+      "tag": "botania:mana_diamond_gems"
+    },
+    "I": {
+      "tag": "botania:elementium_ingots"
+    },
+    "T": {
+      "item": "botania:terra_sword"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "  I",
+    "AD ",
+    "TA ",
+    " $ "
+  ],
+  "result": {
+    "id": "botania:thunder_sword",
+    "count": 1
+  },
+  "show_notification": false
+}

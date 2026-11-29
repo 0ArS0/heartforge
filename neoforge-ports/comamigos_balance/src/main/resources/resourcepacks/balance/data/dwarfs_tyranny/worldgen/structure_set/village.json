@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "dwarfs_tyranny"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "dwarfs_tyranny:village",
+      "weight": 2
+    },
+    {
+      "structure": "dwarfs_tyranny:abandoned_village",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 27,
+    "separation": 15,
+    "salt": 1891645366
+  }
+}

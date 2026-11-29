@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "irons_spellbooks:priest_chestplate"
+    },
+    "D": {
+      "item": "irons_spellbooks:divine_soulshard"
+    },
+    "W": {
+      "item": "irons_spellbooks:mithril_weave"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "GDG",
+    "WAW",
+    "GWG",
+    " $ "
+  ],
+  "result": {
+    "id": "irons_spellbooks:paladin_chestplate",
+    "count": 1
+  },
+  "show_notification": false
+}

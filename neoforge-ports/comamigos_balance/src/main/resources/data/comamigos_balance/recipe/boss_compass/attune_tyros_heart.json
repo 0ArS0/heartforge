@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "create:deploying",
+  "ingredients": [
+    [
+      {
+        "item": "comamigos_balance:boss_compass"
+      },
+      {
+        "item": "comamigos_balance:boss_compass_attuned"
+      }
+    ],
+    {
+      "item": "irons_spellbooks:cinder_essence"
+    }
+  ],
+  "results": [
+    {
+      "id": "comamigos_balance:boss_compass_attuned",
+      "count": 1,
+      "components": {
+        "minecraft:custom_data": {
+          "heartforge_boss": "tyros_heart",
+          "heartforge_name": "Eco de Tyros"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "neoorigins:condition_passive",
+  "name": {
+    "text": "Meditação"
+  },
+  "description": {
+    "text": "Agachado e imóvel, você junta Qi muito mais rápido."
+  },
+  "interval": 10,
+  "condition": {
+    "type": "neoorigins:sneaking"
+  },
+  "entity_action": {
+    "type": "neoorigins:change_resource",
+    "resource": "neoorigins:qi_resource",
+    "operation": "add",
+    "change": 3
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "neoorigins:active_ability",
+  "cooldown_ticks": 60,
+  "cooldown_icon": "minecraft:amethyst_shard",
+  "entity_action": {
+    "type": "neoorigins:if_else",
+    "condition": {
+      "type": "neoorigins:night"
+    },
+    "if_action": {
+      "type": "neoorigins:cast_iron_spell",
+      "spell": "irons_spellbooks:magic_missile",
+      "consume_mana": true,
+      "mode": "channel",
+      "level": 2
+    }
+  }
+}

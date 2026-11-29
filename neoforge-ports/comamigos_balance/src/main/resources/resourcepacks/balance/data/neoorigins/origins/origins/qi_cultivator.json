@@ -1,0 +1,44 @@
+{
+  "name": {
+    "text": "Cultivador de Qi"
+  },
+  "description": {
+    "text": "Praticante das artes internas, que canaliza o Qi em golpes de palma e se cura pela meditação."
+  },
+  "icon": "minecraft:amethyst_shard",
+  "impact": "medium",
+  "order": 102,
+  "powers": [
+    "comamigos_balance:sig_qi_cultivator",
+    "neoorigins:qi_resource",
+    "neoorigins:qi_meditation_charge",
+    "neoorigins:qi_meditation_heal",
+    "neoorigins:qi_vibrating_palm",
+    "neoorigins:qi_hardened",
+    "comamigos_balance:fardo_qi_cultivator"
+  ],
+  "upgrades": [],
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "neoorigins:qi_dantian_expansion"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "neoorigins:qi_core_pressure"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 3,
+      "add": [
+        "neoorigins:qi_flying_sword"
+      ],
+      "remove": []
+    }
+  ]
+}

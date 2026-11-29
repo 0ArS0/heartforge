@@ -1,0 +1,20 @@
+{
+  "type": "neoorigins:persistent_effect",
+  "name": {
+    "text": "Calma Interior"
+  },
+  "description": {
+    "text": "Enquanto medita agachado, o Qi cura suas feridas."
+  },
+  "toggleable": false,
+  "condition": {
+    "type": "neoorigins:sneaking"
+  },
+  "effects": [
+    {
+      "effect": "minecraft:regeneration",
+      "amplifier": 0,
+      "show_icon": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "botania:travel_belt"
+    },
+    "M": {
+      "item": "minecraft:map"
+    },
+    "P": {
+      "item": "botania:grass_seeds"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " M ",
+    "PBP",
+    " S ",
+    " $ "
+  ],
+  "result": {
+    "id": "botania:speed_up_belt",
+    "count": 1
+  },
+  "show_notification": false
+}

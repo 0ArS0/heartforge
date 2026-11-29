@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "comamigos_balance:tier_heart_4"
+    },
+    "title": {
+      "translate": "advancements.comamigos_balance.tier_4.title",
+      "fallback": "Tier IV - Herói"
+    },
+    "description": {
+      "translate": "advancements.comamigos_balance.tier_4.desc",
+      "fallback": "Comer o Coração do Tier IV"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "reached"
+    ]
+  ],
+  "parent": "comamigos_balance:tier/tier_3"
+}

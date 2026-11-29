@@ -1,0 +1,55 @@
+# Lista branca: esta pasta tem muita coisa pessoal e pesada (jars de terceiros, backups, servidor de teste, zips).
+# Tudo fica de fora, exceto o que esta liberado abaixo.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/CONTRIBUINDO.md
+!/CLAUDE.md
+!/docs/
+!/servidor-1.21.1-mods.txt
+!/neoforge-ports/
+!/heartforge-pack-tools/
+!/test-server/
+
+# ---- o mod
+/neoforge-ports/*
+!/neoforge-ports/.gitignore
+!/neoforge-ports/build.gradle
+!/neoforge-ports/settings.gradle
+!/neoforge-ports/gradle.properties
+!/neoforge-ports/gradlew
+!/neoforge-ports/gradlew.bat
+!/neoforge-ports/gradle/
+!/neoforge-ports/comamigos_balance/
+!/neoforge-ports/worldgen_cycle_fix/
+build/
+run/
+.gradle/
+__pycache__/
+*.pyc
+*.bak
+*.bak-*
+*.orig
+_backups-*/
+# jars de outros mods, usados so para compilar: python fetch_libs.py monta esta pasta
+/neoforge-ports/comamigos_balance/libs/
+/neoforge-ports/comamigos_balance/satchel3d/view.json
+# o wrapper do gradle e o unico jar que entra
+*.jar
+!/neoforge-ports/gradle/wrapper/gradle-wrapper.jar
+
+# ---- ferramentas do pack
+# SEGREDOS: a chave do painel do servidor. Nunca sobe.
+heartforge.env
+/heartforge-pack-tools/logs/
+/heartforge-pack-tools/teste/_cliente/
+/heartforge-pack-tools/zips/extras/jars/
+
+# ---- servidor de teste: so os scripts; o servidor em si (1,5 GB, senha do rcon) cada um monta o seu
+/test-server/*
+!/test-server/testar-heartforge.ps1
+!/test-server/montar-servidor-teste.py
+!/test-server/user_jvm_args.txt
+rcon.env
+/heartforge-pack-tools/zips/extras/seed.txt

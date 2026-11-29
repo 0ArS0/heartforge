@@ -1,0 +1,18 @@
+{
+  "boss": "kraken_heart",
+  "entity": "block_factorys_bosses:kraken",
+  "tier": 6,
+  "name": "Nerakyss, o Kraken (BFB)",
+  "mode": "structure",
+  "targets": [
+    "block_factorys_bosses:kraken_ship"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "block_factorys_bosses:cannonball",
+  "attune_text": "A bala de canhão pesa para o mar aberto, e a agulha aponta para o navio dos afogados nos oceanos profundos.",
+  "book": [
+    "O Navio do Kraken flutua nos oceanos profundos. Vença a tripulação pirata antes de pisar no convés.",
+    "Corte os tentáculos que esmagam o convés e acerte o corpo quando Nerakyss emergir. Balas de canhão: 5 lingotes de ferro em cruz."
+  ],
+  "key": false
+}

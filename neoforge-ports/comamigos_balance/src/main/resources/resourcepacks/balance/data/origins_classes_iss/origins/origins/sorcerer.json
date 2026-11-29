@@ -1,0 +1,18 @@
+{
+  "powers": [
+    "origins_classes_iss:sorcerer_fire_power",
+    "origins_classes_iss:sorcerer_ice_power",
+    "origins_classes_iss:sorcerer_oakskin",
+    "origins_classes_iss:sorcerer_spells",
+    "origins_classes_iss:sorcerer_health",
+    "origins_classes_iss:max_mana_boost",
+    "origins_classes_iss:sorcerer_melee_debuff"
+  ],
+  "description": "origins.origins_classes_iss.sorcerer.description",
+  "icon": {
+    "id": "irons_spellbooks:arcane_essence"
+  },
+  "order": 34,
+  "impact": 2,
+  "name": "origins.origins_classes_iss.sorcerer.name"
+}

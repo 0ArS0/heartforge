@@ -1,0 +1,14 @@
+{
+  "type": "neoorigins:action_on_event",
+  "event": "mod_exhaustion",
+  "modifier": {
+    "operation": "multiplication",
+    "value": 1.5
+  },
+  "name": {
+    "translate": "power.comamigos_balance.fiend_hunger_drain.name"
+  },
+  "description": {
+    "translate": "power.comamigos_balance.fiend_hunger_drain.description"
+  }
+}

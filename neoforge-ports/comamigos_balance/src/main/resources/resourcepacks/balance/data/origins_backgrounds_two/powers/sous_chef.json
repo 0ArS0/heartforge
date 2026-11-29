@@ -1,0 +1,16 @@
+{
+  "type": "neoorigins:action_on_event",
+  "event": "mod_crafted_food_saturation",
+  "modifier": {
+    "operation": "add_base",
+    "value": 0.25
+  },
+  "name": "Sous Chef",
+  "description": "Comida que você prepara sacia mais.",
+  "badges": [
+    {
+      "sprite": "minecraft:textures/item/baked_potato.png",
+      "text": "That's Two. Scattered, Smothered and Covered!"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "boss": "helvar_heart",
+  "entity": "block_factorys_bosses:underworld_knight",
+  "tier": 3,
+  "name": "Helvar, o Cavaleiro do Submundo (BFB)",
+  "mode": "structure",
+  "targets": [
+    "block_factorys_bosses:underworld_arena"
+  ],
+  "dimension": "minecraft:the_nether",
+  "ingredient": "minecraft:chain",
+  "attune_text": "A corrente se estica sozinha, e a agulha arrasta você até a arena onde o cavaleiro do submundo guarda seus prisioneiros.",
+  "book": [
+    "A Arena do Submundo fica nos Desertos do Nether e no Vale das Almas. Antes do Tier IV, o Ar Escaldante cozinha quem entra: vá rápido.",
+    "A Chave da Arena cai dos guardas esqueléticos que os geradores da arena chamam. Com ela, abra a Porta da Arena e enfrente Helvar."
+  ],
+  "key": false
+}

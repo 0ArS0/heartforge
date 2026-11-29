@@ -1,0 +1,2402 @@
+{
+"aquamirae:adventure/encounter_the_shipbreaker": [
+"advancements.aquamirae.encounter_the_shipbreaker.title",
+"The Shipbreaker"
+],
+"aquamirae:adventure/find_ice_maze": [
+"advancements.aquamirae.find_ice_maze.title",
+"Ice Maze"
+],
+"aquamirae:adventure/obtain_abyssal_upgrade_smithing_template": [
+"advancements.aquamirae.obtain_abyssal_upgrade_smithing_template.title",
+"Abyssal Upgrade"
+],
+"aquamirae:adventure/obtain_all_abyssal_armor": [
+"advancements.aquamirae.obtain_all_abyssal_armor.title",
+"One with the Abyss"
+],
+"aquamirae:adventure/obtain_all_abyssal_weapons": [
+"advancements.aquamirae.obtain_all_abyssal_weapons.title",
+"Abyssal Arsenal"
+],
+"aquamirae:adventure/obtain_all_salvager_armor": [
+"advancements.aquamirae.obtain_all_salvager_armor.title",
+"Dressed for the Deep"
+],
+"aquamirae:adventure/obtain_all_terrible_armor": [
+"advancements.aquamirae.obtain_all_terrible_armor.title",
+"Terribly Equipped"
+],
+"aquamirae:adventure/obtain_all_terrible_weapons": [
+"advancements.aquamirae.obtain_all_terrible_weapons.title",
+"Terrible Arsenal"
+],
+"aquamirae:adventure/obtain_frozen_key": [
+"advancements.aquamirae.obtain_frozen_key.title",
+"The Dead Sea"
+],
+"aquamirae:adventure/obtain_pirate_pouch": [
+"advancements.aquamirae.obtain_pirate_pouch.title",
+"Left Behind"
+],
+"aquamirae:adventure/obtain_rune_of_the_storm": [
+"advancements.aquamirae.obtain_rune_of_the_storm.title",
+"Relic of the Deep"
+],
+"aquamirae:adventure/obtain_shell_horn": [
+"advancements.aquamirae.obtain_shell_horn.title",
+"Curious Find"
+],
+"aquamirae:adventure/obtain_ship_graveyard_echo": [
+"advancements.aquamirae.obtain_ship_graveyard_echo.title",
+"Trace of the Leviathan"
+],
+"aquamirae:adventure/obtain_terrible_upgrade_smithing_template": [
+"advancements.aquamirae.obtain_terrible_upgrade_smithing_template.title",
+"Terrible Upgrade"
+],
+"aquamirae:adventure/obtain_tidepiercer": [
+"advancements.aquamirae.obtain_tidepiercer.title",
+"Cornelia's Legacy"
+],
+"aquamirae:adventure/survive_the_shipbreaker": [
+"advancements.aquamirae.survive_the_shipbreaker.title",
+"Beyond the Brink"
+],
+"aquamirae:adventure/tame_shellback": [
+"advancements.aquamirae.tame_shellback.title",
+"Beast of Burden"
+],
+"artifacts:adventurous_eater": [
+"artifacts.advancements.adventurous_eater.title",
+"Adventurous Eater"
+],
+"artifacts:amateur_archaeologist": [
+"artifacts.advancements.amateur_archaeologist.title",
+"Amateur Archaeologist"
+],
+"biomeswevegone:biomeswevegone/adventure/little_house_on_the_prairie": [
+"advancements.biomeswevegone.adventure.little_house_on_the_prairie.title",
+"Little House on the Prairie"
+],
+"biomeswevegone:biomeswevegone/adventure/oh_the_biomes_weve_gone": [
+"advancements.biomeswevegone.adventure.oh_the_biomes_weve_gone.title",
+"Oh The Biomes We've Gone"
+],
+"biomeswevegone:biomeswevegone/adventure/pale_in_comparison": [
+"advancements.biomeswevegone.adventure.pale_in_comparison.title",
+"Pale in Comparison"
+],
+"biomeswevegone:biomeswevegone/adventure/true_traveler": [
+"advancements.biomeswevegone.adventure.true_traveler.title",
+"True Traveler"
+],
+"biomeswevegone:biomeswevegone/adventure/witches_road": [
+"advancements.biomeswevegone.adventure.witches_road.title",
+"Down The Witches Road"
+],
+"biomeswevegone:biomeswevegone/husbandry/berrily_alive": [
+"advancements.biomeswevegone.husbandry.berrily_alive.title",
+"Berrily Alive"
+],
+"biomeswevegone:biomeswevegone/husbandry/forager": [
+"advancements.biomeswevegone.husbandry.forager.title",
+"Forager"
+],
+"biomeswevegone:biomeswevegone/husbandry/johnny_appleseed": [
+"advancements.biomeswevegone.husbandry.johnny_appleseed.title",
+"Johnny Appleseed"
+],
+"botania:challenge/alf_portal_bread": [
+"advancement.botania:alfPortalBread",
+"That's Why I Baked Bread"
+],
+"botania:challenge/all_loonium_mobs": [
+"advancement.botania:allLooniumMobs",
+"King"
+],
+"botania:challenge/flugel_eye": [
+"advancement.botania:flugelEye",
+"Angel of Death"
+],
+"botania:challenge/gaia_guardian_hardmode": [
+"advancement.botania:gaiaGuardianHardmode",
+"At the Mercy of a Dream"
+],
+"botania:challenge/gaia_guardian_no_armor": [
+"advancement.botania:gaiaGuardianNoArmor",
+"Mythologia's End"
+],
+"botania:challenge/infinite_fruit": [
+"advancement.botania:infiniteFruit",
+"Innocentia"
+],
+"botania:challenge/king_key": [
+"advancement.botania:kingKey",
+"A Fake, Fake Psychotropic"
+],
+"botania:challenge/l20_shard_use": [
+"advancement.botania:l20ShardUse",
+"Out of Step"
+],
+"botania:challenge/loki_ring": [
+"advancement.botania:lokiRing",
+"Arithmetic"
+],
+"botania:challenge/loki_ring_many": [
+"advancement.botania:lokiRingMany",
+"Hand in Hand"
+],
+"botania:challenge/odin_ring": [
+"advancement.botania:odinRing",
+"Lost Time Memory"
+],
+"botania:challenge/old_flower_pickup": [
+"advancement.botania:old_flower_pickup",
+"Deja Vu"
+],
+"botania:challenge/pinkinator": [
+"advancement.botania:pinkinator",
+"Decorator"
+],
+"botania:challenge/rank_ss_pick": [
+"advancement.botania:rankSSPick",
+"A Tale of Six Trillion Years and a Night"
+],
+"botania:challenge/super_corporea_request": [
+"advancement.botania:superCorporeaRequest",
+"Invader Girl"
+],
+"botania:challenge/thor_ring": [
+"advancement.botania:thorRing",
+"One Step Layered"
+],
+"botania:main/bauble_wear": [
+"advancement.botania:baubleWear",
+"Inner Arts"
+],
+"botania:main/brew_pickup": [
+"advancement.botania:brewPickup",
+"Childhood Blues"
+],
+"botania:main/bubbell_pickup": [
+"advancement.botania:bubbellPickup",
+"Deep Sea Girl"
+],
+"botania:main/cacophonium_craft": [
+"advancement.botania:cacophoniumCraft",
+"Noisy Lover Soul"
+],
+"botania:main/corporea_craft": [
+"advancement.botania:corporeaCraft",
+"Packet Hero"
+],
+"botania:main/crafting_halo_craft": [
+"advancement.botania:craftingHaloCraft",
+"Segments Blue"
+],
+"botania:main/dandelifeon_pickup": [
+"advancement.botania:dandelifeonPickup",
+"Donut Hole"
+],
+"botania:main/dirt_rod_craft": [
+"advancement.botania:dirtRodCraft",
+"Rockbell"
+],
+"botania:main/elf_portal_open": [
+"advancement.botania:elfPortalOpen",
+"World Calling"
+],
+"botania:main/enchanter_make": [
+"advancement.botania:enchanterMake",
+"Odds and Ends"
+],
+"botania:main/ender_air_make": [
+"advancement.botania:enderAirMake",
+"Imitation Air"
+],
+"botania:main/flower_pickup": [
+"advancement.botania:flowerPickup",
+"Sky of Beginning"
+],
+"botania:main/functional_flower": [
+"advancement.botania:functionalFlower",
+"An Ecstatic Vivace"
+],
+"botania:main/gaia_guardian_kill": [
+"advancement.botania:gaiaGuardianKill",
+"Dead and Seek"
+],
+"botania:main/generating_flower": [
+"advancement.botania:generatingFlower",
+"Electric Magic"
+],
+"botania:main/heisei_dream_pickup": [
+"advancement.botania:heiseiDreamPickup",
+"Heisei Cataclysm"
+],
+"botania:main/kekimurus_pickup": [
+"advancement.botania:kekimurusPickup",
+"After-School Stride"
+],
+"botania:main/lexicon_use": [
+"advancement.botania:lexiconUse",
+"A Realistical Logical Ideologist"
+],
+"botania:main/luminizer_ride": [
+"advancement.botania:luminizerRide",
+"World's End Dancehall"
+],
+"botania:main/mana_blaster_shoot": [
+"advancement.botania:manaBlasterShoot",
+"M'aider Stranded Girl"
+],
+"botania:main/mana_bomb_ignite": [
+"advancement.botania:manaBombIgnite",
+"Under of Fragments"
+],
+"botania:main/mana_cart_craft": [
+"advancement.botania:manaCartCraft",
+"World Domination How-To"
+],
+"botania:main/mana_cookie_eat": [
+"advancement.botania:manaCookieEat",
+"Rotten Heresy and Chocolate"
+],
+"botania:main/mana_pool_pickup": [
+"advancement.botania:manaPoolPickup",
+"Vivid Wave"
+],
+"botania:main/manaweave_armor_craft": [
+"advancement.botania:manaweaveArmorCraft",
+"Imagination Forest"
+],
+"botania:main/pollidisiac_pickup": [
+"advancement.botania:pollidisiacPickup",
+"Romeo and Cinderella"
+],
+"botania:main/rune_pickup": [
+"advancement.botania:runePickup",
+"Drop Pop Candy"
+],
+"botania:main/spark_craft": [
+"advancement.botania:sparkCraft",
+"Live Drive"
+],
+"botania:main/spawner_mover_use": [
+"advancement.botania:spawnerMoverUse",
+"I can take off my (redacted)"
+],
+"botania:main/terrasteel_pickup": [
+"advancement.botania:terrasteelPickup",
+"Dancer in the Dark"
+],
+"botania:main/terrasteel_weapon_craft": [
+"advancement.botania:terrasteelWeaponCraft",
+"Remote Paranoia"
+],
+"botania:main/tiara_wings": [
+"advancement.botania:tiaraWings",
+"Heart Shooter"
+],
+"botania:main/tiny_potato_pet": [
+"advancement.botania:tinyPotatoPet",
+"Just Be Friends"
+],
+"cataclysm:find_acropolis": [
+"advancements.cataclysm.acropolis.title",
+"Why in the Sky?"
+],
+"cataclysm:find_ancient_factory": [
+"advancements.cataclysm.ancient_factory.title",
+"Out-of-Place"
+],
+"cataclysm:find_burning_arena": [
+"advancements.cataclysm.burning_arena.title",
+"A Massive Arena"
+],
+"cataclysm:find_cursed_pyramid": [
+"advancements.cataclysm.cursed_pyramid.title",
+"Desert Pyramid Revamped"
+],
+"cataclysm:find_frosted_prison": [
+"advancements.cataclysm.frosted_prison.title",
+"Jail of Cold"
+],
+"cataclysm:find_ruined_citadel": [
+"advancements.cataclysm.find_ruined_citadel.title",
+"Another Stronghold?!"
+],
+"cataclysm:find_soul_black_smith": [
+"advancements.cataclysm.find_soul_black_smith.title",
+"Where the Monstrous be Forged"
+],
+"cataclysm:find_sunken_city": [
+"advancements.cataclysm.sunken_city.title",
+"Sunken in the Sea"
+],
+"cataclysm:kill_all_bosses": [
+"advancements.cataclysm.kill_all_bosses.title",
+"The Cataclysmfarer"
+],
+"cataclysm:kill_clawdian": [
+"advancements.cataclysm.kill_clawdian.title",
+"Not so Shrimple Now"
+],
+"cataclysm:kill_ender_golem": [
+"advancements.cataclysm.kill_ender_golem.title",
+"Palette Swap"
+],
+"cataclysm:kill_revenant": [
+"advancements.cataclysm.kill_revenant.title",
+"Imperfect thing"
+],
+"cataclysm:root": [
+"advancements.cataclysm.root.title",
+"Cataclysm"
+],
+"create:andesite_casing": [
+"advancement.create.andesite_casing",
+"The Andesite Age"
+],
+"create:arm_blaze_burner": [
+"advancement.create.arm_blaze_burner",
+"Combust-o-Tron"
+],
+"create:arm_many_targets": [
+"advancement.create.arm_many_targets",
+"Organize-o-Tron"
+],
+"create:belt": [
+"advancement.create.belt",
+"Kelp Drive"
+],
+"create:brass": [
+"advancement.create.brass",
+"Real Alloys"
+],
+"create:brass_casing": [
+"advancement.create.brass_casing",
+"The Brass Age"
+],
+"create:burner": [
+"advancement.create.burner",
+"Sentient Fireplace"
+],
+"create:cardboard": [
+"advancement.create.cardboard",
+"Part and Parcel"
+],
+"create:cardboard_armor": [
+"advancement.create.cardboard_armor",
+"Full Stealth"
+],
+"create:chocolate_bucket": [
+"advancement.create.chocolate_bucket",
+"A World of Imagination"
+],
+"create:chute": [
+"advancement.create.chute",
+"Vertical Logistics"
+],
+"create:clockwork_bearing": [
+"advancement.create.clockwork_bearing",
+"Contraption o'Clock"
+],
+"create:compacting": [
+"advancement.create.compacting",
+"Compactification"
+],
+"create:conductor": [
+"advancement.create.conductor",
+"Conductor Instructor"
+],
+"create:contraption_actors": [
+"advancement.create.contraption_actors",
+"Moving with Purpose"
+],
+"create:copper_casing": [
+"advancement.create.copper_casing",
+"The Copper Age"
+],
+"create:crusher_maxed_0000": [
+"advancement.create.crusher_maxed_0000",
+"Crushing It"
+],
+"create:crushing_wheel": [
+"advancement.create.crushing_wheel",
+"Wheels of Destruction"
+],
+"create:deployer": [
+"advancement.create.deployer",
+"Artificial Intelligence"
+],
+"create:display_board_0": [
+"advancement.create.display_board_0",
+"Dynamic Timetables"
+],
+"create:display_link": [
+"advancement.create.display_link",
+"Big Data"
+],
+"create:diving_suit": [
+"advancement.create.diving_suit",
+"Ready for the Depths"
+],
+"create:diving_suit_lava": [
+"advancement.create.diving_suit_lava",
+"Swimming with the Striders"
+],
+"create:drain": [
+"advancement.create.drain",
+"Tumble Draining"
+],
+"create:ejector_maxed": [
+"advancement.create.ejector_maxed",
+"Springboard Champion"
+],
+"create:encased_fan": [
+"advancement.create.encased_fan",
+"Wind Maker"
+],
+"create:extendo_grip": [
+"advancement.create.extendo_grip",
+"Boioioing!"
+],
+"create:factory_gauge": [
+"advancement.create.factory_gauge",
+"High Logistics"
+],
+"create:fan_processing": [
+"advancement.create.fan_processing",
+"Processing by Particle"
+],
+"create:fist_bump": [
+"advancement.create.fist_bump",
+"Pound It, Bro!"
+],
+"create:foods": [
+"advancement.create.foods",
+"Balanced Diet"
+],
+"create:frogport": [
+"advancement.create.frogport",
+"Hungry hoppers"
+],
+"create:funnel": [
+"advancement.create.funnel",
+"Airport Aesthetic"
+],
+"create:glass_pipe": [
+"advancement.create.glass_pipe",
+"Flow Discovery"
+],
+"create:haunted_bell": [
+"advancement.create.haunted_bell",
+"Shadow Sense"
+],
+"create:honey_drain": [
+"advancement.create.honey_drain",
+"Autonomous Bee-Keeping"
+],
+"create:hose_pulley": [
+"advancement.create.hose_pulley",
+"Industrial Spillage"
+],
+"create:hose_pulley_lava": [
+"advancement.create.hose_pulley_lava",
+"Tapping the Mantle"
+],
+"create:linked_controller": [
+"advancement.create.linked_controller",
+"Remote Activation"
+],
+"create:long_train": [
+"advancement.create.long_train",
+"Ambitious Endeavours"
+],
+"create:long_travel": [
+"advancement.create.long_travel",
+"Field Trip"
+],
+"create:mechanical_arm": [
+"advancement.create.mechanical_arm",
+"Busy Hands"
+],
+"create:mechanical_crafter": [
+"advancement.create.mechanical_crafter",
+"Automated Assembly"
+],
+"create:mechanical_mixer": [
+"advancement.create.mechanical_mixer",
+"Mixing It Up"
+],
+"create:mechanical_press": [
+"advancement.create.mechanical_press",
+"Bonk!"
+],
+"create:mechanical_pump_0": [
+"advancement.create.mechanical_pump_0",
+"Under Pressure"
+],
+"create:millstone": [
+"advancement.create.millstone",
+"Embrace the Grind"
+],
+"create:packager": [
+"advancement.create.packager",
+"Post Production"
+],
+"create:portable_storage_interface": [
+"advancement.create.portable_storage_interface",
+"Drive-by Exchange"
+],
+"create:potato_cannon": [
+"advancement.create.potato_cannon",
+"Fwoomp!"
+],
+"create:potato_cannon_collide": [
+"advancement.create.potato_cannon_collide",
+"Veggie Fireworks"
+],
+"create:precision_mechanism": [
+"advancement.create.precision_mechanism",
+"Complex Curiosities"
+],
+"create:pulley_maxed": [
+"advancement.create.pulley_maxed",
+"Rope to Nowhere"
+],
+"create:rose_quartz": [
+"advancement.create.rose_quartz",
+"Supercharged"
+],
+"create:saw_processing": [
+"advancement.create.saw_processing",
+"Workshop's Most Feared"
+],
+"create:self_deploying": [
+"advancement.create.self_deploying",
+"Self-Driving Cart"
+],
+"create:shifting_gears": [
+"advancement.create.shifting_gears",
+"Shifting Gears"
+],
+"create:speed_controller": [
+"advancement.create.speed_controller",
+"Engineers hate this simple trick!"
+],
+"create:spout": [
+"advancement.create.spout",
+"Sploosh"
+],
+"create:steam_engine": [
+"advancement.create.steam_engine",
+"The Powerhouse"
+],
+"create:steam_engine_maxed": [
+"advancement.create.steam_engine_maxed",
+"Full Steam"
+],
+"create:steam_whistle": [
+"advancement.create.steam_whistle",
+"Voice of an Angel"
+],
+"create:stock_ticker": [
+"advancement.create.stock_ticker",
+"Order Up!"
+],
+"create:stressometer": [
+"advancement.create.stressometer",
+"Stress for Nerds"
+],
+"create:sturdy_sheet": [
+"advancement.create.sturdy_sheet",
+"The Sturdiest Rocks"
+],
+"create:super_glue": [
+"advancement.create.super_glue",
+"Area of Connect"
+],
+"create:table_cloth_shop": [
+"advancement.create.table_cloth_shop",
+"Open for business"
+],
+"create:track_0": [
+"advancement.create.track_0",
+"A New Gauge"
+],
+"create:track_crafting_factory": [
+"advancement.create.track_crafting_factory",
+"Track Factory"
+],
+"create:track_signal": [
+"advancement.create.track_signal",
+"Traffic Control"
+],
+"create:train": [
+"advancement.create.train",
+"All Aboard!"
+],
+"create:train_casing_00": [
+"advancement.create.train_casing_00",
+"The Locomotive Age"
+],
+"create:train_portal": [
+"advancement.create.train_portal",
+"Dimensional Commuter"
+],
+"create:train_whistle": [
+"advancement.create.train_whistle",
+"Choo Choo!"
+],
+"create:water_supply": [
+"advancement.create.water_supply",
+"Puddle Collector"
+],
+"create:water_wheel": [
+"advancement.create.water_wheel",
+"Harnessed Hydraulics"
+],
+"create:windmill": [
+"advancement.create.windmill",
+"A mild Breeze"
+],
+"create:windmill_maxed": [
+"advancement.create.windmill_maxed",
+"A strong Breeze"
+],
+"create_connected:brass_gearbox": [
+"advancement.create_connected.brass_gearbox",
+"Serious Organization"
+],
+"create_connected:control_chip": [
+"advancement.create_connected.control_chip",
+"Precise Fabrication"
+],
+"create_connected:kinetic_battery": [
+"advancement.create_connected.kinetic_battery",
+"Fully Charged"
+],
+"create_connected:overstress_clutch": [
+"advancement.create_connected.overstress_clutch",
+"Circuit Breaker"
+],
+"create_connected:sequenced_pulse_generator": [
+"advancement.create_connected.sequenced_pulse_generator",
+"Computational Supremacy"
+],
+"create_connected:shear_pin": [
+"advancement.create_connected.shear_pin",
+"Snap!"
+],
+"create_enchantment_industry:blazing_enchantment": [
+"advancement.create_enchantment_industry.blazing_enchantment",
+"Blazing Enchantment"
+],
+"create_enchantment_industry:blazing_fusion": [
+"advancement.create_enchantment_industry.blazing_fusion",
+"Blazing Fusion"
+],
+"create_enchantment_industry:brand_registry": [
+"advancement.create_enchantment_industry.brand_registry",
+"Brand Registry"
+],
+"create_enchantment_industry:copiable_mystery": [
+"advancement.create_enchantment_industry.copiable_mystery",
+"Copiable Mystery"
+],
+"create_enchantment_industry:experienced_engineer": [
+"advancement.create_enchantment_industry.experienced_engineer",
+"Experienced Engineer"
+],
+"create_enchantment_industry:gone_with_the_foil": [
+"advancement.create_enchantment_industry.gone_with_the_foil",
+"Gone with the Foil"
+],
+"create_enchantment_industry:grind_to_polish": [
+"advancement.create_enchantment_industry.grind_to_polish",
+"Grind to Polish"
+],
+"create_enchantment_industry:lightning_catalysis": [
+"advancement.create_enchantment_industry.lightning_catalysis",
+"Lightning Catalysis"
+],
+"create_enchantment_industry:lumen_nexus": [
+"advancement.create_enchantment_industry.lumen_nexus",
+"Lumen Nexus"
+],
+"create_enchantment_industry:magic_unbinding": [
+"advancement.create_enchantment_industry.magic_unbinding",
+"Magic Unbinding"
+],
+"create_enchantment_industry:paradox_fusion": [
+"advancement.create_enchantment_industry.paradox_fusion",
+"Paradox Fusion"
+],
+"create_enchantment_industry:probability_spike": [
+"advancement.create_enchantment_industry.probability_spike",
+"Probability Spike"
+],
+"create_enchantment_industry:sigil_casting": [
+"advancement.create_enchantment_industry.sigil_casting",
+"Sigil Casting"
+],
+"create_enchantment_industry:sigil_forging": [
+"advancement.create_enchantment_industry.sigil_forging",
+"Sigil Forging"
+],
+"create_enchantment_industry:spirit_taking": [
+"advancement.create_enchantment_industry.spirit_taking",
+"Spirit-Taking"
+],
+"create_enchantment_industry:spiritual_return": [
+"advancement.create_enchantment_industry.spiritual_return",
+"Spiritual Return"
+],
+"create_enchantment_industry:transcendent_overclock": [
+"advancement.create_enchantment_industry.transcendent_overclock",
+"Transcendent Overclock"
+],
+"dungeons_arise:find_abandoned_temple": [
+"The Abandoned Temple",
+""
+],
+"dungeons_arise:find_aviary": [
+"The Aviary",
+""
+],
+"dungeons_arise:find_bandit_towers": [
+"Bandit Towers",
+""
+],
+"dungeons_arise:find_bandit_village": [
+"Bandit Village",
+""
+],
+"dungeons_arise:find_bathhouse": [
+"The Bathhouse",
+""
+],
+"dungeons_arise:find_ceryneian_hind": [
+"Ceryneian Hind",
+""
+],
+"dungeons_arise:find_desert_hall": [
+"The Desert Hall",
+""
+],
+"dungeons_arise:find_foundry": [
+"The Foundry",
+""
+],
+"dungeons_arise:find_greenwood_pub": [
+"The Greenwood Pub",
+""
+],
+"dungeons_arise:find_heavenly_challenger": [
+"The Heavenly Challenger",
+""
+],
+"dungeons_arise:find_heavenly_conqueror": [
+"The Heavenly Conqueror",
+""
+],
+"dungeons_arise:find_heavenly_rider": [
+"The Heavenly Rider",
+""
+],
+"dungeons_arise:find_illager_campsite": [
+"Illager Campsite",
+""
+],
+"dungeons_arise:find_infested_temple": [
+"The Infested Temple",
+""
+],
+"dungeons_arise:find_keep_kayra": [
+"Keep Kayra",
+""
+],
+"dungeons_arise:find_kisegi_sanctuary": [
+"The Kisegi Sanctuary",
+""
+],
+"dungeons_arise:find_lighthouse": [
+"The Lighthouse",
+""
+],
+"dungeons_arise:find_mechanical_nest": [
+"Mechanical Nest",
+""
+],
+"dungeons_arise:find_merchant_campsite": [
+"Merchant Campsite",
+""
+],
+"dungeons_arise:find_mining_complex": [
+"Mining Complex",
+""
+],
+"dungeons_arise:find_plague_asylum": [
+"The Plague Asylum",
+""
+],
+"dungeons_arise:find_scorched_mines": [
+"Scorched Mines",
+""
+],
+"dungeons_arise:find_small_blimp": [
+"",
+"Sky High"
+],
+"dungeons_arise:find_thornborn_towers": [
+"Thornborn Towers",
+""
+],
+"dungeons_arise:find_typhon": [
+"Typhon",
+""
+],
+"dungeons_arise:find_wishing_well": [
+"",
+"Jump"
+],
+"dwarfs_tyranny:progression/a_curious_sparkle": [
+"advancement.dwarfs_tyranny.a_curious_sparkle.title",
+"A Curious Sparkle"
+],
+"dwarfs_tyranny:progression/a_dwarf_in_need": [
+"advancement.dwarfs_tyranny.a_dwarf_in_need.title",
+"A Dwarf in Need"
+],
+"dwarfs_tyranny:progression/a_fair_trade": [
+"advancement.dwarfs_tyranny.a_fair_trade.title",
+"A Fair Trade"
+],
+"dwarfs_tyranny:progression/a_kings_ransom": [
+"advancement.dwarfs_tyranny.a_kings_ransom.title",
+"A King’s Ransom"
+],
+"dwarfs_tyranny:progression/a_living_city": [
+"advancement.dwarfs_tyranny.a_living_city.title",
+"A Living City"
+],
+"dwarfs_tyranny:progression/a_proper_job": [
+"advancement.dwarfs_tyranny.a_proper_job.title",
+"A Proper Job"
+],
+"dwarfs_tyranny:progression/a_rare_find": [
+"advancement.dwarfs_tyranny.a_rare_find.title",
+"A Rare Find"
+],
+"dwarfs_tyranny:progression/ancient_engineering": [
+"advancement.dwarfs_tyranny.ancient_engineering.title",
+"Ancient Engineering"
+],
+"dwarfs_tyranny:progression/ancient_storage": [
+"advancement.dwarfs_tyranny.ancient_storage.title",
+"Ancient Storage"
+],
+"dwarfs_tyranny:progression/armed_to_the_teeth": [
+"advancement.dwarfs_tyranny.armed_to_the_teeth.title",
+"Armed to the Teeth"
+],
+"dwarfs_tyranny:progression/bob_ross_would_be_proud": [
+"advancement.dwarfs_tyranny.bob_ross_would_be_proud.title",
+"Bob Ross Would Be Proud"
+],
+"dwarfs_tyranny:progression/bridge_over_troubled_cavern": [
+"advancement.dwarfs_tyranny.bridge_over_troubled_cavern.title",
+"Bridge Over Troubled Cavern"
+],
+"dwarfs_tyranny:progression/clad_in_mythril": [
+"advancement.dwarfs_tyranny.clad_in_mythril.title",
+"Clad in Mythril"
+],
+"dwarfs_tyranny:progression/crack_it_open": [
+"advancement.dwarfs_tyranny.crack_it_open.title",
+"Crack It Open"
+],
+"dwarfs_tyranny:progression/do_not_touch": [
+"advancement.dwarfs_tyranny.do_not_touch.title",
+"Do Not Touch"
+],
+"dwarfs_tyranny:progression/down_where_the_stone_sings": [
+"advancement.dwarfs_tyranny.down_where_the_stone_sings.title",
+"Down Where the Stone Sings"
+],
+"dwarfs_tyranny:progression/dressed_like_a_dwarf": [
+"advancement.dwarfs_tyranny.dressed_like_a_dwarf.title",
+"Dressed Like a Dwarf"
+],
+"dwarfs_tyranny:progression/drums_in_the_deep": [
+"advancement.dwarfs_tyranny.drums_in_the_deep.title",
+"Drums in the Deep"
+],
+"dwarfs_tyranny:progression/dwarven_alchemy": [
+"advancement.dwarfs_tyranny.dwarven_alchemy.title",
+"Dwarven Alchemy"
+],
+"dwarfs_tyranny:progression/dwarven_infrastructure": [
+"advancement.dwarfs_tyranny.dwarven_infrastructure.title",
+"Dwarven Infrastructure"
+],
+"dwarfs_tyranny:progression/easy_work": [
+"advancement.dwarfs_tyranny.easy_work.title",
+"Easy Work"
+],
+"dwarfs_tyranny:progression/enemy_of_the_mountain": [
+"advancement.dwarfs_tyranny.enemy_of_the_mountain.title",
+"Enemy of the Mountain"
+],
+"dwarfs_tyranny:progression/everybody_hates_you": [
+"advancement.dwarfs_tyranny.everybody_hates_you.title",
+"Everybody Hates You"
+],
+"dwarfs_tyranny:progression/fighting_fire_with_fire": [
+"advancement.dwarfs_tyranny.fighting_fire_with_fire.title",
+"Fighting Fire with Fire"
+],
+"dwarfs_tyranny:progression/fired_by_mythril": [
+"advancement.dwarfs_tyranny.fired_by_mythril.title",
+"Fired by Mythril"
+],
+"dwarfs_tyranny:progression/forged_beyond_the_mountain": [
+"advancement.dwarfs_tyranny.forged_beyond_the_mountain.title",
+"Forged Beyond the Mountain"
+],
+"dwarfs_tyranny:progression/friend_of_the_dwarves": [
+"advancement.dwarfs_tyranny.friend_of_the_dwarves.title",
+"Friend of the Dwarves"
+],
+"dwarfs_tyranny:progression/fully_enchanted_companion": [
+"advancement.dwarfs_tyranny.fully_enchanted_companion.title",
+"Fully Enchanted Companion"
+],
+"dwarfs_tyranny:progression/fully_enchanted_furnace": [
+"advancement.dwarfs_tyranny.fully_enchanted_furnace.title",
+"Master of the Runic Forge"
+],
+"dwarfs_tyranny:progression/fully_enchanted_storage": [
+"advancement.dwarfs_tyranny.fully_enchanted_storage.title",
+"Fully Enchanted Storage"
+],
+"dwarfs_tyranny:progression/gas_fired_forge": [
+"advancement.dwarfs_tyranny.gas_fired_forge.title",
+"Gas-Fired Forge"
+],
+"dwarfs_tyranny:progression/gas_gas_gas": [
+"advancement.dwarfs_tyranny.gas_gas_gas.title",
+"Gas, Gas, Gas!"
+],
+"dwarfs_tyranny:progression/geologists_best_friend": [
+"advancement.dwarfs_tyranny.geologists_best_friend.title",
+"Geologist’s Best Friend"
+],
+"dwarfs_tyranny:progression/get_over_here": [
+"advancement.dwarfs_tyranny.get_over_here.title",
+"Get Over Here!"
+],
+"dwarfs_tyranny:progression/going_down": [
+"advancement.dwarfs_tyranny.going_down.title",
+"Going Down!"
+],
+"dwarfs_tyranny:progression/going_up": [
+"advancement.dwarfs_tyranny.going_up.title",
+"Going Up!"
+],
+"dwarfs_tyranny:progression/got_a_job_for_me": [
+"advancement.dwarfs_tyranny.got_a_job_for_me.title",
+"Got a Job for Me?"
+],
+"dwarfs_tyranny:progression/hard_labor": [
+"advancement.dwarfs_tyranny.hard_labor.title",
+"Hard Labor"
+],
+"dwarfs_tyranny:progression/industrial_revolution": [
+"advancement.dwarfs_tyranny.industrial_revolution.title",
+"Industrial Revolution"
+],
+"dwarfs_tyranny:progression/it_followed_me_home": [
+"advancement.dwarfs_tyranny.it_followed_me_home.title",
+"It Followed Me Home"
+],
+"dwarfs_tyranny:progression/leave_your_mark": [
+"advancement.dwarfs_tyranny.leave_your_mark.title",
+"Leave Your Mark"
+],
+"dwarfs_tyranny:progression/legendary_contract": [
+"advancement.dwarfs_tyranny.legendary_contract.title",
+"Legendary Contract"
+],
+"dwarfs_tyranny:progression/live_wire": [
+"advancement.dwarfs_tyranny.live_wire.title",
+"Live Wire"
+],
+"dwarfs_tyranny:progression/master_brewer": [
+"advancement.dwarfs_tyranny.master_brewer.title",
+"Master Brewer"
+],
+"dwarfs_tyranny:progression/master_of_dwarfs_tyranny": [
+"advancement.dwarfs_tyranny.master_of_dwarfs_tyranny.title",
+"Dwarf’s Tyranny"
+],
+"dwarfs_tyranny:progression/meet_the_locals": [
+"advancement.dwarfs_tyranny.meet_the_locals.title",
+"Meet the Locals"
+],
+"dwarfs_tyranny:progression/mind_the_gap": [
+"advancement.dwarfs_tyranny.mind_the_gap.title",
+"Mind the Gap"
+],
+"dwarfs_tyranny:progression/mind_your_reputation": [
+"advancement.dwarfs_tyranny.mind_your_reputation.title",
+"Mind Your Reputation"
+],
+"dwarfs_tyranny:progression/more_tank_than_house": [
+"advancement.dwarfs_tyranny.more_tank_than_house.title",
+"More Tank Than House"
+],
+"dwarfs_tyranny:progression/nailed_it": [
+"advancement.dwarfs_tyranny.nailed_it.title",
+"Nailed It"
+],
+"dwarfs_tyranny:progression/now_were_talking": [
+"advancement.dwarfs_tyranny.now_were_talking.title",
+"Now We’re Talking"
+],
+"dwarfs_tyranny:progression/pipe_dream": [
+"advancement.dwarfs_tyranny.pipe_dream.title",
+"Pipe Dream"
+],
+"dwarfs_tyranny:progression/playing_with_fire": [
+"advancement.dwarfs_tyranny.playing_with_fire.title",
+"Playing With Fire"
+],
+"dwarfs_tyranny:progression/pocket_full_of_rocks": [
+"advancement.dwarfs_tyranny.pocket_full_of_rocks.title",
+"Pocket Full of Rocks"
+],
+"dwarfs_tyranny:progression/portable_pressure": [
+"advancement.dwarfs_tyranny.portable_pressure.title",
+"Portable Pressure"
+],
+"dwarfs_tyranny:progression/power_shot": [
+"advancement.dwarfs_tyranny.power_shot.title",
+"Power Shot"
+],
+"dwarfs_tyranny:progression/powering_up": [
+"advancement.dwarfs_tyranny.powering_up.title",
+"Powering Up"
+],
+"dwarfs_tyranny:progression/practice_makes_perfect": [
+"advancement.dwarfs_tyranny.practice_makes_perfect.title",
+"Practice Makes Perfect"
+],
+"dwarfs_tyranny:progression/propelled_by_gas": [
+"advancement.dwarfs_tyranny.propelled_by_gas.title",
+"Propelled by Gas"
+],
+"dwarfs_tyranny:progression/rails_are_optional": [
+"advancement.dwarfs_tyranny.rails_are_optional.title",
+"Rails Are Optional"
+],
+"dwarfs_tyranny:progression/reliable_hands": [
+"advancement.dwarfs_tyranny.reliable_hands.title",
+"Reliable Hands"
+],
+"dwarfs_tyranny:progression/remote_control": [
+"advancement.dwarfs_tyranny.remote_control.title",
+"Remote Control"
+],
+"dwarfs_tyranny:progression/return_to_sender": [
+"advancement.dwarfs_tyranny.return_to_sender.title",
+"Return to Sender"
+],
+"dwarfs_tyranny:progression/ride_the_lightning": [
+"advancement.dwarfs_tyranny.ride_the_lightning.title",
+"Ride the Lightning"
+],
+"dwarfs_tyranny:progression/runic_companion": [
+"advancement.dwarfs_tyranny.runic_companion.title",
+"Runic Companion"
+],
+"dwarfs_tyranny:progression/runic_furnace": [
+"advancement.dwarfs_tyranny.runic_furnace.title",
+"Runic Furnace"
+],
+"dwarfs_tyranny:progression/seen_better_days": [
+"advancement.dwarfs_tyranny.seen_better_days.title",
+"Seen Better Days"
+],
+"dwarfs_tyranny:progression/shiny_enough": [
+"advancement.dwarfs_tyranny.shiny_enough.title",
+"Shiny Enough?"
+],
+"dwarfs_tyranny:progression/something_beneath_us": [
+"advancement.dwarfs_tyranny.something_beneath_us.title",
+"Something Beneath Us"
+],
+"dwarfs_tyranny:progression/somethings_brewing": [
+"advancement.dwarfs_tyranny.somethings_brewing.title",
+"Something’s Brewing"
+],
+"dwarfs_tyranny:progression/sound_the_alarm": [
+"advancement.dwarfs_tyranny.sound_the_alarm.title",
+"Sound the Alarm!"
+],
+"dwarfs_tyranny:progression/spin_to_win": [
+"advancement.dwarfs_tyranny.spin_to_win.title",
+"Spin to Win"
+],
+"dwarfs_tyranny:progression/there_is_no_floor": [
+"advancement.dwarfs_tyranny.there_is_no_floor.title",
+"There Is No Floor"
+],
+"dwarfs_tyranny:progression/they_have_a_system_for_everything": [
+"advancement.dwarfs_tyranny.they_have_a_system_for_everything.title",
+"They Have a System for Everything"
+],
+"dwarfs_tyranny:progression/this_is_my_rock_there_are_many_like_it": [
+"advancement.dwarfs_tyranny.this_is_my_rock_there_are_many_like_it.title",
+"This Is My Rock. There Are Many Like It…"
+],
+"dwarfs_tyranny:progression/three_in_a_row": [
+"advancement.dwarfs_tyranny.three_in_a_row.title",
+"Three in a Row"
+],
+"dwarfs_tyranny:progression/three_point_attachment": [
+"advancement.dwarfs_tyranny.three_point_attachment.title",
+"Three-Point Attachment"
+],
+"dwarfs_tyranny:progression/tiny_drill_big_ambitions": [
+"advancement.dwarfs_tyranny.tiny_drill_big_ambitions.title",
+"Tiny Drill, Big Ambitions"
+],
+"dwarfs_tyranny:progression/tools_of_the_deep": [
+"advancement.dwarfs_tyranny.tools_of_the_deep.title",
+"Tools of the Deep"
+],
+"dwarfs_tyranny:progression/travelling_salesdwarves": [
+"advancement.dwarfs_tyranny.travelling_salesdwarves.title",
+"Travelling Salesdwarves"
+],
+"dwarfs_tyranny:progression/treasure_of_the_deep": [
+"advancement.dwarfs_tyranny.treasure_of_the_deep.title",
+"Treasure of the Deep"
+],
+"dwarfs_tyranny:progression/under_pressure": [
+"advancement.dwarfs_tyranny.under_pressure.title",
+"Under Pressure"
+],
+"dwarfs_tyranny:progression/wake_up_little_guy": [
+"advancement.dwarfs_tyranny.wake_up_little_guy.title",
+"Wake Up, Little Guy"
+],
+"dwarfs_tyranny:progression/wrong_dimension_of_transport": [
+"advancement.dwarfs_tyranny.wrong_dimension_of_transport.title",
+"Wrong Dimension of Transport"
+],
+"dwarfs_tyranny:progression/you_asked_for_this": [
+"advancement.dwarfs_tyranny.you_asked_for_this.title",
+"You Asked for This"
+],
+"hopo:minecraft/adventure/all_mineshaft": [
+"Mineshafter",
+""
+],
+"hopo:minecraft/adventure/locate_all_underwater_structures": [
+"Sinking Oceanographers",
+""
+],
+"hopo:minecraft/adventure/locate_mineshaft": [
+"Who built this?",
+""
+],
+"hopo:minecraft/adventure/locate_portal_ruined": [
+"Myth or Legend?",
+""
+],
+"hopo:minecraft/adventure/locate_underwater_city": [
+"Not Quite Atlantis...",
+""
+],
+"iceandfire:iceandfire/bestiary": [
+"advancements.iceandfire.bestiary.title",
+"Book of Monsters"
+],
+"iceandfire:iceandfire/deathworm_egg": [
+"advancements.iceandfire.deathworm_egg.title",
+"Paul Atreides"
+],
+"iceandfire:iceandfire/dragon_egg": [
+"advancements.iceandfire.dragon_egg.title",
+"Mother of Dragons"
+],
+"iceandfire:iceandfire/dragon_flute": [
+"advancements.iceandfire.dragon_flute.title",
+"The Song of the Dragons"
+],
+"iceandfire:iceandfire/dragon_forge_brick": [
+"advancements.iceandfire.dragon_forge_brick.title",
+"Another Brick in the Wall"
+],
+"iceandfire:iceandfire/dragon_forge_core": [
+"advancements.iceandfire.dragon_forge_core.title",
+"The Heart and the Flame"
+],
+"iceandfire:iceandfire/dragon_horn": [
+"advancements.iceandfire.dragon_horn.title",
+"An Ear-Shattering Roar"
+],
+"iceandfire:iceandfire/dragon_meal": [
+"advancements.iceandfire.dragon_meal.title",
+"Dragon Growth Hormone"
+],
+"iceandfire:iceandfire/dragon_staff": [
+"advancements.iceandfire.dragon_stick.title",
+"Dragon Commander"
+],
+"iceandfire:iceandfire/dragonarmor": [
+"advancements.iceandfire.dragonarmor.title",
+"Suit Up"
+],
+"iceandfire:iceandfire/dragonbone_flaming_sword": [
+"advancements.iceandfire.dragonbone_sword_fire.title",
+"A Flaming Sword"
+],
+"iceandfire:iceandfire/dragonbone_tool": [
+"advancements.iceandfire.dragonbone_tool.title",
+"Splintering II"
+],
+"iceandfire:iceandfire/dragonsteel": [
+"advancements.iceandfire.dragonsteel.title",
+"Forged in Flame"
+],
+"iceandfire:iceandfire/dragonsteel_weapon": [
+"advancements.iceandfire.dragonsteel_weapon.title",
+"Draconic Evolution"
+],
+"iceandfire:iceandfire/gorgon_head": [
+"advancements.iceandfire.gorgon_head.title",
+"Clash of the Titans"
+],
+"iceandfire:iceandfire/jar_pixie": [
+"advancements.iceandfire.jar_pixie.title",
+"Surfer Rosa"
+],
+"iceandfire:iceandfire/kill_deathworm": [
+"advancements.iceandfire.kill_deathworm.title",
+"The Desert Swimmers"
+],
+"iceandfire:iceandfire/kill_ghost": [
+"advancements.iceandfire.kill_ghost.title",
+"Who You Gonna Call?"
+],
+"iceandfire:iceandfire/kill_if_dragon": [
+"advancements.iceandfire.kill_a_dragon.title",
+"Dragonslayer"
+],
+"iceandfire:iceandfire/kill_sea_serpent": [
+"advancements.iceandfire.kill_sea_serpent.title",
+"Sea? Not a Problem"
+],
+"iceandfire:iceandfire/kill_siren": [
+"advancements.iceandfire.kill_siren.title",
+"Tie me to the Mast"
+],
+"iceandfire:iceandfire/kill_stymphalian_bird": [
+"advancements.iceandfire.kill_stymphalian_bird.title",
+"Herc was on a Roll!"
+],
+"iceandfire:iceandfire/kill_troll": [
+"advancements.iceandfire.kill_troll.title",
+"They Have a Cave Troll!"
+],
+"iceandfire:iceandfire/lectern": [
+"advancements.iceandfire.lectern.title",
+"Would you Like to Know More?"
+],
+"iceandfire:iceandfire/pixie_wand": [
+"advancements.iceandfire.pixie_wand.title",
+"Where Is My Mind?"
+],
+"iceandfire:iceandfire/rotten_egg": [
+"advancements.iceandfire.rotten_egg.title",
+"Rotten to the Core"
+],
+"iceandfire:iceandfire/stymphalian_arrow": [
+"advancements.iceandfire.stymphalian_arrow.title",
+"Flying Forwards"
+],
+"iceandfire:iceandfire/tame_amphithere": [
+"advancements.iceandfire.tame_amphithere.title",
+"Jungle Fliers"
+],
+"iceandfire:iceandfire/tame_cockatrice": [
+"advancements.iceandfire.tame_cockatrice.title",
+"Stay Out of my Peripheral!"
+],
+"iceandfire:iceandfire/tame_hippocampus": [
+"advancements.iceandfire.tame_hippocampus.title",
+"Free Willy"
+],
+"iceandfire:iceandfire/tame_hippogryph": [
+"advancements.iceandfire.tame_hippogryph.title",
+"Buck Beak"
+],
+"iceandfire:iceandfire/tame_pixie": [
+"advancements.iceandfire.tame_pixie.title",
+"Here Comes Your Man"
+],
+"iceandfire:iceandfire/use_tide_trident": [
+"advancements.iceandfire.tide_trident.title",
+"Poseidon, God of the Seas"
+],
+"minecraft:adventure/adventuring_time": [
+"advancements.adventure.adventuring_time.title",
+"Adventuring Time"
+],
+"minecraft:adventure/avoid_vibration": [
+"advancements.adventure.avoid_vibration.title",
+"Sneak 100"
+],
+"minecraft:adventure/blowback": [
+"advancements.adventure.blowback.title",
+"Blowback"
+],
+"minecraft:adventure/hero_of_the_village": [
+"advancements.adventure.hero_of_the_village.title",
+"Hero of the Village"
+],
+"minecraft:adventure/minecraft_trials_edition": [
+"advancements.adventure.minecraft_trials_edition.title",
+"Minecraft: Trial(s) Edition"
+],
+"minecraft:adventure/overoverkill": [
+"advancements.adventure.overoverkill.title",
+"Over-Overkill"
+],
+"minecraft:adventure/play_jukebox_in_meadows": [
+"advancements.adventure.play_jukebox_in_meadows.title",
+"Sound of Music"
+],
+"minecraft:adventure/revaulting": [
+"advancements.adventure.revaulting.title",
+"Revaulting"
+],
+"minecraft:adventure/root": [
+"advancements.adventure.root.title",
+"Adventure"
+],
+"minecraft:adventure/salvage_sherd": [
+"advancements.adventure.salvage_sherd.title",
+"Respecting the Remnants"
+],
+"minecraft:adventure/totem_of_undying": [
+"advancements.adventure.totem_of_undying.title",
+"Postmortal"
+],
+"minecraft:adventure/trade": [
+"advancements.adventure.trade.title",
+"What a Deal!"
+],
+"minecraft:adventure/trim_with_all_exclusive_armor_patterns": [
+"advancements.adventure.trim_with_all_exclusive_armor_patterns.title",
+"Smithing with Style"
+],
+"minecraft:adventure/trim_with_any_armor_pattern": [
+"advancements.adventure.trim_with_any_armor_pattern.title",
+"Crafting a New Look"
+],
+"minecraft:adventure/under_lock_and_key": [
+"advancements.adventure.under_lock_and_key.title",
+"Under Lock and Key"
+],
+"minecraft:adventure/voluntary_exile": [
+"advancements.adventure.voluntary_exile.title",
+"Voluntary Exile"
+],
+"minecraft:adventure/walk_on_powder_snow_with_leather_boots": [
+"advancements.adventure.walk_on_powder_snow_with_leather_boots.title",
+"Light as a Rabbit"
+],
+"minecraft:adventure/who_needs_rockets": [
+"advancements.adventure.who_needs_rockets.title",
+"Who Needs Rockets?"
+],
+"minecraft:end/dragon_breath": [
+"advancements.end.dragon_breath.title",
+"You Need a Mint"
+],
+"minecraft:end/dragon_egg": [
+"advancements.end.dragon_egg.title",
+"The Next Generation"
+],
+"minecraft:end/elytra": [
+"advancements.end.elytra.title",
+"Sky's the Limit"
+],
+"minecraft:end/enter_end_gateway": [
+"advancements.end.enter_end_gateway.title",
+"Remote Getaway"
+],
+"minecraft:end/find_end_city": [
+"advancements.end.find_end_city.title",
+"The City at the End of the Game"
+],
+"minecraft:end/kill_dragon": [
+"advancements.end.kill_dragon.title",
+"Free the End"
+],
+"minecraft:end/levitate": [
+"advancements.end.levitate.title",
+"Great View From Up Here"
+],
+"minecraft:end/respawn_dragon": [
+"advancements.end.respawn_dragon.title",
+"The End... Again..."
+],
+"minecraft:nether/charge_respawn_anchor": [
+"advancements.nether.charge_respawn_anchor.title",
+"Not Quite \"Nine\" Lives"
+],
+"minecraft:nether/create_beacon": [
+"advancements.nether.create_beacon.title",
+"Bring Home the Beacon"
+],
+"minecraft:nether/distract_piglin": [
+"advancements.nether.distract_piglin.title",
+"Oh Shiny"
+],
+"minecraft:nether/explore_nether": [
+"advancements.nether.explore_nether.title",
+"Hot Tourist Destinations"
+],
+"minecraft:nether/fast_travel": [
+"advancements.nether.fast_travel.title",
+"Subspace Bubble"
+],
+"minecraft:nether/find_bastion": [
+"advancements.nether.find_bastion.title",
+"Those Were the Days"
+],
+"minecraft:nether/find_fortress": [
+"advancements.nether.find_fortress.title",
+"A Terrible Fortress"
+],
+"minecraft:nether/get_wither_skull": [
+"advancements.nether.get_wither_skull.title",
+"Spooky Scary Skeleton"
+],
+"minecraft:nether/loot_bastion": [
+"advancements.nether.loot_bastion.title",
+"War Pigs"
+],
+"minecraft:nether/obtain_ancient_debris": [
+"advancements.nether.obtain_ancient_debris.title",
+"Hidden in the Depths"
+],
+"minecraft:nether/obtain_blaze_rod": [
+"advancements.nether.obtain_blaze_rod.title",
+"Into Fire"
+],
+"minecraft:nether/obtain_crying_obsidian": [
+"advancements.nether.obtain_crying_obsidian.title",
+"Who is Cutting Onions?"
+],
+"minecraft:nether/return_to_sender": [
+"advancements.nether.return_to_sender.title",
+"Return to Sender"
+],
+"minecraft:nether/ride_strider": [
+"advancements.nether.ride_strider.title",
+"This Boat Has Legs"
+],
+"minecraft:nether/summon_wither": [
+"advancements.nether.summon_wither.title",
+"Withering Heights"
+],
+"minecraft:nether/use_lodestone": [
+"advancements.nether.use_lodestone.title",
+"Country Lode, Take Me Home"
+],
+"minecraft:story/enter_the_end": [
+"advancements.story.enter_the_end.title",
+"The End?"
+],
+"minecraft:story/enter_the_nether": [
+"advancements.story.enter_the_nether.title",
+"We Need to Go Deeper"
+],
+"minecraft:story/follow_ender_eye": [
+"advancements.story.follow_ender_eye.title",
+"Eye Spy"
+],
+"mmr:all_mineshafts": [
+"advancements.mmr.all_mineshafts.title",
+"Seen one, seen them all"
+],
+"mmr:dark_oak_mineshaft": [
+"advancements.mmr.dark_oak_mineshaft.title",
+"Under new management"
+],
+"mmr:desert_mineshaft": [
+"advancements.mmr.desert_mineshaft.title",
+"Awfully sandy"
+],
+"mmr:jungle_mineshaft": [
+"advancements.mmr.jungle_mineshaft.title",
+"Between the trees and the parrots"
+],
+"mmr:mesa_mineshaft": [
+"advancements.mmr.mesa_mineshaft.title",
+"Gold in the wasteland"
+],
+"mmr:mushroom_mineshaft": [
+"advancements.mmr.mushroom_mineshaft.title",
+"Fungal fellowship"
+],
+"mmr:nether_mineshaft": [
+"advancements.mmr.nether_mineshaft.title",
+"Mining in the heat"
+],
+"mmr:root": [
+"advancements.mmr.root.title",
+"Watch your step"
+],
+"mmr:snowy_mineshaft": [
+"advancements.mmr.snowy_mineshaft.title",
+"Hey look! An igloo!"
+],
+"mowziesmobs:kill_bluff": [
+"advancements.mowziesmobs.kill_bluff.title",
+"Called Your Bluff"
+],
+"mowziesmobs:kill_elokosa_howler": [
+"advancements.mowziesmobs.kill_elokosa_howler.title",
+"Gibbous Gibbons"
+],
+"mowziesmobs:kill_foliaath": [
+"advancements.mowziesmobs.kill_foliaath.title",
+"Jennifer Dumped Me"
+],
+"mowziesmobs:kill_grottol": [
+"advancements.mowziesmobs.kill_grottol.title",
+"You Monster..."
+],
+"mowziesmobs:kill_grottol_fortune": [
+"advancements.mowziesmobs.kill_grottol_fortune.title",
+"Double Or Nothing!"
+],
+"mowziesmobs:kill_grottol_silk_touch": [
+"advancements.mowziesmobs.kill_grottol_silk_touch.title",
+"You're Coming With Me"
+],
+"mowziesmobs:kill_naga": [
+"advancements.mowziesmobs.kill_naga.title",
+"Wingin' It"
+],
+"mowziesmobs:kill_umvuthana_raptor": [
+"advancements.mowziesmobs.kill_umvuthana_raptor.title",
+"Masquerade"
+],
+"mowziesmobs:sculptor_challenge": [
+"advancements.mowziesmobs.sculptor_challenge.title",
+"You Must Believe"
+],
+"mowziesmobs:sculptor_failure": [
+"advancements.mowziesmobs.sculptor_failure.title",
+"No One Jumps for the Beef"
+],
+"mowziesmobs:sneak_grove": [
+"advancements.mowziesmobs.sneak_grove.title",
+"Birds of a Feather"
+],
+"mowziesmobs:steal_ice_crystal": [
+"advancements.mowziesmobs.steal_ice_crystal.title",
+"Big Brain™ Time"
+],
+"mowziesmobs:suns_blessing": [
+"advancements.mowziesmobs.suns_blessing.title",
+"Heliomancer"
+],
+"mythsandlegends:abyss_stares_back": [
+"advancements.mythsandlegends.abyss_stares_back.title",
+"The Abyss Stares Back"
+],
+"mythsandlegends:adventure/dawn_of_the_living": [
+"advancements.mythsandlegends.dawn_of_the_living.title",
+"Dawn of the Living"
+],
+"mythsandlegends:ars_lapidem": [
+"advancements.mythsandlegends.ars_lapidem.title",
+"Ars Lapidem"
+],
+"mythsandlegends:bound_by_darkness": [
+"advancements.mythsandlegends.bound_by_darkness.title",
+"Bound by Darkness"
+],
+"mythsandlegends:bound_soul_ingot": [
+"advancements.mythsandlegends.bound_soul_ingot.title",
+"Bound Soul Ingot"
+],
+"mythsandlegends:cursed_power": [
+"advancements.mythsandlegends.cursed_power.title",
+"Cursed Power"
+],
+"mythsandlegends:echo_in_the_frost": [
+"advancements.mythsandlegends.echo_in_the_frost.title",
+"Hunt a Karakondjul"
+],
+"mythsandlegends:forged_by_frost": [
+"advancements.mythsandlegends.forged_by_frost.title",
+"Forged by Frost"
+],
+"mythsandlegends:heart_of_fire": [
+"advancements.mythsandlegends.heart_of_fire.title",
+"Heart of Fire"
+],
+"mythsandlegends:howl_of_the_lonely_end": [
+"advancements.mythsandlegends.howl_of_the_lonely_end.title",
+"Howl of the Lonely End"
+],
+"mythsandlegends:master_of_the_blade": [
+"advancements.mythsandlegends.master_of_the_blade.title",
+"Master of the Blade"
+],
+"mythsandlegends:misc/arcane_knowledge": [
+"advancements.mythsandlegends.arcane_knowledge.title",
+"Arcane Knowledge"
+],
+"mythsandlegends:payment_collected": [
+"advancements.mythsandlegends.payment_collected.title",
+"Payment Collected"
+],
+"mythsandlegends:relic_of_the_forge_god": [
+"advancements.mythsandlegends.relic_of_the_forge_god.title",
+"Relic of the Forge God"
+],
+"mythsandlegends:rider_of_the_shadows": [
+"advancements.mythsandlegends.rider_of_the_shadows.title",
+"Rider of the Shadows"
+],
+"mythsandlegends:shard_collector": [
+"advancements.mythsandlegends.shard_collector.title",
+"Shard Collector"
+],
+"mythsandlegends:the_stonewall": [
+"advancements.mythsandlegends.the_stonewall.title",
+"The Stonewall"
+],
+"mythsandlegends:whisper_of_the_northern_spirit": [
+"advancements.mythsandlegends.whisper_of_the_northern_spirit.title",
+"Whisper of the Northern Spirit"
+],
+"occultism:occultism/familiar/capture": [
+"advancements.occultism.familiar.capture.title",
+"Catch them all!"
+],
+"occultism:occultism/familiar/root": [
+"advancements.occultism.familiars.title",
+"Occultism: Friends"
+],
+"occultism:occultism/familiar/shub_niggurath_summon": [
+"advancements.occultism.familiar.shub_niggurath_summon.title",
+"The Black Goat of the Woods"
+],
+"occultism:occultism/familiar_bat": [
+"advancements.occultism.familiar_bat.title",
+""
+],
+"occultism:occultism/familiar_beaver": [
+"advancements.occultism.familiar_beaver.title",
+""
+],
+"occultism:occultism/familiar_beholder": [
+"advancements.occultism.familiar_beholder.title",
+""
+],
+"occultism:occultism/familiar_blacksmith": [
+"advancements.occultism.familiar_blacksmith.title",
+""
+],
+"occultism:occultism/familiar_chimera": [
+"advancements.occultism.familiar_chimera.title",
+""
+],
+"occultism:occultism/familiar_cthulhu": [
+"advancements.occultism.familiar_cthulhu.title",
+""
+],
+"occultism:occultism/familiar_deer": [
+"advancements.occultism.familiar_deer.title",
+""
+],
+"occultism:occultism/familiar_devil": [
+"advancements.occultism.familiar_devil.title",
+""
+],
+"occultism:occultism/familiar_dragon": [
+"advancements.occultism.familiar_dragon.title",
+""
+],
+"occultism:occultism/familiar_fairy": [
+"advancements.occultism.familiar_fairy.title",
+""
+],
+"occultism:occultism/familiar_greedy": [
+"advancements.occultism.familiar_greedy.title",
+""
+],
+"occultism:occultism/familiar_guardian": [
+"advancements.occultism.familiar_guardian.title",
+""
+],
+"occultism:occultism/familiar_headless": [
+"advancements.occultism.familiar_headless.title",
+""
+],
+"occultism:occultism/familiar_mummy": [
+"advancements.occultism.familiar_mummy.title",
+""
+],
+"occultism:occultism/familiar_otherworld_bird": [
+"advancements.occultism.familiar_otherworld_bird.title",
+""
+],
+"occultism:occultism/misc_budding_amethyst": [
+"advancements.occultism.misc_budding_amethyst.title",
+""
+],
+"occultism:occultism/misc_iron_horse_armor": [
+"advancements.occultism.misc_iron_horse_armor.title",
+""
+],
+"occultism:occultism/misc_reinforced_deepslate": [
+"advancements.occultism.misc_reinforced_deepslate.title",
+""
+],
+"occultism:occultism/possess_blaze": [
+"advancements.occultism.possess_blaze.title",
+""
+],
+"occultism:occultism/possess_elder_guardian": [
+"advancements.occultism.possess_elder_guardian.title",
+""
+],
+"occultism:occultism/possess_enderman": [
+"advancements.occultism.possess_enderman.title",
+""
+],
+"occultism:occultism/possess_endermite": [
+"advancements.occultism.possess_endermite.title",
+""
+],
+"occultism:occultism/possess_ghast": [
+"advancements.occultism.possess_ghast.title",
+""
+],
+"occultism:occultism/possess_guardian": [
+"advancements.occultism.possess_guardian.title",
+""
+],
+"occultism:occultism/possess_hoglin": [
+"advancements.occultism.possess_hoglin.title",
+""
+],
+"occultism:occultism/possess_iesnium_golem": [
+"advancements.occultism.possess_iesnium_golem.title",
+""
+],
+"occultism:occultism/possess_random_animal_common": [
+"advancements.occultism.possess_random_animal_common.title",
+""
+],
+"occultism:occultism/possess_shulker": [
+"advancements.occultism.possess_shulker.title",
+""
+],
+"occultism:occultism/possess_skeleton": [
+"advancements.occultism.possess_skeleton.title",
+""
+],
+"occultism:occultism/possess_villager": [
+"advancements.occultism.possess_villager.title",
+""
+],
+"occultism:occultism/possess_warden": [
+"advancements.occultism.possess_warden.title",
+""
+],
+"occultism:occultism/possess_weak_shulker": [
+"advancements.occultism.possess_weak_shulker.title",
+""
+],
+"occultism:occultism/possess_witch": [
+"advancements.occultism.possess_witch.title",
+""
+],
+"occultism:occultism/possess_zombie_piglin": [
+"advancements.occultism.possess_zombie_piglin.title",
+""
+],
+"occultism:occultism/repair_chalks": [
+"advancements.occultism.repair_chalks.title",
+""
+],
+"occultism:occultism/repair_tools": [
+"advancements.occultism.repair_tools.title",
+""
+],
+"occultism:occultism/resurrect_allay": [
+"advancements.occultism.resurrect_allay.title",
+""
+],
+"occultism:occultism/resurrect_familiar": [
+"advancements.occultism.resurrect_familiar.title",
+""
+],
+"occultism:occultism/summon_afrit_crusher": [
+"advancements.occultism.summon_afrit_crusher.title",
+""
+],
+"occultism:occultism/summon_afrit_crystallizer": [
+"advancements.occultism.summon_afrit_crystallizer.title",
+""
+],
+"occultism:occultism/summon_afrit_rain_weather": [
+"advancements.occultism.summon_afrit_rain_weather.title",
+""
+],
+"occultism:occultism/summon_afrit_smelter": [
+"advancements.occultism.summon_afrit_smelter.title",
+""
+],
+"occultism:occultism/summon_demonic_wife": [
+"advancements.occultism.summon_demonic_wife.title",
+""
+],
+"occultism:occultism/summon_djinni_crusher": [
+"advancements.occultism.summon_djinni_crusher.title",
+""
+],
+"occultism:occultism/summon_djinni_crystallizer": [
+"advancements.occultism.summon_djinni_crystallizer.title",
+""
+],
+"occultism:occultism/summon_djinni_day_time": [
+"advancements.occultism.summon_djinni_day_time.title",
+""
+],
+"occultism:occultism/summon_djinni_gambler": [
+"advancements.occultism.summon_djinni_gambler.title",
+""
+],
+"occultism:occultism/summon_djinni_manage_machine": [
+"advancements.occultism.summon_djinni_manage_machine.title",
+""
+],
+"occultism:occultism/summon_djinni_smelter": [
+"advancements.occultism.summon_djinni_smelter.title",
+""
+],
+"occultism:occultism/summon_foliot_cleaner": [
+"advancements.occultism.summon_foliot_cleaner.title",
+""
+],
+"occultism:occultism/summon_foliot_crusher": [
+"advancements.occultism.summon_foliot_crusher.title",
+"Ore Doubling"
+],
+"occultism:occultism/summon_foliot_crystallizer": [
+"advancements.occultism.summon_foliot_crystallizer.title",
+""
+],
+"occultism:occultism/summon_foliot_farmer": [
+"advancements.occultism.summon_foliot_farmer.title",
+""
+],
+"occultism:occultism/summon_foliot_lumberjack": [
+"advancements.occultism.summon_foliot_lumberjack.title",
+""
+],
+"occultism:occultism/summon_foliot_otherstone_trader": [
+"advancements.occultism.summon_foliot_otherstone_trader.title",
+""
+],
+"occultism:occultism/summon_foliot_sapling_trader": [
+"advancements.occultism.summon_foliot_sapling_trader.title",
+""
+],
+"occultism:occultism/summon_foliot_smelter": [
+"advancements.occultism.summon_foliot_smelter.title",
+""
+],
+"occultism:occultism/summon_foliot_transport_items": [
+"advancements.occultism.summon_foliot_transport_items.title",
+""
+],
+"occultism:occultism/summon_marid_crusher": [
+"advancements.occultism.summon_marid_crusher.title",
+""
+],
+"occultism:occultism/summon_marid_crystallizer": [
+"advancements.occultism.summon_marid_crystallizer.title",
+""
+],
+"occultism:occultism/summon_marid_smelter": [
+"advancements.occultism.summon_marid_smelter.title",
+""
+],
+"occultism:occultism/summon_unbound_afrit": [
+"advancements.occultism.summon_unbound_afrit.title",
+""
+],
+"occultism:occultism/summon_unbound_marid": [
+"advancements.occultism.summon_unbound_marid.title",
+""
+],
+"occultism:occultism/summon_wondering_trader": [
+"advancements.occultism.summon_wondering_trader.title",
+""
+],
+"occultism:occultism/wild_horde_illager": [
+"advancements.occultism.wild_horde_illager.title",
+""
+],
+"occultism:occultism/wild_hunt": [
+"advancements.occultism.wild_hunt.title",
+""
+],
+"occultism:occultism/wild_husk": [
+"advancements.occultism.wild_husk.title",
+""
+],
+"occultism:occultism/wild_random_animal_common": [
+"advancements.occultism.wild_random_animal_common.title",
+""
+],
+"occultism:occultism/wild_strong_breeze": [
+"advancements.occultism.wild_strong_breeze.title",
+""
+],
+"occultism:occultism/wild_weak_breeze": [
+"advancements.occultism.wild_weak_breeze.title",
+""
+],
+"quark:content/pathfinder_map_center": [
+"advancements.quark.pathfinder_map_center.title",
+"Road to Tomorrow"
+],
+"simplyswords:runic_weapon": [
+"advancements.simplyswords.runic_gear.title",
+"Rune Etching"
+],
+"stellarity:adventure/anger_enderman": [
+"stellarity.advancements.anger_enderman",
+"It's Rude to Stare!"
+],
+"stellarity:adventure/champions_ballad": [
+"stellarity.advancements.champions_ballad",
+"Champions Ballad"
+],
+"stellarity:adventure/electrified": [
+"stellarity.advancements.electrified",
+"Electrified!"
+],
+"stellarity:adventure/kill_large_phantom": [
+"stellarity.advancements.kill_large_phantom",
+"Worsening Nightmares"
+],
+"stellarity:adventure/night_sky_stalkers": [
+"stellarity.advancements.night_sky_stalkers",
+"Night Sky Stalkers"
+],
+"stellarity:adventure/postmortal_2": [
+"stellarity.advancements.postmortal_2",
+"Overconfident"
+],
+"stellarity:aota/an_introduction_to_dark_magic": [
+"stellarity.advancements.aota_intro",
+"An Introduction to Dark Magic"
+],
+"stellarity:aota/cancel_damage_hallowed_armor": [
+"stellarity.advancements.hallelujah",
+"Hallelujah!"
+],
+"stellarity:aota/craft_full_shulker_armor": [
+"stellarity.advancements.i_am_titanium",
+"I am Titanium!"
+],
+"stellarity:aota/cursed_crafting": [
+"stellarity.advancements.cursed_crafting",
+"Cursed Crafting"
+],
+"stellarity:aota/dye_elytra": [
+"stellarity.advancements.dye_elytra",
+"Fancy!"
+],
+"stellarity:cauldron/balanced_diet_2": [
+"stellarity.advancements.balanced_diet_2",
+"Feast of The Otherworld"
+],
+"stellarity:cauldron/dilute_breath": [
+"stellarity.advancements.dilute_breath",
+"Little Alchemy"
+],
+"stellarity:cauldron/eat_golden_chorus_fruit": [
+"stellarity.advancements.eat_golden_chorus_fruit",
+"[Au]some Delight!"
+],
+"stellarity:dragons_den/disassembly": [
+"stellarity.advancements.disassembly",
+"Disassembly"
+],
+"stellarity:dragons_den/final_showdown": [
+"stellarity.advancements.final_showdown",
+"Final Showdown"
+],
+"stellarity:dragons_den/god_slayer": [
+"stellarity.advancements.god_slayer",
+"God Slayer"
+],
+"stellarity:dragons_den/kaliyah": [
+"stellarity.advancements.kaliyah",
+"KALIYAAAAH!"
+],
+"stellarity:dragons_den/kill_la_kill": [
+"stellarity.advancements.kill_la_kill",
+"Kill la Kill"
+],
+"stellarity:dragons_den/obtain_dragonblade": [
+"stellarity.advancements.dragonborn",
+"Dragonborn"
+],
+"stellarity:dragons_den/sacrificial_ritual": [
+"stellarity.advancements.sacrificial_ritual",
+"Sacrificial Ritual"
+],
+"stellarity:dragons_den/third_times_the_charm": [
+"stellarity.advancements.third_times_the_charm",
+"Third Time's the Charm"
+],
+"stellarity:end_city/color_a_shulker_box": [
+"stellarity.advancements.color_a_shulker_box",
+"Organizational Wizard"
+],
+"stellarity:end_city/conqueror": [
+"stellarity.advancements.conqueror",
+"Conqueror"
+],
+"stellarity:end_city/crystal_crusher": [
+"stellarity.advancements.crystal_crusher",
+"Crystal Crusher"
+],
+"stellarity:end_city/defeat_shulker": [
+"stellarity.advancements.kill_shulker",
+"This Block Moves!"
+],
+"stellarity:end_city/jeb_": [
+"",
+"jeb_"
+],
+"stellarity:end_city/portable_storage": [
+"stellarity.advancements.portable_storage",
+"Portable Storage"
+],
+"stellarity:end_city/super_sonic": [
+"stellarity.advancements.super_sonic",
+"Super Sonic"
+],
+"stellarity:eol/fae_flayer": [
+"stellarity.advancements.fae_flayer",
+"Fae Flayer"
+],
+"stellarity:eol/summon_empress": [
+"stellarity.advancements.summon_empress",
+"The Queen of Flickering Lights"
+],
+"stellarity:exploration/discover_all_biomes": [
+"stellarity.advancements.discover_all_biomes",
+"Timeless Traveler"
+],
+"stellarity:exploration/duskberry/discover": [
+"stellarity.advancements.duskberry_find",
+"Don't Bush Your Luck!"
+],
+"stellarity:exploration/duskberry/poor_life_choices": [
+"stellarity.advancements.poor_life_choices",
+"Poor Life Choices"
+],
+"stellarity:exploration/enter_chapel": [
+"stellarity.advancements.enter_chapel",
+"Sacred Gardens"
+],
+"stellarity:exploration/enter_hallow": [
+"stellarity.advancements.enter_hallow",
+"Hallowed Be Thy Name"
+],
+"stellarity:exploration/find_end_village": [
+"stellarity.advancements.find_end_village",
+"Stranded in The Sea of Eternity"
+],
+"stellarity:exploration/keep_warm": [
+"stellarity.advancements.keep_warm",
+"Keep Warm!"
+],
+"stellarity:exploration/max_out_aery_sword": [
+"stellarity.advancements.max_out_aery_sword",
+"Frozen Reaper"
+],
+"stellarity:exploration/shimmer/ambrosia": [
+"stellarity.advancements.ambrosia",
+"Ambrosia"
+],
+"stellarity:exploration/shimmer/power_overdrive": [
+"stellarity.advancements.power_overdrive",
+"Power Overdrive"
+],
+"stellarity:exploration/shimmer/transmute_item": [
+"stellarity.advancements.transmute_item",
+"Hallowed Alchemy"
+],
+"stellarity:exploration/spirit_assasin": [
+"stellarity.advancements.spirit_assasin",
+"Spirit Assasin"
+],
+"stellarity:exploration/truly_max_out_aery_sword": [
+"stellarity.advancements.truly_max_out_aery_sword",
+"20 Below Zero"
+],
+"stellarity:husbandry/absolute_devotion": [
+"stellarity.advancements.absolute_devotion",
+"Absolute Devotion"
+],
+"stellarity:husbandry/otherwordly_botanist": [
+"stellarity.advancements.otherwordly_botanist",
+"Otherwordly Botanist"
+],
+"stellarity:imbuements": [
+"stellarity.advancements.imbuements",
+"Imbuements"
+],
+"stellarity:nether/charge_anchor_end": [
+"stellarity.advancements.charge_anchor_end",
+"Anchored"
+],
+"stellarity:nether/the_beginning": [
+"stellarity.advancements.the_beginning",
+"The End of The Beginning"
+],
+"stellarity:pandoras_barrel/gloop_de_gloop": [
+"stellarity.advancements.find_gloop",
+"Gloop de Gloop"
+],
+"stellarity:pandoras_barrel/open_in_deep_dark": [
+"stellarity.advancements.pandoras_barrel_open_in_deep_dark",
+"All Bets Are Off"
+],
+"stellarity:pandoras_barrel/place": [
+"stellarity.advancements.pandoras_barrel_place",
+"Like a Box of Chocolates"
+],
+"stellarity:story/cloud_save": [
+"stellarity.advancements.cloud_save",
+"Cloud Save"
+],
+"stellarity:story/drop_rare_illager_loot": [
+"stellarity.advancements.rare_find",
+"Robbing the Fortress"
+],
+"stellarity:story/journeys_end": [
+"stellarity.advancements.journeys_end",
+"Journey's End"
+],
+"stellarity:story/obtain_an_ender_pearl": [
+"stellarity.advancements.obtain_ender_pearl",
+"Eye of Darkness"
+],
+"stellarity:story/strengthened_by_fire": [
+"stellarity.advancements.craft_ender_eye",
+"Strengthened by Fire"
+],
+"stellarity:void_fishing/the_void_provides": [
+"stellarity.advancements.the_void_provides",
+"The Void Provides"
+],
+"stellarity:void_fishing/topped_off": [
+"stellarity.advancements.topped_off",
+"Topped Off"
+],
+"stellarity:void_fishing/void_reels": [
+"stellarity.advancements.void_reels",
+"Void Reels"
+],
+"vampiresdelight:main/place_blood_wine_bottle_on_shelf": [
+"vampiresdelight.advancement.place_blood_wine_bottle_on_shelf",
+"In Vino Veritas"
+],
+"vampiresdelight:main/pour_blood_wine": [
+"vampiresdelight.advancement.pour_blood_wine",
+"Tastes the Same as I Remember..."
+],
+"vampirism:hunter/become_hunter": [
+"advancement.vampirism.become_hunter",
+"Start Hunting"
+],
+"vampirism:hunter/cure_vampire_villager": [
+"advancement.vampirism.cure_vampire_villager",
+"Vampire Doctor"
+],
+"vampirism:hunter/kill_mother": [
+"advancement.vampirism.hunter_kill_mother",
+"Hunter of the Shadows"
+],
+"vampirism:hunter/kill_resurrected_vampire": [
+"advancement.vampirism.kill_resurrected_vampire",
+"Stay dead monster. You don't belong in this world"
+],
+"vampirism:hunter/max_level": [
+"advancement.vampirism.max_level_hunter",
+"As Deadly as it Gets"
+],
+"vampirism:hunter/max_lord": [
+"advancement.vampirism.max_lord_hunter",
+"The Hunter of the Hunters"
+],
+"vampirism:hunter/stake": [
+"advancement.vampirism.stake",
+"Through the Heart"
+],
+"vampirism:hunter/technology": [
+"advancement.vampirism.technology",
+"Modern Technology"
+],
+"vampirism:main/regicide": [
+"advancement.vampirism.regicide",
+"Regicide"
+],
+"vampirism:main/root": [
+"advancement.vampirism",
+"Vampirism"
+],
+"vampirism:main/vampire_forest": [
+"advancement.vampirism.vampire_forest",
+"Blood Feeders' Home"
+],
+"vampirism:minion/become_lord": [
+"advancement.vampirism.become_lord",
+"A New Threshold"
+],
+"vampirism:minion/collect_blood": [
+"advancement.vampirism.collect_blood",
+"Blood Collector"
+],
+"vampirism:minion/collect_hunter_items": [
+"advancement.vampirism.collect_hunter_items",
+"Resource Collector"
+],
+"vampirism:vampire/bat": [
+"advancement.vampirism.bat",
+"Bat Mode"
+],
+"vampirism:vampire/become_vampire": [
+"advancement.vampirism.become_vampire",
+"Moving Beyond Humanity"
+],
+"vampirism:vampire/blood_cult": [
+"advancement.vampirism.blood_cult",
+"Blood Cult"
+],
+"vampirism:vampire/extra_storage": [
+"advancement.vampirism.extra_storage",
+"Blood Bank"
+],
+"vampirism:vampire/first_blood": [
+"advancement.vampirism.sucking_blood",
+"Bloody Stream"
+],
+"vampirism:vampire/kill_mother": [
+"advancement.vampirism.vampire_kill_mother",
+"Ancient Dominion"
+],
+"vampirism:vampire/max_level": [
+"advancement.vampirism.max_level_vampire",
+"As Bloody as it Gets"
+],
+"vampirism:vampire/max_lord": [
+"advancement.vampirism.max_lord_vampire",
+"Dark Rebirth"
+],
+"vampirism:vampire/resurrect": [
+"advancement.vampirism.resurrect",
+"I always come back"
+],
+"werewolves:another_one_bites_the_dust": [
+"advancements.werewolves.another_one_bites_the_dust",
+"Another One Bites The Dust"
+],
+"werewolves:bad_moon_rising": [
+"advancements.werewolves.bad_moon_rising",
+"Bad Moon Rising"
+],
+"werewolves:beast_of_gevauden": [
+"advancements.werewolves.beast_of_gevauden",
+"The Beast of Gevaudan"
+],
+"werewolves:bite_the_evil_in_the_bud": [
+"advancements.werewolves.bite_the_evil_in_the_bud",
+"Bite The Evil In The Bud"
+],
+"werewolves:dog_soldiers": [
+"advancements.werewolves.dog_soldiers",
+"Dog Soldiers"
+],
+"werewolves:dont_touch_that": [
+"advancements.werewolves.dont_touch_that",
+"Don't touch that"
+],
+"werewolves:hairy_situation": [
+"advancements.werewolves.hairy_situation",
+"Hairy Situation"
+],
+"werewolves:howling_moon": [
+"advancements.werewolves.howling_moon",
+"Howling Moon"
+],
+"werewolves:insatiable_beast": [
+"advancements.werewolves.insatiable_beast",
+"Insatiable Beast"
+],
+"werewolves:lord_of_the_hunt": [
+"advancements.werewolves.lord_of_the_hunt",
+"Lord of the Hunt"
+],
+"werewolves:natural_succession": [
+"advancements.werewolves.natural_succession",
+"Natural Succession"
+],
+"werewolves:silver_hand": [
+"advancements.werewolves.silver_hand",
+"Silver Hand"
+],
+"werewolves:standing_here_i_realize": [
+"advancements.werewolves.standing_here_i_realize",
+"Standing here I realize"
+],
+"werewolves:teen_wolf": [
+"advancements.werewolves",
+"Werewolves"
+],
+"werewolves:thick_fur_coat": [
+"advancements.werewolves.thick_fur_coat",
+"Thick Fur Coat"
+],
+"werewolves:unrivaled_predator": [
+"advancements.werewolves.unrivaled_predator",
+"Unrivaled Predator"
+]
+}

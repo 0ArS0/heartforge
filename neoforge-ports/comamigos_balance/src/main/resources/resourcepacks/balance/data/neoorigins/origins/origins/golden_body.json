@@ -1,0 +1,44 @@
+{
+  "name": {
+    "text": "Corpo Dourado"
+  },
+  "description": {
+    "text": "Mestre do qigong duro: seu corpo temperado é uma armadura viva que devolve cada golpe."
+  },
+  "icon": "minecraft:bell",
+  "impact": "medium",
+  "order": 103,
+  "powers": [
+    "comamigos_balance:sig_golden_body",
+    "neoorigins:golden_bell_iron_shirt",
+    "neoorigins:golden_bell_rooted",
+    "neoorigins:golden_bell_hard_qigong",
+    "neoorigins:golden_bell_ring",
+    "neoorigins:golden_bell_heavy_stance",
+    "comamigos_balance:fardo_golden_body"
+  ],
+  "upgrades": [],
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "neoorigins:golden_bell_diamond_body"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "neoorigins:golden_bell_reflected_force"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 3,
+      "add": [
+        "neoorigins:golden_bell_bell_toll"
+      ],
+      "remove": []
+    }
+  ]
+}

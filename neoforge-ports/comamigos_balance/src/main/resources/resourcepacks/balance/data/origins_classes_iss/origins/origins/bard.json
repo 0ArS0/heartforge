@@ -1,0 +1,16 @@
+{
+  "powers": [
+    "origins_classes_iss:bard_hide_from_skeletons",
+    "origins_classes_iss:bard_inspiration",
+    "origins_classes_iss:bard_melodic_power",
+    "origins_classes_iss:bard_rattle_bones",
+    "origins_classes_iss:bard_tires_easily"
+  ],
+  "description": "origins.origins_classes_iss.bard.description",
+  "icon": {
+    "id": "minecraft:goat_horn"
+  },
+  "order": 31,
+  "impact": 1,
+  "name": "origins.origins_classes_iss.bard.name"
+}

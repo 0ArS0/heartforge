@@ -1,0 +1,9 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "minecraft:max_health",
+  "amount": 4.0,
+  "operation": "add_value",
+  "description": {
+    "text": "+2 corações de vida máxima: as profundezas forjaram um corpo resistente."
+  }
+}

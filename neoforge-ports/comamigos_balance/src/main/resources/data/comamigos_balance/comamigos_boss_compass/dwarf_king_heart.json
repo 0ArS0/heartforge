@@ -1,0 +1,18 @@
+{
+  "boss": "dwarf_king_heart",
+  "entity": "dwarfs_tyranny:skeleton_dwarf_king",
+  "tier": 1,
+  "name": "Rei Anão Esqueleto",
+  "mode": "structure",
+  "targets": [
+    "dwarfs_tyranny:abandoned_village"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "dwarfs_tyranny:rusty_dwarf_armor_helmet",
+  "attune_text": "O elmo enferrujado vibra na agulha, que se volta para o trono de uma cidade anã morta e enterrada.",
+  "book": [
+    "A vila anã abandonada fica enterrada fundo, entre as camadas -32 e -20. Siga a agulha e cave com cuidado: os guardas esqueletos ainda patrulham.",
+    "O Rei Anão Esqueleto espera na casa do chefe. Ele chama a guarda quando ferido: limpem os esqueletos primeiro, com escudo em punho."
+  ],
+  "key": false
+}

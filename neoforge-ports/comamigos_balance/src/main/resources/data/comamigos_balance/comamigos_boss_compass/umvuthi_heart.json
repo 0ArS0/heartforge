@@ -1,0 +1,18 @@
+{
+  "boss": "umvuthi_heart",
+  "entity": "mowziesmobs:umvuthi",
+  "tier": 5,
+  "name": "Umvuthi, o Pássaro-Sol (Mowzie's Mobs)",
+  "mode": "structure",
+  "targets": [
+    "mowziesmobs:umvuthana_grove"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:sunflower",
+  "attune_text": "O girassol se volta para a agulha, que aponta para o bosque das savanas onde o Pássaro-Sol abre as asas.",
+  "book": [
+    "Umvuthi reina no alto do bosque Umvuthana, nas savanas. Suba ao trono para desafiá-lo.",
+    "Mate primeiro os mascarados que o curam e desvie dos golpes de sol."
+  ],
+  "key": false
+}

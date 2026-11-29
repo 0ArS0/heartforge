@@ -1,0 +1,26 @@
+{
+  "type": "neoorigins:multiple",
+  "texto": {
+    "type": "neoorigins:simple",
+    "name": {
+      "text": "Seiva Arcana"
+    },
+    "description": {
+      "text": "A magia da natureza corre na sua seiva: seus feitiços de natureza são 10% mais fortes e você resiste 15% mais aos dos outros."
+    }
+  },
+  "poder": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "irons_spellbooks:nature_spell_power",
+    "operation": "add_multiplied_total",
+    "amount": 0.1
+  },
+  "resistencia": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "irons_spellbooks:nature_magic_resist",
+    "operation": "add_value",
+    "amount": 0.15
+  }
+}

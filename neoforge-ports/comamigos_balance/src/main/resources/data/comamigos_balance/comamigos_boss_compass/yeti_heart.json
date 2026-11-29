@@ -1,0 +1,17 @@
+{
+  "boss": "yeti_heart",
+  "entity": "block_factorys_bosses:yeti",
+  "tier": 2,
+  "name": "Skor, o Yeti (Block Factory's Bosses)",
+  "mode": "structure",
+  "targets": [
+    "block_factorys_bosses:yeti_hideout"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:packed_ice",
+  "attune_text": "O gelo compacto estala e a agulha aponta para o covil cercado de esqueletos congelados onde Skor espera.",
+  "book": [
+    "O Esconderijo do Yeti fica nas Planícies Nevadas. Skor salta, esmaga o chão e lança espinhos de gelo: afaste-se quando ele erguer os braços."
+  ],
+  "key": false
+}

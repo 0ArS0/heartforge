@@ -1,0 +1,14 @@
+{
+  "type": "neoorigins:action_on_event",
+  "name": {
+    "text": "Dízimo de Sangue"
+  },
+  "description": {
+    "text": "Cada golpe acertado drena um pouco de vida do inimigo atingido."
+  },
+  "event": "hit_dealt",
+  "entity_action": {
+    "type": "neoorigins:heal",
+    "amount": 1.0
+  }
+}

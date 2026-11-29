@@ -1,0 +1,28 @@
+{
+ "criteria": {
+  "petalas": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "#botania:petals",
+      "count": {
+       "min": 8
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "petalas"
+  ]
+ ],
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "botania"
+  }
+ ]
+}

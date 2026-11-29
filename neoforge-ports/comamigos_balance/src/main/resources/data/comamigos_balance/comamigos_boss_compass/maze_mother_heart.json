@@ -1,0 +1,17 @@
+{
+  "boss": "maze_mother_heart",
+  "entity": "aquamirae:maze_mother",
+  "tier": 2,
+  "name": "Mãe do Labirinto (Aquamirae)",
+  "mode": "biome",
+  "targets": [
+    "#aquamirae:ice_maze"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "aquamirae:esca",
+  "attune_text": "A isca luminosa pisca no escuro, e a agulha mergulha rumo às águas abertas do Labirinto de Gelo.",
+  "book": [
+    "A Mãe do Labirinto sobe do fundo das águas abertas do Labirinto de Gelo, sem aviso. Navegue devagar e vigie a água escura."
+  ],
+  "key": false
+}

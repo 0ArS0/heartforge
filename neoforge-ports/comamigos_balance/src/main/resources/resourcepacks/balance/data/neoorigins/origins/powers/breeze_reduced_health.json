@@ -1,0 +1,9 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "minecraft:max_health",
+  "amount": -8.0,
+  "operation": "add_value",
+  "description": {
+    "text": "Um corpo de vento mal é um corpo: -4 corações de vida máxima."
+  }
+}

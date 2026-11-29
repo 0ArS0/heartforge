@@ -1,0 +1,9 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "minecraft:max_health",
+  "amount": -10.0,
+  "operation": "add_value",
+  "description": {
+    "text": "Seu corpo pequeno aguenta pouco: -5 corações de vida máxima."
+  }
+}

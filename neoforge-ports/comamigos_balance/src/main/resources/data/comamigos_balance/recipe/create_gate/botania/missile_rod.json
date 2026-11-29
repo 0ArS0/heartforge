@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "D": {
+      "tag": "botania:dragonstone_gems"
+    },
+    "G": {
+      "item": "botania:life_essence"
+    },
+    "T": {
+      "item": "botania:dreamwood_twig"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "GDD",
+    " TD",
+    "T G",
+    " $ "
+  ],
+  "result": {
+    "id": "botania:missile_rod",
+    "count": 1
+  },
+  "show_notification": false
+}

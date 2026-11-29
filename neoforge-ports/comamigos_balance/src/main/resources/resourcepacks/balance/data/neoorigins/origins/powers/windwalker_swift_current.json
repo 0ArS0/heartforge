@@ -1,0 +1,12 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "name": {
+    "text": "Corrente Ligeira"
+  },
+  "description": {
+    "text": "Leve como o vento, você se move sempre um pouco mais rápido."
+  },
+  "attribute": "minecraft:generic.movement_speed",
+  "amount": 0.02,
+  "operation": "add_value"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "neoorigins:prevent_action",
+  "name": {
+    "text": "Queda de Folha"
+  },
+  "description": {
+    "text": "Você flutua como uma folha e nunca sofre dano de queda."
+  },
+  "action": "fall_damage"
+}

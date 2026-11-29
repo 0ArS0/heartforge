@@ -1,0 +1,18 @@
+{
+  "boss": "minotaur_heart",
+  "entity": "asterion:minotaur",
+  "tier": 4,
+  "name": "Minotauro (Asterion)",
+  "mode": "structure",
+  "targets": [
+    "asterion:underwater_ruin"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:nautilus_shell",
+  "attune_text": "A concha gira na agulha como uma maré, apontando para ruínas afogadas onde uma passagem desce para o Labirinto.",
+  "book": [
+    "Sob o mar há ruínas antigas que guardam a passagem para o Labirinto. Um Mecanismo de Antikythera, refeito com coração do mar, fragmentos de eco, conchas de náutilo e uma bússola, revela o portal mais próximo e, lá dentro, aponta o próximo passo.",
+    "O Labirinto é um mundo à parte: catacumbas, um braseiro amaldiçoado que guarda o molde da chave, uma forja nas profundezas. O campeão espera no centro do labirinto. O Minotauro é enorme, resistente e derruba portas: entre com armadura de verdade e comida. O coração dele é forjado no Coração do Tier V."
+  ],
+  "key": true
+}

@@ -1,0 +1,18 @@
+{
+  "boss": "obsidilith_heart",
+  "entity": "bosses_of_mass_destruction:obsidilith",
+  "tier": 8,
+  "name": "Obsidilith (boss final)",
+  "mode": "structure",
+  "targets": [
+    "bosses_of_mass_destruction:obsidilith_arena"
+  ],
+  "dimension": "minecraft:the_end",
+  "ingredient": "minecraft:obsidian",
+  "attune_text": "A obsidiana pesa como uma promessa, e a agulha aponta para a arena negra nas ilhas exteriores do End.",
+  "book": [
+    "A Arena do Obsidilith fica nas ilhas exteriores do End. Viaje além do portal de saída para encontrá-la.",
+    "Coloque Olhos do Ender nos quatro Altares de Obsidiana para despertar o Obsidilith. Derrubá-lo no Tier VIII encerra a crônica."
+  ],
+  "key": true
+}

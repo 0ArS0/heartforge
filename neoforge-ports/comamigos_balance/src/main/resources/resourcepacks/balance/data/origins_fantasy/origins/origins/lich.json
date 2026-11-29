@@ -1,0 +1,50 @@
+{
+  "powers": [
+    "comamigos_balance:sig_lich_g",
+    "origins_fantasy:undead_body",
+    "origins_fantasy:burn_in_daylight",
+    "origins_fantasy:rotten_diet",
+    "origins_fantasy:undead_immunities",
+    "origins_fantasy:vampiric_slayer",
+    "origins_fantasy:no_phantoms",
+    "origins_fantasy:fire_resist_start",
+    "origins_fantasy:lich_power_iss",
+    "origins_fantasy:lich_summon",
+    "origins_fantasy:lich_bone_meal",
+    "comamigos_balance:afinidade_fantasy_lich",
+    "comamigos_balance:interdito_fantasy_lich"
+  ],
+  "icon": {
+    "id": "minecraft:skeleton_skull"
+  },
+  "order": 17,
+  "impact": 3,
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "origins_fantasy:evolved_hp"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "origins_fantasy:ascended_hp",
+        "origins_fantasy:lich_arrow_resist"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 3,
+      "add": [
+        "origins_fantasy:apex_hp"
+      ],
+      "remove": [
+        "origins_fantasy:burn_in_daylight"
+      ]
+    }
+  ],
+  "name": "origins.origins_fantasy.lich.name",
+  "description": "origins.origins_fantasy.lich.description"
+}

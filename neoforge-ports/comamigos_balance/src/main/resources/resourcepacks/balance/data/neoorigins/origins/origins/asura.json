@@ -1,0 +1,46 @@
+{
+  "name": {
+    "text": "Asura"
+  },
+  "description": {
+    "text": "Berserker de corpo frágil que fica mais rápido e mais forte quanto mais perto da morte."
+  },
+  "icon": "minecraft:netherite_axe",
+  "impact": "high",
+  "order": 100,
+  "powers": [
+    "comamigos_balance:sig_asura",
+    "neoorigins:asura_frail_frame",
+    "neoorigins:asura_bloodrage_1",
+    "neoorigins:asura_bloodrage_2",
+    "neoorigins:asura_bloodrage_3",
+    "neoorigins:asura_unmovable",
+    "neoorigins:asura_slam",
+    "neoorigins:asura_frenzy",
+    "comamigos_balance:fardo_asura"
+  ],
+  "upgrades": [],
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "neoorigins:asura_undying_rage"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "neoorigins:asura_blood_tithe"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 3,
+      "add": [
+        "neoorigins:asura_wrath_eruption"
+      ],
+      "remove": []
+    }
+  ]
+}

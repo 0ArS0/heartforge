@@ -1,0 +1,53 @@
+{
+  "powers": [
+    "comamigos_balance:sig_ogre_g",
+    "origins_fantasy:rage_counter",
+    "origins_fantasy:rage_increase",
+    "origins_fantasy:large",
+    "origins_fantasy:fast_mine",
+    "origins_fantasy:basher",
+    "origins_fantasy:axe_expert",
+    "origins_fantasy:exhausting",
+    "origins_fantasy:plodding",
+    "origins_fantasy:no_shield",
+    "origins_fantasy:awkward_shield",
+    "origins_fantasy:hardy",
+    "origins_fantasy:ogre_skin",
+    "origins_fantasy:unarmored",
+    "comamigos_balance:interdito_fantasy_ogre"
+  ],
+  "icon": {
+    "id": "minecraft:bone"
+  },
+  "order": 18,
+  "impact": 3,
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "origins_fantasy:evolved_na"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "origins_fantasy:ascended_na"
+      ],
+      "remove": [
+        "origins_fantasy:exhausting",
+        "origins_fantasy:plodding"
+      ]
+    },
+    {
+      "tier": 3,
+      "add": [
+        "origins_fantasy:apex_na",
+        "origins_fantasy:ogre_immunity"
+      ],
+      "remove": []
+    }
+  ],
+  "name": "origins.origins_fantasy.ogre.name",
+  "description": "origins.origins_fantasy.ogre.description"
+}

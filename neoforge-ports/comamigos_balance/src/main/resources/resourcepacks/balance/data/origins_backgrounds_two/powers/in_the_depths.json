@@ -1,0 +1,23 @@
+{
+  "type": "neoorigins:condition_passive",
+  "interval": 40,
+  "condition": {
+    "type": "neoorigins:height",
+    "comparison": "<=",
+    "compare_to": -16
+  },
+  "entity_action": {
+    "type": "neoorigins:apply_effect",
+    "effect": "minecraft:haste",
+    "duration": 100,
+    "amplifier": 0
+  },
+  "name": "In the Depths",
+  "description": "Abaixo de Y -16 você ganha Pressa I.",
+  "badges": [
+    {
+      "sprite": "minecraft:textures/item/diamond_pickaxe.png",
+      "text": "Down In A Hole. Losing My Soul!"
+    }
+  ]
+}

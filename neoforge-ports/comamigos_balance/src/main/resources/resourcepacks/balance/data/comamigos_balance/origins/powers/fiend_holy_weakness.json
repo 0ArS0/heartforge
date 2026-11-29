@@ -1,0 +1,15 @@
+{
+  "required_mods": [
+    "irons_spellbooks"
+  ],
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "irons_spellbooks:holy_magic_resist",
+  "amount": -0.5,
+  "operation": "add_value",
+  "name": {
+    "translate": "power.comamigos_balance.fiend_holy_weakness.name"
+  },
+  "description": {
+    "translate": "power.comamigos_balance.fiend_holy_weakness.description"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:deploying",
+  "ingredients": [
+    [
+      {
+        "item": "comamigos_balance:boss_compass"
+      },
+      {
+        "item": "comamigos_balance:boss_compass_attuned"
+      }
+    ],
+    {
+      "item": "minecraft:ender_eye"
+    }
+  ],
+  "results": [
+    {
+      "id": "comamigos_balance:boss_compass_attuned",
+      "count": 1,
+      "components": {
+        "minecraft:custom_data": {
+          "heartforge_boss": "ender_dragon_heart",
+          "heartforge_name": "Dragão do Fim"
+        }
+      }
+    }
+  ]
+}

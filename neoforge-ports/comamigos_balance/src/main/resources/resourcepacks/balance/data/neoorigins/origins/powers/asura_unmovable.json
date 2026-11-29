@@ -1,0 +1,17 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "name": {
+    "text": "Ira Inabalável"
+  },
+  "description": {
+    "text": "Com 25% da vida, nada te move: 100% de resistência a repulsão."
+  },
+  "attribute": "minecraft:generic.knockback_resistance",
+  "amount": 1.0,
+  "operation": "add_value",
+  "condition": {
+    "type": "neoorigins:relative_health",
+    "comparison": "<=",
+    "compare_to": 0.25
+  }
+}

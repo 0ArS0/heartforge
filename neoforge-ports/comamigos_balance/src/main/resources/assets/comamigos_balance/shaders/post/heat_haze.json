@@ -1,0 +1,21 @@
+{
+    "targets": [ "swap" ],
+    "passes": [
+        {
+            "name": "comamigos_balance:heat_haze",
+            "intarget": "minecraft:main",
+            "outtarget": "swap",
+            "use_linear_filter": true,
+            "uniforms": [
+                { "name": "Strength", "values": [ 0.0 ] },
+                { "name": "HeatTime", "values": [ 0.0 ] },
+                { "name": "Meltdown", "values": [ 0.0 ] }
+            ]
+        },
+        {
+            "name": "blit",
+            "intarget": "swap",
+            "outtarget": "minecraft:main"
+        }
+    ]
+}

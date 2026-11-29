@@ -1,0 +1,46 @@
+{
+  "name": {
+    "text": "Imortal da Espada"
+  },
+  "description": {
+    "text": "Um imortal da espada que voa sobre a lâmina, corta com energia pura e faz chover espadas do céu."
+  },
+  "icon": "minecraft:diamond_sword",
+  "impact": "high",
+  "order": 105,
+  "powers": [
+    "comamigos_balance:sig_sword_immortal",
+    "neoorigins:jianxian_sword_heart",
+    "neoorigins:jianxian_keen_edge",
+    "neoorigins:jianxian_sword_qi",
+    "neoorigins:jianxian_riding_sword",
+    "neoorigins:jianxian_flickering_slash",
+    "neoorigins:jianxian_immortal_body",
+    "neoorigins:jianxian_ten_thousand_swords",
+    "comamigos_balance:fardo_sword_immortal"
+  ],
+  "upgrades": [],
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "neoorigins:jianxian_sword_heart_unity"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "neoorigins:jianxian_heavenly_formation"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 3,
+      "add": [
+        "neoorigins:jianxian_heaven_severing_slash"
+      ],
+      "remove": []
+    }
+  ]
+}

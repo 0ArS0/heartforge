@@ -1,0 +1,8 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "minecraft:generic.max_health",
+  "amount": 2.0,
+  "operation": "add_value",
+  "name": "Adaptável",
+  "description": "Você se adapta a tudo: +1 coração de vida máxima."
+}

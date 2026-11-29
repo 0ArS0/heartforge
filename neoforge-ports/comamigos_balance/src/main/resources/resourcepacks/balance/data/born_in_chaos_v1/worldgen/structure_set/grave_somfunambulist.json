@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "born_in_chaos_v1"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "born_in_chaos_v1:grave_somfunambulist",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 125,
+    "separation": 15,
+    "salt": 2111360768
+  }
+}

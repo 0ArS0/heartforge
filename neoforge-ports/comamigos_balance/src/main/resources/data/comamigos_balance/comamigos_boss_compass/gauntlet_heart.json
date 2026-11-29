@@ -1,0 +1,18 @@
+{
+  "boss": "gauntlet_heart",
+  "entity": "bosses_of_mass_destruction:gauntlet",
+  "tier": 4,
+  "name": "Manopla do Nether (Bosses of Mass Destruction)",
+  "mode": "structure",
+  "targets": [
+    "bosses_of_mass_destruction:gauntlet_arena"
+  ],
+  "dimension": "minecraft:the_nether",
+  "ingredient": "minecraft:basalt",
+  "attune_text": "O basalto range nas juntas, e a agulha desce rumo à arena enterrada nos Deltas de Basalto.",
+  "book": [
+    "A Arena da Manopla fica enterrada nos Deltas de Basalto, perto da camada 32. Entre nela para despertar a Manopla do Nether.",
+    "Socos explosivos, laser do olho e escudo de energia: ataque o olho quando ele estiver aberto."
+  ],
+  "key": false
+}

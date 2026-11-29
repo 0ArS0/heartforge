@@ -1,0 +1,14 @@
+{
+  "type": "neoorigins:crop_growth_accelerator",
+  "radius": 3,
+  "tick_interval": 100,
+  "growths_per_interval": 1,
+  "name": "Let it Grow",
+  "description": "Plantações perto de você crescem mais rápido.",
+  "badges": [
+    {
+      "sprite": "minecraft:textures/item/wheat.png",
+      "text": "I guess I just have a Green Thumb!"
+    }
+  ]
+}

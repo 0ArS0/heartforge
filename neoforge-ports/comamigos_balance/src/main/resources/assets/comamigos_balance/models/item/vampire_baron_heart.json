@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "comamigos_balance:item/vampire_baron_heart"
+  }
+}

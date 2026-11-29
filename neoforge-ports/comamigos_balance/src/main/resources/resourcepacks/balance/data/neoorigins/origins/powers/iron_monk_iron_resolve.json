@@ -1,0 +1,12 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "name": {
+    "text": "Determinação de Ferro"
+  },
+  "description": {
+    "text": "Você é difícil de tirar da postura: resiste a empurrões."
+  },
+  "attribute": "minecraft:generic.knockback_resistance",
+  "amount": 0.4,
+  "operation": "add_value"
+}

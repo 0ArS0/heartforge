@@ -1,0 +1,9 @@
+{
+  "type": "neoorigins:simple",
+  "name": {
+    "text": "Erupção Instintiva"
+  },
+  "description": {
+    "text": "Só no Ápice. Quando um golpe te deixa com 4 corações ou menos e você ainda está de pé, o Núcleo de Brasa explode sozinho: uma explosão de fogo a até 3 blocos fere as criaturas em 1 coração, joga todas longe e põe fogo nelas. Por 5 s o chão ao seu redor vira lava rasa: quem pisar nele fica lento e queima como na lava. Não impede o golpe que a despertou. Consome 30 do combustível das Glândulas (precisa tê-lo) e só volta a responder depois de 120 s, ou logo que você renasce, se morrer antes disso."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "boss": "sculptor_heart",
+  "entity": "mowziesmobs:sculptor",
+  "tier": 5,
+  "name": "Tongbi, o Escultor (Mowzie's Mobs)",
+  "mode": "structure",
+  "targets": [
+    "mowziesmobs:monastery"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "mowziesmobs:raked_sand",
+  "attune_text": "Os sulcos da areia rastelada se alinham, e a agulha sobe rumo ao mosteiro no cume do pico.",
+  "book": [
+    "O mosteiro fica acima da camada 120, no alto de picos floridos. Mate um Bluff para obter o Bastão de Bluff.",
+    "Dê o bastão ao Escultor e suba o pilar que ele ergue. Vencido o desafio, Tongbi luta de verdade. Se cair, ele aceita outro bastão."
+  ],
+  "key": false
+}

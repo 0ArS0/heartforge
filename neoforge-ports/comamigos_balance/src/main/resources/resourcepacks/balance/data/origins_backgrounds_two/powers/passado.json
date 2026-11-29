@@ -1,0 +1,18 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "minecraft:generic.attack_speed",
+  "amount": 0.1,
+  "operation": "add_multiplied_total",
+  "equipment_condition": {
+    "slot": "mainhand",
+    "tag": "minecraft:swords"
+  },
+  "name": "Passado and Remise",
+  "description": "+10% de velocidade de ataque com espadas.",
+  "badges": [
+    {
+      "sprite": "minecraft:textures/item/iron_sword.png",
+      "text": "En Garde!"
+    }
+  ]
+}

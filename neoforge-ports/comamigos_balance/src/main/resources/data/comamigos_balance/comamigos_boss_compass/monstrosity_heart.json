@@ -1,0 +1,18 @@
+{
+  "boss": "monstrosity_heart",
+  "entity": "cataclysm:netherite_monstrosity",
+  "tier": 4,
+  "name": "Monstruosidade de Netherite (Cataclysm)",
+  "mode": "structure",
+  "targets": [
+    "cataclysm:soul_black_smith"
+  ],
+  "dimension": "minecraft:the_nether",
+  "ingredient": "minecraft:magma_block",
+  "attune_text": "O bloco de magma pulsa como uma fornalha, e a agulha aponta para a Ferraria das Almas.",
+  "book": [
+    "A Ferraria das Almas surge nos desertos, vales e florestas do Nether. A Monstruosidade de Netherite guarda o salão.",
+    "Ela lança bombas de lava, pisa forte e se cura se o combate parar. Não recue para descansar."
+  ],
+  "key": false
+}

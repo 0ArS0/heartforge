@@ -1,0 +1,48 @@
+{
+  "powers": [
+    "comamigos_balance:sig_hag_g",
+    "origins_fantasy:no_phantoms",
+    "origins_fantasy:swamp_hag",
+    "origins_fantasy:ignore_water",
+    "origins_fantasy:sun_weakness",
+    "origins_fantasy:sun_slowness",
+    "origins_fantasy:blood_spell_power_iss",
+    "origins_fantasy:spell_ward",
+    "comamigos_balance:fardo_fantasy_hag",
+    "comamigos_balance:afinidade_fantasy_hag"
+  ],
+  "icon": {
+    "id": "minecraft:brown_mushroom"
+  },
+  "order": 20,
+  "impact": 2,
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "origins_fantasy:evolved_hp"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "origins_fantasy:ascended_hp"
+      ],
+      "remove": [
+        "origins_fantasy:sun_weakness",
+        "origins_fantasy:sun_slowness"
+      ]
+    },
+    {
+      "tier": 3,
+      "add": [
+        "origins_fantasy:apex_hp",
+        "origins_fantasy:hag_wall_climbing"
+      ],
+      "remove": []
+    }
+  ],
+  "name": "origins.origins_fantasy.hag.name",
+  "description": "origins.origins_fantasy.hag.description"
+}

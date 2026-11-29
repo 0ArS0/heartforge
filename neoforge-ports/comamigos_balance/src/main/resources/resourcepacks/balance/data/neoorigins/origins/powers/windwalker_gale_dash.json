@@ -1,0 +1,13 @@
+{
+  "type": "neoorigins:active_dash",
+  "cooldown_icon": "minecraft:breeze_rod",
+  "name": {
+    "text": "Investida da Ventania"
+  },
+  "description": {
+    "text": "Dispara para frente numa rajada de vento; mire para cima para saltar no ar."
+  },
+  "power": 2.0,
+  "cooldown_ticks": 60,
+  "allow_vertical": true
+}

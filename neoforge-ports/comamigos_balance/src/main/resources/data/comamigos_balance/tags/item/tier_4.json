@@ -1,0 +1,525 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "artifacts:chorus_totem",
+      "required": false
+    },
+    {
+      "id": "artifacts:vampiric_glove",
+      "required": false
+    },
+    {
+      "id": "artifacts:warp_drive",
+      "required": false
+    },
+    {
+      "id": "block_factorys_bosses:sandworm_gauntlet",
+      "required": false
+    },
+    {
+      "id": "botania:aura_ring_greater",
+      "required": false
+    },
+    {
+      "id": "botania:balance_cloak",
+      "required": false
+    },
+    {
+      "id": "botania:crystal_bow",
+      "required": false
+    },
+    {
+      "id": "botania:fire_rod",
+      "required": false
+    },
+    {
+      "id": "botania:holy_cloak",
+      "required": false
+    },
+    {
+      "id": "botania:invisibility_cloak",
+      "required": false
+    },
+    {
+      "id": "botania:mana_gun",
+      "required": false
+    },
+    {
+      "id": "botania:mana_ring_greater",
+      "required": false
+    },
+    {
+      "id": "botania:missile_rod",
+      "required": false
+    },
+    {
+      "id": "botania:stormy_sea_rod",
+      "required": false
+    },
+    {
+      "id": "botania:super_cloud_pendant",
+      "required": false
+    },
+    {
+      "id": "botania:super_lava_pendant",
+      "required": false
+    },
+    {
+      "id": "botania:super_travel_belt",
+      "required": false
+    },
+    {
+      "id": "botania:thundering_peaks_rod",
+      "required": false
+    },
+    {
+      "id": "botania:tornado_rod",
+      "required": false
+    },
+    {
+      "id": "botania:unholy_cloak",
+      "required": false
+    },
+    {
+      "id": "cataclysm:belt_of_monstrosity",
+      "required": false
+    },
+    {
+      "id": "cataclysm:berserker_soul_amulet",
+      "required": false
+    },
+    {
+      "id": "cataclysm:blazing_grips",
+      "required": false
+    },
+    {
+      "id": "cataclysm:bloom_stone_pauldrons",
+      "required": false
+    },
+    {
+      "id": "cataclysm:bulwark_of_the_flame",
+      "required": false
+    },
+    {
+      "id": "cataclysm:gauntlet_of_bulwark",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ignitium_boots",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ignitium_chestplate",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ignitium_helmet",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ignitium_leggings",
+      "required": false
+    },
+    {
+      "id": "cataclysm:infernal_forge",
+      "required": false
+    },
+    {
+      "id": "cataclysm:khopesh",
+      "required": false
+    },
+    {
+      "id": "cataclysm:monstrous_helm",
+      "required": false
+    },
+    {
+      "id": "cataclysm:necklace_of_the_desert",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ring_of_grudged",
+      "required": false
+    },
+    {
+      "id": "cataclysm:sandstorm_in_a_bottle",
+      "required": false
+    },
+    {
+      "id": "cataclysm:the_incinerator",
+      "required": false
+    },
+    {
+      "id": "cataclysm:vitality_ankh",
+      "required": false
+    },
+    {
+      "id": "cataclysm:wrath_of_the_desert",
+      "required": false
+    },
+    {
+      "id": "create:netherite_diving_boots",
+      "required": false
+    },
+    {
+      "id": "create:netherite_diving_helmet",
+      "required": false
+    },
+    {
+      "id": "dwarfs_tyranny:dwarf_netherite_armor_boots",
+      "required": false
+    },
+    {
+      "id": "dwarfs_tyranny:dwarf_netherite_armor_chestplate",
+      "required": false
+    },
+    {
+      "id": "dwarfs_tyranny:dwarf_netherite_armor_helmet",
+      "required": false
+    },
+    {
+      "id": "dwarfs_tyranny:dwarf_netherite_armor_leggings",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:netherite_knife",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_netherite_body",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_netherite_head",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_netherite_neck",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_netherite_tail",
+      "required": false
+    },
+    {
+      "id": "iceandfire:gorgon_head",
+      "required": false
+    },
+    {
+      "id": "iceandfire:netherite_hippogryph_armor",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:betrayer_signet",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:blaze_spell_book",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:boreal_blade",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:druidic_spell_book",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:firebrand",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:frosted_helve",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:hellrazor",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ice_spell_book",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:necronomicon_spell_book",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:netherite_mage_boots",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:netherite_mage_chestplate",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:netherite_mage_helmet",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:netherite_mage_leggings",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:netherite_spell_book",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:obsidian_katana",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:pyrium_staff",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:shadowwalker_boots",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:shadowwalker_chestplate",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:shadowwalker_helmet",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:shadowwalker_leggings",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:tarnished_helmet",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:truthseeker",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_axe",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_boots",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_chestplate",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_helmet",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_hoe",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_leggings",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_pickaxe",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_shovel",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_sword",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:geomancer_beads",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:geomancer_belt",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:geomancer_robe",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:geomancer_sandals",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:ice_crystal",
+      "required": false
+    },
+    {
+      "id": "mythsandlegends:infernum_warplate_boots",
+      "required": false
+    },
+    {
+      "id": "mythsandlegends:infernum_warplate_chestplate",
+      "required": false
+    },
+    {
+      "id": "mythsandlegends:infernum_warplate_helmet",
+      "required": false
+    },
+    {
+      "id": "mythsandlegends:infernum_warplate_leggings",
+      "required": false
+    },
+    {
+      "id": "mythsandlegends:molten_fist",
+      "required": false
+    },
+    {
+      "id": "mythsandlegends:noctifer_tenebris",
+      "required": false
+    },
+    {
+      "id": "mythsandlegends:svarogs_ring",
+      "required": false
+    },
+    {
+      "id": "simplyswords:magiblade",
+      "required": false
+    },
+    {
+      "id": "simplyswords:magiscythe",
+      "required": false
+    },
+    {
+      "id": "simplyswords:magispear",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_chakram",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_claymore",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_cutlass",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_glaive",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_greataxe",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_greathammer",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_halberd",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_katana",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_longsword",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_rapier",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_sai",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_scythe",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_spear",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_twinblade",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherite_warglaive",
+      "required": false
+    },
+    {
+      "id": "simplybows:ice_bow/ice_bow",
+      "required": false
+    },
+    {
+      "id": "simplybows:earth_bow/earth_bow",
+      "required": false
+    },
+    {
+      "id": "vampirism:heart_seeker_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:heart_striker_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_axe_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_head_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_chest_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_legs_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_feet_ultimate",
+      "required": false
+    },
+    {
+      "id": "simplyswords:dormant_relic",
+      "required": false
+    },
+    {
+      "id": "simplyswords:decaying_relic",
+      "required": false
+    },
+    {
+      "id": "simplyswords:righteous_relic",
+      "required": false
+    },
+    {
+      "id": "simplyswords:tainted_relic",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:soulbane",
+      "required": false
+    },
+    {
+      "id": "create:netherite_backtank",
+      "required": false
+    },
+    {
+      "id": "quark:flamerang",
+      "required": false
+    },
+    {
+      "id": "oddities:blade_of_the_orchid",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "boss": "leviathan_heart",
+  "entity": "cataclysm:the_leviathan",
+  "tier": 6,
+  "name": "O Leviatã (Cataclysm)",
+  "mode": "structure",
+  "targets": [
+    "cataclysm:sunken_city"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:nautilus_shell",
+  "attune_text": "A concha de náutilo ecoa o fundo do mar, e a agulha aponta para a cúpula da Cidade Afundada.",
+  "book": [
+    "Fabrique o Sacrifício Abissal: blocos de ferro, ouro, diamante, esmeralda e ametista, concha de náutilo, coração do mar, um Athame e coral cristalizado.",
+    "Coloque-o no Altar do Abismo, sob a grande cúpula da Cidade Afundada, nos oceanos profundos. A luta é toda debaixo d'água."
+  ],
+  "key": false
+}

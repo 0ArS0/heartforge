@@ -1,0 +1,12 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "name": {
+    "text": "Postura Pesada"
+  },
+  "description": {
+    "text": "Todo esse treino pesa: você se move um pouco mais devagar."
+  },
+  "attribute": "minecraft:generic.movement_speed",
+  "amount": -0.02,
+  "operation": "add_value"
+}

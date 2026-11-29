@@ -1,0 +1,64 @@
+{
+  "type": "neoorigins:condition_passive",
+  "interval": 20,
+  "condition": {
+    "type": "neoorigins:any_of",
+    "conditions": [
+      {
+        "type": "neoorigins:on_block",
+        "block_condition": {
+          "type": "neoorigins:any_of",
+          "conditions": [
+            {
+              "type": "neoorigins:block",
+              "block": "minecraft:red_mushroom_block"
+            },
+            {
+              "type": "neoorigins:block",
+              "block": "minecraft:brown_mushroom_block"
+            },
+            {
+              "type": "neoorigins:block",
+              "block": "minecraft:mushroom_stem"
+            },
+            {
+              "type": "neoorigins:block",
+              "block": "minecraft:mycelium"
+            }
+          ]
+        }
+      },
+      {
+        "type": "neoorigins:in_block",
+        "block_condition": {
+          "type": "neoorigins:any_of",
+          "conditions": [
+            {
+              "type": "neoorigins:block",
+              "block": "minecraft:red_mushroom_block"
+            },
+            {
+              "type": "neoorigins:block",
+              "block": "minecraft:brown_mushroom_block"
+            },
+            {
+              "type": "neoorigins:block",
+              "block": "minecraft:mushroom_stem"
+            },
+            {
+              "type": "neoorigins:block",
+              "block": "minecraft:mycelium"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "entity_action": {
+    "type": "neoorigins:heal",
+    "amount": 1.0
+  },
+  "description": {
+    "text": "Sobre cogumelos ou micélio, você recupera meio coração por segundo."
+  }
+}

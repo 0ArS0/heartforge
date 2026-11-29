@@ -1,0 +1,137 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:mineshafts",
+      "required": false
+    },
+    {
+      "id": "minecraft:strongholds",
+      "required": false
+    },
+    {
+      "id": "minecraft:buried_treasures",
+      "required": false
+    },
+    {
+      "id": "minecraft:ruined_portals",
+      "required": false
+    },
+    {
+      "id": "minecraft:trial_chambers",
+      "required": false
+    },
+    {
+      "id": "minecraft:ancient_cities",
+      "required": false
+    },
+    {
+      "id": "minecraft:nether_fossils",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:dripstone_arches",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:ironwood_gour_plateau",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:lush_arch",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:red_rock_arches",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:rugged_fossils",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:sharpened_rocks",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:large_cold_lake",
+      "required": false
+    },
+    {
+      "id": "aquamirae:surface",
+      "required": false
+    },
+    {
+      "id": "aquamirae:shipwreck",
+      "required": false
+    },
+    {
+      "id": "terralith:underground",
+      "required": false
+    },
+    {
+      "id": "terralith:underground_dungeon",
+      "required": false
+    },
+    {
+      "id": "mythsandlegends:chronicler_house",
+      "required": false
+    },
+    {
+      "id": "mtr:stronghold",
+      "required": false
+    },
+    {
+      "id": "stellarity:fossils",
+      "required": false
+    },
+    {
+      "id": "stellarity:obsidian_spikes",
+      "required": false
+    },
+    {
+      "id": "bosses_of_mass_destruction:void_blossom",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_cave",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:wrought_chambers",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:catacombs",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ancient_factory",
+      "required": false
+    },
+    {
+      "id": "cataclysm:amethyst_nest",
+      "required": false
+    },
+    {
+      "id": "hopo:mineshafts",
+      "required": false
+    },
+    {
+      "id": "hopo:mineshafts_biomes",
+      "required": false
+    },
+    {
+      "id": "hopo:portal_deepslate",
+      "required": false
+    },
+    {
+      "id": "hopo:portal_lush",
+      "required": false
+    },
+    {
+      "id": "hopo:portal_dripstone",
+      "required": false
+    }
+  ]
+}

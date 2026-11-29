@@ -1,0 +1,18 @@
+{
+  "boss": "wither_heart",
+  "entity": "minecraft:wither",
+  "tier": 4,
+  "name": "Wither",
+  "mode": "summon",
+  "targets": [],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:soul_sand",
+  "attune_text": "A areia das almas geme baixinho, mas a agulha não aponta para lugar algum: o Wither nasce das mãos de quem o constrói.",
+  "book": [
+    "O Wither não tem lar: nasce de quem o invoca. Junte 3 Crânios de Esqueleto Wither, que caem dos esqueletos wither das Fortalezas do Nether.",
+    "Monte um T com 4 blocos de Areia das Almas (ou Terra das Almas) e coloque os 3 crânios em cima. O último crânio desperta a criatura.",
+    "Invoque longe de casa, de preferência no subsolo ou numa arena de obsidiana. Leite cura o definhamento.",
+    "Com metade da vida, ele cria uma armadura que repele flechas: troque para a espada. Ele deixa a Estrela do Nether."
+  ],
+  "key": true
+}

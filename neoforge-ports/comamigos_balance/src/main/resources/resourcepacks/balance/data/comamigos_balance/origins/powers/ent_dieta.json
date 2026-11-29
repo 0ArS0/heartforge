@@ -1,0 +1,32 @@
+{
+  "type": "neoorigins:action_on_event",
+  "event": "food_eaten",
+  "entity_action": {
+    "type": "neoorigins:if_else",
+    "condition": {
+      "type": "neoorigins:and",
+      "conditions": [
+        {
+          "type": "neoorigins:food_item_in_tag",
+          "tag": "#neoorigins:meat_foods"
+        },
+        {
+          "type": "neoorigins:not",
+          "condition": {
+            "type": "neoorigins:food_item_in_tag",
+            "tag": "#comamigos_balance:edible_hearts"
+          }
+        }
+      ]
+    },
+    "if_action": {
+      "type": "neoorigins:cancel_event"
+    }
+  },
+  "name": {
+    "text": "Organismo Vegetal"
+  },
+  "description": {
+    "text": "Seu corpo vive de frutas, verduras, grãos e pratos sem carne. Carne e peixe até descem, mas não te alimentam e reviram o estômago; corações de chefes e da Forja ainda te servem."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "block_factorys_bosses"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "/": {
+      "tag": "c:rods/wooden"
+    },
+    "a": {
+      "item": "block_factorys_bosses:kraken_tooth"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " aa",
+    " /a",
+    "/  ",
+    " $ "
+  ],
+  "result": {
+    "id": "block_factorys_bosses:kraken_trident",
+    "count": 1
+  },
+  "show_notification": false
+}

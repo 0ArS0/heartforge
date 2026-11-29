@@ -1,0 +1,124 @@
+{
+  "type": "neoorigins:multiple",
+  "lua": {
+    "type": "neoorigins:simple",
+    "name": {
+      "text": "Filho da Lua"
+    },
+    "description": {
+      "text": "Sua magia segue a lua: forte na cheia, fraca na minguante e na nova; de dia, na floresta, a mana volta mais rápido."
+    }
+  },
+  "lua_cheia_poder": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "irons_spellbooks:spell_power",
+    "operation": "add_multiplied_total",
+    "amount": 0.1,
+    "condition": {
+      "type": "neoorigins:and",
+      "conditions": [
+        {
+          "type": "neoorigins:daytime",
+          "inverted": true
+        },
+        {
+          "type": "neoorigins:moon_phase",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "lua_cheia_mana": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "irons_spellbooks:mana_regen",
+    "operation": "add_multiplied_total",
+    "amount": 0.15,
+    "condition": {
+      "type": "neoorigins:and",
+      "conditions": [
+        {
+          "type": "neoorigins:daytime",
+          "inverted": true
+        },
+        {
+          "type": "neoorigins:moon_phase",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "lua_minguante": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "irons_spellbooks:spell_power",
+    "operation": "add_multiplied_total",
+    "amount": "-0.10",
+    "condition": {
+      "type": "neoorigins:and",
+      "conditions": [
+        {
+          "type": "neoorigins:daytime",
+          "inverted": true
+        },
+        {
+          "type": "neoorigins:moon_phase",
+          "comparison": "==",
+          "compare_to": 3
+        }
+      ]
+    }
+  },
+  "lua_nova": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "irons_spellbooks:spell_power",
+    "operation": "add_multiplied_total",
+    "amount": "-0.15",
+    "condition": {
+      "type": "neoorigins:and",
+      "conditions": [
+        {
+          "type": "neoorigins:daytime",
+          "inverted": true
+        },
+        {
+          "type": "neoorigins:moon_phase",
+          "comparison": "==",
+          "compare_to": 4
+        }
+      ]
+    }
+  },
+  "floresta": {
+    "type": "neoorigins:simple",
+    "name": {
+      "text": "Abrigo das Folhas"
+    },
+    "description": {
+      "text": "De dia, entre as árvores da floresta, a magia volta a você mais depressa."
+    }
+  },
+  "floresta_mana": {
+    "type": "neoorigins:attribute_modifier",
+    "hidden": true,
+    "attribute": "irons_spellbooks:mana_regen",
+    "operation": "add_multiplied_total",
+    "amount": 0.1,
+    "condition": {
+      "type": "neoorigins:and",
+      "conditions": [
+        {
+          "type": "neoorigins:daytime"
+        },
+        {
+          "type": "neoorigins:biome",
+          "biome_tag": "minecraft:is_forest"
+        }
+      ]
+    }
+  }
+}

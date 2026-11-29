@@ -1,0 +1,27 @@
+{
+  "type": "neoorigins:persistent_effect",
+  "name": {
+    "text": "Fúria de Sangue II"
+  },
+  "description": {
+    "text": "Abaixo de 40% da vida, a fúria se aprofunda: Força II e Velocidade II."
+  },
+  "toggleable": false,
+  "condition": {
+    "type": "neoorigins:relative_health",
+    "comparison": "<=",
+    "compare_to": 0.4
+  },
+  "effects": [
+    {
+      "effect": "minecraft:strength",
+      "amplifier": 1,
+      "show_icon": true
+    },
+    {
+      "effect": "minecraft:speed",
+      "amplifier": 1,
+      "show_icon": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "comamigos_balance:item/boss_compass_00"
+ }
+}

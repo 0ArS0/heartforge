@@ -1,0 +1,23 @@
+{
+  "boss": "lord_pumpkinhead_heart",
+  "entity": [
+    "born_in_chaos_v1:lord_pumpkinhead",
+    "born_in_chaos_v1:lord_pumpkinhead_withouta_horse"
+  ],
+  "tier": 2,
+  "name": "Lorde Cabeça de Abóbora (Born in Chaos)",
+  "mode": "structure",
+  "targets": [
+    "born_in_chaos_v1:infernal_pumpkin"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:jack_o_lantern",
+  "attune_text": "A lanterna de abóbora sorri torto, e a agulha a leva até uma Abóbora Infernal plantada nos campos.",
+  "book": [
+    "O Lorde não vagueia: é despertado. A agulha leva a uma Abóbora Infernal Maligna nos campos, florestas, savanas e pântanos.",
+    "Também se faz uma: abóbora entalhada maligna, Brasa Infernal Fumegante e uma vela. As brasas caem das criaturas-abóbora do Caos.",
+    "Derrame um Elixir Transmutador sobre a abóbora e o Lorde surge montado. Os baús das Caravanas de Palhaços às vezes guardam o elixir.",
+    "Ele luta a cavalo, depois a pé, e por fim a cabeça flutua cuspindo fogo. Leve água e resistência ao fogo."
+  ],
+  "key": false
+}

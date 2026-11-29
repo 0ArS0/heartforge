@@ -1,0 +1,12 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "name": {
+    "text": "Corpo Frágil"
+  },
+  "description": {
+    "text": "Seu corpo é quebradiço: -3 corações de vida máxima."
+  },
+  "attribute": "minecraft:generic.max_health",
+  "amount": -6,
+  "operation": "add_value"
+}

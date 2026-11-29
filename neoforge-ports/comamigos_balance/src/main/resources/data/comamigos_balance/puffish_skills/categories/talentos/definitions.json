@@ -1,0 +1,4156 @@
+{
+  "raiz": {
+    "title": {
+      "text": "Despertar do Coração",
+      "color": "#FFBE50",
+      "bold": true
+    },
+    "description": {
+      "text": "+3% de experiência ganha",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Origem • custa 1 ponto\nO primeiro passo de qualquer caminho.",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "comamigos_balance:tier_heart_2"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_raiz_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_raiz_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_raiz_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_raiz_excluded.png"
+      }
+    },
+    "size": 1.3,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "raiz_0",
+          "attribute": "apothic_attributes:experience_gained",
+          "operation": "addition",
+          "value": 0.03,
+          "schools": [],
+          "title": "Despertar do Coração",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "combate_s1": {
+    "title": {
+      "text": "Punho Firme",
+      "color": "#E6463C",
+      "bold": false
+    },
+    "description": {
+      "text": "+2% de dano corpo a corpo",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Combate • custa 1 ponto\nO efeito depende da afinidade da sua classe com Combate (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:stone_sword"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_combate_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_combate_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_combate_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_combate_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_s1_0",
+          "attribute": "minecraft:generic.attack_damage",
+          "operation": "multiply_base",
+          "value": 0.02,
+          "schools": [
+            "combate"
+          ],
+          "title": "Punho Firme",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "combate_s2": {
+    "title": {
+      "text": "Braço Forte",
+      "color": "#E6463C",
+      "bold": false
+    },
+    "description": {
+      "text": "+2% de dano corpo a corpo",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Combate • custa 1 ponto\nO efeito depende da afinidade da sua classe com Combate (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_combate_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_combate_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_combate_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_combate_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_s2_0",
+          "attribute": "minecraft:generic.attack_damage",
+          "operation": "multiply_base",
+          "value": 0.02,
+          "schools": [
+            "combate"
+          ],
+          "title": "Braço Forte",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "combate_s3": {
+    "title": {
+      "text": "Ritmo de Batalha",
+      "color": "#E6463C",
+      "bold": false
+    },
+    "description": {
+      "text": "+3% de velocidade de ataque",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Combate • custa 1 ponto\nO efeito depende da afinidade da sua classe com Combate (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_sword"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_combate_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_combate_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_combate_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_combate_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_s3_0",
+          "attribute": "minecraft:generic.attack_speed",
+          "operation": "multiply_base",
+          "value": 0.03,
+          "schools": [
+            "combate"
+          ],
+          "title": "Ritmo de Batalha",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "combate_h": {
+    "title": {
+      "text": "Guerreiro",
+      "color": "#E6463C",
+      "bold": true
+    },
+    "description": {
+      "text": "+3% de dano corpo a corpo\n+1 de perfuração de armadura",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Combate • custa 2 pontos\nO efeito depende da afinidade da sua classe com Combate (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_axe"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_combate_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_combate_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_combate_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_combate_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_h_0",
+          "attribute": "minecraft:generic.attack_damage",
+          "operation": "multiply_base",
+          "value": 0.03,
+          "schools": [
+            "combate"
+          ],
+          "title": "Guerreiro",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_h_1",
+          "attribute": "apothic_attributes:armor_pierce",
+          "operation": "addition",
+          "value": 1,
+          "schools": [
+            "combate"
+          ],
+          "title": "Guerreiro",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "combate_a1": {
+    "title": {
+      "text": "Sangue Quente",
+      "color": "#E6463C",
+      "bold": false
+    },
+    "description": {
+      "text": "+3% de velocidade de ataque",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Combate • custa 1 ponto\nJuramento: escolher Fúria fecha o caminho de Esmagador neste ramo.\nO efeito depende da afinidade da sua classe com Combate (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_combate_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_combate_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_combate_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_combate_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_a1_0",
+          "attribute": "minecraft:generic.attack_speed",
+          "operation": "multiply_base",
+          "value": 0.03,
+          "schools": [
+            "combate"
+          ],
+          "title": "Sangue Quente",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "combate_a2": {
+    "title": {
+      "text": "Ímpeto",
+      "color": "#E6463C",
+      "bold": false
+    },
+    "description": {
+      "text": "+3% de dano corpo a corpo",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Combate • custa 1 ponto\nO efeito depende da afinidade da sua classe com Combate (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:rabbit_foot"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_combate_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_combate_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_combate_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_combate_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_a2_0",
+          "attribute": "minecraft:generic.attack_damage",
+          "operation": "multiply_base",
+          "value": 0.03,
+          "schools": [
+            "combate"
+          ],
+          "title": "Ímpeto",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "combate_na": {
+    "title": {
+      "text": "Fúria Rubra",
+      "color": "#E6463C",
+      "bold": true
+    },
+    "description": {
+      "text": "+5% de dano corpo a corpo\n+4% de velocidade de ataque",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Combate • custa 2 pontos\nExige 10 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Combate (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:crimson_fungus"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_combate_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_combate_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_combate_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_combate_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_na_0",
+          "attribute": "minecraft:generic.attack_damage",
+          "operation": "multiply_base",
+          "value": 0.05,
+          "schools": [
+            "combate"
+          ],
+          "title": "Fúria Rubra",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_na_1",
+          "attribute": "minecraft:generic.attack_speed",
+          "operation": "multiply_base",
+          "value": 0.04,
+          "schools": [
+            "combate"
+          ],
+          "title": "Fúria Rubra",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 10
+  },
+  "combate_b1": {
+    "title": {
+      "text": "Peso do Golpe",
+      "color": "#E6463C",
+      "bold": false
+    },
+    "description": {
+      "text": "+2 de perfuração de armadura",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Combate • custa 1 ponto\nJuramento: escolher Esmagador fecha o caminho de Fúria neste ramo.\nO efeito depende da afinidade da sua classe com Combate (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:anvil"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_combate_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_combate_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_combate_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_combate_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_b1_0",
+          "attribute": "apothic_attributes:armor_pierce",
+          "operation": "addition",
+          "value": 2,
+          "schools": [
+            "combate"
+          ],
+          "title": "Peso do Golpe",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "combate_b2": {
+    "title": {
+      "text": "Arco Largo",
+      "color": "#E6463C",
+      "bold": false
+    },
+    "description": {
+      "text": "+15% de dano do golpe em área",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Combate • custa 1 ponto\nO efeito depende da afinidade da sua classe com Combate (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_sword"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_combate_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_combate_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_combate_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_combate_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_b2_0",
+          "attribute": "minecraft:player.sweeping_damage_ratio",
+          "operation": "addition",
+          "value": 0.15,
+          "schools": [
+            "combate"
+          ],
+          "title": "Arco Largo",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "combate_nb": {
+    "title": {
+      "text": "Esmagador",
+      "color": "#E6463C",
+      "bold": true
+    },
+    "description": {
+      "text": "+3 de perfuração de armadura\n+20% de dano do golpe em área\n+3% de dano corpo a corpo",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Combate • custa 2 pontos\nExige 10 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Combate (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:mace"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_combate_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_combate_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_combate_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_combate_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_nb_0",
+          "attribute": "apothic_attributes:armor_pierce",
+          "operation": "addition",
+          "value": 3,
+          "schools": [
+            "combate"
+          ],
+          "title": "Esmagador",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_nb_1",
+          "attribute": "minecraft:player.sweeping_damage_ratio",
+          "operation": "addition",
+          "value": 0.2,
+          "schools": [
+            "combate"
+          ],
+          "title": "Esmagador",
+          "notify": false
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_nb_2",
+          "attribute": "minecraft:generic.attack_damage",
+          "operation": "multiply_base",
+          "value": 0.03,
+          "schools": [
+            "combate"
+          ],
+          "title": "Esmagador",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 10
+  },
+  "combate_k": {
+    "title": {
+      "text": "Mestre de Armas",
+      "color": "#E6463C",
+      "bold": true
+    },
+    "description": {
+      "text": "+6% de dano corpo a corpo\n+4% de velocidade de ataque\n+3% de chance de crítico",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Combate • custa 3 pontos\nExige 22 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Combate (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_sword"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/keystone_combate_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/keystone_combate_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/keystone_combate_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/keystone_combate_excluded.png"
+      }
+    },
+    "size": 1.5,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_k_0",
+          "attribute": "minecraft:generic.attack_damage",
+          "operation": "multiply_base",
+          "value": 0.06,
+          "schools": [
+            "combate"
+          ],
+          "title": "Mestre de Armas",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_k_1",
+          "attribute": "minecraft:generic.attack_speed",
+          "operation": "multiply_base",
+          "value": 0.04,
+          "schools": [
+            "combate"
+          ],
+          "title": "Mestre de Armas",
+          "notify": false
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "combate_k_2",
+          "attribute": "apothic_attributes:crit_chance",
+          "operation": "addition",
+          "value": 0.03,
+          "schools": [
+            "combate"
+          ],
+          "title": "Mestre de Armas",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 22
+  },
+  "sombra_s1": {
+    "title": {
+      "text": "Passos Leves",
+      "color": "#965ADC",
+      "bold": false
+    },
+    "description": {
+      "text": "+2% de velocidade de movimento",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Sombra • custa 1 ponto\nO efeito depende da afinidade da sua classe com Sombra (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_boots"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_sombra_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_sombra_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_sombra_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_sombra_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_s1_0",
+          "attribute": "minecraft:generic.movement_speed",
+          "operation": "multiply_base",
+          "value": 0.02,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Passos Leves",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "sombra_s2": {
+    "title": {
+      "text": "Olho Frio",
+      "color": "#965ADC",
+      "bold": false
+    },
+    "description": {
+      "text": "+2% de chance de crítico",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Sombra • custa 1 ponto\nO efeito depende da afinidade da sua classe com Sombra (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spyglass"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_sombra_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_sombra_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_sombra_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_sombra_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_s2_0",
+          "attribute": "apothic_attributes:crit_chance",
+          "operation": "addition",
+          "value": 0.02,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Olho Frio",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "sombra_s3": {
+    "title": {
+      "text": "Esquiva",
+      "color": "#965ADC",
+      "bold": false
+    },
+    "description": {
+      "text": "+1% de chance de esquiva",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Sombra • custa 1 ponto\nO efeito depende da afinidade da sua classe com Sombra (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:phantom_membrane"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_sombra_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_sombra_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_sombra_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_sombra_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_s3_0",
+          "attribute": "apothic_attributes:dodge_chance",
+          "operation": "addition",
+          "value": 0.01,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Esquiva",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "sombra_h": {
+    "title": {
+      "text": "Lâmina Oculta",
+      "color": "#965ADC",
+      "bold": true
+    },
+    "description": {
+      "text": "+2% de chance de crítico\n+8% de dano crítico",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Sombra • custa 2 pontos\nO efeito depende da afinidade da sua classe com Sombra (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_sword"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_sombra_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_sombra_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_sombra_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_sombra_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_h_0",
+          "attribute": "apothic_attributes:crit_chance",
+          "operation": "addition",
+          "value": 0.02,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Lâmina Oculta",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_h_1",
+          "attribute": "apothic_attributes:crit_damage",
+          "operation": "addition",
+          "value": 0.08,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Lâmina Oculta",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "sombra_a1": {
+    "title": {
+      "text": "Ponto Fraco",
+      "color": "#965ADC",
+      "bold": false
+    },
+    "description": {
+      "text": "+8% de dano crítico",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Sombra • custa 1 ponto\nJuramento: escolher Assassino fecha o caminho de Sanguessuga neste ramo.\nO efeito depende da afinidade da sua classe com Sombra (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:arrow"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_sombra_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_sombra_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_sombra_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_sombra_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_a1_0",
+          "attribute": "apothic_attributes:crit_damage",
+          "operation": "addition",
+          "value": 0.08,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Ponto Fraco",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "sombra_a2": {
+    "title": {
+      "text": "Golpe Preciso",
+      "color": "#965ADC",
+      "bold": false
+    },
+    "description": {
+      "text": "+2% de chance de crítico",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Sombra • custa 1 ponto\nO efeito depende da afinidade da sua classe com Sombra (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:flint"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_sombra_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_sombra_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_sombra_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_sombra_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_a2_0",
+          "attribute": "apothic_attributes:crit_chance",
+          "operation": "addition",
+          "value": 0.02,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Golpe Preciso",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "sombra_na": {
+    "title": {
+      "text": "Assassino",
+      "color": "#965ADC",
+      "bold": true
+    },
+    "description": {
+      "text": "+3% de chance de crítico\n+15% de dano crítico",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Sombra • custa 2 pontos\nExige 10 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Sombra (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:wither_skeleton_skull"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_sombra_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_sombra_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_sombra_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_sombra_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_na_0",
+          "attribute": "apothic_attributes:crit_chance",
+          "operation": "addition",
+          "value": 0.03,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Assassino",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_na_1",
+          "attribute": "apothic_attributes:crit_damage",
+          "operation": "addition",
+          "value": 0.15,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Assassino",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 10
+  },
+  "sombra_b1": {
+    "title": {
+      "text": "Lâmina Sedenta",
+      "color": "#965ADC",
+      "bold": false
+    },
+    "description": {
+      "text": "+1% de roubo de vida",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Sombra • custa 1 ponto\nJuramento: escolher Sanguessuga fecha o caminho de Assassino neste ramo.\nO efeito depende da afinidade da sua classe com Sombra (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_sombra_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_sombra_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_sombra_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_sombra_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_b1_0",
+          "attribute": "apothic_attributes:life_steal",
+          "operation": "addition",
+          "value": 0.01,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Lâmina Sedenta",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "sombra_b2": {
+    "title": {
+      "text": "Sangria",
+      "color": "#965ADC",
+      "bold": false
+    },
+    "description": {
+      "text": "+1% de roubo de vida",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Sombra • custa 1 ponto\nO efeito depende da afinidade da sua classe com Sombra (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:nether_wart"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_sombra_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_sombra_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_sombra_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_sombra_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_b2_0",
+          "attribute": "apothic_attributes:life_steal",
+          "operation": "addition",
+          "value": 0.01,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Sangria",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "sombra_nb": {
+    "title": {
+      "text": "Sede de Sangue",
+      "color": "#965ADC",
+      "bold": true
+    },
+    "description": {
+      "text": "+2% de roubo de vida\n+5% de cura recebida",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Sombra • custa 2 pontos\nExige 10 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Sombra (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:fermented_spider_eye"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_sombra_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_sombra_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_sombra_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_sombra_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_nb_0",
+          "attribute": "apothic_attributes:life_steal",
+          "operation": "addition",
+          "value": 0.02,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Sede de Sangue",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_nb_1",
+          "attribute": "apothic_attributes:healing_received",
+          "operation": "addition",
+          "value": 0.05,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Sede de Sangue",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 10
+  },
+  "sombra_k": {
+    "title": {
+      "text": "Sombra Viva",
+      "color": "#965ADC",
+      "bold": true
+    },
+    "description": {
+      "text": "+4% de chance de esquiva\n+3% de chance de crítico\n+3% de velocidade de movimento",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Sombra • custa 3 pontos\nExige 22 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Sombra (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/keystone_sombra_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/keystone_sombra_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/keystone_sombra_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/keystone_sombra_excluded.png"
+      }
+    },
+    "size": 1.5,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_k_0",
+          "attribute": "apothic_attributes:dodge_chance",
+          "operation": "addition",
+          "value": 0.04,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Sombra Viva",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_k_1",
+          "attribute": "apothic_attributes:crit_chance",
+          "operation": "addition",
+          "value": 0.03,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Sombra Viva",
+          "notify": false
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "sombra_k_2",
+          "attribute": "minecraft:generic.movement_speed",
+          "operation": "multiply_base",
+          "value": 0.03,
+          "schools": [
+            "sombra"
+          ],
+          "title": "Sombra Viva",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 22
+  },
+  "precisao_s1": {
+    "title": {
+      "text": "Mira",
+      "color": "#F0A032",
+      "bold": false
+    },
+    "description": {
+      "text": "+4% de dano de flecha",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Precisão • custa 1 ponto\nO efeito depende da afinidade da sua classe com Precisão (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:arrow"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_precisao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_precisao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_precisao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_precisao_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_s1_0",
+          "attribute": "apothic_attributes:arrow_damage",
+          "operation": "addition",
+          "value": 0.04,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Mira",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "precisao_s2": {
+    "title": {
+      "text": "Puxada Firme",
+      "color": "#F0A032",
+      "bold": false
+    },
+    "description": {
+      "text": "+5% de velocidade ao puxar o arco",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Precisão • custa 1 ponto\nO efeito depende da afinidade da sua classe com Precisão (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:string"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_precisao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_precisao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_precisao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_precisao_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_s2_0",
+          "attribute": "apothic_attributes:draw_speed",
+          "operation": "addition",
+          "value": 0.05,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Puxada Firme",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "precisao_s3": {
+    "title": {
+      "text": "Flecha Veloz",
+      "color": "#F0A032",
+      "bold": false
+    },
+    "description": {
+      "text": "+5% de velocidade da flecha",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Precisão • custa 1 ponto\nO efeito depende da afinidade da sua classe com Precisão (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_precisao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_precisao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_precisao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_precisao_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_s3_0",
+          "attribute": "apothic_attributes:arrow_velocity",
+          "operation": "addition",
+          "value": 0.05,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Flecha Veloz",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "precisao_h": {
+    "title": {
+      "text": "Atirador",
+      "color": "#F0A032",
+      "bold": true
+    },
+    "description": {
+      "text": "+5% de dano de flecha\n+5% de velocidade ao puxar o arco",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Precisão • custa 2 pontos\nO efeito depende da afinidade da sua classe com Precisão (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bow"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_precisao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_precisao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_precisao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_precisao_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_h_0",
+          "attribute": "apothic_attributes:arrow_damage",
+          "operation": "addition",
+          "value": 0.05,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Atirador",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_h_1",
+          "attribute": "apothic_attributes:draw_speed",
+          "operation": "addition",
+          "value": 0.05,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Atirador",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "precisao_a1": {
+    "title": {
+      "text": "Respiração Contida",
+      "color": "#F0A032",
+      "bold": false
+    },
+    "description": {
+      "text": "+4% de dano de flecha",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Precisão • custa 1 ponto\nJuramento: escolher Franco-atirador fecha o caminho de Saraivada neste ramo.\nO efeito depende da afinidade da sua classe com Precisão (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spectral_arrow"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_precisao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_precisao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_precisao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_precisao_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_a1_0",
+          "attribute": "apothic_attributes:arrow_damage",
+          "operation": "addition",
+          "value": 0.04,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Respiração Contida",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "precisao_a2": {
+    "title": {
+      "text": "Ponta de Aço",
+      "color": "#F0A032",
+      "bold": false
+    },
+    "description": {
+      "text": "+4% de dano de flecha",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Precisão • custa 1 ponto\nO efeito depende da afinidade da sua classe com Precisão (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_nugget"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_precisao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_precisao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_precisao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_precisao_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_a2_0",
+          "attribute": "apothic_attributes:arrow_damage",
+          "operation": "addition",
+          "value": 0.04,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Ponta de Aço",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "precisao_na": {
+    "title": {
+      "text": "Olho de Águia",
+      "color": "#F0A032",
+      "bold": true
+    },
+    "description": {
+      "text": "+8% de dano de flecha\n+10% de velocidade da flecha",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Precisão • custa 2 pontos\nExige 10 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Precisão (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_pearl"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_precisao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_precisao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_precisao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_precisao_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_na_0",
+          "attribute": "apothic_attributes:arrow_damage",
+          "operation": "addition",
+          "value": 0.08,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Olho de Águia",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_na_1",
+          "attribute": "apothic_attributes:arrow_velocity",
+          "operation": "addition",
+          "value": 0.1,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Olho de Águia",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 10
+  },
+  "precisao_b1": {
+    "title": {
+      "text": "Dedos Ligeiros",
+      "color": "#F0A032",
+      "bold": false
+    },
+    "description": {
+      "text": "+6% de velocidade ao puxar o arco",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Precisão • custa 1 ponto\nJuramento: escolher Saraivada fecha o caminho de Franco-atirador neste ramo.\nO efeito depende da afinidade da sua classe com Precisão (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:tripwire_hook"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_precisao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_precisao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_precisao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_precisao_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_b1_0",
+          "attribute": "apothic_attributes:draw_speed",
+          "operation": "addition",
+          "value": 0.06,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Dedos Ligeiros",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "precisao_b2": {
+    "title": {
+      "text": "Aljava Cheia",
+      "color": "#F0A032",
+      "bold": false
+    },
+    "description": {
+      "text": "+6% de velocidade ao puxar o arco",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Precisão • custa 1 ponto\nO efeito depende da afinidade da sua classe com Precisão (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bundle"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_precisao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_precisao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_precisao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_precisao_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_b2_0",
+          "attribute": "apothic_attributes:draw_speed",
+          "operation": "addition",
+          "value": 0.06,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Aljava Cheia",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "precisao_nb": {
+    "title": {
+      "text": "Saraivada",
+      "color": "#F0A032",
+      "bold": true
+    },
+    "description": {
+      "text": "+10% de velocidade ao puxar o arco\n+3% de velocidade de movimento",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Precisão • custa 2 pontos\nExige 10 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Precisão (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:crossbow"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_precisao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_precisao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_precisao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_precisao_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_nb_0",
+          "attribute": "apothic_attributes:draw_speed",
+          "operation": "addition",
+          "value": 0.1,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Saraivada",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_nb_1",
+          "attribute": "minecraft:generic.movement_speed",
+          "operation": "multiply_base",
+          "value": 0.03,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Saraivada",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 10
+  },
+  "precisao_k": {
+    "title": {
+      "text": "Mestre Arqueiro",
+      "color": "#F0A032",
+      "bold": true
+    },
+    "description": {
+      "text": "+8% de dano de flecha\n+8% de velocidade ao puxar o arco\n+3% de chance de crítico",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Precisão • custa 3 pontos\nExige 22 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Precisão (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:tipped_arrow"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/keystone_precisao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/keystone_precisao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/keystone_precisao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/keystone_precisao_excluded.png"
+      }
+    },
+    "size": 1.5,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_k_0",
+          "attribute": "apothic_attributes:arrow_damage",
+          "operation": "addition",
+          "value": 0.08,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Mestre Arqueiro",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_k_1",
+          "attribute": "apothic_attributes:draw_speed",
+          "operation": "addition",
+          "value": 0.08,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Mestre Arqueiro",
+          "notify": false
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "precisao_k_2",
+          "attribute": "apothic_attributes:crit_chance",
+          "operation": "addition",
+          "value": 0.03,
+          "schools": [
+            "precisao"
+          ],
+          "title": "Mestre Arqueiro",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 22
+  },
+  "exploracao_s1": {
+    "title": {
+      "text": "Mão Calejada",
+      "color": "#5AC85A",
+      "bold": false
+    },
+    "description": {
+      "text": "+5% de velocidade de mineração",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Exploração • custa 1 ponto\nO efeito depende da afinidade da sua classe com Exploração (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:stone_pickaxe"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_exploracao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_exploracao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_exploracao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_exploracao_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_s1_0",
+          "attribute": "minecraft:player.block_break_speed",
+          "operation": "multiply_base",
+          "value": 0.05,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Mão Calejada",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "exploracao_s2": {
+    "title": {
+      "text": "Passo Largo",
+      "color": "#5AC85A",
+      "bold": false
+    },
+    "description": {
+      "text": "+2% de velocidade de movimento",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Exploração • custa 1 ponto\nO efeito depende da afinidade da sua classe com Exploração (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_boots"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_exploracao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_exploracao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_exploracao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_exploracao_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_s2_0",
+          "attribute": "minecraft:generic.movement_speed",
+          "operation": "multiply_base",
+          "value": 0.02,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Passo Largo",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "exploracao_s3": {
+    "title": {
+      "text": "Trevo no Bolso",
+      "color": "#5AC85A",
+      "bold": false
+    },
+    "description": {
+      "text": "+0.5 de sorte",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Exploração • custa 1 ponto\nO efeito depende da afinidade da sua classe com Exploração (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:emerald"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_exploracao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_exploracao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_exploracao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_exploracao_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_s3_0",
+          "attribute": "minecraft:generic.luck",
+          "operation": "addition",
+          "value": 0.5,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Trevo no Bolso",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "exploracao_h": {
+    "title": {
+      "text": "Andarilho",
+      "color": "#5AC85A",
+      "bold": true
+    },
+    "description": {
+      "text": "+5% de velocidade de mineração\n+2% de velocidade de movimento",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Exploração • custa 2 pontos\nO efeito depende da afinidade da sua classe com Exploração (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:compass"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_exploracao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_exploracao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_exploracao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_exploracao_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_h_0",
+          "attribute": "minecraft:player.block_break_speed",
+          "operation": "multiply_base",
+          "value": 0.05,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Andarilho",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_h_1",
+          "attribute": "minecraft:generic.movement_speed",
+          "operation": "multiply_base",
+          "value": 0.02,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Andarilho",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "exploracao_a1": {
+    "title": {
+      "text": "Picareta Afiada",
+      "color": "#5AC85A",
+      "bold": false
+    },
+    "description": {
+      "text": "+6% de velocidade de mineração",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Exploração • custa 1 ponto\nJuramento: escolher Garimpeiro fecha o caminho de Viajante neste ramo.\nO efeito depende da afinidade da sua classe com Exploração (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_pickaxe"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_exploracao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_exploracao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_exploracao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_exploracao_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_a1_0",
+          "attribute": "minecraft:player.block_break_speed",
+          "operation": "multiply_base",
+          "value": 0.06,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Picareta Afiada",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "exploracao_a2": {
+    "title": {
+      "text": "Aprendiz Atento",
+      "color": "#5AC85A",
+      "bold": false
+    },
+    "description": {
+      "text": "+5% de experiência ganha",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Exploração • custa 1 ponto\nO efeito depende da afinidade da sua classe com Exploração (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_exploracao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_exploracao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_exploracao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_exploracao_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_a2_0",
+          "attribute": "apothic_attributes:experience_gained",
+          "operation": "addition",
+          "value": 0.05,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Aprendiz Atento",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "exploracao_na": {
+    "title": {
+      "text": "Faro de Tesouro",
+      "color": "#5AC85A",
+      "bold": true
+    },
+    "description": {
+      "text": "+1 de sorte\n+10% de experiência ganha\n+5% de velocidade de mineração",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Exploração • custa 2 pontos\nExige 10 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Exploração (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_exploracao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_exploracao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_exploracao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_exploracao_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_na_0",
+          "attribute": "minecraft:generic.luck",
+          "operation": "addition",
+          "value": 1,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Faro de Tesouro",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_na_1",
+          "attribute": "apothic_attributes:experience_gained",
+          "operation": "addition",
+          "value": 0.1,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Faro de Tesouro",
+          "notify": false
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_na_2",
+          "attribute": "minecraft:player.block_break_speed",
+          "operation": "multiply_base",
+          "value": 0.05,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Faro de Tesouro",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 10
+  },
+  "exploracao_b1": {
+    "title": {
+      "text": "Pouso Leve",
+      "color": "#5AC85A",
+      "bold": false
+    },
+    "description": {
+      "text": "+2 blocos de queda sem dano",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Exploração • custa 1 ponto\nJuramento: escolher Viajante fecha o caminho de Garimpeiro neste ramo.\nO efeito depende da afinidade da sua classe com Exploração (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_exploracao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_exploracao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_exploracao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_exploracao_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_b1_0",
+          "attribute": "minecraft:generic.safe_fall_distance",
+          "operation": "addition",
+          "value": 2,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Pouso Leve",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "exploracao_b2": {
+    "title": {
+      "text": "Braço Longo",
+      "color": "#5AC85A",
+      "bold": false
+    },
+    "description": {
+      "text": "+0.5 bloco de alcance para construir",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Exploração • custa 1 ponto\nO efeito depende da afinidade da sua classe com Exploração (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:scaffolding"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_exploracao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_exploracao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_exploracao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_exploracao_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_b2_0",
+          "attribute": "minecraft:player.block_interaction_range",
+          "operation": "addition",
+          "value": 0.5,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Braço Longo",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "exploracao_nb": {
+    "title": {
+      "text": "Pés Leves",
+      "color": "#5AC85A",
+      "bold": true
+    },
+    "description": {
+      "text": "+4% de velocidade de movimento\n+3 blocos de queda sem dano\n+2 de fôlego debaixo d'água",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Exploração • custa 2 pontos\nExige 10 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Exploração (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_boots"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_exploracao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_exploracao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_exploracao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_exploracao_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_nb_0",
+          "attribute": "minecraft:generic.movement_speed",
+          "operation": "multiply_base",
+          "value": 0.04,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Pés Leves",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_nb_1",
+          "attribute": "minecraft:generic.safe_fall_distance",
+          "operation": "addition",
+          "value": 3,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Pés Leves",
+          "notify": false
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_nb_2",
+          "attribute": "minecraft:generic.oxygen_bonus",
+          "operation": "addition",
+          "value": 2,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Pés Leves",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 10
+  },
+  "exploracao_k": {
+    "title": {
+      "text": "Mestre Explorador",
+      "color": "#5AC85A",
+      "bold": true
+    },
+    "description": {
+      "text": "+10% de velocidade de mineração\n+3% de velocidade de movimento\n+1 de sorte\nSobe blocos inteiros andando",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Exploração • custa 3 pontos\nExige 22 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Exploração (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_pickaxe"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/keystone_exploracao_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/keystone_exploracao_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/keystone_exploracao_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/keystone_exploracao_excluded.png"
+      }
+    },
+    "size": 1.5,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_k_0",
+          "attribute": "minecraft:player.block_break_speed",
+          "operation": "multiply_base",
+          "value": 0.1,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Mestre Explorador",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_k_1",
+          "attribute": "minecraft:generic.movement_speed",
+          "operation": "multiply_base",
+          "value": 0.03,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Mestre Explorador",
+          "notify": false
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_k_2",
+          "attribute": "minecraft:generic.luck",
+          "operation": "addition",
+          "value": 1,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Mestre Explorador",
+          "notify": false
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "exploracao_k_3",
+          "attribute": "minecraft:generic.step_height",
+          "operation": "addition",
+          "value": 0.5,
+          "schools": [
+            "exploracao"
+          ],
+          "title": "Mestre Explorador",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 22
+  },
+  "arcano_s1": {
+    "title": {
+      "text": "Centelha",
+      "color": "#508CFF",
+      "bold": false
+    },
+    "description": {
+      "text": "+15 de mana máxima",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Arcano • custa 1 ponto\nO efeito depende da afinidade da sua classe com Arcano (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lapis_lazuli"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_arcano_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_arcano_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_arcano_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_arcano_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_s1_0",
+          "attribute": "irons_spellbooks:max_mana",
+          "operation": "addition",
+          "value": 15,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Centelha",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "arcano_s2": {
+    "title": {
+      "text": "Foco",
+      "color": "#508CFF",
+      "bold": false
+    },
+    "description": {
+      "text": "+2% de poder mágico",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Arcano • custa 1 ponto\nO efeito depende da afinidade da sua classe com Arcano (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_arcano_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_arcano_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_arcano_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_arcano_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_s2_0",
+          "attribute": "irons_spellbooks:spell_power",
+          "operation": "addition",
+          "value": 0.02,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Foco",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "arcano_s3": {
+    "title": {
+      "text": "Fluxo",
+      "color": "#508CFF",
+      "bold": false
+    },
+    "description": {
+      "text": "+5% de regeneração de mana",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Arcano • custa 1 ponto\nO efeito depende da afinidade da sua classe com Arcano (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:prismarine_crystals"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_arcano_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_arcano_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_arcano_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_arcano_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_s3_0",
+          "attribute": "irons_spellbooks:mana_regen",
+          "operation": "addition",
+          "value": 0.05,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Fluxo",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "arcano_h": {
+    "title": {
+      "text": "Erudito",
+      "color": "#508CFF",
+      "bold": true
+    },
+    "description": {
+      "text": "+25 de mana máxima\n+3% de poder mágico",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Arcano • custa 2 pontos\nO efeito depende da afinidade da sua classe com Arcano (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:book"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_arcano_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_arcano_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_arcano_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_arcano_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_h_0",
+          "attribute": "irons_spellbooks:max_mana",
+          "operation": "addition",
+          "value": 25,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Erudito",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_h_1",
+          "attribute": "irons_spellbooks:spell_power",
+          "operation": "addition",
+          "value": 0.03,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Erudito",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "arcano_a1": {
+    "title": {
+      "text": "Palavra de Poder",
+      "color": "#508CFF",
+      "bold": false
+    },
+    "description": {
+      "text": "+3% de poder mágico",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Arcano • custa 1 ponto\nJuramento: escolher Arquimago fecha o caminho de Maré Arcana neste ramo.\nO efeito depende da afinidade da sua classe com Arcano (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glowstone_dust"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_arcano_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_arcano_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_arcano_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_arcano_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_a1_0",
+          "attribute": "irons_spellbooks:spell_power",
+          "operation": "addition",
+          "value": 0.03,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Palavra de Poder",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "arcano_a2": {
+    "title": {
+      "text": "Língua Rápida",
+      "color": "#508CFF",
+      "bold": false
+    },
+    "description": {
+      "text": "+3% de conjuração mais rápida",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Arcano • custa 1 ponto\nO efeito depende da afinidade da sua classe com Arcano (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_arcano_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_arcano_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_arcano_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_arcano_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_a2_0",
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "operation": "addition",
+          "value": 0.03,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Língua Rápida",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "arcano_na": {
+    "title": {
+      "text": "Arquimago",
+      "color": "#508CFF",
+      "bold": true
+    },
+    "description": {
+      "text": "+6% de poder mágico\n+4% de conjuração mais rápida",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Arcano • custa 2 pontos\nExige 10 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Arcano (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:enchanted_book"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_arcano_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_arcano_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_arcano_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_arcano_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_na_0",
+          "attribute": "irons_spellbooks:spell_power",
+          "operation": "addition",
+          "value": 0.06,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Arquimago",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_na_1",
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "operation": "addition",
+          "value": 0.04,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Arquimago",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 10
+  },
+  "arcano_b1": {
+    "title": {
+      "text": "Mente Ágil",
+      "color": "#508CFF",
+      "bold": false
+    },
+    "description": {
+      "text": "+3% de redução de recarga das magias",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Arcano • custa 1 ponto\nJuramento: escolher Maré Arcana fecha o caminho de Arquimago neste ramo.\nO efeito depende da afinidade da sua classe com Arcano (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_arcano_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_arcano_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_arcano_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_arcano_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_b1_0",
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "operation": "addition",
+          "value": 0.03,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Mente Ágil",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "arcano_b2": {
+    "title": {
+      "text": "Poço Profundo",
+      "color": "#508CFF",
+      "bold": false
+    },
+    "description": {
+      "text": "+8% de regeneração de mana",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Arcano • custa 1 ponto\nO efeito depende da afinidade da sua classe com Arcano (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:heart_of_the_sea"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_arcano_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_arcano_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_arcano_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_arcano_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_b2_0",
+          "attribute": "irons_spellbooks:mana_regen",
+          "operation": "addition",
+          "value": 0.08,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Poço Profundo",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "arcano_nb": {
+    "title": {
+      "text": "Maré Arcana",
+      "color": "#508CFF",
+      "bold": true
+    },
+    "description": {
+      "text": "+5% de redução de recarga das magias\n+10% de regeneração de mana\n+25 de mana máxima",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Arcano • custa 2 pontos\nExige 10 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Arcano (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:conduit"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_arcano_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_arcano_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_arcano_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_arcano_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_nb_0",
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "operation": "addition",
+          "value": 0.05,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Maré Arcana",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_nb_1",
+          "attribute": "irons_spellbooks:mana_regen",
+          "operation": "addition",
+          "value": 0.1,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Maré Arcana",
+          "notify": false
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_nb_2",
+          "attribute": "irons_spellbooks:max_mana",
+          "operation": "addition",
+          "value": 25,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Maré Arcana",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 10
+  },
+  "arcano_k": {
+    "title": {
+      "text": "Coração Arcano",
+      "color": "#508CFF",
+      "bold": true
+    },
+    "description": {
+      "text": "+6% de poder mágico\n+50 de mana máxima\n+4% de redução de recarga das magias",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Arcano • custa 3 pontos\nExige 22 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Arcano (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:nether_star"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/keystone_arcano_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/keystone_arcano_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/keystone_arcano_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/keystone_arcano_excluded.png"
+      }
+    },
+    "size": 1.5,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_k_0",
+          "attribute": "irons_spellbooks:spell_power",
+          "operation": "addition",
+          "value": 0.06,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Coração Arcano",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_k_1",
+          "attribute": "irons_spellbooks:max_mana",
+          "operation": "addition",
+          "value": 50,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Coração Arcano",
+          "notify": false
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "arcano_k_2",
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "operation": "addition",
+          "value": 0.04,
+          "schools": [
+            "arcano"
+          ],
+          "title": "Coração Arcano",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 22
+  },
+  "resistencia_s1": {
+    "title": {
+      "text": "Pele Grossa",
+      "color": "#46D2D2",
+      "bold": false
+    },
+    "description": {
+      "text": "+1 de armadura",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Resistência • custa 1 ponto\nO efeito depende da afinidade da sua classe com Resistência (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_chestplate"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_resistencia_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_resistencia_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_resistencia_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_resistencia_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_s1_0",
+          "attribute": "minecraft:generic.armor",
+          "operation": "addition",
+          "value": 1,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Pele Grossa",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "resistencia_s2": {
+    "title": {
+      "text": "Postura",
+      "color": "#46D2D2",
+      "bold": false
+    },
+    "description": {
+      "text": "+5% de resistência a repulsão",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Resistência • custa 1 ponto\nO efeito depende da afinidade da sua classe com Resistência (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_boots"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_resistencia_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_resistencia_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_resistencia_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_resistencia_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_s2_0",
+          "attribute": "minecraft:generic.knockback_resistance",
+          "operation": "addition",
+          "value": 0.05,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Postura",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "resistencia_s3": {
+    "title": {
+      "text": "Vigor",
+      "color": "#46D2D2",
+      "bold": false
+    },
+    "description": {
+      "text": "+1 coração de vida",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Resistência • custa 1 ponto\nO efeito depende da afinidade da sua classe com Resistência (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_resistencia_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_resistencia_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_resistencia_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_resistencia_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_s3_0",
+          "attribute": "minecraft:generic.max_health",
+          "operation": "addition",
+          "value": 2,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Vigor",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "resistencia_h": {
+    "title": {
+      "text": "Couraça Viva",
+      "color": "#46D2D2",
+      "bold": true
+    },
+    "description": {
+      "text": "+1 de armadura\n+1 de dureza de armadura",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Resistência • custa 2 pontos\nO efeito depende da afinidade da sua classe com Resistência (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_resistencia_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_resistencia_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_resistencia_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_resistencia_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_h_0",
+          "attribute": "minecraft:generic.armor",
+          "operation": "addition",
+          "value": 1,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Couraça Viva",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_h_1",
+          "attribute": "minecraft:generic.armor_toughness",
+          "operation": "addition",
+          "value": 1,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Couraça Viva",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "resistencia_a1": {
+    "title": {
+      "text": "Escudo de Ferro",
+      "color": "#46D2D2",
+      "bold": false
+    },
+    "description": {
+      "text": "+1 de armadura",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Resistência • custa 1 ponto\nJuramento: escolher Muralha fecha o caminho de Sangue de Ferro neste ramo.\nO efeito depende da afinidade da sua classe com Resistência (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_block"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_resistencia_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_resistencia_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_resistencia_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_resistencia_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_a1_0",
+          "attribute": "minecraft:generic.armor",
+          "operation": "addition",
+          "value": 1,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Escudo de Ferro",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "resistencia_a2": {
+    "title": {
+      "text": "Pés no Chão",
+      "color": "#46D2D2",
+      "bold": false
+    },
+    "description": {
+      "text": "+5% de resistência a repulsão",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Resistência • custa 1 ponto\nO efeito depende da afinidade da sua classe com Resistência (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:anvil"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_resistencia_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_resistencia_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_resistencia_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_resistencia_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_a2_0",
+          "attribute": "minecraft:generic.knockback_resistance",
+          "operation": "addition",
+          "value": 0.05,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Pés no Chão",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "resistencia_na": {
+    "title": {
+      "text": "Inabalável",
+      "color": "#46D2D2",
+      "bold": true
+    },
+    "description": {
+      "text": "+2 de armadura\n+1 de dureza de armadura\n+10% de resistência a repulsão",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Resistência • custa 2 pontos\nExige 10 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Resistência (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_chestplate"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_resistencia_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_resistencia_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_resistencia_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_resistencia_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_na_0",
+          "attribute": "minecraft:generic.armor",
+          "operation": "addition",
+          "value": 2,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Inabalável",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_na_1",
+          "attribute": "minecraft:generic.armor_toughness",
+          "operation": "addition",
+          "value": 1,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Inabalável",
+          "notify": false
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_na_2",
+          "attribute": "minecraft:generic.knockback_resistance",
+          "operation": "addition",
+          "value": 0.1,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Inabalável",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 10
+  },
+  "resistencia_b1": {
+    "title": {
+      "text": "Sangue Quente",
+      "color": "#46D2D2",
+      "bold": false
+    },
+    "description": {
+      "text": "+5% de cura recebida",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Resistência • custa 1 ponto\nJuramento: escolher Sangue de Ferro fecha o caminho de Muralha neste ramo.\nO efeito depende da afinidade da sua classe com Resistência (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glistering_melon_slice"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_resistencia_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_resistencia_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_resistencia_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_resistencia_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_b1_0",
+          "attribute": "apothic_attributes:healing_received",
+          "operation": "addition",
+          "value": 0.05,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Sangue Quente",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "resistencia_b2": {
+    "title": {
+      "text": "Coração Forte",
+      "color": "#46D2D2",
+      "bold": false
+    },
+    "description": {
+      "text": "+1 coração de vida",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Resistência • custa 1 ponto\nO efeito depende da afinidade da sua classe com Resistência (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:apple"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/small_resistencia_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/small_resistencia_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/small_resistencia_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/small_resistencia_excluded.png"
+      }
+    },
+    "size": 1.0,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_b2_0",
+          "attribute": "minecraft:generic.max_health",
+          "operation": "addition",
+          "value": 2,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Coração Forte",
+          "notify": true
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "resistencia_nb": {
+    "title": {
+      "text": "Sangue de Ferro",
+      "color": "#46D2D2",
+      "bold": true
+    },
+    "description": {
+      "text": "+10% de cura recebida\n+1 coração de vida\n+4% de resistência a magia",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Resistência • custa 2 pontos\nExige 10 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Resistência (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:enchanted_golden_apple"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_resistencia_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_resistencia_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_resistencia_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_resistencia_excluded.png"
+      }
+    },
+    "size": 1.2,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_nb_0",
+          "attribute": "apothic_attributes:healing_received",
+          "operation": "addition",
+          "value": 0.1,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Sangue de Ferro",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_nb_1",
+          "attribute": "minecraft:generic.max_health",
+          "operation": "addition",
+          "value": 2,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Sangue de Ferro",
+          "notify": false
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_nb_2",
+          "attribute": "irons_spellbooks:spell_resist",
+          "operation": "addition",
+          "value": 0.04,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Sangue de Ferro",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 10
+  },
+  "resistencia_k": {
+    "title": {
+      "text": "Bastião",
+      "color": "#46D2D2",
+      "bold": true
+    },
+    "description": {
+      "text": "+1 coração de vida\n+2 de armadura\n-25% de tempo pegando fogo\n+4% de resistência a magia",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Resistência • custa 3 pontos\nExige 22 pontos já gastos na árvore.\nO efeito depende da afinidade da sua classe com Resistência (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:totem_of_undying"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/keystone_resistencia_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/keystone_resistencia_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/keystone_resistencia_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/keystone_resistencia_excluded.png"
+      }
+    },
+    "size": 1.5,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_k_0",
+          "attribute": "minecraft:generic.max_health",
+          "operation": "addition",
+          "value": 2,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Bastião",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_k_1",
+          "attribute": "minecraft:generic.armor",
+          "operation": "addition",
+          "value": 2,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Bastião",
+          "notify": false
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_k_2",
+          "attribute": "minecraft:generic.burning_time",
+          "operation": "multiply_base",
+          "value": -0.25,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Bastião",
+          "notify": false
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "resistencia_k_3",
+          "attribute": "irons_spellbooks:spell_resist",
+          "operation": "addition",
+          "value": 0.04,
+          "schools": [
+            "resistencia"
+          ],
+          "title": "Bastião",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 22
+  },
+  "hibrido_combate_sombra": {
+    "title": {
+      "text": "Duelista",
+      "color": "#DCB45A",
+      "bold": true
+    },
+    "description": {
+      "text": "+3% de dano corpo a corpo\n+2% de chance de crítico",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Combate + Sombra • custa 2 pontos\nExige 6 pontos já gastos na árvore.\nLiga dois ramos vizinhos.\nO efeito depende da afinidade da sua classe com Combate e Sombra (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_sword"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_hibrido_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_hibrido_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_hibrido_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_hibrido_excluded.png"
+      }
+    },
+    "size": 1.15,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "hibrido_combate_sombra_0",
+          "attribute": "minecraft:generic.attack_damage",
+          "operation": "multiply_base",
+          "value": 0.03,
+          "schools": [
+            "combate",
+            "sombra"
+          ],
+          "title": "Duelista",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "hibrido_combate_sombra_1",
+          "attribute": "apothic_attributes:crit_chance",
+          "operation": "addition",
+          "value": 0.02,
+          "schools": [
+            "combate",
+            "sombra"
+          ],
+          "title": "Duelista",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 6
+  },
+  "hibrido_sombra_precisao": {
+    "title": {
+      "text": "Caçador Noturno",
+      "color": "#DCB45A",
+      "bold": true
+    },
+    "description": {
+      "text": "+4% de dano de flecha\n+1% de chance de esquiva",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Sombra + Precisão • custa 2 pontos\nExige 6 pontos já gastos na árvore.\nLiga dois ramos vizinhos.\nO efeito depende da afinidade da sua classe com Sombra e Precisão (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spectral_arrow"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_hibrido_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_hibrido_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_hibrido_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_hibrido_excluded.png"
+      }
+    },
+    "size": 1.15,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "hibrido_sombra_precisao_0",
+          "attribute": "apothic_attributes:arrow_damage",
+          "operation": "addition",
+          "value": 0.04,
+          "schools": [
+            "sombra",
+            "precisao"
+          ],
+          "title": "Caçador Noturno",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "hibrido_sombra_precisao_1",
+          "attribute": "apothic_attributes:dodge_chance",
+          "operation": "addition",
+          "value": 0.01,
+          "schools": [
+            "sombra",
+            "precisao"
+          ],
+          "title": "Caçador Noturno",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 6
+  },
+  "hibrido_precisao_exploracao": {
+    "title": {
+      "text": "Batedor",
+      "color": "#DCB45A",
+      "bold": true
+    },
+    "description": {
+      "text": "+5% de velocidade ao puxar o arco\n+2% de velocidade de movimento",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Precisão + Exploração • custa 2 pontos\nExige 6 pontos já gastos na árvore.\nLiga dois ramos vizinhos.\nO efeito depende da afinidade da sua classe com Precisão e Exploração (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spyglass"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_hibrido_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_hibrido_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_hibrido_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_hibrido_excluded.png"
+      }
+    },
+    "size": 1.15,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "hibrido_precisao_exploracao_0",
+          "attribute": "apothic_attributes:draw_speed",
+          "operation": "addition",
+          "value": 0.05,
+          "schools": [
+            "precisao",
+            "exploracao"
+          ],
+          "title": "Batedor",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "hibrido_precisao_exploracao_1",
+          "attribute": "minecraft:generic.movement_speed",
+          "operation": "multiply_base",
+          "value": 0.02,
+          "schools": [
+            "precisao",
+            "exploracao"
+          ],
+          "title": "Batedor",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 6
+  },
+  "hibrido_exploracao_arcano": {
+    "title": {
+      "text": "Erudito Andarilho",
+      "color": "#DCB45A",
+      "bold": true
+    },
+    "description": {
+      "text": "+5% de experiência ganha\n+15 de mana máxima",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Exploração + Arcano • custa 2 pontos\nExige 6 pontos já gastos na árvore.\nLiga dois ramos vizinhos.\nO efeito depende da afinidade da sua classe com Exploração e Arcano (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:map"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_hibrido_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_hibrido_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_hibrido_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_hibrido_excluded.png"
+      }
+    },
+    "size": 1.15,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "hibrido_exploracao_arcano_0",
+          "attribute": "apothic_attributes:experience_gained",
+          "operation": "addition",
+          "value": 0.05,
+          "schools": [
+            "exploracao",
+            "arcano"
+          ],
+          "title": "Erudito Andarilho",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "hibrido_exploracao_arcano_1",
+          "attribute": "irons_spellbooks:max_mana",
+          "operation": "addition",
+          "value": 15,
+          "schools": [
+            "exploracao",
+            "arcano"
+          ],
+          "title": "Erudito Andarilho",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 6
+  },
+  "hibrido_arcano_resistencia": {
+    "title": {
+      "text": "Égide Mística",
+      "color": "#DCB45A",
+      "bold": true
+    },
+    "description": {
+      "text": "+5% de resistência a magia\n+1 de armadura",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Arcano + Resistência • custa 2 pontos\nExige 6 pontos já gastos na árvore.\nLiga dois ramos vizinhos.\nO efeito depende da afinidade da sua classe com Arcano e Resistência (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_hibrido_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_hibrido_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_hibrido_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_hibrido_excluded.png"
+      }
+    },
+    "size": 1.15,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "hibrido_arcano_resistencia_0",
+          "attribute": "irons_spellbooks:spell_resist",
+          "operation": "addition",
+          "value": 0.05,
+          "schools": [
+            "arcano",
+            "resistencia"
+          ],
+          "title": "Égide Mística",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "hibrido_arcano_resistencia_1",
+          "attribute": "minecraft:generic.armor",
+          "operation": "addition",
+          "value": 1,
+          "schools": [
+            "arcano",
+            "resistencia"
+          ],
+          "title": "Égide Mística",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 6
+  },
+  "hibrido_resistencia_combate": {
+    "title": {
+      "text": "Guardião",
+      "color": "#DCB45A",
+      "bold": true
+    },
+    "description": {
+      "text": "+1 de armadura\n+3% de dano corpo a corpo",
+      "color": "#C8C8D0"
+    },
+    "extra_description": {
+      "text": "Resistência + Combate • custa 2 pontos\nExige 6 pontos já gastos na árvore.\nLiga dois ramos vizinhos.\nO efeito depende da afinidade da sua classe com Resistência e Combate (/afinidade).",
+      "color": "#7A7A88"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_chestplate"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "unlocked": "comamigos_balance:textures/gui/talents/notable_hibrido_unlocked.png",
+        "available": "comamigos_balance:textures/gui/talents/notable_hibrido_available.png",
+        "locked": "comamigos_balance:textures/gui/talents/notable_hibrido_locked.png",
+        "excluded": "comamigos_balance:textures/gui/talents/notable_hibrido_excluded.png"
+      }
+    },
+    "size": 1.15,
+    "rewards": [
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "hibrido_resistencia_combate_0",
+          "attribute": "minecraft:generic.armor",
+          "operation": "addition",
+          "value": 1,
+          "schools": [
+            "resistencia",
+            "combate"
+          ],
+          "title": "Guardião",
+          "notify": true
+        }
+      },
+      {
+        "type": "comamigos_balance:talento",
+        "data": {
+          "id": "hibrido_resistencia_combate_1",
+          "attribute": "minecraft:generic.attack_damage",
+          "operation": "multiply_base",
+          "value": 0.03,
+          "schools": [
+            "resistencia",
+            "combate"
+          ],
+          "title": "Guardião",
+          "notify": false
+        }
+      }
+    ],
+    "cost": 2,
+    "required_spent_points": 6
+  }
+}

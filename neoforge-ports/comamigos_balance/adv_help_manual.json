@@ -1,0 +1,810 @@
+{
+ "aquamirae:adventure/survive_the_shipbreaker": [
+  "Além do Limite",
+  "Leve um golpe direto do Shipbreaker, o grande peixe do Labirinto de Gelo, e continue de pé."
+ ],
+ "biomeswevegone:biomeswevegone/adventure/pale_in_comparison": [
+  "Pálido em Comparação",
+  "Pise em um Pântano Pálido."
+ ],
+ "biomeswevegone:biomeswevegone/adventure/witches_road": [
+  "A Estrada das Bruxas",
+  "Entre na câmara de provações escondida no Pântano Pálido."
+ ],
+ "botania:main/elf_lexicon_pickup": [
+  "Saber dos Elfos",
+  "Lance o Lexica Botania pelo portal de Alfheim aberto e apanhe o livro que os elfos devolvem."
+ ],
+ "cataclysm:kill_all_bosses": [
+  "Soberania Cataclísmica",
+  "Abata cada um dos grandes flagelos: Netherite Monstrosity, Ignis, Ender Guardian, Harbinger, Leviathan, Ancient Remnant, Maledictus e Scylla."
+ ],
+ "cataclysm:root": [
+  "O Primeiro Passo",
+  "Tenha uma bancada de trabalho nas mãos."
+ ],
+ "create:fist_bump": [
+  "Toca Aqui",
+  "Ponha dois Deployers frente a frente, com um bloco de espaço entre eles, e dê rotação aos dois: eles se cumprimentam."
+ ],
+ "create_enchantment_industry:grind_to_polish": [
+  "Moa para Polir",
+  "Passe um Quartzo-Rosa por uma Mó Mecânica em movimento para poli-lo, no lugar da lixa."
+ ],
+ "create_enchantment_industry:paradox_fusion": [
+  "Fusão do Paradoxo",
+  "No Forjador Blaze abastecido com Super Experiência, una em um só item dois encantamentos que normalmente não convivem (como Afiação e Julgamento)."
+ ],
+ "create_enchantment_industry:probability_spike": [
+  "Pico de Probabilidade",
+  "Encante com o Encantador Blaze abastecido com Super Experiência até sair um encantamento de tesouro (como Remendo)."
+ ],
+ "create_enchantment_industry:transcendent_overclock": [
+  "Sobrecarga Transcendente",
+  "Com Super Experiência no Forjador Blaze, leve um encantamento além do nível máximo normal."
+ ],
+ "dungeons_arise:find_abandoned_temple": [
+  "O Templo Abandonado",
+  "Pise dentro do Templo Abandonado, ruína de pedra tomada pela selva."
+ ],
+ "dungeons_arise:find_aviary": [
+  "O Aviário",
+  "Pise dentro do Aviário, a grande gaiola de pedra erguida nos desertos e savanas."
+ ],
+ "dungeons_arise:find_bandit_towers": [
+  "Torres dos Bandidos",
+  "Pise dentro das Torres dos Bandidos, o par de torres de madeira ligadas por pontes."
+ ],
+ "dungeons_arise:find_bandit_village": [
+  "Vila dos Bandidos",
+  "Pise dentro da Vila dos Bandidos, o acampamento fortificado dos saqueadores."
+ ],
+ "dungeons_arise:find_bathhouse": [
+  "A Casa de Banhos",
+  "Pise dentro da Casa de Banhos, o palácio de águas termais."
+ ],
+ "dungeons_arise:find_ceryneian_hind": [
+  "A Corça de Cerineia",
+  "Chegue aos ossos gigantes da Corça de Cerineia, caída nas florestas."
+ ],
+ "dungeons_arise:find_desert_hall": [
+  "O Salão do Deserto",
+  "Pise dentro do Salão do Deserto, o palácio de arenito dos antigos reis."
+ ],
+ "dungeons_arise:find_foundry": [
+  "A Fundição",
+  "Pise dentro da Fundição, a grande forja abandonada das montanhas."
+ ],
+ "dungeons_arise:find_greenwood_pub": [
+  "A Taverna do Bosque",
+  "Pise dentro da Taverna do Bosque, escondida entre as árvores."
+ ],
+ "dungeons_arise:find_heavenly_challenger": [
+  "O Desafiante Celeste",
+  "Suba a bordo do Desafiante Celeste, um dos grandes navios voadores."
+ ],
+ "dungeons_arise:find_heavenly_conqueror": [
+  "O Conquistador Celeste",
+  "Suba a bordo do Conquistador Celeste, o maior dos navios voadores."
+ ],
+ "dungeons_arise:find_heavenly_rider": [
+  "O Cavaleiro Celeste",
+  "Suba a bordo do Cavaleiro Celeste, o menor dos navios voadores."
+ ],
+ "dungeons_arise:find_illager_campsite": [
+  "Acampamento dos Illagers",
+  "Pise dentro de um acampamento de illagers, com suas tendas e fogueiras."
+ ],
+ "dungeons_arise:find_infested_temple": [
+  "O Templo Infestado",
+  "Pise dentro do Templo Infestado, coberto de teias e ninhos."
+ ],
+ "dungeons_arise:find_keep_kayra": [
+  "Fortaleza Kayra",
+  "Pise dentro da Fortaleza Kayra, o castelo no alto das montanhas."
+ ],
+ "dungeons_arise:find_kisegi_sanctuary": [
+  "Santuário Kisegi",
+  "Pise dentro do Santuário Kisegi, o templo de madeira vermelha."
+ ],
+ "dungeons_arise:find_lighthouse": [
+  "O Farol",
+  "Chegue a um Farol na costa."
+ ],
+ "dungeons_arise:find_mechanical_nest": [
+  "Ninho Mecânico",
+  "Pise dentro do Ninho Mecânico, a oficina de engrenagens cravada na rocha."
+ ],
+ "dungeons_arise:find_merchant_campsite": [
+  "Acampamento dos Mercadores",
+  "Chegue a um acampamento de mercadores, com carroças e tendas."
+ ],
+ "dungeons_arise:find_mining_complex": [
+  "Complexo Mineiro",
+  "Pise dentro do Complexo Mineiro, as galerias de extração abandonadas."
+ ],
+ "dungeons_arise:find_plague_asylum": [
+  "O Asilo da Peste",
+  "Pise dentro do Asilo da Peste, o hospital murado e silencioso."
+ ],
+ "dungeons_arise:find_scorched_mines": [
+  "Minas Calcinadas",
+  "Pise dentro das Minas Calcinadas, galerias queimadas das terras áridas."
+ ],
+ "dungeons_arise:find_small_blimp": [
+  "Nas Alturas",
+  "Suba a bordo de um pequeno dirigível à deriva no céu."
+ ],
+ "dungeons_arise:find_thornborn_towers": [
+  "Torres Thornborn",
+  "Pise dentro das Torres Thornborn, erguidas no meio da selva."
+ ],
+ "dungeons_arise:find_typhon": [
+  "Typhon",
+  "Chegue à carcaça do Typhon, a fera marinha encalhada na praia."
+ ],
+ "dungeons_arise:find_wishing_well": [
+  "O Poço dos Desejos",
+  "Chegue a um Poço dos Desejos."
+ ],
+ "dwarfs_tyranny:progression/a_curious_sparkle": [
+  "Um Brilho Curioso",
+  "Obtenha uma gema incomum (abra geodos)."
+ ],
+ "dwarfs_tyranny:progression/a_dwarf_in_need": [
+  "Um Anão em Apuros",
+  "Entregue a um anão a gema que ele pede, pela primeira vez."
+ ],
+ "dwarfs_tyranny:progression/a_fair_trade": [
+  "Troca Justa",
+  "Compre qualquer coisa de um anão mercador."
+ ],
+ "dwarfs_tyranny:progression/a_kings_ransom": [
+  "O Resgate de um Rei",
+  "Atenda um pedido de gema épica de um anão."
+ ],
+ "dwarfs_tyranny:progression/a_living_city": [
+  "Uma Cidade Viva",
+  "Fique perto dos anões até ver dois deles conversando."
+ ],
+ "dwarfs_tyranny:progression/a_proper_job": [
+  "Serviço de Verdade",
+  "Conclua um contrato de dificuldade normal do Chefe Anão."
+ ],
+ "dwarfs_tyranny:progression/a_rare_find": [
+  "Achado Raro",
+  "Obtenha uma gema rara."
+ ],
+ "dwarfs_tyranny:progression/ancient_engineering": [
+  "Engenharia Antiga",
+  "Encaixe uma runa em um Ancient Chest."
+ ],
+ "dwarfs_tyranny:progression/ancient_storage": [
+  "Depósito Antigo",
+  "Abra um Ancient Chest pela primeira vez."
+ ],
+ "dwarfs_tyranny:progression/armed_to_the_teeth": [
+  "Armado até os Dentes",
+  "Dispare, com gás, cada uma das armas anãs: Nail Gun, Flamethrower, Lightning Gun e Grappler Gun."
+ ],
+ "dwarfs_tyranny:progression/bob_ross_would_be_proud": [
+  "Mão de Artista",
+  "Pinte um desenho em uma Pet Rock."
+ ],
+ "dwarfs_tyranny:progression/bridge_over_troubled_cavern": [
+  "Ponte Sobre o Abismo",
+  "Faça um Bridger projetar a ponte no alcance máximo."
+ ],
+ "dwarfs_tyranny:progression/clad_in_mythril": [
+  "Vestido de Mythril",
+  "Tenha as quatro peças da armadura de Mythril."
+ ],
+ "dwarfs_tyranny:progression/crack_it_open": [
+  "Quebre e Veja",
+  "Abra um geodo."
+ ],
+ "dwarfs_tyranny:progression/do_not_touch": [
+  "Não Toque",
+  "Passe favo de mel em uma Pet Rock para encerá-la."
+ ],
+ "dwarfs_tyranny:progression/down_where_the_stone_sings": [
+  "Onde a Pedra Canta",
+  "Chegue a uma cidade anã subterrânea."
+ ],
+ "dwarfs_tyranny:progression/dressed_like_a_dwarf": [
+  "Vestido como Anão",
+  "Tenha as quatro peças da Dwarven Armor."
+ ],
+ "dwarfs_tyranny:progression/drums_in_the_deep": [
+  "Tambores nas Profundezas",
+  "Toque o Colony Drum de um assentamento anão."
+ ],
+ "dwarfs_tyranny:progression/dwarven_alchemy": [
+  "Alquimia Anã",
+  "Beba um Deepbrew pela primeira vez."
+ ],
+ "dwarfs_tyranny:progression/dwarven_infrastructure": [
+  "Infraestrutura Anã",
+  "Domine a rede de gás: produza gás, leve-o por um Mythril Pipe, guarde-o em um Mythril Reservoir, encha um Gas Tank, alimente com gás um Mythril Furnace e um Propulsor e dispare todas as armas a gás."
+ ],
+ "dwarfs_tyranny:progression/easy_work": [
+  "Serviço Leve",
+  "Conclua um contrato fácil do Chefe Anão."
+ ],
+ "dwarfs_tyranny:progression/enemy_of_the_mountain": [
+  "Inimigo da Montanha",
+  "Deixe a reputação com os anões cair a -5 (ferir anões e roubar deles derruba a reputação)."
+ ],
+ "dwarfs_tyranny:progression/everybody_hates_you": [
+  "Odiado por Todos",
+  "Com má reputação, faça os moradores de um assentamento anão fugirem enquanto os guardas atacam você."
+ ],
+ "dwarfs_tyranny:progression/fighting_fire_with_fire": [
+  "Fogo Contra Fogo",
+  "Dispare o Flamethrower contra um Blaze."
+ ],
+ "dwarfs_tyranny:progression/fired_by_mythril": [
+  "Aceso pelo Mythril",
+  "Use um Mythril Furnace pela primeira vez."
+ ],
+ "dwarfs_tyranny:progression/forged_beyond_the_mountain": [
+  "Forjado Além da Montanha",
+  "Tenha as quatro peças da Netherite Dwarven Armor."
+ ],
+ "dwarfs_tyranny:progression/friend_of_the_dwarves": [
+  "Amigo dos Anões",
+  "Chegue a 5 de reputação com os anões (contratos e pedidos de gema aumentam a reputação)."
+ ],
+ "dwarfs_tyranny:progression/fully_enchanted_companion": [
+  "Companheiro Completo",
+  "Use no Golem Mole cada uma das runas que ele aceita."
+ ],
+ "dwarfs_tyranny:progression/fully_enchanted_furnace": [
+  "Mestre da Forja Rúnica",
+  "Use as três runas do Mythril Furnace."
+ ],
+ "dwarfs_tyranny:progression/fully_enchanted_storage": [
+  "Depósito Completo",
+  "Use no Ancient Chest cada uma das runas que ele aceita."
+ ],
+ "dwarfs_tyranny:progression/gas_fired_forge": [
+  "Forja a Gás",
+  "Alimente um Mythril Furnace com gás."
+ ],
+ "dwarfs_tyranny:progression/gas_gas_gas": [
+  "Gás, Gás, Gás!",
+  "Produza gás pela primeira vez com um Air Extractor."
+ ],
+ "dwarfs_tyranny:progression/geologists_best_friend": [
+  "O Melhor Amigo do Geólogo",
+  "Tenha uma Pet Rock de cada variedade."
+ ],
+ "dwarfs_tyranny:progression/get_over_here": [
+  "Vem Cá!",
+  "Dispare a Grappler Gun abastecida com gás."
+ ],
+ "dwarfs_tyranny:progression/going_down": [
+  "Descendo!",
+  "Desça de carrinho de mina até a base de um trilho magnético."
+ ],
+ "dwarfs_tyranny:progression/going_up": [
+  "Subindo!",
+  "Suba de carrinho de mina até o topo de um trilho magnético."
+ ],
+ "dwarfs_tyranny:progression/got_a_job_for_me": [
+  "Tem Serviço?",
+  "Aceite o primeiro contrato do Chefe Anão."
+ ],
+ "dwarfs_tyranny:progression/hard_labor": [
+  "Trabalho Pesado",
+  "Conclua um contrato difícil do Chefe Anão."
+ ],
+ "dwarfs_tyranny:progression/industrial_revolution": [
+  "Revolução Industrial",
+  "Construa seu primeiro Air Extractor."
+ ],
+ "dwarfs_tyranny:progression/it_followed_me_home": [
+  "Ela Me Seguiu",
+  "Obtenha uma Pet Rock."
+ ],
+ "dwarfs_tyranny:progression/leave_your_mark": [
+  "Deixe Sua Marca",
+  "Use uma Engraving Table."
+ ],
+ "dwarfs_tyranny:progression/legendary_contract": [
+  "Contrato Lendário",
+  "Conclua um contrato épico do Chefe Anão."
+ ],
+ "dwarfs_tyranny:progression/live_wire": [
+  "Fio Desencapado",
+  "Crave um prego com a Nail Gun e acerte esse prego com a Lightning Gun."
+ ],
+ "dwarfs_tyranny:progression/master_brewer": [
+  "Mestre Cervejeiro",
+  "Prepare Deepbrew usando cada um dos ingredientes possíveis."
+ ],
+ "dwarfs_tyranny:progression/master_of_dwarfs_tyranny": [
+  "A Tirania dos Anões",
+  "Cumpra todos os grandes feitos dos anões: gás, engenhos, gemas, contratos e reputação."
+ ],
+ "dwarfs_tyranny:progression/meet_the_locals": [
+  "Conheça os Moradores",
+  "Encontre os habitantes de um assentamento anão."
+ ],
+ "dwarfs_tyranny:progression/mind_the_gap": [
+  "Cuidado com o Vão",
+  "Ative um Bridger."
+ ],
+ "dwarfs_tyranny:progression/mind_your_reputation": [
+  "Zele pelo Seu Nome",
+  "Ganhe o primeiro ponto de reputação com os anões."
+ ],
+ "dwarfs_tyranny:progression/more_tank_than_house": [
+  "Mais Tanque que Casa",
+  "Monte um Mythril Reservoir grande, com vários blocos juntos."
+ ],
+ "dwarfs_tyranny:progression/nailed_it": [
+  "Na Mosca",
+  "Dispare a Nail Gun abastecida com gás."
+ ],
+ "dwarfs_tyranny:progression/now_were_talking": [
+  "Agora Sim",
+  "Atenda um pedido de gema rara de um anão."
+ ],
+ "dwarfs_tyranny:progression/pipe_dream": [
+  "Sonho Encanado",
+  "Leve gás por um Mythril Pipe."
+ ],
+ "dwarfs_tyranny:progression/playing_with_fire": [
+  "Brincando com Fogo",
+  "Dispare o Flamethrower abastecido com gás."
+ ],
+ "dwarfs_tyranny:progression/pocket_full_of_rocks": [
+  "Bolso Cheio de Pedras",
+  "Tenha um exemplar de cada tipo de gema."
+ ],
+ "dwarfs_tyranny:progression/portable_pressure": [
+  "Pressão Portátil",
+  "Encha um Gas Tank."
+ ],
+ "dwarfs_tyranny:progression/power_shot": [
+  "Tiro Certeiro",
+  "Acerte um Powerer com um projétil."
+ ],
+ "dwarfs_tyranny:progression/powering_up": [
+  "Dando Força",
+  "Use um Powerer com sucesso."
+ ],
+ "dwarfs_tyranny:progression/practice_makes_perfect": [
+  "A Prática Leva à Perfeição",
+  "Golpeie um Training Dummy."
+ ],
+ "dwarfs_tyranny:progression/propelled_by_gas": [
+  "Movido a Gás",
+  "Alimente um Propulsor com gás."
+ ],
+ "dwarfs_tyranny:progression/rails_are_optional": [
+  "Trilhos São Opcionais",
+  "Mova um carrinho de mina na vertical com um trilho magnético."
+ ],
+ "dwarfs_tyranny:progression/reliable_hands": [
+  "Mãos de Confiança",
+  "Conclua 10 contratos dos anões."
+ ],
+ "dwarfs_tyranny:progression/remote_control": [
+  "Controle Remoto",
+  "Assuma o controle de uma RC Drill."
+ ],
+ "dwarfs_tyranny:progression/return_to_sender": [
+  "Devolvido ao Remetente",
+  "Chame os pregos de volta e acerte três alvos diferentes no mesmo retorno."
+ ],
+ "dwarfs_tyranny:progression/ride_the_lightning": [
+  "Cavalgue o Raio",
+  "Dispare a Lightning Gun abastecida com gás."
+ ],
+ "dwarfs_tyranny:progression/runic_companion": [
+  "Companheiro Rúnico",
+  "Equipe o Golem Mole com uma runa."
+ ],
+ "dwarfs_tyranny:progression/runic_furnace": [
+  "Fornalha Rúnica",
+  "Encaixe uma runa em um Mythril Furnace."
+ ],
+ "dwarfs_tyranny:progression/seen_better_days": [
+  "Já Viu Dias Melhores",
+  "Tenha as quatro peças da Rusted Dwarven Armor."
+ ],
+ "dwarfs_tyranny:progression/shiny_enough": [
+  "Brilha o Bastante?",
+  "Atenda um pedido de gema incomum de um anão."
+ ],
+ "dwarfs_tyranny:progression/something_beneath_us": [
+  "Há Algo Lá Embaixo",
+  "Use um Geode Sensor."
+ ],
+ "dwarfs_tyranny:progression/somethings_brewing": [
+  "Tem Algo Fermentando",
+  "Comece a preparar seu primeiro Deepbrew."
+ ],
+ "dwarfs_tyranny:progression/sound_the_alarm": [
+  "Soem o Alarme!",
+  "Faça disparar o alarme de uma colônia anã."
+ ],
+ "dwarfs_tyranny:progression/spin_to_win": [
+  "Girar para Ganhar",
+  "Complete um ciclo no Separator."
+ ],
+ "dwarfs_tyranny:progression/there_is_no_floor": [
+  "Não Há Chão",
+  "Faça um Bridger projetar a ponte na vertical."
+ ],
+ "dwarfs_tyranny:progression/they_have_a_system_for_everything": [
+  "Um Engenho para Tudo",
+  "Experimente cada engenho anão: gás, Bridger, trilho magnético, Separator, Ancient Chest, Mythril Furnace e Golem Mole."
+ ],
+ "dwarfs_tyranny:progression/this_is_my_rock_there_are_many_like_it": [
+  "Esta é a Minha Pedra",
+  "Dê um nome à sua Pet Rock."
+ ],
+ "dwarfs_tyranny:progression/three_in_a_row": [
+  "Três Seguidas",
+  "Complete um ciclo do Separator sem errar nenhum dos tempos."
+ ],
+ "dwarfs_tyranny:progression/three_point_attachment": [
+  "Três Pontos de Apoio",
+  "Fique preso a três âncoras da Grappler Gun ao mesmo tempo."
+ ],
+ "dwarfs_tyranny:progression/tiny_drill_big_ambitions": [
+  "Broca Pequena, Sonho Grande",
+  "Quebre um bloco com uma RC Drill."
+ ],
+ "dwarfs_tyranny:progression/tools_of_the_deep": [
+  "Ferramentas das Profundezas",
+  "Tenha o conjunto completo de ferramentas de Mythril."
+ ],
+ "dwarfs_tyranny:progression/travelling_salesdwarves": [
+  "Anões Viajantes",
+  "Cruze com uma patrulha de anões na estrada."
+ ],
+ "dwarfs_tyranny:progression/treasure_of_the_deep": [
+  "Tesouro das Profundezas",
+  "Obtenha uma gema épica."
+ ],
+ "dwarfs_tyranny:progression/under_pressure": [
+  "Sob Pressão",
+  "Guarde gás em um Mythril Reservoir."
+ ],
+ "dwarfs_tyranny:progression/wake_up_little_guy": [
+  "Acorda, Pequeno",
+  "Desperte um Golem Mole e faça dele seu companheiro."
+ ],
+ "dwarfs_tyranny:progression/wrong_dimension_of_transport": [
+  "Viagem na Direção Errada",
+  "Percorra uma grande distância na vertical de carrinho de mina."
+ ],
+ "dwarfs_tyranny:progression/you_asked_for_this": [
+  "Você Pediu",
+  "Com má reputação, derrote um guarda anão."
+ ],
+ "hopo:minecraft/adventure/all_mineshaft": [
+  "Mineiro Completo",
+  "Entre em todos os tipos de mina abandonada reformada (cada bioma tem a sua madeira)."
+ ],
+ "hopo:minecraft/adventure/locate_all_underwater_structures": [
+  "Oceanógrafos Afundados",
+  "Chegue a todas as construções submersas: ruínas oceânicas, monumento, naufrágio e cidade submersa."
+ ],
+ "hopo:minecraft/adventure/locate_mineshaft": [
+  "Quem Construiu Isto?",
+  "Entre em uma mina abandonada reformada."
+ ],
+ "hopo:minecraft/adventure/locate_portal_ruined": [
+  "Mito ou Lenda?",
+  "Chegue perto de um portal em ruínas."
+ ],
+ "hopo:minecraft/adventure/locate_underwater_city": [
+  "Não é Atlântida",
+  "Chegue a uma cidade submersa no fundo do oceano."
+ ],
+ "minecraft:adventure/root": [
+  "Aventura",
+  "Abata qualquer criatura, ou seja abatido por uma."
+ ],
+ "minecraft:end/enter_end_gateway": [
+  "Fuga Remota",
+  "Atravesse um portal de passagem do End (surge depois que o Dragão cai) atirando nele uma pérola de Ender."
+ ],
+ "minecraft:end/find_end_city": [
+  "A Cidade no Fim do Jogo",
+  "Entre em uma Cidade do End."
+ ],
+ "minecraft:end/kill_dragon": [
+  "Liberte o End",
+  "Abata o Dragão de Ender."
+ ],
+ "mmr:all_mineshafts": [
+  "Vi Uma, Vi Todas",
+  "Entre em todos os tipos de mina: carvalho-escuro, deserto, selva, mesa, cogumelo, neve e Nether."
+ ],
+ "mmr:dark_oak_mineshaft": [
+  "Sob Nova Direção",
+  "Entre em uma mina de carvalho-escuro, hoje ocupada por illagers."
+ ],
+ "mmr:desert_mineshaft": [
+  "Areia Demais",
+  "Entre em uma mina do deserto."
+ ],
+ "mmr:jungle_mineshaft": [
+  "Entre Árvores e Papagaios",
+  "Entre em uma mina da selva."
+ ],
+ "mmr:mesa_mineshaft": [
+  "Ouro no Ermo",
+  "Entre em uma mina dos ermos de terracota."
+ ],
+ "mmr:mushroom_mineshaft": [
+  "Irmandade dos Fungos",
+  "Entre em uma mina das ilhas de cogumelo."
+ ],
+ "mmr:nether_mineshaft": [
+  "Minerando no Calor",
+  "Entre em uma mina do Nether."
+ ],
+ "mmr:root": [
+  "Cuidado Onde Pisa",
+  "Entre em qualquer mina abandonada."
+ ],
+ "mmr:snowy_mineshaft": [
+  "Olha, um Iglu!",
+  "Entre em uma mina das terras nevadas."
+ ],
+ "mowziesmobs:kill_bluff": [
+  "Blefe Pago",
+  "Abata um Bluff, a criatura de penas que plana nas montanhas."
+ ],
+ "mowziesmobs:kill_elokosa_howler": [
+  "Uivo Calado",
+  "Abata um Elokosa Howler."
+ ],
+ "mowziesmobs:kill_foliaath": [
+  "Planta Carnívora",
+  "Abata uma Foliaath, a planta carnívora das selvas."
+ ],
+ "mowziesmobs:kill_grottol": [
+  "Seu Monstro...",
+  "Abata um Grottol, a criatura de diamante das cavernas fundas."
+ ],
+ "mowziesmobs:kill_grottol_fortune": [
+  "O Dobro ou Nada",
+  "Abata um Grottol com uma picareta encantada com Fortuna."
+ ],
+ "mowziesmobs:kill_grottol_silk_touch": [
+  "Você Vem Comigo",
+  "Abata um Grottol com uma picareta encantada com Toque Suave."
+ ],
+ "mowziesmobs:kill_naga": [
+  "No Improviso",
+  "Abata uma Naga, a serpente alada das falésias à beira-mar."
+ ],
+ "mowziesmobs:kill_umvuthana_raptor": [
+  "Baile de Máscaras",
+  "Abata um Umvuthana Raptor, o líder dos bandos mascarados da savana."
+ ],
+ "mowziesmobs:sculptor_challenge": [
+  "É Preciso Acreditar",
+  "Peça o desafio ao Sculptor no alto do mosteiro e suba pelos pilares até o fim."
+ ],
+ "mowziesmobs:sculptor_failure": [
+  "Queda Feia",
+  "Morra de queda durante o desafio do Sculptor."
+ ],
+ "mowziesmobs:sneak_grove": [
+  "Farinha do Mesmo Saco",
+  "Entre em um bosque dos Umvuthana usando uma das máscaras deles."
+ ],
+ "mowziesmobs:steal_ice_crystal": [
+  "Cabeça Fria",
+  "Roube o Ice Crystal de um Frostmaw enquanto ele dorme, sem matá-lo."
+ ],
+ "mowziesmobs:suns_blessing": [
+  "Heliomante",
+  "Receba a Bênção do Sol de Umvuthi, trocando ouro com ele sem atacá-lo."
+ ],
+ "mythsandlegends:abyss_stares_back": [
+  "O Abismo Devolve o Olhar",
+  "Pise no Umbral Wasteland, a terra onde a luz não entra."
+ ],
+ "mythsandlegends:adventure/dawn_of_the_living": [
+  "A Aurora dos Vivos",
+  "Atravesse uma Lua de Sangue com vida até o nascer do sol."
+ ],
+ "mythsandlegends:ars_lapidem": [
+  "Ars Lapidem",
+  "Obtenha uma Gargoyle Effigy."
+ ],
+ "mythsandlegends:bound_by_darkness": [
+  "Preso às Trevas",
+  "Obtenha o elmo Ironshade."
+ ],
+ "mythsandlegends:bound_soul_ingot": [
+  "Lingote de Alma Presa",
+  "Obtenha um Bound Soul Ingot."
+ ],
+ "mythsandlegends:cursed_power": [
+  "Poder Amaldiçoado",
+  "Obtenha um Cursed Core."
+ ],
+ "mythsandlegends:echo_in_the_frost": [
+  "Eco na Geada",
+  "Abata um Karakondjul, o caçador da meia-noite."
+ ],
+ "mythsandlegends:forged_by_frost": [
+  "Forjado pelo Gelo",
+  "Obtenha um Glacial Binding, feito com a essência do Amarok."
+ ],
+ "mythsandlegends:heart_of_fire": [
+  "Coração de Fogo",
+  "Obtenha um Fire Heart."
+ ],
+ "mythsandlegends:howl_of_the_lonely_end": [
+  "Uivo do Fim Solitário",
+  "Abata o Amarok, o lobo-espírito que persegue quem anda sozinho na neve."
+ ],
+ "mythsandlegends:master_of_the_blade": [
+  "Mestre da Lâmina",
+  "Forje o Gargoyle Axe."
+ ],
+ "mythsandlegends:misc/arcane_knowledge": [
+  "Saber Arcano",
+  "Complete todas as pesquisas dos arquivos do Cronista."
+ ],
+ "mythsandlegends:payment_collected": [
+  "Dívida Cobrada",
+  "Abata um morto-vivo com a Copper Coin Sword."
+ ],
+ "mythsandlegends:relic_of_the_forge_god": [
+  "Relíquia do Deus da Forja",
+  "Obtenha o Svarog's Ring."
+ ],
+ "mythsandlegends:rider_of_the_shadows": [
+  "Cavaleiro das Sombras",
+  "Invoque o Black Charro e abata-o."
+ ],
+ "mythsandlegends:shard_collector": [
+  "Colecionador de Lascas",
+  "Obtenha sua primeira lasca de gárgula."
+ ],
+ "mythsandlegends:the_stonewall": [
+  "A Muralha de Pedra",
+  "Forje o Stony Shield."
+ ],
+ "mythsandlegends:whisper_of_the_northern_spirit": [
+  "Sussurro do Espírito do Norte",
+  "Obtenha o Necklace of Torngarsuk."
+ ],
+ "simplyswords:runic_weapon": [
+  "Gravação Rúnica",
+  "Obtenha uma arma rúnica."
+ ],
+ "stellarity:adventure/champions_ballad": [
+  "Festa dos Campeões",
+  "Toque um disco em uma jukebox no End."
+ ],
+ "stellarity:dragons_den/final_showdown": [
+  "Confronto Final",
+  "Chegue ao End e desperte o Dragão de Ender pela primeira vez."
+ ],
+ "stellarity:dragons_den/god_slayer": [
+  "Caçador de Deuses",
+  "Invoque o Dragão de Ender de novo e abata-o pela segunda vez."
+ ],
+ "stellarity:exploration/enter_hallow": [
+  "Terra Consagrada",
+  "Pise na Terra Consagrada, a região de arco-íris do End."
+ ],
+ "stellarity:exploration/truly_max_out_aery_sword": [
+  "Existe um Limite",
+  "Continue absorvendo almas com a Espada Frígida até ela não crescer mais."
+ ],
+ "stellarity:story/obtain_an_ender_pearl": [
+  "Olhar das Trevas",
+  "Obtenha uma Pérola de Ender."
+ ],
+ "stellarity:story/strengthened_by_fire": [
+  "Forjado por Chamas",
+  "Fabrique um Olho de Ender (pérola de Ender mais pó de Blaze)."
+ ],
+ "vampiresdelight:main/place_blood_wine_bottle_on_shelf": [
+  "In Vino Veritas",
+  "Coloque uma garrafa de vinho de sangue em uma adega de parede."
+ ],
+ "vampiresdelight:main/pour_blood_wine": [
+  "O Mesmo Gosto de Sempre",
+  "Com a garrafa de vinho de sangue em uma mão e uma garrafa de vidro na outra, sirva o vinho sem usar a bancada."
+ ],
+ "vampirism:hunter/kill_mother": [
+  "Caçador das Sombras",
+  "Como caçador, vença a Mãe nas Ruínas Antigas."
+ ],
+ "vampirism:hunter/kill_resurrected_vampire": [
+  "Fique Morto",
+  "Como caçador, abata um vampiro que acabou de voltar da morte e ainda está enfraquecido."
+ ],
+ "vampirism:main/root": [
+  "Vampirismo",
+  "Obtenha uma presa de vampiro ou um alho."
+ ],
+ "vampirism:vampire/kill_mother": [
+  "Domínio Antigo",
+  "Como vampiro, vença a Mãe nas Ruínas Antigas."
+ ],
+ "werewolves:another_one_bites_the_dust": [
+  "Mais Um ao Chão",
+  "Como lobisomem, dê o golpe final em uma criatura com a mordida."
+ ],
+ "werewolves:bad_moon_rising": [
+  "Lua Ruim Nascendo",
+  "Passe pela primeira transformação de lobisomem em noite de lua cheia."
+ ],
+ "werewolves:beast_of_gevauden": [
+  "A Besta de Gévaudan",
+  "Como lobisomem, tome uma vila para a matilha, vencendo a batalha pelo totem."
+ ],
+ "werewolves:bite_the_evil_in_the_bud": [
+  "O Mal Pela Raiz",
+  "Como lobisomem, destrua a Mãe ancestral dos vampiros."
+ ],
+ "werewolves:dog_soldiers": [
+  "Soldados da Matilha",
+  "Entre em uma floresta de lobisomens."
+ ],
+ "werewolves:dont_touch_that": [
+  "Não Toque Nisso",
+  "Sendo lobisomem, encoste em qualquer objeto de prata."
+ ],
+ "werewolves:hairy_situation": [
+  "Situação Cabeluda",
+  "Obtenha uma pele de lobisomem."
+ ],
+ "werewolves:howling_moon": [
+  "Lua Uivante",
+  "Na forma de lobisomem, uive."
+ ],
+ "werewolves:insatiable_beast": [
+  "Fera Insaciável",
+  "Coma todos os tipos de carne."
+ ],
+ "werewolves:lord_of_the_hunt": [
+  "Senhor da Caçada",
+  "Alcance o posto mais alto de Lorde entre os lobisomens."
+ ],
+ "werewolves:natural_succession": [
+  "Sucessão Natural",
+  "Abata o alfa de uma matilha de lobisomens."
+ ],
+ "werewolves:silver_hand": [
+  "Mão de Prata",
+  "Abata um lobisomem com uma arma de prata."
+ ],
+ "werewolves:standing_here_i_realize": [
+  "Lembranças Ruins",
+  "Transforme-se em lobisomem vestindo armadura, quando a forma não a suporta."
+ ],
+ "werewolves:teen_wolf": [
+  "Lobisomens",
+  "Torne-se lobisomem."
+ ],
+ "werewolves:thick_fur_coat": [
+  "Casaco de Pele Grossa",
+  "Tenha as quatro peças da armadura de pele branca."
+ ],
+ "werewolves:unrivaled_predator": [
+  "Predador Sem Rival",
+  "Alcance o nível mais alto de lobisomem."
+ ],
+ "botania:challenge/old_flower_pickup": [
+  "Deja Vu",
+  "Faça no Boticário de Pétalas uma flor antiga: a Daybloom Motif (2 pétalas amarelas, 1 laranja e 1 azul-clara) ou a Nightshade Motif (2 pétalas pretas, 1 roxa e 1 cinza). Com água no boticário, jogue as pétalas e depois uma semente, e pegue a flor."
+ ]
+}

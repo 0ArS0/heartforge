@@ -1,0 +1,15 @@
+{
+  "type": "neoorigins:active_ability",
+  "cooldown_ticks": 10,
+  "cooldown_icon": "minecraft:phantom_membrane",
+  "entity_action": {
+    "type": "neoorigins:execute_command",
+    "command": "heartforge impulso"
+  },
+  "name": {
+    "text": "Impulso Alar"
+  },
+  "description": {
+    "text": "Tecla de habilidade: as asas se abrem de golpe num salto. No chão, lança você bem para o alto e um pouco para a frente; no ar, dá um impulso curto para cima, sem nunca virar voo. Correndo, o salto avança mais. As asas amortecem a queda logo depois. Não precisa de Fogo Interior; se houver fogo pronto, queima até 30 (até 40 correndo, mínimo 15) e a batida sai um pouco mais forte. Cresce com a linhagem: Escamado mais fraca e com recarga de 35 s, Despertar 30 s, Ascendente mais forte e 25 s, Ancestral a mais forte e 20 s. Não fere nem empurra ninguém."
+  }
+}

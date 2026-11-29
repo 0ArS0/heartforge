@@ -1,0 +1,18 @@
+{
+  "boss": "ashlord_heart",
+  "entity": "block_factorys_bosses:infernal_dragon",
+  "tier": 4,
+  "name": "Ashlord, o Dragão Infernal (BFB)",
+  "mode": "structure",
+  "targets": [
+    "block_factorys_bosses:dragon_tower"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:fire_charge",
+  "attune_text": "A carga de fogo esquenta a palma, e a agulha aponta para a torre de estandartes onde dorme o dragão de cinzas.",
+  "book": [
+    "A Torre do Dragão surge em planícies, selvas, savanas, pântanos e colinas. Suba vencendo os guardas em chamas.",
+    "No topo, desperte Ashlord. Bolas de fogo e chão em chamas: resistência ao fogo é obrigatória."
+  ],
+  "key": false
+}

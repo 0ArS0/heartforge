@@ -1,0 +1,23 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "worldgen_cycle_fix"
+version = "${mod_version}"
+displayName = "Worldgen Cycle Fix (Terralith + BWG)"
+description = '''Fixes "Feature order cycle found" (world stuck at 0%) between Terralith and Oh The Biomes We've Gone by reordering coconino_meadow vegetation. Needed on the server and in singleplayer.'''
+
+[[dependencies.worldgen_cycle_fix]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.worldgen_cycle_fix]]
+modId = "biomeswevegone"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"

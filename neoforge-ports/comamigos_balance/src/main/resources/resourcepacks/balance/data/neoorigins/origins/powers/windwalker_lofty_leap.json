@@ -1,0 +1,12 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "name": {
+    "text": "Salto Elevado"
+  },
+  "description": {
+    "text": "O vento ergue seus passos: você pula mais alto que qualquer guerreiro preso ao chão."
+  },
+  "attribute": "minecraft:generic.jump_strength",
+  "amount": 0.12,
+  "operation": "add_value"
+}

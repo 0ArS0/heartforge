@@ -1,0 +1,49 @@
+{
+  "powers": [
+    "comamigos_balance:sig_troll_g",
+    "origins_fantasy:huge",
+    "origins_fantasy:sluggish",
+    "origins_fantasy:no_shield",
+    "origins_fantasy:awkward_shield",
+    "origins_fantasy:beefy",
+    "origins_fantasy:troll_skin",
+    "origins_fantasy:unarmored",
+    "origins_fantasy:heavy_hitter",
+    "origins_fantasy:slow_attacks",
+    "comamigos_balance:afinidade_fantasy_troll",
+    "comamigos_balance:interdito_fantasy_troll"
+  ],
+  "icon": {
+    "id": "minecraft:stone"
+  },
+  "order": 16,
+  "impact": 3,
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "origins_fantasy:evolved_na"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "origins_fantasy:ascended_na"
+      ],
+      "remove": [
+        "origins_fantasy:sluggish"
+      ]
+    },
+    {
+      "tier": 3,
+      "add": [
+        "origins_fantasy:apex_na",
+        "origins_fantasy:troll_regen"
+      ],
+      "remove": []
+    }
+  ],
+  "name": "origins.origins_fantasy.troll.name",
+  "description": "origins.origins_fantasy.troll.description"
+}

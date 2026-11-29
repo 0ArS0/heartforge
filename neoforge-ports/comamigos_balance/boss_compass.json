@@ -1,0 +1,821 @@
+[
+ {
+  "boss": "dwarf_king_heart",
+  "entity": "dwarfs_tyranny:skeleton_dwarf_king",
+  "tier": 1,
+  "name": "Rei Anão Esqueleto",
+  "mode": "structure",
+  "targets": [
+   "dwarfs_tyranny:abandoned_village"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "dwarfs_tyranny:rusty_dwarf_armor_helmet",
+  "attune_text": "O elmo enferrujado vibra na agulha, que se volta para o trono de uma cidade anã morta e enterrada.",
+  "book": [
+   "A vila anã abandonada fica enterrada fundo, entre as camadas -32 e -20. Siga a agulha e cave com cuidado: os guardas esqueletos ainda patrulham.",
+   "O Rei Anão Esqueleto espera na casa do chefe. Ele chama a guarda quando ferido: limpem os esqueletos primeiro, com escudo em punho."
+  ]
+ },
+ {
+  "boss": "bonescaller_heart",
+  "entity": "born_in_chaos_v1:supreme_bonescaller_stage_2",
+  "tier": 1,
+  "name": "Invocador de Ossos Supremo (Born in Chaos)",
+  "mode": "structure",
+  "targets": [
+   "born_in_chaos_v1:dark_tower_forest",
+   "born_in_chaos_v1:dark_tower_plain",
+   "born_in_chaos_v1:dark_tower_taiga"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "born_in_chaos_v1:shattered_skull",
+  "attune_text": "O crânio partido range os dentes e aponta para a Torre Sombria onde o mestre dos ossos ainda prega aos mortos.",
+  "book": [
+   "As Torres Sombrias de argila negra se erguem em florestas, planícies e taigas. Dentro delas vigia o Invocador de Ossos Supremo, que também ronda a noite em qualquer terra.",
+   "Caído, ele se levanta numa segunda forma, mais alta e faminta: é dela que sai o troféu. Ataque o invocador, não os servos, que voltam enquanto ele vive."
+  ]
+ },
+ {
+  "boss": "black_charro_heart",
+  "entity": "mythsandlegends:black_charro",
+  "tier": 1,
+  "name": "O Charro Negro (Myths & Legends)",
+  "mode": "structure",
+  "targets": [
+   "mythsandlegends:mausoleum"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "mythsandlegends:ancient_copper_coin",
+  "attune_text": "A moeda antiga gira sozinha e a agulha a segue até um Mausoléu, onde o cavaleiro de preto cobra as dívidas da noite.",
+  "book": [
+   "O Charro Negro não mora no Mausoléu: é chamado até ele. A agulha leva ao túmulo dos desertos e terras áridas; desça até o Altar dos Mortos.",
+   "Antes, forje o Amuleto Prende-Almas no Mechanical Crafter: ouro, pepitas de ouro, uma Chama Etérea e um Mecanismo de Precisão.",
+   "A Chama Etérea nasce de lanternas das almas fundidas num alto-forno. As Lampads do Nether também a deixam cair.",
+   "Só à noite: use o amuleto no altar. Ele chega a cavalo e chama Almas Condenadas e mãos umbrais. De dia, o ritual falha."
+  ]
+ },
+ {
+  "boss": "vampire_baron_heart",
+  "entity": "vampirism:vampire_baron",
+  "tier": 1,
+  "name": "Barão Vampiro (Vampirism)",
+  "mode": "biome",
+  "targets": [
+   "vampirism:vampire_forest"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "vampirism:garlic",
+  "attune_text": "O alho murcha diante da agulha, que aponta para onde a névoa nunca se levanta: a Floresta Vampírica.",
+  "book": [
+   "O Barão surge raramente na Floresta Vampírica, quase sempre perto de construções de pedra escura.",
+   "Ele cresce com quem o desafia e invoca lacaios. Lute de dia ou com alho por perto, e leve estacas."
+  ]
+ },
+ {
+  "boss": "alpha_werewolf_heart",
+  "entity": "werewolves:alpha_werewolf",
+  "tier": 1,
+  "name": "Lobisomem Alfa (Werewolves)",
+  "mode": "biome",
+  "targets": [
+   "werewolves:werewolf_heaven"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "werewolves:wolfsbane",
+  "attune_text": "O acônito se fecha como um punho e a agulha segue o uivo mais velho da Floresta dos Lobisomens.",
+  "book": [
+   "O Lobisomem Alfa lidera as matilhas da Floresta dos Lobisomens. À noite, siga os uivos.",
+   "Prata e acônito o enfraquecem; ferido, ele chama a matilha. Não lute sozinho."
+  ]
+ },
+ {
+  "boss": "cornelia_heart",
+  "entity": "aquamirae:captain_cornelia",
+  "tier": 2,
+  "name": "Capitã Cornelia",
+  "mode": "biome",
+  "targets": [
+   "#aquamirae:ice_maze"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "aquamirae:pirate_pouch",
+  "attune_text": "A bolsa de pirata pesa para o norte, e a agulha a acompanha até as águas geladas do Labirinto de Gelo.",
+  "book": [
+   "A Capitã Cornelia não navega mais: espera ser chamada. A agulha leva ao Labirinto de Gelo, nos oceanos frios e congelados profundos.",
+   "A Trompa de Concha cai dos capitães piratas do labirinto e é achada nos navios congelados. Sopre-a perto da água, dentro do labirinto.",
+   "Lute numa plataforma de gelo, não dentro da água, que congela quem demora. Leve comida quente e mate os piratas antes."
+  ]
+ },
+ {
+  "boss": "yeti_heart",
+  "entity": "block_factorys_bosses:yeti",
+  "tier": 2,
+  "name": "Skor, o Yeti (Block Factory's Bosses)",
+  "mode": "structure",
+  "targets": [
+   "block_factorys_bosses:yeti_hideout"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:packed_ice",
+  "attune_text": "O gelo compacto estala e a agulha aponta para o covil cercado de esqueletos congelados onde Skor espera.",
+  "book": [
+   "O Esconderijo do Yeti fica nas Planícies Nevadas. Skor salta, esmaga o chão e lança espinhos de gelo: afaste-se quando ele erguer os braços."
+  ]
+ },
+ {
+  "boss": "lord_pumpkinhead_heart",
+  "entity": [
+   "born_in_chaos_v1:lord_pumpkinhead",
+   "born_in_chaos_v1:lord_pumpkinhead_withouta_horse"
+  ],
+  "tier": 2,
+  "name": "Lorde Cabeça de Abóbora (Born in Chaos)",
+  "mode": "structure",
+  "targets": [
+   "born_in_chaos_v1:infernal_pumpkin"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:jack_o_lantern",
+  "attune_text": "A lanterna de abóbora sorri torto, e a agulha a leva até uma Abóbora Infernal plantada nos campos.",
+  "book": [
+   "O Lorde não vagueia: é despertado. A agulha leva a uma Abóbora Infernal Maligna nos campos, florestas, savanas e pântanos.",
+   "Também se faz uma: abóbora entalhada maligna, Brasa Infernal Fumegante e uma vela. As brasas caem das criaturas-abóbora do Caos.",
+   "Derrame um Elixir Transmutador sobre a abóbora e o Lorde surge montado. Os baús das Caravanas de Palhaços às vezes guardam o elixir.",
+   "Ele luta a cavalo, depois a pé, e por fim a cabeça flutua cuspindo fogo. Leve água e resistência ao fogo."
+  ]
+ },
+ {
+  "boss": "warborn_aegis_heart",
+  "entity": "mythsandlegends:warborn_aegis",
+  "tier": 2,
+  "name": "Warborn Aegis (Myths & Legends)",
+  "mode": "summon",
+  "targets": [],
+  "dimension": "minecraft:overworld",
+  "ingredient": "mythsandlegends:possessed_armor_fragment",
+  "attune_text": "O fragmento de armadura possuída tilinta, mas a agulha gira sem rumo: a Égide de Guerra não tem lar.",
+  "book": [
+   "A Égide de Guerra não tem covil conhecido nesta era do mundo: nenhuma torre, arena ou bioma a prende. A agulha não tem para onde apontar.",
+   "Os cronistas só registram aparições raras. Se ela surgir, chame o grupo: saia da linha da investida com escudo.",
+   "Fique longe quando ela saltar: o pouso cai como um meteoro e ergue espinhos de fogo do chão."
+  ]
+ },
+ {
+  "boss": "cyclops_heart",
+  "entity": "iceandfire:cyclops",
+  "tier": 2,
+  "name": "Ciclope (Ice and Fire)",
+  "mode": "structure",
+  "targets": [
+   "iceandfire:cyclops_cave"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:white_wool",
+  "attune_text": "A lã branca cheira a ovelha, e a agulha corre para a caverna do litoral onde um olho único espera o jantar.",
+  "book": [
+   "A caverna do ciclope fica no litoral, entre rochas e ovelhas presas. Alguns ciclopes também vagam pelas planícies e prados abertos.",
+   "Acerte flechas no olho para cegá-lo. Fique longe da mão que agarra: a mordida vem logo depois."
+  ]
+ },
+ {
+  "boss": "maze_mother_heart",
+  "entity": "aquamirae:maze_mother",
+  "tier": 2,
+  "name": "Mãe do Labirinto (Aquamirae)",
+  "mode": "biome",
+  "targets": [
+   "#aquamirae:ice_maze"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "aquamirae:esca",
+  "attune_text": "A isca luminosa pisca no escuro, e a agulha mergulha rumo às águas abertas do Labirinto de Gelo.",
+  "book": [
+   "A Mãe do Labirinto sobe do fundo das águas abertas do Labirinto de Gelo, sem aviso. Navegue devagar e vigie a água escura."
+  ]
+ },
+ {
+  "boss": "dead_king_heart",
+  "entity": "irons_spellbooks:dead_king",
+  "tier": 3,
+  "name": "Rei Morto",
+  "mode": "structure",
+  "targets": [
+   "irons_spellbooks:catacombs"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:bone_block",
+  "attune_text": "O bloco de ossos esfria na mão, e a agulha desce rumo às Catacumbas onde um rei coroado ainda espera.",
+  "book": [
+   "No salão mais fundo das Catacumbas, um esqueleto coroado repousa no trono. Toque o cadáver e o Rei Morto desperta.",
+   "Ele rouba vida, invoca súditos e corta em arco com a foice. Lutem em grupo, com poções de cura e elixires de pele de carvalho."
+  ]
+ },
+ {
+  "boss": "wroughtnaut_heart",
+  "entity": "mowziesmobs:ferrous_wroughtnaut",
+  "tier": 1,
+  "name": "Colosso Ferroso",
+  "mode": "structure",
+  "targets": [
+   "mowziesmobs:wrought_chamber"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:iron_block",
+  "attune_text": "O bloco de ferro ressoa como um sino, e a agulha aponta para a câmara onde o guardião de metal dorme de pé.",
+  "book": [
+   "A Câmara Forjada é uma sala de pedra enterrada pouco abaixo da superfície, fechada por uma grande porta de ferro. Quase todo bioma terrestre esconde uma.",
+   "Golpes de frente não fazem nada: espere o machado cravar no chão e ataque pelas costas. Levem escudo e espaço para correr.",
+   "O coração dele é o primeiro selo da Forja: sem ele, o Coração do Tier II não bate."
+  ]
+ },
+ {
+  "boss": "night_lich_heart",
+  "entity": "bosses_of_mass_destruction:lich",
+  "tier": 3,
+  "name": "Lich Noturno (Bosses of Mass Destruction)",
+  "mode": "structure",
+  "targets": [
+   "bosses_of_mass_destruction:lich_tower"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "bosses_of_mass_destruction:soul_star",
+  "attune_text": "A Estrela das Almas puxa a agulha para o rio congelado onde a torre do Lich Noturno corta o céu.",
+  "book": [
+   "A Torre do Lich fica sobre rios congelados. Estrelas das Almas caem raramente de mortos-vivos e, lançadas, voam na direção dela.",
+   "No topo, coloque Estrelas das Almas nos 4 Altares de Pedra Cinzelada para despertar o Lich Noturno.",
+   "Ele flutua fora do alcance das espadas: arco ou magia ajudam muito."
+  ]
+ },
+ {
+  "boss": "helvar_heart",
+  "entity": "block_factorys_bosses:underworld_knight",
+  "tier": 3,
+  "name": "Helvar, o Cavaleiro do Submundo (BFB)",
+  "mode": "structure",
+  "targets": [
+   "block_factorys_bosses:underworld_arena"
+  ],
+  "dimension": "minecraft:the_nether",
+  "ingredient": "minecraft:chain",
+  "attune_text": "A corrente se estica sozinha, e a agulha arrasta você até a arena onde o cavaleiro do submundo guarda seus prisioneiros.",
+  "book": [
+   "A Arena do Submundo fica nos Desertos do Nether e no Vale das Almas. Antes do Tier IV, o Ar Escaldante cozinha quem entra: vá rápido.",
+   "A Chave da Arena cai dos guardas esqueléticos que os geradores da arena chamam. Com ela, abra a Porta da Arena e enfrente Helvar."
+  ]
+ },
+ {
+  "boss": "sandworm_heart",
+  "entity": "block_factorys_bosses:sandworm",
+  "tier": 3,
+  "name": "Sirok, o Verme da Areia (BFB)",
+  "mode": "structure",
+  "targets": [
+   "block_factorys_bosses:sandworm_nest"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:cactus",
+  "attune_text": "O cacto se inclina contra o vento, e a agulha aponta para o ninho cercado de ossadas onde a areia respira.",
+  "book": [
+   "O Ninho do Verme fica no Deserto, cercado de ossadas. A armadura de Sirok é alta: armas de dano bruto rendem mais que golpes rápidos."
+  ]
+ },
+ {
+  "boss": "hydra_heart",
+  "entity": "iceandfire:hydra",
+  "tier": 3,
+  "name": "Hidra (Ice and Fire)",
+  "mode": "structure",
+  "targets": [
+   "iceandfire:hydra_cave"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:lily_pad",
+  "attune_text": "A vitória-régia afunda na mão, e a agulha segue para a toca do pântano onde três cabeças respiram.",
+  "book": [
+   "A caverna da hidra se esconde sob colinas nos pântanos e manguezais.",
+   "Corte as cabeças com dano de fogo para que não voltem, e leve leite ou antídotos contra o veneno."
+  ]
+ },
+ {
+  "boss": "ancient_remnant_heart",
+  "entity": "cataclysm:ancient_remnant",
+  "tier": 3,
+  "name": "Remanescente Antigo (Cataclysm)",
+  "mode": "structure",
+  "targets": [
+   "cataclysm:cursed_pyramid"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "cataclysm:koboleton_bone",
+  "attune_text": "O osso de koboleton chacoalha, e a agulha aponta para a Pirâmide Amaldiçoada sob as dunas.",
+  "book": [
+   "Leve um Pincel à Pirâmide Amaldiçoada e escove a areia suspeita das salas laterais do grande poço até achar o Colar do Deserto.",
+   "Use o colar no salão do fundo para despertar o Remanescente Antigo. Fique nos flancos: ele morde, chicoteia e chama tempestades de areia."
+  ]
+ },
+ {
+  "boss": "wither_heart",
+  "entity": "minecraft:wither",
+  "tier": 4,
+  "name": "Wither",
+  "mode": "summon",
+  "targets": [],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:soul_sand",
+  "attune_text": "A areia das almas geme baixinho, mas a agulha não aponta para lugar algum: o Wither nasce das mãos de quem o constrói.",
+  "book": [
+   "O Wither não tem lar: nasce de quem o invoca. Junte 3 Crânios de Esqueleto Wither, que caem dos esqueletos wither das Fortalezas do Nether.",
+   "Monte um T com 4 blocos de Areia das Almas (ou Terra das Almas) e coloque os 3 crânios em cima. O último crânio desperta a criatura.",
+   "Invoque longe de casa, de preferência no subsolo ou numa arena de obsidiana. Leite cura o definhamento.",
+   "Com metade da vida, ele cria uma armadura que repele flechas: troque para a espada. Ele deixa a Estrela do Nether."
+  ]
+ },
+ {
+  "boss": "ignis_heart",
+  "entity": "cataclysm:ignis",
+  "tier": 4,
+  "name": "Ignis (Cataclysm)",
+  "mode": "structure",
+  "targets": [
+   "cataclysm:burning_arena"
+  ],
+  "dimension": "minecraft:the_nether",
+  "ingredient": "minecraft:blaze_rod",
+  "attune_text": "A vara de blaze arde mais forte, e a agulha aponta para a Arena Ardente nas planícies do Nether.",
+  "book": [
+   "As Cinzas Ardentes caem dos Revenants Inflamados da arena; também se juntam 4 Brasas Moribundas numa bancada.",
+   "Coloque as cinzas no Altar do Fogo, no centro da Arena Ardente, e Ignis desperta. A cada fase ele fica mais rápido."
+  ]
+ },
+ {
+  "boss": "monstrosity_heart",
+  "entity": "cataclysm:netherite_monstrosity",
+  "tier": 4,
+  "name": "Monstruosidade de Netherite (Cataclysm)",
+  "mode": "structure",
+  "targets": [
+   "cataclysm:soul_black_smith"
+  ],
+  "dimension": "minecraft:the_nether",
+  "ingredient": "minecraft:magma_block",
+  "attune_text": "O bloco de magma pulsa como uma fornalha, e a agulha aponta para a Ferraria das Almas.",
+  "book": [
+   "A Ferraria das Almas surge nos desertos, vales e florestas do Nether. A Monstruosidade de Netherite guarda o salão.",
+   "Ela lança bombas de lava, pisa forte e se cura se o combate parar. Não recue para descansar."
+  ]
+ },
+ {
+  "boss": "gauntlet_heart",
+  "entity": "bosses_of_mass_destruction:gauntlet",
+  "tier": 4,
+  "name": "Manopla do Nether (Bosses of Mass Destruction)",
+  "mode": "structure",
+  "targets": [
+   "bosses_of_mass_destruction:gauntlet_arena"
+  ],
+  "dimension": "minecraft:the_nether",
+  "ingredient": "minecraft:basalt",
+  "attune_text": "O basalto range nas juntas, e a agulha desce rumo à arena enterrada nos Deltas de Basalto.",
+  "book": [
+   "A Arena da Manopla fica enterrada nos Deltas de Basalto, perto da camada 32. Entre nela para despertar a Manopla do Nether.",
+   "Socos explosivos, laser do olho e escudo de energia: ataque o olho quando ele estiver aberto."
+  ]
+ },
+ {
+  "boss": "frostmaw_heart",
+  "entity": "mowziesmobs:frostmaw",
+  "tier": 4,
+  "name": "Frostmaw (Mowzie's Mobs)",
+  "mode": "structure",
+  "targets": [
+   "mowziesmobs:frostmaw_spawn"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:blue_ice",
+  "attune_text": "O gelo azul solta vapor frio, e a agulha aponta para onde o Frostmaw dorme sob a neve aberta.",
+  "book": [
+   "O Frostmaw dorme nos biomas nevados abertos. Fogo derrete o congelamento mais cedo; mantenha distância do sopro."
+  ]
+ },
+ {
+  "boss": "krampus_heart",
+  "entity": "born_in_chaos_v1:krampus",
+  "tier": 4,
+  "name": "Krampus (Born in Chaos)",
+  "mode": "biome",
+  "targets": [
+   "#c:is_snowy"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "born_in_chaos_v1:permafrost_shard",
+  "attune_text": "A lasca de permafrost tilinta como um sino distante, e a agulha aponta para as terras de neve onde Krampus caminha.",
+  "book": [
+   "Krampus caminha no escuro das terras nevadas, depois que o mundo já tem alguns dias de idade. Nunca sob o sol, nunca no Escuro Profundo.",
+   "Dizem que quem acumula maldade (o Evilômetro mostra) ouve os sinos dele mais cedo. Galhos de bétula ferem mais quem tem muita maldade."
+  ]
+ },
+ {
+  "boss": "scorched_sentinel_heart",
+  "entity": "mythsandlegends:scorched_sentinel",
+  "tier": 4,
+  "name": "Sentinela Chamuscada (Myths & Legends)",
+  "mode": "structure",
+  "targets": [
+   "mythsandlegends:scorched_nest"
+  ],
+  "dimension": "minecraft:the_nether",
+  "ingredient": "minecraft:magma_cream",
+  "attune_text": "O creme de magma escorre para um lado, e a agulha aponta para o Ninho Chamuscado nos Deltas de Basalto.",
+  "book": [
+   "O Ninho Chamuscado fica nos Deltas de Basalto. A Sentinela que o guarda não dorme e sempre deixa Lingotes de Infernum."
+  ]
+ },
+ {
+  "boss": "ashlord_heart",
+  "entity": "block_factorys_bosses:infernal_dragon",
+  "tier": 4,
+  "name": "Ashlord, o Dragão Infernal (BFB)",
+  "mode": "structure",
+  "targets": [
+   "block_factorys_bosses:dragon_tower"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:fire_charge",
+  "attune_text": "A carga de fogo esquenta a palma, e a agulha aponta para a torre de estandartes onde dorme o dragão de cinzas.",
+  "book": [
+   "A Torre do Dragão surge em planícies, selvas, savanas, pântanos e colinas. Suba vencendo os guardas em chamas.",
+   "No topo, desperte Ashlord. Bolas de fogo e chão em chamas: resistência ao fogo é obrigatória."
+  ]
+ },
+ {
+  "boss": "maledictus_heart",
+  "entity": "cataclysm:maledictus",
+  "tier": 5,
+  "name": "Maledictus (Cataclysm)",
+  "mode": "structure",
+  "targets": [
+   "cataclysm:frosted_prison"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "cataclysm:aptrgangr_head",
+  "attune_text": "A cabeça do Aptrgangr range os dentes congelados, e a agulha volta à Prisão Congelada.",
+  "book": [
+   "A Prisão Congelada fica nas Planícies Nevadas. O Aptrgangr, carcereiro do lugar, deixa a Chave Estranha.",
+   "A chave abre a Porta do Selo. Atrás dela, use a Lápide Amaldiçoada para invocar o Maledictus. Olhe as sombras no chão: ele mergulha do alto."
+  ]
+ },
+ {
+  "boss": "umvuthi_heart",
+  "entity": "mowziesmobs:umvuthi",
+  "tier": 5,
+  "name": "Umvuthi, o Pássaro-Sol (Mowzie's Mobs)",
+  "mode": "structure",
+  "targets": [
+   "mowziesmobs:umvuthana_grove"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:sunflower",
+  "attune_text": "O girassol se volta para a agulha, que aponta para o bosque das savanas onde o Pássaro-Sol abre as asas.",
+  "book": [
+   "Umvuthi reina no alto do bosque Umvuthana, nas savanas. Suba ao trono para desafiá-lo.",
+   "Mate primeiro os mascarados que o curam e desvie dos golpes de sol."
+  ]
+ },
+ {
+  "boss": "sculptor_heart",
+  "entity": "mowziesmobs:sculptor",
+  "tier": 5,
+  "name": "Tongbi, o Escultor (Mowzie's Mobs)",
+  "mode": "structure",
+  "targets": [
+   "mowziesmobs:monastery"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "mowziesmobs:raked_sand",
+  "attune_text": "Os sulcos da areia rastelada se alinham, e a agulha sobe rumo ao mosteiro no cume do pico.",
+  "book": [
+   "O mosteiro fica acima da camada 120, no alto de picos floridos. Mate um Bluff para obter o Bastão de Bluff.",
+   "Dê o bastão ao Escultor e suba o pilar que ele ergue. Vencido o desafio, Tongbi luta de verdade. Se cair, ele aceita outro bastão."
+  ]
+ },
+ {
+  "boss": "gaia_heart",
+  "entity": "botania:doppleganger",
+  "tier": 5,
+  "name": "Guardião de Gaia (Botania)",
+  "mode": "summon",
+  "targets": [],
+  "dimension": "minecraft:overworld",
+  "ingredient": "botania:terrasteel_ingot",
+  "attune_text": "O aço-terra aquece como seiva viva, mas a agulha gira: a deusa vem a quem a chama, não a quem a procura.",
+  "book": [
+   "O Guardião de Gaia é chamado por um ritual. Crie 4 Pilones de Gaia (Pilone de Mana, 2 elementium e 2 pós de fada) e tenha um Farol ativo.",
+   "Ponha os pilones a 4 blocos do farol na diagonal, um bloco acima. A arena, num raio de 12 blocos, precisa estar limpa e plana.",
+   "Agachado, use um lingote de aço-terra no farol. A dificuldade cresce com quem está perto: até 5 pessoas é o limite seguro."
+  ]
+ },
+ {
+  "boss": "void_blossom_heart",
+  "entity": "bosses_of_mass_destruction:void_blossom",
+  "tier": 5,
+  "name": "Flor do Vazio (Bosses of Mass Destruction)",
+  "mode": "structure",
+  "targets": [
+   "bosses_of_mass_destruction:void_blossom"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "bosses_of_mass_destruction:void_lily",
+  "attune_text": "O pólen do Lírio do Vazio escorre pela agulha, que aponta para a caverna funda onde a Flor do Vazio desabrocha.",
+  "book": [
+   "A Flor do Vazio cresce em cavernas perto do fundo do mundo. Plante um Lírio do Vazio: o pólen indica a direção dela.",
+   "Leve tochas e um caminho de volta."
+  ]
+ },
+ {
+  "boss": "tyros_heart",
+  "entity": "irons_spellbooks:fire_boss",
+  "tier": 5,
+  "name": "Eco de Tyros (Iron's Spells)",
+  "mode": "structure",
+  "targets": [
+   "irons_spellbooks:citadel"
+  ],
+  "dimension": "minecraft:the_nether",
+  "ingredient": "irons_spellbooks:cinder_essence",
+  "attune_text": "A essência de cinzas brilha como brasa viva, e a agulha aponta para a Cidadela Perdida no Nether.",
+  "book": [
+   "O Eco de Tyros é chamado no coração da Cidadela Perdida, que surge onde há bastiões no Nether.",
+   "Faça o Chamador de Almas Cinéreo: 6 Essências de Cinzas (dos Cavaleiros Antigos), 2 sucatas de netherite e 1 fragmento de eco.",
+   "Use-o na Runa Cinérea da Alma, no centro da Cidadela, e o eco desperta. Leve resistência ao fogo."
+  ]
+ },
+ {
+  "boss": "cogwork_heart",
+  "entity": "mythsandlegends:cogwork_construct",
+  "tier": 5,
+  "name": "Construto de Engrenagens (Myths & Legends)",
+  "mode": "summon",
+  "targets": [],
+  "dimension": "minecraft:overworld",
+  "ingredient": "create:cogwheel",
+  "attune_text": "A engrenagem gira sozinha, mas a agulha não encontra a máquina: o Construto não tem covil conhecido.",
+  "book": [
+   "O Construto de Engrenagens não tem covil conhecido nesta era do mundo. A agulha não tem para onde apontar.",
+   "Ele começa inerte. Desperto, investe, esmaga o chão, dispara um laser e solta Engrenoides que explodem. Destrua os pequenos antes."
+  ]
+ },
+ {
+  "boss": "dread_lich_heart",
+  "entity": "iceandfire:dread_lich",
+  "tier": 5,
+  "name": "Lich do Pavor (Ice and Fire)",
+  "mode": "structure",
+  "targets": [
+   "iceandfire:mausoleum"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "iceandfire:dread_shard",
+  "attune_text": "O fragmento do pavor arde em chama azul, e a agulha aponta para o Mausoléu nas terras de neve.",
+  "book": [
+   "O Mausoléu do Pavor fica nos biomas frios e nevados. No coração dele, o Lich ergue os servos de novo e de novo.",
+   "Ignore os servos e derrube o lich primeiro. Prata e lâminas fantasmagóricas ferem mais os mortos."
+  ]
+ },
+ {
+  "boss": "scylla_heart",
+  "entity": "cataclysm:scylla",
+  "tier": 6,
+  "name": "Scylla",
+  "mode": "structure",
+  "targets": [
+   "cataclysm:acropolis"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:lightning_rod",
+  "attune_text": "O para-raios zumbe, e a agulha aponta para a Acrópole nos mares quentes, onde Scylla chama a tempestade.",
+  "book": [
+   "A Acrópole se ergue nos oceanos quentes. Suba até o topo: basta chegar perto para que Scylla apareça.",
+   "Ela lança relâmpagos, atira a âncora e invoca ondas. Para-raios e blocos de cobertura ajudam."
+  ]
+ },
+ {
+  "boss": "leviathan_heart",
+  "entity": "cataclysm:the_leviathan",
+  "tier": 6,
+  "name": "O Leviatã (Cataclysm)",
+  "mode": "structure",
+  "targets": [
+   "cataclysm:sunken_city"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:nautilus_shell",
+  "attune_text": "A concha de náutilo ecoa o fundo do mar, e a agulha aponta para a cúpula da Cidade Afundada.",
+  "book": [
+   "Fabrique o Sacrifício Abissal: blocos de ferro, ouro, diamante, esmeralda e ametista, concha de náutilo, coração do mar, um Athame e coral cristalizado.",
+   "Coloque-o no Altar do Abismo, sob a grande cúpula da Cidade Afundada, nos oceanos profundos. A luta é toda debaixo d'água."
+  ]
+ },
+ {
+  "boss": "harbinger_heart",
+  "entity": "cataclysm:the_harbinger",
+  "tier": 6,
+  "name": "O Arauto (Cataclysm)",
+  "mode": "structure",
+  "targets": [
+   "cataclysm:ancient_factory"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:redstone_block",
+  "attune_text": "O bloco de redstone pulsa em compasso, e a agulha aponta para a Fábrica Antiga onde o colosso dorme.",
+  "book": [
+   "No salão central da Fábrica Antiga, use uma Estrela do Nether no colosso adormecido para despertar o Arauto.",
+   "Ele voa e dispara mísseis de wither e um raio da morte. Ligue os EMPs com redstone para derrubá-lo por instantes."
+  ]
+ },
+ {
+  "boss": "kraken_heart",
+  "entity": "block_factorys_bosses:kraken",
+  "tier": 6,
+  "name": "Nerakyss, o Kraken (BFB)",
+  "mode": "structure",
+  "targets": [
+   "block_factorys_bosses:kraken_ship"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "block_factorys_bosses:cannonball",
+  "attune_text": "A bala de canhão pesa para o mar aberto, e a agulha aponta para o navio dos afogados nos oceanos profundos.",
+  "book": [
+   "O Navio do Kraken flutua nos oceanos profundos. Vença a tripulação pirata antes de pisar no convés.",
+   "Corte os tentáculos que esmagam o convés e acerte o corpo quando Nerakyss emergir. Balas de canhão: 5 lingotes de ferro em cruz."
+  ]
+ },
+ {
+  "boss": "sea_serpent_heart",
+  "entity": "iceandfire:sea_serpent",
+  "tier": 6,
+  "name": "Serpente Marinha (Ice and Fire)",
+  "mode": "biome",
+  "targets": [
+   "#iceandfire:entity_gen/sea_serpent"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "iceandfire:sea_serpent_fang",
+  "attune_text": "A presa de serpente marinha treme, e a agulha aponta para o mar aberto, longe da costa.",
+  "book": [
+   "As serpentes marinhas crescem sem limite no mar aberto. As anciãs são as maiores: afundam barcos.",
+   "Fique fora d'água sempre que puder e ataque quando ela emergir. Um hipocampo ou um dragão domado são a melhor montaria."
+  ]
+ },
+ {
+  "boss": "amarok_heart",
+  "entity": "mythsandlegends:amarok",
+  "tier": 6,
+  "name": "Amarok (Myths & Legends)",
+  "mode": "biome",
+  "targets": [
+   "#c:is_snowy"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "mythsandlegends:karakondjul_pelt",
+  "attune_text": "A pele de karakondjul se arrepia, e a agulha aponta para a neve onde o lobo branco segue quem anda sozinho.",
+  "book": [
+   "O Amarok caça sozinho nos biomas nevados, e é raro. Ele recua com saltos, gira e lança gelo. Lute em chão firme, longe da neve fofa."
+  ]
+ },
+ {
+  "boss": "abaddon_heart",
+  "entity": "mythsandlegends:abaddon",
+  "tier": 6,
+  "name": "Abaddon (Myths & Legends)",
+  "mode": "biome",
+  "targets": [
+   "#c:is_nether_forest"
+  ],
+  "dimension": "minecraft:the_nether",
+  "ingredient": "minecraft:shroomlight",
+  "attune_text": "A luz-de-cogumelo tremula, e a agulha aponta para as florestas carmesim e distorcida do Nether.",
+  "book": [
+   "Abaddon vaga pelas florestas carmesim e distorcida do Nether, abrindo a terra com espinhos derretidos."
+  ]
+ },
+ {
+  "boss": "ender_dragon_heart",
+  "entity": "minecraft:ender_dragon",
+  "tier": 7,
+  "name": "Dragão do Fim",
+  "mode": "structure",
+  "targets": [
+   "minecraft:stronghold"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:ender_eye",
+  "attune_text": "O Olho do Ender estremece, e a agulha aponta para a Fortaleza onde dorme o portal do Fim.",
+  "book": [
+   "O Dragão do Fim vive além do portal escondido numa Fortaleza subterrânea. A agulha leva à Fortaleza mais próxima.",
+   "Na sala do portal, encaixe Olhos do Ender nas 12 molduras. O portal se abre para o End, que o grupo só alcança no Tier VII.",
+   "No End, destrua os Cristais do End no alto das torres (alguns presos em gaiolas) antes de focar no dragão.",
+   "Camas explodem no End. Leve arco, muitas flechas e blocos para subir nas torres."
+  ]
+ },
+ {
+  "boss": "ender_guardian_heart",
+  "entity": "cataclysm:ender_guardian",
+  "tier": 7,
+  "name": "Guardião do Ender (Cataclysm)",
+  "mode": "structure",
+  "targets": [
+   "cataclysm:ruined_citadel"
+  ],
+  "dimension": "minecraft:the_end",
+  "ingredient": "minecraft:shulker_shell",
+  "attune_text": "A casca de shulker se fecha num estalo, e a agulha aponta para a Cidadela Arruinada nas terras altas do End.",
+  "book": [
+   "A Cidadela Arruinada fica nas terras altas e médias do End. No coração dela, aproxime-se do Altar do Vazio e o Guardião desperta.",
+   "Ele atrai quem está perto, dispara projéteis teleguiados e faz chover runas. Mantenha distância média."
+  ]
+ },
+ {
+  "boss": "warden_heart",
+  "entity": "minecraft:warden",
+  "tier": 7,
+  "name": "Warden",
+  "mode": "structure",
+  "targets": [
+   "minecraft:ancient_city"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:echo_shard",
+  "attune_text": "O fragmento de eco devolve um sussurro, e a agulha desce até a Cidade Antiga no Escuro Profundo.",
+  "book": [
+   "As Cidades Antigas ficam no Escuro Profundo, bem abaixo da superfície. Os guinchadores de sculk chamam o Warden quando ouvem barulho.",
+   "Lã abafa os passos e agachar não faz vibrações. Fuja quando o grito carregar."
+  ]
+ },
+ {
+  "boss": "doppelganger_heart",
+  "entity": "darkdoppelganger:dark_doppelganger",
+  "tier": 7,
+  "name": "Doppelganger Sombrio",
+  "mode": "summon",
+  "targets": [],
+  "dimension": "minecraft:the_end",
+  "ingredient": "minecraft:crying_obsidian",
+  "attune_text": "A obsidiana chorosa reflete o seu rosto, e a agulha aponta para você mesmo: o Doppelganger nasce de quem o chama.",
+  "book": [
+   "O Doppelganger Sombrio é invocado no End. Faça o Altar Sombrio: obsidiana nos cantos, Olhos do Ender em cima e embaixo, Obsidiana Chorosa nas laterais e Magnetita no centro.",
+   "Faça o Orbe Sombrio: Fragmento de Eco em cima; Estrela do Nether, Bafo de Dragão e Lágrima de Ghast no meio; Pedra Negra embaixo.",
+   "No End, coloque o altar e ofereça o orbe sobre ele. O clone copia o seu equipamento: vestir menos o enfraquece também."
+  ]
+ },
+ {
+  "boss": "obsidilith_heart",
+  "entity": "bosses_of_mass_destruction:obsidilith",
+  "tier": 8,
+  "name": "Obsidilith (boss final)",
+  "mode": "structure",
+  "targets": [
+   "bosses_of_mass_destruction:obsidilith_arena"
+  ],
+  "dimension": "minecraft:the_end",
+  "ingredient": "minecraft:obsidian",
+  "attune_text": "A obsidiana pesa como uma promessa, e a agulha aponta para a arena negra nas ilhas exteriores do End.",
+  "book": [
+   "A Arena do Obsidilith fica nas ilhas exteriores do End. Viaje além do portal de saída para encontrá-la.",
+   "Coloque Olhos do Ender nos quatro Altares de Obsidiana para despertar o Obsidilith. Derrubá-lo no Tier VIII encerra a crônica."
+  ]
+ },
+ {
+  "boss": "orchid_queen_heart",
+  "entity": "oddities:queen_of_orchid",
+  "tier": 2,
+  "name": "Rainha das Orquídeas (Bosses Oddities)",
+  "mode": "structure",
+  "targets": [
+   "oddities:orchid_shrine"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:blue_orchid",
+  "attune_text": "A orquídea se abre sobre a agulha e se vira, perfumada, para um santuário escondido entre as árvores.",
+  "book": [
+   "O Santuário das Orquídeas floresce no fundo das matas. No centro há um altar de pétalas que dorme até receber um Coração de Orquídea, trançado com ouro, ametista, um diamante e as duas orquídeas gigantes do próprio santuário.",
+   "Ofereça o coração ao altar e a Rainha desperta: rápida, cortante e cada vez mais furiosa quando ferida, já na metade da vida e de novo perto do fim. Lute em campo aberto e não deixe de se mexer. Da carapaça dela se forja o Coração do Tier III."
+  ]
+ },
+ {
+  "boss": "minotaur_heart",
+  "entity": "asterion:minotaur",
+  "tier": 4,
+  "name": "Minotauro (Asterion)",
+  "mode": "structure",
+  "targets": [
+   "asterion:underwater_ruin"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:nautilus_shell",
+  "attune_text": "A concha gira na agulha como uma maré, apontando para ruínas afogadas onde uma passagem desce para o Labirinto.",
+  "book": [
+   "Sob o mar há ruínas antigas que guardam a passagem para o Labirinto. Um Mecanismo de Antikythera, refeito com coração do mar, fragmentos de eco, conchas de náutilo e uma bússola, revela o portal mais próximo e, lá dentro, aponta o próximo passo.",
+   "O Labirinto é um mundo à parte: catacumbas, um braseiro amaldiçoado que guarda o molde da chave, uma forja nas profundezas. O campeão espera no centro do labirinto. O Minotauro é enorme, resistente e derruba portas: entre com armadura de verdade e comida. O coração dele é forjado no Coração do Tier V."
+  ]
+ }
+]

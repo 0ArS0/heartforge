@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "/": {
+      "item": "minecraft:blaze_rod"
+    },
+    "#": {
+      "item": "cataclysm:ignitium_ingot"
+    },
+    "N": {
+      "item": "minecraft:netherite_sword"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " /#",
+    "/#/",
+    "N/ ",
+    " $ "
+  ],
+  "result": {
+    "id": "cataclysm:the_incinerator",
+    "count": 1
+  },
+  "show_notification": false
+}

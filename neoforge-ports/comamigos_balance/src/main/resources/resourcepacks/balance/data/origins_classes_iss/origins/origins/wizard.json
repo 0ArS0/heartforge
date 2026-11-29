@@ -1,0 +1,14 @@
+{
+  "powers": [
+    "origins_classes_iss:wizard_spellbook",
+    "origins_classes_iss:wizard_essence_recipe",
+    "origins_classes_iss:wizard_ink_recipe"
+  ],
+  "description": "origins.origins_classes_iss.wizard.description",
+  "icon": {
+    "id": "irons_spellbooks:copper_spell_book"
+  },
+  "order": 37,
+  "impact": 1,
+  "name": "origins.origins_classes_iss.wizard.name"
+}

@@ -1,0 +1,449 @@
+{
+    "replace":  false,
+    "values":  [
+                   {
+                       "id":  "aquaculture:neptunium_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "aquaculture:neptunium_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "aquaculture:neptunium_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "aquaculture:neptunium_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "aquamirae:abyssal_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "aquamirae:abyssal_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "aquamirae:abyssal_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "aquamirae:abyssal_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "aquamirae:salvager_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "aquamirae:salvager_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "aquamirae:salvager_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "aquamirae:salvager_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "block_factorys_bosses:dragon_bones_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "block_factorys_bosses:dragon_bones_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "block_factorys_bosses:dragon_bones_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "block_factorys_bosses:knight_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "block_factorys_bosses:knight_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "block_factorys_bosses:knight_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "block_factorys_bosses:knight_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "born_in_chaos_v1:dark_metal_armor_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "born_in_chaos_v1:dark_metal_armor_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "born_in_chaos_v1:dark_metal_armor_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "born_in_chaos_v1:dark_metal_armor_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "botania:manasteel_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "botania:manasteel_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "botania:manasteel_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "botania:manasteel_helmet_revealing",
+                       "required":  false
+                   },
+                   {
+                       "id":  "botania:manasteel_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "botania:terrasteel_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "botania:terrasteel_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "botania:terrasteel_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "botania:terrasteel_helmet_revealing",
+                       "required":  false
+                   },
+                   {
+                       "id":  "botania:terrasteel_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "cataclysm:sturdy_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "create:copper_diving_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "create:copper_diving_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:dwarf_armor_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:dwarf_armor_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:dwarf_armor_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:dwarf_armor_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:rusty_dwarf_armor_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:rusty_dwarf_armor_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:rusty_dwarf_armor_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "dwarfs_tyranny:rusty_dwarf_armor_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_amethyst_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_amethyst_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_amethyst_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_amethyst_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_black_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_black_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_black_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_black_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_blue_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_blue_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_blue_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_blue_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_bronze_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_bronze_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_bronze_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_bronze_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_copper_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_copper_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_copper_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_copper_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_electric_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_electric_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_electric_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_electric_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_gray_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_gray_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_gray_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_gray_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_green_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_green_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_green_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_green_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_red_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_red_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_red_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_red_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_sapphire_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_sapphire_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_sapphire_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_sapphire_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_silver_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_silver_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_silver_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_silver_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_silver_metal_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_silver_metal_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_silver_metal_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_silver_metal_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_white_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_white_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_white_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "iceandfire:armor_white_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "irons_spellbooks:paladin_chestplate",
+                       "required":  false
+                   },
+                   "minecraft:diamond_boots",
+                   "minecraft:diamond_chestplate",
+                   "minecraft:diamond_helmet",
+                   "minecraft:diamond_leggings",
+                   "minecraft:iron_boots",
+                   "minecraft:iron_chestplate",
+                   "minecraft:iron_helmet",
+                   "minecraft:iron_leggings",
+                   {
+                       "id":  "mythsandlegends:ironshade_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "mythsandlegends:ironshade_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "mythsandlegends:ironshade_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "mythsandlegends:ironshade_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "stellarity:hallowed_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "stellarity:hallowed_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "stellarity:hallowed_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "stellarity:hallowed_leggings",
+                       "required":  false
+                   },
+                   {
+                       "id":  "werewolves:silver_boots",
+                       "required":  false
+                   },
+                   {
+                       "id":  "werewolves:silver_chestplate",
+                       "required":  false
+                   },
+                   {
+                       "id":  "werewolves:silver_helmet",
+                       "required":  false
+                   },
+                   {
+                       "id":  "werewolves:silver_leggings",
+                       "required":  false
+                   }
+               ]
+}

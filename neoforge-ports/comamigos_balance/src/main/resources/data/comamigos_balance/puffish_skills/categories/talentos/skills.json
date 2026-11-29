@@ -1,0 +1,368 @@
+{
+  "raiz": {
+    "x": 0,
+    "y": 0,
+    "definition": "raiz",
+    "root": true
+  },
+  "combate_s1": {
+    "x": 0,
+    "y": -58,
+    "definition": "combate_s1"
+  },
+  "combate_s2": {
+    "x": 0,
+    "y": -104,
+    "definition": "combate_s2"
+  },
+  "combate_s3": {
+    "x": 0,
+    "y": -150,
+    "definition": "combate_s3"
+  },
+  "combate_h": {
+    "x": 0,
+    "y": -205,
+    "definition": "combate_h"
+  },
+  "combate_a1": {
+    "x": -39,
+    "y": -253,
+    "definition": "combate_a1"
+  },
+  "combate_a2": {
+    "x": -60,
+    "y": -299,
+    "definition": "combate_a2"
+  },
+  "combate_na": {
+    "x": -74,
+    "y": -350,
+    "definition": "combate_na"
+  },
+  "combate_b1": {
+    "x": 39,
+    "y": -253,
+    "definition": "combate_b1"
+  },
+  "combate_b2": {
+    "x": 60,
+    "y": -299,
+    "definition": "combate_b2"
+  },
+  "combate_nb": {
+    "x": 74,
+    "y": -350,
+    "definition": "combate_nb"
+  },
+  "combate_k": {
+    "x": 0,
+    "y": -409,
+    "definition": "combate_k"
+  },
+  "sombra_s1": {
+    "x": 50,
+    "y": -29,
+    "definition": "sombra_s1"
+  },
+  "sombra_s2": {
+    "x": 90,
+    "y": -52,
+    "definition": "sombra_s2"
+  },
+  "sombra_s3": {
+    "x": 129,
+    "y": -75,
+    "definition": "sombra_s3"
+  },
+  "sombra_h": {
+    "x": 177,
+    "y": -102,
+    "definition": "sombra_h"
+  },
+  "sombra_a1": {
+    "x": 200,
+    "y": -160,
+    "definition": "sombra_a1"
+  },
+  "sombra_a2": {
+    "x": 229,
+    "y": -201,
+    "definition": "sombra_a2"
+  },
+  "sombra_na": {
+    "x": 266,
+    "y": -239,
+    "definition": "sombra_na"
+  },
+  "sombra_b1": {
+    "x": 239,
+    "y": -93,
+    "definition": "sombra_b1"
+  },
+  "sombra_b2": {
+    "x": 289,
+    "y": -98,
+    "definition": "sombra_b2"
+  },
+  "sombra_nb": {
+    "x": 340,
+    "y": -111,
+    "definition": "sombra_nb"
+  },
+  "sombra_k": {
+    "x": 355,
+    "y": -205,
+    "definition": "sombra_k"
+  },
+  "precisao_s1": {
+    "x": 50,
+    "y": 29,
+    "definition": "precisao_s1"
+  },
+  "precisao_s2": {
+    "x": 90,
+    "y": 52,
+    "definition": "precisao_s2"
+  },
+  "precisao_s3": {
+    "x": 129,
+    "y": 75,
+    "definition": "precisao_s3"
+  },
+  "precisao_h": {
+    "x": 177,
+    "y": 102,
+    "definition": "precisao_h"
+  },
+  "precisao_a1": {
+    "x": 239,
+    "y": 93,
+    "definition": "precisao_a1"
+  },
+  "precisao_a2": {
+    "x": 289,
+    "y": 98,
+    "definition": "precisao_a2"
+  },
+  "precisao_na": {
+    "x": 340,
+    "y": 111,
+    "definition": "precisao_na"
+  },
+  "precisao_b1": {
+    "x": 200,
+    "y": 160,
+    "definition": "precisao_b1"
+  },
+  "precisao_b2": {
+    "x": 229,
+    "y": 201,
+    "definition": "precisao_b2"
+  },
+  "precisao_nb": {
+    "x": 266,
+    "y": 239,
+    "definition": "precisao_nb"
+  },
+  "precisao_k": {
+    "x": 355,
+    "y": 205,
+    "definition": "precisao_k"
+  },
+  "exploracao_s1": {
+    "x": 0,
+    "y": 58,
+    "definition": "exploracao_s1"
+  },
+  "exploracao_s2": {
+    "x": 0,
+    "y": 104,
+    "definition": "exploracao_s2"
+  },
+  "exploracao_s3": {
+    "x": 0,
+    "y": 150,
+    "definition": "exploracao_s3"
+  },
+  "exploracao_h": {
+    "x": 0,
+    "y": 205,
+    "definition": "exploracao_h"
+  },
+  "exploracao_a1": {
+    "x": 39,
+    "y": 253,
+    "definition": "exploracao_a1"
+  },
+  "exploracao_a2": {
+    "x": 60,
+    "y": 299,
+    "definition": "exploracao_a2"
+  },
+  "exploracao_na": {
+    "x": 74,
+    "y": 350,
+    "definition": "exploracao_na"
+  },
+  "exploracao_b1": {
+    "x": -39,
+    "y": 253,
+    "definition": "exploracao_b1"
+  },
+  "exploracao_b2": {
+    "x": -60,
+    "y": 299,
+    "definition": "exploracao_b2"
+  },
+  "exploracao_nb": {
+    "x": -74,
+    "y": 350,
+    "definition": "exploracao_nb"
+  },
+  "exploracao_k": {
+    "x": 0,
+    "y": 409,
+    "definition": "exploracao_k"
+  },
+  "arcano_s1": {
+    "x": -50,
+    "y": 29,
+    "definition": "arcano_s1"
+  },
+  "arcano_s2": {
+    "x": -90,
+    "y": 52,
+    "definition": "arcano_s2"
+  },
+  "arcano_s3": {
+    "x": -129,
+    "y": 75,
+    "definition": "arcano_s3"
+  },
+  "arcano_h": {
+    "x": -177,
+    "y": 102,
+    "definition": "arcano_h"
+  },
+  "arcano_a1": {
+    "x": -200,
+    "y": 160,
+    "definition": "arcano_a1"
+  },
+  "arcano_a2": {
+    "x": -229,
+    "y": 201,
+    "definition": "arcano_a2"
+  },
+  "arcano_na": {
+    "x": -266,
+    "y": 239,
+    "definition": "arcano_na"
+  },
+  "arcano_b1": {
+    "x": -239,
+    "y": 93,
+    "definition": "arcano_b1"
+  },
+  "arcano_b2": {
+    "x": -289,
+    "y": 98,
+    "definition": "arcano_b2"
+  },
+  "arcano_nb": {
+    "x": -340,
+    "y": 111,
+    "definition": "arcano_nb"
+  },
+  "arcano_k": {
+    "x": -355,
+    "y": 205,
+    "definition": "arcano_k"
+  },
+  "resistencia_s1": {
+    "x": -50,
+    "y": -29,
+    "definition": "resistencia_s1"
+  },
+  "resistencia_s2": {
+    "x": -90,
+    "y": -52,
+    "definition": "resistencia_s2"
+  },
+  "resistencia_s3": {
+    "x": -129,
+    "y": -75,
+    "definition": "resistencia_s3"
+  },
+  "resistencia_h": {
+    "x": -177,
+    "y": -102,
+    "definition": "resistencia_h"
+  },
+  "resistencia_a1": {
+    "x": -239,
+    "y": -93,
+    "definition": "resistencia_a1"
+  },
+  "resistencia_a2": {
+    "x": -289,
+    "y": -98,
+    "definition": "resistencia_a2"
+  },
+  "resistencia_na": {
+    "x": -340,
+    "y": -111,
+    "definition": "resistencia_na"
+  },
+  "resistencia_b1": {
+    "x": -200,
+    "y": -160,
+    "definition": "resistencia_b1"
+  },
+  "resistencia_b2": {
+    "x": -229,
+    "y": -201,
+    "definition": "resistencia_b2"
+  },
+  "resistencia_nb": {
+    "x": -266,
+    "y": -239,
+    "definition": "resistencia_nb"
+  },
+  "resistencia_k": {
+    "x": -355,
+    "y": -205,
+    "definition": "resistencia_k"
+  },
+  "hibrido_combate_sombra": {
+    "x": 70,
+    "y": -122,
+    "definition": "hibrido_combate_sombra"
+  },
+  "hibrido_sombra_precisao": {
+    "x": 140,
+    "y": 0,
+    "definition": "hibrido_sombra_precisao"
+  },
+  "hibrido_precisao_exploracao": {
+    "x": 70,
+    "y": 122,
+    "definition": "hibrido_precisao_exploracao"
+  },
+  "hibrido_exploracao_arcano": {
+    "x": -70,
+    "y": 122,
+    "definition": "hibrido_exploracao_arcano"
+  },
+  "hibrido_arcano_resistencia": {
+    "x": -140,
+    "y": 0,
+    "definition": "hibrido_arcano_resistencia"
+  },
+  "hibrido_resistencia_combate": {
+    "x": -70,
+    "y": -122,
+    "definition": "hibrido_resistencia_combate"
+  }
+}

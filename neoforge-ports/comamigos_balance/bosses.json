@@ -1,0 +1,994 @@
+{
+ "_doc": "Trophy hearts: every boss drops its own heart. tier = chapter (tier the group is at when fighting it). entity can be a list (all forms drop the heart). existing = a heart the boss's own mod already drops (no new item). key = already a key boss heart of the progression.",
+ "bosses": [
+  {
+   "id": "dwarf_king_heart",
+   "entity": "dwarfs_tyranny:skeleton_dwarf_king",
+   "tier": 1,
+   "pt": "Coração do Rei Anão",
+   "en": "Dwarf King Heart",
+   "boss_pt": "Rei Anão Esqueleto",
+   "color": [
+    190,
+    180,
+    150
+   ],
+   "key": false,
+   "buffs": [
+    "haste:0",
+    "resistance:0"
+   ],
+   "debuffs": [
+    "slowness:0"
+   ]
+  },
+  {
+   "id": "bonescaller_heart",
+   "entity": "born_in_chaos_v1:supreme_bonescaller_stage_2",
+   "tier": 1,
+   "pt": "Coração do Invocador Supremo",
+   "en": "Supreme Bonescaller Heart",
+   "boss_pt": "Invocador de Ossos Supremo (Born in Chaos)",
+   "color": [
+    210,
+    205,
+    180
+   ],
+   "buffs": [
+    "night_vision:0",
+    "absorption:0"
+   ],
+   "debuffs": [
+    "hunger:0"
+   ]
+  },
+  {
+   "id": "black_charro_heart",
+   "entity": "mythsandlegends:black_charro",
+   "tier": 1,
+   "pt": "Coração do Charro Negro",
+   "en": "Black Charro Heart",
+   "boss_pt": "O Charro Negro (Myths & Legends)",
+   "color": [
+    60,
+    45,
+    40
+   ],
+   "buffs": [
+    "speed:0",
+    "invisibility:0"
+   ],
+   "debuffs": [
+    "unluck:0"
+   ]
+  },
+  {
+   "id": "vampire_baron_heart",
+   "entity": "vampirism:vampire_baron",
+   "tier": 1,
+   "pt": "Coração do Barão Vampiro",
+   "en": "Vampire Baron Heart",
+   "boss_pt": "Barão Vampiro (Vampirism)",
+   "color": [
+    150,
+    20,
+    40
+   ],
+   "buffs": [
+    "regeneration:0",
+    "night_vision:0"
+   ],
+   "debuffs": [
+    "hunger:0"
+   ]
+  },
+  {
+   "id": "alpha_werewolf_heart",
+   "entity": "werewolves:alpha_werewolf",
+   "tier": 1,
+   "pt": "Coração do Lobisomem Alfa",
+   "en": "Alpha Werewolf Heart",
+   "boss_pt": "Lobisomem Alfa (Werewolves)",
+   "color": [
+    110,
+    90,
+    70
+   ],
+   "buffs": [
+    "strength:0",
+    "speed:0"
+   ],
+   "debuffs": [
+    "glowing:0"
+   ]
+  },
+  {
+   "id": "cornelia_heart",
+   "entity": "aquamirae:captain_cornelia",
+   "tier": 2,
+   "pt": "Coração da Capitã Cornelia",
+   "en": "Captain Cornelia Heart",
+   "boss_pt": "Capitã Cornelia",
+   "color": [
+    60,
+    170,
+    170
+   ],
+   "key": true,
+   "buffs": [
+    "water_breathing:0",
+    "dolphins_grace:0"
+   ],
+   "debuffs": [
+    "slowness:0"
+   ]
+  },
+  {
+   "id": "yeti_heart",
+   "entity": "block_factorys_bosses:yeti",
+   "tier": 2,
+   "pt": "Coração de Skor, o Yeti",
+   "en": "Skor the Yeti Heart",
+   "boss_pt": "Skor, o Yeti (Block Factory's Bosses)",
+   "color": [
+    200,
+    230,
+    245
+   ],
+   "buffs": [
+    "resistance:0",
+    "health_boost:0"
+   ],
+   "debuffs": [
+    "slowness:0"
+   ]
+  },
+  {
+   "id": "lord_pumpkinhead_heart",
+   "entity": [
+    "born_in_chaos_v1:lord_pumpkinhead_head",
+    "born_in_chaos_v1:lord_pumpkinhead",
+    "born_in_chaos_v1:lord_pumpkinhead_withouta_horse"
+   ],
+   "tier": 2,
+   "pt": "Coração do Lorde Cabeça de Abóbora",
+   "en": "Lord Pumpkinhead Heart",
+   "boss_pt": "Lorde Cabeça de Abóbora (Born in Chaos)",
+   "color": [
+    235,
+    130,
+    30
+   ],
+   "buffs": [
+    "night_vision:0",
+    "strength:0"
+   ],
+   "debuffs": [
+    "darkness:0"
+   ]
+  },
+  {
+   "id": "warborn_aegis_heart",
+   "entity": "mythsandlegends:warborn_aegis",
+   "tier": 2,
+   "pt": "Coração da Égide de Guerra",
+   "en": "Warborn Aegis Heart",
+   "boss_pt": "Warborn Aegis (Myths & Legends)",
+   "color": [
+    140,
+    140,
+    155
+   ],
+   "buffs": [
+    "resistance:1"
+   ],
+   "debuffs": [
+    "slowness:1"
+   ]
+  },
+  {
+   "id": "cyclops_heart",
+   "entity": "iceandfire:cyclops",
+   "tier": 2,
+   "pt": "Coração do Ciclope",
+   "en": "Cyclops Heart",
+   "boss_pt": "Ciclope (Ice and Fire)",
+   "color": [
+    170,
+    150,
+    110
+   ],
+   "buffs": [
+    "strength:1"
+   ],
+   "debuffs": [
+    "blindness:0"
+   ]
+  },
+  {
+   "id": "maze_mother_heart",
+   "entity": "aquamirae:maze_mother",
+   "tier": 2,
+   "pt": "Coração da Mãe do Labirinto",
+   "en": "Maze Mother Heart",
+   "boss_pt": "Mãe do Labirinto (Aquamirae)",
+   "color": [
+    70,
+    60,
+    120
+   ],
+   "buffs": [
+    "water_breathing:0",
+    "night_vision:0"
+   ],
+   "debuffs": [
+    "nausea:0"
+   ]
+  },
+  {
+   "id": "dead_king_heart",
+   "entity": "irons_spellbooks:dead_king",
+   "tier": 3,
+   "pt": "Coração do Rei Morto",
+   "en": "Dead King Heart",
+   "boss_pt": "Rei Morto",
+   "color": [
+    90,
+    110,
+    90
+   ],
+   "key": true,
+   "buffs": [
+    "absorption:1",
+    "strength:0"
+   ],
+   "debuffs": [
+    "wither:0"
+   ]
+  },
+  {
+   "id": "wroughtnaut_heart",
+   "entity": "mowziesmobs:ferrous_wroughtnaut",
+   "tier": 1,
+   "pt": "Coração do Colosso Ferroso",
+   "en": "Wroughtnaut Heart",
+   "boss_pt": "Colosso Ferroso",
+   "color": [
+    120,
+    120,
+    125
+   ],
+   "buffs": [
+    "resistance:0",
+    "strength:0"
+   ],
+   "debuffs": [
+    "slowness:0",
+    "mining_fatigue:0"
+   ],
+   "key": true
+  },
+  {
+   "id": "night_lich_heart",
+   "entity": "bosses_of_mass_destruction:lich",
+   "tier": 3,
+   "pt": "Coração do Lich Noturno",
+   "en": "Night Lich Heart",
+   "boss_pt": "Lich Noturno (Bosses of Mass Destruction)",
+   "color": [
+    90,
+    200,
+    220
+   ],
+   "buffs": [
+    "resistance:0",
+    "slow_falling:0"
+   ],
+   "debuffs": [
+    "slowness:0"
+   ]
+  },
+  {
+   "id": "helvar_heart",
+   "entity": "block_factorys_bosses:underworld_knight",
+   "tier": 3,
+   "pt": "Coração de Helvar",
+   "en": "Helvar Heart",
+   "boss_pt": "Helvar, o Cavaleiro do Submundo (BFB)",
+   "color": [
+    90,
+    60,
+    140
+   ],
+   "buffs": [
+    "strength:1"
+   ],
+   "debuffs": [
+    "darkness:0"
+   ]
+  },
+  {
+   "id": "sandworm_heart",
+   "entity": "block_factorys_bosses:sandworm",
+   "tier": 3,
+   "pt": "Coração de Sirok, o Verme da Areia",
+   "en": "Sirok the Sandworm Heart",
+   "boss_pt": "Sirok, o Verme da Areia (BFB)",
+   "color": [
+    215,
+    185,
+    120
+   ],
+   "buffs": [
+    "haste:1"
+   ],
+   "debuffs": [
+    "hunger:1"
+   ]
+  },
+  {
+   "id": "hydra_heart",
+   "entity": "iceandfire:hydra",
+   "tier": 3,
+   "existing": "iceandfire:hydra_heart",
+   "boss_pt": "Hidra (Ice and Fire)"
+  },
+  {
+   "id": "ancient_remnant_heart",
+   "entity": "cataclysm:ancient_remnant",
+   "tier": 3,
+   "pt": "Coração do Remanescente Antigo",
+   "en": "Ancient Remnant Heart",
+   "boss_pt": "Remanescente Antigo (Cataclysm)",
+   "color": [
+    200,
+    160,
+    80
+   ],
+   "buffs": [
+    "absorption:1",
+    "haste:0"
+   ],
+   "debuffs": [
+    "mining_fatigue:0"
+   ]
+  },
+  {
+   "id": "wither_heart",
+   "entity": "minecraft:wither",
+   "tier": 4,
+   "pt": "Coração do Wither",
+   "en": "Wither Heart",
+   "boss_pt": "Wither",
+   "color": [
+    50,
+    50,
+    55
+   ],
+   "key": true,
+   "buffs": [
+    "resistance:1",
+    "absorption:1"
+   ],
+   "debuffs": [
+    "wither:0"
+   ]
+  },
+  {
+   "id": "ignis_heart",
+   "entity": "cataclysm:ignis",
+   "tier": 4,
+   "pt": "Coração de Ignis",
+   "en": "Ignis Heart",
+   "boss_pt": "Ignis (Cataclysm)",
+   "color": [
+    255,
+    120,
+    30
+   ],
+   "buffs": [
+    "fire_resistance:0",
+    "strength:1"
+   ],
+   "debuffs": [
+    "hunger:1"
+   ]
+  },
+  {
+   "id": "monstrosity_heart",
+   "entity": "cataclysm:netherite_monstrosity",
+   "tier": 4,
+   "pt": "Coração da Monstruosidade de Netherite",
+   "en": "Netherite Monstrosity Heart",
+   "boss_pt": "Monstruosidade de Netherite (Cataclysm)",
+   "color": [
+    80,
+    60,
+    60
+   ],
+   "buffs": [
+    "resistance:1",
+    "fire_resistance:0"
+   ],
+   "debuffs": [
+    "slowness:1"
+   ]
+  },
+  {
+   "id": "gauntlet_heart",
+   "entity": "bosses_of_mass_destruction:gauntlet",
+   "tier": 4,
+   "pt": "Coração da Manopla do Nether",
+   "en": "Nether Gauntlet Heart",
+   "boss_pt": "Manopla do Nether (Bosses of Mass Destruction)",
+   "color": [
+    180,
+    60,
+    40
+   ],
+   "buffs": [
+    "strength:1",
+    "haste:1"
+   ],
+   "debuffs": [
+    "nausea:0"
+   ]
+  },
+  {
+   "id": "frostmaw_heart",
+   "entity": "mowziesmobs:frostmaw",
+   "tier": 4,
+   "pt": "Coração do Frostmaw",
+   "en": "Frostmaw Heart",
+   "boss_pt": "Frostmaw (Mowzie's Mobs)",
+   "color": [
+    170,
+    210,
+    255
+   ],
+   "buffs": [
+    "resistance:1",
+    "health_boost:1"
+   ],
+   "debuffs": [
+    "slowness:1"
+   ]
+  },
+  {
+   "id": "krampus_heart",
+   "entity": "born_in_chaos_v1:krampus",
+   "tier": 4,
+   "pt": "Coração do Krampus",
+   "en": "Krampus Heart",
+   "boss_pt": "Krampus (Born in Chaos)",
+   "color": [
+    120,
+    40,
+    30
+   ],
+   "buffs": [
+    "speed:1",
+    "luck:0"
+   ],
+   "debuffs": [
+    "hunger:1"
+   ]
+  },
+  {
+   "id": "scorched_sentinel_heart",
+   "entity": "mythsandlegends:scorched_sentinel",
+   "tier": 4,
+   "pt": "Coração da Sentinela Chamuscada",
+   "en": "Scorched Sentinel Heart",
+   "boss_pt": "Sentinela Chamuscada (Myths & Legends)",
+   "color": [
+    200,
+    80,
+    20
+   ],
+   "buffs": [
+    "fire_resistance:0",
+    "resistance:0"
+   ],
+   "debuffs": [
+    "weakness:0"
+   ]
+  },
+  {
+   "id": "ashlord_heart",
+   "entity": "block_factorys_bosses:infernal_dragon",
+   "tier": 4,
+   "pt": "Coração de Ashlord",
+   "en": "Ashlord Heart",
+   "boss_pt": "Ashlord, o Dragão Infernal (BFB)",
+   "color": [
+    230,
+    60,
+    20
+   ],
+   "buffs": [
+    "fire_resistance:0",
+    "strength:1"
+   ],
+   "debuffs": [
+    "wither:0"
+   ]
+  },
+  {
+   "id": "maledictus_heart",
+   "entity": "cataclysm:maledictus",
+   "tier": 5,
+   "pt": "Coração de Maledictus",
+   "en": "Maledictus Heart",
+   "boss_pt": "Maledictus (Cataclysm)",
+   "color": [
+    100,
+    200,
+    190
+   ],
+   "buffs": [
+    "strength:1",
+    "speed:0"
+   ],
+   "debuffs": [
+    "wither:0",
+    "darkness:0"
+   ]
+  },
+  {
+   "id": "umvuthi_heart",
+   "entity": "mowziesmobs:umvuthi",
+   "tier": 5,
+   "pt": "Coração de Umvuthi",
+   "en": "Umvuthi Heart",
+   "boss_pt": "Umvuthi, o Pássaro-Sol (Mowzie's Mobs)",
+   "color": [
+    255,
+    200,
+    60
+   ],
+   "buffs": [
+    "regeneration:1",
+    "fire_resistance:0"
+   ],
+   "debuffs": [
+    "glowing:0"
+   ]
+  },
+  {
+   "id": "sculptor_heart",
+   "entity": "mowziesmobs:sculptor",
+   "tier": 5,
+   "pt": "Coração de Tongbi, o Escultor",
+   "en": "Tongbi the Sculptor Heart",
+   "boss_pt": "Tongbi, o Escultor (Mowzie's Mobs)",
+   "color": [
+    160,
+    140,
+    110
+   ],
+   "buffs": [
+    "resistance:1",
+    "haste:1"
+   ],
+   "debuffs": [
+    "slowness:0"
+   ]
+  },
+  {
+   "id": "gaia_heart",
+   "entity": "botania:doppleganger",
+   "tier": 5,
+   "pt": "Coração do Guardião de Gaia",
+   "en": "Guardian of Gaia Heart",
+   "boss_pt": "Guardião de Gaia (Botania)",
+   "color": [
+    120,
+    220,
+    140
+   ],
+   "buffs": [
+    "regeneration:1",
+    "health_boost:1"
+   ],
+   "debuffs": [
+    "weakness:0"
+   ]
+  },
+  {
+   "id": "void_blossom_heart",
+   "entity": "bosses_of_mass_destruction:void_blossom",
+   "tier": 5,
+   "pt": "Coração da Flor do Vazio",
+   "en": "Void Blossom Heart",
+   "boss_pt": "Flor do Vazio (Bosses of Mass Destruction)",
+   "color": [
+    140,
+    60,
+    180
+   ],
+   "buffs": [
+    "absorption:2"
+   ],
+   "debuffs": [
+    "poison:0"
+   ]
+  },
+  {
+   "id": "tyros_heart",
+   "entity": "irons_spellbooks:fire_boss",
+   "tier": 5,
+   "pt": "Coração do Eco de Tyros",
+   "en": "Echo of Tyros Heart",
+   "boss_pt": "Eco de Tyros (Iron's Spells)",
+   "color": [
+    255,
+    90,
+    40
+   ],
+   "buffs": [
+    "fire_resistance:0",
+    "strength:1"
+   ],
+   "debuffs": [
+    "hunger:1"
+   ]
+  },
+  {
+   "id": "cogwork_heart",
+   "entity": "mythsandlegends:cogwork_construct",
+   "tier": 5,
+   "pt": "Coração do Construto de Engrenagens",
+   "en": "Cogwork Construct Heart",
+   "boss_pt": "Construto de Engrenagens (Myths & Legends)",
+   "color": [
+    190,
+    150,
+    70
+   ],
+   "buffs": [
+    "haste:2",
+    "resistance:0"
+   ],
+   "debuffs": [
+    "slowness:0"
+   ]
+  },
+  {
+   "id": "dread_lich_heart",
+   "entity": "iceandfire:dread_lich",
+   "tier": 5,
+   "pt": "Coração do Lich do Pavor",
+   "en": "Dread Lich Heart",
+   "boss_pt": "Lich do Pavor (Ice and Fire)",
+   "color": [
+    80,
+    140,
+    200
+   ],
+   "buffs": [
+    "night_vision:0",
+    "resistance:1"
+   ],
+   "debuffs": [
+    "wither:0"
+   ]
+  },
+  {
+   "id": "scylla_heart",
+   "entity": "cataclysm:scylla",
+   "tier": 6,
+   "pt": "Coração de Scylla",
+   "en": "Scylla Heart",
+   "boss_pt": "Scylla",
+   "color": [
+    40,
+    120,
+    200
+   ],
+   "key": true,
+   "buffs": [
+    "water_breathing:0",
+    "dolphins_grace:0",
+    "strength:1"
+   ],
+   "debuffs": [
+    "weakness:0"
+   ]
+  },
+  {
+   "id": "leviathan_heart",
+   "entity": "cataclysm:the_leviathan",
+   "tier": 6,
+   "pt": "Coração do Leviatã",
+   "en": "Leviathan Heart",
+   "boss_pt": "O Leviatã (Cataclysm)",
+   "color": [
+    30,
+    50,
+    110
+   ],
+   "buffs": [
+    "water_breathing:0",
+    "conduit_power:0",
+    "resistance:0"
+   ],
+   "debuffs": [
+    "slowness:0"
+   ]
+  },
+  {
+   "id": "harbinger_heart",
+   "entity": "cataclysm:the_harbinger",
+   "tier": 6,
+   "pt": "Coração do Arauto",
+   "en": "Harbinger Heart",
+   "boss_pt": "O Arauto (Cataclysm)",
+   "color": [
+    200,
+    40,
+    40
+   ],
+   "buffs": [
+    "strength:1",
+    "haste:1"
+   ],
+   "debuffs": [
+    "wither:1"
+   ]
+  },
+  {
+   "id": "kraken_heart",
+   "entity": "block_factorys_bosses:kraken",
+   "tier": 6,
+   "pt": "Coração de Nerakyss, o Kraken",
+   "en": "Nerakyss the Kraken Heart",
+   "boss_pt": "Nerakyss, o Kraken (BFB)",
+   "color": [
+    110,
+    50,
+    120
+   ],
+   "buffs": [
+    "water_breathing:0",
+    "dolphins_grace:0",
+    "strength:0"
+   ],
+   "debuffs": [
+    "nausea:0"
+   ]
+  },
+  {
+   "id": "sea_serpent_heart",
+   "entity": "iceandfire:sea_serpent",
+   "tier": 6,
+   "pt": "Coração da Serpente Marinha",
+   "en": "Sea Serpent Heart",
+   "boss_pt": "Serpente Marinha (Ice and Fire)",
+   "color": [
+    40,
+    160,
+    150
+   ],
+   "buffs": [
+    "dolphins_grace:0",
+    "water_breathing:0",
+    "speed:0"
+   ],
+   "debuffs": [
+    "hunger:1"
+   ]
+  },
+  {
+   "id": "dread_queen_heart",
+   "entity": "iceandfire:dread_queen",
+   "tier": 6,
+   "pt": "Coração da Rainha do Pavor",
+   "en": "Dread Queen Heart",
+   "boss_pt": "Rainha do Pavor (Ice and Fire)",
+   "color": [
+    60,
+    110,
+    180
+   ],
+   "buffs": [
+    "resistance:1",
+    "absorption:2"
+   ],
+   "debuffs": [
+    "wither:0",
+    "slowness:0"
+   ]
+  },
+  {
+   "id": "amarok_heart",
+   "entity": "mythsandlegends:amarok",
+   "tier": 6,
+   "pt": "Coração de Amarok",
+   "en": "Amarok Heart",
+   "boss_pt": "Amarok (Myths & Legends)",
+   "color": [
+    210,
+    220,
+    230
+   ],
+   "buffs": [
+    "speed:1",
+    "jump_boost:1",
+    "night_vision:0"
+   ],
+   "debuffs": [
+    "hunger:1"
+   ]
+  },
+  {
+   "id": "abaddon_heart",
+   "entity": "mythsandlegends:abaddon",
+   "tier": 6,
+   "pt": "Coração de Abaddon",
+   "en": "Abaddon Heart",
+   "boss_pt": "Abaddon (Myths & Legends)",
+   "color": [
+    150,
+    30,
+    30
+   ],
+   "buffs": [
+    "strength:2",
+    "fire_resistance:0"
+   ],
+   "debuffs": [
+    "wither:1",
+    "darkness:0"
+   ]
+  },
+  {
+   "id": "ender_dragon_heart",
+   "entity": "minecraft:ender_dragon",
+   "tier": 7,
+   "pt": "Coração do Dragão do Fim",
+   "en": "Ender Dragon Heart",
+   "boss_pt": "Dragão do Fim",
+   "color": [
+    120,
+    40,
+    160
+   ],
+   "key": true,
+   "buffs": [
+    "health_boost:2",
+    "regeneration:1",
+    "resistance:1"
+   ],
+   "debuffs": [
+    "darkness:0"
+   ]
+  },
+  {
+   "id": "ender_guardian_heart",
+   "entity": "cataclysm:ender_guardian",
+   "tier": 7,
+   "pt": "Coração do Guardião do Ender",
+   "en": "Ender Guardian Heart",
+   "boss_pt": "Guardião do Ender (Cataclysm)",
+   "color": [
+    90,
+    40,
+    130
+   ],
+   "buffs": [
+    "resistance:2",
+    "absorption:2"
+   ],
+   "debuffs": [
+    "slowness:1"
+   ]
+  },
+  {
+   "id": "warden_heart",
+   "entity": "minecraft:warden",
+   "tier": 7,
+   "pt": "Coração do Warden",
+   "en": "Warden Heart",
+   "boss_pt": "Warden",
+   "color": [
+    20,
+    60,
+    70
+   ],
+   "buffs": [
+    "strength:2",
+    "resistance:1"
+   ],
+   "debuffs": [
+    "darkness:0",
+    "blindness:0"
+   ]
+  },
+  {
+   "id": "doppelganger_heart",
+   "entity": "darkdoppelganger:dark_doppelganger",
+   "tier": 7,
+   "pt": "Coração do Doppelganger Sombrio",
+   "en": "Dark Doppelganger Heart",
+   "boss_pt": "Doppelganger Sombrio",
+   "color": [
+    40,
+    30,
+    50
+   ],
+   "buffs": [
+    "invisibility:0",
+    "speed:1",
+    "strength:1"
+   ],
+   "debuffs": [
+    "unluck:0",
+    "darkness:0"
+   ]
+  },
+  {
+   "id": "obsidilith_heart",
+   "entity": "bosses_of_mass_destruction:obsidilith",
+   "tier": 8,
+   "pt": "Coração do Obsidilith",
+   "en": "Obsidilith Heart",
+   "boss_pt": "Obsidilith (boss final)",
+   "color": [
+    40,
+    30,
+    60
+   ],
+   "buffs": [
+    "resistance:2",
+    "health_boost:3",
+    "absorption:3"
+   ],
+   "debuffs": [
+    "slowness:2",
+    "mining_fatigue:1"
+   ]
+  },
+  {
+   "id": "orchid_queen_heart",
+   "entity": "oddities:queen_of_orchid",
+   "tier": 2,
+   "pt": "Coração da Rainha das Orquídeas",
+   "en": "Queen of Orchid Heart",
+   "boss_pt": "Rainha das Orquídeas (Bosses Oddities)",
+   "color": [
+    205,
+    110,
+    200
+   ],
+   "buffs": [
+    "jump_boost:1",
+    "speed:0"
+   ],
+   "debuffs": [
+    "weakness:0"
+   ]
+  },
+  {
+   "id": "minotaur_heart",
+   "entity": "asterion:minotaur",
+   "tier": 4,
+   "pt": "Coração do Minotauro",
+   "en": "Minotaur Heart",
+   "boss_pt": "Minotauro (Asterion)",
+   "color": [
+    125,
+    72,
+    48
+   ],
+   "buffs": [
+    "strength:1",
+    "resistance:0"
+   ],
+   "debuffs": [
+    "slowness:0"
+   ],
+   "key": true
+  }
+ ]
+}

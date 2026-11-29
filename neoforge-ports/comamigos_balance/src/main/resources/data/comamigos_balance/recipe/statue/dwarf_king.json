@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "dwarfs_tyranny"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SMS",
+    "SHS",
+    "BBB"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:chiseled_stone_bricks"
+    },
+    "M": {
+      "item": "minecraft:iron_block"
+    },
+    "H": {
+      "item": "comamigos_balance:dwarf_king_heart"
+    },
+    "B": {
+      "item": "minecraft:polished_deepslate"
+    }
+  },
+  "result": {
+    "id": "comamigos_balance:boss_statue",
+    "count": 1,
+    "components": {
+      "minecraft:block_entity_data": {
+        "id": "comamigos_balance:boss_statue",
+        "entity": "dwarfs_tyranny:skeleton_dwarf_king"
+      }
+    }
+  }
+}

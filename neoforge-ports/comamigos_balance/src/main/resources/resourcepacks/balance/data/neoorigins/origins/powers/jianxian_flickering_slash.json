@@ -1,0 +1,23 @@
+{
+  "type": "neoorigins:active_dash",
+  "cooldown_icon": "minecraft:diamond_sword",
+  "name": {
+    "text": "Corte Cintilante"
+  },
+  "description": {
+    "text": "Avance num lampejo de aço para encurtar a distância ou fugir."
+  },
+  "power": 2.5,
+  "cooldown_ticks": 80,
+  "allow_vertical": true,
+  "damage": 6.0,
+  "weapon_damage_scale": 0.5,
+  "damage_radius": 2.5,
+  "condition": {
+    "type": "neoorigins:equipped_item",
+    "equipment_slot": "mainhand",
+    "item_condition": {
+      "tag": "minecraft:swords"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "A": {
+      "tag": "irons_spellbooks:wizard_base_chestplate"
+    },
+    "B": {
+      "item": "irons_spellbooks:holy_rune"
+    },
+    "C": {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "ABC",
+    " $ "
+  ],
+  "result": {
+    "id": "irons_spellbooks:priest_chestplate",
+    "count": 1
+  },
+  "show_notification": false
+}

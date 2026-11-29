@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "R": {
+      "item": "irons_spellbooks:rotten_spell_book"
+    },
+    "A": {
+      "item": "minecraft:amethyst_cluster"
+    },
+    "H": {
+      "item": "minecraft:honey_bottle"
+    },
+    "S": {
+      "item": "minecraft:spore_blossom"
+    },
+    "G": {
+      "item": "minecraft:glow_ink_sac"
+    },
+    "C": {
+      "item": "irons_spellbooks:magic_cloth"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " SC",
+    "HRA",
+    "CG ",
+    " $ "
+  ],
+  "result": {
+    "id": "irons_spellbooks:druidic_spell_book",
+    "count": 1
+  },
+  "show_notification": false
+}

@@ -1,0 +1,18 @@
+{
+  "type": "neoorigins:persistent_effect",
+  "cooldown_icon": "minecraft:shulker_shell",
+  "toggleable": true,
+  "default_off": true,
+  "effects": [
+    {
+      "effect": "minecraft:levitation",
+      "amplifier": 0,
+      "ambient": true,
+      "show_particles": false,
+      "show_icon": true
+    }
+  ],
+  "description": {
+    "text": "Quando quiser, você desafia a gravidade e sobe com Levitação I."
+  }
+}

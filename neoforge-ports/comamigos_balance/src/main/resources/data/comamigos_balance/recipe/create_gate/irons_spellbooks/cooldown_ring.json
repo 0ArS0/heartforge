@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "M": {
+      "tag": "c:ingots/copper"
+    },
+    "X": {
+      "item": "irons_spellbooks:mithril_scrap"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " M ",
+    "MXM",
+    " M ",
+    " $ "
+  ],
+  "result": {
+    "id": "irons_spellbooks:cooldown_ring",
+    "count": 1
+  },
+  "show_notification": false
+}

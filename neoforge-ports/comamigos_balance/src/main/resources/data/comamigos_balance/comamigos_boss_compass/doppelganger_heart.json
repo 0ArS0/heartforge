@@ -1,0 +1,17 @@
+{
+  "boss": "doppelganger_heart",
+  "entity": "darkdoppelganger:dark_doppelganger",
+  "tier": 7,
+  "name": "Doppelganger Sombrio",
+  "mode": "summon",
+  "targets": [],
+  "dimension": "minecraft:the_end",
+  "ingredient": "minecraft:crying_obsidian",
+  "attune_text": "A obsidiana chorosa reflete o seu rosto, e a agulha aponta para você mesmo: o Doppelganger nasce de quem o chama.",
+  "book": [
+    "O Doppelganger Sombrio é invocado no End. Faça o Altar Sombrio: obsidiana nos cantos, Olhos do Ender em cima e embaixo, Obsidiana Chorosa nas laterais e Magnetita no centro.",
+    "Faça o Orbe Sombrio: Fragmento de Eco em cima; Estrela do Nether, Bafo de Dragão e Lágrima de Ghast no meio; Pedra Negra embaixo.",
+    "No End, coloque o altar e ofereça o orbe sobre ele. O clone copia o seu equipamento: vestir menos o enfraquece também."
+  ],
+  "key": false
+}

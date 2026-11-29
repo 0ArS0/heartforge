@@ -1,0 +1,11 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "minecraft:generic.armor",
+  "amount": 2.0,
+  "operation": "add_value",
+  "equipment_condition": {
+    "slot": "offhand",
+    "item": "minecraft:shield"
+  },
+  "description": "Treinado na muralha: +2 de armadura segurando um escudo."
+}

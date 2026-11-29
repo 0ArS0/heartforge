@@ -1,0 +1,69 @@
+# Balanceamento
+
+O Heartforge é uma campanha longa para um grupo pequeno: oito eras, cada uma aberta ao forjar e comer um Coração.
+A graça está em **merecer** cada degrau. Toda mudança é julgada por uma pergunta:
+
+> Isso deixa alguém pular uma parte da aventura, ou ficar forte sem ter pagado por isso?
+
+Se a resposta for sim, a mudança precisa de um custo, de um limite, ou não entra.
+
+## Os princípios
+
+1. **Sorte não pode trivializar o jogo.** Nenhum baú, drop ou troca pode entregar cedo algo que resolve uma era
+   inteira. Foi por isso que o equipamento de netherita dos chefes comuns virou diamante.
+2. **Todo poder tem preço.** Recarga, recurso gasto, risco ou uma fraqueza que acompanha. Poder de graça não existe.
+3. **Escala em vez de bloqueio.** Preferimos "funciona pior fora da sua vocação" a "é proibido". Um berserker pode
+   lançar magia; só não pode ser tão bom nisso quanto um mago.
+4. **Cada raça e cada classe tem o seu atrativo.** Se uma opção é a única interessante, as outras estão erradas.
+   Ao fortalecer uma, compare com todas.
+5. **Comodidade não remove desafio.** Facilitar o chato é bem-vindo; facilitar o difícil não. O encantamento de
+   demolição não quebra pedra em área justamente porque isso tornaria a mineração trivial.
+6. **Recompensa modesta.** Missão nunca dá equipamento da era seguinte. Missão simples do caminho principal dá
+   pouco; missão fora do caminho dá mais.
+7. **Exceção é estreita.** Quando uma regra atrapalha um caso legítimo, libera-se aquele caso, não a regra. A cesta
+   de lanche cabe no alforje; baús e mochilas continuam de fora.
+8. **Vale para todos.** Nada de vantagem para um jogador específico. O que um pode, qualquer um na mesma situação
+   pode.
+9. **O mundo conta a história.** Os textos falam de dentro do mundo, em português. A mecânica aparece como algo que
+   acontece ao personagem, não como regra de sistema.
+
+## O que escrever em toda mudança que mexe em poder
+
+Uma tabela de antes e depois, com os números que importam. Exemplo real (salto do dracônico):
+
+| | Antes | Agora |
+|---|---|---|
+| Empurrão para a frente, no chão | 1,35 | 0,6 |
+| Empurrão para cima, no chão | 0,75 | 1,0 |
+| Altura no último estágio | ~7 blocos | ~11 blocos |
+| Recarga | 20 a 35 s | igual |
+
+E, em uma frase cada:
+
+- **o que paga por isso** (recarga, recurso, fraqueza);
+- **o que impede abuso** (não encadeia, não funciona na água, só no chão...);
+- **com o que você comparou** (a habilidade equivalente de outra raça, o item equivalente de outra era);
+- **o efeito colateral que você procurou** (ex.: saltar mais alto fazia a queda machucar, então o amortecimento
+  aumentou junto).
+
+Se o número veio de conta e não de medição em jogo, diga isso.
+
+## Onde ficam os botões
+
+| Assunto | Onde |
+|---|---|
+| Era em que cada equipamento libera | `gen_tiers.py` (dicionário `AUDIT` vence as regras automáticas) |
+| Penalidade de usar equipamento acima da era | `tier/TierLocks.java`, `tier/TierEvents.java` |
+| Magias por raridade e era | `tier/` (compatibilidade com Iron's Spells) |
+| Quantidade e força de monstros | `tier/SpawnBalance.java` e `config/comamigos_balance-common.toml`, seção `[spawns]` |
+| Poderes das raças | `gen_balance.py`, `gen_races.py`; mecânicas em `tier/Signatures.java` e nas classes de cada raça |
+| Afinidade raça + classe | `tier/RaceRules.java` e `gen_affinities.py` (os dois têm de combinar) |
+| Talentos | `gen_skills.py`, `tier/TalentAffinity.java` |
+| Distância e raridade de estruturas | `rebalance_spacing.py` e a configuração do mod |
+| Recompensas de missão e sacolas | `gen_quests.py`, `gen_bags.py` |
+
+## Depois de adicionar um mod com equipamento
+
+Rode no servidor de teste o comando de auditoria (`/heartforge auditgear`, só para operador). Ele lista todo
+equipamento e a era em que caiu. Item forte de mod novo cai, por padrão, na era I, e é aí que mora o perigo.
+Classifique cada um em `gen_tiers.py` antes de publicar.

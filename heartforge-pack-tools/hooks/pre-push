@@ -1,0 +1,30 @@
+#!/bin/sh
+# Trava da oficina: impede enviar o conteudo deste ramo para o "main".
+#
+# O ramo main do 0ArS0/heartforge e o PACK que o jogo de todo mundo baixa a cada abertura. Ele tem de ter o arquivo
+# pack.toml na raiz. Se o conteudo da oficina (codigo, geradores, documentos) for parar la, o atualizador de todos os
+# jogadores deixa de encontrar o pack e ninguem recebe mais atualizacao ate alguem consertar.
+#
+# O main so e alterado pela publicacao (heartforge-pack-tools/publish.sh, a partir da pasta heartforge-pack).
+# Ativar esta trava (uma vez por clone):  git config core.hooksPath heartforge-pack-tools/hooks
+while read local_ref local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = "refs/heads/main" ] || continue
+  # apagar o main (sha zerado) ou enviar algo sem pack.toml na raiz: recusado
+  if echo "$local_sha" | grep -q '^0*$' || ! git cat-file -e "$local_sha:pack.toml" 2>/dev/null; then
+    echo "" >&2
+    echo "=============================== ENVIO RECUSADO ===============================" >&2
+    echo " Voce esta tentando enviar a OFICINA para o ramo MAIN." >&2
+    echo "" >&2
+    echo " O main e o pack que o jogo de TODOS os jogadores baixa ao abrir. Se isto for" >&2
+    echo " enviado para la, o atualizador de todo mundo para de funcionar e ninguem" >&2
+    echo " recebe mais atualizacao ate o main ser restaurado." >&2
+    echo "" >&2
+    echo " O certo: envie para o seu proprio ramo e abra um pull request para 'oficina':" >&2
+    echo "     git push origin HEAD:minha-mudanca" >&2
+    echo "" >&2
+    echo " O main so muda pela publicacao (docs/PUBLICAR.md)." >&2
+    echo "==============================================================================" >&2
+    exit 1
+  fi
+done
+exit 0

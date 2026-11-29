@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 703905857,
+    "separation": 25,
+    "spacing": 31
+  },
+  "structures": [
+    {
+      "structure": "biomeswevegone:prairie_house",
+      "weight": 5
+    },
+    {
+      "structure": "biomeswevegone:abandoned_prairie_house",
+      "weight": 4
+    }
+  ]
+}

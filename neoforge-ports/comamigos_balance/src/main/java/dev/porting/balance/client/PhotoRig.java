@@ -1,0 +1,159 @@
+package dev.porting.balance.client;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
+/**
+ * Test tool, asleep in normal play: it only wakes when the game is started with -Dheartforge.photo=<script file>.
+ * Then, from the title screen, it makes a fresh flat creative world, runs the script and closes the game, so that
+ * looks can be checked from the saved pictures without anyone at the keyboard. Script lines:
+ *   cmd <command without slash>   wait <ticks>   shot <name>   hud on|off   use   break   quit
+ */
+public final class PhotoRig {
+    private PhotoRig() {}
+
+    private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
+    private static final List<String> STEPS = new ArrayList<>();
+    private static int state = 0, wait = 0, next = 0, idle = 0, fpsLeft = 0;
+    private static long fpsSum = 0;
+    private static String fpsLabel = "";
+
+    public static void register(IEventBus gameBus, String script) {
+        try {
+            for (String l : Files.readAllLines(Path.of(script))) if (!l.isBlank() && !l.startsWith("#")) STEPS.add(l.trim());
+        } catch (Exception e) {
+            LOG.warn("PHOTO script unreadable: {}", e.toString());
+            return;
+        }
+        LOG.info("PHOTO rig awake, {} steps", STEPS.size());
+        gameBus.addListener(ClientTickEvent.Post.class, e -> tick());
+    }
+
+    private static void tick() {
+        Minecraft mc = Minecraft.getInstance();
+        try {
+            mc.options.pauseOnLostFocus = false;
+            if (state == 0) {
+                if (mc.screen instanceof TitleScreen && mc.getOverlay() == null) {
+                    if (++idle < 60) return;
+                    state = 1; idle = 0;
+                    String existing = System.getProperty("heartforge.photo.world");
+                    if (existing != null) {         // measure in a copy of a real save instead of the flat test world
+                        LOG.info("PHOTO opening the save {}", existing);
+                        mc.createWorldOpenFlows().openWorld(existing, () -> mc.setScreen(new TitleScreen()));
+                        return;
+                    }
+                    LOG.info("PHOTO making the world");
+                    LevelSettings settings = new LevelSettings("hf_photo", GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
+                            new GameRules(), WorldDataConfiguration.DEFAULT);
+                    mc.createWorldOpenFlows().createFreshLevel("hf_photo", settings, new WorldOptions(1234L, false, false),
+                            ra -> ra.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
+                            mc.screen);
+                } else if (mc.screen != null && !(mc.screen instanceof TitleScreen) && mc.getOverlay() == null && ++idle > 200) {
+                    LOG.info("PHOTO closing a screen in the way: {}", mc.screen.getClass().getName());
+                    mc.setScreen(new TitleScreen());
+                    idle = 0;
+                }
+                return;
+            }
+            if (state == 1) {
+                if (mc.player == null || mc.level == null) return;
+                if (mc.screen != null && ++idle > 100) {
+                    LOG.info("PHOTO closing an in-world screen: {}", mc.screen.getClass().getName());
+                    mc.setScreen(null);
+                    idle = 0;
+                }
+                if (mc.screen == null && ++wait > 100) {
+                    state = 2; wait = 0;
+                    LOG.info("PHOTO in the world");
+                }
+                return;
+            }
+            if (state != 2 || mc.player == null) return;
+            // a minimised window has no picture to save: bring it back before going on
+            if (mc.getWindow().getWidth() < 320 || org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(mc.getWindow().getWindow(), org.lwjgl.glfw.GLFW.GLFW_ICONIFIED) != 0) {
+                org.lwjgl.glfw.GLFW.glfwRestoreWindow(mc.getWindow().getWindow());
+                wait = Math.max(wait, 20);
+            }
+            if (fpsLeft > 0) {        // frames per second, read once a tick over five seconds
+                fpsSum += mc.getFps();
+                if (--fpsLeft == 0) LOG.info("PHOTO fps {} = {}", fpsLabel, fpsSum / 100);
+                return;
+            }
+            if (wait > 0) { wait--; return; }
+            if (next >= STEPS.size()) { state = 3; mc.stop(); return; }
+            String line = STEPS.get(next++);
+            String[] p = line.split(" ", 2);
+            String arg = p.length > 1 ? p[1] : "";
+            LOG.info("PHOTO step: {}", line);
+            switch (p[0]) {
+                case "cmd" -> { mc.player.connection.sendCommand(arg); wait = 2; }
+                case "wait" -> wait = Integer.parseInt(arg);
+                case "hud" -> mc.options.hideGui = arg.equals("off");
+                case "shot" -> { mc.setScreen(null); Screenshot.grab(mc.gameDirectory, arg + ".png", mc.getMainRenderTarget(), c -> LOG.info("PHOTO saved {}", arg)); wait = 5; }
+                case "inv" -> { mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)); wait = 5; }   // opens the inventory
+                case "shotgui" -> { Screenshot.grab(mc.gameDirectory, arg + ".png", mc.getMainRenderTarget(), c -> LOG.info("PHOTO saved {}", arg)); wait = 5; }   // picture with whatever screen is open
+                case "view" -> mc.options.setCameraType(net.minecraft.client.CameraType.values()[Integer.parseInt(arg)]);   // 0 first person, 1 from behind, 2 from the front
+                case "swing" -> mc.player.swing(arg.equals("off") ? net.minecraft.world.InteractionHand.OFF_HAND : net.minecraft.world.InteractionHand.MAIN_HAND);
+                case "use" -> {      // right click on whatever the crosshair is on, with the held item
+                    if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit && mc.gameMode != null)
+                        LOG.info("PHOTO use -> {}", mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit));
+                    wait = 5;
+                }
+                case "hold" -> {     // keeps the use button down ("hold on") or lets it go ("hold off"): eating, drawing a bow
+                    mc.options.keyUse.setDown(arg.equals("on"));
+                    wait = 2;
+                }
+                case "food" -> { LOG.info("PHOTO food | {} | sat {} | nausea {}", mc.player.getFoodData().getFoodLevel(), mc.player.getFoodData().getSaturationLevel(), mc.player.hasEffect(net.minecraft.world.effect.MobEffects.CONFUSION)); wait = 2; }
+                case "break" -> {    // creative: breaks the block under the crosshair at once
+                    if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit && mc.gameMode != null)
+                        LOG.info("PHOTO break -> {}", mc.gameMode.startDestroyBlock(hit.getBlockPos(), hit.getDirection()));
+                    wait = 5;
+                }
+                case "tip" -> {      // the tooltip of the held item, line by line, into the log
+                    for (net.minecraft.network.chat.Component c : net.minecraft.client.gui.screens.Screen.getTooltipFromItem(mc, mc.player.getMainHandItem()))
+                        LOG.info("PHOTO tip | {}", c.getString());
+                    wait = 2;
+                }
+                case "fps" -> { fpsLabel = arg; fpsSum = 0; fpsLeft = 100; }
+                case "shaders" -> {
+                    Object api = Class.forName("net.irisshaders.iris.api.v0.IrisApi").getMethod("getInstance").invoke(null);
+                    Object cfg = api.getClass().getMethod("getConfig").invoke(api);
+                    Class.forName("net.irisshaders.iris.api.v0.IrisApiConfig").getMethod("setShadersEnabledAndApply", boolean.class).invoke(cfg, arg.equals("on"));
+                    wait = 200;
+                }
+                case "clickchat" -> {   // opens the chat and clicks the text of the Nth line from the bottom (0 = newest)
+                    mc.setScreen(new net.minecraft.client.gui.screens.ChatScreen(""));
+                    double mx = 40, my = mc.getWindow().getGuiScaledHeight() - 40 - 9 * Integer.parseInt(arg) - 4;
+                    net.minecraft.network.chat.Style st = mc.gui.getChat().getClickedComponentStyleAt(mx, my);
+                    LOG.info("PHOTO clickchat at {},{} -> {}", mx, my, st == null ? "nothing" : String.valueOf(st.getClickEvent()));
+                    if (st != null) LOG.info("PHOTO clickchat handled {}", mc.screen.handleComponentClicked(st));
+                    wait = 10;
+                }
+                case "sneak" -> { mc.options.keyShift.setDown(arg.equals("on")); wait = 4; }
+                case "satchelswap" -> { net.neoforged.neoforge.network.PacketDistributor.sendToServer(new dev.porting.balance.tier.SatchelBar.Swap()); wait = 5; }
+                case "quit" -> { state = 3; mc.stop(); }
+                default -> LOG.warn("PHOTO unknown step {}", line);
+            }
+        } catch (Throwable t) {
+            LOG.error("PHOTO rig failed", t);
+            state = 3;
+            mc.stop();
+        }
+    }
+}

@@ -1,0 +1,19 @@
+{
+  "boss": "night_lich_heart",
+  "entity": "bosses_of_mass_destruction:lich",
+  "tier": 3,
+  "name": "Lich Noturno (Bosses of Mass Destruction)",
+  "mode": "structure",
+  "targets": [
+    "bosses_of_mass_destruction:lich_tower"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "bosses_of_mass_destruction:soul_star",
+  "attune_text": "A Estrela das Almas puxa a agulha para o rio congelado onde a torre do Lich Noturno corta o céu.",
+  "book": [
+    "A Torre do Lich fica sobre rios congelados. Estrelas das Almas caem raramente de mortos-vivos e, lançadas, voam na direção dela.",
+    "No topo, coloque Estrelas das Almas nos 4 Altares de Pedra Cinzelada para despertar o Lich Noturno.",
+    "Ele flutua fora do alcance das espadas: arco ou magia ajudam muito."
+  ],
+  "key": false
+}

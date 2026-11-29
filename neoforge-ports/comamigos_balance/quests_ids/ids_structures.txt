@@ -1,0 +1,417 @@
+ancient_remnants:cherry_monument
+ancient_remnants:coniferous_monument
+ancient_remnants:hunter_monolith
+ancient_remnants:oakwood_monument
+ancient_remnants:sentinel_monolith
+ancient_remnants:warrior_monolith
+aquamirae:pirate_outpost
+aquamirae:pirate_shelter
+aquamirae:pirate_ship
+aquamirae:shipwreck
+aquamirae:surface/arch
+aquamirae:surface/spiral
+asterion:safe_room
+asterion:underwater_ruin #minecraft:ocean_ruin #minecraft:dolphin_located #quark:prismarine_chest_structures #supplementaries:adventure_map_destinations
+biomeswevegone:abandoned_prairie_house #biomeswevegone:prairie_houses
+biomeswevegone:aspen_manor_1 #biomeswevegone:aspen_manors
+biomeswevegone:aspen_manor_2 #biomeswevegone:aspen_manors
+biomeswevegone:bog_trial #biomeswevegone:bog_trials
+biomeswevegone:dripstone_arch
+biomeswevegone:ironwood_gour_plateau
+biomeswevegone:large_cold_lake
+biomeswevegone:lush_arch
+biomeswevegone:prairie_house #biomeswevegone:prairie_houses
+biomeswevegone:red_rock_arch
+biomeswevegone:rugged_fossil
+biomeswevegone:sharpened_rock
+biomeswevegone:village/forgotten #supplementaries:adventure_map_destinations #biomeswevegone:village #supplementaries:road_sign_destinations #minecraft:village #villagerretaliation:village_footprint
+biomeswevegone:village/pumpkin_patch #supplementaries:adventure_map_destinations #biomeswevegone:village #supplementaries:road_sign_destinations #minecraft:village #villagerretaliation:village_footprint
+biomeswevegone:village/red_rock #supplementaries:adventure_map_destinations #biomeswevegone:village #supplementaries:road_sign_destinations #minecraft:village #villagerretaliation:village_footprint
+biomeswevegone:village/salem #supplementaries:adventure_map_destinations #biomeswevegone:village #supplementaries:road_sign_destinations #minecraft:village #villagerretaliation:village_footprint
+biomeswevegone:village/skyris #supplementaries:adventure_map_destinations #biomeswevegone:village #supplementaries:road_sign_destinations #minecraft:village #villagerretaliation:village_footprint
+biomeswevegone:village/swamp
+block_factorys_bosses:dragon_tower
+block_factorys_bosses:kraken_ship
+block_factorys_bosses:sandworm_nest
+block_factorys_bosses:underworld_arena
+block_factorys_bosses:yeti_hideout
+born_in_chaos_v1:clown_caravan_plains
+born_in_chaos_v1:clown_caravan_savanna
+born_in_chaos_v1:clown_caravan_taiga
+born_in_chaos_v1:dark_tower_forest
+born_in_chaos_v1:dark_tower_plain
+born_in_chaos_v1:dark_tower_taiga
+born_in_chaos_v1:farm
+born_in_chaos_v1:firewell
+born_in_chaos_v1:grave_2003wise
+born_in_chaos_v1:grave_2_dling
+born_in_chaos_v1:grave_d_4rk_devil_x
+born_in_chaos_v1:grave_darktitan
+born_in_chaos_v1:grave_derivas
+born_in_chaos_v1:grave_euthymia
+born_in_chaos_v1:grave_feral
+born_in_chaos_v1:grave_fubuki_banzai
+born_in_chaos_v1:grave_memesus
+born_in_chaos_v1:grave_mike_and_rory
+born_in_chaos_v1:grave_nino_4416
+born_in_chaos_v1:grave_orion
+born_in_chaos_v1:grave_petasi
+born_in_chaos_v1:grave_plug
+born_in_chaos_v1:grave_rotborne
+born_in_chaos_v1:grave_somfunambulist
+born_in_chaos_v1:grave_tem_187
+born_in_chaos_v1:grave_the_gentleman_frog
+born_in_chaos_v1:gravecarrionexe
+born_in_chaos_v1:infernal_pumpkin
+born_in_chaos_v1:mound_of_hounds
+born_in_chaos_v1:observation_tower_forest
+born_in_chaos_v1:observation_tower_plains
+bosa:crow_nest
+bosa:hidey_hole
+bosa:lighthouse
+bosa:makeshift_submarine
+bosa:pirate_outpost_2
+bosses_of_mass_destruction:gauntlet_arena #integrated_api:larger_locate_search
+bosses_of_mass_destruction:lich_tower #bosses_of_mass_destruction:soul_star_target #integrated_api:larger_locate_search
+bosses_of_mass_destruction:obsidilith_arena #integrated_api:larger_locate_search
+bosses_of_mass_destruction:void_blossom #bosses_of_mass_destruction:void_lily_target
+botania:exploration_broken_tree
+botania:exploration_island
+botania:exploration_lake
+botania:exploration_mushroom
+botania:exploration_plant
+botania:exploration_ruin
+cataclysm:abandoned_spire
+cataclysm:abandoned_temple
+cataclysm:abandoned_village
+cataclysm:acropolis #cataclysm:eye_of_storm_located
+cataclysm:amethyst_nest
+cataclysm:ancient_factory #cataclysm:blocked_lake #cataclysm:blocked_geode #cataclysm:blocked_ore #cataclysm:eye_of_mech_located
+cataclysm:burning_arena #cataclysm:blocked_basalt #cataclysm:eye_of_flame_located
+cataclysm:cursed_pyramid #cataclysm:eye_of_desert_located #cataclysm:blocked_geode #cataclysm:blocked_ore #cataclysm:blocked_lake
+cataclysm:desert_occupied_village
+cataclysm:desert_site
+cataclysm:desert_temple
+cataclysm:frosted_prison #cataclysm:eye_of_curse_located
+cataclysm:ruined_citadel #cataclysm:eye_of_ruined_located
+cataclysm:soul_black_smith #cataclysm:blocked_basalt #cataclysm:eye_of_monstrous_located
+cataclysm:sunken_city #cataclysm:blocked_lake #cataclysm:blocked_geode #cataclysm:blocked_multiface #cataclysm:blocked_ore #cataclysm:blocked_magma_block #cataclysm:eye_of_abyss_located
+dungeons_arise:abandoned_temple #integrated_api:larger_locate_search #dungeons_arise:minor_structures #dungeons_arise:dungeons_arise_structures
+dungeons_arise:aviary #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:bandit_towers #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:bandit_village #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:bathhouse #integrated_api:larger_locate_search #dungeons_arise:minor_structures #dungeons_arise:dungeons_arise_structures
+dungeons_arise:ceryneian_hind #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:desert_hall #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:foundry #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:greenwood_pub #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:heavenly_challenger #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:heavenly_conqueror #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:heavenly_rider #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:illager_campsite #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:infested_temple #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:keep_kayra #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:kisegi_sanctuary #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:lighthouse #integrated_api:larger_locate_search #dungeons_arise:minor_structures #dungeons_arise:dungeons_arise_structures
+dungeons_arise:mechanical_nest #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:merchant_campsite #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:mining_complex #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:plague_asylum #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:scorched_mines #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:small_blimp #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:thornborn_towers #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:typhon #integrated_api:larger_locate_search #dungeons_arise:dungeons_arise_structures #dungeons_arise:major_structures
+dungeons_arise:wishing_well #integrated_api:larger_locate_search #dungeons_arise:minor_structures #dungeons_arise:dungeons_arise_structures
+dwarfs_tyranny:abandoned_village #dwarfs_tyranny:on_abandoned_village_maps
+dwarfs_tyranny:village #dwarfs_tyranny:on_village_maps
+hopo:mineshaft/acacia_mineshaft #hopo:mineshaftsstructure
+hopo:mineshaft/bamboo_mineshaft #hopo:mineshaftsstructure
+hopo:mineshaft/biomes/dripstone_mineshaft #hopo:mineshaftsbiomesstructure
+hopo:mineshaft/biomes/lush_mineshaft #hopo:mineshaftsbiomesstructure
+hopo:mineshaft/birch_mineshaft #hopo:mineshaftsstructure
+hopo:mineshaft/cherry_mineshaft #hopo:mineshaftsstructure
+hopo:mineshaft/dark_oak_mineshaft #hopo:mineshaftsstructure
+hopo:mineshaft/deepslate_mineshaft #hopo:mineshaftsstructure
+hopo:mineshaft/jungle_mineshaft #hopo:mineshaftsstructure
+hopo:mineshaft/mangrove_mineshaft #hopo:mineshaftsstructure
+hopo:mineshaft/mud_mineshaft #hopo:mineshaftsstructure
+hopo:mineshaft/oak_mineshaft #hopo:mineshaftsstructure
+hopo:mineshaft/spruce_mineshaft #hopo:mineshaftsstructure
+hopo:mineshaft/stone_mineshaft #hopo:mineshaftsstructure
+hopo:portal/nether/piglin_ruin
+hopo:portal/overworld/portal_deepslate #hopo:portalstructure
+hopo:portal/overworld/portal_dripstone #hopo:portalstructure
+hopo:portal/overworld/portal_lush #hopo:portalstructure
+hopo:portal/overworld/portal_ruined #hopo:portalstructure
+hopo:underwater/underwater_city #minecraft:dolphin_located #hopo:underwaterstructure
+hopo:underwater/underwater_fossils #minecraft:dolphin_located #hopo:underwaterstructure
+hopo:underwater/underwater_small_ruins #minecraft:dolphin_located #hopo:underwaterstructure
+hopo:underwater/underwater_warm_small_ruins #minecraft:dolphin_located #hopo:underwaterstructure
+iceandfire:cyclops_cave
+iceandfire:fire_dragon_cave #iceandfire:dragon_cave
+iceandfire:fire_dragon_roost #iceandfire:dragon_roost
+iceandfire:gorgon_temple #quark:jungle_chest_structures
+iceandfire:graveyard
+iceandfire:hydra_cave
+iceandfire:ice_dragon_cave #iceandfire:dragon_cave
+iceandfire:ice_dragon_roost #iceandfire:dragon_roost
+iceandfire:lightning_dragon_cave #iceandfire:dragon_cave
+iceandfire:lightning_dragon_roost #iceandfire:dragon_roost
+iceandfire:mausoleum
+iceandfire:pixie_village
+iceandfire:siren_island
+irons_spellbooks:ancient_battleground
+irons_spellbooks:catacombs #irons_spellbooks:wayward_compass_locator
+irons_spellbooks:citadel
+irons_spellbooks:evoker_fort
+irons_spellbooks:ice_spider_den
+irons_spellbooks:impaled_icebreaker
+irons_spellbooks:mangrove_hut
+irons_spellbooks:mountain_tower
+irons_spellbooks:pyromancer_tower
+minecraft:ancient_city #minecraft:ancient_city #quark:ancient_chest_structures #dungeon_difficulty:level_3 #dungeon_difficulty:bosses
+minecraft:bastion_remnant #minecraft:bastion_remnant #quark:crimson_chest_structures #dungeon_difficulty:level_4 #supplementaries:adventure_map_destinations
+minecraft:buried_treasure #minecraft:on_treasure_maps
+minecraft:desert_pyramid #quark:birch_chest_structures #dungeon_difficulty:level_2 #minecraft:desert_pyramid #supplementaries:adventure_map_destinations
+minecraft:end_city #quark:purpur_chest_structures #dungeon_difficulty:level_5 #supplementaries:adventure_map_destinations #stellarity:exploration_map/end_city #stellarity:prevents_lingering_potion_buff #minecraft:end_city
+minecraft:fortress #minecraft:fortress #dungeon_difficulty:level_4 #cataclysm:berserker_spawn #quark:nether_brick_chest_structures #quark:soul_bead_target
+minecraft:igloo #supplementaries:adventure_map_destinations #quark:spruce_chest_structures #minecraft:igloo
+minecraft:jungle_pyramid #dungeon_difficulty:level_2 #minecraft:jungle_pyramid #quark:jungle_chest_structures #supplementaries:adventure_map_destinations
+minecraft:mansion #minecraft:on_woodland_explorer_maps #quark:dark_oak_chest_structures #dungeon_difficulty:level_2
+minecraft:mineshaft #minecraft:mineshaft #supplementaries:adventure_map_destinations
+minecraft:mineshaft_mesa #minecraft:mineshaft #supplementaries:adventure_map_destinations
+minecraft:monument #minecraft:on_ocean_explorer_maps #dungeon_difficulty:level_3 #quark:prismarine_chest_structures
+minecraft:nether_fossil #dungeon_difficulty:level_4
+minecraft:ocean_ruin_cold #minecraft:ocean_ruin #minecraft:dolphin_located #quark:prismarine_chest_structures #supplementaries:adventure_map_destinations
+minecraft:ocean_ruin_warm #minecraft:ocean_ruin #minecraft:dolphin_located #quark:prismarine_chest_structures #supplementaries:adventure_map_destinations
+minecraft:pillager_outpost #dungeon_difficulty:level_1 #quark:dark_oak_chest_structures #minecraft:pillager_outpost #supplementaries:adventure_map_destinations
+minecraft:ruined_portal #supplementaries:adventure_map_destinations #quark:crimson_chest_structures #minecraft:ruined_portal
+minecraft:ruined_portal_desert #supplementaries:adventure_map_destinations #quark:crimson_chest_structures #minecraft:ruined_portal
+minecraft:ruined_portal_jungle #supplementaries:adventure_map_destinations #quark:crimson_chest_structures #minecraft:ruined_portal
+minecraft:ruined_portal_mountain #supplementaries:adventure_map_destinations #quark:crimson_chest_structures #minecraft:ruined_portal
+minecraft:ruined_portal_nether #supplementaries:adventure_map_destinations #quark:crimson_chest_structures #minecraft:ruined_portal
+minecraft:ruined_portal_ocean #supplementaries:adventure_map_destinations #quark:crimson_chest_structures #minecraft:ruined_portal
+minecraft:ruined_portal_swamp #supplementaries:adventure_map_destinations #quark:crimson_chest_structures #minecraft:ruined_portal
+minecraft:shipwreck #supplementaries:adventure_map_destinations #minecraft:dolphin_located #minecraft:shipwreck
+minecraft:shipwreck_beached #supplementaries:adventure_map_destinations #minecraft:dolphin_located #minecraft:shipwreck
+minecraft:stronghold #minecraft:eye_of_ender_located #stellarity:stronghold #quark:oak_chest_structures #dungeon_difficulty:level_3
+minecraft:swamp_hut #amendments:add_potion_cauldron #minecraft:cats_spawn_as_black #supplementaries:adventure_map_destinations #minecraft:swamp_hut #minecraft:cats_spawn_in
+minecraft:trail_ruins
+minecraft:trial_chambers #minecraft:on_trial_chambers_maps #stellarity:prevents_lingering_potion_buff #dungeon_difficulty:level_3
+minecraft:village_desert #supplementaries:adventure_map_destinations #quark:birch_chest_structures #supplementaries:road_sign_destinations #minecraft:village #villagerretaliation:village_footprint
+minecraft:village_plains #supplementaries:adventure_map_destinations #supplementaries:road_sign_destinations #quark:oak_chest_structures #minecraft:village #villagerretaliation:village_footprint
+minecraft:village_savanna #supplementaries:adventure_map_destinations #supplementaries:road_sign_destinations #minecraft:village #quark:acacia_chest_structures #villagerretaliation:village_footprint
+minecraft:village_snowy #supplementaries:adventure_map_destinations #supplementaries:road_sign_destinations #quark:spruce_chest_structures #minecraft:village #villagerretaliation:village_footprint
+minecraft:village_taiga #supplementaries:adventure_map_destinations #supplementaries:road_sign_destinations #quark:spruce_chest_structures #minecraft:village #villagerretaliation:village_footprint
+mmr:dark_oak_mineshaft
+mmr:dark_oak_mineshaft_underground
+mmr:deep_dark_mineshaft_underground
+mmr:desert_mineshaft
+mmr:desert_mineshaft_underground
+mmr:jungle_mineshaft
+mmr:jungle_mineshaft_underground
+mmr:mesa_mineshaft
+mmr:mesa_mineshaft_underground
+mmr:mineshaft
+mmr:mineshaft_underground
+mmr:mushroom_mineshaft
+mmr:mushroom_mineshaft_underground
+mmr:nether_mineshaft
+mmr:snowy_mineshaft
+mmr:snowy_mineshaft_underground
+mowziesmobs:frostmaw_spawn #integrated_api:larger_locate_search
+mowziesmobs:monastery #integrated_api:larger_locate_search
+mowziesmobs:umvuthana_grove #integrated_api:larger_locate_search
+mowziesmobs:wrought_chamber #integrated_api:larger_locate_search
+mtr:badlands_temple
+mtr:desert_temple #minecraft:on_desert_pyramid_maps
+mtr:jungle_temple #minecraft:on_jungle_explorer_maps
+mtr:nether_temple
+mtr:ocean_temple #minecraft:on_ocean_explorer_maps
+mtr:stronghold #mtr:eye_of_ender_located #minecraft:eye_of_ender_located
+mvs:acacia_log_pile
+mvs:acacia_tree
+mvs:acacia_well
+mvs:azelea_house
+mvs:barn
+mvs:beach_bar
+mvs:bee_dome
+mvs:bench
+mvs:big_oak_tree
+mvs:birch_log_pile
+mvs:birch_tree
+mvs:birch_well
+mvs:blue_stall
+mvs:boulder
+mvs:campsite
+mvs:cart
+mvs:cartographer_tower
+mvs:castle_ruins
+mvs:cathedral
+mvs:cherry_tree
+mvs:crimson_enchanting_table
+mvs:crystal
+mvs:dark_oak_log_pile
+mvs:dark_oak_tree
+mvs:dark_oak_well
+mvs:dead_tree_acacia
+mvs:dead_tree_birch
+mvs:dead_tree_cherry
+mvs:dead_tree_dark_oak
+mvs:dead_tree_jungle
+mvs:dead_tree_mangrove
+mvs:dead_tree_oak
+mvs:dead_tree_spruce
+mvs:deepslate_house
+mvs:desert_house
+mvs:desert_pump
+mvs:desert_well
+mvs:diorite_and_deepslate_house
+mvs:diorite_tower
+mvs:duck
+mvs:fire_camp
+mvs:floating_islands
+mvs:flower_hole
+mvs:fox_hut
+mvs:gallows
+mvs:haystack
+mvs:horse_campsite
+mvs:horse_pen
+mvs:house
+mvs:jungle_log_pile
+mvs:jungle_palm_tree
+mvs:jungle_tower
+mvs:jungle_tree
+mvs:jungle_well
+mvs:lamp_chest
+mvs:large_cart_1
+mvs:large_cart_2
+mvs:large_floating_island
+mvs:large_mushroom
+mvs:large_warped_tower
+mvs:lecturn_garden
+mvs:lil_house
+mvs:log_ruin
+mvs:medium_bamboo_cart
+mvs:medium_igloo_1
+mvs:medium_igloo_2
+mvs:medium_oak_lantern
+mvs:mine_with_campsite
+mvs:mud_brick_house_1
+mvs:mushroom_pond
+mvs:mushroom_statue
+mvs:mushroom_well
+mvs:nether_devil
+mvs:nether_well
+mvs:oak_log_pile
+mvs:oak_tree
+mvs:oak_well
+mvs:ocean_tower
+mvs:orange_stall
+mvs:out_house
+mvs:paths
+mvs:pile
+mvs:pink_stall
+mvs:prismarine_house_1
+mvs:prismarine_house_2
+mvs:railway
+mvs:rare_well
+mvs:red_stall
+mvs:red_tower
+mvs:rocky_well
+mvs:ruined_beacon
+mvs:shed
+mvs:small_acacia_lantern
+mvs:small_bamboo_lantern
+mvs:small_birch_lantern
+mvs:small_campfire_lantern
+mvs:small_cherry_lantern
+mvs:small_copper_well
+mvs:small_dark_oak_lantern
+mvs:small_igloo
+mvs:small_jungle_lantern
+mvs:small_mangrove_lantern
+mvs:small_oak_lantern
+mvs:small_oak_pond
+mvs:small_pillager_tower
+mvs:small_ruin
+mvs:small_ship
+mvs:small_spruce_lantern
+mvs:small_swamp_house
+mvs:small_tower_well
+mvs:small_well
+mvs:snowy_dog_hut
+mvs:snowy_fossil
+mvs:snowy_well
+mvs:spruce_log_pile
+mvs:spruce_tree
+mvs:spruce_well
+mvs:statue_ruins
+mvs:stone_fountain
+mvs:stone_pillars
+mvs:stone_rock
+mvs:sunzi_gate
+mvs:tall_house
+mvs:tree_monument
+mvs:villager_statue
+mvs:warped_house
+mvs:well
+mvs:wheat_grain_bin
+mvs:windmill
+mvs:wooden_wheat_farm
+mythsandlegends:ancient_vestiges
+mythsandlegends:chronicler_house
+mythsandlegends:mausoleum
+mythsandlegends:old_camp
+mythsandlegends:scorched_nest
+oddities:orchid_shrine
+stellarity:campsite
+stellarity:chapel_of_light #stellarity:exploration_map/chapel
+stellarity:desert_ruin
+stellarity:fishing_hut
+stellarity:fossil
+stellarity:obsidian_spike
+stellarity:old_stronghold #stellarity:stronghold #minecraft:eye_of_ender_located
+stellarity:return_gateway #stellarity:return_gateways #minecraft:eye_of_ender_located
+stellarity:shipwreck/dunes
+stellarity:shipwreck/normal
+stellarity:village #supplementaries:adventure_map_destinations #stellarity:exploration_map/village #supplementaries:road_sign_destinations #minecraft:village #villagerretaliation:village_footprint
+supplementaries:galleon #supplementaries:adventure_map_destinations
+supplementaries:road_sign
+terralith:desert_outpost
+terralith:fortified_desert_village #minecraft:on_desert_village_maps #terralith:fortified_villages
+terralith:fortified_village #minecraft:on_plains_village_maps #terralith:fortified_villages
+terralith:glacial_hut
+terralith:igloo
+terralith:mage_complex #terralith:mage_towers
+terralith:mage_tower #terralith:mage_towers
+terralith:mage_tower_autumn #terralith:mage_towers
+terralith:mage_tower_spring #terralith:mage_towers
+terralith:mage_tower_summer #terralith:mage_towers
+terralith:mage_tower_winter #terralith:mage_towers
+terralith:rubble_desert #terralith:rubble
+terralith:rubble_forest #terralith:rubble
+terralith:rubble_jungle #terralith:rubble
+terralith:rubble_mesa #terralith:rubble
+terralith:rubble_mountain #terralith:rubble
+terralith:rubble_taiga #terralith:rubble
+terralith:spire
+terralith:underground/frosted_dungeon #terralith:underground
+terralith:underground/giant_bee_hive #terralith:underground
+terralith:underground/mining_outpost #terralith:underground
+terralith:underground/oak_cabin #terralith:underground
+terralith:underground/old_refinery #terralith:underground
+terralith:underground/sunken_tower #terralith:underground
+terralith:underground/witch_hut
+terralith:underground_cabin
+terralith:valley_lodge
+terralith:witch_hut
+vampirism:crypt
+vampirism:hunter_camp
+vampirism:hunter_outpost_badlands #vampirism:hunter_outpost
+vampirism:hunter_outpost_desert #vampirism:hunter_outpost
+vampirism:hunter_outpost_plains #vampirism:hunter_outpost
+vampirism:hunter_outpost_vampire_forest #vampirism:hunter_outpost
+vampirism:mother
+vampirism:vampire_altar
+vampirism:vampire_hut

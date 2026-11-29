@@ -1,0 +1,16 @@
+{
+  "type": "neoorigins:active_ability",
+  "cooldown_icon": "minecraft:sugar",
+  "cooldown_ticks": 60,
+  "entity_action": {
+    "type": "neoorigins:dash",
+    "strength": 2.0,
+    "allow_vertical": true,
+    "set_velocity": true
+  },
+  "resource_cost": "neoorigins:umbral_energy",
+  "resource_cost_amount": 20,
+  "description": {
+    "text": "Dispara em alta velocidade na direção em que anda; custa 20 de energia, recarga de 3 s."
+  }
+}

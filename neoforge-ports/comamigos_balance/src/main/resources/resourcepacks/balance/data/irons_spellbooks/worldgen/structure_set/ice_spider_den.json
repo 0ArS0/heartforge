@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "irons_spellbooks:ice_spider_den",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 126346,
+    "spacing": 106,
+    "separation": 62,
+    "type": "minecraft:random_spread"
+  }
+}

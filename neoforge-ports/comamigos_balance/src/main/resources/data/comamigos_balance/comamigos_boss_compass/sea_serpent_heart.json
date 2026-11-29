@@ -1,0 +1,18 @@
+{
+  "boss": "sea_serpent_heart",
+  "entity": "iceandfire:sea_serpent",
+  "tier": 6,
+  "name": "Serpente Marinha (Ice and Fire)",
+  "mode": "biome",
+  "targets": [
+    "#iceandfire:entity_gen/sea_serpent"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "iceandfire:sea_serpent_fang",
+  "attune_text": "A presa de serpente marinha treme, e a agulha aponta para o mar aberto, longe da costa.",
+  "book": [
+    "As serpentes marinhas crescem sem limite no mar aberto. As anciãs são as maiores: afundam barcos.",
+    "Fique fora d'água sempre que puder e ataque quando ela emergir. Um hipocampo ou um dragão domado são a melhor montaria."
+  ],
+  "key": false
+}

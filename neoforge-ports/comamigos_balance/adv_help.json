@@ -1,0 +1,2406 @@
+{
+"aquamirae:adventure/encounter_the_shipbreaker": [
+"O Destruidor de Navios",
+"Encontre o habitante mais temível do Labirinto de Gelo"
+],
+"aquamirae:adventure/find_ice_maze": [
+"Labirinto de Gelo",
+"Entre no Labirinto de Gelo que cobre o bioma de Oceano Congelado Profundo"
+],
+"aquamirae:adventure/obtain_abyssal_upgrade_smithing_template": [
+"Aprimoramento Abissal",
+"Obtenha um Molde de Ferraria de Aprimoramento Abissal"
+],
+"aquamirae:adventure/obtain_all_abyssal_armor": [
+"Um com o Abismo",
+"Obtenha um conjunto completo da Armadura Abissal"
+],
+"aquamirae:adventure/obtain_all_abyssal_weapons": [
+"Arsenal Abissal",
+"Obtenha todas as Armas Abissais"
+],
+"aquamirae:adventure/obtain_all_salvager_armor": [
+"Vestido para as Profundezas",
+"Obtenha um conjunto completo da Armadura de Mergulhador"
+],
+"aquamirae:adventure/obtain_all_terrible_armor": [
+"Terrivelmente Equipado",
+"Obtenha um conjunto completo da Armadura Terrível"
+],
+"aquamirae:adventure/obtain_all_terrible_weapons": [
+"Arsenal Terrível",
+"Obtenha todas as Armas Terríveis"
+],
+"aquamirae:adventure/obtain_frozen_key": [
+"O Mar Morto",
+"Tome a chave do inquieto Fantasma da Capitã Cornelia"
+],
+"aquamirae:adventure/obtain_pirate_pouch": [
+"Deixado para Trás",
+"Encontre uma Bolsa Pirata abandonada em algum lugar do Labirinto de Gelo"
+],
+"aquamirae:adventure/obtain_rune_of_the_storm": [
+"Relíquia das Profundezas",
+"Encontre uma runa ancestral enterrada sob as profundezas congeladas do Labirinto de Gelo"
+],
+"aquamirae:adventure/obtain_shell_horn": [
+"Achado Curioso",
+"Descubra um Chifre de Concha enquanto explora navios piratas congelados"
+],
+"aquamirae:adventure/obtain_ship_graveyard_echo": [
+"Vestígio do Leviatã",
+"Colete o sinistro vestígio deixado pelo Destruidor de Navios"
+],
+"aquamirae:adventure/obtain_terrible_upgrade_smithing_template": [
+"Aprimoramento Terrível",
+"Obtenha um Molde de Ferraria de Aprimoramento Terrível"
+],
+"aquamirae:adventure/obtain_tidepiercer": [
+"Legado de Cornelia",
+"Obtenha o Perfuramarés do derrotado Fantasma da Capitã Cornelia"
+],
+"aquamirae:adventure/survive_the_shipbreaker": [
+"Além do Limite",
+"Leve um golpe direto do Shipbreaker, o grande peixe do Labirinto de Gelo, e continue de pé."
+],
+"aquamirae:adventure/tame_shellback": [
+"Besta de Carga",
+"Crie um Scuttler até se tornar um poderoso Shellback e domestique-o como montaria"
+],
+"artifacts:adventurous_eater": [
+"Comedor aventureiro",
+"Coma um Artefato"
+],
+"artifacts:amateur_archaeologist": [
+"Arqueólogo amador",
+"Encontre um Artefato"
+],
+"biomeswevegone:biomeswevegone/adventure/little_house_on_the_prairie": [
+"Pequena casa na Pradaria",
+"Encontre todas as casas da Pradaria"
+],
+"biomeswevegone:biomeswevegone/adventure/oh_the_biomes_weve_gone": [
+"Oh The Biomes We've Gone",
+"Explore todos os biomas de BWG"
+],
+"biomeswevegone:biomeswevegone/adventure/pale_in_comparison": [
+"Pálido em Comparação",
+"Pise em um Pântano Pálido."
+],
+"biomeswevegone:biomeswevegone/adventure/true_traveler": [
+"Viajante Verdadeiro",
+"Encontre todas as Vilas BWG habitadas"
+],
+"biomeswevegone:biomeswevegone/adventure/witches_road": [
+"A Estrada das Bruxas",
+"Entre na câmara de provações escondida no Pântano Pálido."
+],
+"biomeswevegone:biomeswevegone/husbandry/berrily_alive": [
+"Cheio de Vida e Alegria",
+"Obtenha Mirtilos"
+],
+"biomeswevegone:biomeswevegone/husbandry/forager": [
+"Colheitador",
+"Obtenha Chapéus de Bolota Branca"
+],
+"biomeswevegone:biomeswevegone/husbandry/johnny_appleseed": [
+"Johnny Semeador de Maçãs",
+"Encontre todas as 3 maçãs"
+],
+"botania:challenge/alf_portal_bread": [
+"É por isso que eu assei pão",
+"Envie pão para os elfos"
+],
+"botania:challenge/all_loonium_mobs": [
+"Rei",
+"Mate um de cada monstro invocado pelo Gerânio-do-Saque"
+],
+"botania:challenge/flugel_eye": [
+"Anjo da Morte",
+"Seja recompensado com o Olho de Flügel por um feito heroico"
+],
+"botania:challenge/gaia_guardian_hardmode": [
+"À Mercê de um Sonho",
+"Invoque e derrote um Guardião de Gaia fortalecido no Ritual de Gaia II"
+],
+"botania:challenge/gaia_guardian_no_armor": [
+"Fim de um Mito",
+"Mate um Guardião de Gaia sem usar armadura em qualquer parte da luta"
+],
+"botania:challenge/infinite_fruit": [
+"Innocentia",
+"Seja recompensado com o Fruto de Grisaia por um feito heroico"
+],
+"botania:challenge/king_key": [
+"Um falso, Falso Psicotrópico",
+"Seja recompensado com a Chave da Lei do Rei por um feito heroico"
+],
+"botania:challenge/l20_shard_use": [
+"Fora de Compasso",
+"Erga o solo ao céu com um Fragmento de Laputa Nível XX"
+],
+"botania:challenge/loki_ring": [
+"Aritmética",
+"Seja recompensado com o Anel de Loki por um feito heroico"
+],
+"botania:challenge/loki_ring_many": [
+"Mão em Mão",
+"Coloque mais de 255 blocos adicionais de uma vez com o Anel de Loki"
+],
+"botania:challenge/odin_ring": [
+"Memória do Tempo Perdido",
+"Seja recompensado com o Anel de Odin por um feito heroico"
+],
+"botania:challenge/old_flower_pickup": [
+"Deja Vu",
+"Faça no Boticário de Pétalas uma flor antiga: a Daybloom Motif (2 pétalas amarelas, 1 laranja e 1 azul-clara) ou a Nightshade Motif (2 pétalas pretas, 1 roxa e 1 cinza). Com água no boticário, jogue as pétalas e depois uma semente, e pegue a flor."
+],
+"botania:challenge/pinkinator": [
+"Decorador",
+"Faça uso do Rosainator"
+],
+"botania:challenge/rank_ss_pick": [
+"Um Conto de Seis Trilhões de Anos e uma Noite",
+"Cave através do mundo usando um Terra-Destruidor de nível SS"
+],
+"botania:challenge/super_corporea_request": [
+"Garota Invasora",
+"Solicite com sucesso 65.536 de um único item em um Índice de Corporea"
+],
+"botania:challenge/thor_ring": [
+"Um Passo em Camadas",
+"Seja recompensado com o Anel de Thor por um feito heroico"
+],
+"botania:main/bauble_wear": [
+"Artes Interiores",
+"Crie qualquer tipo de Trinket e equipe-o"
+],
+"botania:main/brew_pickup": [
+"Azuis da Infância",
+"Crie um Fermentador Botânico para fazer poções de sua preferência"
+],
+"botania:main/bubbell_pickup": [
+"Garota do Mar Profundo",
+"Crie uma Campainha-Bolha para fazer construções subaquáticas"
+],
+"botania:main/cacophonium_craft": [
+"Alma Amante de Barulho",
+"Crie um Cacofônio para irritar seus inimigos"
+],
+"botania:main/corporea_craft": [
+"Herói de Pacotes",
+"Crie um bloco que faça uso da Rede de Corporea"
+],
+"botania:main/crafting_halo_craft": [
+"Segmentos Azuis",
+"Crie um Halo de Criação para facilitar montagem de itens"
+],
+"botania:main/dandelifeon_pickup": [
+"Buraco de Donut",
+"Crie uma Dente-de-Leão da Vida e desafie sua mente com ela"
+],
+"botania:main/dirt_rod_craft": [
+"Sino Rochoso",
+"Crie um graveto su- er... Cajado das Terras"
+],
+"botania:main/elf_lexicon_pickup": [
+"Saber dos Elfos",
+"Lance o Lexica Botania pelo portal de Alfheim aberto e apanhe o livro que os elfos devolvem."
+],
+"botania:main/elf_portal_open": [
+"Chamado do Mundo",
+"Abra um portal para o reino de Alfheim"
+],
+"botania:main/enchanter_make": [
+"Tudo e Mais Um Pouco",
+"Crie um Encantador de Mana para ter controle sobre encantamentos"
+],
+"botania:main/ender_air_make": [
+"Imitação de Ar",
+"Colete um Frasco de ar do End"
+],
+"botania:main/flower_pickup": [
+"Céu do Começo",
+"Colete uma Flor Mística do mundo"
+],
+"botania:main/functional_flower": [
+"Um Vivace Extático",
+"Faça uma Flor Funcional em um Boticário de Pétalas"
+],
+"botania:main/gaia_guardian_kill": [
+"Morte e Busca",
+"Invoque e derrote um Guardião de Gaia para um Ritual de Gaia"
+],
+"botania:main/generating_flower": [
+"Magia Elétrica",
+"Faça uma flor geradora em um Boticário de Pétalas"
+],
+"botania:main/heisei_dream_pickup": [
+"Cataclisma Heisei",
+"Crie uma Sonho-de-Heisei para causar uma rebelião entre os monstros"
+],
+"botania:main/kekimurus_pickup": [
+"Passo Pós-Aula",
+"Crie uma Kekimurus para produzir grandes quantidades de Mana"
+],
+"botania:main/lexicon_use": [
+"Um Ideólogo Lógico Realista",
+"Abra o Lexica Botania e dê uma olhada nas entradas"
+],
+"botania:main/luminizer_ride": [
+"Salão de Dança do Fim do Mundo",
+"Crie alguns Luminizadores e use eles para transporte"
+],
+"botania:main/mana_blaster_shoot": [
+"M'aider Stranded Girl",
+"Crie e dispare um Disparador de Mana"
+],
+"botania:main/mana_bomb_ignite": [
+"Sob os Fragmentos",
+"Crie um Devastador Manico, e o acenda em um lugar distante"
+],
+"botania:main/mana_cart_craft": [
+"Manual de Dominação do Mundo",
+"Crie um Carrinho com Poço de Mana para transporte de mana a longas distâncias"
+],
+"botania:main/mana_cookie_eat": [
+"Heresia Podre e Chocolate",
+"Infunda e coma um delicioso Biscoito da Totalidade"
+],
+"botania:main/mana_pool_pickup": [
+"Onda Vívida",
+"Crie um Reservatório de Mana para armazenar Mana"
+],
+"botania:main/manaweave_armor_craft": [
+"Floresta de Imaginação",
+"Faça um Robe de Tecido de Mana para melhorar seus cajados"
+],
+"botania:main/pollidisiac_pickup": [
+"Romeu e Cinderela",
+"Crie uma Polledisiaca, espalhe o amor no ar"
+],
+"botania:main/rune_pickup": [
+"Doce Explosivo",
+"Use um Altar Rúnico para criar uma Runa"
+],
+"botania:main/spark_craft": [
+"Propulsão Vital",
+"Crie uma Fagulha para ajudar a transferir Mana"
+],
+"botania:main/spawner_mover_use": [
+"Posso tirar meu (rasurado)",
+"Use um Agregador de Vida para transportar um Invocador de Monstros"
+],
+"botania:main/terrasteel_pickup": [
+"Dançarino no escuro",
+"Conjure um lingote de Aço-Terra usando uma Placa de Aglomeração Terrestre"
+],
+"botania:main/terrasteel_weapon_craft": [
+"Paranoia Remota",
+"Arme-se com uma arma feita de Aço-Terra"
+],
+"botania:main/tiara_wings": [
+"Atirador de Corações",
+"Crie e adorne uma Tiara Flügel com Asas Flügel"
+],
+"botania:main/tiny_potato_pet": [
+"Apenas Seja Amigo",
+"Faça uma batatinha e domestique ela"
+],
+"cataclysm:find_acropolis": [
+"Acropolis",
+"Encontre a Acrópole"
+],
+"cataclysm:find_ancient_factory": [
+"Fora-do-lugar",
+"Encontre uma Fábrica ancestral"
+],
+"cataclysm:find_burning_arena": [
+"Uma Arena em chamas",
+"Encontre uma Arena do Fogo"
+],
+"cataclysm:find_cursed_pyramid": [
+"Uma Pirâmide amaldiçoada",
+"Encontre uma Pirâmide amaldiçoada"
+],
+"cataclysm:find_frosted_prison": [
+"Uma Prisão congelada",
+"Encontre a Prisão do Gelo"
+],
+"cataclysm:find_ruined_citadel": [
+"Uma Cidadela arruinada",
+"Encontre uma Cidadela em ruínas"
+],
+"cataclysm:find_soul_black_smith": [
+"O Ferreiro das Almas",
+"Encontre uma Forja das Almas"
+],
+"cataclysm:find_sunken_city": [
+"Uma Cidade profunda",
+"Encontre a Cidade abissal"
+],
+"cataclysm:kill_all_bosses": [
+"Soberania Cataclísmica",
+"Abata cada um dos grandes flagelos: Netherite Monstrosity, Ignis, Ender Guardian, Harbinger, Leviathan, Ancient Remnant, Maledictus e Scylla."
+],
+"cataclysm:kill_clawdian": [
+"Não tão camarão agora",
+"Destrua um Garradião"
+],
+"cataclysm:kill_ender_golem": [
+"Um Golpe final",
+"Destrua um Golem do End"
+],
+"cataclysm:kill_revenant": [
+"A Coisa imperfeita",
+"Destrua um Fantasma incendiado"
+],
+"cataclysm:root": [
+"O Primeiro Passo",
+"Tenha uma bancada de trabalho nas mãos."
+],
+"create:andesite_casing": [
+"A Idade do Andesito",
+"Aplique Liga de Andesito na madeira descascada, criando um revestimento básico para as suas máquinas"
+],
+"create:arm_blaze_burner": [
+"Queimando as estribeiras",
+"Faça com que um Braço Mecânico abasteça um Queimador de Blaze"
+],
+"create:arm_many_targets": [
+"Braço de ferro",
+"Programe um Braço Mecânico com dez ou mais locais de saída"
+],
+"create:belt": [
+"Correia de alga",
+"Conecte dois Eixos com uma Esteira Mecânica"
+],
+"create:brass": [
+"Ligas de verdade",
+"Use Barras de Cobre e Zinco para criar uma Barra de Latão em uma Batedeira Mecânica aquecida por Blaze"
+],
+"create:brass_casing": [
+"A Idade do Latão",
+"Aplique Barras de Latão na madeira descascada, criando um revestimento para máquinas mais sofisticadas"
+],
+"create:burner": [
+"Fogueira viva",
+"Obtenha um Queimador de Blaze"
+],
+"create:cardboard": [
+"Caixotes do ofício",
+"Produza ou obtenha seu primeiro Papelão"
+],
+"create:cardboard_armor": [
+"Furtividade total",
+"Saia de fininho por aí com uma Armadura de Papelão"
+],
+"create:chocolate_bucket": [
+"Um mundo de pura fantasia",
+"Obtenha um balde de chocolate derretido"
+],
+"create:chute": [
+"Logística Vertical",
+"Transporte itens utilizando a Calha"
+],
+"create:clockwork_bearing": [
+"Hora da engenhoca",
+"Ative uma estrutura conectada a um Rolamento de Relógio"
+],
+"create:compacting": [
+"Compactação",
+"Use uma Prensa Mecânica para prensar itens em uma Bacia"
+],
+"create:conductor": [
+"Aulas sobre trilhos",
+"Instrua um Maquinista com uma programação"
+],
+"create:contraption_actors": [
+"Movimento com propósito",
+"Crie uma engenhoca com brocas, serras ou coletores a bordo"
+],
+"create:copper_casing": [
+"A Idade do Cobre",
+"Use Barras de Cobre na madeira descascada, criando um revestimento impermeável para suas máquinas"
+],
+"create:crusher_maxed_0000": [
+"Amassei",
+"Opere um par de rodas de moer na velocidade máxima"
+],
+"create:crushing_wheel": [
+"Rodas, Esmagam!",
+"Crie e dê poder para um par de Rodas de Moer"
+],
+"create:deployer": [
+"Inteligencia Artificial",
+"Posicione e ative um Implantador, uma cópia perfeita de você mesmo"
+],
+"create:display_board_0": [
+"Horários dinâmicos",
+"Exiba a previsão de chegada de um trem no seu painel de exibição com a ajuda da conexão de placa de exibição"
+],
+"create:display_link": [
+"Análise",
+"Use um Transmissor de Exibição para visualizar informações"
+],
+"create:diving_suit": [
+"Preparado Para As Profundezas",
+"Equipe um capacete de mergulhador com o tanque de cobre e pule na água"
+],
+"create:diving_suit_lava": [
+"Nadando com os Lavagantes",
+"Tente mergulhar na lava com seus equipamentos de mergulho de Netherita"
+],
+"create:drain": [
+"Cambalhotas de Drenagem",
+"Assista a um Ralo esvaziar um item contendo algum fluido"
+],
+"create:ejector_maxed": [
+"Especialista em arremesso",
+"Seja lançado a mais de 30 blocos por uma Catapulta"
+],
+"create:encased_fan": [
+"Wind Maker",
+"Coloque e ative um Ventilador Revestido"
+],
+"create:extendo_grip": [
+"Ponhonhóin!",
+"Faça uma Mão Extensora"
+],
+"create:factory_gauge": [
+"Alta Logística",
+"Acione uma solicitação de caixote automática usando os Indicadores de Fábrica"
+],
+"create:fan_processing": [
+"Processando por Partículas",
+"Use um Ventilador Revestido para processar materiais"
+],
+"create:fist_bump": [
+"Toca Aqui",
+"Ponha dois Deployers frente a frente, com um bloco de espaço entre eles, e dê rotação aos dois: eles se cumprimentam."
+],
+"create:foods": [
+"Dieta Balanceada",
+"Use a mesma bica para produzir bagas com chocolate, maçã com mel e rolinho doce"
+],
+"create:frogport": [
+"Funis Famintos",
+"Pegue pacotes de sua Unidade de Tração usando o Cururu Entregador"
+],
+"create:funnel": [
+"Estética de aeroporto",
+"Extraia ou insira itens num contêiner usando um Funil Bidirecional"
+],
+"create:glass_pipe": [
+"Espião de Fluxo",
+"Utilize a Chave-inglesa em um tubo que contém algum fluido"
+],
+"create:haunted_bell": [
+"Sexto Sentido",
+"Toque um Sino Assombrado"
+],
+"create:honey_drain": [
+"Apicultura Autônoma",
+"Use canos para sugar o mel de colmeias naturais ou artificiais"
+],
+"create:hose_pulley": [
+"Vazamento Industrial",
+"Desça uma roldana de mangueira e assista esta drenar ou encher qualquer corpo de fluido"
+],
+"create:hose_pulley_lava": [
+"Extraindo o Manto",
+"Bombeie lava de uma fonte grande o bastante para ser considerada infinita"
+],
+"create:linked_controller": [
+"Ativação Remota",
+"Ative uma conexão de redstone usando um controle conectado"
+],
+"create:long_train": [
+"Esforços Ambiciosos",
+"Crie um trem com pelo menos 6 vagões"
+],
+"create:long_travel": [
+"Viagem de campo",
+"Deixe um assento de trem a mais de 5000 blocos de distância da onde você começou a viagem"
+],
+"create:mechanical_arm": [
+"Mãos Ocupadas",
+"Assista seu Braço Mecânico transportar seu primeiro item"
+],
+"create:mechanical_crafter": [
+"Fabricação Automática",
+"Coloque e ative alguns Fabricadores Mecânicos"
+],
+"create:mechanical_mixer": [
+"Misturando",
+"Combine ingredientes em uma Batedeira Mecânica"
+],
+"create:mechanical_press": [
+"Bam!",
+"Crie algumas chapas na Prensa Mecânica"
+],
+"create:mechanical_pump_0": [
+"Sob Pressão",
+"Coloque e ative uma bomba mecânica"
+],
+"create:millstone": [
+"Moedor Portátil",
+"Coloque e energize um moedor"
+],
+"create:packager": [
+"Pós-produção",
+"Embale itens de um inventário usando a Empacotadora"
+],
+"create:portable_storage_interface": [
+"Troca em Movimento",
+"Use uma interface de armazenamento portátil para extrair ou inserir itens numa engenhoca"
+],
+"create:potato_cannon": [
+"Batata-quente",
+"Derrote um inimigo com o seu canhão de batatas"
+],
+"create:potato_cannon_collide": [
+"Fogos de artifício veganos",
+"Faça com que diferentes projéteis do canhão de batatas colidam entre si"
+],
+"create:precision_mechanism": [
+"Curiosidades Complexas",
+"Monte um mecanismo de precisão"
+],
+"create:pulley_maxed": [
+"Corda Para Lugar Nenhum",
+"Estenda uma corda por mais de 200 blocos de profundidade"
+],
+"create:rose_quartz": [
+"Turbinado",
+"Use uma lixa para polir um quartzo rosa"
+],
+"create:saw_processing": [
+"O Mais Temido da Oficina",
+"Use uma Serra Mecânica de pé para processar materiais"
+],
+"create:self_deploying": [
+"Piloto Automático",
+"Crie uma Engenhoca de Carrinhos de Mina que coloque trilhos à frente de si mesma"
+],
+"create:shifting_gears": [
+"Mudança de Marcha",
+"Conecte uma Engrenagem Grande com uma Engrenagem Pequena para mudar a velocidade da sua Engenhoca"
+],
+"create:speed_controller": [
+"Engenheiros Odeiam Esse Simples truque!",
+"Ajuste a sua engenhoca com um Controlador de Velocidade de Rotação"
+],
+"create:spout": [
+"Splash!",
+"Assista um contêiner ser preenchido usando uma bica"
+],
+"create:steam_engine": [
+"A Usina",
+"Use um motor a vapor para gerar torque"
+],
+"create:steam_engine_maxed": [
+"À Todo Vapor!",
+"Opere uma caldeira na potência máxima"
+],
+"create:steam_whistle": [
+"Voz de Um Anjo",
+"Ative um Apito a Vapor"
+],
+"create:stock_ticker": [
+"Olha o Pedido!",
+"Faça uma criatura entrar em um estágio não remunerado e faça o seu primeiro pedido"
+],
+"create:stressometer": [
+"Clima tenso entre os eixos",
+"Obtenha uma leitura exata de um Tensômetro com a ajuda dos Óculos de Engenheiro"
+],
+"create:sturdy_sheet": [
+"As Rochas mais Resistentes",
+"Monte uma Chapa Resistente refinado Obsidiana Esmagada"
+],
+"create:super_glue": [
+"Área de Conexão",
+"Cole alguns blocos em um grupo"
+],
+"create:table_cloth_shop": [
+"Portas Abertas",
+"Coloque itens para vender usando um pano de mesa"
+],
+"create:track_0": [
+"Uma Nova Medida",
+"Obtenha Trilhos de Trem"
+],
+"create:track_crafting_factory": [
+"Fábrica de Trilhos",
+"Produza mais de 1000 Trilhos de Trem no mesmo fabricador mecânico"
+],
+"create:track_signal": [
+"Controle de Tráfego",
+"Coloque um Sinal de Trem"
+],
+"create:train": [
+"Todos a Bordo!",
+"Monte o seu primeiro Trem"
+],
+"create:train_casing_00": [
+"A Era da Locomoção",
+"Use Chapas Resistentes para criar o revestimento para componentes ferroviários"
+],
+"create:train_portal": [
+"Transporte Dimensional",
+"Ande de trem através de um portal do Nether"
+],
+"create:train_whistle": [
+"Tchuu Tchuu!",
+"Monte um apito a vapor no seu trem e ative ele enquanto dirige"
+],
+"create:water_supply": [
+"Coletor de Poças",
+"Use a extremidade sugante de um cano ou bomba para coletar blocos de água"
+],
+"create:water_wheel": [
+"Aproveitamento Hidráulico",
+"Coloque uma Roda D'água e tente girá-la"
+],
+"create:windmill": [
+"Um Ventinho Bom",
+"Monte um moinho de vento"
+],
+"create:windmill_maxed": [
+"Forte Como um Furacão!",
+"Monte um moinho de vento com força máxima"
+],
+"create_connected:brass_gearbox": [
+"Organização Séria",
+"Coloque uma Caixa de Transmissão de Latão"
+],
+"create_connected:control_chip": [
+"Fabricação Precisa",
+"Monte um Circuito de Controle"
+],
+"create_connected:kinetic_battery": [
+"Totalmente Carregado",
+"Carregar uma Bateria Cinética para cheio"
+],
+"create_connected:overstress_clutch": [
+"Disjuntor",
+"Ative uma Embreagem de Estresse"
+],
+"create_connected:sequenced_pulse_generator": [
+"Supremacia Computacional",
+"Coloque um Gerador de Pulsos Sequenciais"
+],
+"create_connected:shear_pin": [
+"Plac!",
+"Exploda um Eixo Frágil"
+],
+"create_enchantment_industry:blazing_enchantment": [
+"Encantamento Flamejante",
+"Encante um item não encantado usando um Encantador Blaze"
+],
+"create_enchantment_industry:blazing_fusion": [
+"Fusão Flamejante",
+"Funda dois itens iguais usando um Forjador Blaze"
+],
+"create_enchantment_industry:brand_registry": [
+"Registro de Marca",
+"Use uma Impressora para renomear um item"
+],
+"create_enchantment_industry:copiable_mystery": [
+"Mistério Copiável",
+"Copie um Livro Encantado usando uma Impressora"
+],
+"create_enchantment_industry:experienced_engineer": [
+"Engenheiro Experiente",
+"Obtenha algumas Pepitas de Experiência"
+],
+"create_enchantment_industry:gone_with_the_foil": [
+"Foi-se com a Folha",
+"Veja um item encantado ser desencantado por uma Mó Mecânica"
+],
+"create_enchantment_industry:grind_to_polish": [
+"Moa para Polir",
+"Passe um Quartzo-Rosa por uma Mó Mecânica em movimento para poli-lo, no lugar da lixa."
+],
+"create_enchantment_industry:lightning_catalysis": [
+"Catálise de Raio",
+"Obtenha Super Experiência"
+],
+"create_enchantment_industry:lumen_nexus": [
+"Nexus de Lúmen",
+"Obtenha uma Lanterna de Experiência"
+],
+"create_enchantment_industry:magic_unbinding": [
+"Desvinculação Mágica",
+"Remova o encantamento de um item usando um Forjador Blaze"
+],
+"create_enchantment_industry:paradox_fusion": [
+"Fusão do Paradoxo",
+"No Forjador Blaze abastecido com Super Experiência, una em um só item dois encantamentos que normalmente não convivem (como Afiação e Julgamento)."
+],
+"create_enchantment_industry:probability_spike": [
+"Pico de Probabilidade",
+"Encante com o Encantador Blaze abastecido com Super Experiência até sair um encantamento de tesouro (como Remendo)."
+],
+"create_enchantment_industry:sigil_casting": [
+"Lançamento de Sigilos",
+"Aplique um Template de Encantamento usando um Forjador Blaze"
+],
+"create_enchantment_industry:sigil_forging": [
+"Forjamento de Sigilos",
+"Adicione um novo encantamento a um Template de Encantamento usando um Encantador Blaze"
+],
+"create_enchantment_industry:spirit_taking": [
+"Tomada de Espírito",
+"Armazene sua experiência usando uma Escotilha de Experiência"
+],
+"create_enchantment_industry:spiritual_return": [
+"Retorno Espiritual",
+"Recupere um pouco de experiência usando uma Escotilha de Experiência"
+],
+"create_enchantment_industry:transcendent_overclock": [
+"Sobrecarga Transcendente",
+"Com Super Experiência no Forjador Blaze, leve um encantamento além do nível máximo normal."
+],
+"dungeons_arise:find_abandoned_temple": [
+"O Templo Abandonado",
+"Pise dentro do Templo Abandonado, ruína de pedra tomada pela selva."
+],
+"dungeons_arise:find_aviary": [
+"O Aviário",
+"Pise dentro do Aviário, a grande gaiola de pedra erguida nos desertos e savanas."
+],
+"dungeons_arise:find_bandit_towers": [
+"Torres dos Bandidos",
+"Pise dentro das Torres dos Bandidos, o par de torres de madeira ligadas por pontes."
+],
+"dungeons_arise:find_bandit_village": [
+"Vila dos Bandidos",
+"Pise dentro da Vila dos Bandidos, o acampamento fortificado dos saqueadores."
+],
+"dungeons_arise:find_bathhouse": [
+"A Casa de Banhos",
+"Pise dentro da Casa de Banhos, o palácio de águas termais."
+],
+"dungeons_arise:find_ceryneian_hind": [
+"A Corça de Cerineia",
+"Chegue aos ossos gigantes da Corça de Cerineia, caída nas florestas."
+],
+"dungeons_arise:find_desert_hall": [
+"O Salão do Deserto",
+"Pise dentro do Salão do Deserto, o palácio de arenito dos antigos reis."
+],
+"dungeons_arise:find_foundry": [
+"A Fundição",
+"Pise dentro da Fundição, a grande forja abandonada das montanhas."
+],
+"dungeons_arise:find_greenwood_pub": [
+"A Taverna do Bosque",
+"Pise dentro da Taverna do Bosque, escondida entre as árvores."
+],
+"dungeons_arise:find_heavenly_challenger": [
+"O Desafiante Celeste",
+"Suba a bordo do Desafiante Celeste, um dos grandes navios voadores."
+],
+"dungeons_arise:find_heavenly_conqueror": [
+"O Conquistador Celeste",
+"Suba a bordo do Conquistador Celeste, o maior dos navios voadores."
+],
+"dungeons_arise:find_heavenly_rider": [
+"O Cavaleiro Celeste",
+"Suba a bordo do Cavaleiro Celeste, o menor dos navios voadores."
+],
+"dungeons_arise:find_illager_campsite": [
+"Acampamento dos Illagers",
+"Pise dentro de um acampamento de illagers, com suas tendas e fogueiras."
+],
+"dungeons_arise:find_infested_temple": [
+"O Templo Infestado",
+"Pise dentro do Templo Infestado, coberto de teias e ninhos."
+],
+"dungeons_arise:find_keep_kayra": [
+"Fortaleza Kayra",
+"Pise dentro da Fortaleza Kayra, o castelo no alto das montanhas."
+],
+"dungeons_arise:find_kisegi_sanctuary": [
+"Santuário Kisegi",
+"Pise dentro do Santuário Kisegi, o templo de madeira vermelha."
+],
+"dungeons_arise:find_lighthouse": [
+"O Farol",
+"Chegue a um Farol na costa."
+],
+"dungeons_arise:find_mechanical_nest": [
+"Ninho Mecânico",
+"Pise dentro do Ninho Mecânico, a oficina de engrenagens cravada na rocha."
+],
+"dungeons_arise:find_merchant_campsite": [
+"Acampamento dos Mercadores",
+"Chegue a um acampamento de mercadores, com carroças e tendas."
+],
+"dungeons_arise:find_mining_complex": [
+"Complexo Mineiro",
+"Pise dentro do Complexo Mineiro, as galerias de extração abandonadas."
+],
+"dungeons_arise:find_plague_asylum": [
+"O Asilo da Peste",
+"Pise dentro do Asilo da Peste, o hospital murado e silencioso."
+],
+"dungeons_arise:find_scorched_mines": [
+"Minas Calcinadas",
+"Pise dentro das Minas Calcinadas, galerias queimadas das terras áridas."
+],
+"dungeons_arise:find_small_blimp": [
+"Nas Alturas",
+"Suba a bordo de um pequeno dirigível à deriva no céu."
+],
+"dungeons_arise:find_thornborn_towers": [
+"Torres Thornborn",
+"Pise dentro das Torres Thornborn, erguidas no meio da selva."
+],
+"dungeons_arise:find_typhon": [
+"Typhon",
+"Chegue à carcaça do Typhon, a fera marinha encalhada na praia."
+],
+"dungeons_arise:find_wishing_well": [
+"O Poço dos Desejos",
+"Chegue a um Poço dos Desejos."
+],
+"dwarfs_tyranny:progression/a_curious_sparkle": [
+"Um Brilho Curioso",
+"Obtenha uma gema incomum (abra geodos)."
+],
+"dwarfs_tyranny:progression/a_dwarf_in_need": [
+"Um Anão em Apuros",
+"Entregue a um anão a gema que ele pede, pela primeira vez."
+],
+"dwarfs_tyranny:progression/a_fair_trade": [
+"Troca Justa",
+"Compre qualquer coisa de um anão mercador."
+],
+"dwarfs_tyranny:progression/a_kings_ransom": [
+"O Resgate de um Rei",
+"Atenda um pedido de gema épica de um anão."
+],
+"dwarfs_tyranny:progression/a_living_city": [
+"Uma Cidade Viva",
+"Fique perto dos anões até ver dois deles conversando."
+],
+"dwarfs_tyranny:progression/a_proper_job": [
+"Serviço de Verdade",
+"Conclua um contrato de dificuldade normal do Chefe Anão."
+],
+"dwarfs_tyranny:progression/a_rare_find": [
+"Achado Raro",
+"Obtenha uma gema rara."
+],
+"dwarfs_tyranny:progression/ancient_engineering": [
+"Engenharia Antiga",
+"Encaixe uma runa em um Ancient Chest."
+],
+"dwarfs_tyranny:progression/ancient_storage": [
+"Depósito Antigo",
+"Abra um Ancient Chest pela primeira vez."
+],
+"dwarfs_tyranny:progression/armed_to_the_teeth": [
+"Armado até os Dentes",
+"Dispare, com gás, cada uma das armas anãs: Nail Gun, Flamethrower, Lightning Gun e Grappler Gun."
+],
+"dwarfs_tyranny:progression/bob_ross_would_be_proud": [
+"Mão de Artista",
+"Pinte um desenho em uma Pet Rock."
+],
+"dwarfs_tyranny:progression/bridge_over_troubled_cavern": [
+"Ponte Sobre o Abismo",
+"Faça um Bridger projetar a ponte no alcance máximo."
+],
+"dwarfs_tyranny:progression/clad_in_mythril": [
+"Vestido de Mythril",
+"Tenha as quatro peças da armadura de Mythril."
+],
+"dwarfs_tyranny:progression/crack_it_open": [
+"Quebre e Veja",
+"Abra um geodo."
+],
+"dwarfs_tyranny:progression/do_not_touch": [
+"Não Toque",
+"Passe favo de mel em uma Pet Rock para encerá-la."
+],
+"dwarfs_tyranny:progression/down_where_the_stone_sings": [
+"Onde a Pedra Canta",
+"Chegue a uma cidade anã subterrânea."
+],
+"dwarfs_tyranny:progression/dressed_like_a_dwarf": [
+"Vestido como Anão",
+"Tenha as quatro peças da Dwarven Armor."
+],
+"dwarfs_tyranny:progression/drums_in_the_deep": [
+"Tambores nas Profundezas",
+"Toque o Colony Drum de um assentamento anão."
+],
+"dwarfs_tyranny:progression/dwarven_alchemy": [
+"Alquimia Anã",
+"Beba um Deepbrew pela primeira vez."
+],
+"dwarfs_tyranny:progression/dwarven_infrastructure": [
+"Infraestrutura Anã",
+"Domine a rede de gás: produza gás, leve-o por um Mythril Pipe, guarde-o em um Mythril Reservoir, encha um Gas Tank, alimente com gás um Mythril Furnace e um Propulsor e dispare todas as armas a gás."
+],
+"dwarfs_tyranny:progression/easy_work": [
+"Serviço Leve",
+"Conclua um contrato fácil do Chefe Anão."
+],
+"dwarfs_tyranny:progression/enemy_of_the_mountain": [
+"Inimigo da Montanha",
+"Deixe a reputação com os anões cair a -5 (ferir anões e roubar deles derruba a reputação)."
+],
+"dwarfs_tyranny:progression/everybody_hates_you": [
+"Odiado por Todos",
+"Com má reputação, faça os moradores de um assentamento anão fugirem enquanto os guardas atacam você."
+],
+"dwarfs_tyranny:progression/fighting_fire_with_fire": [
+"Fogo Contra Fogo",
+"Dispare o Flamethrower contra um Blaze."
+],
+"dwarfs_tyranny:progression/fired_by_mythril": [
+"Aceso pelo Mythril",
+"Use um Mythril Furnace pela primeira vez."
+],
+"dwarfs_tyranny:progression/forged_beyond_the_mountain": [
+"Forjado Além da Montanha",
+"Tenha as quatro peças da Netherite Dwarven Armor."
+],
+"dwarfs_tyranny:progression/friend_of_the_dwarves": [
+"Amigo dos Anões",
+"Chegue a 5 de reputação com os anões (contratos e pedidos de gema aumentam a reputação)."
+],
+"dwarfs_tyranny:progression/fully_enchanted_companion": [
+"Companheiro Completo",
+"Use no Golem Mole cada uma das runas que ele aceita."
+],
+"dwarfs_tyranny:progression/fully_enchanted_furnace": [
+"Mestre da Forja Rúnica",
+"Use as três runas do Mythril Furnace."
+],
+"dwarfs_tyranny:progression/fully_enchanted_storage": [
+"Depósito Completo",
+"Use no Ancient Chest cada uma das runas que ele aceita."
+],
+"dwarfs_tyranny:progression/gas_fired_forge": [
+"Forja a Gás",
+"Alimente um Mythril Furnace com gás."
+],
+"dwarfs_tyranny:progression/gas_gas_gas": [
+"Gás, Gás, Gás!",
+"Produza gás pela primeira vez com um Air Extractor."
+],
+"dwarfs_tyranny:progression/geologists_best_friend": [
+"O Melhor Amigo do Geólogo",
+"Tenha uma Pet Rock de cada variedade."
+],
+"dwarfs_tyranny:progression/get_over_here": [
+"Vem Cá!",
+"Dispare a Grappler Gun abastecida com gás."
+],
+"dwarfs_tyranny:progression/going_down": [
+"Descendo!",
+"Desça de carrinho de mina até a base de um trilho magnético."
+],
+"dwarfs_tyranny:progression/going_up": [
+"Subindo!",
+"Suba de carrinho de mina até o topo de um trilho magnético."
+],
+"dwarfs_tyranny:progression/got_a_job_for_me": [
+"Tem Serviço?",
+"Aceite o primeiro contrato do Chefe Anão."
+],
+"dwarfs_tyranny:progression/hard_labor": [
+"Trabalho Pesado",
+"Conclua um contrato difícil do Chefe Anão."
+],
+"dwarfs_tyranny:progression/industrial_revolution": [
+"Revolução Industrial",
+"Construa seu primeiro Air Extractor."
+],
+"dwarfs_tyranny:progression/it_followed_me_home": [
+"Ela Me Seguiu",
+"Obtenha uma Pet Rock."
+],
+"dwarfs_tyranny:progression/leave_your_mark": [
+"Deixe Sua Marca",
+"Use uma Engraving Table."
+],
+"dwarfs_tyranny:progression/legendary_contract": [
+"Contrato Lendário",
+"Conclua um contrato épico do Chefe Anão."
+],
+"dwarfs_tyranny:progression/live_wire": [
+"Fio Desencapado",
+"Crave um prego com a Nail Gun e acerte esse prego com a Lightning Gun."
+],
+"dwarfs_tyranny:progression/master_brewer": [
+"Mestre Cervejeiro",
+"Prepare Deepbrew usando cada um dos ingredientes possíveis."
+],
+"dwarfs_tyranny:progression/master_of_dwarfs_tyranny": [
+"A Tirania dos Anões",
+"Cumpra todos os grandes feitos dos anões: gás, engenhos, gemas, contratos e reputação."
+],
+"dwarfs_tyranny:progression/meet_the_locals": [
+"Conheça os Moradores",
+"Encontre os habitantes de um assentamento anão."
+],
+"dwarfs_tyranny:progression/mind_the_gap": [
+"Cuidado com o Vão",
+"Ative um Bridger."
+],
+"dwarfs_tyranny:progression/mind_your_reputation": [
+"Zele pelo Seu Nome",
+"Ganhe o primeiro ponto de reputação com os anões."
+],
+"dwarfs_tyranny:progression/more_tank_than_house": [
+"Mais Tanque que Casa",
+"Monte um Mythril Reservoir grande, com vários blocos juntos."
+],
+"dwarfs_tyranny:progression/nailed_it": [
+"Na Mosca",
+"Dispare a Nail Gun abastecida com gás."
+],
+"dwarfs_tyranny:progression/now_were_talking": [
+"Agora Sim",
+"Atenda um pedido de gema rara de um anão."
+],
+"dwarfs_tyranny:progression/pipe_dream": [
+"Sonho Encanado",
+"Leve gás por um Mythril Pipe."
+],
+"dwarfs_tyranny:progression/playing_with_fire": [
+"Brincando com Fogo",
+"Dispare o Flamethrower abastecido com gás."
+],
+"dwarfs_tyranny:progression/pocket_full_of_rocks": [
+"Bolso Cheio de Pedras",
+"Tenha um exemplar de cada tipo de gema."
+],
+"dwarfs_tyranny:progression/portable_pressure": [
+"Pressão Portátil",
+"Encha um Gas Tank."
+],
+"dwarfs_tyranny:progression/power_shot": [
+"Tiro Certeiro",
+"Acerte um Powerer com um projétil."
+],
+"dwarfs_tyranny:progression/powering_up": [
+"Dando Força",
+"Use um Powerer com sucesso."
+],
+"dwarfs_tyranny:progression/practice_makes_perfect": [
+"A Prática Leva à Perfeição",
+"Golpeie um Training Dummy."
+],
+"dwarfs_tyranny:progression/propelled_by_gas": [
+"Movido a Gás",
+"Alimente um Propulsor com gás."
+],
+"dwarfs_tyranny:progression/rails_are_optional": [
+"Trilhos São Opcionais",
+"Mova um carrinho de mina na vertical com um trilho magnético."
+],
+"dwarfs_tyranny:progression/reliable_hands": [
+"Mãos de Confiança",
+"Conclua 10 contratos dos anões."
+],
+"dwarfs_tyranny:progression/remote_control": [
+"Controle Remoto",
+"Assuma o controle de uma RC Drill."
+],
+"dwarfs_tyranny:progression/return_to_sender": [
+"Devolvido ao Remetente",
+"Chame os pregos de volta e acerte três alvos diferentes no mesmo retorno."
+],
+"dwarfs_tyranny:progression/ride_the_lightning": [
+"Cavalgue o Raio",
+"Dispare a Lightning Gun abastecida com gás."
+],
+"dwarfs_tyranny:progression/runic_companion": [
+"Companheiro Rúnico",
+"Equipe o Golem Mole com uma runa."
+],
+"dwarfs_tyranny:progression/runic_furnace": [
+"Fornalha Rúnica",
+"Encaixe uma runa em um Mythril Furnace."
+],
+"dwarfs_tyranny:progression/seen_better_days": [
+"Já Viu Dias Melhores",
+"Tenha as quatro peças da Rusted Dwarven Armor."
+],
+"dwarfs_tyranny:progression/shiny_enough": [
+"Brilha o Bastante?",
+"Atenda um pedido de gema incomum de um anão."
+],
+"dwarfs_tyranny:progression/something_beneath_us": [
+"Há Algo Lá Embaixo",
+"Use um Geode Sensor."
+],
+"dwarfs_tyranny:progression/somethings_brewing": [
+"Tem Algo Fermentando",
+"Comece a preparar seu primeiro Deepbrew."
+],
+"dwarfs_tyranny:progression/sound_the_alarm": [
+"Soem o Alarme!",
+"Faça disparar o alarme de uma colônia anã."
+],
+"dwarfs_tyranny:progression/spin_to_win": [
+"Girar para Ganhar",
+"Complete um ciclo no Separator."
+],
+"dwarfs_tyranny:progression/there_is_no_floor": [
+"Não Há Chão",
+"Faça um Bridger projetar a ponte na vertical."
+],
+"dwarfs_tyranny:progression/they_have_a_system_for_everything": [
+"Um Engenho para Tudo",
+"Experimente cada engenho anão: gás, Bridger, trilho magnético, Separator, Ancient Chest, Mythril Furnace e Golem Mole."
+],
+"dwarfs_tyranny:progression/this_is_my_rock_there_are_many_like_it": [
+"Esta é a Minha Pedra",
+"Dê um nome à sua Pet Rock."
+],
+"dwarfs_tyranny:progression/three_in_a_row": [
+"Três Seguidas",
+"Complete um ciclo do Separator sem errar nenhum dos tempos."
+],
+"dwarfs_tyranny:progression/three_point_attachment": [
+"Três Pontos de Apoio",
+"Fique preso a três âncoras da Grappler Gun ao mesmo tempo."
+],
+"dwarfs_tyranny:progression/tiny_drill_big_ambitions": [
+"Broca Pequena, Sonho Grande",
+"Quebre um bloco com uma RC Drill."
+],
+"dwarfs_tyranny:progression/tools_of_the_deep": [
+"Ferramentas das Profundezas",
+"Tenha o conjunto completo de ferramentas de Mythril."
+],
+"dwarfs_tyranny:progression/travelling_salesdwarves": [
+"Anões Viajantes",
+"Cruze com uma patrulha de anões na estrada."
+],
+"dwarfs_tyranny:progression/treasure_of_the_deep": [
+"Tesouro das Profundezas",
+"Obtenha uma gema épica."
+],
+"dwarfs_tyranny:progression/under_pressure": [
+"Sob Pressão",
+"Guarde gás em um Mythril Reservoir."
+],
+"dwarfs_tyranny:progression/wake_up_little_guy": [
+"Acorda, Pequeno",
+"Desperte um Golem Mole e faça dele seu companheiro."
+],
+"dwarfs_tyranny:progression/wrong_dimension_of_transport": [
+"Viagem na Direção Errada",
+"Percorra uma grande distância na vertical de carrinho de mina."
+],
+"dwarfs_tyranny:progression/you_asked_for_this": [
+"Você Pediu",
+"Com má reputação, derrote um guarda anão."
+],
+"hopo:minecraft/adventure/all_mineshaft": [
+"Mineiro Completo",
+"Entre em todos os tipos de mina abandonada reformada (cada bioma tem a sua madeira)."
+],
+"hopo:minecraft/adventure/locate_all_underwater_structures": [
+"Oceanógrafos Afundados",
+"Chegue a todas as construções submersas: ruínas oceânicas, monumento, naufrágio e cidade submersa."
+],
+"hopo:minecraft/adventure/locate_mineshaft": [
+"Quem Construiu Isto?",
+"Entre em uma mina abandonada reformada."
+],
+"hopo:minecraft/adventure/locate_portal_ruined": [
+"Mito ou Lenda?",
+"Chegue perto de um portal em ruínas."
+],
+"hopo:minecraft/adventure/locate_underwater_city": [
+"Não é Atlântida",
+"Chegue a uma cidade submersa no fundo do oceano."
+],
+"iceandfire:iceandfire/bestiary": [
+"Livro dos Monstros",
+"Usando 3 manuscritos encontrados em masmorras, fabrique um bestiário"
+],
+"iceandfire:iceandfire/deathworm_egg": [
+"Paul Atreides",
+"Obtenha um ovo de verme da areia"
+],
+"iceandfire:iceandfire/dragon_egg": [
+"Mãe dos Dragões",
+"Obtenha um ovo de dragão"
+],
+"iceandfire:iceandfire/dragon_flute": [
+"A Canção dos Dragões",
+"Fabrique uma flauta de dragão para parar dragões em fuga"
+],
+"iceandfire:iceandfire/dragon_forge_brick": [
+"Mais um Tijolo na Parede",
+"Fabrique um tijolo de forja de dragão"
+],
+"iceandfire:iceandfire/dragon_forge_core": [
+"O Coração e a Chama",
+"Fabrique um núcleo de forja de dragão"
+],
+"iceandfire:iceandfire/dragon_horn": [
+"Um Rugido Ensurdecedor",
+"Fabrique um chifre de dragão para armazenar dragões"
+],
+"iceandfire:iceandfire/dragon_meal": [
+"Hormônio de Crescimento de Dragão",
+"Fabrique uma Refeição de Dragão para crescer rapidamente bebês dragões"
+],
+"iceandfire:iceandfire/dragon_staff": [
+"Comandante de Dragões",
+"Fabrique um cajado de comando de dragão para controlar seus dragões"
+],
+"iceandfire:iceandfire/dragonarmor": [
+"Hora de se Equipar",
+"Obtenha armadura de dragão"
+],
+"iceandfire:iceandfire/dragonbone_flaming_sword": [
+"Uma Espada Flamejante",
+"Fabrique a lendária arma de dragão de fogo, gelo ou raio"
+],
+"iceandfire:iceandfire/dragonbone_tool": [
+"Estilhaçamento II",
+"Fabrique uma ferramenta feita de osso de dragão"
+],
+"iceandfire:iceandfire/dragonsteel": [
+"Forjado nas Chamas",
+"Fabrique uma lingote de aço dracônico a partir de sangue de dragão e ferro"
+],
+"iceandfire:iceandfire/dragonsteel_weapon": [
+"Evolução Dracônica",
+"Fabrique uma arma de aço dracônico"
+],
+"iceandfire:iceandfire/gorgon_head": [
+"Fúria de Titãs",
+"Obtenha a cabeça de górgona, uma arma que transforma qualquer um que olhe para ela em pedra"
+],
+"iceandfire:iceandfire/jar_pixie": [
+"Surfista Rosa",
+"Prenda uma fada em um frasco para farmar o pó"
+],
+"iceandfire:iceandfire/kill_deathworm": [
+"Os Nadadores do Deserto",
+"Mate um verme da areia. Dica profissional: eles adoram comer TNT!"
+],
+"iceandfire:iceandfire/kill_ghost": [
+"Quem Você Vai Chamar?",
+"Mate um fantasma."
+],
+"iceandfire:iceandfire/kill_if_dragon": [
+"Matador de Dragões",
+"Mate um dragão de gelo, fogo ou raio"
+],
+"iceandfire:iceandfire/kill_sea_serpent": [
+"Mar? Sem Problemas",
+"Mate uma serpente marinha."
+],
+"iceandfire:iceandfire/kill_siren": [
+"Amarre-me ao Mastro",
+"Resista à canção dela e mate uma sereia"
+],
+"iceandfire:iceandfire/kill_stymphalian_bird": [
+"Hércules estava mandando ver!",
+"Mate um pássaro de estínfalo"
+],
+"iceandfire:iceandfire/kill_troll": [
+"Eles Têm um Troll das Cavernas!",
+"Mate um troll"
+],
+"iceandfire:iceandfire/lectern": [
+"Você Gostaria de Saber Mais?",
+"Fabrique um Atril de Bestiário para aprender mais sobre o mundo de Ice and Fire"
+],
+"iceandfire:iceandfire/pixie_wand": [
+"Onde Está Minha Mente?",
+"Fabrique a lendária arma das fadas"
+],
+"iceandfire:iceandfire/rotten_egg": [
+"Podre até o Núcleo",
+"Obtenha um ovo podre"
+],
+"iceandfire:iceandfire/stymphalian_arrow": [
+"Voando Avante",
+"Fabrique uma flecha com penas de pássaro de estínfalo que voa mais longe"
+],
+"iceandfire:iceandfire/tame_amphithere": [
+"Voadores da Selva",
+"Dome um anfíptero derrubando-o e montando nele"
+],
+"iceandfire:iceandfire/tame_cockatrice": [
+"Fique Fora da Minha Periférica!",
+"Dome uma cocatrice a partir de um ovo ou encarando-a repetidamente"
+],
+"iceandfire:iceandfire/tame_hippocampus": [
+"Free Willy",
+"Dome um hipocampo alimentando-o com algas"
+],
+"iceandfire:iceandfire/tame_hippogryph": [
+"Bicuço",
+"Dome um hipogrifo jogando pés de coelho perto dele"
+],
+"iceandfire:iceandfire/tame_pixie": [
+"Lá Vem Seu Homem",
+"Faça amizade com uma fada jogando bolo perto dela"
+],
+"iceandfire:iceandfire/use_tide_trident": [
+"Poseidon, Deus dos Mares",
+"Arremesse um tridente da maré em um mob"
+],
+"minecraft:adventure/adventuring_time": [
+"Hora de aventura",
+"Descubra todos os biomas"
+],
+"minecraft:adventure/avoid_vibration": [
+"Um lugar silencioso",
+"Ande furtivamente perto de um Sensor de Sculk ou Sentinela para evitar a detecção"
+],
+"minecraft:adventure/blowback": [
+"A vida é um sopro",
+"Mate um Vórtice com seu Projétil de Vento"
+],
+"minecraft:adventure/hero_of_the_village": [
+"Herói da vila",
+"Defenda uma vila de uma invasão"
+],
+"minecraft:adventure/minecraft_trials_edition": [
+"Minecraft: Jogos Vorazes",
+"Entre numa Câmara do Desafio"
+],
+"minecraft:adventure/overoverkill": [
+"Golpe baixo",
+"Cause 50 corações de dano com um só golpe de Maça"
+],
+"minecraft:adventure/play_jukebox_in_meadows": [
+"Valsa das flores",
+"Faça as pradarias ganharem vida ao som de uma Jukebox"
+],
+"minecraft:adventure/revaulting": [
+"Caixa-forte",
+"Abra um Cofre Sombrio com uma Chave Sombria do Desafio"
+],
+"minecraft:adventure/root": [
+"Aventura",
+"Abata qualquer criatura, ou seja abatido por uma."
+],
+"minecraft:adventure/salvage_sherd": [
+"Seu lugar é no museu",
+"Escove um bloco suspeito para obter um Óstraco"
+],
+"minecraft:adventure/totem_of_undying": [
+"À beira da morte",
+"Use um Totem da Imortalidade para enganar a morte"
+],
+"minecraft:adventure/trade": [
+"Negócio fechado!",
+"Faça uma troca com um Aldeão"
+],
+"minecraft:adventure/trim_with_all_exclusive_armor_patterns": [
+"Roupa nova",
+"Aplique ao menos uma vez os moldes de ferraria de: Espiral, Focinho, Costelas, Profundezas, Silêncio, Obsessor, Marés e Navegador"
+],
+"minecraft:adventure/trim_with_any_armor_pattern": [
+"A última moda",
+"Enfeite uma armadura numa Bancada de Ferraria"
+],
+"minecraft:adventure/under_lock_and_key": [
+"A sete chaves",
+"Abra um Cofre com uma Chave do Desafio"
+],
+"minecraft:adventure/voluntary_exile": [
+"Exílio voluntário",
+"Mate um capitão invasor."
+],
+"minecraft:adventure/walk_on_powder_snow_with_leather_boots": [
+"Leve como a lebre",
+"Ande sobre a Neve em Pó... sem afundar"
+],
+"minecraft:adventure/who_needs_rockets": [
+"Voar, voar, subir, subir...",
+"Use um Projétil de Vento para se lançar oito blocos acima"
+],
+"minecraft:end/dragon_breath": [
+"Aceita uma pastilha?",
+"Recolha o Bafo do Dragão num Frasco de Vidro"
+],
+"minecraft:end/dragon_egg": [
+"A nova geração",
+"Obtenha o Ovo do Dragão"
+],
+"minecraft:end/elytra": [
+"Ao infinito e além!",
+"Encontre os Élitros"
+],
+"minecraft:end/enter_end_gateway": [
+"Fuga Remota",
+"Atravesse um portal de passagem do End (surge depois que o Dragão cai) atirando nele uma pérola de Ender."
+],
+"minecraft:end/find_end_city": [
+"A Cidade no Fim do Jogo",
+"Entre em uma Cidade do End."
+],
+"minecraft:end/kill_dragon": [
+"Liberte o End",
+"Abata o Dragão de Ender."
+],
+"minecraft:end/levitate": [
+"A vista é ótima daqui de cima",
+"Levite até 50 blocos de altura com os ataques de um Shulker"
+],
+"minecraft:end/respawn_dragon": [
+"A volta dos que não foram",
+"Invoque novamente o Dragão de Ender"
+],
+"minecraft:nether/charge_respawn_anchor": [
+"Quase sete vidas",
+"Carregue uma Âncora de Renascimento ao nível máximo"
+],
+"minecraft:nether/create_beacon": [
+"Haja luz",
+"Fabrique e posicione um Sinalizador"
+],
+"minecraft:nether/distract_piglin": [
+"Meu precioso!",
+"Distraia um Piglin com ouro"
+],
+"minecraft:nether/explore_nether": [
+"Destinos escaldantes",
+"Descubra todos os biomas do Nether"
+],
+"minecraft:nether/fast_travel": [
+"Bolha subespacial",
+"Use o Nether para percorrer 7 km na Superfície"
+],
+"minecraft:nether/find_bastion": [
+"Anos dourados",
+"Entre num Bastião em Ruínas"
+],
+"minecraft:nether/find_fortress": [
+"Uma terrível fortaleza",
+"Adentre uma Fortaleza do Nether"
+],
+"minecraft:nether/get_wither_skull": [
+"Cortem-lhe a cabeça!",
+"Obtenha o Crânio de um Esqueleto-Wither"
+],
+"minecraft:nether/loot_bastion": [
+"Achado não é roubado",
+"Saqueie um Baú num Bastião em Ruínas"
+],
+"minecraft:nether/obtain_ancient_debris": [
+"Adeus, diamantes!",
+"Obtenha os Detritos Ancestrais"
+],
+"minecraft:nether/obtain_blaze_rod": [
+"Brincando com fogo",
+"Obtenha uma Vara de Blaze"
+],
+"minecraft:nether/obtain_crying_obsidian": [
+"Quem tá cortando cebola?",
+"Obtenha uma Obsidiana Chorona"
+],
+"minecraft:nether/return_to_sender": [
+"Recepção calorosa",
+"Mate um Ghast com uma Bola de Fogo"
+],
+"minecraft:nether/ride_strider": [
+"Um bote com pernas",
+"Monte num Marchador com uma Vara com Fungo Distorcido"
+],
+"minecraft:nether/summon_wither": [
+"O poderoso chefão",
+"Invoque o Wither"
+],
+"minecraft:nether/use_lodestone": [
+"Um caminho com volta",
+"Use uma Bússola numa Magnetita"
+],
+"minecraft:story/enter_the_end": [
+"É o fim?",
+"Atravesse o Portal do End"
+],
+"minecraft:story/enter_the_nether": [
+"O buraco é mais embaixo",
+"Construa, ative e entre num Portal do Nether"
+],
+"minecraft:story/follow_ender_eye": [
+"O olho que o fim vê",
+"Siga um Olho de Ender. Alguma coisa está definitivamente escondida lá..."
+],
+"mmr:all_mineshafts": [
+"Vi Uma, Vi Todas",
+"Entre em todos os tipos de mina: carvalho-escuro, deserto, selva, mesa, cogumelo, neve e Nether."
+],
+"mmr:dark_oak_mineshaft": [
+"Sob Nova Direção",
+"Entre em uma mina de carvalho-escuro, hoje ocupada por illagers."
+],
+"mmr:desert_mineshaft": [
+"Areia Demais",
+"Entre em uma mina do deserto."
+],
+"mmr:jungle_mineshaft": [
+"Entre Árvores e Papagaios",
+"Entre em uma mina da selva."
+],
+"mmr:mesa_mineshaft": [
+"Ouro no Ermo",
+"Entre em uma mina dos ermos de terracota."
+],
+"mmr:mushroom_mineshaft": [
+"Irmandade dos Fungos",
+"Entre em uma mina das ilhas de cogumelo."
+],
+"mmr:nether_mineshaft": [
+"Minerando no Calor",
+"Entre em uma mina do Nether."
+],
+"mmr:root": [
+"Cuidado Onde Pisa",
+"Entre em qualquer mina abandonada."
+],
+"mmr:snowy_mineshaft": [
+"Olha, um Iglu!",
+"Entre em uma mina das terras nevadas."
+],
+"mowziesmobs:kill_bluff": [
+"Blefe Pago",
+"Abata um Bluff, a criatura de penas que plana nas montanhas."
+],
+"mowziesmobs:kill_elokosa_howler": [
+"Uivo Calado",
+"Abata um Elokosa Howler."
+],
+"mowziesmobs:kill_foliaath": [
+"Planta Carnívora",
+"Abata uma Foliaath, a planta carnívora das selvas."
+],
+"mowziesmobs:kill_grottol": [
+"Seu Monstro...",
+"Abata um Grottol, a criatura de diamante das cavernas fundas."
+],
+"mowziesmobs:kill_grottol_fortune": [
+"O Dobro ou Nada",
+"Abata um Grottol com uma picareta encantada com Fortuna."
+],
+"mowziesmobs:kill_grottol_silk_touch": [
+"Você Vem Comigo",
+"Abata um Grottol com uma picareta encantada com Toque Suave."
+],
+"mowziesmobs:kill_naga": [
+"No Improviso",
+"Abata uma Naga, a serpente alada das falésias à beira-mar."
+],
+"mowziesmobs:kill_umvuthana_raptor": [
+"Baile de Máscaras",
+"Abata um Umvuthana Raptor, o líder dos bandos mascarados da savana."
+],
+"mowziesmobs:sculptor_challenge": [
+"É Preciso Acreditar",
+"Peça o desafio ao Sculptor no alto do mosteiro e suba pelos pilares até o fim."
+],
+"mowziesmobs:sculptor_failure": [
+"Queda Feia",
+"Morra de queda durante o desafio do Sculptor."
+],
+"mowziesmobs:sneak_grove": [
+"Farinha do Mesmo Saco",
+"Entre em um bosque dos Umvuthana usando uma das máscaras deles."
+],
+"mowziesmobs:steal_ice_crystal": [
+"Cabeça Fria",
+"Roube o Ice Crystal de um Frostmaw enquanto ele dorme, sem matá-lo."
+],
+"mowziesmobs:suns_blessing": [
+"Heliomante",
+"Receba a Bênção do Sol de Umvuthi, trocando ouro com ele sem atacá-lo."
+],
+"mythsandlegends:abyss_stares_back": [
+"O Abismo Devolve o Olhar",
+"Pise no Umbral Wasteland, a terra onde a luz não entra."
+],
+"mythsandlegends:adventure/dawn_of_the_living": [
+"A Aurora dos Vivos",
+"Atravesse uma Lua de Sangue com vida até o nascer do sol."
+],
+"mythsandlegends:ars_lapidem": [
+"Ars Lapidem",
+"Obtenha uma Gargoyle Effigy."
+],
+"mythsandlegends:bound_by_darkness": [
+"Preso às Trevas",
+"Obtenha o elmo Ironshade."
+],
+"mythsandlegends:bound_soul_ingot": [
+"Lingote de Alma Presa",
+"Obtenha um Bound Soul Ingot."
+],
+"mythsandlegends:cursed_power": [
+"Poder Amaldiçoado",
+"Obtenha um Cursed Core."
+],
+"mythsandlegends:echo_in_the_frost": [
+"Eco na Geada",
+"Abata um Karakondjul, o caçador da meia-noite."
+],
+"mythsandlegends:forged_by_frost": [
+"Forjado pelo Gelo",
+"Obtenha um Glacial Binding, feito com a essência do Amarok."
+],
+"mythsandlegends:heart_of_fire": [
+"Coração de Fogo",
+"Obtenha um Fire Heart."
+],
+"mythsandlegends:howl_of_the_lonely_end": [
+"Uivo do Fim Solitário",
+"Abata o Amarok, o lobo-espírito que persegue quem anda sozinho na neve."
+],
+"mythsandlegends:master_of_the_blade": [
+"Mestre da Lâmina",
+"Forje o Gargoyle Axe."
+],
+"mythsandlegends:misc/arcane_knowledge": [
+"Saber Arcano",
+"Complete todas as pesquisas dos arquivos do Cronista."
+],
+"mythsandlegends:payment_collected": [
+"Dívida Cobrada",
+"Abata um morto-vivo com a Copper Coin Sword."
+],
+"mythsandlegends:relic_of_the_forge_god": [
+"Relíquia do Deus da Forja",
+"Obtenha o Svarog's Ring."
+],
+"mythsandlegends:rider_of_the_shadows": [
+"Cavaleiro das Sombras",
+"Invoque o Black Charro e abata-o."
+],
+"mythsandlegends:shard_collector": [
+"Colecionador de Lascas",
+"Obtenha sua primeira lasca de gárgula."
+],
+"mythsandlegends:the_stonewall": [
+"A Muralha de Pedra",
+"Forje o Stony Shield."
+],
+"mythsandlegends:whisper_of_the_northern_spirit": [
+"Sussurro do Espírito do Norte",
+"Obtenha o Necklace of Torngarsuk."
+],
+"occultism:occultism/familiar/capture": [
+"Capture todos!",
+"Prenda seu familiar em um anel de familiar."
+],
+"occultism:occultism/familiar/root": [
+"Occultism: Amigos",
+"Use um ritual para invocar um familiar"
+],
+"occultism:occultism/familiar/shub_niggurath_summon": [
+"A Cabra Negra do Bosque",
+"Transforme seu familiar cabra em algo terrível"
+],
+"occultism:occultism/familiar_bat": [
+"Invocar Familiar Morcego",
+"Realize o ritual \"Invocar Familiar Morcego\" até o fim."
+],
+"occultism:occultism/familiar_beaver": [
+"Invocar Familiar Castor",
+"Realize o ritual \"Invocar Familiar Castor\" até o fim."
+],
+"occultism:occultism/familiar_beholder": [
+"Invocar Familiar Observador",
+"Realize o ritual \"Invocar Familiar Observador\" até o fim."
+],
+"occultism:occultism/familiar_blacksmith": [
+"Invocar Familiar Ferreiro",
+"Realize o ritual \"Invocar Familiar Ferreiro\" até o fim."
+],
+"occultism:occultism/familiar_chimera": [
+"Invocar Familiar Quimera",
+"Realize o ritual \"Invocar Familiar Quimera\" até o fim."
+],
+"occultism:occultism/familiar_cthulhu": [
+"Invocar Familiar Cthulhu",
+"Realize o ritual \"Invocar Familiar Cthulhu\" até o fim."
+],
+"occultism:occultism/familiar_deer": [
+"Invocar Familiar Cervo",
+"Realize o ritual \"Invocar Familiar Cervo\" até o fim."
+],
+"occultism:occultism/familiar_devil": [
+"Invocar Familiar Diabo",
+"Realize o ritual \"Invocar Familiar Diabo\" até o fim."
+],
+"occultism:occultism/familiar_dragon": [
+"Invocar Familiar Dragão",
+"Realize o ritual \"Invocar Familiar Dragão\" até o fim."
+],
+"occultism:occultism/familiar_fairy": [
+"Invocar Familiar Fada",
+"Realize o ritual \"Invocar Familiar Fada\" até o fim."
+],
+"occultism:occultism/familiar_greedy": [
+"Invocar Familiar Ganancioso",
+"Realize o ritual \"Invocar Familiar Ganancioso\" até o fim."
+],
+"occultism:occultism/familiar_guardian": [
+"Invocar Familiar Guardião",
+"Realize o ritual \"Invocar Familiar Guardião\" até o fim."
+],
+"occultism:occultism/familiar_headless": [
+"Invocar Familiar Homem-Rato sem Cabeça",
+"Realize o ritual \"Invocar Familiar Homem-Rato sem Cabeça\" até o fim."
+],
+"occultism:occultism/familiar_mummy": [
+"Invocar Familiar Múmia",
+"Realize o ritual \"Invocar Familiar Múmia\" até o fim."
+],
+"occultism:occultism/familiar_otherworld_bird": [
+"Invocar Familiar Drikwing",
+"Realize o ritual \"Invocar Familiar Drikwing\" até o fim."
+],
+"occultism:occultism/misc_budding_amethyst": [
+"Forjar Drusa de Ametista",
+"Realize o ritual \"Forjar Drusa de Ametista\" até o fim."
+],
+"occultism:occultism/misc_iron_horse_armor": [
+"Forje Armadura de Ferro para Cavalo",
+"Realize o ritual \"Forje Armadura de Ferro para Cavalo\" até o fim."
+],
+"occultism:occultism/misc_reinforced_deepslate": [
+"Forjar Ardosiabissal Reforçada",
+"Realize o ritual \"Forjar Ardosiabissal Reforçada\" até o fim."
+],
+"occultism:occultism/possess_blaze": [
+"Invocar Blaze Possuído",
+"Realize o ritual \"Invocar Blaze Possuído\" até o fim."
+],
+"occultism:occultism/possess_elder_guardian": [
+"Invocar Guardião Ancião Possuído",
+"Realize o ritual \"Invocar Guardião Ancião Possuído\" até o fim."
+],
+"occultism:occultism/possess_enderman": [
+"Invocar Enderman Possuído",
+"Realize o ritual \"Invocar Enderman Possuído\" até o fim."
+],
+"occultism:occultism/possess_endermite": [
+"Invocar Endermite Possuída",
+"Realize o ritual \"Invocar Endermite Possuída\" até o fim."
+],
+"occultism:occultism/possess_ghast": [
+"Invocar Ghast Possuído",
+"Realize o ritual \"Invocar Ghast Possuído\" até o fim."
+],
+"occultism:occultism/possess_guardian": [
+"Invocar Guardião Possuído",
+"Realize o ritual \"Invocar Guardião Possuído\" até o fim."
+],
+"occultism:occultism/possess_hoglin": [
+"Invocar Hoglin Possuído",
+"Realize o ritual \"Invocar Hoglin Possuído\" até o fim."
+],
+"occultism:occultism/possess_iesnium_golem": [
+"Invocar Golem de Iésnio",
+"Realize o ritual \"Invocar Golem de Iésnio\" até o fim."
+],
+"occultism:occultism/possess_random_animal_common": [
+"Invocar Animal Aleatório Comum",
+"Realize o ritual \"Invocar Animal Aleatório Comum\" até o fim."
+],
+"occultism:occultism/possess_shulker": [
+"Invocar Shulker Possuído",
+"Realize o ritual \"Invocar Shulker Possuído\" até o fim."
+],
+"occultism:occultism/possess_skeleton": [
+"Invocar Esqueleto Possuído",
+"Realize o ritual \"Invocar Esqueleto Possuído\" até o fim."
+],
+"occultism:occultism/possess_villager": [
+"Invocar Aldeão",
+"Realize o ritual \"Invocar Aldeão\" até o fim."
+],
+"occultism:occultism/possess_warden": [
+"Invocar Defensor Possuído",
+"Realize o ritual \"Invocar Defensor Possuído\" até o fim."
+],
+"occultism:occultism/possess_weak_shulker": [
+"Invocar Shulker Fraco Possuído",
+"Realize o ritual \"Invocar Shulker Fraco Possuído\" até o fim."
+],
+"occultism:occultism/possess_witch": [
+"Invocar Bruxa Possuída",
+"Realize o ritual \"Invocar Bruxa Possuída\" até o fim."
+],
+"occultism:occultism/possess_zombie_piglin": [
+"Invocar Piglin Zumbificado Possuído",
+"Realize o ritual \"Invocar Piglin Zumbificado Possuído\" até o fim."
+],
+"occultism:occultism/repair_chalks": [
+"Reparar Giz",
+"Realize o ritual \"Reparar Giz\" até o fim."
+],
+"occultism:occultism/repair_tools": [
+"Reparar Ferramenta",
+"Realize o ritual \"Reparar Ferramenta\" até o fim."
+],
+"occultism:occultism/resurrect_allay": [
+"Purificar Vex em Allay",
+"Realize o ritual \"Purificar Vex em Allay\" até o fim."
+],
+"occultism:occultism/resurrect_familiar": [
+"Ressuscitar Familiar",
+"Realize o ritual \"Ressuscitar Familiar\" até o fim."
+],
+"occultism:occultism/summon_afrit_crusher": [
+"Invocar Triturador Afrit",
+"Realize o ritual \"Invocar Triturador Afrit\" até o fim."
+],
+"occultism:occultism/summon_afrit_crystallizer": [
+"Invocar Cristalizador Afrit",
+"Realize o ritual \"Invocar Cristalizador Afrit\" até o fim."
+],
+"occultism:occultism/summon_afrit_rain_weather": [
+"Invocação da Chuva",
+"Realize o ritual \"Invocação da Chuva\" até o fim."
+],
+"occultism:occultism/summon_afrit_smelter": [
+"Invocar Fundidor Afrit",
+"Realize o ritual \"Invocar Fundidor Afrit\" até o fim."
+],
+"occultism:occultism/summon_demonic_wife": [
+"Invocar Esposa Demoníaca",
+"Realize o ritual \"Invocar Esposa Demoníaca\" até o fim."
+],
+"occultism:occultism/summon_djinni_crusher": [
+"Invocar Triturador Djinni",
+"Realize o ritual \"Invocar Triturador Djinni\" até o fim."
+],
+"occultism:occultism/summon_djinni_crystallizer": [
+"Invocar Cristalizador Djinni",
+"Realize o ritual \"Invocar Cristalizador Djinni\" até o fim."
+],
+"occultism:occultism/summon_djinni_day_time": [
+"Invocação do Amanhecer",
+"Realize o ritual \"Invocação do Amanhecer\" até o fim."
+],
+"occultism:occultism/summon_djinni_gambler": [
+"Invocar Djinni Apostador",
+"Realize o ritual \"Invocar Djinni Apostador\" até o fim."
+],
+"occultism:occultism/summon_djinni_manage_machine": [
+"Invocar Operador de Máquina Djinni",
+"Realize o ritual \"Invocar Operador de Máquina Djinni\" até o fim."
+],
+"occultism:occultism/summon_djinni_smelter": [
+"Invocar Fundidor Djinni",
+"Realize o ritual \"Invocar Fundidor Djinni\" até o fim."
+],
+"occultism:occultism/summon_foliot_cleaner": [
+"Invocar Zelador Foliot",
+"Realize o ritual \"Invocar Zelador Foliot\" até o fim."
+],
+"occultism:occultism/summon_foliot_crusher": [
+"Invocar Triturador Foliot",
+"Realize o ritual \"Invocar Triturador Foliot\" até o fim."
+],
+"occultism:occultism/summon_foliot_crystallizer": [
+"Invocar Cristalizador Foliot",
+"Realize o ritual \"Invocar Cristalizador Foliot\" até o fim."
+],
+"occultism:occultism/summon_foliot_farmer": [
+"Invocar Foliot Agricultor",
+"Realize o ritual \"Invocar Foliot Agricultor\" até o fim."
+],
+"occultism:occultism/summon_foliot_lumberjack": [
+"Invocar Lenhador Foliot",
+"Realize o ritual \"Invocar Lenhador Foliot\" até o fim."
+],
+"occultism:occultism/summon_foliot_otherstone_trader": [
+"Invocar Comerciante de OutraPedra",
+"Realize o ritual \"Invocar Comerciante de OutraPedra\" até o fim."
+],
+"occultism:occultism/summon_foliot_sapling_trader": [
+"Invocar Comerciante de Mudas do Outro Mundo",
+"Realize o ritual \"Invocar Comerciante de Mudas do Outro Mundo\" até o fim."
+],
+"occultism:occultism/summon_foliot_smelter": [
+"Invocar Fundidor Foliot",
+"Realize o ritual \"Invocar Fundidor Foliot\" até o fim."
+],
+"occultism:occultism/summon_foliot_transport_items": [
+"Invocar Transportador Foliot",
+"Realize o ritual \"Invocar Transportador Foliot\" até o fim."
+],
+"occultism:occultism/summon_marid_crusher": [
+"Invocar Triturador Marid",
+"Realize o ritual \"Invocar Triturador Marid\" até o fim."
+],
+"occultism:occultism/summon_marid_crystallizer": [
+"Invocar Cristalizador Marid",
+"Realize o ritual \"Invocar Cristalizador Marid\" até o fim."
+],
+"occultism:occultism/summon_marid_smelter": [
+"Invocar Fundidor Marid",
+"Realize o ritual \"Invocar Fundidor Marid\" até o fim."
+],
+"occultism:occultism/summon_unbound_afrit": [
+"Invocar Afrit Desvinculado",
+"Realize o ritual \"Invocar Afrit Desvinculado\" até o fim."
+],
+"occultism:occultism/summon_unbound_marid": [
+"Invocar Marid Desvinculado",
+"Realize o ritual \"Invocar Marid Desvinculado\" até o fim."
+],
+"occultism:occultism/summon_wondering_trader": [
+"Invocar Vendedor Ambulante",
+"Realize o ritual \"Invocar Vendedor Ambulante\" até o fim."
+],
+"occultism:occultism/wild_horde_illager": [
+"Invocar Illagers Selvagens",
+"Realize o ritual \"Invocar Illagers Selvagens\" até o fim."
+],
+"occultism:occultism/wild_hunt": [
+"Invocar A Caçada Selvagem",
+"Realize o ritual \"Invocar A Caçada Selvagem\" até o fim."
+],
+"occultism:occultism/wild_husk": [
+"Invocar uma Horda de Zumbis-Múmia",
+"Realize o ritual \"Invocar uma Horda de Zumbis-Múmia\" até o fim."
+],
+"occultism:occultism/wild_random_animal_common": [
+"Invocar Grupo de Animal Aleatório Comum",
+"Realize o ritual \"Invocar Grupo de Animal Aleatório Comum\" até o fim."
+],
+"occultism:occultism/wild_strong_breeze": [
+"Invocar Vórtice Forte Selvagem",
+"Realize o ritual \"Invocar Vórtice Forte Selvagem\" até o fim."
+],
+"occultism:occultism/wild_weak_breeze": [
+"Invocar Vórtice Fraco Selvagem",
+"Realize o ritual \"Invocar Vórtice Fraco Selvagem\" até o fim."
+],
+"quark:content/pathfinder_map_center": [
+"Exploração para o amanhã",
+"Chegue ao X em um Mapa do Explorador"
+],
+"simplyswords:runic_weapon": [
+"Gravação Rúnica",
+"Obtenha uma arma rúnica."
+],
+"stellarity:adventure/anger_enderman": [
+"Olhar torto!",
+"Provoque um Enderman olhando para seus olhos"
+],
+"stellarity:adventure/champions_ballad": [
+"Festa dos Campeões",
+"Toque um disco em uma jukebox no End."
+],
+"stellarity:adventure/electrified": [
+"Eletrizante!",
+"Passe através de 5 criaturas diferentes com um único impulso do Escudo Elétrico de Cobre"
+],
+"stellarity:adventure/kill_large_phantom": [
+"Seus piores pesadelos",
+"Mate um Phantom que seja maior do que o habitual"
+],
+"stellarity:adventure/night_sky_stalkers": [
+"Os Caça-Phantoms",
+"Mate um Phantom. Eles desaparecem se você dormir um pouco"
+],
+"stellarity:adventure/postmortal_2": [
+"À beira do vazio",
+"Salve-se da morte no Vazio com um Totem da Imortalidade"
+],
+"stellarity:aota/an_introduction_to_dark_magic": [
+"Um início à magia negra",
+"Largue um Livro Encantado sobre o Altar dos Amaldiçoados para obter a mais sombria das magias"
+],
+"stellarity:aota/cancel_damage_hallowed_armor": [
+"Aleluia!",
+"Desvie de um ataque com uma Armadura Sagrada completa"
+],
+"stellarity:aota/craft_full_shulker_armor": [
+"Eu sou de titânio!",
+"Fabrique uma Armadura de Shulker completa"
+],
+"stellarity:aota/cursed_crafting": [
+"Fabricação amaldiçoada",
+"Use o Altar dos Amaldiçoados para criar alguns dos equipamentos mais poderosos"
+],
+"stellarity:aota/dye_elytra": [
+"Que chique!",
+"Combine os Élitros com qualquer Corante para mudar seu rastro no voo"
+],
+"stellarity:cauldron/balanced_diet_2": [
+"Banquete de outro mundo",
+"Coma todos os alimentos adicionado pelo Stellarity, mesmo que não seja bom para você."
+],
+"stellarity:cauldron/dilute_breath": [
+"Alquimiazinha",
+"Largue um Bafo do Dragão em um Caldeirão de Água para diluí-la. Então você pode largar diferentes itens para fazer um pouco de fermentação!"
+],
+"stellarity:cauldron/eat_golden_chorus_fruit": [
+"Delícia culinária!",
+"Encontre e coma uma Fruta do Coro Dourada"
+],
+"stellarity:dragons_den/disassembly": [
+"Deteriorando",
+"Use a Tamaris para executar uma criatura com pouca vida"
+],
+"stellarity:dragons_den/final_showdown": [
+"Confronto Final",
+"Chegue ao End e desperte o Dragão de Ender pela primeira vez."
+],
+"stellarity:dragons_den/god_slayer": [
+"Caçador de Deuses",
+"Invoque o Dragão de Ender de novo e abata-o pela segunda vez."
+],
+"stellarity:dragons_den/kaliyah": [
+"KALIYAAAAH!",
+"Cause o dano máximo possível com um único ataque da Lâmina do Dragão"
+],
+"stellarity:dragons_den/kill_la_kill": [
+"Kill la Kill",
+"Execute um Defensor com uma Tamaris"
+],
+"stellarity:dragons_den/obtain_dragonblade": [
+"Nascida do dragão",
+"Obtenha a Lâmina do Dragão, uma espada mítica de origem verdadeiramente desconhecida"
+],
+"stellarity:dragons_den/sacrificial_ritual": [
+"Ritual do sacrifício",
+"Coloque 4 Cristais do End nos 4 blocos de Rocha Matriz"
+],
+"stellarity:dragons_den/third_times_the_charm": [
+"Puro charme",
+"Invoque o Dragão Ender pela terceira vez"
+],
+"stellarity:end_city/color_a_shulker_box": [
+"Mestre da organização",
+"Tinja uma Caixa de Shulker com qualquer Corante"
+],
+"stellarity:end_city/conqueror": [
+"O conquistador",
+"Destrua todos os Cristais do End protetores e conquiste completamente uma Cidade do End"
+],
+"stellarity:end_city/crystal_crusher": [
+"Destruidor de cristais",
+"Destrua um Cristal do End que protege uma Cidade do End e colete seu saque"
+],
+"stellarity:end_city/defeat_shulker": [
+"O bloco está vivo!",
+"Mate um Shulker por seus Cascos de Shulker"
+],
+"stellarity:end_city/jeb_": [
+"jeb_",
+"Fabrique todas as cores de Caixa de Shulker"
+],
+"stellarity:end_city/portable_storage": [
+"Armazenamento portátil",
+"Fabrique uma Caixa de Shulker"
+],
+"stellarity:end_city/super_sonic": [
+"Super sônico",
+"Use os Élitros para passar por um espaço com o tamanho de 1 por 1 a mais de 40 m/s"
+],
+"stellarity:eol/fae_flayer": [
+"Punição das fadas",
+"Mova um Altar dos Sagrados para a Superfície, e então invoque e mate a Imperatriz da Luz durante o dia"
+],
+"stellarity:eol/summon_empress": [
+"A rainha das luzes cintilantes",
+"Sacrifique uma Ferrugem Estelar no Altar dos Sagrados"
+],
+"stellarity:exploration/discover_all_biomes": [
+"Viajante sem tempo",
+"Descubra todos os biomas do End"
+],
+"stellarity:exploration/duskberry/discover": [
+"Não tenta a sorte!",
+"Obtenha um Fruto do Crepúsculo de um Baú no Barco do End no Sagrado"
+],
+"stellarity:exploration/duskberry/poor_life_choices": [
+"Escolhas de vida questionáveis",
+"Coma, plante e alimente uma Raposa com um Fruto do Crepúsculo"
+],
+"stellarity:exploration/enter_chapel": [
+"Jardim sagrado",
+"Entre na Capela da Luz"
+],
+"stellarity:exploration/enter_hallow": [
+"Terra Consagrada",
+"Pise na Terra Consagrada, a região de arco-íris do End."
+],
+"stellarity:exploration/find_end_village": [
+"Presos pela eternidade",
+"Encontre uma Vila do End no meio do nada"
+],
+"stellarity:exploration/keep_warm": [
+"Mantenha-se aquecido!",
+"Use uma Armadura de Couro completa em qualquer um dos biomas frios do End"
+],
+"stellarity:exploration/max_out_aery_sword": [
+"Ceifador congelado",
+"Absorva almas suficientes para melhorar uma Espada Frígida para 13 de dano no total"
+],
+"stellarity:exploration/shimmer/ambrosia": [
+"Ambrósio",
+"Transmute um alimento em sua variante divina e então coma-o para ganhar uma vantagem permanente"
+],
+"stellarity:exploration/shimmer/power_overdrive": [
+"Sobrecarga de força",
+"Coma todos os alimentos divinos e ganhe todas as vantagens possíveis com eles"
+],
+"stellarity:exploration/shimmer/transmute_item": [
+"Alquimia sagrada",
+"Transmute qualquer item em algo diferente largando-o na água no Sagrado"
+],
+"stellarity:exploration/spirit_assasin": [
+"Assassino espiritual",
+"Teletransporte mais de 60 blocos com as adagas O Começo e O Fim"
+],
+"stellarity:exploration/truly_max_out_aery_sword": [
+"Existe um Limite",
+"Continue absorvendo almas com a Espada Frígida até ela não crescer mais."
+],
+"stellarity:husbandry/absolute_devotion": [
+"Devoção absoluta",
+"Melhore sua Enxada de Netherita para de Shulker. Neste ponto, é pura loucura..."
+],
+"stellarity:husbandry/otherwordly_botanist": [
+"Botânico de outro mundo",
+"Plante uma Flor do Coro em cada dimensão"
+],
+"stellarity:imbuements": [
+"Imbuimentos",
+"Use o Bafo do Dragão para preparar uma Poção Prolongada"
+],
+"stellarity:nether/charge_anchor_end": [
+"Ancorado",
+"Carregue uma Âncora de Renascimento no End. Você pode usá-la para definir seu ponto de renascimento lá, assim como no Nether"
+],
+"stellarity:nether/the_beginning": [
+"O fim do começo",
+"Invoque e mate o Wither no End"
+],
+"stellarity:pandoras_barrel/gloop_de_gloop": [
+"Liberem ele!",
+"Liberte uma Gosma de um Barril de Pandora aberto em qualquer bioma de Pântano"
+],
+"stellarity:pandoras_barrel/open_in_deep_dark": [
+"Todas as minhas fichas",
+"Abra um Barril de Pandora nas Profundezas Sombrias. As chances de sobreviver são..."
+],
+"stellarity:pandoras_barrel/place": [
+"Uma caixinha de surpresas",
+"Coloque e abra um Barril de Pandora. Você nunca sabe o que vai encontrar!"
+],
+"stellarity:story/cloud_save": [
+"Salvo na nuvem",
+"Fabrique um Baú de Ender"
+],
+"stellarity:story/drop_rare_illager_loot": [
+"Roubando uma fortaleza",
+"Obtenha um item raro de um Illager na Fortaleza"
+],
+"stellarity:story/journeys_end": [
+"Fim da jornada",
+"Use 12 Olhos de Ender para ativar o Portal do End"
+],
+"stellarity:story/obtain_an_ender_pearl": [
+"Olhar das Trevas",
+"Obtenha uma Pérola de Ender."
+],
+"stellarity:story/strengthened_by_fire": [
+"Forjado por Chamas",
+"Fabrique um Olho de Ender (pérola de Ender mais pó de Blaze)."
+],
+"stellarity:void_fishing/the_void_provides": [
+"Provido do vazio",
+"Pesque uma Caixa que veio do Vazio e abra-o"
+],
+"stellarity:void_fishing/topped_off": [
+"Cheio até a borda",
+"Aumente sua vida máxima comendo 10 Peixes da Vitalidade"
+],
+"stellarity:void_fishing/void_reels": [
+"Carretéis do vazio",
+"Lance sua Vara de Pesca na escuridão do Vazio"
+],
+"vampiresdelight:main/place_blood_wine_bottle_on_shelf": [
+"In Vino Veritas",
+"Coloque uma garrafa de vinho de sangue em uma adega de parede."
+],
+"vampiresdelight:main/pour_blood_wine": [
+"O Mesmo Gosto de Sempre",
+"Com a garrafa de vinho de sangue em uma mão e uma garrafa de vidro na outra, sirva o vinho sem usar a bancada."
+],
+"vampirism:hunter/become_hunter": [
+"Começar a Caça",
+"Torne-se um Caçador de Vampiros"
+],
+"vampirism:hunter/cure_vampire_villager": [
+"Cure um aldeão vampiro",
+"Cure um aldeão vampiro"
+],
+"vampirism:hunter/kill_mother": [
+"Caçador das Sombras",
+"Como caçador, vença a Mãe nas Ruínas Antigas."
+],
+"vampirism:hunter/kill_resurrected_vampire": [
+"Fique Morto",
+"Como caçador, abata um vampiro que acabou de voltar da morte e ainda está enfraquecido."
+],
+"vampirism:hunter/max_level": [
+"Tão Mortal quanto possa ficar",
+"Alcance o nível máximo de Caçador"
+],
+"vampirism:hunter/max_lord": [
+"Alcance o maior nível de lorde caçador",
+"Alcance o maior nível de Lorde como um Caçador"
+],
+"vampirism:hunter/stake": [
+"Através do Coração",
+"Mate um vampiro com uma estaca"
+],
+"vampirism:hunter/technology": [
+"Tecnologia Moderna",
+"Consiga uma Besta avançada"
+],
+"vampirism:main/regicide": [
+"Regicídio",
+"Derrote um Barão Vampiro"
+],
+"vampirism:main/root": [
+"Vampirismo",
+"Obtenha uma presa de vampiro ou um alho."
+],
+"vampirism:main/vampire_forest": [
+"Lar dos Alimentadores de Sangue",
+"Explore a Floresta Vampírica"
+],
+"vampirism:minion/become_lord": [
+"Se torne um Lorde",
+"Se torne um Lorde"
+],
+"vampirism:minion/collect_blood": [
+"Deixe eles coletarem sangue para você",
+"Envie seus servos para coletar sangue"
+],
+"vampirism:minion/collect_hunter_items": [
+"Deixe eles coletarem recursos para você",
+"Envie seus minions para coletar os itens de Caçador"
+],
+"vampirism:vampire/bat": [
+"Modo Morcego",
+"Transforme-se em morcego com o Sol se pondo"
+],
+"vampirism:vampire/become_vampire": [
+"Indo além da humanidade",
+"Torne-se um vampiro"
+],
+"vampirism:vampire/blood_cult": [
+"Culto de Sangue",
+"Executar um ritual no Altar da Infusão"
+],
+"vampirism:vampire/extra_storage": [
+"Banco de Sangue",
+"Consiga um Contêiner de Sangue para todo esse Sangue"
+],
+"vampirism:vampire/first_blood": [
+"Fluxo Sangrento",
+"Chupe o sangue de uma criatura"
+],
+"vampirism:vampire/kill_mother": [
+"Domínio Antigo",
+"Como vampiro, vença a Mãe nas Ruínas Antigas."
+],
+"vampirism:vampire/max_level": [
+"Tão Sangrento quanto possa ficar",
+"Alcance o nível máximo de Vampiro"
+],
+"vampirism:vampire/max_lord": [
+"Alcance o maior nível de lorde vampiro",
+"Alcance o maior nível de Lorde como um Vampiro"
+],
+"vampirism:vampire/resurrect": [
+"Eu sempre volto",
+"Renasça como um Vampiro"
+],
+"werewolves:another_one_bites_the_dust": [
+"Mais Um ao Chão",
+"Como lobisomem, dê o golpe final em uma criatura com a mordida."
+],
+"werewolves:bad_moon_rising": [
+"Lua Ruim Nascendo",
+"Passe pela primeira transformação de lobisomem em noite de lua cheia."
+],
+"werewolves:beast_of_gevauden": [
+"A Besta de Gévaudan",
+"Como lobisomem, tome uma vila para a matilha, vencendo a batalha pelo totem."
+],
+"werewolves:bite_the_evil_in_the_bud": [
+"O Mal Pela Raiz",
+"Como lobisomem, destrua a Mãe ancestral dos vampiros."
+],
+"werewolves:dog_soldiers": [
+"Soldados da Matilha",
+"Entre em uma floresta de lobisomens."
+],
+"werewolves:dont_touch_that": [
+"Não Toque Nisso",
+"Sendo lobisomem, encoste em qualquer objeto de prata."
+],
+"werewolves:hairy_situation": [
+"Situação Cabeluda",
+"Obtenha uma pele de lobisomem."
+],
+"werewolves:howling_moon": [
+"Lua Uivante",
+"Na forma de lobisomem, uive."
+],
+"werewolves:insatiable_beast": [
+"Fera Insaciável",
+"Coma todos os tipos de carne."
+],
+"werewolves:lord_of_the_hunt": [
+"Senhor da Caçada",
+"Alcance o posto mais alto de Lorde entre os lobisomens."
+],
+"werewolves:natural_succession": [
+"Sucessão Natural",
+"Abata o alfa de uma matilha de lobisomens."
+],
+"werewolves:silver_hand": [
+"Mão de Prata",
+"Abata um lobisomem com uma arma de prata."
+],
+"werewolves:standing_here_i_realize": [
+"Lembranças Ruins",
+"Transforme-se em lobisomem vestindo armadura, quando a forma não a suporta."
+],
+"werewolves:teen_wolf": [
+"Lobisomens",
+"Torne-se lobisomem."
+],
+"werewolves:thick_fur_coat": [
+"Casaco de Pele Grossa",
+"Tenha as quatro peças da armadura de pele branca."
+],
+"werewolves:unrivaled_predator": [
+"Predador Sem Rival",
+"Alcance o nível mais alto de lobisomem."
+]
+}

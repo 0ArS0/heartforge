@@ -1,0 +1,50 @@
+{
+  "item.comamigos_balance.respec_tome": [
+    "Tomo do Esquecimento",
+    "Tomo do Esquecimento"
+  ],
+  "comamigos_balance.respec.tooltip": [
+    "Esquece todos os talentos e devolve os pontos gastos.",
+    "Esquece todos os talentos e devolve os pontos gastos."
+  ],
+  "comamigos_balance.respec.how": [
+    "Agache e use para ler.",
+    "Agache e use para ler."
+  ],
+  "comamigos_balance.respec.sneak": [
+    "Agache e use para ler o tomo: todos os talentos serão esquecidos.",
+    "Agache e use para ler o tomo: todos os talentos serão esquecidos."
+  ],
+  "comamigos_balance.respec.done": [
+    "As páginas se apagam... e os talentos com elas. Os pontos voltaram.",
+    "As páginas se apagam... e os talentos com elas. Os pontos voltaram."
+  ],
+  "comamigos_balance.talent.learned": [
+    "%s: eficácia %s%%",
+    "%s: eficácia %s%%"
+  ],
+  "comamigos_balance.talent.offfocus": [
+    "%s: eficácia %s%% (%s não é o foco de %s)",
+    "%s: eficácia %s%% (%s não é o foco de %s)"
+  ],
+  "comamigos_balance.affinity.header": [
+    "Afinidade dos talentos de %s:",
+    "Afinidade dos talentos de %s:"
+  ],
+  "comamigos_balance.affinity.noclass": [
+    "sem classe",
+    "sem classe"
+  ],
+  "comamigos_balance.affinity.line": [
+    "  %s: %s%%",
+    "  %s: %s%%"
+  ],
+  "comamigos_balance.affinity.background": [
+    "Antecedente %s: +%s%% em %s",
+    "Antecedente %s: +%s%% em %s"
+  ],
+  "comamigos_balance.affinity.legend": [
+    "125% foco da classe, 100% secundário, 75% neutro, 40% fora do foco.",
+    "125% foco da classe, 100% secundário, 75% neutro, 40% fora do foco."
+  ]
+}

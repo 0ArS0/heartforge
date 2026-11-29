@@ -1,0 +1,51 @@
+{
+  "powers": [
+    "comamigos_balance:sig_dwarf_g",
+    "origins_fantasy:deep_vision",
+    "origins_fantasy:in_the_depths",
+    "origins_fantasy:starting_gear_dwarf",
+    "origins_fantasy:strong_brews",
+    "origins_fantasy:day_blindness",
+    "origins_fantasy:slow",
+    "origins_fantasy:dwarf_sized",
+    "origins_fantasy:dwarf_legs",
+    "comamigos_balance:fardo_fantasy_dwarf",
+    "comamigos_balance:afinidade_fantasy_dwarf"
+  ],
+  "icon": {
+    "id": "minecraft:iron_helmet"
+  },
+  "name": {
+    "text": "Anão das Profundezas"
+  },
+  "order": 11,
+  "impact": 2,
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "origins_fantasy:evolved_hp"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "origins_fantasy:ascended_hp",
+        "origins_fantasy:dwarf_in_the_depths"
+      ],
+      "remove": [
+        "origins_fantasy:slow"
+      ]
+    },
+    {
+      "tier": 3,
+      "add": [
+        "origins_fantasy:apex_hp",
+        "origins_fantasy:dwarven_crafting"
+      ],
+      "remove": []
+    }
+  ],
+  "description": "origins.origins_fantasy.dwarf.description"
+}

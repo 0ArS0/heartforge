@@ -1,0 +1,18 @@
+{
+  "boss": "krampus_heart",
+  "entity": "born_in_chaos_v1:krampus",
+  "tier": 4,
+  "name": "Krampus (Born in Chaos)",
+  "mode": "biome",
+  "targets": [
+    "#c:is_snowy"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "born_in_chaos_v1:permafrost_shard",
+  "attune_text": "A lasca de permafrost tilinta como um sino distante, e a agulha aponta para as terras de neve onde Krampus caminha.",
+  "book": [
+    "Krampus caminha no escuro das terras nevadas, depois que o mundo já tem alguns dias de idade. Nunca sob o sol, nunca no Escuro Profundo.",
+    "Dizem que quem acumula maldade (o Evilômetro mostra) ouve os sinos dele mais cedo. Galhos de bétula ferem mais quem tem muita maldade."
+  ],
+  "key": false
+}

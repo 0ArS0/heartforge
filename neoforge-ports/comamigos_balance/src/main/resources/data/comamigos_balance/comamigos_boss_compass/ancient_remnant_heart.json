@@ -1,0 +1,18 @@
+{
+  "boss": "ancient_remnant_heart",
+  "entity": "cataclysm:ancient_remnant",
+  "tier": 3,
+  "name": "Remanescente Antigo (Cataclysm)",
+  "mode": "structure",
+  "targets": [
+    "cataclysm:cursed_pyramid"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "cataclysm:koboleton_bone",
+  "attune_text": "O osso de koboleton chacoalha, e a agulha aponta para a Pirâmide Amaldiçoada sob as dunas.",
+  "book": [
+    "Leve um Pincel à Pirâmide Amaldiçoada e escove a areia suspeita das salas laterais do grande poço até achar o Colar do Deserto.",
+    "Use o colar no salão do fundo para despertar o Remanescente Antigo. Fique nos flancos: ele morde, chicoteia e chama tempestades de areia."
+  ],
+  "key": false
+}

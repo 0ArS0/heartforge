@@ -1,0 +1,33 @@
+{
+  "type": "neoorigins:active_ability",
+  "cooldown_icon": "minecraft:netherite_ingot",
+  "name": {
+    "text": "Palma de Lohan"
+  },
+  "description": {
+    "text": "Uma palma trovejante explode numa onda larga que esmaga e arremessa os inimigos em volta."
+  },
+  "cooldown_ticks": 120,
+  "resource_cost": "neoorigins:iron_monk_stamina",
+  "resource_cost_amount": 30,
+  "entity_action": {
+    "type": "neoorigins:area_of_effect",
+    "radius": 5.0,
+    "include_source": false,
+    "entity_action": {
+      "type": "neoorigins:and",
+      "actions": [
+        {
+          "type": "neoorigins:damage",
+          "amount": 8
+        },
+        {
+          "type": "neoorigins:add_velocity",
+          "y": 0.7,
+          "set": false,
+          "space": "world"
+        }
+      ]
+    }
+  }
+}

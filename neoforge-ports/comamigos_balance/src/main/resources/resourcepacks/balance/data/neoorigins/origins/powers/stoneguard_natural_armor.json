@@ -1,0 +1,9 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "minecraft:max_health",
+  "amount": 6.0,
+  "operation": "add_value",
+  "description": {
+    "text": "Seu corpo de pedra tem +3 corações de vida máxima."
+  }
+}

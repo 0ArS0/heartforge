@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vampiresdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vampirism"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 643510199,
+    "separation": 10,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "vampirism:crypt",
+      "weight": 1
+    }
+  ]
+}

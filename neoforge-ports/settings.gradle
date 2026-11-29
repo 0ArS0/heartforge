@@ -1,0 +1,18 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven { url = 'https://maven.neoforged.net/releases' }
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'neoforge-ports'
+
+// comamigos_balance is the Heartforge mod. The others are private ports kept only on the owner's machine: each one is
+// included only when its folder exists, so a fresh clone builds with the Heartforge mod alone.
+['ripple', 'optiboxes', 'real_arrow_tip', 'smoothcamera', 'smoothscroll', 'tightfire', 'worldgen_cycle_fix', 'comamigos_balance'].each {
+    if (new File(settingsDir, it).isDirectory()) include it
+}

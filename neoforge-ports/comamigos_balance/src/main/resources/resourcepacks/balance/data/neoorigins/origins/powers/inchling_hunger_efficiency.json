@@ -1,0 +1,11 @@
+{
+  "type": "neoorigins:action_on_event",
+  "event": "mod_exhaustion",
+  "modifier": {
+    "operation": "multiplication",
+    "value": 0.5
+  },
+  "description": {
+    "text": "Você sente fome na metade da velocidade de um humano."
+  }
+}

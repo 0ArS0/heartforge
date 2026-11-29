@@ -1,0 +1,31 @@
+{
+  "type": "neoorigins:active_ability",
+  "cooldown_icon": "minecraft:blaze_powder",
+  "name": {
+    "text": "Frenesi"
+  },
+  "description": {
+    "text": "Explode em fúria de batalha: Força II, Velocidade II e Resistência I por 6 segundos."
+  },
+  "cooldown_ticks": 400,
+  "entity_action": {
+    "type": "neoorigins:apply_effect",
+    "effects": [
+      {
+        "effect": "minecraft:strength",
+        "amplifier": 1,
+        "duration": 120
+      },
+      {
+        "effect": "minecraft:speed",
+        "amplifier": 1,
+        "duration": 120
+      },
+      {
+        "effect": "minecraft:resistance",
+        "amplifier": 0,
+        "duration": 120
+      }
+    ]
+  }
+}

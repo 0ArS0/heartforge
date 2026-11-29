@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aquaculture"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "S": {
+      "tag": "c:ingots/neptunium"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "S S",
+    " $ "
+  ],
+  "result": {
+    "id": "aquaculture:neptunium_helmet",
+    "count": 1
+  },
+  "show_notification": false
+}

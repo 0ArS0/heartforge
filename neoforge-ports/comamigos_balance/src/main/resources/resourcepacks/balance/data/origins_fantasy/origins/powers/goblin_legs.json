@@ -1,0 +1,7 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "minecraft:generic.jump_strength",
+  "amount": 0.06,
+  "operation": "add_value",
+  "hidden": true
+}

@@ -1,0 +1,62 @@
+{
+  "type": "neoorigins:condition_passive",
+  "entity_action": {
+    "type": "neoorigins:damage",
+    "amount": 1,
+    "damage_type": "minecraft:generic"
+  },
+  "interval": 40,
+  "condition": {
+    "type": "neoorigins:or",
+    "conditions": [
+      {
+        "type": "neoorigins:equipped_item",
+        "equipment_slot": "mainhand",
+        "item_condition": {
+          "type": "neoorigins:ingredient",
+          "tag": "origins:iron_items"
+        }
+      },
+      {
+        "type": "neoorigins:equipped_item",
+        "equipment_slot": "head",
+        "item_condition": {
+          "type": "neoorigins:ingredient",
+          "tag": "origins:iron_items"
+        }
+      },
+      {
+        "type": "neoorigins:equipped_item",
+        "equipment_slot": "chest",
+        "item_condition": {
+          "type": "neoorigins:ingredient",
+          "tag": "origins:iron_items"
+        }
+      },
+      {
+        "type": "neoorigins:equipped_item",
+        "equipment_slot": "legs",
+        "item_condition": {
+          "type": "neoorigins:ingredient",
+          "tag": "origins:iron_items"
+        }
+      },
+      {
+        "type": "neoorigins:equipped_item",
+        "equipment_slot": "feet",
+        "item_condition": {
+          "type": "neoorigins:ingredient",
+          "tag": "origins:iron_items"
+        }
+      },
+      {
+        "type": "neoorigins:equipped_item",
+        "equipment_slot": "offhand",
+        "item_condition": {
+          "type": "neoorigins:ingredient",
+          "tag": "origins:iron_items"
+        }
+      }
+    ]
+  }
+}

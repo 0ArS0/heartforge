@@ -1,0 +1,22 @@
+{
+  "type": "neoorigins:condition_passive",
+  "interval": 100,
+  "condition": {
+    "type": "neoorigins:and",
+    "conditions": [
+      {
+        "type": "neoorigins:night"
+      },
+      {
+        "type": "neoorigins:biome",
+        "tag": "minecraft:is_ocean"
+      }
+    ]
+  },
+  "entity_action": {
+    "type": "neoorigins:apply_effect",
+    "effect": "minecraft:night_vision",
+    "duration": 400,
+    "amplifier": 0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bosses_of_mass_destruction"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "integrated_api"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "integrated_bosses_of_mass_destruction"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "bosses_of_mass_destruction:lich_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 1230784,
+    "spacing": 40,
+    "separation": 20,
+    "type": "integrated_api:advanced_random_spread"
+  }
+}

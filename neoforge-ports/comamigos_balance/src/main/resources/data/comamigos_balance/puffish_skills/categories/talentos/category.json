@@ -1,0 +1,58 @@
+{
+  "title": {
+    "text": "Talentos",
+    "color": "#FFB347"
+  },
+  "description": {
+    "text": "Seis ramos, um juramento em cada. O quanto cada talento rende depende da sua classe.",
+    "color": "#C8C8D0"
+  },
+  "extra_description": {
+    "text": "No máximo 50 pontos gastos. Pontos: Corações de Tier, bosses-chave e caçadas. Veja /afinidade.",
+    "color": "#7A7A88"
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "comamigos_balance:tier_heart_5"
+    }
+  },
+  "background": {
+    "texture": "comamigos_balance:textures/gui/talents/background.png",
+    "width": 1024,
+    "height": 1024,
+    "position": "fill"
+  },
+  "colors": {
+    "connections": {
+      "locked": {
+        "fill": "#2E2C38",
+        "stroke": "#0C0A10"
+      },
+      "available": {
+        "fill": "#B8A27A",
+        "stroke": "#0C0A10"
+      },
+      "affordable": {
+        "fill": "#F0D08A",
+        "stroke": "#0C0A10"
+      },
+      "unlocked": {
+        "fill": "#FFC860",
+        "stroke": "#3A2408"
+      },
+      "excluded": {
+        "fill": "#6E2020",
+        "stroke": "#0C0A10"
+      }
+    },
+    "points": {
+      "fill": "#FFC860",
+      "stroke": "#3A2408"
+    }
+  },
+  "unlocked_by_default": true,
+  "exclusive_root": false,
+  "starting_points": 0,
+  "spent_points_limit": 50
+}

@@ -1,0 +1,18 @@
+{
+  "boss": "void_blossom_heart",
+  "entity": "bosses_of_mass_destruction:void_blossom",
+  "tier": 5,
+  "name": "Flor do Vazio (Bosses of Mass Destruction)",
+  "mode": "structure",
+  "targets": [
+    "bosses_of_mass_destruction:void_blossom"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "bosses_of_mass_destruction:void_lily",
+  "attune_text": "O pólen do Lírio do Vazio escorre pela agulha, que aponta para a caverna funda onde a Flor do Vazio desabrocha.",
+  "book": [
+    "A Flor do Vazio cresce em cavernas perto do fundo do mundo. Plante um Lírio do Vazio: o pólen indica a direção dela.",
+    "Leve tochas e um caminho de volta."
+  ],
+  "key": false
+}

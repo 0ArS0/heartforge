@@ -1,0 +1,9 @@
+{
+  "type": "neoorigins:active_phase",
+  "cooldown_icon": "minecraft:phantom_membrane",
+  "max_depth": 10,
+  "cooldown_ticks": 80,
+  "description": {
+    "text": "Atravessa a parede sólida à sua frente; recarga de 4 s."
+  }
+}

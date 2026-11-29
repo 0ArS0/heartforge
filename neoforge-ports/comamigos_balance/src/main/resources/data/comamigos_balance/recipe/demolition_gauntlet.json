@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "B": {
+      "tag": "c:ingots/brass"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    }
+  },
+  "pattern": [
+    "BPB",
+    "BLB",
+    "ALA"
+  ],
+  "result": {
+    "id": "comamigos_balance:demolition_gauntlet",
+    "count": 1
+  },
+  "show_notification": false
+}

@@ -1,0 +1,17 @@
+{
+  "boss": "warborn_aegis_heart",
+  "entity": "mythsandlegends:warborn_aegis",
+  "tier": 2,
+  "name": "Warborn Aegis (Myths & Legends)",
+  "mode": "summon",
+  "targets": [],
+  "dimension": "minecraft:overworld",
+  "ingredient": "mythsandlegends:possessed_armor_fragment",
+  "attune_text": "O fragmento de armadura possuída tilinta, mas a agulha gira sem rumo: a Égide de Guerra não tem lar.",
+  "book": [
+    "A Égide de Guerra não tem covil conhecido nesta era do mundo: nenhuma torre, arena ou bioma a prende. A agulha não tem para onde apontar.",
+    "Os cronistas só registram aparições raras. Se ela surgir, chame o grupo: saia da linha da investida com escudo.",
+    "Fique longe quando ela saltar: o pouso cai como um meteoro e ergue espinhos de fogo do chão."
+  ],
+  "key": false
+}

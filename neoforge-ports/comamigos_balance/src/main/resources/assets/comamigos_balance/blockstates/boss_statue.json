@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "gold=false,wide=false": {
+      "model": "comamigos_balance:block/boss_statue"
+    },
+    "gold=true,wide=false": {
+      "model": "comamigos_balance:block/boss_statue_gold"
+    },
+    "wide=true": {
+      "model": "comamigos_balance:block/boss_statue_base"
+    }
+  }
+}

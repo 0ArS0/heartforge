@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "D": {
+      "tag": "botania:manasteel_ingots"
+    },
+    "F": {
+      "item": "botania:rune_fire"
+    },
+    "M": {
+      "item": "botania:rune_summer"
+    },
+    "S": {
+      "item": "botania:mana_string"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "MS ",
+    "S S",
+    "DSF",
+    " $ "
+  ],
+  "result": {
+    "id": "botania:lava_pendant",
+    "count": 1
+  },
+  "show_notification": false
+}

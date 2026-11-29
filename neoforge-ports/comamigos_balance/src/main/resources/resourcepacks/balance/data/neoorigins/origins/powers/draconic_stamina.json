@@ -1,0 +1,15 @@
+{
+  "type": "neoorigins:resource",
+  "min": 0,
+  "max": 100,
+  "start_value": 0,
+  "regen_rate": 0,
+  "regen_interval": 20,
+  "hud_render": {
+    "label": "Fogo Interior",
+    "color": "#FF7A1A",
+    "animated": "neoorigins:fire"
+  },
+  "name": "power.comamigos_balance.draconic_inner_fire.name",
+  "description": "power.comamigos_balance.draconic_inner_fire.description"
+}

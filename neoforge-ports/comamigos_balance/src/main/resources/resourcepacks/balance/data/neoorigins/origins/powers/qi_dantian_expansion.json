@@ -1,0 +1,20 @@
+{
+  "type": "neoorigins:condition_passive",
+  "name": {
+    "text": "Expansão do Dantian"
+  },
+  "description": {
+    "text": "Seu Qi se recupera mesmo enquanto você se move e luta."
+  },
+  "interval": 20,
+  "condition": {
+    "type": "neoorigins:sneaking",
+    "inverted": true
+  },
+  "entity_action": {
+    "type": "neoorigins:change_resource",
+    "resource": "neoorigins:qi_resource",
+    "operation": "add",
+    "change": 2
+  }
+}

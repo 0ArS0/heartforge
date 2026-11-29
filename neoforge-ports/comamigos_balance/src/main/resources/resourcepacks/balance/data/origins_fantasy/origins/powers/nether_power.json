@@ -1,0 +1,10 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "attribute": "minecraft:generic.attack_damage",
+  "amount": 0.25,
+  "operation": "add_multiplied_total",
+  "condition": {
+    "type": "neoorigins:dimension",
+    "dimension": "minecraft:the_nether"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "N": {
+      "tag": "c:ingots/netherite"
+    },
+    "R": {
+      "item": "irons_spellbooks:ruined_book"
+    },
+    "T": {
+      "item": "irons_spellbooks:magic_cloth"
+    },
+    "B": {
+      "item": "irons_spellbooks:blood_vial"
+    },
+    "L": {
+      "item": "irons_spellbooks:lightning_bottle"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "TNT",
+    "BRB",
+    "TLT",
+    " $ "
+  ],
+  "result": {
+    "id": "irons_spellbooks:netherite_spell_book",
+    "count": 1
+  },
+  "show_notification": false
+}

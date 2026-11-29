@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:nether_brick"
+    },
+    "Q": {
+      "item": "cataclysm:ignitium_ingot"
+    },
+    "/": {
+      "item": "minecraft:blaze_rod"
+    },
+    "S": {
+      "item": "minecraft:shield"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "#Q#",
+    "/S/",
+    "#Q#",
+    " $ "
+  ],
+  "result": {
+    "id": "cataclysm:bulwark_of_the_flame",
+    "count": 1
+  },
+  "show_notification": false
+}

@@ -1,0 +1,17 @@
+{
+  "boss": "amarok_heart",
+  "entity": "mythsandlegends:amarok",
+  "tier": 6,
+  "name": "Amarok (Myths & Legends)",
+  "mode": "biome",
+  "targets": [
+    "#c:is_snowy"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "mythsandlegends:karakondjul_pelt",
+  "attune_text": "A pele de karakondjul se arrepia, e a agulha aponta para a neve onde o lobo branco segue quem anda sozinho.",
+  "book": [
+    "O Amarok caça sozinho nos biomas nevados, e é raro. Ele recua com saltos, gira e lança gelo. Lute em chão firme, longe da neve fofa."
+  ],
+  "key": false
+}

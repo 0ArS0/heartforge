@@ -1,0 +1,11 @@
+{
+  "type": "neoorigins:thorns_on_hit",
+  "name": {
+    "text": "Força Refletida"
+  },
+  "description": {
+    "text": "Seu corpo devolve a força dos golpes ao atacante com o dobro de violência."
+  },
+  "damage": 8,
+  "fire_ticks": 0
+}

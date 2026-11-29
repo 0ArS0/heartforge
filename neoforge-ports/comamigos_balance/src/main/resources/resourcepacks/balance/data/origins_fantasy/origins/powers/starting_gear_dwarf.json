@@ -1,0 +1,18 @@
+{
+  "type": "origins:starting_equipment",
+  "description": {
+    "text": "Você começa com o machado e o elmo herdados dos seus ancestrais."
+  },
+  "name": {
+    "text": "Herança"
+  },
+  "stacks": [
+    {
+      "item": "minecraft:iron_helmet",
+      "slot": 103
+    },
+    {
+      "item": "minecraft:iron_axe"
+    }
+  ]
+}

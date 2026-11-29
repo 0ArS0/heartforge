@@ -1,0 +1,27 @@
+{
+  "type": "neoorigins:persistent_effect",
+  "name": {
+    "text": "Fúria Imortal"
+  },
+  "description": {
+    "text": "Abaixo de 15% da vida, a fúria não te deixa cair: Regeneração II e imunidade a fogo."
+  },
+  "toggleable": false,
+  "condition": {
+    "type": "neoorigins:relative_health",
+    "comparison": "<=",
+    "compare_to": 0.15
+  },
+  "effects": [
+    {
+      "effect": "minecraft:regeneration",
+      "amplifier": 1,
+      "show_icon": true
+    },
+    {
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "show_icon": true
+    }
+  ]
+}

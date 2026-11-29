@@ -1,0 +1,23 @@
+{
+  "type": "neoorigins:action_on_event",
+  "event": "food_eaten",
+  "entity_action": {
+    "type": "neoorigins:if_else",
+    "condition": {
+      "type": "neoorigins:not",
+      "condition": {
+        "type": "neoorigins:food_item_in_tag",
+        "tag": "#neoorigins:meat_foods"
+      }
+    },
+    "if_action": {
+      "type": "neoorigins:cancel_event"
+    }
+  },
+  "name": {
+    "text": "Carnívoro"
+  },
+  "description": {
+    "text": "Seu corpo vive de carne e peixe. Pão, frutas e verduras até descem, mas não te alimentam e reviram o estômago."
+  }
+}

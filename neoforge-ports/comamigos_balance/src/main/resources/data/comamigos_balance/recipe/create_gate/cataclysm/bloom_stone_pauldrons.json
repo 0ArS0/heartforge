@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "X": {
+      "item": "cataclysm:amethyst_crab_shell"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "X X",
+    "XXX",
+    "XXX",
+    " $ "
+  ],
+  "result": {
+    "id": "cataclysm:bloom_stone_pauldrons",
+    "count": 1
+  },
+  "show_notification": false
+}

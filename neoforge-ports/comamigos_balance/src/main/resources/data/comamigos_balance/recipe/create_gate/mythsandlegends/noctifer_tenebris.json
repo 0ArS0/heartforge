@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mythsandlegends"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "mythsandlegends:bound_soul_ingot"
+    },
+    "R": {
+      "item": "mythsandlegends:refined_tenebrite"
+    },
+    "T": {
+      "item": "mythsandlegends:tenebrite_shard"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " RT",
+    " BR",
+    "B  ",
+    " $ "
+  ],
+  "result": {
+    "id": "mythsandlegends:noctifer_tenebris",
+    "count": 1
+  },
+  "show_notification": false
+}

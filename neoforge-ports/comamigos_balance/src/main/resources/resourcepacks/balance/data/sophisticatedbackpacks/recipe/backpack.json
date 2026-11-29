@@ -1,0 +1,8 @@
+{
+  "_comment": "Heartforge: backpacks are extremely rare - the basic one is not craftable (only quest bags, rare mobs). Upgrading one you own still works.",
+  "neoforge:conditions": [ { "type": "neoforge:false" } ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "S" ],
+  "key": { "S": { "item": "minecraft:stick" } },
+  "result": { "id": "sophisticatedbackpacks:backpack", "count": 1 }
+}

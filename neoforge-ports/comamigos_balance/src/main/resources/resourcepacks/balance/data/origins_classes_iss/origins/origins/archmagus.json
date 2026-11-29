@@ -1,0 +1,16 @@
+{
+  "powers": [
+    "origins_classes_iss:archmagus_armor",
+    "origins_classes_iss:archmagus_health",
+    "origins_classes_iss:archmagus_power",
+    "origins_classes_iss:archmagus_slow",
+    "origins_classes_iss:archmagus_weakness"
+  ],
+  "description": "origins.origins_classes_iss.archmagus.description",
+  "icon": {
+    "id": "irons_spellbooks:wandering_magician_helmet"
+  },
+  "order": 30,
+  "impact": 3,
+  "name": "origins.origins_classes_iss.archmagus.name"
+}

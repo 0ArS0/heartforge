@@ -1,0 +1,18 @@
+{
+  "boss": "ender_guardian_heart",
+  "entity": "cataclysm:ender_guardian",
+  "tier": 7,
+  "name": "Guardião do Ender (Cataclysm)",
+  "mode": "structure",
+  "targets": [
+    "cataclysm:ruined_citadel"
+  ],
+  "dimension": "minecraft:the_end",
+  "ingredient": "minecraft:shulker_shell",
+  "attune_text": "A casca de shulker se fecha num estalo, e a agulha aponta para a Cidadela Arruinada nas terras altas do End.",
+  "book": [
+    "A Cidadela Arruinada fica nas terras altas e médias do End. No coração dela, aproxime-se do Altar do Vazio e o Guardião desperta.",
+    "Ele atrai quem está perto, dispara projéteis teleguiados e faz chover runas. Mantenha distância média."
+  ],
+  "key": false
+}

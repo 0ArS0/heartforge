@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "cataclysm:ignitium_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "cataclysm:ignitium_ingot",
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "born_in_chaos_v1"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "born_in_chaos_v1:grave_mike_and_rory",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 106,
+    "separation": 8,
+    "salt": 749647053
+  }
+}

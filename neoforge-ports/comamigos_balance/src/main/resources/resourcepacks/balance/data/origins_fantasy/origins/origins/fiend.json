@@ -1,0 +1,55 @@
+{
+  "powers": [
+    "comamigos_balance:sig_fiend_g",
+    "comamigos_balance:fiend_carnivore",
+    "comamigos_balance:fiend_hunger_drain",
+    "origins_fantasy:infernal_power",
+    "origins_fantasy:nether_power",
+    "origins_fantasy:impure",
+    "origins_fantasy:fire_reduction",
+    "origins_fantasy:fire_spell_power_iss",
+    "origins_fantasy:ice_spell_resist_iss",
+    "origins_fantasy:aqua_spell_resist_iss",
+    "comamigos_balance:fire_body",
+    "comamigos_balance:fiend_devourer",
+    "comamigos_balance:fiend_infernal_touch",
+    "comamigos_balance:fiend_magma_oils",
+    "comamigos_balance:fiend_doused_ember",
+    "comamigos_balance:fiend_holy_weakness",
+    "comamigos_balance:afinidade_fantasy_fiend"
+  ],
+  "icon": {
+    "id": "minecraft:black_candle"
+  },
+  "order": 15,
+  "impact": 3,
+  "tier_powers": [
+    {
+      "tier": 1,
+      "add": [
+        "origins_fantasy:evolved_hp"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 2,
+      "add": [
+        "origins_fantasy:ascended_hp",
+        "comamigos_balance:fiend_forge_bath",
+        "comamigos_balance:fiend_infernal_ignition"
+      ],
+      "remove": []
+    },
+    {
+      "tier": 3,
+      "add": [
+        "origins_fantasy:apex_hp",
+        "origins_fantasy:fiend_vs_aquatic",
+        "comamigos_balance:fiend_ignition_thaw"
+      ],
+      "remove": []
+    }
+  ],
+  "name": "origins.origins_fantasy.fiend.name",
+  "description": "origins.origins_fantasy.fiend.description"
+}

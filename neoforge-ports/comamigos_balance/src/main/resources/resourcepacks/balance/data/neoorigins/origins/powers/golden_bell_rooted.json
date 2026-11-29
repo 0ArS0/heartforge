@@ -1,0 +1,12 @@
+{
+  "type": "neoorigins:attribute_modifier",
+  "name": {
+    "text": "Postura Enraizada"
+  },
+  "description": {
+    "text": "Firme como uma montanha, você é difícil de empurrar."
+  },
+  "attribute": "minecraft:generic.knockback_resistance",
+  "amount": 0.6,
+  "operation": "add_value"
+}

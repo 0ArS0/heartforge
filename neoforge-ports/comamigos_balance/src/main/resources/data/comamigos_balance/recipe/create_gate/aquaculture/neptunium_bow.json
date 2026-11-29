@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aquaculture"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "N": {
+      "tag": "c:ingots/neptunium"
+    },
+    "S": {
+      "tag": "c:strings"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " NS",
+    "N S",
+    " NS",
+    " $ "
+  ],
+  "result": {
+    "id": "aquaculture:neptunium_bow",
+    "count": 1
+  },
+  "show_notification": false
+}

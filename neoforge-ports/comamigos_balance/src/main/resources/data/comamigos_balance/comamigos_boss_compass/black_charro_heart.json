@@ -1,0 +1,20 @@
+{
+  "boss": "black_charro_heart",
+  "entity": "mythsandlegends:black_charro",
+  "tier": 1,
+  "name": "O Charro Negro (Myths & Legends)",
+  "mode": "structure",
+  "targets": [
+    "mythsandlegends:mausoleum"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "mythsandlegends:ancient_copper_coin",
+  "attune_text": "A moeda antiga gira sozinha e a agulha a segue até um Mausoléu, onde o cavaleiro de preto cobra as dívidas da noite.",
+  "book": [
+    "O Charro Negro não mora no Mausoléu: é chamado até ele. A agulha leva ao túmulo dos desertos e terras áridas; desça até o Altar dos Mortos.",
+    "Antes, forje o Amuleto Prende-Almas no Mechanical Crafter: ouro, pepitas de ouro, uma Chama Etérea e um Mecanismo de Precisão.",
+    "A Chama Etérea nasce de lanternas das almas fundidas num alto-forno. As Lampads do Nether também a deixam cair.",
+    "Só à noite: use o amuleto no altar. Ele chega a cavalo e chama Almas Condenadas e mãos umbrais. De dia, o ritual falha."
+  ],
+  "key": false
+}

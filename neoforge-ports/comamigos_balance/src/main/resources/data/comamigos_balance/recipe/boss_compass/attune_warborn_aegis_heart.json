@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mythsandlegends"
+    }
+  ],
+  "type": "create:deploying",
+  "ingredients": [
+    [
+      {
+        "item": "comamigos_balance:boss_compass"
+      },
+      {
+        "item": "comamigos_balance:boss_compass_attuned"
+      }
+    ],
+    {
+      "item": "mythsandlegends:possessed_armor_fragment"
+    }
+  ],
+  "results": [
+    {
+      "id": "comamigos_balance:boss_compass_attuned",
+      "count": 1,
+      "components": {
+        "minecraft:custom_data": {
+          "heartforge_boss": "warborn_aegis_heart",
+          "heartforge_name": "Warborn Aegis"
+        }
+      }
+    }
+  ]
+}

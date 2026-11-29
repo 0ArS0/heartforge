@@ -1,0 +1,19 @@
+{
+  "boss": "tyros_heart",
+  "entity": "irons_spellbooks:fire_boss",
+  "tier": 5,
+  "name": "Eco de Tyros (Iron's Spells)",
+  "mode": "structure",
+  "targets": [
+    "irons_spellbooks:citadel"
+  ],
+  "dimension": "minecraft:the_nether",
+  "ingredient": "irons_spellbooks:cinder_essence",
+  "attune_text": "A essência de cinzas brilha como brasa viva, e a agulha aponta para a Cidadela Perdida no Nether.",
+  "book": [
+    "O Eco de Tyros é chamado no coração da Cidadela Perdida, que surge onde há bastiões no Nether.",
+    "Faça o Chamador de Almas Cinéreo: 6 Essências de Cinzas (dos Cavaleiros Antigos), 2 sucatas de netherite e 1 fragmento de eco.",
+    "Use-o na Runa Cinérea da Alma, no centro da Cidadela, e o eco desperta. Leve resistência ao fogo."
+  ],
+  "key": false
+}

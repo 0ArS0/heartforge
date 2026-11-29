@@ -1,0 +1,590 @@
+{
+ "comamigos_balance.nether_heat.race.draconic": [
+  "o sangue de dragão",
+  "dragon blood"
+ ],
+ "comamigos_balance.nether_heat.race.blazeling": [
+  "a chama de blaze nas suas veias",
+  "the blaze flame in your veins"
+ ],
+ "comamigos_balance.nether_heat.race.piglin": [
+  "o sangue piglin",
+  "piglin blood"
+ ],
+ "comamigos_balance.nether_heat.race.strider": [
+  "a pele de strider",
+  "strider skin"
+ ],
+ "comamigos_balance.nether_heat.race.cinderborn": [
+  "as cinzas do seu corpo",
+  "the embers of your body"
+ ],
+ "comamigos_balance.nether_heat.race.fire_mage": [
+  "a sua magia de fogo",
+  "your fire magic"
+ ],
+ "comamigos_balance.nether_heat.race.fiend": [
+  "o sangue infernal",
+  "infernal blood"
+ ],
+ "comamigos_balance.nether_heat.race.generic": [
+  "a sua natureza ígnea",
+  "your fiery nature"
+ ],
+ "comamigos_balance.nether_heat.meltdown_race": [
+  "Seus órgãos começam a derreter! Nem %s pode te proteger agora!",
+  "Your organs begin to melt! Not even %s can protect you now!"
+ ],
+ "comamigos_balance.nether_heat.meltdown": [
+  "Seus órgãos começam a derreter! Saia do Nether AGORA!",
+  "Your organs begin to melt! Leave the Nether NOW!"
+ ],
+ "comamigos_balance.lock.tooltip_ranged3": [
+  " Recarga %s%% mais lenta, desgaste x%s",
+  " %s%% slower draw, x%s wear"
+ ],
+ "comamigos_balance.lock.arrow_broke": [
+  "A flecha se partiu na corda trêmula!",
+  "A flecha se partiu na corda trêmula!"
+ ],
+ "comamigos_balance.lock.tooltip_ranged2": [
+  " Recarga %s%% mais lenta, %s%% das flechas se partem, desgaste x%s",
+  " %s%% slower draw, %s%% of arrows shatter, x%s wear"
+ ],
+ "comamigos_balance.elixir.tooltip_one": [
+  "Cura a maldição do Coração do %s",
+  "Cures the curse of the %s Heart"
+ ],
+ "comamigos_balance.elixir.tooltip_next": [
+  "Suporte de Poções + %s: Elixir Purificador %s",
+  "Brewing Stand + %s: Purifying Elixir %s"
+ ],
+ "comamigos_balance.rarity.uncommon": [
+  "Incomum",
+  "Uncommon"
+ ],
+ "comamigos_balance.rarity.rare": [
+  "Raro",
+  "Rare"
+ ],
+ "comamigos_balance.rarity.epic": [
+  "Épico",
+  "Epic"
+ ],
+ "comamigos_balance.rarity.legendary": [
+  "Lendário",
+  "Legendary"
+ ],
+ "comamigos_balance.rarity.mythic": [
+  "Mítico",
+  "Mythic"
+ ],
+ "comamigos_balance.boss_heart.eat": [
+  "Ao comer:",
+  "When eaten:"
+ ],
+ "comamigos_balance.boss_heart.key": [
+  "Ingrediente da forja: agache para comer",
+  "Forge ingredient: sneak to eat"
+ ],
+ "comamigos_balance.boss_heart.sneak": [
+  "Este coração é ingrediente da forja. Agache para comê-lo mesmo assim.",
+  "This heart is a forge ingredient. Sneak to eat it anyway."
+ ],
+ "effect.comamigos_balance.nether_heat.description": [
+  "O ar do Nether cozinha seu corpo e piora com o tempo. Some ao sair do Nether; o Coração do Tier IV acaba com ele.",
+  "The Nether air cooks your body and gets worse over time. Fades when you leave; the Tier IV Heart ends it."
+ ],
+ "effect.comamigos_balance.heavy_weapon.description": [
+  "Arma acima do seu tier: -1 de dano e -10% de velocidade de ataque por nível.",
+  "Weapon above your tier: -1 damage and -10% attack speed per level."
+ ],
+ "effect.comamigos_balance.inexperience.description": [
+  "Ferramenta acima do seu tier: -20% de velocidade de mineração por nível.",
+  "Tool above your tier: -20% mining speed per level."
+ ],
+ "effect.comamigos_balance.shaky_aim.description": [
+  "Arco acima do seu tier: menos dano, tiros imprecisos e mais fracos, recarga lenta e flechas que se partem.",
+  "Bow above your tier: less damage, weaker and inaccurate shots, slow draw and arrows that shatter."
+ ],
+ "comamigos_balance.curse.cure": [
+  "Cura: Elixir Purificador %s (Suporte de Poções)",
+  "Cure: Purifying Elixir %s (Brewing Stand)"
+ ],
+ "comamigos_balance.welcome.title": [
+  "Bem-vindo a Heartforge!",
+  "Bem-vindo a Heartforge!"
+ ],
+ "comamigos_balance.welcome.tier": [
+  "O mundo está no %s. Todos avançam juntos: forjem e comam o Coração do próximo tier.",
+  "O servidor está no %s. Todos avançam juntos: forjem e comam o Coração do próximo tier."
+ ],
+ "comamigos_balance.welcome.quests": [
+  "Abra o Livro de Missões e comece pelo Prólogo: A Forja de Corações.",
+  "Abra o Livro de Missões e comece pelo Prólogo: A Forja de Corações."
+ ],
+ "comamigos_balance.welcome.warning": [
+  "Cuidado: equipamento acima do tier pesa, o Nether queima e a noite é perigosa. Boa sorte!",
+  "Cuidado: equipamento acima do tier pesa, o Nether queima e a noite é perigosa. Boa sorte!"
+ ],
+ "power.comamigos_balance.automaton_heavy_chassis.name": [
+  "Chassi Pesado",
+  "Chassi Pesado"
+ ],
+ "power.comamigos_balance.automaton_heavy_chassis.description": [
+  "Anda 30% mais devagar (como Lentidão II): estrutura pesada, passos pesados.",
+  "Anda 30% mais devagar (como Lentidão II): estrutura pesada, passos pesados."
+ ],
+ "power.comamigos_balance.automaton_core.name": [
+  "Núcleo Interno",
+  "Núcleo Interno"
+ ],
+ "power.comamigos_balance.automaton_core.description": [
+  "Habilidade: abra as paredes internas e mande a energia do núcleo para as pernas. A lentidão some e você anda mais rápido que um humano, por cerca de 20 segundos com o núcleo cheio. Use de novo para fechar e guardar o resto. Se a energia acabar com as paredes abertas, o núcleo sobrecarrega (lentidão III) até recuperar 20% da carga.",
+  "Habilidade: abra as paredes internas e mande a energia do núcleo para as pernas. A lentidão some e você anda mais rápido que um humano, por cerca de 20 segundos com o núcleo cheio. Use de novo para fechar e guardar o resto. Se a energia acabar com as paredes abertas, o núcleo sobrecarrega (lentidão III) até recuperar 20% da carga."
+ ],
+ "comamigos_balance.automaton.overload": [
+  "Núcleo sobrecarregado! A energia acabou e os sistemas desaceleram até o núcleo se recuperar.",
+  "Núcleo sobrecarregado! A energia acabou e os sistemas desaceleram até o núcleo se recuperar."
+ ],
+ "comamigos_balance.automaton.open": [
+  "Paredes internas abertas: a energia do núcleo flui para as pernas.",
+  "Paredes internas abertas: a energia do núcleo flui para as pernas."
+ ],
+ "comamigos_balance.automaton.close": [
+  "Paredes internas fechadas. Com o tanque cheio, o núcleo volta a acumular energia.",
+  "Paredes internas fechadas. Com o tanque cheio, o núcleo volta a acumular energia."
+ ],
+ "comamigos_balance.automaton.low": [
+  "Energia insuficiente no núcleo.",
+  "Energia insuficiente no núcleo."
+ ],
+ "comamigos_balance.automaton.recovering": [
+  "O núcleo ainda está se recuperando da sobrecarga.",
+  "O núcleo ainda está se recuperando da sobrecarga."
+ ],
+ "comamigos_balance.automaton.restored": [
+  "Sistemas restabelecidos.",
+  "Sistemas restabelecidos."
+ ],
+ "power.comamigos_balance.automaton_energy.name": [
+  "Energia do Núcleo",
+  "Energia do Núcleo"
+ ],
+ "power.comamigos_balance.automaton_energy.description": [
+  "Seu núcleo queima biocombustível: qualquer coisa que se coma vira carga para ele. Ele só se recarrega, bem devagar, quando seu tanque está cheio, e encher o núcleo inteiro consome umas quatro coxas de comida. Começa pequeno e cresce a cada Coração comido. A barra \"Núcleo\" mostra a carga. Água não te serve de nada: você nunca sente sede.",
+  "Seu núcleo queima biocombustível: qualquer coisa que se coma vira carga para ele. Ele só se recarrega, bem devagar, quando seu tanque está cheio, e encher o núcleo inteiro consome umas quatro coxas de comida. Começa pequeno e cresce a cada Coração comido. A barra \"Núcleo\" mostra a carga. Água não te serve de nada: você nunca sente sede."
+ ],
+ "effect.comamigos_balance.core_open": [
+  "Paredes Abertas",
+  "Paredes Abertas"
+ ],
+ "effect.comamigos_balance.core_open.description": [
+  "A energia do núcleo flui para as pernas: sem lentidão e mais rápido que um humano. O tempo mostra quanto a energia ainda dura.",
+  "A energia do núcleo flui para as pernas: sem lentidão e mais rápido que um humano. O tempo mostra quanto a energia ainda dura."
+ ],
+ "effect.comamigos_balance.core_overload": [
+  "Núcleo Sobrecarregado",
+  "Núcleo Sobrecarregado"
+ ],
+ "effect.comamigos_balance.core_overload.description": [
+  "A energia acabou com as paredes abertas. Lentidão III e correr não ajuda até o núcleo recuperar 20% da carga.",
+  "A energia acabou com as paredes abertas. Lentidão III e correr não ajuda até o núcleo recuperar 20% da carga."
+ ],
+ "item.comamigos_balance.boss_compass": [
+  "Bússola da Forja",
+  "Bússola da Forja"
+ ],
+ "comamigos_balance.compass.unattuned": [
+  "Sem sintonia. Use-a para saber qual é o próximo boss da campanha.",
+  "Sem sintonia. Use-a para saber qual é o próximo boss da campanha."
+ ],
+ "comamigos_balance.compass.how": [
+  "Sintonize-a com um Implantador segurando a relíquia do guardião sobre a bússola (no Tier I, basta a Batedeira Mecânica). O livro de receitas mostra o caminho.",
+  "Sintonize no Create: Deployer segurando o ingrediente do boss sobre a bússola (Mixer para os bosses do Tier I). Veja no EMI."
+ ],
+ "comamigos_balance.compass.use": [
+  "Use para a agulha buscar o rastro do boss.",
+  "Use para a agulha buscar o rastro do boss."
+ ],
+ "comamigos_balance.compass.fade": [
+  "A agulha não acha rastro algum: %s não vive em lugar nenhum, precisa ser chamado. O encanto se desfaz em páginas.",
+  "A agulha não acha rastro algum: %s não vive em lugar nenhum, precisa ser chamado. O encanto se desfaz em páginas."
+ ],
+ "comamigos_balance.compass.other_dim": [
+  "A agulha gira sem rumo: o rastro de %s está em %s.",
+  "A agulha gira sem rumo: o rastro de %s está em %s."
+ ],
+ "comamigos_balance.compass.none": [
+  "Nenhum rastro de %s por perto. Viaje para longe e tente de novo.",
+  "Nenhum rastro de %s por perto. Viaje para longe e tente de novo."
+ ],
+ "comamigos_balance.compass.found": [
+  "A agulha encontra o covil de %s: cerca de %s blocos.",
+  "A agulha encontra o covil de %s: cerca de %s blocos."
+ ],
+ "comamigos_balance.compass.found_biome": [
+  "A agulha sente as terras onde %s caça: cerca de %s blocos.",
+  "A agulha sente as terras onde %s caça: cerca de %s blocos."
+ ],
+ "comamigos_balance.compass.no_next": [
+  "A bússola não sente nenhum boss da campanha à frente.",
+  "A bússola não sente nenhum boss da campanha à frente."
+ ],
+ "comamigos_balance.compass.next": [
+  "O próximo boss da campanha é %s. Sintonize a bússola com: %s.",
+  "O próximo boss da campanha é %s. Sintonize a bússola com: %s."
+ ],
+ "comamigos_balance.compass.searching": [
+  "A agulha tremula, procurando o rastro de %s...",
+  "A agulha tremula, procurando o rastro de %s..."
+ ],
+ "item.comamigos_balance.boss_compass_attuned": [
+  "Bússola da Forja",
+  "Bússola da Forja"
+ ],
+ "comamigos_balance.nether_heat.1": [
+  "O ar do Nether entra nos pulmões como brasa viva. Este mundo ainda não aceita a companhia: só quem comeu o Coração do %s respira aqui sem queimar.",
+  "O ar do Nether entra nos pulmões como brasa viva. Este mundo ainda não aceita a companhia: só quem comeu o Coração do %s respira aqui sem queimar."
+ ],
+ "comamigos_balance.nether_heat.1_race": [
+  "O ar do Nether lambe a pele, mas o sangue antigo responde à altura. Ainda assim, este mundo só se abre de verdade ao Coração do %s.",
+  "O ar do Nether lambe a pele, mas o sangue antigo responde à altura. Ainda assim, este mundo só se abre de verdade ao Coração do %s."
+ ],
+ "comamigos_balance.nether_heat.2": [
+  "O calor aperta. O suor evapora antes de escorrer, e cada passo arde nas solas.",
+  "O calor aperta. O suor evapora antes de escorrer, e cada passo arde nas solas."
+ ],
+ "comamigos_balance.nether_heat.2_race": [
+  "O calor aumenta, mas %s mantém o corpo inteiro. Por enquanto.",
+  "O calor aumenta, mas %s mantém o corpo inteiro. Por enquanto."
+ ],
+ "comamigos_balance.nether_heat.3": [
+  "O ar tremula diante dos olhos. Respirar já dói, e as poções contra o fogo estão no limite.",
+  "O ar tremula diante dos olhos. Respirar já dói, e as poções contra o fogo estão no limite."
+ ],
+ "comamigos_balance.nether_heat.3_race": [
+  "Até %s começa a sentir o peso deste ar. A pele brilha como metal na forja.",
+  "Até %s começa a sentir o peso deste ar. A pele brilha como metal na forja."
+ ],
+ "comamigos_balance.nether_heat.4": [
+  "O calor atravessa qualquer proteção: nem a resistência ao fogo segura mais este inferno.",
+  "O calor atravessa qualquer proteção: nem a resistência ao fogo segura mais este inferno."
+ ],
+ "comamigos_balance.nether_heat.4_race": [
+  "Por enquanto, %s ainda resiste, mas o mundo ao redor parece derreter. Não fique muito mais.",
+  "Por enquanto, %s ainda resiste, mas o mundo ao redor parece derreter. Não fique muito mais."
+ ],
+ "comamigos_balance.nether_heat.5": [
+  "As roupas fumegam e a carne começa a ceder. Volte enquanto ainda há caminho.",
+  "As roupas fumegam e a carne começa a ceder. Volte enquanto ainda há caminho."
+ ],
+ "comamigos_balance.nether_heat.5_race": [
+  "O limite está perto: %s está quase vencido pelo calor.",
+  "O limite está perto: %s está quase vencido pelo calor."
+ ],
+ "comamigos_balance.nether_heat.6": [
+  "Os órgãos começam a derreter por dentro. Saia do Nether AGORA.",
+  "Os órgãos começam a derreter por dentro. Saia do Nether AGORA."
+ ],
+ "comamigos_balance.nether_heat.6_race": [
+  "Nem %s resiste mais: os órgãos começam a derreter. Fuja AGORA.",
+  "Nem %s resiste mais: os órgãos começam a derreter. Fuja AGORA."
+ ],
+ "key.comamigos_balance.dragon_breath": [
+  "Habilidade da Raça (Assinatura)",
+  "Habilidade da Raça (Assinatura)"
+ ],
+ "key.categories.comamigos_balance": [
+  "Heartforge",
+  "Heartforge"
+ ],
+ "power.comamigos_balance.draconic_fire_breath.name": [
+  "Sopro do Dragão",
+  "Sopro do Dragão"
+ ],
+ "power.comamigos_balance.draconic_fire_breath.description": [
+  "Concentrando o fogo, as válvulas se abrem, o dragão inspira e o combustível das glândulas enche a câmara de combustão na garganta (o Fogo Interior). Enquanto puxa o ar, o dragão não consegue correr nem atacar. Num estalo rápido, uma faísca inflama a mistura e os músculos expelem um jato curto e violento de chamas em cone que queima criaturas e incendeia o chão. Enquanto sopra, quase não se move. A mistura esfria se não for usada e se apaga na água. Na chuva o fogo sofre: a mistura enche pela metade da velocidade, esfria bem mais rápido e o jato queima menos. Soprar segurando carne crua a cozinha. O sopro descongela o dragão na hora e derrete a neve fofa ao redor; congelando, a mistura esfria três vezes mais rápido e as glândulas param.",
+  "Segure G: as válvulas se abrem, o dragão inspira e o combustível das glândulas enche a câmara de combustão na garganta (barra Fogo Interior). Toque G: uma faísca inflama a mistura e os músculos expelem um jato curto e violento de chamas em cone que queima criaturas e incendeia o chão. Enquanto sopra, quase não se move. A mistura esfria se não for usada e se apaga na água. Soprar segurando carne crua a cozinha. O sopro descongela o dragão na hora e derrete a neve fofa ao redor; congelando, a mistura esfria três vezes mais rápido e as glândulas param. Na chuva o fogo sofre: a mistura enche pela metade da velocidade, esfria bem mais rápido e o jato queima menos."
+ ],
+ "power.comamigos_balance.draconic_inner_fire.name": [
+  "Fogo Interior",
+  "Fogo Interior"
+ ],
+ "power.comamigos_balance.draconic_inner_fire.description": [
+  "A mistura pronta na câmara de combustão. Enche enquanto você concentra o fogo (gastando combustível das glândulas) e esfria devagar se não for usada.",
+  "A mistura pronta na câmara de combustão. Enche enquanto você segura G (gastando combustível das glândulas) e esfria devagar se não for usada."
+ ],
+ "death.attack.comamigos_balance.dragon_breath": [
+  "%1$s foi carbonizado por um sopro de dragão",
+  "%1$s foi carbonizado por um sopro de dragão"
+ ],
+ "death.attack.comamigos_balance.dragon_breath.player": [
+  "%1$s foi carbonizado pelo sopro de %2$s",
+  "%1$s foi carbonizado pelo sopro de %2$s"
+ ],
+ "comamigos_balance.breath.ready": [
+  "A câmara está cheia: solte a faísca!",
+  "A câmara está cheia. Toque a tecla para inflamar!"
+ ],
+ "comamigos_balance.breath.weak": [
+  "Pouca mistura na câmara: concentre o fogo por mais tempo.",
+  "Pouca mistura na câmara: segure a tecla para acumular."
+ ],
+ "comamigos_balance.breath.doused": [
+  "A água apagou a mistura da câmara de combustão.",
+  "A água apagou a mistura da câmara de combustão."
+ ],
+ "power.comamigos_balance.fire_body.name": [
+  "Corpo de Chama",
+  "Corpo de Chama"
+ ],
+ "power.comamigos_balance.fire_body.description": [
+  "Feito de fogo: não sente sede (a barra de sede não existe para você). O calor interno resiste ao frio: congela na metade da velocidade e descongela depressa, soltando vapor. Mas o frio é o seu ponto fraco: congelado por completo, o dano é dobrado. A água continua sendo um perigo.",
+  "Feito de fogo: não sente sede (a barra de sede não existe para você). O calor interno resiste ao frio: congela na metade da velocidade e descongela depressa, soltando vapor. Mas o frio é o seu ponto fraco: congelado por completo, o dano é dobrado. A água continua sendo um perigo."
+ ],
+ "power.comamigos_balance.draconic_glands.name": [
+  "Glândulas de Fogo",
+  "Glândulas de Fogo"
+ ],
+ "power.comamigos_balance.draconic_glands.description": [
+  "Glândulas no peito sintetizam o combustível do sopro, a um preço alto: queimam a sua saturação e, quando ela acaba, a própria fome. Elas guardam pouco, e encher as glândulas custa mais que uma barriga inteira. Um sopro completo devora umas oito coxas de comida. Param quando você está faminto ou congelando. Cada gota rende 3 de Fogo Interior: um tanque cheio dá um sopro e meio.",
+  "Glândulas no peito sintetizam o combustível do sopro, a um preço alto: queimam a sua saturação e, quando ela acaba, a própria fome. Elas guardam pouco, e encher as glândulas custa mais que uma barriga inteira. Um sopro completo devora umas oito coxas de comida. Param quando você está faminto ou congelando. Cada gota rende 3 de Fogo Interior: um tanque cheio dá um sopro e meio."
+ ],
+ "comamigos_balance.breath.prepare": [
+  "Preparação: as válvulas se abrem e o dragão inspira fundo...",
+  "Preparação: as válvulas se abrem e o dragão inspira fundo..."
+ ],
+ "comamigos_balance.breath.mixing": [
+  "Mistura: o combustível enche a câmara de combustão.",
+  "Mistura: o combustível enche a câmara de combustão."
+ ],
+ "comamigos_balance.breath.empty": [
+  "Glândulas vazias: o corpo precisa de tempo, e de comida, para produzir mais.",
+  "Glândulas vazias: o corpo precisa de tempo, e de comida, para produzir mais."
+ ],
+ "comamigos_balance.breath.noair": [
+  "Sem ar para inspirar: não dá para preparar o fogo debaixo d'água.",
+  "Sem ar para inspirar: não dá para preparar o fogo debaixo d'água."
+ ],
+ "comamigos_balance.breath.ignite": [
+  "Ignição!",
+  "Ignição!"
+ ],
+ "comamigos_balance.breath.cooked": [
+  "A carne chia e cozinha no sopro.",
+  "A carne chia e cozinha no sopro."
+ ],
+ "comamigos_balance.fire_body.cold": [
+  "O frio sufoca o seu fogo interior...",
+  "O frio sufoca o seu fogo interior..."
+ ],
+ "comamigos_balance.lock.wings": [
+  "As asas se fecham sozinhas: você ainda não sabe voar com isso!",
+  "As asas se fecham sozinhas: você ainda não sabe voar com isso!"
+ ],
+ "comamigos_balance.dragon.drowning": [
+  "Pulmões de fogo não guardam ar: você está se afogando!",
+  "Lungs of fire hold no air: you are drowning!"
+ ],
+ "power.comamigos_balance.draconic_waterlogged.name": [
+  "Escamas Encharcadas",
+  "Soaked Scales"
+ ],
+ "power.comamigos_balance.draconic_waterlogged.description": [
+  "A água não fere um dragão, mas encharca as escamas: dentro dela você fica com Lentidão III. E pulmões feitos para o fogo não guardam ar: assim que afunda a cabeça, você começa a se afogar.",
+  "Water does not hurt a dragon, but it soaks the scales: in it you get Slowness III. And lungs made for fire hold no air: the moment your head goes under, you start drowning."
+ ],
+ "key.comamigos_balance.omen": [
+  "Pressentimento (perigo da região)",
+  "Omen (danger of the region)"
+ ],
+ "comamigos_balance.lock.weapon": [
+  "Esta arma ainda não reconhece a sua força: pesa como chumbo e seus golpes saem fracos.",
+  "Esta arma ainda não reconhece a sua força: pesa como chumbo e seus golpes saem fracos."
+ ],
+ "comamigos_balance.lock.armor": [
+  "Esta armadura ainda não aceita o seu corpo: aperta, pesa e mal protege.",
+  "Esta armadura ainda não aceita o seu corpo: aperta, pesa e mal protege."
+ ],
+ "comamigos_balance.lock.ranged": [
+  "Suas mãos tremem com esta arma: os disparos saem fracos e tortos.",
+  "Suas mãos tremem com esta arma: os disparos saem fracos e tortos."
+ ],
+ "comamigos_balance.lock.tool": [
+  "Você ainda não sabe manejar esta ferramenta: ela cansa seu braço e se desgasta depressa.",
+  "Você ainda não sabe manejar esta ferramenta: ela cansa seu braço e se desgasta depressa."
+ ],
+ "comamigos_balance.lock.harvest": [
+  "Esta pedra resiste a mãos tão inexperientes.",
+  "Esta pedra resiste a mãos tão inexperientes."
+ ],
+ "comamigos_balance.lock.item": [
+  "%1$s ainda dorme para você. Só desperta quando a companhia for mais longe.",
+  "%1$s ainda dorme para você. Só desperta quando a companhia for mais longe."
+ ],
+ "comamigos_balance.lock.spell": [
+  "Esta magia é grande demais para a sua chama: ela sai fraca, custa caro e a cabeça lateja.",
+  "Esta magia é grande demais para a sua chama: ela sai fraca, custa caro e a cabeça lateja."
+ ],
+ "comamigos_balance.lock.dimension": [
+  "Esta terra ainda está selada para a sua companhia. Forjem mais corações.",
+  "Esta terra ainda está selada para a sua companhia. Forjem mais corações."
+ ],
+ "comamigos_balance.lock.tooltip": [
+  "Ainda adormecida para você.",
+  "Ainda adormecida para você."
+ ],
+ "comamigos_balance.lock.mystery.1": [
+  "Um poder quase ao seu alcance... mas ainda não te reconhece.",
+  "Um poder quase ao seu alcance... mas ainda não te reconhece."
+ ],
+ "comamigos_balance.lock.mystery.2": [
+  "Esta peça guarda uma força que você ainda não despertou.",
+  "Esta peça guarda uma força que você ainda não despertou."
+ ],
+ "comamigos_balance.lock.mystery.3": [
+  "Um eco de eras distantes. Seu toque mal arranha o que ela guarda.",
+  "Um eco de eras distantes. Seu toque mal arranha o que ela guarda."
+ ],
+ "comamigos_balance.lock.mystery_ranged": [
+  "Suas mãos tremem com ela: os disparos saem fracos e tortos, e as flechas se partem.",
+  "Suas mãos tremem com ela: os disparos saem fracos e tortos, e as flechas se partem."
+ ],
+ "comamigos_balance.lock.mystery_tool": [
+  "Você ainda não sabe manejá-la: cansa o braço, mal arranha a pedra e se desgasta depressa.",
+  "Você ainda não sabe manejá-la: cansa o braço, mal arranha a pedra e se desgasta depressa."
+ ],
+ "comamigos_balance.lock.mystery_armor": [
+  "Ainda não aceita o seu corpo: aperta, pesa nos passos e mal protege.",
+  "Ainda não aceita o seu corpo: aperta, pesa nos passos e mal protege."
+ ],
+ "comamigos_balance.lock.mystery_weapon": [
+  "Pesa nas suas mãos como chumbo: seus golpes saem fracos e o poder dela continua adormecido.",
+  "Pesa nas suas mãos como chumbo: seus golpes saem fracos e o poder dela continua adormecido."
+ ],
+ "comamigos_balance.lock.mystery_other": [
+  "Ela permanece adormecida para você.",
+  "Ela permanece adormecida para você."
+ ],
+ "comamigos_balance.fiend.normal_meat": [
+  "Carne viva queima por dentro do demônio.",
+  "Living meat burns the demon from within."
+ ],
+ "comamigos_balance.fiend.holy_cast_blocked": [
+  "A magia sagrada recusa o seu toque profano.",
+  "A magia sagrada recusa o seu toque profano."
+ ],
+ "comamigos_balance.forge_bath.smelted": [
+  "O banho de forja funde o minério.",
+  "The forge bath smelts the ore."
+ ],
+ "comamigos_balance.magma_oils.clear": [
+  "Os óleos de magma clareiam a lava diante dos seus olhos.",
+  "Magma oils clear the lava before your eyes."
+ ],
+ "comamigos_balance.ignition.start": [
+  "Ignição Infernal: seu corpo arde em brasa.",
+  "Infernal Ignition: your body blazes like an ember."
+ ],
+ "comamigos_balance.ignition.end": [
+  "Ignição Infernal: a brasa se acalma.",
+  "Infernal Ignition: the ember dies down."
+ ],
+ "comamigos_balance.ignition.cooldown": [
+  "Ignição Infernal: pronta em %s s",
+  "Infernal Ignition: ready in %s s"
+ ],
+ "comamigos_balance.ignition.doused": [
+  "A água apaga sua Ignição Infernal.",
+  "The water puts out your Infernal Ignition."
+ ],
+ "comamigos_balance.ignition.wet": [
+  "Molhado demais para acender a Ignição Infernal.",
+  "Too wet to light your Infernal Ignition."
+ ],
+ "comamigos_balance.doused_ember.enter": [
+  "A água apaga sua brasa.",
+  "The water douses your ember."
+ ],
+ "power.comamigos_balance.fiend_devourer.name": [
+  "Devorador de Podridão",
+  "Rot Devourer"
+ ],
+ "power.comamigos_balance.fiend_devourer.description": [
+  "Carne podre e de monstro te nutrem como um bife, sem mal algum; outra carne rende 25% da saturação e causa Náusea e Fraqueza.",
+  "Carne podre e de monstro te nutrem como um bife, sem mal algum; outra carne rende 25% da saturação e causa Náusea e Fraqueza."
+ ],
+ "power.comamigos_balance.fiend_forge_bath.name": [
+  "Banho de Forja",
+  "Forge Bath"
+ ],
+ "power.comamigos_balance.fiend_forge_bath.description": [
+  "Ascendido: mergulhado na lava, depois de 2 s para a forja esquentar, o demônio recupera 1 coração por segundo e funde um minério bruto da mão (principal, senão a secundária) a cada 3 s, como numa fornalha.",
+  "Ascendido: mergulhado na lava, depois de 2 s para a forja esquentar, o demônio recupera 1 coração por segundo e funde um minério bruto da mão (principal, senão a secundária) a cada 3 s, como numa fornalha."
+ ],
+ "power.comamigos_balance.fiend_infernal_touch.name": [
+  "Toque Infernal",
+  "Infernal Touch"
+ ],
+ "power.comamigos_balance.fiend_infernal_touch.description": [
+  "Com a mão vazia, o botão direito acende como um isqueiro, sem desgaste: velas, fogueiras, bolos com vela e TNT acendem direto; agachado, você também põe fogo no bloco clicado (e acende portais do Nether).",
+  "With an empty hand, right-click lights like flint and steel, with no wear: candles, campfires, candle cakes and TNT light directly; while sneaking you also set the clicked block on fire (and light Nether portals)."
+ ],
+ "power.comamigos_balance.fiend_magma_oils.name": [
+  "Óleos de Magma",
+  "Magma Oils"
+ ],
+ "power.comamigos_balance.fiend_magma_oils.description": [
+  "Seus olhos enxergam através da lava como se fosse água, e as chamas não cobrem mais a sua visão. De fora, a superfície da lava continua opaca.",
+  "Your eyes see through lava as if it were water, and flames no longer cover your sight. From outside, the lava surface stays opaque."
+ ],
+ "power.comamigos_balance.fiend_infernal_ignition.name": [
+  "Ignição Infernal",
+  "Infernal Ignition"
+ ],
+ "power.comamigos_balance.fiend_infernal_ignition.description": [
+  "Ascendido. Agache + G: por até 12 s você arde, queima monstros a 5 blocos e ganha +4 de armadura; a brasa consome comida enquanto acesa. Recarga de 60 s.",
+  "Ascendido. Agache + G: por até 12 s você arde, queima monstros a 5 blocos e ganha +4 de armadura; a brasa consome comida enquanto acesa. Recarga de 60 s."
+ ],
+ "power.comamigos_balance.fiend_ignition_thaw.name": [
+  "Degelo Infernal",
+  "Infernal Thaw"
+ ],
+ "power.comamigos_balance.fiend_ignition_thaw.description": [
+  "Ápice: durante a Ignição Infernal, neve e gelo derretem num raio de 5 blocos ao seu redor.",
+  "Apex: during Infernal Ignition, snow and ice melt within 5 blocks around you."
+ ],
+ "power.comamigos_balance.fiend_doused_ember.name": [
+  "Brasa Apagada",
+  "Doused Ember"
+ ],
+ "power.comamigos_balance.fiend_doused_ember.description": [
+  "A água não fere o demônio, mas apaga sua brasa: na água, ou após 5 s sob tempestade, você fica com Fraqueza I, Cansaço I, Escuridão e Lentidão I, que duram 5 s depois de sair. Chuva comum evapora no calor do corpo. Entrar na água encerra a Ignição Infernal.",
+  "A água não fere o demônio, mas apaga sua brasa: na água, ou após 5 s sob tempestade, você fica com Fraqueza I, Cansaço I, Escuridão e Lentidão I, que duram 5 s depois de sair. Chuva comum evapora no calor do corpo. Entrar na água encerra a Ignição Infernal."
+ ],
+ "power.comamigos_balance.fiend_holy_weakness.name": [
+  "Profano",
+  "Profane"
+ ],
+ "power.comamigos_balance.fiend_holy_weakness.description": [
+  "Fraqueza sagrada: você toma 50% a mais de dano sagrado (magia sagrada e água benta). Toda magia sagrada fere você, até a cura: curas sagradas viram dano e áreas sagradas queimam e empurram você para fora. A magia sagrada repele você. Conjuradores sagrados atacam você à vista. Não consegue conjurar magia sagrada.",
+  "Holy weakness: you take 50% more holy damage (holy magic and holy water). All holy magic hurts you, even healing: holy heals turn into damage and holy areas burn you and push you out. Holy magic repels you. Holy casters attack you on sight. You cannot cast holy magic."
+ ],
+ "comamigos_balance.ignition.hungry": [
+  "Faminto demais: sua brasa não pega.",
+  "Faminto demais: sua brasa não pega."
+ ],
+ "power.comamigos_balance.fiend_hunger_drain.name": [
+  "Fome Infernal",
+  "Fome Infernal"
+ ],
+ "power.comamigos_balance.fiend_hunger_drain.description": [
+  "A brasa interior devora o que você come: tudo que você faz gasta 50% mais fome.",
+  "A brasa interior devora o que você come: tudo que você faz gasta 50% mais fome."
+ ],
+ "comamigos_balance.ignition.starved": [
+  "A fome apaga sua brasa.",
+  "A fome apaga sua brasa."
+ ]
+}

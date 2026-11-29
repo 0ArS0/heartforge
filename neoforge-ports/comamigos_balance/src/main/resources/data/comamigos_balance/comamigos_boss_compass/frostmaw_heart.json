@@ -1,0 +1,17 @@
+{
+  "boss": "frostmaw_heart",
+  "entity": "mowziesmobs:frostmaw",
+  "tier": 4,
+  "name": "Frostmaw (Mowzie's Mobs)",
+  "mode": "structure",
+  "targets": [
+    "mowziesmobs:frostmaw_spawn"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:blue_ice",
+  "attune_text": "O gelo azul solta vapor frio, e a agulha aponta para onde o Frostmaw dorme sob a neve aberta.",
+  "book": [
+    "O Frostmaw dorme nos biomas nevados abertos. Fogo derrete o congelamento mais cedo; mantenha distância do sopro."
+  ],
+  "key": false
+}

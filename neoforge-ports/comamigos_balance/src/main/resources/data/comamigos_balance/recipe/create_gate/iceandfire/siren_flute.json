@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "T": {
+      "item": "iceandfire:siren_tear"
+    },
+    "S": {
+      "item": "iceandfire:shiny_scales"
+    },
+    "F": {
+      "item": "iceandfire:dragon_flute"
+    },
+    "$": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "STS",
+    "SFS",
+    "SSS",
+    " $ "
+  ],
+  "result": {
+    "id": "iceandfire:siren_flute",
+    "count": 1
+  },
+  "show_notification": false
+}
