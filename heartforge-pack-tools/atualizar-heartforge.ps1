@@ -39,7 +39,8 @@ $Root     = Split-Path $Tools -Parent
 $Ports    = Join-Path $Root "neoforge-ports"
 $Libs     = Join-Path $Ports "comamigos_balance\build\libs"
 $JarName  = "heartforge-neoforge-1.21.1-1.0.0.jar"
-$Instance = Join-Path $env:APPDATA "ATLauncher\instances\HeartForge1121"
+# a instancia de quem publica: HEARTFORGE_INSTANCE, senao o lugar de costume (igual a gen_packwiz.py)
+$Instance = if ($env:HEARTFORGE_INSTANCE) { $env:HEARTFORGE_INSTANCE } else { Join-Path $env:APPDATA "ATLauncher\instances\HeartForge1121" }
 $GitBash  = "C:\Program Files\Git\bin\bash.exe"
 $EnvFile  = Join-Path $Tools "heartforge.env"
 $LogDir   = Join-Path $Tools "logs"
