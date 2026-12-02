@@ -19,9 +19,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * Ancient birch saplings: they grow the giant birches of Oh The Biomes We've Gone's Overgrowth Woodlands, the same
  * features worldgen places there (woodlands_tree_large2 = yellow leaves, woodlands_tree_large1 = birch leaves).
- * Plain vanilla saplings otherwise (growth speed, bone meal). Obtained only from the leaves of those giants, inside
- * that biome (global loot modifiers in data/comamigos_balance/loot_modifiers): a giant planted elsewhere drops only the
- * common sapling, so there is no endless giant farm away from the biome. No BWG classes are referenced: without the mod
+ * Plain vanilla saplings otherwise (growth speed, bone meal). Obtained from the leaves of those giants, inside that
+ * biome (global loot modifiers in data/comamigos_balance/loot_modifiers, 0.08% per leaf), or crafted from 9 common
+ * saplings of the same birch (data/comamigos_balance/recipe/ancient_saplings), anywhere. No BWG classes are referenced: without the mod
  * the feature id is missing and the sapling simply never grows.
  */
 public final class AncientSaplings {
