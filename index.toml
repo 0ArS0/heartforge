@@ -542,7 +542,7 @@ hash = "0724139777a7a499a111d11ae1cc0cdd2928da7324083e49cea8ee11ca62fb3c"
 
 [[files]]
 file = "config/asyncparticles/asyncparticles-mixin.properties"
-hash = "3c014ded4634d402f75c39ecc398fdc967c9caf190e839f9e801463fb3792f55"
+hash = "14ca2f7c0357e91ed244b64897846b0048ef1e7fab2b0deb879a776886ab14e1"
 
 [[files]]
 file = "config/asyncparticles/asyncparticles.json"
@@ -1174,7 +1174,7 @@ hash = "e25ac8cbb2e98c3753b51b40bc58c67bd1df572547572da08ce729e16f81ed56"
 
 [[files]]
 file = "config/bettervillage_1.properties"
-hash = "9f347bfce077fe3aa2823c18d8cd3d0cc0c48fd11ac3e0e7815c652e02ecad5a"
+hash = "8aacd5ed23dd506a3b2cd8af81b16757cf45015c4fa4e5dff1681cf3511b743a"
 
 [[files]]
 file = "config/biomeblends-common.toml"
@@ -1198,7 +1198,7 @@ hash = "0b05a8814f09fead55b1901b7efab7d3ab87227ea3fc6b5e65a6197261832710"
 
 [[files]]
 file = "config/biomeswevegone/world_generation.json"
-hash = "4e644f8324221022aed71d39b3d56a6cd189d5bd3f67c4aa72b889fb208421da"
+hash = "6fb6ff3e2cb4d1c47431b2e9fb48090fd985e0b43777949ec0c346cda85e532d"
 
 [[files]]
 file = "config/block_factorys_bosses-client.toml"
@@ -1234,7 +1234,7 @@ hash = "6cbc695c02d16f9c61f0b4c8352657ce9a32fc39558087137913a010f8683be8"
 
 [[files]]
 file = "config/c2me.toml"
-hash = "fadb3e36f47a4928559708002b8e74f1242ebf4650eacc823b2d7eafe5eddd70"
+hash = "f19f5bd6e02ab98c23c9f02f25514abcae16337b044b6dd2e69478f2e0952cc9"
 
 [[files]]
 file = "config/cameraoverhaul.toml"
@@ -1274,7 +1274,7 @@ hash = "0b07be339a15a820659401d2eee37b557fc64154d9e489c09c50a97bb4344cfb"
 
 [[files]]
 file = "config/cinematic_respawn.properties"
-hash = "c578ea5941c8c661cd591c1d1608c19141c3a7a5a2dde40c20587f1e447a1622"
+hash = "ca16ff36532fc98fbe5194c694f836fc8050567bbe7a1e07d3cc9b70dad49a36"
 
 [[files]]
 file = "config/cistj.json"
@@ -1662,7 +1662,7 @@ hash = "a4e7d2d6bac537024dda0a613d6edfbb114cb4971e692e010cf5a43cb743e675"
 
 [[files]]
 file = "config/fabric/indigo-renderer.properties"
-hash = "b6a59f6946484e92a007a05b19a0afaafcca7b607941d9d325081e73a6af551b"
+hash = "39e0592cd1c717a6f8fded634adb52919039db3f30abb23350045c7f1b8beafb"
 
 [[files]]
 file = "config/fancytoasts/general.json"
@@ -1722,7 +1722,7 @@ hash = "b7a754990e2671487bb562ce8b47e49e980829ac2e18585a224b4b024dfd4f1f"
 
 [[files]]
 file = "config/flywheel-client.toml"
-hash = "2494979f6fdd827c1bedc3bf1c165be69500c43665265df128308e4f60837672"
+hash = "b2a93810b94bf064cec54f960af17f6a5a4196a8a0ab95f9b15aa5d98c7ba564"
 
 [[files]]
 file = "config/fml.toml"
@@ -2010,7 +2010,7 @@ hash = "4f22c15b03f07b5d9774d3f7a6c245be401cf7dc6227e55defec76ccd49b5a89"
 
 [[files]]
 file = "config/handson_delight.properties"
-hash = "260f95410ffb1b79ecd80ed1453a716b4be3b169eb36cd883d7662a20b9852ab"
+hash = "5183d15d28daeef0683b8c8501539354d8086055e199950047393eab2b66dddc"
 
 [[files]]
 file = "config/heartforge/bornal_mao.txt"
@@ -2094,7 +2094,7 @@ hash = "4d3264b58c502afaeca3f44e8d2db0843c54b8ba957afd21a2d450fe10dafefb"
 
 [[files]]
 file = "config/iris.properties"
-hash = "b842cfd35ea28cd2681a1dbdf2fda42ef5ffd686e8a9a67f5816a6458a261b2e"
+hash = "d26df1508b7ba7d5763909de07e3d20d14dba4b11cf52960dbdef4c2fd9e680b"
 preserve = true
 
 [[files]]
@@ -2307,7 +2307,31 @@ hash = "a3570ac89dcdefb90e242ba728e71a90e43fa0201b1de3b81f02619ebf27eda0"
 
 [[files]]
 file = "config/libraryferret_1.properties"
-hash = "c446c1a95f0b080b071789889bcc2735fbd4527e0d03fc04d179f1019db55950"
+hash = "61218481141e58473df5ad837dfbca2457bf13c50692297e32af538a34be4f82"
+
+[[files]]
+file = "config/litematica.json"
+hash = "1eda73a597e184ce30e2977fc56235094739595f5ce6fab825f80988d07e62a2"
+
+[[files]]
+file = "config/litematica/litematica_New World.json"
+hash = "12174fd2e7b7105aa4aa98a486df7baa470fd770ff30a731cf314c4fd571701a"
+
+[[files]]
+file = "config/litematica/litematica_New World_dim_minecraft_overworld.json"
+hash = "adcadb841e38244e0121845e5c11366cb7fca48d1e6518db75eb8369eb9cc582"
+
+[[files]]
+file = "config/litematica/litematica_sp-20.raze.host_25604.json"
+hash = "d5a78ff80d793e442d71268a5908350898a95435405d70c3e51afb863c545b05"
+
+[[files]]
+file = "config/litematica/litematica_sp-20.raze.host_25604_dim_minecraft_overworld.json"
+hash = "8a165156b5a40ad89bc3af61c10cf60a80364417c57cc27d3dc9e4f7ce779768"
+
+[[files]]
+file = "config/litematica/litematica_sp-20.raze.host_25604_dim_minecraft_the_nether.json"
+hash = "5f3656a96ef51d0e001e094ce35388fcd50824450bc7f244c232e4a1d2da31c7"
 
 [[files]]
 file = "config/lithium.properties"
@@ -2354,6 +2378,10 @@ file = "config/lss-server-config.yaml"
 hash = "7964b5c7f25c58194f3452d4674de06224e59f79fc11d3554ee72bfbe6bca8be"
 
 [[files]]
+file = "config/malilib.json"
+hash = "d375c3c93c77e4b9b871477009c2ab6a3564470e839597ee2cf5a0a5218eb9e0"
+
+[[files]]
 file = "config/map_atlases-client.toml"
 hash = "9e43b6755a89cc5b012f8b792453bd484eef60cedb4281fe7cb8132727b73124"
 
@@ -2383,7 +2411,7 @@ hash = "9bcdd9f5ae6c9fecc3a0dfee7507bf17c56702f14e40db9cdde90148f1d3b387"
 
 [[files]]
 file = "config/mod_menu-client.toml"
-hash = "118baf68e19312d95204bfa0166c2b31cd6573edf8699403b9bc49388ca609e3"
+hash = "f273083306ab8ae46593faf74eff766abcc22336470077dc63cc57e24858b258"
 
 [[files]]
 file = "config/modelfix-client.json"
@@ -2395,7 +2423,7 @@ hash = "72ca2bcea2a9946a3a54842f14eff6f7b47d8fc96ef497c1b56406643b153fd7"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
-hash = "64e923cbbe7da05d8d3acb497b4a3637a0fed89dc59a9fd5536f36250c351195"
+hash = "963138d714d2252269b48668a2556b5eac6a526cd4c71ea9848ef9173c80b22b"
 
 [[files]]
 file = "config/modmenu.json"
@@ -2795,7 +2823,7 @@ hash = "8e8b58cdda9ca683eaf6923e901341bb1f44e0fbb4fccad4d7db760629072662"
 
 [[files]]
 file = "config/respackopts/_respackopts.conf"
-hash = "8e42c76481421e2b3f3c83481e3920319b78b69c6c987e02e4c52bc7ea4e1be4"
+hash = "20ec40bd848de64dbb03f20e5868608f23b33d0232170c64246b9d688b493747"
 
 [[files]]
 file = "config/respackopts/armoredLegacy.json"
@@ -2911,7 +2939,7 @@ hash = "9f2e3cc1cd587fd9de6fd4a068e4c247fde401d3fc6fd9a0da36627ddc5611a3"
 
 [[files]]
 file = "config/rsls.properties"
-hash = "0cdc67b06c8575e4e77a2d2608279a6dda32b0b8a2a5cf2b415f5a113ebfd90c"
+hash = "b0ac0089372fc34900934a5cbc09f0430f6d1be175cca2a9b95eaa6b8d5d7a5a"
 
 [[files]]
 file = "config/scalablelux.properties"
@@ -3145,7 +3173,7 @@ hash = "52ecf9725fc60b253c86b2b6e3fb7f65e06f9fc1a54eff7f1b2539e523536909"
 
 [[files]]
 file = "config/sounds/chat.json"
-hash = "e643be020a7db8e37856c5f7a70bd42654082f41133bd1f1fa5e3380fd1363fc"
+hash = "d72a7c66816f9fafcbf5ff3bcf6a3185d8ccc3ecfc262a9ffdba47c60f69633a"
 
 [[files]]
 file = "config/sounds/event.json"
@@ -3393,7 +3421,7 @@ hash = "8a9a79da8fc7431c9c04a7e4e1634a9ed4a7fe9f8a68934b5dc67e6ef9841f3a"
 
 [[files]]
 file = "config/vampirism-client.toml"
-hash = "56144a36c924fc86ed4cbf5cb7aa46edba01ae89496f2f53f5bddecb83889543"
+hash = "5a6416c3161d9cce38afd602ebbe19cc4ef5e8d8080abd61ef8f78d9633d92ea"
 
 [[files]]
 file = "config/vampirism-common.toml"
@@ -3469,7 +3497,7 @@ hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 
 [[files]]
 file = "config/voicechat/voicechat-client.properties"
-hash = "c78795cbcbd78c04dbda754ff02320fb043dd50260a2b171765bece653907763"
+hash = "a275712db70c61ec3635c62e42c87c4da2234e4ff57d065892d38687b2be91bc"
 preserve = true
 
 [[files]]
@@ -3482,7 +3510,7 @@ hash = "58242ef3075b166845e0081281b01113a55b9d095104a68b167e7b4bc08b87c5"
 
 [[files]]
 file = "config/voxy-config.json"
-hash = "97b239745bed262948357036bf6b593cf69f875c915118e1498b9eef4d2b4b03"
+hash = "b38aa4c8927a7866fc729994d5f02c143bda96a4ca3e792dc4f630ea4bd139a4"
 preserve = true
 
 [[files]]
@@ -3575,7 +3603,7 @@ hash = "bf179c73f8a353cce83f54a59696643e4d678b0ccb07d84dfd457e6e8b9190b8"
 
 [[files]]
 file = "emi.json"
-hash = "6b3b8f3cf69fa3bfef8d1b913588d133b0268b8757d47d1b969e5ff162d242ee"
+hash = "f96e4fce4d14487478aa29949f6d396114768e7815de7643a1c9b0f2f123d52a"
 
 [[files]]
 file = "mods/AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.pw.toml"
@@ -4392,7 +4420,7 @@ hash = "18d586d964bd4b7bb7e37f9b0bbfae1dff34eca8cd4ae10980d57b5e51adaba2"
 
 [[files]]
 file = "mods/heartforge-neoforge-1.21.1-1.0.0.jar"
-hash = "d4dbd8837257ea1c6d7acdef01d8d63e139501d3aeecafe712ad1504048bbbdf"
+hash = "0aa9c71a74ec31452980832aaf3e632decf82ff80a4aeb4018372c96b03afdc2"
 
 [[files]]
 file = "mods/hoofprint-1.3.0+1.21.pw.toml"
@@ -4915,7 +4943,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "05b2aa077d7cd62137fa56412da357d5061fd38baf118a133b4a6a4f25f41fe4"
+hash = "a14d42268a3a733238106e1e38b83441220d87773f4295f011ee3106473a2300"
 preserve = true
 
 [[files]]
@@ -5356,4 +5384,4 @@ hash = "da0929b38f5fd99befaaa8cd141cbf60e1fad05b92d916d0eeeee7c79f86c0fd"
 
 [[files]]
 file = "shaderpacks/photon_v1.4.zip.txt"
-hash = "1dea8dd6771090e9023581dd62d360ed0b3919b9082a46b5a62ad87c1cfc7aad"
+hash = "0476ba5894ccd5964129c85f09a3abc5ff5b770f323a19ed0dc1ebf11fb9a9ca"

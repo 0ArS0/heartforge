@@ -67,6 +67,6 @@
 
 	[client.internal]
 		#Action ordering
-		actionOrder = ""
+		actionOrder = "{\"vampirism:vampire\":[\"vampiricageing:drain_blood_action\",\"vampiricageing:celerity_action\",\"vampiricageing:water_walking_action\",\"vampiricageing:step_assist_action\",\"vampirism:bat\",\"vampirism:dark_blood_projectile\",\"vampirism:disguise_vampire\",\"vampirism:freeze\",\"vampirism:half_invulnerable\",\"vampirism:regen\",\"vampirism:sunscreen\",\"vampirism:summon_bat\",\"vampirism:teleport\",\"vampirism:vampire_invisibility\",\"vampirism:vampire_rage\",\"vampirism:hissing\",\"vampirism:infect\",\"vampirism:jump_boost\",\"vampirism:lord_speed\",\"vampirism:lord_attack_speed\"]}"
 		#Minion task ordering
 		minionTaskOrder = ""
