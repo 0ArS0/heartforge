@@ -474,6 +474,26 @@
       "required": false
     },
     {
+      "id": "born_in_chaos_v1:dark_metal_armor_helmet",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:dark_metal_armor_chestplate",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:dark_metal_armor_leggings",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:dark_metal_armor_boots",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:darkwarblade",
+      "required": false
+    },
+    {
       "id": "vampirism:hunter_coat_head_ultimate",
       "required": false
     },

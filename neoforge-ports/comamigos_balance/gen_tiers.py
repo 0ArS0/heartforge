@@ -158,8 +158,12 @@ AUDIT = {
     3: [f'vampirism:{w}_enhanced' for w in ('heart_seeker', 'heart_striker', 'hunter_axe')] +
        [f'vampirism:hunter_coat_{p}_enhanced' for p in ('head', 'chest', 'legs', 'feet')] +
        ['vampirism:enhanced_crossbow', 'block_factorys_bosses:dragon_skull', 'block_factorys_bosses:undying_tentacle',
-        'aquaculturedelight:neptunium_knife', 'artifacts:golden_hook', 'artifacts:obsidian_skull'],
+        'aquaculturedelight:neptunium_knife', 'artifacts:golden_hook', 'artifacts:obsidian_skull',
+        'block_factorys_bosses:pirate_saber'],   # 12 damage at sword speed: above diamond (7), so not era II
     4: [f'vampirism:{w}_ultimate' for w in ('heart_seeker', 'heart_striker', 'hunter_axe')] +
+       # dark metal beats netherite (set 24 armor / 20 toughness, blade 20 damage): it belongs with netherite, not diamond
+       [f'born_in_chaos_v1:dark_metal_armor_{p}' for p in ('helmet', 'chestplate', 'leggings', 'boots')] +
+       ['born_in_chaos_v1:darkwarblade'] +
        [f'vampirism:hunter_coat_{p}_ultimate' for p in ('head', 'chest', 'legs', 'feet')] +
        [f'simplyswords:{r}_relic' for r in ('dormant', 'decaying', 'righteous', 'tainted')] +
        ['born_in_chaos_v1:soulbane', 'create:netherite_backtank', 'quark:flamerang'],

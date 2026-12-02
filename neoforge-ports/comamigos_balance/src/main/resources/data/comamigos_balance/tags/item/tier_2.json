@@ -162,10 +162,6 @@
       "required": false
     },
     {
-      "id": "block_factorys_bosses:pirate_saber",
-      "required": false
-    },
-    {
       "id": "block_factorys_bosses:warrior_sword",
       "required": false
     },
@@ -202,27 +198,7 @@
       "required": false
     },
     {
-      "id": "born_in_chaos_v1:dark_metal_armor_boots",
-      "required": false
-    },
-    {
-      "id": "born_in_chaos_v1:dark_metal_armor_chestplate",
-      "required": false
-    },
-    {
-      "id": "born_in_chaos_v1:dark_metal_armor_helmet",
-      "required": false
-    },
-    {
-      "id": "born_in_chaos_v1:dark_metal_armor_leggings",
-      "required": false
-    },
-    {
       "id": "born_in_chaos_v1:dark_ritual_dagger",
-      "required": false
-    },
-    {
-      "id": "born_in_chaos_v1:darkwarblade",
       "required": false
     },
     {
