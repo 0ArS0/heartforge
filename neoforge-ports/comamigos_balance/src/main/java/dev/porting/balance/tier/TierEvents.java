@@ -348,7 +348,9 @@ public final class TierEvents {
             String[] farText = {"", "Um poder quase ao seu alcance... mas ainda não te reconhece.",
                     "Esta peça guarda uma força que você ainda não despertou.",
                     "Um eco de eras distantes. Seu toque mal arranha o que ela guarda."};
+            // the line stays a mystery, but ends with the era that unlocks the piece, e.g. "(IV)" (owner, 2026-12-02)
             e.getToolTip().add(Component.translatableWithFallback("comamigos_balance.lock.mystery." + far, farText[gap >= 3 ? 3 : gap])
+                    .append(Component.literal(" (" + Tiers.ROMAN[Math.min(need, Tiers.ROMAN.length - 1)] + ")"))
                     .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
             String kind, text;
             if (ranged) {

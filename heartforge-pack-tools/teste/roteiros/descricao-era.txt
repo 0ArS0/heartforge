@@ -1,0 +1,13 @@
+# a linha roxa de um equipamento acima da era termina com a era que o libera
+view 0
+wait 130
+cmd item replace entity @s weapon.mainhand with minecraft:netherite_sword
+wait 10
+tip
+cmd item replace entity @s weapon.mainhand with minecraft:diamond_chestplate
+wait 10
+tip
+cmd item replace entity @s weapon.mainhand with minecraft:iron_sword
+wait 10
+tip
+quit
