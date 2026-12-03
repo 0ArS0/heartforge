@@ -1,0 +1,24 @@
+view 0
+cmd gamemode survival
+wait 130
+cmd item replace entity @s weapon.mainhand with minecraft:bread
+cmd difficulty normal
+hold on
+wait 6
+hold off
+wait 20
+cmd tp @s 3.5 -60 3.5
+wait 10
+cmd damage @s 4 minecraft:generic
+wait 20
+cmd data get entity @s Health
+wait 30
+cmd tp @s 0.5 -60 0.5 180 0
+cmd summon icys-better-horses:mustang_horse 0.5 -60 -1.2
+wait 20
+# o coice do cavalo, aplicado direto com 20 de dano: deve chegar como no maximo 6
+cmd damage @s 20 icys-better-horses:horse_kick by @e[type=icys-better-horses:mustang_horse,limit=1]
+wait 20
+cmd data get entity @s Health
+wait 10
+quit

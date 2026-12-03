@@ -87,6 +87,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.DeathNotes.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.BossProximity.register(NeoForge.EVENT_BUS);   // aviso narrativo perto de chefes-chave sem a companhia
         dev.porting.balance.tier.SpawnCamp.register(NeoForge.EVENT_BUS);   // criatura que mata a mesma pessoa duas vezes seguidas vai embora
+        dev.porting.balance.tier.HorseKick.register(NeoForge.EVENT_BUS);   // coice de cavalo em gente: no maximo 3 coracoes
         dev.porting.balance.tier.SatchelItem.register(NeoForge.EVENT_BUS);   // Bornal: abre com um clique, depois da animação
         dev.porting.balance.tier.Durability.register(NeoForge.EVENT_BUS);   // equipamento nunca some: fica partido
         dev.porting.balance.tier.RegenUnvisited.register(NeoForge.EVENT_BUS);   // admin: forget never-visited chunks (world/heartforge_regen.txt)
