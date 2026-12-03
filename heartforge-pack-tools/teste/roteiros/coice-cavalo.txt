@@ -20,5 +20,11 @@ wait 20
 cmd damage @s 20 icys-better-horses:horse_kick by @e[type=icys-better-horses:mustang_horse,limit=1]
 wait 20
 cmd data get entity @s Health
+# o mesmo cavalo, depois de levar um golpe meu: agora pode revidar
+cmd damage @e[type=icys-better-horses:mustang_horse,limit=1] 1 minecraft:player_attack by @s
+wait 5
+cmd damage @s 20 icys-better-horses:horse_kick by @e[type=icys-better-horses:mustang_horse,limit=1]
+wait 20
+cmd data get entity @s Health
 wait 10
 quit
