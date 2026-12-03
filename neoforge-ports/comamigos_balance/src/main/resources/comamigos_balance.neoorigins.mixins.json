@@ -15,6 +15,7 @@
   "mixins": [
     "OriginDietCompatMixin",
     "OriginDietGateMixin",
-    "OriginDietStartMixin"
+    "OriginDietStartMixin",
+    "ScareVillagerStandingMixin"
   ]
 }
