@@ -69,7 +69,7 @@
 	skip_empty_armor_points = true
 	#Use vanilla's icons on all front rows, use custom colored icons on the background row.
 	#Default Value: false
-	inverse_coloring = false
+	inverse_coloring = true
 
 [row_count]
 	#Color of row count, use any chat formatting color value.

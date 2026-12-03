@@ -18,7 +18,7 @@ version = 3
 # 
 defaultGlobalExecutorParallelismExpression = "max(1,min(if(is_client,(cpus/2.66+1),(cpus/1.5)),if(is_j9vm,((mem_gb-(if(is_client,0.5,0.2)))/0.2),((mem_gb-(if(is_client,0.8,0.5)))/0.2))))"
 # ================================================================
-# (Default: 7) Configures the parallelism of global executor
+# (Default: 5) Configures the parallelism of global executor
 globalExecutorParallelism = "default"
 # ================================================================
 # (Default: LOW) Sets the thread priority preset for worker threads
@@ -64,12 +64,12 @@ threadPoolPriorityPreset = "default"
 		# (Default: true) Whether to modify maximum view distance
 		enabled = false
 		# ================================================================
-		# (Default: 83) Max render distance allowed in game options
+		# (Default: 74) Max render distance allowed in game options
 		maxViewDistance = "default"
 
 [noTickViewDistance]
 	# ================================================================
-	# (Default: 21) No-tick view distance max concurrent chunk loads 
+	# (Default: 15) No-tick view distance max concurrent chunk loads 
 	#  Lower this for a better latency and higher this for a faster loading
 	maxConcurrentChunkLoads = 2
 	# ================================================================
