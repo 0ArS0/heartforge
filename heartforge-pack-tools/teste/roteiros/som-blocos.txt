@@ -1,0 +1,13 @@
+view 0
+cmd gamemode creative
+wait 130
+cmd fill ~-3 ~ ~2 ~3 ~2 ~2 minecraft:oak_planks
+wait 3
+cmd fill ~-3 ~ ~2 ~3 ~2 ~2 minecraft:air destroy
+wait 3
+cmd fill ~-3 ~ ~2 ~3 ~2 ~2 minecraft:stone
+wait 3
+cmd fill ~-3 ~ ~2 ~3 ~2 ~2 minecraft:air destroy
+wait 40
+shot s_ok
+quit

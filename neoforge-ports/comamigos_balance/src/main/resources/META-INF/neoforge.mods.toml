@@ -57,3 +57,6 @@ config = "comamigos_balance.create.mixins.json"
 
 [[mixins]]
 config = "comamigos_balance.botania.mixins.json"
+
+[[mixins]]
+config = "comamigos_balance.snappy.mixins.json"
