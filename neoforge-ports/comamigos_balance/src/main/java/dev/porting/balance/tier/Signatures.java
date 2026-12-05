@@ -123,6 +123,7 @@ public final class Signatures {
     private static final Map<UUID, Object[]> THROWN = new HashMap<>();  // ogre throw: mob -> {thrower, since, hit set}
     private static final Map<UUID, long[]> GAZE = new HashMap<>();      // gorgon: mob -> {stare count, last seen}
     private static final Map<UUID, Long> BOULDERS = new HashMap<>();    // troll boulders in flight -> thrown at
+    private static final Map<AbstractArrow, Long> STRAIGHT = new java.util.WeakHashMap<>(); // elf full draws -> gravity back at
     private static final ResourceLocation FIRE_MANA = ResourceLocation.fromNamespaceAndPath("comamigos_balance", "sig/fire_mage");
     private static final net.minecraft.core.particles.ItemParticleOption BONE_BIT =
             new net.minecraft.core.particles.ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.BONE));
@@ -236,6 +237,13 @@ public final class Signatures {
                 if (!s.sig.isEmpty() && sp.isAlive()) tick(sp, s, t);
             }
             if (!THROWN.isEmpty()) flying(e.getServer(), t);
+            if (!STRAIGHT.isEmpty()) STRAIGHT.entrySet().removeIf(en -> {
+                AbstractArrow a = en.getKey();
+                if (a.isRemoved()) return true;
+                if (a.level().getGameTime() < en.getValue()) return false;
+                a.setNoGravity(false);
+                return true;
+            });
             if (t % 20 == 0) {
                 for (ServerLevel l : e.getServer().getAllLevels()) {
                     SWARM.entrySet().removeIf(en -> {
@@ -290,9 +298,9 @@ public final class Signatures {
             if (e.getLevel().isClientSide() || !(e.getEntity() instanceof AbstractArrow arrow) || !arrow.isCritArrow()) return;
             if (!(arrow.getOwner() instanceof ServerPlayer sp) || !is(sp, "elf")) return;
             arrow.setNoGravity(true);
-            sp.server.tell(new TickTask(sp.server.getTickCount() + 20, () -> {
-                if (!arrow.isRemoved()) arrow.setNoGravity(false);
-            }));
+            // not a TickTask: the server runs those as soon as it has a spare moment, whatever tick they name, so the
+            // arrow fell again almost at once (seen in game). The server tick below gives gravity back after 20 ticks.
+            STRAIGHT.put(arrow, arrow.level().getGameTime() + 20);
         });
     }
 
