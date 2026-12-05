@@ -124,6 +124,9 @@ public final class Signatures {
     private static final Map<UUID, long[]> GAZE = new HashMap<>();      // gorgon: mob -> {stare count, last seen}
     private static final Map<UUID, Long> BOULDERS = new HashMap<>();    // troll boulders in flight -> thrown at
     private static final Map<AbstractArrow, Long> STRAIGHT = new java.util.WeakHashMap<>(); // elf full draws -> gravity back at
+    private static final Map<UUID, long[]> DRAWN = new HashMap<>();     // elf: TMB bow let go -> {game time, ticks drawn}
+    /** Ticks for a full draw of every Too Many Bows bow here (its globalBowPullSpeed), as for a vanilla bow. */
+    private static final int FULL_DRAW = 20;
     private static final ResourceLocation FIRE_MANA = ResourceLocation.fromNamespaceAndPath("comamigos_balance", "sig/fire_mage");
     private static final net.minecraft.core.particles.ItemParticleOption BONE_BIT =
             new net.minecraft.core.particles.ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.BONE));
@@ -294,9 +297,21 @@ public final class Signatures {
                 e.setCanceled(true);
             }
         });
+        // elf: how long a Too Many Bows bow was drawn, read by the arrows it lets go in the same tick (Stop comes just
+        // before the bow's releaseUsing). TMB never marks its arrows critical, however long the draw; every other bow
+        // does on a full draw, which is its own length (Simply Bows: up to 40 ticks), so those go by the mark.
+        bus.addListener(LivingEntityUseItemEvent.Stop.class, e -> {
+            if (!(e.getEntity() instanceof ServerPlayer sp) || !is(sp, "elf")) return;
+            if (!BuiltInRegistries.ITEM.getKey(e.getItem().getItem()).getNamespace().equals("too_many_bows")) return;
+            DRAWN.put(sp.getUUID(), new long[]{sp.level().getGameTime(), e.getItem().getUseDuration(sp) - e.getDuration()});
+        });
         bus.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class, e -> {   // elf: a full draw flies true for 1 s
-            if (e.getLevel().isClientSide() || !(e.getEntity() instanceof AbstractArrow arrow) || !arrow.isCritArrow()) return;
+            if (e.getLevel().isClientSide() || e.loadedFromDisk() || !(e.getEntity() instanceof AbstractArrow arrow)) return;
+            if (arrow.isNoGravity()) return;   // flies straight already (some Too Many Bows arrows): not ours to give gravity back
             if (!(arrow.getOwner() instanceof ServerPlayer sp) || !is(sp, "elf")) return;
+            long[] d = DRAWN.get(sp.getUUID());
+            boolean full = arrow.isCritArrow() || (d != null && d[0] == arrow.level().getGameTime() && d[1] >= FULL_DRAW);
+            if (!full) return;
             arrow.setNoGravity(true);
             // not a TickTask: the server runs those as soon as it has a spare moment, whatever tick they name, so the
             // arrow fell again almost at once (seen in game). The server tick below gives gravity back after 20 ticks.
