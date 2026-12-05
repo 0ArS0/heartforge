@@ -44,7 +44,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Race looks sculpted in voxels (generators in looks3d/): Fiend, Ent, and the Elf's ears (only the ears, the same at every stage). Same idea as client.DraconicClient: per
+ * Race looks sculpted in voxels (generators in looks3d/): Fiend, Ent and Elf (ears, eyes and tattoos by stage; at the height of the
+ * line a tiara and a cloak). Same idea as client.DraconicClient: per
  * evolution stage and per bone, "hug" pieces lie on the skin (hidden under armour on that part), "out" pieces always
  * show, "glow" pieces shine, and some pieces are painted with the wearer's own skin (the Elf's ears). A look may have
  * a tail (chain of segments), palette variants (the Ent's leaves follow his water) and extras (the Ent's forest mask).
@@ -56,6 +57,7 @@ public final class RaceLookClient {
 
     private static final String[] BONES = {"head", "body", "arm_r", "arm_l", "leg_r", "leg_l"};
     private static final float[] GLOW_K = {0.1f, 0.35f, 0.7f, 1.0f};
+    private static final float[] ELF_K = {0f, 0.75f, 0.9f, 1.0f};
     private static final float HEAD_SCALE = 1.03f;
 
     private record Tail(int n, float len, float[] base, float aBase, float curl, float curlK, float lift, float sway) {}
@@ -147,7 +149,13 @@ public final class RaceLookClient {
             int h = body.charAt(4) - '0';
             return h >= 0 && h <= 3 ? new State(ENT, key, "_l" + h, 0.9f, body.endsWith("m") ? "mask" : null) : null;
         }
-        if (body.equals("elf") || body.equals("elf_two")) return new State(ELF, key, "", 0f, null);
+        if (body.equals("elf") || body.equals("elf_two")) {
+            // eyes and tattoos: brighter with the stage, and more at night (the Elf's moon); the extra "sempre" (the ear
+            // tips and their shine) is drawn even over a helmet - the ears stick out of it anyway. Under a helmet the eyes
+            // move out to its face (the part "elmo", drawn only over armour).
+            float night = Mth.clamp((1f - p.clientLevel.getSkyDarken(partialTick)) / 0.8f, 0f, 1f);
+            return new State(ELF, key, "", ELF_K[st - '0'] * (0.65f + 0.35f * night), "sempre");
+        }
         return null;
     }
 
@@ -202,6 +210,8 @@ public final class RaceLookClient {
                 piece(pose, buffers, look, BONES[i] + "_" + st.key, st.variant, bare[i], 1f, g, light, overlay, solidType, glowType);
                 if (st.extra != null)
                     piece(pose, buffers, look, BONES[i] + "-" + st.extra + "_" + st.key, st.variant, true, 1f, g, light, overlay, solidType, glowType);
+                if (!bare[i])   // what shows on the armour itself (the Elf's eyes on the face of the helmet)
+                    piece(pose, buffers, look, BONES[i] + "-elmo_" + st.key, st.variant, true, 1f, g, light, overlay, solidType, glowType);
                 float[][] sk = look.skin.get(BONES[i] + "_" + st.key);
                 if (sk != null) skin(pose, buffers.getBuffer(skinType), sk, light, overlay);
                 pose.popPose();

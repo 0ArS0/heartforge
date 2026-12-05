@@ -120,7 +120,7 @@ public class ComamigosBalance {
                 o.narratorHotkey().set(false);
                 o.narrator().set(net.minecraft.client.NarratorStatus.OFF);
             }));   // barra do Bornal sob a hotbar + Shift+B   // Bornal: animação de abrir
-            dev.porting.balance.client.RaceLookClient.register(modBus);   // Fiend e Ent: visual esculpido por estágio
+            dev.porting.balance.client.RaceLookClient.register(modBus);   // Demônio, Ent e Elfo: visual esculpido por estágio
             dev.porting.balance.client.KeyDefaults.register(NeoForge.EVENT_BUS);   // teclas padrão do pack (config/heartforge/teclas.txt)
             dev.porting.balance.client.BrokenItemDecorator.register(modBus, NeoForge.EVENT_BUS);   // rachaduras nos itens partidos
             dev.porting.balance.client.DraconicClient.register(modBus);   // Dracônico: escamas, garras, brilho da Brasa
