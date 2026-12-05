@@ -2783,7 +2783,7 @@ hash = "45ce0f0b227d11ae4e130214c14e7ce0cd78437066e95cb67f5227edda8da561"
 
 [[files]]
 file = "config/quark-common.toml"
-hash = "82602e6b3aaa594243e6cf72e59308cc7e711daef39e4b438253dc801850cda4"
+hash = "45ce254c6d4306e523ebbe106ae288060127aa98537293fbb4325aec285da9ec"
 
 [[files]]
 file = "config/real_arrow_tip.json5"
@@ -3003,7 +3003,7 @@ hash = "d3049300cf3b6ce0e58ae86c136cc97a6eb3e563cc9cecebf9e647c392fd1d28"
 
 [[files]]
 file = "config/simplybows/config.toml"
-hash = "cfa1b0ccbd6599627ab15c57d35a248bd9db83b3edb08580b12f0bd044a7cdbb"
+hash = "50565e7e0192dbc02b78e111e7e1d8f0b93ce0fb35550d073abb723a9dba8ac8"
 
 [[files]]
 file = "config/simplyswords/compatibility.toml"
@@ -3362,6 +3362,170 @@ hash = "a7ff87dbfa4587eda3e1aa9f8e05102bdf0e6f7961fde07a360e86c6cd69da1f"
 [[files]]
 file = "config/toms_storage-server.toml"
 hash = "a880e3220dd5051ed2901cfcba028d59bccfef4af8775232037ed8a2c2e81cf7"
+
+[[files]]
+file = "config/too_many_bows.json"
+hash = "f869142af8e432291102da75f16d88b71385ade861c0c45528b828850822c962"
+
+[[files]]
+file = "config/too_many_bows/bows/aethers_call.json"
+hash = "6b35eeaf387400617ed07e82225b696056b503acb9b9b43b3f5899ffbc4e4115"
+
+[[files]]
+file = "config/too_many_bows/bows/all_accessories.json"
+hash = "9ad9e0f15860c8081f571f1224c98008225d5c2443c1ff0555464234a1e9069e"
+
+[[files]]
+file = "config/too_many_bows/bows/ancient_sage_bow.json"
+hash = "e8f705cfa808d18586415d3ee0c71bfd5f9e8adbd5a33b2881e31bf1495aeb75"
+
+[[files]]
+file = "config/too_many_bows/bows/arc_heavens.json"
+hash = "bc5df6e816a916b287b9caee170b71e9109c18ca16cf99724dcbe54e81e22c3e"
+
+[[files]]
+file = "config/too_many_bows/bows/arcane_bow.json"
+hash = "cd3e47c2b2226b7afc60c5c08a4fdab5fc25862466db38ed6a0ad9e6e8ecfa05"
+
+[[files]]
+file = "config/too_many_bows/bows/astral_bound.json"
+hash = "4f6bc738f11493d286c050cadd5bcd8034c02745a7139027c23b49924ba35085"
+
+[[files]]
+file = "config/too_many_bows/bows/auroras_grace.json"
+hash = "160fa91eae15cc686a811d373e71beff6b6a3630364c9079c0e1dc8980b2185d"
+
+[[files]]
+file = "config/too_many_bows/bows/beacon_beam_bow.json"
+hash = "0de31762623c1828573a952817af003a7a9846baf983e96c2edba6c12466c364"
+
+[[files]]
+file = "config/too_many_bows/bows/burnt_relic.json"
+hash = "1f94dca507983cbdc64789032bd951d278085704e53f0153cdb7bf61f94b0a5c"
+
+[[files]]
+file = "config/too_many_bows/bows/crimson_nexus.json"
+hash = "f756b5e9cf401f6ef0439d5dbf8b752f2c8186b88f0ccfc43c1cbd94a22dbc9e"
+
+[[files]]
+file = "config/too_many_bows/bows/cyroheart_bow.json"
+hash = "031c08c4ccb7974a413959b589ee76273c56fb2ee5f2363c843121b4b7e7ad36"
+
+[[files]]
+file = "config/too_many_bows/bows/dark_bow.json"
+hash = "cdc0b4f0ed6c49503b391a299232a5334c577d3df307a00c99adc42a33bc3a68"
+
+[[files]]
+file = "config/too_many_bows/bows/demons_grasp.json"
+hash = "c9d9f873defbd1dce9de0acbefc265d2b6583514e32997dc5a7ff365e5808fd0"
+
+[[files]]
+file = "config/too_many_bows/bows/dragons_breath.json"
+hash = "71ac560dfac7fd7bbf2b06609efe1d4bdd04a9ece8551001ce227ad88983aef2"
+
+[[files]]
+file = "config/too_many_bows/bows/dusk_reaper.json"
+hash = "b14febbb94358f19651308a2c360f700e16e7df380cf5de5fcf1bf9a679d4dd7"
+
+[[files]]
+file = "config/too_many_bows/bows/emerald_sage_bow.json"
+hash = "a7e2877a93fc0f4604377cb21a143fea051442e76450a4f51f106bc26513150e"
+
+[[files]]
+file = "config/too_many_bows/bows/ethereal_hunter.json"
+hash = "5c0443fe2143be04d2aaedc2e42e26060c6aa15b34c76f0ba97f64dbb6ee05f6"
+
+[[files]]
+file = "config/too_many_bows/bows/flame_bow.json"
+hash = "d980462a4daac419f0c08b3fdb91328c8a09bc8751ddb829e276e11a87f915e3"
+
+[[files]]
+file = "config/too_many_bows/bows/forbidden_three.json"
+hash = "9fca92daa1aadbb5be4b293f86bd4277c6f3cce8cf9f582ceb9c9105e0dcd0d9"
+
+[[files]]
+file = "config/too_many_bows/bows/frostbite.json"
+hash = "d78f4988e2517f0512a991d9f13199f92957ca32cff35920938807c7cca84627"
+
+[[files]]
+file = "config/too_many_bows/bows/gravewire_bow.json"
+hash = "444a72fd7d32da9e43b10d3617cf721646238011360a427687ecce7d0e506447"
+
+[[files]]
+file = "config/too_many_bows/bows/hunter_bow.json"
+hash = "6c2932a24cdb5a1dbe0b4c8650d906ac3d19383463e8d572afa70393b12df6c9"
+
+[[files]]
+file = "config/too_many_bows/bows/ironclad.json"
+hash = "b3f0fba720182034c9318dc415e102c1fd546611516ae091f8b19f89915d7b7b"
+
+[[files]]
+file = "config/too_many_bows/bows/necro_flame.json"
+hash = "96d330a1ce7a81c2d1384763035cdf03d8c5aafdda5a21d30558c96086e00e96"
+
+[[files]]
+file = "config/too_many_bows/bows/radiant.json"
+hash = "7cbd63c2bf1fa3d207803477e22cb4f53cb5db199aa67d68f5c46f260ebb2de9"
+
+[[files]]
+file = "config/too_many_bows/bows/scatter_bow.json"
+hash = "adb77a0e3dd89b48d0e8c72ffa5a06bcfee272572ac90ba1a4623654df3d0a89"
+
+[[files]]
+file = "config/too_many_bows/bows/sentinel_wrath.json"
+hash = "83f161704050d263bc02f1ee19977c96d635d4f5578eb06e756b9f064e3aa15a"
+
+[[files]]
+file = "config/too_many_bows/bows/shulker_blast.json"
+hash = "d166146a8b705fcf9b4572df7f7866f8aa4ac811e95ec0a794f1f20b94b5c764"
+
+[[files]]
+file = "config/too_many_bows/bows/solar_bow.json"
+hash = "2fa8b9341ed2ae3d09224b544da144487501cea58fc9744e9af1223eefd72f9c"
+
+[[files]]
+file = "config/too_many_bows/bows/soulhoard_bow.json"
+hash = "82ccc2141f405a7115076b53aa28e6c34992bc5810ebd1d1c35f74aaf8fae6b9"
+
+[[files]]
+file = "config/too_many_bows/bows/spectral_whisper.json"
+hash = "50319f9d72ce8897f5c52359cd879f39e310cb3f563b6506a20392537a4b0c7c"
+
+[[files]]
+file = "config/too_many_bows/bows/tidal_bow.json"
+hash = "24319017eb00e6e352a64b26db479f9aabf922f6f4636af5337c28130eae2600"
+
+[[files]]
+file = "config/too_many_bows/bows/torchbearer.json"
+hash = "85fce66cf7b80a5b1e09f7a9e788c196676bf47d6038fba1ae176414660d4393"
+
+[[files]]
+file = "config/too_many_bows/bows/twin_shadows.json"
+hash = "a8561e1c8c8a4ee25d3efc06e8f5cb2c62529372b6399a0e2fad3200c1cd371c"
+
+[[files]]
+file = "config/too_many_bows/bows/vaultpiercer.json"
+hash = "3ec170e7eb3a1ae513d8b0cab9c8cd21eb2e36203b313aaf09cd4d0d83a8b579"
+
+[[files]]
+file = "config/too_many_bows/bows/verdant_vigor.json"
+hash = "0e8ca92f7d994d28184a89b18bec8a91cefcc428676026b3b936a24fc96c7e14"
+
+[[files]]
+file = "config/too_many_bows/bows/verdant_viper.json"
+hash = "23eb5d87d9f3664a4ac28132b71488fa41b69a50aa3a53a623abab0b72165872"
+
+[[files]]
+file = "config/too_many_bows/bows/vitality_weaver.json"
+hash = "b354cfa06093f341969a5a0e31f11ef5d5a3776787773b10a0f1e96bc4cf9229"
+
+[[files]]
+file = "config/too_many_bows/bows/webstring.json"
+hash = "eaa7479158a3885b2a0b7abf78d502890956e4ca96b987c0b9b456c594afa11d"
+
+[[files]]
+file = "config/too_many_bows/bows/wind_bow.json"
+hash = "0eea8050a640bf0d42e8e73079ed8ea0e7757a5e3aa20b5d86596110d21dc3aa"
 
 [[files]]
 file = "config/transition.json"
@@ -4420,7 +4584,7 @@ hash = "18d586d964bd4b7bb7e37f9b0bbfae1dff34eca8cd4ae10980d57b5e51adaba2"
 
 [[files]]
 file = "mods/heartforge-neoforge-1.21.1-1.0.0.jar"
-hash = "8cf7406183a350a83b7985d2e7036b85c74b2fa99a9cef90f98574da42554486"
+hash = "c94066855399c15d944ef68d6e7a17ce07572f9749c13786dfb7e903932d9291"
 
 [[files]]
 file = "mods/hoofprint-1.3.0+1.21.pw.toml"
@@ -4864,6 +5028,11 @@ metafile = true
 [[files]]
 file = "mods/toms_storage-1.21-2.4.2.pw.toml"
 hash = "95325087c6dc160222abaaf7271123eb8de3f2c3cc09c281ad222060a8bffe56"
+metafile = true
+
+[[files]]
+file = "mods/too_many_bows-neoforge-1.21.1-4.1.1.pw.toml"
+hash = "a55bb8458dcca030653ea34453b11cc8ee2557545bf119c22c633aa8152e9b41"
 metafile = true
 
 [[files]]

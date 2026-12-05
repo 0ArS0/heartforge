@@ -1,0 +1,15 @@
+{
+  "base_damage": 5.0,
+  "use_ranged_damage_attribute": true,
+  "ranged_damage_attribute_divisor": 2.25,
+  "crit_damage_multiplier": 1.5,
+  "arrow_velocity": 2.5,
+  "arrow_inaccuracy": 1.0,
+  "health_boost_enabled": true,
+  "health_boost_amplifier": 1,
+  "ally_regeneration_enabled": true,
+  "ally_regeneration_radius": 5.0,
+  "ally_regeneration_interval_ticks": 40,
+  "ally_regeneration_duration_ticks": 40,
+  "ally_regeneration_amplifier": 0
+}
