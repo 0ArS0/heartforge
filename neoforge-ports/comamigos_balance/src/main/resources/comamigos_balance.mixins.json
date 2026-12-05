@@ -23,6 +23,7 @@
     "LoadingOverlayMixin",
     "HumanoidModelCorkMixin",
     "HunterMarkGlowMixin",
-    "HunterMarkColorMixin"
+    "HunterMarkColorMixin",
+    "ElfCloakCapeMixin"
   ]
 }
