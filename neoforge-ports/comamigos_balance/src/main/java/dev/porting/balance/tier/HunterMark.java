@@ -7,6 +7,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -19,6 +20,8 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -112,6 +115,7 @@ public final class HunterMark {
                 SENT_APEX.remove(sp.getUUID());
                 MARKS.remove(sp.getUUID());
                 send(sp);
+                dropOldElfSpellPower(sp);
             }
         });
         bus.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> {
@@ -216,6 +220,24 @@ public final class HunterMark {
         List<Integer> ids = new ArrayList<>();
         if (marks != null) for (Mark m : marks) ids.add(m.netId());
         PacketDistributor.sendToPlayer(sp, new Marks(apex, ids));
+    }
+
+    /** The Ápice elf used to get +10% spell power (origins_fantasy:elf_spell_power). The power left the elf in this
+     *  rework, but NeoOrigins saves its attribute modifier with the player and never takes it off, so an elf who was
+     *  already at Ápice kept it (seen in game). Dropped on login. No origin grants that power any more; if one ever
+     *  does again, delete this. */
+    private static void dropOldElfSpellPower(ServerPlayer sp) {
+        BuiltInRegistries.ATTRIBUTE.getHolder(ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "spell_power"))
+                .ifPresent(h -> {
+                    AttributeInstance inst = sp.getAttribute(h);
+                    if (inst == null) return;
+                    for (AttributeModifier m : List.copyOf(inst.getModifiers())) {
+                        if (m.id().getNamespace().equals("neoorigins")
+                                && m.id().getPath().startsWith("power_origins_fantasy_elf_spell_power")) {
+                            inst.removeModifier(m.id());
+                        }
+                    }
+                });
     }
 
     /** 0 = Evoluído mark, 1 = Ápice mark, -1 = none. */
