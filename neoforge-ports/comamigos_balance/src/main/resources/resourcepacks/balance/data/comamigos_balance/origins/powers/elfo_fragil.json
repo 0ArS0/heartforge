@@ -1,0 +1,11 @@
+{
+  "type": "neoorigins:simple",
+  "name": {
+    "translate": "power.comamigos_balance.elfo_fragil.name",
+    "fallback": "Fragilidade"
+  },
+  "description": {
+    "translate": "power.comamigos_balance.elfo_fragil.description",
+    "fallback": "Seu corpo esguio aguenta mal a luta de perto: golpes corpo a corpo te ferem 15% a mais."
+  }
+}

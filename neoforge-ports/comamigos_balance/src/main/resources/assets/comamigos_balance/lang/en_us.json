@@ -415,5 +415,13 @@
   "power.comamigos_balance.fire_body.name": "Corpo de Chama",
   "item.comamigos_balance.demolition_gauntlet": "Manopla de Demolição",
   "enchantment.comamigos_balance.demolition": "Demolição",
-  "enchantment.comamigos_balance.demolition.desc": "Com a ferramenta de construção, solta de uma vez terra, areia, folhas e o que mais for frouxo. Cada nível alcança mais."
+  "enchantment.comamigos_balance.demolition.desc": "Com a ferramenta de construção, solta de uma vez terra, areia, folhas e o que mais for frouxo. Cada nível alcança mais.",
+  "power.comamigos_balance.elfo_marca.name": "Marca do Caçador",
+  "power.comamigos_balance.elfo_marca.description": "A criatura que uma flecha do seu arco atinge fica marcada por 5 s: só você a enxerga através das paredes e vê quanta vida lhe resta. Uma presa por vez; acertá-la de novo renova a marca.",
+  "power.comamigos_balance.elfo_marca_2.name": "Marca do Caçador II",
+  "power.comamigos_balance.elfo_marca_2.description": "A marca dura 10 s e você segue até três presas de uma vez; a mais antiga se apaga. Com o arco puxado, você vê a vida da criatura na sua mira antes mesmo de atirar.",
+  "power.comamigos_balance.elfo_tendao.name": "Golpe no Tendão",
+  "power.comamigos_balance.elfo_tendao.description": "Tiros carregados em alvos marcados deixam o alvo lento por 1,5 s (recarga de 5 s por alvo).",
+  "power.comamigos_balance.elfo_fragil.name": "Fragilidade",
+  "power.comamigos_balance.elfo_fragil.description": "Seu corpo esguio aguenta mal a luta de perto: golpes corpo a corpo te ferem 15% a mais."
 }

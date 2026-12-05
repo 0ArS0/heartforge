@@ -594,5 +594,37 @@
  "block.comamigos_balance.ancient_yellow_birch_sapling": [
   "Muda Ancestral de Bétula Amarela",
   "Ancient Yellow Birch Sapling"
+ ],
+ "power.comamigos_balance.elfo_marca.name": [
+  "Marca do Caçador",
+  "Hunter's Mark"
+ ],
+ "power.comamigos_balance.elfo_marca.description": [
+  "A criatura que uma flecha do seu arco atinge fica marcada por 5 s: só você a enxerga através das paredes e vê quanta vida lhe resta. Uma presa por vez; acertá-la de novo renova a marca.",
+  "A creature hit by an arrow from your bow is marked for 5 s: only you see it through walls, along with how much life it has left. One prey at a time; hitting it again renews the mark."
+ ],
+ "power.comamigos_balance.elfo_marca_2.name": [
+  "Marca do Caçador II",
+  "Hunter's Mark II"
+ ],
+ "power.comamigos_balance.elfo_marca_2.description": [
+  "A marca dura 10 s e você segue até três presas de uma vez; a mais antiga se apaga. Com o arco puxado, você vê a vida da criatura na sua mira antes mesmo de atirar.",
+  "The mark lasts 10 s and you follow up to three prey at once; the oldest fades. With the bow drawn, you see the life of the creature in your aim before you even shoot."
+ ],
+ "power.comamigos_balance.elfo_tendao.name": [
+  "Golpe no Tendão",
+  "Hamstring Shot"
+ ],
+ "power.comamigos_balance.elfo_tendao.description": [
+  "Tiros carregados em alvos marcados deixam o alvo lento por 1,5 s (recarga de 5 s por alvo).",
+  "Fully drawn shots on marked targets slow the target for 1.5 s (5 s cooldown per target)."
+ ],
+ "power.comamigos_balance.elfo_fragil.name": [
+  "Fragilidade",
+  "Frailty"
+ ],
+ "power.comamigos_balance.elfo_fragil.description": [
+  "Seu corpo esguio aguenta mal a luta de perto: golpes corpo a corpo te ferem 15% a mais.",
+  "Your slender body handles close fighting poorly: melee blows hurt you 15% more."
  ]
 }

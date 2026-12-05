@@ -21,6 +21,8 @@
     "NameTagBrightMixin",
     "NeoForgeLoadingOverlayMixin",
     "LoadingOverlayMixin",
-    "HumanoidModelCorkMixin"
+    "HumanoidModelCorkMixin",
+    "HunterMarkGlowMixin",
+    "HunterMarkColorMixin"
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "type": "neoorigins:simple",
+  "name": {
+    "translate": "power.comamigos_balance.elfo_tendao.name",
+    "fallback": "Golpe no Tendão"
+  },
+  "description": {
+    "translate": "power.comamigos_balance.elfo_tendao.description",
+    "fallback": "Tiros carregados em alvos marcados deixam o alvo lento por 1,5 s (recarga de 5 s por alvo)."
+  }
+}

@@ -1,8 +1,8 @@
-﻿# Gera o datapack "Heartforge - Elfo" (peso de armadura, lua e floresta, arco arcano)
+﻿# Gera o datapack "Heartforge - Elfo" (peso de armadura, lua e floresta, Marca do Caçador)
 # O pacote interno do Heartforge fica no TOPO e redefine o elf.json, então não dá para mexer na origem.
 # Em vez disso, este datapack redefine duas habilidades que SÓ o Elfo tem e que o Heartforge não toca:
 #   origins_fantasy:weighted_down  -> sistema de Peso (já é removida no Tier 2 da raça)
-#   origins_fantasy:elf_eyes       -> visão noturna + Lua + Floresta + Arco Arcano (nunca é removida)
+#   origins_fantasy:elf_eyes       -> visão noturna + Lua + Floresta (nunca é removida)
 param([string]$Out)
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -145,58 +145,20 @@ $m['floresta']        = Simple 'Abrigo das Folhas' 'De dia, entre as árvores da
 $m['floresta_mana']   = Attr 'irons_spellbooks:mana_regen'  0.10 (And @($dia, [ordered]@{ type = 'neoorigins:biome'; biome_tag = 'minecraft:is_forest' }))
 W "$FP/elfo_lua.json" $m
 
-# ================================================================ ARCO ARCANO (um por estágio da raça)
-# Arco Arcano: só Elfo + Warmage, só arcos com magia própria.
-# (o NeoOrigins junta a camada origins_classes_iss:class dentro de neoorigins:class)
-$warmage = [ordered]@{ type = 'neoorigins:origin'; layer = 'neoorigins:class'; origin = 'origins_classes_iss:warmage' }
-$arcos = [ordered]@{
-  gelo     = @{ magia = 'ice_magic';      itens = @('simplybows:ice_bow/ice_bow') }
-  natureza = @{ magia = 'nature_magic';   itens = @('simplybows:vine_bow/vine_bow','simplybows:blossom_bow/blossom_bow') }
-  ender    = @{ magia = 'ender_magic';    itens = @('simplybows:cosmic_bow/cosmic_bow') }
-  eldritch = @{ magia = 'eldritch_magic'; itens = @('simplybows:echo_bow/echo_bow') }
-  sagrado  = @{ magia = 'holy_magic';     itens = @('botania:crystal_bow') }
-  sangue   = @{ magia = 'blood_magic';    itens = @('cataclysm:cursed_bow') }
+# ================================================================ MARCA DO CAÇADOR, TENDÃO, FRAGILIDADE
+# O Arco Arcano saiu (2026-12-05): o elfo é rápido e frágil, sem bônus de dano. A mecânica destas habilidades está em
+# Java (tier/HunterMark.java, client/HunterMarkClient.java); os arquivos só marcam o estágio e mostram o texto.
+# Os textos ficam em lang_extra.json / lang do mod / ajustes_pack (power.comamigos_balance.<id>.*); o fallback é o pt-BR.
+$marca = [ordered]@{
+  elfo_marca   = @('Marca do Caçador',    'A criatura que uma flecha do seu arco atinge fica marcada por 5 s: só você a enxerga através das paredes e vê quanta vida lhe resta. Uma presa por vez; acertá-la de novo renova a marca.')
+  elfo_marca_2 = @('Marca do Caçador II', 'A marca dura 10 s e você segue até três presas de uma vez; a mais antiga se apaga. Com o arco puxado, você vê a vida da criatura na sua mira antes mesmo de atirar.')
+  elfo_tendao  = @('Golpe no Tendão',     'Tiros carregados em alvos marcados deixam o alvo lento por 1,5 s (recarga de 5 s por alvo).')
+  elfo_fragil  = @('Fragilidade',         'Seu corpo esguio aguenta mal a luta de perto: golpes corpo a corpo te ferem 15% a mais.')
 }
-# Um arquivo por estágio da raça, trocado pelos tier_powers do elf.json: [id, nome, dano normal, dano lua cheia]
-$estagios = @(
-  @('elfo_arco_arcano',   'Arco Arcano',     2.0, 3.0, 'Elfo e mago de guerra: arcos que guardam magia própria - gelo, natureza, estrelas, ecos, luz ou sangue - liberam essa força logo depois que a flecha acerta, com mais força sob a lua cheia. Cada golpe mágico consome um pouco da sua mana; sem mana, a flecha voa sozinha. Quem resiste àquela magia sente só a flecha.'),
-  @('elfo_arco_arcano_2', 'Arco Arcano II',  3.0, 4.5, 'A magia guardada nos arcos encantados responde melhor a você: o golpe que segue a flecha fica mais forte.'),
-  @('elfo_arco_arcano_3', 'Arco Arcano III', 4.0, 6.0, 'Arco e feitiço já são uma coisa só nas suas mãos: o golpe mágico que segue a flecha atinge com toda a força.')
-)
-foreach ($k in $arcos.Keys) {
-  W "data/$NS/tags/item/elfo_arco/$k.json" ([ordered]@{ replace = $false; values = @($arcos[$k].itens | ForEach-Object { [ordered]@{ id = $_; required = $false } }) })
-}
-$arcoIds = @()
-foreach ($est in $estagios) {
- $m = [ordered]@{ type = 'neoorigins:multiple' }
- $m['descricao'] = Simple $est[1] $est[4]
- $arcoIds += "${NS}:$($est[0])"
- $v = @($est[2], $est[3])
- foreach ($k in $arcos.Keys) {
-  $a = $arcos[$k]
-  & {
-    $key = "arco_$k"; $self = "*:*_$key"
-    $dano = { param($n) [ordered]@{ type = 'neoorigins:damage'; amount = $n; damage_type = "irons_spellbooks:$($a.magia)" } }
-    $m[$key] = [ordered]@{
-      type = 'neoorigins:action_on_hit'; hidden = $true
-      damage_type = 'minecraft:arrow'
-      condition = And @($warmage, [ordered]@{ type = 'neoorigins:equipped_item'; equipment_slot = 'mainhand'; item_condition = @{ tag = "${NS}:elfo_arco/$k" } }, [ordered]@{ type = 'neoorigins:cooldown'; power = $self })
-      bientity_action = [ordered]@{
-        type = 'neoorigins:and'
-        actions = @(
-          [ordered]@{ type = 'neoorigins:actor_action'; action = [ordered]@{ type = 'neoorigins:trigger_cooldown'; power = $self; cooldown = 20 } },
-          [ordered]@{ type = 'neoorigins:target_action'; action = [ordered]@{
-            # espera a invencibilidade do golpe da flecha (10 ticks) para o dano mágico valer por inteiro
-            type = 'neoorigins:delay'; ticks = 11
-            action = [ordered]@{ type = 'neoorigins:if_else'; condition = (And @($noite, (Lua 0))); if_action = (& $dano $v[1]); else_action = (& $dano $v[0]) }
-          } }
-        )
-      }
-    }
-  }
- }
- # a mecânica do Arco Arcano agora é feita em Java (tier/ArcaneBow.java); a habilidade só marca o estágio e mostra o texto
- W "$FP/$($est[0]).json" $m['descricao']
+foreach ($k in $marca.Keys) {
+  W "$FP/$k.json" ([ordered]@{ type = 'neoorigins:simple'
+    name = [ordered]@{ translate = "power.${NS}.$k.name"; fallback = $marca[$k][0] }
+    description = [ordered]@{ translate = "power.${NS}.$k.description"; fallback = $marca[$k][1] } })
 }
 
 # ================================================================ ORIGEM DO ELFO (versão do Heartforge + mudanças)
@@ -208,14 +170,14 @@ $elf = [ordered]@{
     'origins_fantasy:bow_proficiency','origins_fantasy:speedy',
     'origins_fantasy:elf_weakness','origins_fantasy:elf_eyes',
     'comamigos_balance:fardo_fantasy_elf','comamigos_balance:afinidade_fantasy_elf',
-    "${NS}:elfo_lua", $arcoIds[0])
+    "${NS}:elfo_lua")
   icon = @{ id = 'minecraft:bow' }
   order = 14; impact = 1
   tier_powers = @(
     [ordered]@{ tier = 1; add = @(); remove = @('origins_fantasy:elf_weakness') },
-    [ordered]@{ tier = 2; add = @('origins_fantasy:evolved_hp','origins_fantasy:elf_bow_explosion', $arcoIds[1]); remove = @($arcoIds[0]) },
-    # o Peso só sai no Ápice (último estágio)
-    [ordered]@{ tier = 3; add = @('origins_fantasy:ascended_hp','origins_fantasy:elf_magic_power','origins_fantasy:elf_indirect_magic_power','origins_fantasy:elf_spell_power', $arcoIds[2]); remove = @("${NS}:elfo_peso", $arcoIds[1]) }
+    [ordered]@{ tier = 2; add = @('origins_fantasy:evolved_hp','origins_fantasy:elf_bow_explosion', "${NS}:elfo_marca"); remove = @() },
+    # o Peso só sai no Ápice (último estágio); sem os poderes mágicos do Fantasy (elf_magic/indirect/spell_power)
+    [ordered]@{ tier = 3; add = @('origins_fantasy:ascended_hp', "${NS}:elfo_marca_2", "${NS}:elfo_tendao", "${NS}:elfo_fragil"); remove = @("${NS}:elfo_peso", "${NS}:elfo_marca") }
   )
   name = 'origins.origins_fantasy.elf.name'
   description = 'origins.origins_fantasy.elf.description'

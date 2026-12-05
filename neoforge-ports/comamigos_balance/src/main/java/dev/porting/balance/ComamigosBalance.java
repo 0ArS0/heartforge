@@ -36,6 +36,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.DragonBreath.registerPayload(modBus);
         dev.porting.balance.tier.FireBody.registerPayload(modBus);
         dev.porting.balance.tier.FiendSync.registerPayload(modBus);
+        dev.porting.balance.tier.HunterMark.registerPayload(modBus);
         dev.porting.balance.tier.WingLoad.registerPayload(modBus);
         dev.porting.balance.tier.Omen.registerPayload(modBus);
         modBus.addListener(AddPackFindersEvent.class, event -> {
@@ -93,7 +94,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.RegenUnvisited.register(NeoForge.EVENT_BUS);   // admin: forget never-visited chunks (world/heartforge_regen.txt)
         dev.porting.balance.tier.LoginGrace.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.RaceClaims.register(NeoForge.EVENT_BUS);
-        if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.ArcaneBow.register(NeoForge.EVENT_BUS);
+        if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.HunterMark.register(NeoForge.EVENT_BUS);   // Elfo: Marca do Caçador, Golpe no Tendão, Fragilidade
         if (ModList.get().isLoaded("tailslegacy") && ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.TailsRace.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.RaceTeams.register(NeoForge.EVENT_BUS);   // only active with Figura (test instance)
         if (ModList.get().isLoaded("fantasticwings") && ModList.get().isLoaded("neoorigins")) {
@@ -132,6 +133,7 @@ public class ComamigosBalance {
             if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.client.NightEyesClient.register(NeoForge.EVENT_BUS);
             if (ModList.get().isLoaded("tailslegacy")) dev.porting.balance.client.TailsSelfClient.register(NeoForge.EVENT_BUS);
             dev.porting.balance.client.RacePackClient.register(NeoForge.EVENT_BUS);
+            dev.porting.balance.client.HunterMarkClient.register(NeoForge.EVENT_BUS);   // Elfo: vida das presas marcadas
             dev.porting.balance.client.MagmaOilsClient.register(NeoForge.EVENT_BUS);   // Demônio: Óleos de Magma
             if (ModList.get().isLoaded("appleskin")) dev.porting.balance.client.FiendAppleSkin.register(NeoForge.EVENT_BUS);   // Demônio: valores reais no AppleSkin
         }

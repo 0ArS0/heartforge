@@ -1,0 +1,11 @@
+{
+  "type": "neoorigins:simple",
+  "name": {
+    "translate": "power.comamigos_balance.elfo_marca.name",
+    "fallback": "Marca do Caçador"
+  },
+  "description": {
+    "translate": "power.comamigos_balance.elfo_marca.description",
+    "fallback": "A criatura que uma flecha do seu arco atinge fica marcada por 5 s: só você a enxerga através das paredes e vê quanta vida lhe resta. Uma presa por vez; acertá-la de novo renova a marca."
+  }
+}

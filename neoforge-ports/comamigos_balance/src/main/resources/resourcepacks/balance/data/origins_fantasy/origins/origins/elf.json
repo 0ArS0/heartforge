@@ -8,8 +8,7 @@
                    "origins_fantasy:elf_eyes",
                    "comamigos_balance:fardo_fantasy_elf",
                    "comamigos_balance:afinidade_fantasy_elf",
-                   "comamigos_balance:elfo_lua",
-                   "comamigos_balance:elfo_arco_arcano"
+                   "comamigos_balance:elfo_lua"
                ],
     "icon":  {
                  "id":  "minecraft:bow"
@@ -31,24 +30,23 @@
                             "add":  [
                                         "origins_fantasy:evolved_hp",
                                         "origins_fantasy:elf_bow_explosion",
-                                        "comamigos_balance:elfo_arco_arcano_2"
+                                        "comamigos_balance:elfo_marca"
                                     ],
                             "remove":  [
-                                           "comamigos_balance:elfo_arco_arcano"
+
                                        ]
                         },
                         {
                             "tier":  3,
                             "add":  [
                                         "origins_fantasy:ascended_hp",
-                                        "origins_fantasy:elf_magic_power",
-                                        "origins_fantasy:elf_indirect_magic_power",
-                                        "origins_fantasy:elf_spell_power",
-                                        "comamigos_balance:elfo_arco_arcano_3"
+                                        "comamigos_balance:elfo_marca_2",
+                                        "comamigos_balance:elfo_tendao",
+                                        "comamigos_balance:elfo_fragil"
                                     ],
                             "remove":  [
                                            "comamigos_balance:elfo_peso",
-                                           "comamigos_balance:elfo_arco_arcano_2"
+                                           "comamigos_balance:elfo_marca"
                                        ]
                         }
                     ],
