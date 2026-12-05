@@ -95,6 +95,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.LoginGrace.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.RaceClaims.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.HunterMark.register(NeoForge.EVENT_BUS);   // Elfo: Marca do Caçador, Golpe no Tendão, Fragilidade
+        dev.porting.balance.tier.BowBalance.register(NeoForge.EVENT_BUS);   // arcos: multiplicadores e acessórios do Too Many Bows em todo arco (gen_arcos.py)
         if (ModList.get().isLoaded("tailslegacy") && ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.TailsRace.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.RaceTeams.register(NeoForge.EVENT_BUS);   // only active with Figura (test instance)
         if (ModList.get().isLoaded("fantasticwings") && ModList.get().isLoaded("neoorigins")) {
