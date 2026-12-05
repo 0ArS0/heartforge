@@ -35,8 +35,9 @@ import java.util.WeakHashMap;
  * Its shape (narrow at the shoulders, leaves at the hem) is in the textures, painted by looks3d/elf_cloak.py: one per
  * phase of the moon, so the moon on the cloak is the one in the sky, dark at the new moon. At the height of the line
  * (3) moon, stars and leaf veins shine, more at night; on the Ascended they are only painted.
- * It takes the place of the wearer's own cape (mixin.ElfCloakCapeMixin). Light: the springs run only for Elves within
- * 64 blocks, ten quads a cloak (five more for the shine), nothing on the server. None over an elytra or a robe that has a cape
+ * It takes the place of the wearer's own cape (mixin.ElfCloakCapeMixin, and ElfCloakWaveyMixin for WaveyCapes, which
+ * draws capes with a layer of its own). Light: the springs run only for Elves within 64 blocks, ten quads a cloak (five
+ * more for the shine), nothing on the server. None over an elytra or a robe that has a cape
  * of its own (Iron's Pyromancer and Electromancer), for the invisible, or for spectators. Over sculpted (GeckoLib)
  * armour, which stands further off the body than vanilla armour, it hangs a little further out.
  */
