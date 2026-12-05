@@ -135,6 +135,7 @@ public class ComamigosBalance {
             if (ModList.get().isLoaded("tailslegacy")) dev.porting.balance.client.TailsSelfClient.register(NeoForge.EVENT_BUS);
             dev.porting.balance.client.RacePackClient.register(NeoForge.EVENT_BUS);
             dev.porting.balance.client.HunterMarkClient.register(NeoForge.EVENT_BUS);   // Elfo: vida das presas marcadas
+            dev.porting.balance.client.ElfLeavesClient.register(NeoForge.EVENT_BUS);   // Elfo no Ápice: folhas caem do corpo
             dev.porting.balance.client.MagmaOilsClient.register(NeoForge.EVENT_BUS);   // Demônio: Óleos de Magma
             if (ModList.get().isLoaded("appleskin")) dev.porting.balance.client.FiendAppleSkin.register(NeoForge.EVENT_BUS);   // Demônio: valores reais no AppleSkin
         }
