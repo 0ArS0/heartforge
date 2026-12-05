@@ -46,10 +46,6 @@
       "required": false
     },
     {
-      "id": "cataclysm:cursed_bow",
-      "required": false
-    },
-    {
       "id": "cataclysm:cursium_boots",
       "required": false
     },
@@ -267,10 +263,6 @@
     },
     {
       "id": "iceandfire:dragonbone_axe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonbone_bow",
       "required": false
     },
     {
@@ -634,11 +626,51 @@
       "required": false
     },
     {
-      "id": "simplybows:echo_bow/echo_bow",
+      "id": "oddities:orchid_mantis_goggle_helmet",
       "required": false
     },
     {
-      "id": "oddities:orchid_mantis_goggle_helmet",
+      "id": "iceandfire:dragonbone_bow",
+      "required": false
+    },
+    {
+      "id": "cataclysm:cursed_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:aethers_call",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:radiance",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:necro_flame_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:cyroheart_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:crimson_nexus",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:burnt_relic",
+      "required": false
+    },
+    {
+      "id": "simplybows:blossom_bow/blossom_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:stormbound_signet",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:cursed_lantern",
       "required": false
     }
   ]

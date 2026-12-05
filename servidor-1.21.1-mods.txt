@@ -1,4 +1,4 @@
-Mods do SERVIDOR - 191 jars (lista conferida com o servidor real em 2026-11-29)
+Mods do SERVIDOR - 192 jars (lista conferida com o servidor real em 2026-11-29)
 Copiar da pasta mods da instancia para a pasta mods do servidor:
 
 AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar
@@ -176,6 +176,7 @@ Terralith_1.21.1_v2.6.2_Neoforge.jar
 ThirstWasTaken-1.21.1-2.1.5.jar
 tlib-neoforge-1.5.0-1.21.1.jar
 toms_storage-1.21-2.4.2.jar
+too_many_bows-neoforge-1.21.1-4.1.1.jar
 toucanlib-neoforge-1.21.1-0.5.0.jar
 uranus-3.0-beta.1.jar
 VampiresDelight-1.21.1-0.1.12b.jar
@@ -283,4 +284,4 @@ wakes-1.21.1-NeoForge-1.4.1.jar
 waveycapes-neoforge-1.11.3-mc1.21.1.jar
 weatherglass-0.6.2-1.21.1-neoforge.jar
 
-Configs que tambem vao no servidor: config/comamigos_balance-common.toml, config/moogs_structures.json, config/iceandfire/iaf-common.json, config/neoorigins/content.toml, config/ftbquests/ (pasta inteira: livro de missoes Heartforge)
+Configs que tambem vao no servidor: config/comamigos_balance-common.toml, config/moogs_structures.json, config/iceandfire/iaf-common.json, config/neoorigins/content.toml, config/ftbquests/ (pasta inteira: livro de missoes Heartforge), config/too_many_bows.json e config/too_many_bows/ (arcos: saque e dano, de gen_arcos.py --configs), config/simplybows/config.toml (idem)

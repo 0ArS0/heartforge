@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " C ",
+    "MBM",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "iceandfire:fire_dragon_blood"
+    },
+    "M": {
+      "item": "minecraft:magma_cream"
+    },
+    "B": {
+      "item": "minecraft:bow"
+    },
+    "P": {
+      "item": "minecraft:nether_brick"
+    }
+  },
+  "result": {
+    "id": "too_many_bows:crimson_nexus",
+    "count": 1
+  }
+}

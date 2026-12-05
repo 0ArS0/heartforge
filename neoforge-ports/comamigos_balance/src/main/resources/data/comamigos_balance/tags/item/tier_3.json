@@ -10,10 +10,6 @@
       "required": false
     },
     {
-      "id": "aquaculture:neptunium_bow",
-      "required": false
-    },
-    {
       "id": "aquaculture:neptunium_chestplate",
       "required": false
     },
@@ -798,14 +794,6 @@
       "required": false
     },
     {
-      "id": "simplybows:bee_bow/bee_bow",
-      "required": false
-    },
-    {
-      "id": "simplybows:blossom_bow/blossom_bow",
-      "required": false
-    },
-    {
       "id": "vampirism:heart_seeker_enhanced",
       "required": false
     },
@@ -883,6 +871,50 @@
     },
     {
       "id": "oddities:orchid_mantis_boots_boots",
+      "required": false
+    },
+    {
+      "id": "aquaculture:neptunium_bow",
+      "required": false
+    },
+    {
+      "id": "botania:crystal_bow",
+      "required": false
+    },
+    {
+      "id": "simplybows:ice_bow/ice_bow",
+      "required": false
+    },
+    {
+      "id": "simplybows:bubble_bow/bubble_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:verdant_viper",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:webstring",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:arcane_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:beacon_beam_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:solar_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:demons_grasp",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:sharpshot_ring",
       "required": false
     }
   ]

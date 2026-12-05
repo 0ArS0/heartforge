@@ -26,10 +26,6 @@
       "required": false
     },
     {
-      "id": "botania:crystal_bow",
-      "required": false
-    },
-    {
       "id": "botania:fire_rod",
       "required": false
     },
@@ -454,14 +450,6 @@
       "required": false
     },
     {
-      "id": "simplybows:ice_bow/ice_bow",
-      "required": false
-    },
-    {
-      "id": "simplybows:earth_bow/earth_bow",
-      "required": false
-    },
-    {
       "id": "vampirism:heart_seeker_ultimate",
       "required": false
     },
@@ -539,6 +527,38 @@
     },
     {
       "id": "oddities:blade_of_the_orchid",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:flame_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:frostbite",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:torchbearer",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:arc_heavens",
+      "required": false
+    },
+    {
+      "id": "simplybows:earth_bow/earth_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:dusk_reaper",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:scatter_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:wind_glove",
       "required": false
     }
   ]

@@ -32,6 +32,42 @@
     {
       "id": "minecraft:elytra",
       "required": false
+    },
+    {
+      "id": "too_many_bows:blunted_edge",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:dark_bow",
+      "required": false
+    },
+    {
+      "id": "simplybows:echo_bow/echo_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:dragons_breath",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:shulker_blast",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:godsplitter",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:eventide",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:dormant_celestial_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:worldeater",
+      "required": false
     }
   ]
 }

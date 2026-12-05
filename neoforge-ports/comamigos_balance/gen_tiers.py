@@ -128,14 +128,10 @@ for i in sorted(items):
             if t >= 2: tiers[t].append(i)
             break
 
-# items whose registry path has a '/' (not found by the model scan): Simply Bows
-EXTRA = {
-    2: ['simplybows:vine_bow/vine_bow', 'simplybows:bubble_bow/bubble_bow'],
-    3: ['simplybows:bee_bow/bee_bow', 'simplybows:blossom_bow/blossom_bow'],
-    4: ['simplybows:ice_bow/ice_bow', 'simplybows:earth_bow/earth_bow'],
-    5: ['simplybows:echo_bow/echo_bow'],
-    6: ['simplybows:cosmic_bow/cosmic_bow'],
-}
+# Bows and bow accessories (every mod) take their era from gen_arcos.py, the single table of bows. They win over the
+# regex rules; era 1 means free, so it is removed from any tier a rule gave it.
+from gen_arcos import ERAS as BOW_ERAS
+EXTRA = {}
 # explicit assignments from the in-game gear audit (/heartforge auditgear): items no rule caught, or that the
 # material filter dropped. These win over the regex rules.
 # Asterion and Bosses Oddities (2026-11-12, from /heartforge auditgear)
@@ -172,6 +168,10 @@ AUDIT = {
 }
 for t, ids in AUDIT_NEW.items():
     AUDIT.setdefault(t, []).extend(ids)
+for i, t in BOW_ERAS.items():
+    for t2 in tiers:
+        if i in tiers[t2]: tiers[t2].remove(i)
+    if t >= 2: AUDIT.setdefault(t, []).append(i)
 for t, ids in AUDIT.items():
     for i in ids:
         for t2 in tiers:

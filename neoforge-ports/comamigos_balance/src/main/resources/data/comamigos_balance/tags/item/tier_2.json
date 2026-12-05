@@ -274,10 +274,6 @@
       "required": false
     },
     {
-      "id": "botania:livingwood_bow",
-      "required": false
-    },
-    {
       "id": "botania:magnet_ring",
       "required": false
     },
@@ -1094,14 +1090,6 @@
       "required": false
     },
     {
-      "id": "simplybows:vine_bow/vine_bow",
-      "required": false
-    },
-    {
-      "id": "simplybows:bubble_bow/bubble_bow",
-      "required": false
-    },
-    {
       "id": "vampirism:hunter_axe_normal",
       "required": false
     },
@@ -1239,6 +1227,54 @@
     },
     {
       "id": "asterion:celestial_bronze_sword",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:sentinels_wrath",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:spectral_whisper",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:astral_bound",
+      "required": false
+    },
+    {
+      "id": "botania:livingwood_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:ancient_sage_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:ethereal_hunter",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:twin_shadows",
+      "required": false
+    },
+    {
+      "id": "simplybows:vine_bow/vine_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:wind_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:vitality_weaver",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:verdant_vigor",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:dead_eyes_pendant",
       "required": false
     }
   ]

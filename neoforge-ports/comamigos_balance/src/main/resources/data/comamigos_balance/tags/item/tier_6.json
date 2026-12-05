@@ -254,11 +254,27 @@
       "required": false
     },
     {
-      "id": "simplybows:cosmic_bow/cosmic_bow",
+      "id": "botania:diva_charm",
       "required": false
     },
     {
-      "id": "botania:diva_charm",
+      "id": "too_many_bows:gravewire_bow",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:soulhoard",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:auroras_grace",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:vaultpiercer",
+      "required": false
+    },
+    {
+      "id": "too_many_bows:soul_lantern",
       "required": false
     }
   ]
