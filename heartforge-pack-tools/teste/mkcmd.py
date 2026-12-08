@@ -4,11 +4,12 @@ import json, os, sys
 inst, atl, game, script, extra, out = sys.argv[1:]
 d = json.load(open(inst, encoding='utf8'))
 lib = atl + '/libraries'
+OS = {'win32': 'windows', 'darwin': 'osx'}.get(sys.platform, 'linux')
 def allowed(rules):
     ok = not rules
     for r in rules or []:
         o = r.get('os', {})
-        match = ('name' not in o or o['name'] == 'windows') and ('arch' not in o or o['arch'] != 'x86') and not r.get('features')
+        match = ('name' not in o or o['name'] == OS) and ('arch' not in o or o['arch'] != 'x86') and not r.get('features')
         if 'features' in r: match = False
         if match: ok = r['action'] == 'allow'
     return ok
@@ -20,8 +21,8 @@ for l in d['libraries']:
 missing = [p for p in cp if not os.path.exists(lib + '/' + p)]
 cp = [lib + '/' + p for p in cp if p not in missing] + [lib + '/net/minecraft/client/1.21.1/client-1.21.1.jar']
 nat = game + '/natives'; os.makedirs(nat, exist_ok=True)
-sub = {'natives_directory': nat, 'launcher_name': 'ATLauncher', 'launcher_version': '3', 'classpath': ';'.join(cp), 'version_name': d['id'],
-       'library_directory': lib, 'classpath_separator': ';', 'auth_player_name': 'Fotografo', 'game_directory': game, 'assets_root': atl + '/assets',
+sub = {'natives_directory': nat, 'launcher_name': 'ATLauncher', 'launcher_version': '3', 'classpath': os.pathsep.join(cp), 'version_name': d['id'],
+       'library_directory': lib, 'classpath_separator': os.pathsep, 'auth_player_name': 'Fotografo', 'game_directory': game, 'assets_root': atl + '/assets',
        'assets_index_name': d['assetIndex']['id'], 'auth_uuid': os.environ.get('HF_UUID', '00000000000000000000000000000001'), 'auth_access_token': '0', 'clientid': '0',
        'auth_xuid': '0', 'user_type': 'legacy', 'version_type': 'release'}
 def fill(s):

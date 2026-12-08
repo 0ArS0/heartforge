@@ -1,0 +1,39 @@
+# Morre vestindo armadura e um acessório; no corpo, "Transfer Items" deve vestir os dois de volta.
+view 0
+cmd gamemode survival
+cmd gamerule doImmediateRespawn true
+cmd time set noon
+cmd weather clear
+cmd heartforge tier set 8
+wait 130
+cmd item replace entity @s weapon.mainhand with minecraft:bread
+hold on
+wait 6
+hold off
+wait 20
+cmd tp @s 0.5 -60 0.5
+cmd item replace entity @s armor.head with minecraft:iron_helmet
+cmd curios replace hands 0 @s with artifacts:feral_claws
+cmd curios replace belt 0 @s with artifacts:crystal_heart
+wait 20
+cmd curios list Fotografo
+wait 20
+cmd kill @s
+wait 80
+cmd curios list Fotografo
+wait 20
+cmd tp @s 0.5 -60 3.5 180 30
+wait 40
+shot c_antes
+use
+wait 20
+shotgui c_corpo
+button transfer
+wait 20
+shotgui c_depois_botao
+cmd curios list Fotografo
+wait 20
+inv
+wait 10
+shotgui c_inventario
+quit

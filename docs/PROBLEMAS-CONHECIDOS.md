@@ -78,6 +78,11 @@ acrescente-o aqui no mesmo pull request que o corrige.
 - **Estrutura rara demais ou colada na outra.** A regra de distância mínima só vale para pedaços novos do mundo. O
   mundo do servidor já está gerado numa área grande: mudança de geração só aparece além dela.
 
+- **Corpse: "Transfer Items" e acessórios.** O Corpse devolve a armadura aos slots, mas os acessórios (que voltam
+  como itens extras do corpo) iam para a mochila. O nosso mod os veste no primeiro slot vazio que os aceita (respeita
+  as travas de tier); o que não couber vai para a mochila como antes. O Corpse também não avisava o cliente da
+  armadura devolvida, que parecia sumida até o inventário sincronizar; agora o inventário é reenviado na hora.
+
 ## Visual
 
 - **Teste com shader ligado.** Sob shader, itens na mão são desenhados sem transparência (vidro vira leitoso) e
@@ -91,6 +96,13 @@ acrescente-o aqui no mesmo pull request que o corrige.
   a partir da própria textura. O pacote "trabens-3d-arrows" (EMF) fazia isso antes e deixava flechas invisíveis em
   alguns clientes (as das Sombras Gêmeas em todos); agora ele não alcança essas flechas. Se uma flecha nova sumir ou
   sair estranha, confira se o renderizador dela tem desenho próprio: esses são deixados como o mod os fez.
+
+- **Tela de carregamento: a barra anda pelo tempo medido em cada PC.** A barra do Minecraft conta etapas, não
+  tempo, e a última etapa (modelos das criaturas do Entity Model Features e formatos dos blocos) leva cerca de um
+  minuto sem desenhar nada: a barra antiga enchia cedo e ficava parada. Agora o jogo anota quanto cada abertura
+  levou em `config/heartforge/carregamento.properties` e, da segunda abertura em diante, a barra anda por esse tempo,
+  mostra a porcentagem e é redesenhada no meio dessa etapa longa. Sem tempo anotado (primeira abertura), fica a
+  barra antiga. Para medir de novo, apague o arquivo.
 
 ## Publicação
 
@@ -121,5 +133,13 @@ acrescente-o aqui no mesmo pull request que o corrige.
 - **Servidor de teste no Linux: 7 erros do Quark.** Montado no Linux, o servidor de teste registra
   `Entity quark:<crab|forgotten|foxhound|shiba|stoneling|toretoise|wraith> has no attributes`, com qualquer jar
   (o publicado também). Não aparece no Windows, nos clientes nem no servidor real (log de 07/12/2026). Esses 7
-  entram na linha de base do teste no Linux. Ali também não há PowerShell: o teste foi rodado por uma cópia em
-  Python das mesmas checagens do `testar-heartforge.ps1`.
+  entram na linha de base do teste no Linux. Ali também não há PowerShell: use `python3 test-server/testar-heartforge.py`,
+  que faz as mesmas checagens do `testar-heartforge.ps1` com a mesma linha de base e os mesmos relatórios.
+- **Erro intermitente do Amendments no servidor de teste.** Às vezes a tag `amendments:wall_lanterns`, que o
+  Amendments gera na hora, não existe ainda quando as tags carregam, e caem junto `minecraft:mineable/pickaxe`,
+  `minecraft:dragon_immune` e `artifacts:mineable/digging_claws` (aparecem como 3 erros "novos"). Em 08/12/2026
+  aconteceu numa rodada e não se repetiu nas três seguintes, nem com o jar publicado. Rode o teste de novo antes de
+  culpar a sua mudança; se repetir, aí é real.
+- **Cliente leve no Linux.** `cliente-leve.sh` roda no Linux com `HEARTFORGE_ATLAUNCHER=~/.local/share/atlauncher`,
+  `HEARTFORGE_INSTANCE=<pasta da instância>` e `JAVA_HOME` apontando para um Java 21 (o do ATLauncher fica em
+  `runtimes/minecraft/java-runtime-delta/linux/java-runtime-delta`).

@@ -113,6 +113,8 @@ public final class PhotoRig {
                 case "use" -> {      // right click on whatever the crosshair is on, with the held item
                     if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit && mc.gameMode != null)
                         LOG.info("PHOTO use -> {}", mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit));
+                    else if (mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult hit && mc.gameMode != null)
+                        LOG.info("PHOTO use entity {} -> {}", hit.getEntity().getType(), mc.gameMode.interact(mc.player, hit.getEntity(), net.minecraft.world.InteractionHand.MAIN_HAND));
                     wait = 5;
                 }
                 case "hold" -> {     // keeps the use button down ("hold on") or lets it go ("hold off"): eating, drawing a bow
@@ -147,6 +149,19 @@ public final class PhotoRig {
                 }
                 case "sneak" -> { mc.options.keyShift.setDown(arg.equals("on")); wait = 4; }
                 case "satchelswap" -> { net.neoforged.neoforge.network.PacketDistributor.sendToServer(new dev.porting.balance.tier.SatchelBar.Swap()); wait = 5; }
+                case "button" -> {   // presses the first button of the open screen whose text or class name contains the argument
+                    boolean found = false;
+                    if (mc.screen != null) for (var w : mc.screen.children()) {
+                        if (!(w instanceof net.minecraft.client.gui.components.AbstractButton b)) continue;
+                        String name = b.getMessage().getString() + " " + b.getClass().getSimpleName();
+                        if (!name.toLowerCase(java.util.Locale.ROOT).contains(arg.toLowerCase(java.util.Locale.ROOT))) continue;
+                        b.onPress(); found = true; LOG.info("PHOTO button pressed: {}", name); break;
+                    }
+                    if (!found) LOG.info("PHOTO button not found: {} (screen {})", arg, mc.screen == null ? "none" : mc.screen.getClass().getSimpleName());
+                    wait = 5;
+                }
+                case "armor" -> { LOG.info("PHOTO armor (client) {} | {}", arg, mc.player.getInventory().armor); wait = 2; }   // what this client thinks is worn
+                case "stay" -> { state = 3; LOG.info("PHOTO stay: script over, game left open"); }   // ends the script without closing the game
                 case "quit" -> { state = 3; mc.stop(); }
                 default -> LOG.warn("PHOTO unknown step {}", line);
             }

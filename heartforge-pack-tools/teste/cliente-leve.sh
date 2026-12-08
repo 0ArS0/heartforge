@@ -12,6 +12,8 @@
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
+# no Linux/macOS nao ha cygpath: os caminhos ja estao no formato certo
+command -v cygpath >/dev/null 2>&1 || cygpath() { shift; echo "$1"; }
 ATL="${HEARTFORGE_ATLAUNCHER:-$(cygpath -u "$APPDATA")/ATLauncher}"
 INST="${HEARTFORGE_INSTANCE:-$ATL/instances/HeartForge1121}"
 JAR="${HEARTFORGE_JAR:-$ROOT/neoforge-ports/comamigos_balance/build/libs/heartforge-neoforge-1.21.1-1.0.0.jar}"
@@ -31,7 +33,7 @@ for pat in "$@"; do for f in "$INST/mods/"*; do case "$(basename "$f")" in *"$pa
 echo "mods neste teste:"; ls "$G/mods"
 cp "$SCRIPT" "$T/script.txt"
 : > "$T/jvm_extra.txt"
-HF_XMX="${HF_XMX:-3G}" HF_XMS="${HF_XMS:-1G}" python "$HERE/mkcmd.py" "$(cygpath -m "$INST/instance.json")" "$(cygpath -m "$ATL")" \
+HF_XMX="${HF_XMX:-3G}" HF_XMS="${HF_XMS:-1G}" "$(command -v python3 || echo python)" "$HERE/mkcmd.py" "$(cygpath -m "$INST/instance.json")" "$(cygpath -m "$ATL")" \
   "$(cygpath -m "$G")" "$(cygpath -m "$T/script.txt")" "$(cygpath -m "$T/jvm_extra.txt")" "$(cygpath -m "$T/args.txt")"
 START=$(date +%s)
 ( cd "$G" && "$JAVA" @"$(cygpath -m "$T/args.txt")" > "$T/saida.txt" 2>&1 & echo $! > "$T/pid" )

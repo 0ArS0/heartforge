@@ -1,0 +1,63 @@
+# Morre com armadura completa e todos os slots de acessório ocupados; "Transfer Items" deve vestir tudo de volta.
+view 0
+cmd gamemode survival
+cmd gamerule doImmediateRespawn true
+cmd time set noon
+cmd weather clear
+cmd heartforge tier set 8
+wait 130
+cmd item replace entity @s weapon.mainhand with minecraft:bread
+hold on
+wait 6
+hold off
+wait 20
+cmd tp @s 0.5 -60 0.5
+cmd item replace entity @s armor.head with minecraft:iron_helmet
+cmd item replace entity @s armor.chest with minecraft:iron_chestplate
+cmd item replace entity @s armor.legs with minecraft:iron_leggings
+cmd item replace entity @s armor.feet with minecraft:iron_boots
+cmd curios replace head 0 @s with artifacts:villager_hat
+cmd curios replace necklace 0 @s with artifacts:lucky_scarf
+cmd curios replace face 0 @s with artifacts:snorkel
+cmd curios replace belt 0 @s with artifacts:crystal_heart
+cmd curios replace hands 0 @s with artifacts:feral_claws
+cmd curios replace hands 1 @s with artifacts:power_glove
+cmd curios replace feet 0 @s with artifacts:aqua_dashers
+cmd curios replace ring 0 @s with artifacts:whoopee_cushion
+cmd curios replace curio 0 @s with artifacts:whoopee_cushion
+wait 20
+armor antes_de_morrer
+inv
+wait 10
+shotgui t_inv_antes
+cmd data get entity Fotografo Inventory
+cmd data get entity Fotografo neoforge:attachments
+wait 20
+cmd kill @s
+wait 80
+cmd data get entity Fotografo neoforge:attachments
+cmd tp @s 0.5 -60 3.5 180 30
+wait 40
+use
+wait 20
+shotgui t_corpo
+button transfer
+wait 20
+armor logo_depois
+cmd data get entity Fotografo Inventory
+cmd data get entity Fotografo neoforge:attachments
+wait 20
+inv
+wait 10
+shotgui t_inv_logo
+wait 60
+shot t_fechado
+inv
+wait 10
+shotgui t_inv_3s
+armor 3s_depois
+view 2
+wait 20
+shot t_frente
+view 0
+stay
