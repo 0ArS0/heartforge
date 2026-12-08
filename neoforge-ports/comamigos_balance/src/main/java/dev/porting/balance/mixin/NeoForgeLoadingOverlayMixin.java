@@ -20,6 +20,6 @@ public abstract class NeoForgeLoadingOverlayMixin {
     @Inject(method = "render", at = @At("RETURN"))
     private void heartforge$banner(GuiGraphics g, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         float alpha = fadeOutStart > -1L ? 1f - Mth.clamp((Util.getMillis() - fadeOutStart) / 1000f, 0f, 1f) : 1f;
-        LoadingBanner.drawWithGuiProjection(g, currentProgress, alpha);
+        LoadingBanner.drawWithGuiProjection(g, dev.porting.balance.client.LoadingEta.progress(this, "inicio", currentProgress, fadeOutStart > -1L), alpha);
     }
 }

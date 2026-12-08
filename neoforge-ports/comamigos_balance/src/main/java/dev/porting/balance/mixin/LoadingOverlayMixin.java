@@ -27,6 +27,6 @@ public abstract class LoadingOverlayMixin {
         float out = fadeOutStart > -1L ? (now - fadeOutStart) / 1000f : -1f;
         float in = fadeInStart > -1L ? (now - fadeInStart) / 500f : -1f;
         float alpha = out >= 1f ? 1f - Mth.clamp(out - 1f, 0f, 1f) : (fadeIn ? Mth.clamp(in, 0f, 1f) : 1f);
-        LoadingBanner.draw(g, currentProgress, alpha);
+        LoadingBanner.draw(g, dev.porting.balance.client.LoadingEta.progress(this, "recarga", currentProgress, fadeOutStart > -1L), alpha);
     }
 }
