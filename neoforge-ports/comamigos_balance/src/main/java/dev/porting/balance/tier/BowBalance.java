@@ -35,7 +35,8 @@ public final class BowBalance {
 
     /** Same numbers as JAVA_MULT in gen_arcos.py (the java= column of its bow table): keep them in step. */
     private static final Map<ResourceLocation, Double> ARROW_MULT = Map.of(
-            ResourceLocation.parse("aquaculture:neptunium_bow"), 1.32,
+            ResourceLocation.parse("aquaculture:neptunium_bow"), 1.4,
+            ResourceLocation.parse("botania:crystal_bow"), 1.15,
             ResourceLocation.parse("iceandfire:dragonbone_bow"), 1.5,
             ResourceLocation.parse("cataclysm:cursed_bow"), 1.3);
 

@@ -27,7 +27,7 @@ public class ComamigosBalance {
         container.registerConfig(ModConfig.Type.COMMON, BalanceConfig.SPEC);
         ModItems.register(modBus);
         dev.porting.balance.statue.BossStatue.register(modBus);   // estátuas-troféu dos chefes
-        dev.porting.balance.tier.AncientSaplings.register(modBus);   // mudas das bétulas gigantes do Bosque Exuberante
+        dev.porting.balance.tier.AncientSaplings.register(modBus);   // mudas das árvores gigantes do Bosque Exuberante (bétulas e carvalho)
         if (ModList.get().isLoaded("ftbquests") && ModList.get().isLoaded("ftbteams"))
             dev.porting.balance.tier.QuestKeep.register();   // quem sai da companhia leva o livro de missões
         dev.porting.balance.tier.TierSync.register(modBus);
@@ -138,6 +138,7 @@ public class ComamigosBalance {
             dev.porting.balance.client.ElfLeavesClient.register(NeoForge.EVENT_BUS);   // Elfo no Ápice: folhas caem do corpo
             dev.porting.balance.client.ElfCloakClient.register(modBus, NeoForge.EVENT_BUS);   // Elfo Ascendido e no Ápice: manto da lua, que se move como capa
             dev.porting.balance.client.MagmaOilsClient.register(NeoForge.EVENT_BUS);   // Demônio: Óleos de Magma
+            dev.porting.balance.client.Arrow3D.register(modBus);   // flechas em 3D (comuns, de outros mods e as das Sombras Gêmeas)
             if (ModList.get().isLoaded("appleskin")) dev.porting.balance.client.FiendAppleSkin.register(NeoForge.EVENT_BUS);   // Demônio: valores reais no AppleSkin
         }
         // Optional integrations: these classes reference the other mod's API, so only touch them when it is present.

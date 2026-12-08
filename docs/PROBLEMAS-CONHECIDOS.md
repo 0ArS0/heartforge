@@ -87,6 +87,10 @@ acrescente-o aqui no mesmo pull request que o corrige.
 - **Ordem dos pacotes de textura.** O pacote "Heartforge - Ajustes" tem de ficar acima dos pacotes que ele corrige.
 - **Mostre antes de instalar.** Item 3D novo: gere as imagens e mostre ao grupo antes de pôr no pack. O estilo é
   escultura em voxel pintada como pixel art; malha lisa e caixa simples já foram recusadas.
+- **Flechas são desenhadas pelo nosso mod (`client/Arrow3D`).** Toda flecha com o desenho padrão de flecha vira 3D
+  a partir da própria textura. O pacote "trabens-3d-arrows" (EMF) fazia isso antes e deixava flechas invisíveis em
+  alguns clientes (as das Sombras Gêmeas em todos); agora ele não alcança essas flechas. Se uma flecha nova sumir ou
+  sair estranha, confira se o renderizador dela tem desenho próprio: esses são deixados como o mod os fez.
 
 ## Publicação
 
@@ -110,3 +114,8 @@ acrescente-o aqui no mesmo pull request que o corrige.
   cliente leve sem o mod de raças.
 - **O cliente leve não substitui o pack inteiro.** Ele prova a lógica do nosso mod; conflito com outros mods, shader
   e pacotes de textura só aparecem no pack completo.
+- **Servidor de teste no Linux: 7 erros do Quark.** Montado no Linux, o servidor de teste registra
+  `Entity quark:<crab|forgotten|foxhound|shiba|stoneling|toretoise|wraith> has no attributes`, com qualquer jar
+  (o publicado também). Não aparece no Windows, nos clientes nem no servidor real (log de 07/12/2026). Esses 7
+  entram na linha de base do teste no Linux. Ali também não há PowerShell: o teste foi rodado por uma cópia em
+  Python das mesmas checagens do `testar-heartforge.ps1`.

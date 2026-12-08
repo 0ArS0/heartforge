@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": { "layer0": "comamigos_balance:block/ancient_oak_sapling" }
+}

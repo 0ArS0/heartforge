@@ -59,8 +59,8 @@ Cada lugar é um grupo de baús do mesmo tipo de estrutura, de qualquer mod (a p
 
 | Arco | Elemento | Poder | DPS | Como conseguir |
 |---|---|---|---|---|
-| Arco de Netúnio | Água | Flechas rápidas debaixo d'água. | 9,0 | receita: receita do Aquaculture (sem mudança) |
-| Arco de Cristal | Luz | Gasta mana em vez de flechas. | 8,5 | receita: receita do Botania (sem mudança) |
+| Arco de Netúnio | Água | Flechas rápidas debaixo d'água. | 9,5 | receita: receita do Aquaculture (sem mudança) |
+| Arco de Cristal | Luz | Gasta mana em vez de flechas. | 9,8 | receita: receita do Botania (sem mudança) |
 | Winterfang | Gelo | Três estilhaços de gelo que perseguem o alvo e congelam. | 9,5 | porão do iglu (comum e Terralith): 15% por baú<br>toca da aranha de gelo (Iron's) e baú congelado (Aquamirae): 9% por baú |
 | Bubbleveil | Água | Coluna de bolhas que prende e ergue os inimigos. | 9,5 | Guardião Ancestral: 25% por abate<br>ruínas de prismarinho (Hopo) e templo do oceano (Moog's): 10% por baú<br>tesouro enterrado: 10% por baú |
 | Víbora Verdejante | Veneno | Nuvem de veneno no impacto. | 10,0 | cabana do mangue (Iron's): 12% por baú<br>caverna da hidra (Ice and Fire): 15% por baú<br>Hidra: 35% por abate |

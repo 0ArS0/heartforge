@@ -24,6 +24,7 @@
     "HumanoidModelCorkMixin",
     "HunterMarkGlowMixin",
     "HunterMarkColorMixin",
-    "ElfCloakCapeMixin"
+    "ElfCloakCapeMixin",
+    "EntityRenderDispatcherArrowMixin"
   ]
 }

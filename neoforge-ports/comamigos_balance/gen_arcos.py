@@ -85,9 +85,9 @@ BOWS = [
       'aliados por perto.', k=2.5, cfg='verdant_vigor', suporte=True, nome='Vigor Verdejante',
       receita='diamante + 2 vinhas + maçã dourada + arco'),
     # ---- era III ----
-    I('aquaculture:neptunium_bow', 3, 'Água', 9, (6.8, 6.0), 'Flechas rápidas debaixo d\'água.', java=1.32,
+    I('aquaculture:neptunium_bow', 3, 'Água', 9.5, (6.8, 6.0), 'Flechas rápidas debaixo d\'água.', java=1.4,
       nome='Arco de Netúnio', receita='receita do Aquaculture (sem mudança)'),
-    I('botania:crystal_bow', 3, 'Luz', 8.5, (8.5, 6.0), 'Gasta mana em vez de flechas.', nome='Arco de Cristal',
+    I('botania:crystal_bow', 3, 'Luz', 9.75, (8.5, 6.0), 'Gasta mana em vez de flechas.', java=1.15, nome='Arco de Cristal',
       receita='receita do Botania (sem mudança)'),
     I(f'{SB}:ice_bow/ice_bow', 3, 'Gelo', 9.5, (1.8, 1.7), 'Três estilhaços de gelo que perseguem o alvo e congelam.',
       k=5.3, cfg='iceBow', nome='Winterfang'),
