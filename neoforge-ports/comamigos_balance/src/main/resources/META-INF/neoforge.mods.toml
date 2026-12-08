@@ -63,3 +63,6 @@ config = "comamigos_balance.snappy.mixins.json"
 
 [[mixins]]
 config = "comamigos_balance.waveycapes.mixins.json"
+
+[[mixins]]
+config = "comamigos_balance.corpse.mixins.json"
