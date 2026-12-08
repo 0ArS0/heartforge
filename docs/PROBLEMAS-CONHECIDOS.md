@@ -97,6 +97,10 @@ acrescente-o aqui no mesmo pull request que o corrige.
 - **O pack é gerado a partir da instância de quem publica.** Tudo o que estiver na sua pasta da instância vai para
   todo mundo: mod de teste esquecido, config mexida, pacote de textura a mais. Antes de publicar, abra o jogo uma vez
   (para sincronizar), aplique só a mudança, e leia o resumo do que mudou.
+- **Quem abre o jogo logo depois da publicação pode ver "Failed file downloads".** O GitHub guarda cópias dos
+  arquivos por até 5 minutos: o jogo recebe o índice novo e o jar antigo, o hash não bate e o jar é recusado. Não é
+  erro do pack. Quem viu o aviso fecha e abre de novo depois de alguns minutos. Ao avisar o grupo, peça para esperar
+  5 minutos antes de abrir.
 - **Arquivos pessoais não são sobrescritos.** Opções de vídeo, controles e afins são instalados uma vez e nunca mais.
   Mudar isso para todos exige outro caminho (o mod aplica na primeira abertura).
 - **Limite de 100 MB por arquivo no GitHub.** Mod grande que não está no Modrinth vai por link em
