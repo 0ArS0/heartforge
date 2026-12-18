@@ -13,7 +13,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /**
  * Dragon wings open with two quick taps of jump, the second one in the air (the wings mod itself only opens them
- * with its own key). Only for wings that glide (tier.WingLoad#glideOnly); landing folds them as usual.
+ * with its own key). Only for dragon wings (tier.WingLoad#glideOnly, #dragonFlight); landing folds them as usual.
  */
 public final class GlideJump {
     private GlideJump() {}
@@ -35,7 +35,7 @@ public final class GlideJump {
             boolean second = tick - lastTap <= WINDOW;
             lastTap = second ? -100 : tick;
             if (!second || p.onGround() || p.isInWater() || p.isInLava() || p.isPassenger() || p.onClimbable()
-                    || p.getAbilities().flying || p.isFallFlying() || !WingLoad.glideOnly(p)) return;
+                    || p.getAbilities().flying || p.isFallFlying() || !(WingLoad.glideOnly(p) || WingLoad.dragonFlight(p))) return;
             FlightCapability cap = ModRegistry.FLIGHT_CAPABILITY.get(p);
             if (cap == null || cap.isFlying() || !cap.canFly()) return;
             cap.setIsFlying(true, PlayerSet.ofNone());

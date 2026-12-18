@@ -22,7 +22,8 @@ public abstract class FlightCapabilityMixin {
                 hf$holder.setAccessible(true);
             }
             if (hf$holder.invoke(this) instanceof Player p && (!WingRules.flightAwake(p) || dev.porting.balance.tier.WingLoad.grounded(p)
-                    || (dev.porting.balance.tier.WingLoad.glideOnly(p) && (p.onGround() || p.isInWater()))))
+                    || ((dev.porting.balance.tier.WingLoad.glideOnly(p) || dev.porting.balance.tier.WingLoad.dragonFlight(p))
+                        && (p.onGround() || p.isInWater()))))
                 cir.setReturnValue(false);
         } catch (ReflectiveOperationException ignored) {
         }
@@ -32,11 +33,13 @@ public abstract class FlightCapabilityMixin {
      * Gliding is free: Fantastic Wings charges hunger for every block flown. Only climbing (moving up) is paid now;
      * holding height or descending costs nothing, and the slow wing-braked descent is free too. Wings that only glide
      * (dragon) never beat, so rising with them (a spell, an updraft, speed traded for height) costs nothing either.
+     * A Dracônico at Ápice pays a quarter for climbing: big wings, a grown dragon.
      */
     @org.spongepowered.asm.mixin.injection.Redirect(method = "onFlown", require = 0, at = @At(value = "INVOKE",
             target = "Lfuzs/fantasticwings/flight/apparatus/FlightApparatus;onFlying(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/phys/Vec3;)V"))
     private void hf$glideFree(fuzs.fantasticwings.flight.apparatus.FlightApparatus app, Player p, net.minecraft.world.phys.Vec3 move) {
-        if (move.y > 0.02 && !dev.porting.balance.tier.WingLoad.glideOnly(p)) app.onFlying(p, new net.minecraft.world.phys.Vec3(0, move.y, 0));   // pay only for the height gained
+        if (move.y > 0.02 && !dev.porting.balance.tier.WingLoad.glideOnly(p))   // pay only for the height gained
+            app.onFlying(p, new net.minecraft.world.phys.Vec3(0, move.y * (dev.porting.balance.tier.WingLoad.dragonFlight(p) ? 0.25 : 1.0), 0));
     }
 
     @org.spongepowered.asm.mixin.injection.Redirect(method = "onFlown", require = 0, at = @At(value = "INVOKE",

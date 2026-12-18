@@ -29,6 +29,8 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  * slows and tires (scaled); above LIMIT the wings cannot lift at all.
  * FREE = 8 + 4s, LIMIT = 18 + 4s: a fresh winged at Tier V flies in leather, struggles in chain/iron, is grounded in
  * diamond; a fully evolved one at Tier VIII flies freely even in netherite.
+ * A Dracônico at Ápice (Ancestral) has dragon wings that really beat (#dragonFlight) and +2 strength (cap 6): at
+ * Tier V that is s = 5, FREE 28 / LIMIT 38, so diamond (28) flies freely and netherite (32) flies heavy (40%).
  */
 public final class WingLoad {
     private WingLoad() {}
@@ -38,6 +40,10 @@ public final class WingLoad {
     static volatile boolean clientAwake;
     /** Client: this player's wings only glide, like an elytra (Dracônico). */
     static volatile boolean clientGlideOnly;
+    /** Client: this player's dragon wings beat for real (Dracônico at Ápice). */
+    static volatile boolean clientDragonFlight;
+    static final int DRAGON_FLIGHT_STAGE = 3;   // Ápice / Ancestral
+    static final int DRAGON_STRENGTH_BONUS = 2;
     static final String DRACONIC = "neoorigins:draconic";
     static final int RACE_AWAKEN = 2;   // Ascendido
     private static final Map<UUID, Integer> SENT = new HashMap<>();
@@ -56,9 +62,11 @@ public final class WingLoad {
     public static void registerPayload(IEventBus modBus) {
         modBus.addListener(RegisterPayloadHandlersEvent.class, e -> e.registrar("1").optional().playToClient(Sync.TYPE, Sync.CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> {
-                    clientStrength = p.strength() % 100;          // payload = strength + 100 if awake + 1000 if glide-only
+                    // payload = strength + 100 if awake + 1000 if glide-only + 10000 if dragon flight
+                    clientStrength = p.strength() % 100;
                     clientAwake = p.strength() % 1000 >= 100;
-                    clientGlideOnly = p.strength() >= 1000;
+                    clientGlideOnly = p.strength() % 10000 >= 1000;
+                    clientDragonFlight = p.strength() >= 10000;
                 })));
     }
 
@@ -74,7 +82,8 @@ public final class WingLoad {
     static int strength(Player p) {
         if (!(p instanceof ServerPlayer sp)) return clientStrength;
         int group = Math.max(0, Math.min(3, Tiers.current(sp.server) - WingRules.FLIGHT_TIER));
-        return group + raceTier(sp);
+        int s = group + raceTier(sp);
+        return dragonFlight(sp) ? Math.min(6, s + DRAGON_STRENGTH_BONUS) : s;
     }
 
     /** The player's own race evolution (0 base, 1 Evolved, 2 Ascended, 3 Apex). */
@@ -93,10 +102,22 @@ public final class WingLoad {
         return Tiers.current(sp.server) >= WingRules.FLIGHT_TIER || raceTier(sp) >= RACE_AWAKEN;
     }
 
-    /** Dragon wings carry like an elytra: they glide and dive, they never flap upwards, and they open only in the air. */
+    /**
+     * Young dragon wings carry like an elytra: they glide and dive, they never flap upwards, and they open only in the
+     * air. At Ápice they beat for real instead (#dragonFlight).
+     */
     public static boolean glideOnly(Player p) {
-        if (p instanceof ServerPlayer sp) return DRACONIC.equals(OriginsCompat.race(sp));
+        if (p instanceof ServerPlayer sp) return DRACONIC.equals(OriginsCompat.race(sp)) && raceTier(sp) < DRAGON_FLIGHT_STAGE;
         return p.level().isClientSide && p.isLocalPlayer() && clientGlideOnly;
+    }
+
+    /**
+     * Dracônico at Ápice: real flapping flight, with the elytra glide whenever he stops beating. The wings still never
+     * open on the ground: he takes off with the Impulso Alar (WingDash), a downward beat that opens them.
+     */
+    public static boolean dragonFlight(Player p) {
+        if (p instanceof ServerPlayer sp) return DRACONIC.equals(OriginsCompat.race(sp)) && raceTier(sp) >= DRAGON_FLIGHT_STAGE;
+        return p.level().isClientSide && p.isLocalPlayer() && clientDragonFlight;
     }
 
     /** 0 = no burden, 1 = wings can't lift; in between, how badly the armour drags. */
@@ -130,7 +151,7 @@ public final class WingLoad {
         bus.addListener(ServerTickEvent.Post.class, e -> {
             if (e.getServer().getTickCount() % 20 != 11) return;
             for (ServerPlayer sp : e.getServer().getPlayerList().getPlayers()) {
-                int s = strength(sp) + (awake(sp) ? 100 : 0) + (glideOnly(sp) ? 1000 : 0);
+                int s = strength(sp) + (awake(sp) ? 100 : 0) + (glideOnly(sp) ? 1000 : 0) + (dragonFlight(sp) ? 10000 : 0);
                 Integer old = SENT.put(sp.getUUID(), s);
                 if ((old == null || old != s) && sp.connection.hasChannel(Sync.TYPE)) PacketDistributor.sendToPlayer(sp, new Sync(s));
                 if (!WingRules.WINGS.containsKey(OriginsCompat.race(sp)) || !WingRules.flightAwake(sp)) continue;
