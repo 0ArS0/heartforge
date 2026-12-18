@@ -1,10 +1,45 @@
 {
-  "favorites": [
-    {
-      "stack": "item:biomeblends:biome_blend{\"biomeblends:blend_type\":\"biomeswevegone:crimson_tundra\"}"
-    }
-  ],
+  "favorites": [],
   "lookup_history": [
+    "item:dwarfs_tyranny:mythril_sword",
+    "item:vampirism:armor_of_swiftness_chest_ultimate",
+    "item:too_many_bows:blunted_edge{\"minecraft:custom_data\":{dd.rsf:3}}",
+    "item:simplyswords:whisperwind{\"minecraft:attribute_modifiers\":{modifiers:[{amount:3.5d,id:\"minecraft:base_attack_damage\",operation:\"add_value\",slot:\"mainhand\",type:\"minecraft:generic.attack_damage\"},{amount:-2.5d,id:\"minecraft:base_attack_speed\",operation:\"add_value\",slot:\"mainhand\",type:\"minecraft:generic.attack_speed\"}]},\"simplyswords:awakening\":0,\"simplyswords:gem_power\":{has_nether_power:1b,has_runic_power:1b,nether_power:\"simplyswords:empty_power\",runic_power:\"simplyswords:empty_power\"},\"simplyswords:weapon_implicit\":{implicit_id:\"simplyswords:katana_double_damage\",value:15,weapon_type:\"simplyswords:katana\"}}",
+    "item:occultism:soul_shattered{\"minecraft:entity_data\":{AbsorptionAmount:0.0f,Air:300s,ArmorDropChances:[0.085f,0.085f,0.085f,0.085f],ArmorItems:[{},{},{},{}],Brain:{memories:{}},CanBreakDoors:0b,CanPickUpLoot:0b,CitadelData:{},DeathTime:0s,DrownedConversionTime:-1,FallDistance:0.0f,FallFlying:0b,Fire:-1s,HandDropChances:[0.085f,0.085f],HandItems:[{},{}],Health:20.0f,HurtByTimestamp:445,HurtTime:10s,InWaterTime:-1,Invulnerable:0b,IsBaby:0b,LeftHanded:0b,Motion:[0.07207031024270218d,0.14735096368796885d,0.18439775326916838d],NeoForgeData:{},OnGround:1b,PersistenceRequired:0b,PortalCooldown:0,Pos:[561.761325083054d,-1.0d,1420.6714330775517d],Rotation:[97.31207f,27.270292f],Tags:[\"collective.fromspawner\",\"stellarity.aware\"],UUID:[I;-1451914508,2063354780,-1810784357,-812921110],attributes:[{base:0.5d,id:\"irons_spellbooks:holy_magic_resist\"},{base:2.0d,id:\"minecraft:generic.armor\"},{base:0.23000000417232513d,id:\"minecraft:generic.movement_speed\"},{base:0.0d,id:\"minecraft:generic.oxygen_bonus\"},{base:35.0d,id:\"minecraft:generic.follow_range\",modifiers:[{amount:-0.03542941223330962d,id:\"minecraft:random_spawn_bonus\",operation:\"add_multiplied_base\"}]},{base:0.0d,id:\"minecraft:generic.knockback_resistance\",modifiers:[{amount:0.031719473398682925d,id:\"minecraft:random_spawn_bonus\",operation:\"add_value\"}]},{base:0.09263331693705107d,id:\"minecraft:zombie.spawn_reinforcements\"},{base:1.5d,id:\"irons_spellbooks:blood_magic_resist\"}],dd_evaluated_in:\"minecraft:overworld\",dd_scaled:0,id:\"minecraft:zombie\",\"neoforge:attachments\":{\"apothic_attributes:aux_dmg_tracker\":{},\"botania:loonium_drop\":{},\"curios:inventory\":{Curios:[{Identifier:\"head\",StacksHandler:{ActiveStates:{ActiveStates:[{ActiveState:1b,Slot:0}],Size:1},Cosmetics:{Items:[],Size:1},DropRule:\"DEFAULT\",HasCosmetic:1b,RenderToggle:1b,Renders:{Renders:[{Render:1b,Slot:0}],Size:1},SavedBaseSize:1,Stacks:{Items:[],Size:1},Visible:1b}},{Identifier:\"necklace\",StacksHandler:{ActiveStates:{ActiveStates:[{ActiveState:1b,Slot:0}],Size:1},Cosmetics:{Items:[],Size:1},DropRule:\"DEFAULT\",HasCosmetic:1b,RenderToggle:1b,Renders:{Renders:[{Render:1b,Slot:0}],Size:1},SavedBaseSize:1,Stacks:{Items:[],Size:1},Visible:1b}},{Identifier:\"hands\",StacksHandler:{ActiveStates:{ActiveStates:[{ActiveState:1b,Slot:0},{ActiveState:1b,Slot:1}],Size:2},Cosmetics:{Items:[],Size:2},DropRule:\"DEFAULT\",HasCosmetic:1b,RenderToggle:1b,Renders:{Renders:[{Render:1b,Slot:0},{Render:1b,Slot:1}],Size:2},SavedBaseSize:2,Stacks:{Items:[],Size:2},Visible:1b}},{Identifier:\"belt\",StacksHandler:{ActiveStates:{ActiveStates:[{ActiveState:1b,Slot:0}],Size:1},Cosmetics:{Items:[],Size:1},DropRule:\"DEFAULT\",HasCosmetic:1b,RenderToggle:1b,Renders:{Renders:[{Render:1b,Slot:0}],Size:1},SavedBaseSize:1,Stacks:{Items:[],Size:1},Visible:1b}},{Identifier:\"feet\",StacksHandler:{ActiveStates:{ActiveStates:[{ActiveState:1b,Slot:0}],Size:1},Cosmetics:{Items:[],Size:1},DropRule:\"DEFAULT\",HasCosmetic:1b,RenderToggle:1b,Renders:{Renders:[{Render:1b,Slot:0}],Size:1},SavedBaseSize:1,Stacks:{Items:[],Size:1},Visible:1b}}]},\"iceandfire:chain_data\":{chainedTo:[]},\"iceandfire:misc_data\":{loveTicks:0,lungeTicks:0,targetedByScepters:[]},\"mowziesmobs:ability_data\":{},\"mowziesmobs:frozen_data\":{freezeDecayDelay:0,freezeProgress:0.0f,frozen:0b,frozenPitch:0.0f,frozenRenderYawOffset:0.0f,frozenSwingProgress:0.0f,frozenWalkAnimPosition:0.0f,frozenWalkAnimSpeed:0.0f,frozenYaw:0.0f,frozenYawHead:0.0f,prevFrozen:0b,prevHasAI:1b},\"mowziesmobs:living_data\":{},\"neoorigins:minion_owner\":{},\"neoorigins:mob_origin_data\":{},\"vampiricageing:ageing_manager\":{},\"vampirism:extended_creature\":{bloodLevel:-1,max_blood:-1,poisonousBlood:0b},\"witherreincarnated:possessed\":{PossessedFor:0,PossessionCooldown:0,PossessionTime:0}},\"neoforge:spawn_type\":\"SPAWNER\"}}",
+    {
+      "type": "item",
+      "id": "born_in_chaos_v1:corpse_maggot",
+      "amount": 44
+    },
+    "item:born_in_chaos_v1:rotten_soil",
+    "item:too_many_bows:twin_shadows",
+    "item:too_many_bows:spectral_whisper",
+    "item:botania:livingwood_bow",
+    "item:too_many_bows:ethereal_hunter",
+    "item:too_many_bows:verdant_vigor",
+    "item:too_many_bows:wind_bow",
+    "item:too_many_bows:worldeater",
+    "item:minecraft:quartz",
+    "item:too_many_bows:power_crystal",
+    "item:too_many_bows:ancient_sage_bow",
+    "item:too_many_bows:arcane_bow",
+    "item:too_many_bows:dormant_celestial_bow",
+    "item:too_many_bows:godsplitter",
+    "item:too_many_bows:scatter_bow",
+    "item:too_many_bows:crimson_nexus",
+    "item:too_many_bows:ironclad_bow",
+    "item:too_many_bows:aethers_call",
+    "item:too_many_bows:eventide",
+    {
+      "type": "item",
+      "id": "minecraft:cauldron",
+      "remainder": "item:minecraft:cauldron"
+    },
+    "item:irons_spellbooks:wizard_hat",
+    "item:irons_spellbooks:wizard_chestplate{\"irons_spellbooks:spell_container\":{data:[],maxSpells:1,mustEquip:1b,spellWheel:1b}}",
+    "item:irons_spellbooks:wizard_helmet",
+    "item:simplybows:vine_bow/vine_bow",
+    "item:waystones:warp_stone{\"minecraft:damage\":83}",
     "item:quark:diamond_heart",
     "item:quark:pickarang",
     "item:simplyswords:diamond_longsword",
@@ -103,7 +138,6 @@
     },
     "item:irons_spellbooks:cinder_essence",
     "item:irons_spellbooks:alchemist_cauldron",
-    "item:minecraft:cauldron",
     "item:minecraft:iron_ingot",
     "item:minecraft:crafting_table",
     "#item:occultism:miners/ores",
@@ -123,7 +157,6 @@
     "item:minecraft:shroomlight",
     "item:minecraft:comparator",
     "item:toms_storage:inventory_connector",
-    "item:minecraft:quartz",
     "item:biomeswevegone:yellow_birch_leaves",
     "item:toms_storage:inventory_interface",
     "item:minecraft:ender_pearl",
@@ -742,7 +775,6 @@
     "item:botania:blue_mystical_flower",
     "item:botania:alchemy_catalyst",
     "item:born_in_chaos_v1:phantom_powder",
-    "item:occultism:soul_shattered{\"minecraft:entity_data\":{AbsorptionAmount:0.0f,Air:300s,ArmorDropChances:[0.085f,0.085f,0.085f,0.085f],ArmorItems:[{},{},{},{}],Brain:{memories:{}},CanPickUpLoot:0b,CitadelData:{},DeathTime:0s,ExplosionRadius:3b,FallDistance:0.0f,FallFlying:0b,Fire:-1s,Fuse:30s,HandDropChances:[0.085f,0.085f],HandItems:[{},{}],Health:20.0f,HurtByTimestamp:1477,HurtTime:10s,Invulnerable:0b,LeftHanded:0b,Motion:[0.013341665918109966d,0.24880001664161683d,0.30337946317871134d],NeoForgeData:{},OnGround:1b,PersistenceRequired:0b,PortalCooldown:0,Pos:[853.5639735728472d,76.0d,1593.084769437881d],Rotation:[142.3549f,0.0f],UUID:[I;-696587813,1472024517,-1126488184,1652269797],attributes:[{base:0.0d,id:\"minecraft:generic.armor\"},{base:16.0d,id:\"minecraft:generic.follow_range\",modifiers:[{amount:-0.04938504061570969d,id:\"minecraft:random_spawn_bonus\",operation:\"add_multiplied_base\"}]},{base:0.0d,id:\"minecraft:generic.knockback_resistance\"},{base:0.25d,id:\"minecraft:generic.movement_speed\"},{base:0.0d,id:\"minecraft:generic.oxygen_bonus\"}],dd_evaluated_in:\"minecraft:overworld\",dd_scaled:0,id:\"minecraft:creeper\",ignited:0b,\"neoforge:attachments\":{\"apothic_attributes:aux_dmg_tracker\":{},\"botania:loonium_drop\":{},\"botania:tigerseye_pacified\":{},\"iceandfire:chain_data\":{chainedTo:[]},\"iceandfire:misc_data\":{loveTicks:0,lungeTicks:0,targetedByScepters:[]},\"mowziesmobs:ability_data\":{},\"mowziesmobs:frozen_data\":{freezeDecayDelay:0,freezeProgress:0.0f,frozen:0b,frozenPitch:0.0f,frozenRenderYawOffset:0.0f,frozenSwingProgress:0.0f,frozenWalkAnimPosition:0.0f,frozenWalkAnimSpeed:0.0f,frozenYaw:0.0f,frozenYawHead:0.0f,prevFrozen:0b,prevHasAI:1b},\"mowziesmobs:living_data\":{},\"neoorigins:minion_owner\":{},\"neoorigins:mob_origin_data\":{},\"vampiricageing:ageing_manager\":{},\"vampirism:extended_creature\":{bloodLevel:-1,max_blood:-1,poisonousBlood:0b},\"witherreincarnated:possessed\":{PossessedFor:0,PossessionCooldown:0,PossessionTime:0}},\"neoforge:spawn_type\":\"NATURAL\"}}",
     "item:simplyswords:iron_spear{\"minecraft:damage\":4,\"minecraft:enchantments\":{levels:{\"minecraft:loyalty\":3,\"minecraft:smite\":4}},\"simplyswords:weapon_implicit\":{implicit_id:\"simplyswords:spear_armor_pierce\",value:15,weapon_type:\"simplyswords:spear\"}}",
     "item:minecraft:crossbow",
     "item:vampirism:basic_crossbow",
@@ -790,7 +822,6 @@
       "amount": 8
     },
     "item:comamigos_balance:ashlord_heart",
-    "item:waystones:warp_stone",
     "item:simplyswords:iron_twinblade",
     "item:aquamirae:maze_rose",
     {
@@ -1028,7 +1059,6 @@
     "item:minecraft:honeycomb",
     "item:irons_spellbooks:inscription_table",
     "item:biomeswevegone:soul_fruit",
-    "item:born_in_chaos_v1:corpse_maggot",
     "item:minecraft:polished_andesite",
     "item:create:cut_andesite",
     "item:rechiseled:andesite_dotted",
@@ -1140,6 +1170,9 @@
     "item:iceandfire:dragonsteel_fire_sword"
   ],
   "craft_history": [
+    "minecraft:dark_oak_trapdoor",
+    "quark:building/crafting/chests/dark_oak_chest",
+    "too_many_bows:twin_shadows",
     "quark:tools/crafting/pickarang_heart",
     "simplyswords:diamond_longsword",
     "supplementaries:lock_block",
@@ -1283,7 +1316,6 @@
     "minecraft:book",
     "minecraft:compass",
     "quark:building/crafting/bookshelves/lectern_with_variant_bookshelves",
-    "minecraft:dark_oak_trapdoor",
     "quark:building/crafting/chests/crimson_chest",
     "minecraft:crimson_planks",
     "waystones:dormant_shard",
@@ -1581,7 +1613,6 @@
     "minecraft:fishing_rod",
     "minecraft:bread",
     "minecraft:wheat",
-    "quark:building/crafting/chests/dark_oak_chest",
     "biomeswevegone:maple_crafting_table",
     "minecraft:arrow",
     "quark:tweaks/crafting/utility/better_stone_tools/sword"

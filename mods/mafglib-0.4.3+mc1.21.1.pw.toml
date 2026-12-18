@@ -1,0 +1,13 @@
+name = "mafglib-0.4.3+mc1.21.1"
+filename = "mafglib-0.4.3+mc1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/SKI34J7B/versions/CgDQ0u0Q/mafglib-0.4.3%2Bmc1.21.1.jar"
+hash-format = "sha1"
+hash = "9f62df832b1d5c9fe1aead873bd65cb8defacac7"
+
+[update]
+[update.modrinth]
+mod-id = "SKI34J7B"
+version = "CgDQ0u0Q"

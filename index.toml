@@ -542,7 +542,7 @@ hash = "0724139777a7a499a111d11ae1cc0cdd2928da7324083e49cea8ee11ca62fb3c"
 
 [[files]]
 file = "config/asyncparticles/asyncparticles-mixin.properties"
-hash = "c3149dd1d6aa2f8688df053a99017e3e26910b462ab68479f9393db0c44e6acd"
+hash = "07c46cf1823dc4faed45358d390811a64a954975e375359459b6e071125aae7b"
 
 [[files]]
 file = "config/asyncparticles/asyncparticles.json"
@@ -1081,6 +1081,26 @@ file = "config/attributefix/spell_power/soul.json"
 hash = "43aa2701d17e26c045533a5b0500fa8c0639d4e62adcccd389ba3426378a80c0"
 
 [[files]]
+file = "config/attributefix/too_many_bows/bow_crit_chance.json"
+hash = "17ef1233e3020b53a3835793bc771c00114af5b167f57cb03506098dbc49e535"
+
+[[files]]
+file = "config/attributefix/too_many_bows/bow_damage.json"
+hash = "93b4adf5c49377098f3767e46dea7ab8228ad0edd2d0f59904ff9e12a429e8c0"
+
+[[files]]
+file = "config/attributefix/too_many_bows/bow_draw_speed.json"
+hash = "f3647ddb316099c000f0121d810f08dda67fe7ff4e0b2041d935a360e942ebb9"
+
+[[files]]
+file = "config/attributefix/too_many_bows/gravewire_bow_damage.json"
+hash = "6bce4756f23cedf273e963254625fa594a32208f99de05db1abd1e77ec671372"
+
+[[files]]
+file = "config/attributefix/too_many_bows/necro_bow_damage.json"
+hash = "6bce4756f23cedf273e963254625fa594a32208f99de05db1abd1e77ec671372"
+
+[[files]]
 file = "config/attributefix/vampirism/blood_exhaustion.json"
 hash = "93b4adf5c49377098f3767e46dea7ab8228ad0edd2d0f59904ff9e12a429e8c0"
 
@@ -1174,7 +1194,7 @@ hash = "e25ac8cbb2e98c3753b51b40bc58c67bd1df572547572da08ce729e16f81ed56"
 
 [[files]]
 file = "config/bettervillage_1.properties"
-hash = "24815206530e61156b59041687b17ab803cf35023aa832678682a28e2c6affce"
+hash = "75ebf2ab602bbb4723cd7f118a81c2618c7fb6d5455ee368679cdd8ecf1687b7"
 
 [[files]]
 file = "config/biomeblends-common.toml"
@@ -1274,7 +1294,7 @@ hash = "0b07be339a15a820659401d2eee37b557fc64154d9e489c09c50a97bb4344cfb"
 
 [[files]]
 file = "config/cinematic_respawn.properties"
-hash = "d00f878c0f98a25416624a1cff40b34aa2eb9a41e390ebb3331e6d9bf2e0033e"
+hash = "f3a64c2275d14bdacb3451e9ccbc769dd8071a54055dbc0ca512f5f514344aa6"
 
 [[files]]
 file = "config/cistj.json"
@@ -1662,7 +1682,7 @@ hash = "a4e7d2d6bac537024dda0a613d6edfbb114cb4971e692e010cf5a43cb743e675"
 
 [[files]]
 file = "config/fabric/indigo-renderer.properties"
-hash = "370c8de5143be9dd4c4307650f0dea7e018533f0bfd0c671e82b8071fb2c30f0"
+hash = "a8f51d1449e8c5189e21fb8e69611e222b43b7ec36d587481169f6963cc31404"
 
 [[files]]
 file = "config/fancytoasts/general.json"
@@ -1854,131 +1874,131 @@ hash = "22ad2b79609cd544299b734b6168837b1516ed345467aeeabb5d1b6ab412e79e"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "d6b3d6ba923e14d1a120cdfb00bcc13c6e7459cc122944fd7c7427e34ebc18dd"
+hash = "e34e49a118df772fcc343be733a67a212791ebae10c996a66d1dfd5fe3ece8ae"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/desafios.snbt"
-hash = "a54e37a9c870d6c90d082cca287eb38b9e08ef2bdc04c78ce5ee9e499016b89e"
+hash = "bc5490d9e1fd1ff3008f0216019112e3789ccb5a758d8a910b7b00cf8ede3913"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_aquamirae_missoes.snbt"
-hash = "f10b5c73f33d77fdb5ae5700d2e22149cfb3b4c791a903960bff476086962a25"
+hash = "fd87e9e9dad52b4474d9a31d7c0434140911c9283dea4baf16d1cf4a998fdaf2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_bic_missoes.snbt"
-hash = "e4c5b7c751b39311d7659c3af439b455b08d5f90c333150168040f0f0c84c550"
+hash = "347622d7844964cc13c9f74b040563b7eff79029090441034e8c4b082539547d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_bosses_missoes.snbt"
-hash = "8184a6e595d04f136e134a7c90e2f204c95bed10de25ccd251168da4c1cdf764"
+hash = "0287b93a2f7e2442f780ea132b2ee30495b1475d9a61c0b9c6c8328c8190f835"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_botania_missoes.snbt"
-hash = "82774b77f04f325f0acaf89619fb089289857660ca76991d9de3a0cf5b4580b4"
+hash = "392df2fbebd03a020cc76dfab7958d8ca0be3e89dbfad451477f24fee12e4e87"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_cataclysm_missoes.snbt"
-hash = "e0ec91244cea0ee97555d1b2d4248741cc5dae54fe1f0d110408db1c51e9d58a"
+hash = "76b4a2e13bd715b900fed428991f5c6ed444030e60e4f259a29f9be7d536f6fd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_cozinha_missoes.snbt"
-hash = "2b702efef06d358232c03b9b88765453f1c395a7ebf8d977e99474d231d057e3"
+hash = "fea33852199dcf88e9ac373779cb8d70a159d51deb08628987b9507cbe706ea2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_create_addons_missoes.snbt"
-hash = "04c0677fd04a478be536934370981fc71337d3d340a4b0a1c7d9fa5e6dd388b5"
+hash = "4d149283af767f9ada2af75d83355c025289c64cb4cf84094a887db39033f398"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_create_missoes.snbt"
-hash = "7d3f7ee7217a991ed050e9abb17c0b6098257cbeb9bcb7215ec29dbf41ceae33"
+hash = "5ba08822f31d3daba1036abe3e816e9c42cda9debfe30f89527b5286b28ddd5e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_dwarfs_missoes.snbt"
-hash = "71054834ce8afef01cdf0ca682f35e0465b5b00d7fc08f5630dd0441d9669af7"
+hash = "7a4110d1a6193d29231f85cabdfd3ceb6cc54ae5fab74dd06d184379472d7dd5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_equip_missoes.snbt"
-hash = "6963a3b00896323fb431965c15637579a202b0706cf16c2d92e659db7b692928"
+hash = "191f98c80494f94e95b11a2541785fc732caf382ad4e24fdc07bc64a545cbf14"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_exploracao_missoes.snbt"
-hash = "28417a7afcf57dfb8deaf78d9e47c04a64fd2b4eaacd3bc88ecf0ff5bcbd1d81"
+hash = "8b29755064f1ce1288f784c915a738d87d2339ba78a7cbc863bfa8911a9a1c29"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_iceandfire_missoes.snbt"
-hash = "8f7e5fcdef3e499fe65f8d080eebce1dc3c1feb0c3eac1ad089ae2537652d741"
+hash = "757f6ff0aa4e69b3fdad259618e0fbb9df16fa97d05bcb1836d5ed04acaae3ab"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_irons_missoes.snbt"
-hash = "b85cb09b39037044e7b464940c10b0e30644ea34d8dd721cb685dea2facea2d8"
+hash = "16ffe89a079cad28d0dae6cd90997d7cdee9958deaa9f10143acfac99ffcc2e7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_mowzies_missoes.snbt"
-hash = "0a37efdb4be0ffbb2b879ea027d4a95a4d67034ade83b987d5dabc48c4b1d66a"
+hash = "0ff44b66ed4a9060522480813b814c099d9e01472cbc71cad4d8c2f965d937cd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_myths_missoes.snbt"
-hash = "a89146d969b96d2ea044ea859d557d4c459726bcf71adcd0a1603220cbf15d01"
+hash = "e92d64462fd4f93a613a40a91fb98ea2fa542a1c0ab2826c4d53de65e71aeab9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_occultism_missoes.snbt"
-hash = "f1d80fb06cd0970520548e7be39862b33a3b1d6c9912946cd00993dbd0b442de"
+hash = "d4333d0e09425213c5093cd54ecc09078c8c0802300210d380c9ef71688bc817"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_stellarity_missoes.snbt"
-hash = "400aa7d28c06e863c035c3d8c50eedec743299a5293f806f6e2a9f4cc38ca240"
+hash = "7ac0061647514b23f88213f7f8320c25ca63c08536d2cdbd5852aa27be8694cd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_vampirism_missoes.snbt"
-hash = "0e7f78883d9e803d9163e9d89f454f5abd32354a40798c36b74843669a9fda91"
+hash = "a0064e299b6268201e31ef6ec1acdd86a019564b6c1bc1a5683166ea01c038c0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mod_werewolves_missoes.snbt"
-hash = "824d94df86640ddcf2d44318ed6742a3c8a41e20fc9d1be68c30a0e837fb205a"
+hash = "e25ff32f031e4895c18efe3910988c97c6adc8cd9eaab817dc4331b176c7a3d6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prologo.snbt"
-hash = "24e4261f1d57ec5296cf024028f747a0df079721b009b1741d0fdb58f728b8fc"
+hash = "d3b5d77c3879cff9ac92006641aaf505b65db97e88956368bffd5f6ea93679fd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier1.snbt"
-hash = "000817596cb70cbbbc9f9f4c6e4979743ba4e3bbe8529bda04c94d8b36be3bb0"
+hash = "f7ffbb94614802f3e7a31dabd70ef2759b1cde2a24e70c2b5cef37d4e5c5ecaa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier2.snbt"
-hash = "1d7382ff9aaa389942004d545ec604a74ad2a5936d5ec019daf79e67130bf202"
+hash = "2005f10015a59d423932615c8201554ae73c0001c128ddaf77ddf1acff6fc2ea"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier3.snbt"
-hash = "493683b1775b85f4ea2960722ac151a2f29e05bb3ac1843e682cd943bbc28112"
+hash = "8a2170404ab29b3b7470eae361014d3e33337aa52a237bdd9bb206d6003a2c91"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier4.snbt"
-hash = "fc874a8c56638aa03d19df97b7ead46f97724cece099157700062ac41cc4e2cd"
+hash = "04c5e905d404c84b5f02e17d9bf8acdf6de55babf7071e591f9b4b90d199ad10"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier5.snbt"
-hash = "77db5a0490779213843310b512ee41feba72fc33a8c237a65ec8e1defee4c4a6"
+hash = "18bd1ff3c8d4d716e56c654d8a54cac71f7b2156e958be42b4e8f24d5090b2c1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier6.snbt"
-hash = "6fbed796a8f8ec6089877f1a15b79b28bfe40d548c5d807b0293668cb88157cf"
+hash = "09fc4f033dc062b9a0e91b6d325e5abf491c5c6277c3873f0bd8a1bd0402b165"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier7.snbt"
-hash = "8000250041eb25cb6ca355851b8b224a4e89e028a6a107c773b26ddc283456dd"
+hash = "5cfbc45b3fc22a0f86e90db5c2a5ebac2a540e22c7981fbece59a908c727282b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier8.snbt"
-hash = "a00ac6215e5210f0471e2ef242fe778b16101ce503cfe5eef2db087e11978724"
+hash = "7223c81fe1547500f8957bb2c5a90c3d81168db330a9dfcc23422de67e9dc938"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
-hash = "235afdde7384dde68cdbe66b0e2f97c5bb679ded13e762b6c5a65c11a275acb9"
+hash = "5fdad34287cc8eb5f4f0b8f86aa6e332d3656e7a863a92dbd56f7f1741931262"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "4f27e6d09b0a9980a5ed5dfda5e4c943e1dc12bf3d8ccee95bf1586a3514e195"
+hash = "54c83bebf788576b462e73fa642866d988ad3eaeae0126fa3f96997a86fd0ac3"
 
 [[files]]
 file = "config/ftbquests/quests/lang/pt_br.snbt"
@@ -2010,11 +2030,15 @@ hash = "4f22c15b03f07b5d9774d3f7a6c245be401cf7dc6227e55defec76ccd49b5a89"
 
 [[files]]
 file = "config/handson_delight.properties"
-hash = "a4832cf58b87d7c400f414013b0ec9135129c2dfa0ec1341a9aac8e5c3e005e6"
+hash = "c78bfce5bb377e24627daa7521b58d8f24226493bb2f66683b2f9e492e2c370a"
 
 [[files]]
 file = "config/heartforge/bornal_mao.txt"
 hash = "8901f8d5537d76c71d0b8ee1371c39f789fd345a5da0a0833205ce4ce4e5269b"
+
+[[files]]
+file = "config/heartforge/carregamento.properties"
+hash = "0ae0968161df00e6e83905256b1f8adcf8fbd6ef557a7b53130a71cf71f840bd"
 
 [[files]]
 file = "config/heartforge/teclas.txt"
@@ -2094,7 +2118,7 @@ hash = "4d3264b58c502afaeca3f44e8d2db0843c54b8ba957afd21a2d450fe10dafefb"
 
 [[files]]
 file = "config/iris.properties"
-hash = "da0cefa259d14d8071afd9061e28cfc5fad820d503075e7250565bab9038681e"
+hash = "62361c400aa84f110f82471f8fefe9eae303de36f4a74e48b30a6fce48d18f59"
 preserve = true
 
 [[files]]
@@ -2307,7 +2331,7 @@ hash = "a3570ac89dcdefb90e242ba728e71a90e43fa0201b1de3b81f02619ebf27eda0"
 
 [[files]]
 file = "config/libraryferret_1.properties"
-hash = "742894cfe2c7309015d3b4d9cf1d7109aa8bd830c11615e5d1f437572de6cb26"
+hash = "953954469002f4ee9ec724384c3f7f2bd97537f0b14fec8b08907cdd348fc453"
 
 [[files]]
 file = "config/litematica.json"
@@ -2322,6 +2346,14 @@ file = "config/litematica/litematica_New World_dim_minecraft_overworld.json"
 hash = "adcadb841e38244e0121845e5c11366cb7fca48d1e6518db75eb8369eb9cc582"
 
 [[files]]
+file = "config/litematica/litematica_sp-15.raze.host_25604.json"
+hash = "d5a78ff80d793e442d71268a5908350898a95435405d70c3e51afb863c545b05"
+
+[[files]]
+file = "config/litematica/litematica_sp-15.raze.host_25604_dim_minecraft_overworld.json"
+hash = "f7d00c94575730d2082ae9ca918a0d05f2508fcb8e8c0a1b422f6b6253de1a2b"
+
+[[files]]
 file = "config/litematica/litematica_sp-20.raze.host_25604.json"
 hash = "d5a78ff80d793e442d71268a5908350898a95435405d70c3e51afb863c545b05"
 
@@ -2332,6 +2364,14 @@ hash = "8a165156b5a40ad89bc3af61c10cf60a80364417c57cc27d3dc9e4f7ce779768"
 [[files]]
 file = "config/litematica/litematica_sp-20.raze.host_25604_dim_minecraft_the_nether.json"
 hash = "5f3656a96ef51d0e001e094ce35388fcd50824450bc7f244c232e4a1d2da31c7"
+
+[[files]]
+file = "config/litematica/litematica_world.json"
+hash = "12174fd2e7b7105aa4aa98a486df7baa470fd770ff30a731cf314c4fd571701a"
+
+[[files]]
+file = "config/litematica/litematica_world_dim_minecraft_overworld.json"
+hash = "adcadb841e38244e0121845e5c11366cb7fca48d1e6518db75eb8369eb9cc582"
 
 [[files]]
 file = "config/lithium.properties"
@@ -2423,7 +2463,7 @@ hash = "72ca2bcea2a9946a3a54842f14eff6f7b47d8fc96ef497c1b56406643b153fd7"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
-hash = "64e923cbbe7da05d8d3acb497b4a3637a0fed89dc59a9fd5536f36250c351195"
+hash = "963138d714d2252269b48668a2556b5eac6a526cd4c71ea9848ef9173c80b22b"
 
 [[files]]
 file = "config/modmenu.json"
@@ -2499,7 +2539,7 @@ hash = "8a45aef57f24a743a2da180a1976167beef05bbeb5f840668a11dc20baacaa28"
 
 [[files]]
 file = "config/neoorigins/hud.json"
-hash = "06c4beeaf43ac151783435351a15afe1b2503357173e7b3a8954222cdbec7406"
+hash = "e7dc766d7f5d3b4351729452199395b70247288a2722c658858440cf62390319"
 
 [[files]]
 file = "config/neoorigins/power_overrides.toml"
@@ -2939,7 +2979,7 @@ hash = "9f2e3cc1cd587fd9de6fd4a068e4c247fde401d3fc6fd9a0da36627ddc5611a3"
 
 [[files]]
 file = "config/rsls.properties"
-hash = "3b2399a7367a9eff53c842a03a7b706e5d5804a0913c07091d21a3addc3f19db"
+hash = "bd7139295df1c5901e05697450ca7b0a17c62876cb04ea9b291b1b3e409b97d6"
 
 [[files]]
 file = "config/scalablelux.properties"
@@ -2991,7 +3031,7 @@ hash = "a84bd2337661dd28e87ad17f3fd24e1044b6aaefdb11cbf33d848b4e515a72dd"
 
 [[files]]
 file = "config/shouldersurfing-client.toml"
-hash = "c64213e35e763c173d169415ecd9c8d8b1c653856d922fbf2df82d2049801a4d"
+hash = "cab2f012dcd6f3e234399c3851d8fbebdd2fb545c40a8c4af9603ab7cb354e9a"
 
 [[files]]
 file = "config/simpleblood-client.toml"
@@ -3161,7 +3201,7 @@ hash = "e26b00784bb6239988759ed1a64551b9f301dc33c5a855d91e976ee4bf40ac8a"
 
 [[files]]
 file = "config/sound_physics_remastered/sound_rates.properties"
-hash = "6cdd71c7aa6e394055180fdbea4227c2d18e9dc19798ced9e3bb9d4e02649ca5"
+hash = "e752e531ea69ca219c686cf0d1c07506741e0575e3861023acd727d6e8dbdefb"
 
 [[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
@@ -3767,7 +3807,7 @@ hash = "bf179c73f8a353cce83f54a59696643e4d678b0ccb07d84dfd457e6e8b9190b8"
 
 [[files]]
 file = "emi.json"
-hash = "488f664af091d012a2c45178e5d9f086d137d0251e6cb8d26a48c18428526669"
+hash = "4988d89920f7dd7e5dec8f99265b4ca20a47dd065193a3478ebf9b212430e174"
 
 [[files]]
 file = "mods/AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.pw.toml"
@@ -4522,6 +4562,11 @@ hash = "8a5f6ae962f421fdbe4618746e60deb6d5f36b230e46c3363ef08c661104dde1"
 metafile = true
 
 [[files]]
+file = "mods/forgematica-0.4.3+mc1.21.1.pw.toml"
+hash = "8fdbbaa7b21a3002235e74d111f7b554a5a7f4c780990878ff7f9b6820b81669"
+metafile = true
+
+[[files]]
 file = "mods/forgified-fabric-api-0.116.15+2.3.6+1.21.1.pw.toml"
 hash = "7b5dc781bbcd64435a6ed365c5256c04b590f1589d845ae5250bc154c0b874a5"
 metafile = true
@@ -4584,7 +4629,7 @@ hash = "18d586d964bd4b7bb7e37f9b0bbfae1dff34eca8cd4ae10980d57b5e51adaba2"
 
 [[files]]
 file = "mods/heartforge-neoforge-1.21.1-1.0.0.jar"
-hash = "9ab1f569275388a3dee66cf6acecb1e1a43a8b1dc894e55529f358ef6fc9820f"
+hash = "0bb3d48a3d859cc17fa0d93cbab149f700ab6b0ea9c488934c437485fb69d2c1"
 
 [[files]]
 file = "mods/hoofprint-1.3.0+1.21.pw.toml"
@@ -4705,6 +4750,11 @@ hash = "8675671b0fbb04b69446f0fd8a28c1a7f891cff78390d352dc722965a2fe1cb2"
 [[files]]
 file = "mods/lootr-neoforge-1.21.1-1.11.38.127.pw.toml"
 hash = "1e5baa875af59f38eb7c495cf32f5234fba6d2a9c2a6d6cd01b9551a9714a7a8"
+metafile = true
+
+[[files]]
+file = "mods/mafglib-0.4.3+mc1.21.1.pw.toml"
+hash = "c9e3f8f1729d4ae7eeaecfb0d868db5573bb104003b4d7280e203a268bf7e31d"
 metafile = true
 
 [[files]]
@@ -5112,7 +5162,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "349be1dddcdbe981d9bfbd91600a50b4749d10e2ec09f3c8cdee7a30a84dbc59"
+hash = "668dac0e44990290fdc472d9bdbdbb5568a3e19aa4aac3c9de0140efef916374"
 preserve = true
 
 [[files]]
@@ -5553,4 +5603,4 @@ hash = "da0929b38f5fd99befaaa8cd141cbf60e1fad05b92d916d0eeeee7c79f86c0fd"
 
 [[files]]
 file = "shaderpacks/photon_v1.4.zip.txt"
-hash = "d6c66b130fe249bcbb68b7892f55380dc03d8b167564882241d6aa4b8ea8b2a4"
+hash = "72574d59b9ddf40e68a0424a4da6e36c5dd0db2f09f1a5a7804f600575a61862"
