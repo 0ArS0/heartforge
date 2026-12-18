@@ -1,0 +1,53 @@
+# Dracônico no Ápice: o Impulso Alar no chão decola e abre as asas; recarga de 3 s. Sem Fogo Interior pronto, não empurra ninguém.
+# mods: neoorigins-2 FantasticWings puzzleslib ForgeConfigAPIPort
+view 0
+wait 150
+cmd time set noon
+cmd gamemode survival
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+wait 60
+cmd tp @s 0.5 -60 0.5 0 0
+cmd summon minecraft:pig 0.5 -60 2.5 {Tags:["alvo"]}
+wait 6
+cmd data get entity @e[tag=alvo,limit=1] Pos
+food
+# 1) decolagem do chao, sem Fogo Interior: o porco ao lado NAO deve ser jogado para tras
+cmd heartforge impulso
+wait 6
+cmd data get entity @s Pos
+wait 6
+cmd data get entity @e[tag=alvo,limit=1] Pos
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd data get entity @s Pos
+view 1
+wait 8
+shot decolagem
+# 2) sem tocar em nada: para onde as asas o levam
+cmd data get entity @s Pos
+wait 20
+cmd data get entity @s Pos
+wait 40
+cmd data get entity @s Pos
+food
+# 3) recarga: de volta ao chao, espera passar, usa; 1 s depois nao pode; 3,5 s depois pode
+cmd tp @s 0.5 -60 0.5 0 0
+wait 80
+cmd heartforge impulso
+wait 2
+cmd data get entity @s Motion[1]
+wait 18
+cmd tp @s 0.5 -60 0.5 0 0
+wait 4
+cmd heartforge impulso
+wait 2
+cmd data get entity @s Motion[1]
+wait 50
+cmd tp @s 0.5 -60 0.5 0 0
+wait 4
+cmd heartforge impulso
+wait 2
+cmd data get entity @s Motion[1]
+wait 20
+food
+quit
