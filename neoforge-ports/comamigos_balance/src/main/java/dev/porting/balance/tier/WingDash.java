@@ -26,8 +26,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  * A leap more than a dash (owner, 2026-11-25): on the ground it throws the player well up and a little forwards. In the
  * air: a short lift and a nudge forwards, the fall is broken and slowed for a moment, never real flight. No damage, pushes nobody. 20 Fogo Interior (the ready mixture), 30 s cooldown. Text in draconic_wing_dash.json.
  * At Ápice (Ancestral, owner 2026-12-17) it is the take-off of real flight: a downward beat of the wings, 3 s cooldown,
- * no Fogo Interior, full strength; on the ground it pushes back whatever stands close (no damage) and in either case
- * the wings open and keep beating (DragonTakeoff). Dragon wings never open from the ground any other way.
+ * no Fogo Interior needed, full strength, and the wings open and keep beating (DragonTakeoff). Dragon wings never open
+ * from the ground any other way. On the ground, with PUSH_FIRE of Fogo Interior ready, the beat burns it and throws back
+ * whatever stands close (no damage); without that much fire he just takes off and pushes nobody (owner 2026-12-17:
+ * the push must be paid for).
  */
 public final class WingDash {
     private WingDash() {}
@@ -41,6 +43,9 @@ public final class WingDash {
     static final int[] STAGE_COOLDOWN = {700, 600, 500, 60};
     // Ápice take-off: what stands within PUSH_RADIUS is thrown back, PUSH_STRENGTH at the centre fading to nothing at the edge
     static final double PUSH_RADIUS = 4.0, PUSH_STRENGTH = 1.2, PUSH_LIFT = 0.3;
+    // ...and only when this much Fogo Interior is ready, all of it burnt: 40 of the chamber's 100 (two pushes per full
+    // chamber, ~2.5 s of drawing breath each, ~13 of the glands' 50 fuel)
+    static final float PUSH_FIRE = 40f;
     private static final Map<UUID, Long> READY = new HashMap<>();
 
     public static void register(IEventBus bus) {
@@ -87,7 +92,8 @@ public final class WingDash {
         flat = flat.lengthSqr() < 1.0e-4 ? Vec3.directionFromRotation(0, sp.getYRot()) : flat.normalize();
         Vec3 v = sp.getDeltaMovement();
         boolean ground = sp.onGround();
-        if (ground && flight) push(sp, l);
+        boolean blast = ground && flight && DragonBreath.mix(sp) >= PUSH_FIRE && DragonBreath.spendMix(sp, PUSH_FIRE);
+        if (blast) push(sp, l);
         if (ground) {
             v = new Vec3(flat.x * GROUND_PUSH * power * reach, GROUND_LIFT * power, flat.z * GROUND_PUSH * power * reach);
         } else {
@@ -102,14 +108,14 @@ public final class WingDash {
         sp.hurtMarked = true;
         sp.connection.send(new ClientboundSetEntityMotionPacket(sp));
         l.sendParticles(ParticleTypes.CLOUD, sp.getX(), sp.getY() + 1.2, sp.getZ(), 14, 0.6, 0.3, 0.6, 0.06);
-        if (fire) l.sendParticles(ParticleTypes.FLAME, sp.getX() - flat.x, sp.getY() + 1.2, sp.getZ() - flat.z, 16, 0.5, 0.3, 0.5, 0.03);
+        if (fire || blast) l.sendParticles(ParticleTypes.FLAME, sp.getX() - flat.x, sp.getY() + 1.2, sp.getZ() - flat.z, 16, 0.5, 0.3, 0.5, 0.03);
         l.playSound(null, sp.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, flight ? 1.6f : 1.0f, flight ? 0.9f : 1.3f);
-        if (ground && flight) l.sendParticles(ParticleTypes.EXPLOSION, sp.getX(), sp.getY() + 0.2, sp.getZ(), 1, 0, 0, 0, 0);
-        say(sp, fire ? "Impulso Alar! (" + Math.round(burn) + " de Fogo Interior)" : "Impulso Alar!", ChatFormatting.GOLD);
+        if (blast) l.sendParticles(ParticleTypes.EXPLOSION, sp.getX(), sp.getY() + 0.2, sp.getZ(), 1, 0, 0, 0, 0);
+        say(sp, fire || blast ? "Impulso Alar! (" + Math.round(blast ? PUSH_FIRE : burn) + " de Fogo Interior)" : "Impulso Alar!", ChatFormatting.GOLD);
     }
 
     /**
-     * The downward beat of a grown dragon's take-off throws back whatever stands close: no damage, knockback
+     * The downward beat of a grown dragon's take-off, fed with Fogo Interior, throws back whatever stands close: no damage, knockback
      * resistance counts (bosses barely move), and the same people as his other area powers are spared
      * (allies, his own pets, players when PvP is off).
      */
