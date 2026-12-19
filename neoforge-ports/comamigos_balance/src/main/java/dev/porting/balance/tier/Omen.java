@@ -116,7 +116,7 @@ public final class Omen {
         }
         Scaling sc = scaling();
         float[] z = sc.types.getOrDefault(zone, new float[3]);
-        int players = sp.server.getPlayerList().getPlayerCount();
+        int players = Company.size(sp.server);
         int partyLevel = sc.partyOn ? Math.max(0, Math.min(players, sc.partyCap) - 1) : 0;
         return new Info(tier, zone, level, Math.round(z[0] * level * 100), Math.round(z[1] * level * 100), Math.round(z[2] * level),
                 players, Math.round(sc.partyHp * partyLevel * 100), Math.round(sc.partyDmg * partyLevel * 100));
