@@ -96,7 +96,7 @@ public final class OmenClient {
             lines.add(Component.literal("As criaturas daqui não têm reforço.").withStyle(s -> s.withColor(0xA0A898)));
         }
         if (info.players() > 1 && (info.partyHp() > 0 || info.partyDmg() > 0)) {
-            lines.add(Component.literal(info.players() + " aventureiros na companhia, presentes ou não: as criaturas ganham +" + info.partyHp() + "% de vida e +"
+            lines.add(Component.literal(info.players() + " aventureiros na companhia (os ausentes pesam menos): as criaturas ganham +" + info.partyHp() + "% de vida e +"
                     + info.partyDmg() + "% de dano").withStyle(s -> s.withColor(0xB0B8C8)));
         } else {
             lines.add(Component.literal("Você está só no mundo: as criaturas não se fortalecem pelo grupo.").withStyle(s -> s.withColor(0xA0A898)));
