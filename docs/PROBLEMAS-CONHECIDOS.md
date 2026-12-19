@@ -121,6 +121,13 @@ acrescente-o aqui no mesmo pull request que o corrige.
   esse arquivo; não tire da lista de exclusão.
 - **Tarefa que espera o servidor esvaziar morre com o terminal.** Se você fechar a janela, a espera acaba e o
   servidor fica sem a atualização que o pack já publicou. Deixe a janela aberta até o fim, ou rode desanexado.
+- **"Não consegui contar os jogadores" a cada 3 minutos, sem fim.** O servidor mudou de endereço na hospedagem
+  (em 12/2026 foi de `sp-20` para `sp-15.raze.host`) e a espera consulta o endereço antigo: o painel diz "ligado", a
+  porta recusa, e o reinício nunca acontece. Confira o endereço que o jogo usa para entrar e ponha em
+  `RAZE_GAME_HOST` no `heartforge.env`; depois `.\atualizar-heartforge.ps1 -SoReiniciar`.
+- **O ensaio para no aviso de mods antes de mostrar o resumo.** Se a publicação adiciona ou remove mod, o
+  `HF_ENSAIO=1` termina no aviso e você não vê os outros arquivos que iriam junto (livro de missões regravado pelo
+  jogo, configs). Para ver o resumo inteiro sem publicar: `HF_ENSAIO=1 HF_CONFIRMO_MODS=1 sh publish.sh "ensaio"`.
 
 ## Ambiente de teste
 

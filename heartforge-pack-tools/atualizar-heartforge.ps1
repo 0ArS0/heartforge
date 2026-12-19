@@ -156,7 +156,7 @@ if ($DryRun) { Log "MODO DRY-RUN: nada sera alterado" "WARN" }
 if ($SoReiniciar) {
   $Panel = $Cfg["RAZE_PANEL_URL"]; $Key = $Cfg["RAZE_API_KEY"]; $Srv = $Cfg["RAZE_SERVER_ID"]
   if (-not ($Panel -and $Key -and $Srv)) { Fail "faltam RAZE_PANEL_URL, RAZE_API_KEY ou RAZE_SERVER_ID em heartforge.env" }
-  $GameHost = if ($Cfg["RAZE_GAME_HOST"]) { $Cfg["RAZE_GAME_HOST"] } else { "sp-20.raze.host" }
+  $GameHost = if ($Cfg["RAZE_GAME_HOST"]) { $Cfg["RAZE_GAME_HOST"] } else { "sp-15.raze.host" }
   $GamePort = if ($Cfg["RAZE_GAME_PORT"]) { [int]$Cfg["RAZE_GAME_PORT"] } else { 25604 }
   $H = @{ Authorization = "Bearer $Key"; Accept = "Application/vnd.pterodactyl.v1+json" }
   $Api = "$Panel/api/client/servers/$Srv"
@@ -225,7 +225,7 @@ if (-not $SkipServer) {
   Assert-TestedJar (Join-Path $Libs $JarName) "jar do build"
   $Panel = $Cfg["RAZE_PANEL_URL"]; $Key = $Cfg["RAZE_API_KEY"]; $Srv = $Cfg["RAZE_SERVER_ID"]
   $ModsDir = if ($Cfg["RAZE_MODS_DIR"]) { $Cfg["RAZE_MODS_DIR"] } else { "/mods" }
-  $GameHost = if ($Cfg["RAZE_GAME_HOST"]) { $Cfg["RAZE_GAME_HOST"] } else { "sp-20.raze.host" }
+  $GameHost = if ($Cfg["RAZE_GAME_HOST"]) { $Cfg["RAZE_GAME_HOST"] } else { "sp-15.raze.host" }
   $GamePort = if ($Cfg["RAZE_GAME_PORT"]) { [int]$Cfg["RAZE_GAME_PORT"] } else { 25604 }
   if (-not ($Panel -and $Key -and $Srv)) { Fail "faltam RAZE_PANEL_URL, RAZE_API_KEY ou RAZE_SERVER_ID em heartforge.env" }
   $H = @{ Authorization = "Bearer $Key"; Accept = "Application/vnd.pterodactyl.v1+json" }
