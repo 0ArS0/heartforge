@@ -630,5 +630,17 @@
  "power.comamigos_balance.elfo_fragil.description": [
   "Seu corpo esguio aguenta mal a luta de perto: golpes corpo a corpo te ferem 15% a mais.",
   "Your slender body handles close fighting poorly: melee blows hurt you 15% more."
+ ],
+ "comamigos_balance.boss.too_far": [
+  "De tão longe, o golpe se perde no caminho: %s nem o sente.",
+  "From so far away the blow is lost on the way: %s does not even feel it."
+ ],
+ "comamigos_balance.boss.too_high": [
+  "Do alto, fora do alcance dele, nenhum golpe fere %s.",
+  "From up high, out of its reach, no blow wounds %s."
+ ],
+ "comamigos_balance.boss.feeds": [
+  "%s bebe a vida que acaba de se apagar, e suas feridas se fecham.",
+  "%s drinks the life that has just gone out, and its wounds close."
  ]
 }
