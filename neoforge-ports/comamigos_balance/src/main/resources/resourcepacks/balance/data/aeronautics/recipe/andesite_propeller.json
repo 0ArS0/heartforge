@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aeronautics"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "P": {
+      "item": "create:propeller"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "U": {
+      "item": "cataclysm:cursium_ingot"
+    }
+  },
+  "pattern": [
+    "P",
+    "C",
+    "S",
+    "U"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aeronautics:andesite_propeller"
+  },
+  "show_notification": false
+}
