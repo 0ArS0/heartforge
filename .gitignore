@@ -44,6 +44,7 @@ _backups-*/
 heartforge.env
 /heartforge-pack-tools/logs/
 /heartforge-pack-tools/teste/_cliente/
+/heartforge-pack-tools/teste/_desempenho/
 /heartforge-pack-tools/zips/extras/jars/
 
 # ---- servidor de teste: so os scripts; o servidor em si (1,5 GB, senha do rcon) cada um monta o seu
