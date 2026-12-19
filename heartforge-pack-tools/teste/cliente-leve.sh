@@ -18,6 +18,8 @@ ATL="${HEARTFORGE_ATLAUNCHER:-$(cygpath -u "$APPDATA")/ATLauncher}"
 INST="${HEARTFORGE_INSTANCE:-$ATL/instances/HeartForge1121}"
 JAR="${HEARTFORGE_JAR:-$ROOT/neoforge-ports/comamigos_balance/build/libs/heartforge-neoforge-1.21.1-1.0.0.jar}"
 JAVA="java"; [ -n "$JAVA_HOME" ] && JAVA="$JAVA_HOME/bin/java"
+# no Windows "python3" costuma ser o atalho vazio da loja: usa o primeiro que realmente roda
+PY=python; for p in python3 python; do "$p" -c "" >/dev/null 2>&1 && { PY="$p"; break; }; done
 [ $# -ge 2 ] || { sed -n 2,12p "$0"; exit 1; }
 SCRIPT="$1"; MIN="$2"; shift 2
 [ -f "$JAR" ] || { echo "jar nao encontrado: $JAR (rode o build antes)"; exit 1; }
@@ -30,10 +32,12 @@ find "$G/screenshots" -maxdepth 1 -name '*.png' -delete
 [ -d "$G/saves/hf_photo" ] && mv "$G/saves/hf_photo" "$T/mundo_antigo_$(date +%s)"
 cp "$JAR" "$G/mods/"
 for pat in "$@"; do for f in "$INST/mods/"*; do case "$(basename "$f")" in *"$pat"*) cp "$f" "$G/mods/";; esac; done; done
+# jars que ainda nao estao na instancia (mod em avaliacao): HF_MODS_EXTRA=<pasta>
+[ -n "$HF_MODS_EXTRA" ] && cp "$HF_MODS_EXTRA"/*.jar "$G/mods/"
 echo "mods neste teste:"; ls "$G/mods"
 cp "$SCRIPT" "$T/script.txt"
 : > "$T/jvm_extra.txt"
-HF_XMX="${HF_XMX:-3G}" HF_XMS="${HF_XMS:-1G}" "$(command -v python3 || echo python)" "$HERE/mkcmd.py" "$(cygpath -m "$INST/instance.json")" "$(cygpath -m "$ATL")" \
+HF_XMX="${HF_XMX:-3G}" HF_XMS="${HF_XMS:-1G}" "$PY" "$HERE/mkcmd.py" "$(cygpath -m "$INST/instance.json")" "$(cygpath -m "$ATL")" \
   "$(cygpath -m "$G")" "$(cygpath -m "$T/script.txt")" "$(cygpath -m "$T/jvm_extra.txt")" "$(cygpath -m "$T/args.txt")"
 START=$(date +%s)
 ( cd "$G" && "$JAVA" @"$(cygpath -m "$T/args.txt")" > "$T/saida.txt" 2>&1 & echo $! > "$T/pid" )

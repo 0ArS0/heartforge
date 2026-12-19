@@ -1,0 +1,17 @@
+# Mod das aeronaves em avaliacao: o mundo abre e os blocos dele existem e se desenham.
+# mods: create-1.21.1-6 sodium-neoforge  (e HF_MODS_EXTRA=<pasta com os dois jars>)
+view 0
+wait 150
+cmd time set noon
+cmd gamemode creative
+cmd tp @s 0.5 -60 -4.5 0 10
+cmd setblock 0 -60 0 aeronautics:adjustable_burner
+cmd setblock 1 -60 0 aeronautics:andesite_propeller
+cmd setblock -1 -60 0 aeronautics:blue_envelope
+cmd setblock 2 -60 0 offroad:wheel_mount
+cmd setblock -2 -60 0 simulated:altitude_sensor
+cmd setblock 0 -59 0 create:shaft
+wait 40
+shot blocos
+cmd neoforge tps
+wait 20
