@@ -40,6 +40,8 @@ Um por linha. Linha vazia ou começada por `#` é ignorada. O tempo é em ticks 
 | `shaders on` / `shaders off` | liga ou desliga o shader (só no pack completo) |
 | `fps <nome>` | mede quadros por segundo por 100 ticks e registra |
 | `satchelswap` | troca a barra de atalhos com o alforje |
+| `key <nome>` | aperta uma vez o atalho com esse nome interno (ex.: `key.hoofprint.open`) |
+| `scroll <n>` | gira a roda do mouse no meio da tela aberta (positivo aproxima, negativo afasta) |
 | `quit` | fecha o jogo; todo roteiro termina com este |
 
 ## Dicas que economizam tempo

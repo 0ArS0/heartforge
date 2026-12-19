@@ -1,0 +1,52 @@
+# Mapas: mais passos de afastamento alem do limite (mapa grande: roda do mouse; mapa de canto: tecla de afastar).
+# mods: hoofprint surveyor immersiveminimaps connector forgified-fabric-api
+view 0
+wait 150
+cmd time set noon
+cmd give @s minecraft:map 1
+cmd setblock 0 -60 6 minecraft:gold_block
+cmd fill -20 -61 -20 20 -61 20 minecraft:red_concrete
+cmd fill -8 -61 -8 8 -61 8 minecraft:white_concrete
+wait 200
+shot canto_normal
+key key.immersiveminimaps.zoom_out
+key key.immersiveminimaps.zoom_out
+key key.immersiveminimaps.zoom_out
+key key.immersiveminimaps.zoom_out
+key key.immersiveminimaps.zoom_out
+wait 20
+shot canto_limite_antigo_mais_um
+key key.immersiveminimaps.zoom_out
+key key.immersiveminimaps.zoom_out
+wait 20
+shot canto_mais_longe
+key key.hoofprint.open
+wait 20
+scroll -1
+scroll -1
+scroll -1
+scroll -1
+scroll -1
+scroll -1
+scroll -1
+scroll -1
+scroll -1
+scroll -1
+wait 10
+shotgui grande_1
+scroll -1
+wait 10
+shotgui grande_2
+scroll -1
+scroll -1
+wait 10
+shotgui grande_4
+scroll -1
+wait 5
+scroll 1
+scroll 1
+scroll 1
+scroll 1
+wait 10
+shotgui grande_volta
+quit
