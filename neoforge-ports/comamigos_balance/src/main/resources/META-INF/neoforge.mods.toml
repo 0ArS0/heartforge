@@ -56,6 +56,9 @@ config = "comamigos_balance.wand.mixins.json"
 config = "comamigos_balance.maps.mixins.json"
 
 [[mixins]]
+config = "comamigos_balance.dungeondifficulty.mixins.json"
+
+[[mixins]]
 config = "comamigos_balance.create.mixins.json"
 
 [[mixins]]

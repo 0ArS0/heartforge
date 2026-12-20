@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aeronautics"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "simulated"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "G": {
+      "item": "simulated:gyroscopic_mechanism"
+    },
+    "P": {
+      "item": "create:propeller"
+    },
+    "U": {
+      "item": "cataclysm:cursium_ingot"
+    }
+  },
+  "pattern": [
+    "P",
+    "G",
+    "B",
+    "U"
+  ],
+  "result": {
+    "count": 2,
+    "id": "aeronautics:smart_propeller"
+  },
+  "show_notification": false
+}
