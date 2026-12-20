@@ -1,6 +1,89 @@
 {
   "favorites": [],
   "lookup_history": [
+    {
+      "type": "item",
+      "id": "iceandfire:silver_ingot",
+      "amount": 4
+    },
+    {
+      "type": "item",
+      "id": "occultism:raw_silver",
+      "amount": 6
+    },
+    {
+      "type": "item",
+      "id": "minecraft:cooked_porkchop",
+      "amount": 56
+    },
+    "item:minecraft:stone_bricks",
+    {
+      "type": "item",
+      "id": "quark:cobblestone_bricks",
+      "amount": 23
+    },
+    {
+      "type": "item",
+      "id": "supplementaries:blackstone_tile",
+      "amount": 2
+    },
+    "item:comamigos_balance:tier_heart_3",
+    "item:iceandfire:troll_tusk",
+    "item:mythsandlegends:tainted_bell",
+    {
+      "type": "item",
+      "id": "minecraft:soul_lantern",
+      "amount": 2
+    },
+    "item:mythsandlegends:ethereal_flame",
+    {
+      "type": "item",
+      "id": "minecraft:shulker_shell",
+      "amount": 2
+    },
+    "item:minecraft:chorus_fruit{\"minecraft:custom_data\":{stellarity.special_item:\"shulker_body\"},\"minecraft:custom_model_data\":90002,\"minecraft:food\":{can_always_eat:1b,eat_seconds:1.5f,effects:[{effect:{duration:800,id:\"minecraft:hunger\",show_icon:1b},probability:0.3f}],nutrition:4,saturation:0.8f},\"minecraft:item_name\":\u0027{\"color\":\"white\",\"fallback\":\"Shulker Body\",\"translate\":\"stellarity.items.food.shulker_body\"}\u0027,\"minecraft:lore\":[\u0027{\"color\":\"#EEEEEE\",\"extra\":[{\"color\":\"#587653\",\"italic\":false,\"text\":\" 🍖\"},\" \",{\"color\":\"#EEEEEE\",\"italic\":false,\"text\":\"0.8\"},{\"color\":\"#FFDE4C\",\"italic\":false,\"text\":\" 🍖\"}],\"italic\":false,\"text\":\"4\"}\u0027,\u0027\"\"\u0027,\u0027{\"color\":\"#EEEEEE\",\"fallback\":\"\\\u0027They are kinda like clams\\\u0027\",\"italic\":true,\"translate\":\"stellarity.items.food.shulker_body.flavor_text\"}\u0027,\u0027\"\"\u0027,\u0027{\"color\":\"#CC26FF\",\"italic\":true,\"translate\":\"Stellarity\"}\u0027]}",
+    "item:too_many_bows:celestial_string",
+    {
+      "type": "item",
+      "id": "too_many_bows:celestial_grip",
+      "amount": 2
+    },
+    {
+      "type": "item",
+      "id": "irons_spellbooks:eldritch_manuscript",
+      "amount": 2
+    },
+    {
+      "type": "item",
+      "id": "irons_spellbooks:ancient_knowledge_fragment",
+      "amount": 6
+    },
+    "item:irons_spellbooks:heavy_chain_necklace",
+    {
+      "type": "item",
+      "id": "iceandfire:shiny_scales",
+      "amount": 3
+    },
+    {
+      "type": "item",
+      "id": "iceandfire:sea_serpent_fang",
+      "amount": 21
+    },
+    {
+      "type": "item",
+      "id": "comamigos_balance:sea_serpent_heart",
+      "amount": 2
+    },
+    {
+      "type": "item",
+      "id": "iceandfire:sea_serpent_scales_teal",
+      "amount": 10
+    },
+    "item:too_many_bows:celestial_limb",
+    "item:comamigos_balance:boss_compass_attuned{\"minecraft:custom_data\":{heartforge_boss:\"wroughtnaut_heart\",heartforge_name:\"Colosso Ferroso\"},\"minecraft:lodestone_tracker\":{target:{dimension:\"minecraft:overworld\",pos:[I;560,0,1408]},tracked:0b}}",
+    "item:comamigos_balance:boss_statue{\"minecraft:block_entity_data\":{entity:\"aquamirae:captain_cornelia\",id:\"comamigos_balance:boss_statue\"}}",
+    "item:comamigos_balance:cornelia_heart",
+    "item:supplementaries:lunch_basket",
     "item:dwarfs_tyranny:mythril_sword",
     "item:vampirism:armor_of_swiftness_chest_ultimate",
     "item:too_many_bows:blunted_edge{\"minecraft:custom_data\":{dd.rsf:3}}",
@@ -202,7 +285,6 @@
       "id": "rechiseled:blackstone_tiles_slab",
       "amount": 2
     },
-    "item:comamigos_balance:boss_compass_attuned{\"minecraft:custom_data\":{heartforge_boss:\"wroughtnaut_heart\",heartforge_name:\"Colosso Ferroso\"},\"minecraft:lodestone_tracker\":{target:{dimension:\"minecraft:overworld\",pos:[I;560,0,1408]},tracked:0b}}",
     "item:comamigos_balance:tier_heart_2",
     "item:minecraft:damaged_anvil",
     {
@@ -281,7 +363,6 @@
       "id": "minecraft:porkchop",
       "amount": 64
     },
-    "item:minecraft:cooked_porkchop",
     "item:rechiseled:red_nether_bricks_beams_connecting",
     {
       "type": "item",
@@ -345,11 +426,6 @@
       "amount": 64
     },
     "item:minecraft:moss_block",
-    {
-      "type": "item",
-      "id": "quark:cobblestone_bricks",
-      "amount": 16
-    },
     "item:minecraft:anvil",
     "item:minecraft:iron_block",
     "item:minecraft:chipped_anvil",
@@ -373,7 +449,6 @@
     "item:furnish:furniture_workbench",
     "item:furnish:dark_oak_table",
     "item:furnish:dark_oak_square_table",
-    "item:supplementaries:blackstone_tile",
     "item:minecraft:polished_blackstone",
     "item:minecraft:polished_blackstone_bricks",
     "item:minecraft:clock{\"quark:is_clock_calculated\":1b}",
@@ -491,9 +566,6 @@
       "amount": 2
     },
     "item:quark:pathfinders_quill{\"quark:target_biome\":\"minecraft:jungle\",\"quark:target_biome_color\":-14502400,\"quark:target_biome_underground\":0b}",
-    "item:irons_spellbooks:ancient_knowledge_fragment",
-    "item:irons_spellbooks:eldritch_manuscript",
-    "item:mythsandlegends:tainted_bell",
     {
       "type": "item",
       "id": "minecraft:torch",
@@ -506,11 +578,6 @@
     "item:minecraft:sculk",
     "item:block_factorys_bosses:ship_lantern",
     "item:supplementaries:stone_tile",
-    {
-      "type": "item",
-      "id": "minecraft:stone_bricks",
-      "amount": 64
-    },
     "item:minecraft:mossy_cobblestone",
     "item:minecraft:stripped_spruce_log",
     {
@@ -589,8 +656,8 @@
     "item:botania:lens_fire",
     "item:minecraft:blaze_powder",
     [
-      "#item:c:glass_blocks/colorless",
-      "#item:c:glass_panes/colorless"
+      "#item:c:glass_panes/colorless",
+      "#item:c:glass_blocks/colorless"
     ],
     "item:botania:lens_mine",
     "item:farmersdelight:pasta_with_mutton_chop",
@@ -790,7 +857,6 @@
     "item:create:schematic_table",
     "item:rechiseled:red_nether_bricks_beams_slab_connecting",
     "item:everycomp:rcd/quark/blossom_planks_beams_stairs",
-    "item:comamigos_balance:boss_statue{\"minecraft:block_entity_data\":{entity:\"vampirism:vampire_baron\",id:\"comamigos_balance:boss_statue\"}}",
     "item:irons_spellbooks:pyrium_ingot",
     {
       "type": "item",
@@ -962,7 +1028,6 @@
       "amount": 18
     },
     "item:wildernature:hazelnut",
-    "item:supplementaries:lunch_basket",
     "item:simplyswords:iron_rapier",
     "item:vampirism:vampire_book{\"vampirism:vampire_book\":{author:\"Unknown\",id:\"volqonah\",title:\"A Valorous tale\"}}",
     {
@@ -1140,7 +1205,6 @@
       "item:comamigos_balance:boss_compass",
       "item:comamigos_balance:boss_compass_attuned"
     ],
-    "item:comamigos_balance:tier_heart_3",
     "item:dwarfs_tyranny:rusty_dwarf_armor_helmet",
     "item:iceandfire:dragon_skull_ice{\"iceandfire:dragon_skull\":{dragonAge:71,stage:3}}",
     "item:iceandfire:ambrosia",
@@ -1162,7 +1226,6 @@
     "item:minecraft:netherite_scrap",
     "item:bosses_of_mass_destruction:blazing_eye",
     "item:aquamirae:abyssal_heaume",
-    "item:iceandfire:silver_ingot",
     "item:iceandfire:silver_ore",
     "item:mythsandlegends:possessed_armor_fragment",
     "item:minecraft:netherite_sword",
@@ -1170,6 +1233,12 @@
     "item:iceandfire:dragonsteel_fire_sword"
   ],
   "craft_history": [
+    "minecraft:stone_bricks",
+    "quark:building/crafting/cobblestone_bricks",
+    "mythsandlegends:spirit_suppressing_bell",
+    "irons_spellbooks:eldritch_manuscript",
+    "farmersdelight:tomato_seeds",
+    "supplementaries:lunch_basket",
     "minecraft:dark_oak_trapdoor",
     "quark:building/crafting/chests/dark_oak_chest",
     "too_many_bows:twin_shadows",
@@ -1298,7 +1367,6 @@
     "create:crafting/kinetics/millstone",
     "create:crafting/materials/andesite_alloy",
     "quark:building/crafting/mossy_cobblestone_bricks_from_moss_block",
-    "minecraft:stone_bricks",
     "minecraft:deepslate_brick_slab",
     "minecraft:anvil",
     "minecraft:iron_block",
@@ -1362,14 +1430,12 @@
     "biomeswevegone:zelkova_pressure_plate",
     "biomeswevegone:zelkova_planks",
     "werewolves:silver_shovel",
-    "irons_spellbooks:eldritch_manuscript",
     "minecraft:torch",
     "quark:building/crafting/vertplanks/vertical_dark_oak_planks",
     "quark:building/crafting/vertslabs/dark_oak_vertical_slab",
     "minecraft:dark_oak_slab",
     "quark:building/crafting/panes/framed_glass_pane",
     "quark:building/crafting/glass/framed_glass",
-    "quark:building/crafting/cobblestone_bricks",
     "minecraft:campfire",
     "block_factorys_bosses:lighting/ship_lantern",
     "minecraft:blaze_powder",
@@ -1486,7 +1552,6 @@
     "supplementaries:item_shelf",
     "minecraft:blue_dye",
     "biomeswevegone:maple_planks",
-    "farmersdelight:tomato_seeds",
     "farmersdelight:iron_knife",
     "farmersdelight:cutting_board",
     "botania:manasteel_hoe",
@@ -1554,7 +1619,6 @@
     "botania:apothecary_default",
     "minecraft:clay",
     "biomeswevegone:zelkova_fence",
-    "supplementaries:lunch_basket",
     "minecraft:hay_block",
     "quark:building/crafting/thatch",
     "waystones:waystone",

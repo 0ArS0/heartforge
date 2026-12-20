@@ -15,7 +15,7 @@
         "rotation": "CLOCKWISE_90",
         "mirror": "NONE",
         "ignore_entities": false,
-        "enabled": true,
+        "enabled": false,
         "enable_render": true,
         "render_enclosing_box": false,
         "locked": false,
@@ -42,8 +42,88 @@
             }
           }
         ]
+      },
+      {
+        "schematic": "C:\\Users\\arthu\\AppData\\Roaming\\ATLauncher\\instances\\HeartForge1121\\schematics\\lanca_v85_sem_montanha_com_tochas_survival.litematic",
+        "name": "Lanca do Gigante v8 survival85",
+        "origin": [
+          895,
+          160,
+          1438
+        ],
+        "rotation": "NONE",
+        "mirror": "NONE",
+        "ignore_entities": false,
+        "enabled": false,
+        "enable_render": true,
+        "render_enclosing_box": false,
+        "locked": false,
+        "locked_coords": 0,
+        "bb_color": 8404597,
+        "verifier_type": "all",
+        "hash_code": "e4cfab92-9478-4f1a-8875-ba33d221e62d",
+        "placements": [
+          {
+            "name": "Lanca do Gigante",
+            "placement": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "name": "Lanca do Gigante",
+              "rotation": "NONE",
+              "mirror": "NONE",
+              "locked_coords": 0,
+              "enabled": true,
+              "rendering_enabled": true,
+              "ignore_entities": false
+            }
+          }
+        ]
+      },
+      {
+        "schematic": "C:\\Users\\arthu\\AppData\\Roaming\\ATLauncher\\instances\\HeartForge1121\\schematics\\lanca_v85_editado.nbt",
+        "name": "lanca_v85_editado (Converted Structure)",
+        "origin": [
+          895,
+          160,
+          1438
+        ],
+        "rotation": "NONE",
+        "mirror": "NONE",
+        "ignore_entities": false,
+        "enabled": true,
+        "enable_render": true,
+        "render_enclosing_box": false,
+        "locked": false,
+        "locked_coords": 0,
+        "bb_color": 16738304,
+        "verifier_type": "all",
+        "hash_code": "53d7387b-6ce6-4091-9aba-a10d9a36f18a",
+        "placements": [
+          {
+            "name": "lanca_v85_editado (Converted Structure)",
+            "placement": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "name": "lanca_v85_editado (Converted Structure)",
+              "rotation": "NONE",
+              "mirror": "NONE",
+              "locked_coords": 0,
+              "enabled": true,
+              "rendering_enabled": true,
+              "ignore_entities": false
+            }
+          }
+        ]
       }
-    ]
+    ],
+    "selected": 2,
+    "origin_selected": true
   },
   "schematic_projects_manager": {},
   "operation_mode": "SCHEMATIC_PLACEMENT",
@@ -53,8 +133,8 @@
     "layer_single": 0,
     "layer_above": 0,
     "layer_below": 0,
-    "layer_range_min": 0,
-    "layer_range_max": 0,
+    "layer_range_min": 314,
+    "layer_range_max": 5000,
     "hotkey_range_min": false,
     "hotkey_range_max": false
   },
