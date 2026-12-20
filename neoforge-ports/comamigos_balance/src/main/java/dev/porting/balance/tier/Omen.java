@@ -116,10 +116,11 @@ public final class Omen {
         }
         Scaling sc = scaling();
         float[] z = sc.types.getOrDefault(zone, new float[3]);
-        int players = sp.server.getPlayerList().getPlayerCount();
-        int partyLevel = sc.partyOn ? Math.max(0, Math.min(players, sc.partyCap) - 1) : 0;
+        int players = Company.size(sp.server);
+        int[] extra = sc.partyOn ? Company.extras(sp.server, sc.partyCap) : new int[2];
         return new Info(tier, zone, level, Math.round(z[0] * level * 100), Math.round(z[1] * level * 100), Math.round(z[2] * level),
-                players, Math.round(sc.partyHp * partyLevel * 100), Math.round(sc.partyDmg * partyLevel * 100));
+                players, Math.round(sc.partyHp * (extra[0] + Company.ABSENT_HEALTH * extra[1]) * 100),
+                Math.round(sc.partyDmg * (extra[0] + Company.ABSENT_DAMAGE * extra[1]) * 100));
     }
 
     private static Method create, getDifficulty, level, type;
