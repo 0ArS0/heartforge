@@ -1,0 +1,59 @@
+# Regras dos chefes-chave (tier/BossTrial.java), num Wither parado. Sem mods extras.
+# Esperado: golpe de perto fere; de 41 blocos nao fere e avisa; a morte do aventureiro devolve 30 de vida (10%);
+# depois de 5 min de luta o golpe do chefe de 4 vira 4.4; sem ninguem a 48 blocos por 20 s ele se cura 6 por segundo.
+view 0
+cmd gamemode survival
+cmd gamerule doImmediateRespawn true
+cmd gamerule naturalRegeneration false
+cmd difficulty normal
+cmd time set noon
+wait 150
+cmd item replace entity @s weapon.mainhand with minecraft:bread
+hold on
+wait 6
+hold off
+wait 20
+cmd tp @s 0.5 -60 0.5
+cmd summon minecraft:wither 0.5 -58 10.5 {NoAI:1b,Tags:["w"],PersistenceRequired:1b}
+wait 20
+cmd data get entity @e[tag=w,limit=1] Health
+cmd damage @e[tag=w,limit=1] 40 minecraft:player_attack by @s
+wait 15
+cmd damage @e[tag=w,limit=1] 40 minecraft:player_attack by @s
+wait 15
+cmd say PERTO
+cmd data get entity @e[tag=w,limit=1] Health
+cmd tp @s 0.5 -60 -30.5
+wait 10
+cmd damage @e[tag=w,limit=1] 40 minecraft:player_attack by @s
+wait 15
+cmd say LONGE
+cmd data get entity @e[tag=w,limit=1] Health
+cmd tp @s 0.5 -60 0.5
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=w,limit=1]
+wait 5
+cmd say GOLPE_CEDO
+cmd data get entity @s Health
+cmd kill @s
+wait 60
+cmd say MORTE
+cmd data get entity @e[tag=w,limit=1] Health
+cmd tp @s 0.5 -60 0.5
+wait 6000
+cmd data get entity @s Health
+cmd damage @s 4 minecraft:mob_attack by @e[tag=w,limit=1]
+wait 5
+cmd say GOLPE_TARDE
+cmd data get entity @s Health
+cmd tp @s 0.5 -60 -50.5
+wait 380
+cmd say FUGA_19S
+cmd data get entity @e[tag=w,limit=1] Health
+wait 100
+cmd say FUGA_24S
+cmd data get entity @e[tag=w,limit=1] Health
+wait 300
+cmd say FUGA_39S
+cmd data get entity @e[tag=w,limit=1] Health
+quit

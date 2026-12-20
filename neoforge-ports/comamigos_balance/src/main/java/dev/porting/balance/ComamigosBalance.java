@@ -86,6 +86,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.LootShares.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.RaceRules.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.DeathNotes.register(NeoForge.EVENT_BUS);
+        dev.porting.balance.tier.BossTrial.register(NeoForge.EVENT_BUS);       // chefes-chave: sem covardia, pressa, morte que alimenta, furia
         dev.porting.balance.tier.BossProximity.register(NeoForge.EVENT_BUS);   // aviso narrativo perto de chefes-chave sem a companhia
         dev.porting.balance.tier.SpawnCamp.register(NeoForge.EVENT_BUS);   // criatura que mata a mesma pessoa duas vezes seguidas vai embora
         dev.porting.balance.tier.HorseKick.register(NeoForge.EVENT_BUS);   // coice de cavalo em gente: no maximo 3 coracoes
