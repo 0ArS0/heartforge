@@ -161,6 +161,20 @@ public final class PhotoRig {
                     wait = 5;
                 }
                 case "armor" -> { LOG.info("PHOTO armor (client) {} | {}", arg, mc.player.getInventory().armor); wait = 2; }   // what this client thinks is worn
+                case "key" -> {      // presses a key binding once, by its name (e.g. key.hoofprint.open)
+                    boolean found = false;
+                    for (net.minecraft.client.KeyMapping km : mc.options.keyMappings) {
+                        if (km.getName().equals(arg)) { net.minecraft.client.KeyMapping.click(km.getKey()); found = true; }
+                    }
+                    LOG.info("PHOTO key {} -> {}", arg, found ? "pressed" : "no such key binding");
+                    wait = 5;
+                }
+                case "scroll" -> {   // turns the wheel over the middle of the open screen: positive = in, negative = out
+                    if (mc.screen != null) LOG.info("PHOTO scroll {} on {} -> {}", arg, mc.screen.getClass().getSimpleName(),
+                            mc.screen.mouseScrolled(mc.screen.width / 2.0, mc.screen.height / 2.0, 0, Double.parseDouble(arg)));
+                    else LOG.info("PHOTO scroll: no screen open");
+                    wait = 3;
+                }
                 case "stay" -> { state = 3; LOG.info("PHOTO stay: script over, game left open"); }   // ends the script without closing the game
                 case "quit" -> { state = 3; mc.stop(); }
                 default -> LOG.warn("PHOTO unknown step {}", line);
