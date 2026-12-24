@@ -1,0 +1,29 @@
+{
+  "split_cooldown": false,
+  "positions": {
+    "neoorigins:draconic_stamina": {
+      "xPct": 0.78489584,
+      "yPct": 0.96018517,
+      "scale": 1.0,
+      "vertical": false
+    },
+    "comamigos_balance:draconic_glands": {
+      "xPct": 0.78541666,
+      "yPct": 0.9037037,
+      "scale": 1.0,
+      "vertical": false
+    },
+    "neoorigins:cooldown_cluster": {
+      "xPct": 0.33645833,
+      "yPct": 0.93703705,
+      "scale": 1.0,
+      "vertical": false
+    },
+    "comamigos_balance:automaton_energy": {
+      "xPct": 0.6020833,
+      "yPct": 0.9396403,
+      "scale": 1.0,
+      "vertical": false
+    }
+  }
+}
