@@ -1,12 +1,14 @@
 # Publicar
 
-Publicar é levar a mesma versão a três lugares: o pack de atualização automática, o servidor e os zips. Quem
-publica responde por deixar os três iguais. Qualquer um do grupo pode publicar, um de cada vez.
+Publicar é levar a mesma versão a três lugares: o pack de atualização automática (o completo e o leve), o servidor
+e os zips. Quem publica responde por deixar os três iguais. Qualquer um do grupo pode publicar, um de cada vez.
 
 ## O que você precisa ter
 
 - Acesso de escrita ao repositório `0ArS0/heartforge` e o ramo `main` dele clonado em `heartforge-pack/`, dentro da
   pasta da oficina: `git clone --single-branch -b main https://github.com/0ArS0/heartforge.git heartforge-pack`.
+- Para o pack leve não é preciso clonar nada: `publish-lite.sh` cria `heartforge-pack-lite/` (ramo `lite`) na
+  primeira vez.
 - O arquivo `heartforge-pack-tools/heartforge.env`, preenchido a partir de `heartforge.env.example`, com a chave do
   painel do servidor. Esse arquivo está fora do git e deve continuar fora.
 - O servidor de teste local montado e a mudança já aprovada nele.
@@ -92,6 +94,20 @@ Além do acima:
 O livro de missões e algumas configs existem nos dois lados. Depois de gerar, a pasta `config/ftbquests` tem de ir
 para a instância (entra no pack) **e** para o servidor. A lista das configs que acompanham o servidor está no fim de
 `servidor-1.21.1-mods.txt`.
+
+## Passar o pack a alguém novo
+
+1. Envie um dos zips de `Heartforge-export/`: `Heartforge-Jogadores.zip` (completo) ou
+   `Heartforge-Jogadores-LITE.zip` (leve: os mesmos mods de jogabilidade, sem 33 mods visuais, opções mais baixas).
+   Não regrave os zips enquanto o envio estiver em andamento.
+2. A pessoa importa o zip no ATLauncher (formato de modpack do CurseForge) e liga a atualização automática uma vez,
+   com o comando da seção acima: endereço terminado em `main/pack.toml` para o completo, `lite/pack.toml` para o leve.
+3. O servidor tem lista de convidados: no console do painel, `whitelist add <conta>`. Só conta original entra.
+4. Avise o grupo: a companhia cresce, e as criaturas ficam mais fortes para todos enquanto a pessoa nova estiver
+   ativa (jogou nos últimos sete dias), mesmo ausente.
+
+O zip leve ainda vem com shader ligado por padrão (o da instância leve de quem gerou). Em máquina fraca, desligar em
+Opções de Vídeo; a escolha fica guardada, porque as opções de vídeo nunca são sobrescritas pela atualização.
 
 ## Conferir no fim
 

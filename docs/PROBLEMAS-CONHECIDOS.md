@@ -19,6 +19,19 @@ acrescente-o aqui no mesmo pull request que o corrige.
   ao remover o mod, os blocos somem. Só com o grupo de acordo e teste em cópia do mundo.
 - **Versão lançada ontem.** Prefira versões com pelo menos duas semanas. Versão de um dia costuma ter correção de
   emergência logo depois.
+- **Esquema grande demais num canhão de esquemas.** O servidor caiu duas vezes (19 e 20/12/2026) assim que o dono da
+  base entrava: o canhão do Create tentava abrir um esquema de 200 KB, o servidor ficava preso mais de 60 segundos
+  num único instante e se derrubava (`ServerHangWatchdog`, com `SchematicannonBlockEntity` no relatório). Com a área
+  carregando a cada entrada, vira ciclo. Saída sem apagar nada: com o servidor vazio, renomear o arquivo em
+  `/schematics/uploaded/<conta>/` para `.bak`; o canhão passa a ver um esquema vazio e a pessoa consegue entrar e
+  tirá-lo. Esquema desse tamanho tem de ser dividido em pedaços.
+- **Motor de física das aeronaves na porta da voz.** O `sable` (base do Create Aeronautics) abre um canal UDP na
+  porta do servidor, a mesma que o bate-papo por voz usa quando está com `port=-1` (é o caso do servidor real). A
+  voz não sobe (`Failed to run voice chat at UDP port`). No servidor de teste isso aparece como três erros novos do
+  `voicechat`; não é outro jogo aberto ocupando a porta. Ou se desliga o canal (`disable_udp_pipeline = true` em
+  `sable-common.toml`, com mais atraso nas naves, segundo o próprio mod), ou a voz ganha uma porta separada na
+  hospedagem. As aeronaves saíram da publicação de 20/12/2026 por isso; o ramo `aeronautica-equilibrio` guarda as
+  receitas.
 - **Builds marcados como abandonados.** Leia a página do mod. Um deles dizia "não use" na própria versão 1.21.1 e
   só descobrimos no crash.
 
@@ -67,6 +80,14 @@ acrescente-o aqui no mesmo pull request que o corrige.
 
 - **Leia o código antes de culpar um mod.** Já acusamos o mod errado por ler a config ao contrário (ele punha loot
   normal em baús de mods, não o inverso).
+- **Complemento com dados malformados reprova o servidor de teste.** O `sablephysicscompat` 1.3.0 traz a tag
+  `sable:bouncy` e uma tabela de materiais flutuantes que não carregam (uma lista onde o `sable` espera um objeto).
+  O servidor sobe, mas são dois erros novos a cada rodada. Leia os erros de um mod novo antes de regravar a linha de
+  base: aqui o certo foi deixar o complemento de fora.
+- **`sable` + ModernFix: erro de conferência no servidor.** Ao terminar de carregar, a conferência de ajustes do
+  ModernFix tropeça num ajuste do `sable` que só existe no cliente (`LocalPlayer for invalid dist`). O erro é
+  capturado e o servidor segue a 20 TPS, mas aparece como erro novo e às vezes não aparece (depende de o servidor
+  ficar no ar tempo bastante). Para as aeronaves voltarem, esse entra na linha de base.
 - **Integração com outro mod não pode ser obrigatória.** Classes que tocam em outro mod só podem carregar quando ele
   está presente. Ajustes em código de outros mods usam `@Pseudo` e `require = 0` quando são proteção, `require = 1`
   quando a falha tem de aparecer.
@@ -87,6 +108,11 @@ acrescente-o aqui no mesmo pull request que o corrige.
 
 - **Teste com shader ligado.** Sob shader, itens na mão são desenhados sem transparência (vidro vira leitoso) e
   modelos com emissão de luz ganham um halo. O que fica bonito sem shader pode ficar errado com ele.
+- **Barra de armadura acima de 20 parece quase vazia.** Com mais de 20 de armadura (diamante completo mais um
+  bônus de raça, por exemplo), a barra detalhada desenha só o excedente e deixa o resto vazio: 27,4 aparece como
+  três ícones e meio. O valor real está certo (`/attribute <conta> minecraft:generic.armor get`). Em
+  `config/detailarmorbar.json`, `toggleArmorOverflow: false` mostra a barra cheia; `toggleStackArmorBars: true` não
+  resolveu na foto. Em 24/12/2026 a troca ainda não tinha sido publicada.
 - **A pose do braço do jogador não é nossa.** Mods de animação controlam os braços; mexer no modelo do jogador pelo
   caminho comum não tem efeito visível.
 - **Ordem dos pacotes de textura.** O pacote "Heartforge - Ajustes" tem de ficar acima dos pacotes que ele corrige.
@@ -125,6 +151,16 @@ acrescente-o aqui no mesmo pull request que o corrige.
   (em 12/2026 foi de `sp-20` para `sp-15.raze.host`) e a espera consulta o endereço antigo: o painel diz "ligado", a
   porta recusa, e o reinício nunca acontece. Confira o endereço que o jogo usa para entrar e ponha em
   `RAZE_GAME_HOST` no `heartforge.env`; depois `.\atualizar-heartforge.ps1 -SoReiniciar`.
+- **Instância leve apontada para o pack completo.** O pack leve tem endereço próprio (ramo `lite`). Se o comando
+  de atualização de uma instância leve usar o endereço de `main`, ela baixa os mods visuais pesados e as
+  configurações do completo, e deixa de ser leve sem aviso nenhum.
+- **Esquecer o pack leve depois de publicar.** `publish-lite.sh` é um passo separado. Sem ele, quem joga no leve
+  fica com o jar antigo e o servidor pode recusar a entrada.
+- **Zip regravado no meio de um envio.** O navegador acusa "arquivo ilegível" quando o zip muda enquanto sobe para
+  o Drive. `make_export.py`, `make_lite.py` e `publish-lite.sh` regravam os zips: combine antes com quem está
+  enviando.
+- **A instância não liga a atualização sozinha.** Importar o zip não basta: o comando que roda antes de o jogo
+  abrir é configurado à mão na instância (está em `docs/PUBLICAR.md`). Sem ele, a pessoa fica na versão do zip.
 - **O ensaio para no aviso de mods antes de mostrar o resumo.** Se a publicação adiciona ou remove mod, o
   `HF_ENSAIO=1` termina no aviso e você não vê os outros arquivos que iriam junto (livro de missões regravado pelo
   jogo, configs). Para ver o resumo inteiro sem publicar: `HF_ENSAIO=1 HF_CONFIRMO_MODS=1 sh publish.sh "ensaio"`.
@@ -135,6 +171,19 @@ acrescente-o aqui no mesmo pull request que o corrige.
   jogador. No cliente de teste isso faz parecer que o dano "não funciona". Ande ou use um item antes.
 - **Jogador sem raça escolhida não toma dano** no pack completo. Para testar morte, escolha a raça primeiro ou use o
   cliente leve sem o mod de raças.
+- **Cliente leve fecha em 5 segundos no Windows.** `Unsupported major.minor version 65.0`: o `JAVA_HOME` da
+  máquina aponta para um Java 17. Exporte o Java 21 do ATLauncher antes de chamar o script (e antes do gradle):
+  `export JAVA_HOME="$APPDATA/ATLauncher/runtimes/minecraft/java-runtime-delta/windows-x64/java-runtime-delta"`.
+- **"Passos do roteiro registrados: 0".** O jogo abriu mas parou na tela de erro de dependência: faltou um mod de
+  que algum dos indicados precisa. Procure `Missing or unsupported mandatory dependencies` no registro e acrescente
+  o nome que falta à chamada (a barra de armadura detalhada, por exemplo, pede `EclipseUI`).
+- **O mundo do cliente leve é pacífico.** Criatura hostil invocada some na hora ("No entity was found"). Ponha
+  `cmd difficulty normal` no começo do roteiro que precisa de monstro ou chefe.
+- **O mundo do cliente leve está no primeiro patamar.** Equipamento de patamar mais alto rende menos ali (diamante
+  completo dá 15 de armadura, não 20). Conte com isso ao comparar números com o servidor.
+- **O Colosso de Ferro não aceita dano por comando.** O Ferrous Wroughtnaut só é ferido logo depois do próprio
+  ataque; `/damage` é recusado sempre (0 de 400 tentativas). Por isso a fúria dele (`tier/BossTrial.java`) nunca
+  foi exercitada num roteiro: só lutando de verdade.
 - **O cliente leve não substitui o pack inteiro.** Ele prova a lógica do nosso mod; conflito com outros mods, shader
   e pacotes de textura só aparecem no pack completo.
 - **Servidor de teste no Linux: 7 erros do Quark.** Montado no Linux, o servidor de teste registra

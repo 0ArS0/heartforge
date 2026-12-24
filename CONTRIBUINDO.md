@@ -21,7 +21,8 @@ publicado quebra o jogo de todo mundo na próxima abertura**. As regras abaixo e
 
 Toda mudança no mod ou na lista de mods tem de chegar a três lugares, com **o mesmo jar**:
 
-1. **o pack de atualização automática** (repositório `0ArS0/heartforge`), que os jogadores baixam;
+1. **o pack de atualização automática** (repositório `0ArS0/heartforge`), que os jogadores baixam: o completo no
+   ramo `main` e o leve no ramo `lite`;
 2. **o servidor**, onde o mundo roda;
 3. **os zips** de instalação (completo, leve e servidor), para quem instala do zero.
 

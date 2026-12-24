@@ -4,7 +4,9 @@ Aqui fica tudo o que é preciso para **modificar** o Heartforge: o código do no
 (missões, raças, receitas, texturas), as ferramentas de publicação e os testes.
 
 Quem só quer **jogar** não precisa de nada daqui: o pack se atualiza sozinho pelo repositório
-[`0ArS0/heartforge`](https://github.com/0ArS0/heartforge).
+[`0ArS0/heartforge`](https://github.com/0ArS0/heartforge). Há dois packs publicados: o completo, no ramo `main`, e o
+leve, no ramo `lite`, para máquinas mais fracas. Como entregar o pack a alguém novo está em
+[docs/PUBLICAR.md](docs/PUBLICAR.md).
 
 > **ATENÇÃO com o ramo `main`.**
 > O `main` deste repositório é o pack que o jogo de todos os jogadores baixa ao abrir. Se o conteúdo da oficina for
@@ -31,7 +33,7 @@ arquivo. As mesmas regras estão lá, escritas para ele.
 |---|---|
 | `neoforge-ports/comamigos_balance/` | O mod Heartforge (id `comamigos_balance`): código Java, dados, texturas e os geradores em Python |
 | `neoforge-ports/worldgen_cycle_fix/` | Mod pequeno nosso que evita o mundo travar em 0% ao gerar |
-| `heartforge-pack-tools/` | Publicação: gera o pack de atualização automática, envia ao servidor, monta os zips |
+| `heartforge-pack-tools/` | Publicação: gera os packs de atualização automática (completo e leve), envia ao servidor, monta os zips |
 | `heartforge-pack-tools/teste/` | Cliente de teste leve, que roda um roteiro e tira fotos |
 | `test-server/` | Scripts do servidor de teste local (o servidor em si cada um monta o seu) |
 | `servidor-1.21.1-mods.txt` | A lista oficial: quais mods vão no servidor e quais são só do cliente |

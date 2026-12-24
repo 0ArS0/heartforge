@@ -23,6 +23,8 @@ Este repositório tem dois ramos com papéis opostos:
 
 - `oficina` (este): código, geradores, ferramentas, documentos. É onde você trabalha.
 - `main`: o pack publicado. O jogo de **todos** os jogadores lê `pack.toml` na raiz desse ramo a cada abertura.
+- `lite`: o pack leve publicado, gerado por `heartforge-pack-tools/publish-lite.sh` e clonado à parte em
+  `heartforge-pack-lite/`. Quem joga na versão leve lê esse. Também só muda pela publicação; nunca edite à mão.
 
 **Enviar a oficina para `main` não é proibido, mas nunca é feito sem perguntar.** Se um envio, merge ou envio
 forçado for parar em `main` fora da publicação normal, pare antes e:
@@ -51,7 +53,8 @@ confirmação. O envio normal é para `oficina`; quando for pull request, envie 
   `heartforge.env` ou `rcon.env`. Nunca adicione esses arquivos ao git.
 - Nunca adicione jar de terceiros ao repositório. `libs/` é montada por `fetch_libs.py`.
 - Nunca use caminho fixo de uma máquina em script. Use `neoforge-ports/comamigos_balance/hfpaths.py`.
-- Nunca publique (pack, servidor, zips) sem a pessoa pedir. Publicar é sempre os três, pela mesma pessoa.
+- Nunca publique (pack, servidor, zips) sem a pessoa pedir. Publicar é sempre os três, pela mesma pessoa, e o pack
+  leve logo em seguida (`publish-lite.sh`), senão quem joga no leve fica para trás.
 - Várias pessoas publicam este pack. Antes de mexer: `git pull` na oficina. Antes de publicar: o código tem de estar
   commitado e enviado para `oficina` e o jar recompilado a partir dele; a pessoa tem de ter avisado o grupo. Sem isso,
   a próxima publicação de outra pessoa apaga a mudança em silêncio.

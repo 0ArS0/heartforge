@@ -8,7 +8,7 @@
 2. **Publish**: roda `publish.sh` pelo Git Bash (gera o packwiz, sobe a versão, commit e push para
    `0ArS0/heartforge`). Os amigos recebem ao abrir o jogo.
 3. **Server**: pela API do painel da Raze Host, renomeia o jar atual de `/mods` para `.bak`, envia o
-   novo e confere o tamanho. Com `-RestartServer`, depois do upload o script fica esperando o servidor esvaziar: confere os jogadores em `sp-20.raze.host:25604` a cada 3 minutos (`-IntervaloMin`), registra cada checagem no log e, quando der 0 jogadores duas vezes seguidas (30 s de intervalo), reinicia sozinho. Se a consulta falhar, tenta de novo na próxima checagem. Deixe a janela aberta enquanto ele espera. `-EsperaMaxHoras` limita a espera (0 = sem limite) e `-SoReiniciar` faz só a espera e o reinício, para quando o jar já foi enviado.
+   novo e confere o tamanho. Com `-RestartServer`, depois do upload o script fica esperando o servidor esvaziar: confere os jogadores em `sp-15.raze.host:25604` (ou no endereço de `RAZE_GAME_HOST` em `heartforge.env`) a cada 3 minutos (`-IntervaloMin`), registra cada checagem no log e, quando der 0 jogadores duas vezes seguidas (30 s de intervalo), reinicia sozinho. Se a consulta falhar, tenta de novo na próxima checagem. Deixe a janela aberta enquanto ele espera. `-EsperaMaxHoras` limita a espera (0 = sem limite) e `-SoReiniciar` faz só a espera e o reinício, para quando o jar já foi enviado.
 
 ## Como rodar
 
@@ -40,3 +40,7 @@ Nunca copie esse arquivo para `heartforge-pack`.
 ## Teste local obrigatório
 
 As etapas PUBLISH e SERVER só rodam se o jar tiver passado no servidor de teste local (`..\test-server\testar-heartforge.ps1`). O script confere o hash do jar com `test-server\last-pass.json` e para se não bater. Feche o Minecraft antes de testar, porque o servidor de teste precisa de uns 6 GB de RAM.
+
+## Pack leve
+
+Depois do fluxo acima, rode `sh publish-lite.sh` nesta pasta: ele refaz o zip leve e publica os mesmos arquivos como o pack leve (ramo `lite`), com o número de versão do pack completo. Ensaio: `HF_ENSAIO=1 sh publish-lite.sh`. Detalhes em `docs/PUBLICAR.md`.

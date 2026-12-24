@@ -55,6 +55,10 @@ Se o número veio de conta e não de medição em jogo, diga isso.
 | Era em que cada equipamento libera | `gen_tiers.py` (dicionário `AUDIT` vence as regras automáticas) |
 | Penalidade de usar equipamento acima da era | `tier/TierLocks.java`, `tier/TierEvents.java` |
 | Magias por raridade e era | `tier/` (compatibilidade com Iron's Spells) |
+| Força das criaturas pelo tamanho da companhia | `tier/Company.java` (quem conta como ativo; peso de quem está ausente) e `mixin/DungeonPartySizeMixin.java` |
+| Regras dos chefes-chave (alcance, cura ao fugir, pressa, alimento, fúria) | `tier/BossTrial.java`, tabela `RULES` |
+| Arcos: dano por era, saque e receitas | `gen_arcos.py`; a tabela para o grupo sai em `docs/ARCOS.md` |
+| Quebra de blocos em área (Demolição e manopla) | `tier/AreaBreak.java` |
 | Quantidade e força de monstros | `tier/SpawnBalance.java` e `config/comamigos_balance-common.toml`, seção `[spawns]` |
 | Poderes das raças | `gen_balance.py`, `gen_races.py`; mecânicas em `tier/Signatures.java` e nas classes de cada raça |
 | Afinidade raça + classe | `tier/RaceRules.java` e `gen_affinities.py` (os dois têm de combinar) |
