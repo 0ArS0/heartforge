@@ -41,8 +41,24 @@ Depois, refaça os zips:
 
 ```bash
 python heartforge-pack-tools/zips/make_export.py     # completo e servidor
-python heartforge-pack-tools/zips/make_lite.py       # leve
+sh heartforge-pack-tools/publish-lite.sh               # leve: refaz o zip e publica o pack leve
 ```
+
+O pack leve é um segundo pack de atualização automática, no ramo `lite` do mesmo repositório (clonado à parte em
+`heartforge-pack-lite/`). Ele é gerado a partir dos arquivos do próprio zip leve, então os dois nunca divergem, e
+leva o mesmo número de versão do pack completo: por isso roda **depois** da publicação normal. Sem esse passo, quem
+joga no leve fica na versão antiga e pode não conseguir entrar no servidor. Ensaio: `HF_ENSAIO=1 sh
+heartforge-pack-tools/publish-lite.sh`. Ele não toca no `main`, no servidor nem em instância nenhuma.
+
+Quem instala o zip leve liga a atualização uma vez, nas configurações da instância no ATLauncher (habilitar
+comandos; comando antes de abrir):
+
+```
+$INST_JAVA -jar packwiz-installer-bootstrap.jar -s client https://raw.githubusercontent.com/0ArS0/heartforge/lite/pack.toml
+```
+
+O completo usa o mesmo comando com `main` no lugar de `lite`. Nunca aponte uma instância leve para `main`: ela
+recebe o pack inteiro e deixa de ser leve.
 
 ## Os avisos do comando de publicação
 
@@ -81,6 +97,7 @@ para a instância (entra no pack) **e** para o servidor. A lista das configs que
 
 - [ ] O pack publicou (o comando mostra a versão nova).
 - [ ] O servidor reiniciou com o jar novo e respondeu.
+- [ ] O pack leve foi publicado (`publish-lite.sh` terminou em "publicado o pack leve" ou "nada mudou").
 - [ ] Os três zips foram refeitos e a lista de mods do servidor bate (`missing []` no fim do `make_export.py`).
 - [ ] Abrindo o seu jogo, a versão nova baixa e você entra no servidor.
 

@@ -105,5 +105,7 @@ with zipfile.ZipFile(OUT + 'Heartforge-Jogadores-LITE.zip', 'w', zipfile.ZIP_DEF
             z.write(p, 'overrides/defaultconfigs/' + os.path.relpath(p, I + 'defaultconfigs').replace(os.sep, '/'))
     z.writestr('overrides/options.txt', user_options())
     z.write(I + 'emi.json', 'overrides/emi.json')
+    # the updater: publish-lite.sh publishes these same files as the light pack (ramo lite)
+    z.write(I + 'packwiz-installer-bootstrap.jar', 'overrides/packwiz-installer-bootstrap.jar', compress_type=zipfile.ZIP_STORED)
 
 print(round(os.path.getsize(OUT + 'Heartforge-Jogadores-LITE.zip') / 1e6), 'MB,', len(KEPT), 'mods')

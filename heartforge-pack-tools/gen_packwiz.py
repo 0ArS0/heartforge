@@ -4,6 +4,7 @@
 - every other jar (our Heartforge jar, CurseForge-only mods) is stored in the repo as a plain file;
 - config/, defaultconfigs/, resourcepacks/, shaderpacks/ are plain files;
 - personal files (options, video settings, keybinds) are "preserve": installed once, never overwritten.
+PACK_NAME names the pack (publish-lite.sh builds the light pack with this same script, from the light zip's files).
 usage: python gen_packwiz.py <repo dir>
 """
 import hashlib, json, os, shutil, sys, urllib.request
@@ -113,7 +114,7 @@ with open(os.path.join(OUT, 'index.toml'), 'w', encoding='utf8', newline='\n') a
             fh.write('preserve = true\n')
 version = os.environ.get('PACK_VERSION', '1.0.0')
 with open(os.path.join(OUT, 'pack.toml'), 'w', encoding='utf8', newline='\n') as fh:
-    fh.write(f'name = "Heartforge"\nauthor = "Heartforge"\nversion = {tq(version)}\npack-format = "packwiz:1.1.0"\n\n'
+    fh.write(f'name = {tq(os.environ.get("PACK_NAME", "Heartforge"))}\nauthor = "Heartforge"\nversion = {tq(version)}\npack-format = "packwiz:1.1.0"\n\n'
              f'[index]\nfile = "index.toml"\nhash-format = "sha256"\nhash = {tq(sha(os.path.join(OUT, "index.toml"), "sha256"))}\n\n'
              '[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.265"\n')
 
