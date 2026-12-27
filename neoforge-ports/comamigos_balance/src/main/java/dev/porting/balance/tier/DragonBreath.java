@@ -106,6 +106,17 @@ public final class DragonBreath {
         }
     }
 
+    /** The exhale key (Alt with the breath key) went down or up. */
+    public record Warmth(boolean down) implements CustomPacketPayload {
+        public static final Type<Warmth> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ComamigosBalance.MOD_ID, "exhale_hold"));
+        public static final StreamCodec<io.netty.buffer.ByteBuf, Warmth> CODEC = ByteBufCodecs.BOOL.map(Warmth::new, Warmth::down);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     private static final class State {
         boolean holding, loaded, announcedFull, mixingAnnounced, emptyAnnounced, inhaling;
         int holdTicks, idle, ignition, breath, breathTotal, cooldown, fuelClock, lastMix = -1, lastFuel = -1;
@@ -127,6 +138,8 @@ public final class DragonBreath {
                         if (has(sp)) onKey(sp, p.down());
                         else if (!InfernalIgnition.onKey(sp, p.down())) Signatures.onKey(sp, p.down());   // every other race's ability on the same key (Demônio agachado: Ignição Infernal)
                     }
+                })).playToServer(Warmth.TYPE, Warmth.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer sp && (!p.down() || has(sp))) DragonVoice.onExhale(sp, p.down());
                 })));
     }
 
@@ -243,6 +256,20 @@ public final class DragonBreath {
         State s = state(sp);
         return !sp.isInWaterOrBubble() && !sp.isSleeping() && !s.holding && s.breath == 0
             && s.ignition == 0 && sp.getAirSupply() >= sp.getMaxAirSupply()/3;
+    }
+
+    /** The look of the exhale: a tongue of fire of about two blocks from the mouth. It hurts nobody and lights nothing. */
+    static void flameTongue(ServerPlayer sp, long step) {
+        ServerLevel l = sp.serverLevel();
+        Vec3 look = sp.getLookAngle(), m = mouth(sp);
+        var rnd = sp.getRandom();
+        for (int i = 0; i < 3; i++) {
+            Vec3 dir = look.add((rnd.nextDouble() - 0.5) * 0.22, (rnd.nextDouble() - 0.5) * 0.18, (rnd.nextDouble() - 0.5) * 0.22).normalize();
+            l.sendParticles(i == 0 ? ParticleTypes.FLAME : ParticleTypes.SMALL_FLAME, m.x, m.y, m.z, 0, dir.x, dir.y, dir.z, 0.12 + rnd.nextDouble() * 0.14);
+        }
+        if (step % 5 == 0) l.sendParticles(ParticleTypes.SMOKE, m.x + look.x * 1.4, m.y + look.y * 1.4 + 0.1, m.z + look.z * 1.4, 1, 0.1, 0.05, 0.1, 0.01);
+        if (step == 0) play(sp, SoundEvents.BLAZE_SHOOT, 0.3f, 1.3f);
+        if (step % 12 == 0) play(sp, SoundEvents.FIRE_AMBIENT, 0.7f, 1.2f);
     }
 
     /** Targeted heat without block destruction or spreading fire. */

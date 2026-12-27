@@ -34,8 +34,8 @@ POWERS = {
         "hud_render": {"label": "Essência", "color": "#7236B8", "animated": "neoorigins:tinted", "tint_end": "#A98BFF",
                        "always_render": True},
         "name": {"text": "Essência"},
-        "description": {"text": "O que você toma dos mortos. Cada inimigo abatido a até 32 blocos rende 3, uma vez a cada "
-                                "3 s; um grande chefe rende sempre 12. O peito partido guarda até 24, depois 36, 48 e 60 "
+        "description": {"text": "O que você toma dos mortos. Cada inimigo abatido a até 32 blocos rende 3, mesmo quando "
+                                "vários caem de um só golpe; um grande chefe rende 12. O peito partido guarda até 24, depois 36, 48 e 60 "
                                 "conforme você se refaz. Morrer esvazia tudo."}},
     'fallen_reconstituicao': simple('Reconstituição',
         'Do Fragmentado em diante: agachado, com o Vazio fechado e 8 s sem se ferir, a cada 3 s você troca 6 de essência '

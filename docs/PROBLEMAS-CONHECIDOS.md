@@ -243,3 +243,16 @@ acrescente-o aqui no mesmo pull request que o corrige.
   jar da cópia de teste. Ao medir, confira também a memória: com `-Xmx` justo, a entrada no mundo fica 10 vezes mais lenta.
 - **O pack leve não cabe em 8 GB de RAM.** Medido em 27/12/2026, num mundo plano: 5,7 GB realmente em uso e 11,4 GB no
   processo, com limite de 8 GB. Com limite de 6 GB ele abre o menu e fica sem memória ao entrar no mundo.
+- **Tecla que manda comando expulsa quem a segura.** Tecla presa repete o clique umas 30 vezes por segundo, e cada comando
+  pesa 20 na contagem do servidor (limite 200): "Kicked for spamming". Aconteceu com o rugido na 1.0.129. Tecla nova que
+  usa `sendCommand` passa por `CommandKey`. No mundo solo e para operador a expulsão não acontece, então o teste não acusa.
+
+## Camada de brilho vira quadrado preto com shader
+
+`RenderType.eyes` soma a luz: sem shader, pixel preto não aparece. Com shader, o pixel preto opaco é pintado de preto. Deixe transparente
+(alfa 0) o que não brilha. E cor clara somada sobre céu ou pele estoura para branco e rosa: desenhe a cor sólida e some só um pouco.
+
+## Teste de servidor falha com "Failed to handle Data response" do IronsLib
+
+O mod busca um cache no site do autor ao ligar. Site fora do ar ou resposta tardia, com o servidor de teste já fechando, viram erro novo.
+Não é o nosso jar: confira se o site voltou e rode de novo. Não grave isso na linha de base.
