@@ -1,0 +1,75 @@
+# neoorigins-2 Origins-Fantasy : provas que faltavam, creditos, morte, regra desligada
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule doImmediateRespawn true
+cmd gamerule keepInventory true
+cmd difficulty normal
+cmd gamemode survival
+cmd origin set @s neoorigins:class neoorigins:class_miner
+
+cmd origin set @s neoorigins:origin origins_fantasy:elf
+wait 40
+cmd origin evolve @s 1
+cmd time set 18000
+cmd tp @s 20.5 -60 0.5 -90 -7
+cmd fill 21 -60 -3 70 -40 3 air
+cmd item replace entity @s weapon.mainhand with minecraft:bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd summon minecraft:husk 63 -60 0 {NoAI:1b,NoGravity:1b,Tags:["h"],Health:20f}
+cmd summon minecraft:husk 63 -58 0 {NoAI:1b,NoGravity:1b,Tags:["h"],Health:20f}
+cmd summon minecraft:husk 63 -56 0 {NoAI:1b,NoGravity:1b,Tags:["h"],Health:20f}
+cmd summon minecraft:husk 63 -54 0 {NoAI:1b,NoGravity:1b,Tags:["h"],Health:20f}
+wait 20
+hold on
+wait 25
+hold off
+wait 50
+cmd heartforge linhagem @s ver
+cmd kill @e[type=husk]
+cmd effect give @s minecraft:resistance 60 4
+cmd summon minecraft:husk 25 -60 3 {Tags:["a"]}
+cmd summon minecraft:husk 25 -60 0 {Tags:["a"]}
+cmd summon minecraft:husk 25 -60 -3 {Tags:["a"]}
+wait 30
+cmd heartforge linhagem @s ver
+cmd kill @e[type=husk]
+cmd origin set @s neoorigins:origin origins_fantasy:fiend
+wait 40
+cmd origin evolve @s 1
+cmd time set 14000
+signature on
+wait 2
+signature off
+wait 700
+cmd heartforge linhagem @s ver
+signature on
+wait 2
+signature off
+wait 20
+cmd heartforge linhagem @s ver
+cmd setblock 20 -60 0 lava
+wait 60
+cmd heartforge linhagem @s ver
+cmd kill @s
+wait 60
+cmd heartforge linhagem @s ver
+cmd gamerule hfLineageMemories false
+wait 30
+key key.neoorigins.view_info
+wait 60
+shotgui rs-regra
+key key.neoorigins.view_info
+cmd gamerule hfLineageMemories true
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+wait 60
+lineage tela
+wait 60
+shotgui rs-fallen
+shot fecha
+cmd origin set @s neoorigins:origin comamigos_balance:ent
+wait 60
+lineage tela
+wait 60
+shotgui rs-ent
+quit

@@ -28,7 +28,8 @@ public final class RaceTeams {
                 String path = EntRace.RACE.equals(race) ? EntRace.teamRace(sp) : race.substring(race.indexOf(':') + 1);   // Ent: leaf colour + forest mask
                 if (path.equals("draconic")) path = "draconic_" + DragonBreath.brasa(sp);   // Dracônico: glow follows the Brasa
                 if (path.startsWith("fiend")) path = "fiend_" + infusion(sp);   // Fiend (all three bloodlines): glow follows the Infusão
-                String want = race.isEmpty() ? null : PREFIX + path + "." + WingLoad.raceTier(sp);   // e.g. hf_draconic.2
+                int stage = FallenHeart.RACE.equals(race) ? FallenHeart.stage(sp) : WingLoad.raceTier(sp);   // Coração Caído: his own reconstruction
+                String want = race.isEmpty() ? null : PREFIX + path + "." + stage;   // e.g. hf_draconic.2
                 String name = sp.getScoreboardName();
                 PlayerTeam cur = sb.getPlayersTeam(name);
                 if (cur != null && cur.getName().equals(want)) continue;

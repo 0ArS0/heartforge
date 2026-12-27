@@ -122,6 +122,7 @@ public final class EntRace {
     public static boolean drink(net.minecraft.world.entity.player.Player p, int thirst) {
         if (!(p instanceof ServerPlayer sp) || !is(sp)) return false;
         int h = water(sp);
+        LineageTrials.drank(sp);
         if (thirst > 0 && h < MAX) {
             addWater(sp, Math.min(thirst * 5, MAX - h));
             say(sp, "A água desce pelas raízes.", ChatFormatting.AQUA);
@@ -390,8 +391,19 @@ public final class EntRace {
         }
     }
 
+    static boolean rooted(ServerPlayer sp) {
+        return st(sp).rootUntil > sp.serverLevel().getGameTime();
+    }
+
+    /** Standing still on living ground, where the earth heals him. */
+    static boolean still(ServerPlayer sp) {
+        return st(sp).still >= 3;
+    }
+
     private static boolean grow(ServerPlayer sp, ServerLevel l, BlockPos pos) {
+        BlockState plant = l.getBlockState(pos);
         if (!BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), l, pos, sp)) return false;
+        LineageTrials.grew(sp, plant);
         l.levelEvent(1505, pos, 15);   // the bone meal sparkles and sound
         return true;
     }
@@ -522,6 +534,7 @@ public final class EntRace {
                     caught.add(m.getUUID());
                     catchRoot(l, m, rnd);
                 }
+                if (last) LineageTrials.caught(sp, caught.size());
                 if (last && sp.isAlive()) say(sp, caught.isEmpty() ? "Raízes Predatórias: as raízes não encontraram presa." :
                         "Raízes Predatórias: " + caught.size() + (caught.size() == 1 ? " criatura presa." : " criaturas presas."), ChatFormatting.DARK_GREEN);
             });

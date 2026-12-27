@@ -97,6 +97,7 @@ public final class InfernalIgnition {
                 }
                 if (!sp.isAlive() || now >= en.getValue() || sp.isInWaterOrBubble()) {
                     it.remove();
+                    if (sp.isAlive() && !sp.isInWaterOrBubble()) LineageTrials.burnt(sp);
                     finish(sp, sp.isInWaterOrBubble() ? "comamigos_balance.ignition.doused" : "comamigos_balance.ignition.end");
                     continue;
                 }

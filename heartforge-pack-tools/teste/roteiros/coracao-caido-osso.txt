@@ -1,0 +1,164 @@
+# Coracao Caido de osso: etapas no jogo, asas batendo, a adaga atacando e a Encarnacao no chao com a lamina. Rode sem mods extras (e outra vez com shader).
+view 2
+wait 60
+cmd kill @e[type=!player]
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd time set noon
+cmd weather clear
+cmd tp @s 0 -60 0 180 0
+hud off
+lineage ja fallen 0
+wait 14
+view 2
+lineage animar parado 0.1
+wait 8
+shot o_0_f
+view 1
+wait 6
+shot o_0_c
+lineage ja fallen 1
+wait 14
+view 2
+lineage animar parado 0.1
+wait 8
+shot o_1_f
+view 1
+wait 6
+shot o_1_c
+lineage ja fallen 2
+wait 14
+view 2
+lineage animar parado 0.1
+wait 8
+shot o_2_f
+view 1
+wait 6
+shot o_2_c
+lineage ja fallen 3
+wait 14
+view 2
+lineage animar parado 0.1
+wait 8
+shot o_3_f
+view 1
+wait 6
+shot o_3_c
+lineage ja fallen 4
+wait 14
+view 2
+lineage animar parado 0.1
+wait 8
+shot o_4_f
+view 1
+wait 6
+shot o_4_c
+lineage ja fallen 5
+wait 14
+view 2
+lineage animar parado 0.1
+wait 8
+shot o_5_f
+view 1
+wait 6
+shot o_5_c
+lineage ja fallen 6
+wait 14
+view 2
+lineage animar parado 0.1
+wait 8
+shot o_6_f
+view 1
+wait 6
+shot o_6_c
+lineage ja fallen 7
+wait 14
+view 2
+lineage animar parado 0.1
+wait 8
+shot o_7_f
+view 1
+wait 6
+shot o_7_c
+lineage ja fallen 8
+wait 14
+view 2
+lineage animar parado 0.1
+wait 8
+shot o_8_f
+view 1
+wait 6
+shot o_8_c
+lineage ja fallen 9
+wait 14
+view 2
+lineage animar parado 0.1
+wait 8
+shot o_9_f
+view 1
+wait 6
+shot o_9_c
+lineage ja fallen m
+wait 14
+view 2
+lineage animar parado 0.1
+wait 8
+shot o_m_f
+view 1
+wait 6
+shot o_m_c
+lineage ja fallen 4
+wait 14
+view 2
+lineage animar andar 0.25
+wait 8
+shot o_4_andar
+lineage animar bater 0.42
+wait 8
+shot o_4_bater
+lineage ja fallen 9
+wait 14
+view 2
+lineage animar andar 0.25
+wait 8
+shot o_9_andar
+lineage animar bater 0.42
+wait 8
+shot o_9_bater
+view 1
+lineage animar voar 0.333
+wait 8
+shot o_9_voa1
+lineage animar voar 0.833
+wait 8
+shot o_9_voa2
+lineage ja fallen m
+wait 14
+view 2
+lineage animar andar 0.25
+wait 8
+shot o_m_andar
+lineage animar correr 0.25
+wait 8
+shot o_m_correr
+lineage animar bater 0.34
+wait 8
+shot o_m_bater1
+lineage animar bater 0.55
+wait 8
+shot o_m_bater2
+lineage animar pesado 0.44
+wait 8
+shot o_m_pesado1
+lineage animar pesado 0.6
+wait 8
+shot o_m_pesado2
+lineage animar poder 0.4
+wait 8
+shot o_m_poder
+view 1
+lineage animar andar 0.6
+wait 8
+shot o_m_costas
+lineage animar livre
+quit

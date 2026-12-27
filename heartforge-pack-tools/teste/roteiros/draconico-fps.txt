@@ -1,0 +1,29 @@
+# quanto cada etapa do Draconico custa, contra um humano. mods: neoorigins-2 FantasticWings puzzleslib ForgeConfigAPIPort iris-neoforge sodium-neoforge
+view 1
+wait 150
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd origin set @s neoorigins:class neoorigins:class_miner
+
+cmd origin set @s neoorigins:origin neoorigins:human
+wait 60
+cmd tp @s 0.5 -60 0.5 0 5
+wait 60
+fps humano
+cmd origin set @s neoorigins:origin neoorigins:draconic
+wait 60
+fps drac_0
+cmd origin evolve @s 1
+wait 60
+fps drac_1
+cmd origin evolve @s 2
+wait 60
+fps drac_2
+cmd origin evolve @s 3
+wait 60
+fps drac_3
+view 0
+wait 20
+fps drac_3_primeira_pessoa
+quit

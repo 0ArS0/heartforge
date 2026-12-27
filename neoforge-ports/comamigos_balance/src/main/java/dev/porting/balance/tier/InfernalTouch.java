@@ -81,6 +81,7 @@ public final class InfernalTouch {
         e.setCanceled(true);
         e.setCancellationResult(r);
         if (l instanceof ServerLevel sl) {
+            LineageTrials.touched((net.minecraft.server.level.ServerPlayer) p, pos.relative(hit.getDirection()));
             Vec3 at = hit.getLocation();
             sl.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 6, 0.08, 0.08, 0.08, 0.01);
         }

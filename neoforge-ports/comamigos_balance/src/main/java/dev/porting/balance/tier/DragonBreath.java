@@ -235,7 +235,38 @@ public final class DragonBreath {
         return f < 0.5f ? 0 : pct < 0.30f ? 1 : pct < 0.70f ? 2 : 3;
     }
 
-    private static boolean has(ServerPlayer sp) {
+    static void flush(ServerPlayer sp) {
+        syncBars(sp,state(sp));
+    }
+
+    static boolean canExhale(ServerPlayer sp) {
+        State s = state(sp);
+        return !sp.isInWaterOrBubble() && !sp.isSleeping() && !s.holding && s.breath == 0
+            && s.ignition == 0 && sp.getAirSupply() >= sp.getMaxAirSupply()/3;
+    }
+
+    /** Targeted heat without block destruction or spreading fire. */
+    static boolean warm(ServerPlayer sp) {
+        ServerLevel level = sp.serverLevel();
+        ItemStack held = sp.getMainHandItem();
+        if (!held.isEmpty()) {
+            if (level.getRecipeManager().getRecipeFor(RecipeType.SMOKING,new SingleRecipeInput(held),level).isEmpty())
+                return false;
+            cookHeldMeat(sp,level);
+            return true;
+        }
+        if (!(sp.pick(3,0,false) instanceof BlockHitResult hit) || hit.getType()!=HitResult.Type.BLOCK) return false;
+        BlockPos pos = hit.getBlockPos();
+        BlockState block = level.getBlockState(pos);
+        if (!sp.mayBuild() || !level.mayInteract(sp,pos) || !sp.mayUseItemAt(pos,hit.getDirection(),held)
+                || !(CampfireBlock.canLight(block) || CandleBlock.canLight(block))) return false;
+        if (!level.setBlockAndUpdate(pos,block.setValue(BlockStateProperties.LIT,true))) return false;
+        level.sendParticles(ParticleTypes.SMALL_FLAME,pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5,5,.1,.12,.1,.01);
+        play(sp,SoundEvents.CAMPFIRE_CRACKLE,.65f,1f);
+        return true;
+    }
+
+    static boolean has(ServerPlayer sp) {
         return ModList.get().isLoaded("neoorigins") && OriginsCompat.hasPower(sp, POWER);
     }
 
@@ -475,6 +506,7 @@ public final class DragonBreath {
             if (to.normalize().dot(look) < HALF_ANGLE_COS && d > 1.5) continue;
             if (l.clip(new ClipContext(m, c, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, sp)).getType() != HitResult.Type.MISS) continue;
             boolean hit = e.hurt(src, dmg);
+            if (hit) LineageTrials.breathed(sp, e);
             if (!e.fireImmune()) {
                 e.igniteForSeconds(rain ? 3 : 6);                               // keeps burning afterwards, like Fire Aspect
                 // inside the jet the air itself scorches: Ar Escaldante III (II in the rain), lingering 2 s after leaving the flames
@@ -534,6 +566,7 @@ public final class DragonBreath {
         play(sp, SoundEvents.CAMPFIRE_CRACKLE, 0.8f, 1.2f);
         play(sp, SoundEvents.GENERIC_EXTINGUISH_FIRE, 0.25f, 1.6f);
         say(sp, "comamigos_balance.breath.cooked", ChatFormatting.GOLD);
+        LineageTrials.cooked(sp, n);
     }
 
     private static Vec3 mouth(ServerPlayer sp) {

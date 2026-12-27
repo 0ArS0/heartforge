@@ -20,6 +20,7 @@ FIRE_FRAIL = [N + 'blazeling', N + 'cinderborn', N + 'fire_mage']
 BLIGHT = [N + 'sporeling', N + 'slime', N + 'sculkborn']
 FIEND = [F + 'fiend', F + 'fiend_two', F + 'fiend_three']
 ENT = ['comamigos_balance:ent']
+FALLEN = ['comamigos_balance:fallen_heart']
 
 # (races, line) — one line per affinity, shown on each race of the group
 AFF = [
@@ -43,6 +44,7 @@ AFF = [
     (ENT, 'Guardião do Bosque (Herbalista): o Toque da Vida custa metade da fome e se espalha pelas plantas em volta.'),
     (ENT, 'Muralha de Raízes (Sentinela): as Raízes Predatórias recarregam em 25 s.'),
     (ENT, 'Pomar Vivo (Fazendeiro): os frutos caem a cada 6 a 9 min.'),
+    (FALLEN, 'Deicida (Bruxo): cada golpe num grande chefe arranca 1 de essência, uma vez a cada 2 s.'),
     ([N + 'vampire'], 'Ascensão (vampiro de verdade): se a sede da noite te aceitar, seu corpo ganha mais 2 corações.'),
 ]
 
@@ -61,6 +63,8 @@ INTER = [
     ([N + 'automaton'], 'Você come só para abastecer o núcleo, sem sentir sabor: nada de Cozinheiro ou Fazendeiro.'),
     (ENT, 'Seiva não é sangue: nem vampiro, nem lobisomem.'),
     (ENT, 'Derrubar árvores seria derrubar irmãos: nada de Lenhador, lenhador de ofício ou açougueiro.'),
+    (FALLEN, 'Sem coração no peito, nem a sede da noite nem a fera da lua têm onde morar.'),
+    (FALLEN, 'A luz não aceita quem vive de um vazio: nada de Paladino nem de acólito.'),
     (UNDEAD + CONSTRUCT[:3], 'Uma vida comum de lavrador ou recém-chegado nunca foi a sua.'),
 ]
 

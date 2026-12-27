@@ -1,0 +1,79 @@
+# neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+wait 60
+cmd gamerule sendCommandFeedback true
+cmd gamerule doMobSpawning false
+cmd gamerule doWeatherCycle false
+cmd gamerule doDaylightCycle false
+cmd gamerule doFireTick false
+cmd gamerule naturalRegeneration true
+cmd difficulty normal
+cmd time set 1000
+cmd weather clear
+cmd gamemode survival
+cmd origin set @s neoorigins:class neoorigins:class_miner
+
+cmd origin set @s neoorigins:origin neoorigins:draconic
+wait 40
+cmd tp @s 0.5 -60 0.5 0 0
+lineage tela
+wait 50
+shotgui dr-01-abre
+click 0.6 0.55
+wait 20
+shotgui dr-02-acompanha
+shot fecha
+cmd fill 5 -61 5 7 -61 7 obsidian
+cmd fill 4 -60 4 8 -58 8 glass
+cmd fill 5 -60 5 7 -59 7 lava
+cmd tp @s 6.5 -60 6.5
+wait 200
+shot dr-03-hud-lava
+cmd tick rate 100
+wait 1050
+cmd heartforge linhagem @s ver
+cmd tick rate 20
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+shot dr-04-aviso
+cmd effect clear @s
+cmd item replace entity @s weapon.mainhand with minecraft:beef 12
+signature on
+wait 160
+signature off
+wait 10
+signature on
+wait 2
+signature off
+wait 100
+cmd heartforge linhagem @s ver
+cmd setblock -10 -60 0 water
+cmd tp @s -9.5 -60 0.5
+wait 90
+cmd setblock -10 -60 0 air
+cmd setblock 1 -60 3 minecraft:campfire
+cmd tp @s 0.5 -60 0.5 0 0
+wait 20
+cmd effect clear @s
+wait 260
+cmd heartforge linhagem @s ver
+cmd summon minecraft:zombie 2 -60 0 {Tags:["z"],NoAI:1b}
+wait 5
+cmd damage @e[tag=z,limit=1] 1 minecraft:player_attack by @s
+wait 25
+cmd heartforge linhagem @s ver
+cmd kill @e[tag=z]
+cmd setblock 0 -60 -2 minecraft:red_bed[part=foot,facing=north]
+cmd setblock 0 -60 -3 minecraft:red_bed[part=head,facing=north]
+cmd fill -2 -57 -5 2 -57 5 stone
+cmd tp @s 0.5 -60 -0.5 180 50
+cmd gamerule doDaylightCycle true
+cmd time set 14000
+wait 5
+use
+wait 130
+shot dr-04b-noite
+cmd gamerule doDaylightCycle false
+cmd heartforge linhagem @s ver
+cmd heartforge linhagem @s amanhecer
+wait 40
+quit

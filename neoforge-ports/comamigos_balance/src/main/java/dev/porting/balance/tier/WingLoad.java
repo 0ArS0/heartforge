@@ -98,7 +98,7 @@ public final class WingLoad {
 
     /** Server: wings awake for the group (Tier V+) or for this player's own evolution (Ascendido+). */
     static boolean awake(ServerPlayer sp) {
-        if (DRACONIC.equals(OriginsCompat.race(sp))) return raceTier(sp) >= 1;   // dragon wings: from the first evolution
+        if (DRACONIC.equals(OriginsCompat.race(sp))) return raceTier(sp) >= RACE_AWAKEN;   // dragon wings: they carry him from Ascendente on (owner, 2026-12-26; before: Despertar)
         return Tiers.current(sp.server) >= WingRules.FLIGHT_TIER || raceTier(sp) >= RACE_AWAKEN;
     }
 

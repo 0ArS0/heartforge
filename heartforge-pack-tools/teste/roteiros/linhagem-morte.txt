@@ -1,0 +1,66 @@
+# neoorigins-2 Origins-Fantasy : golpes recebidos e morte (ligue skip_initial_selection no gameplay.toml do cliente de teste)
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule doImmediateRespawn true
+cmd gamerule keepInventory true
+cmd difficulty normal
+cmd gamemode survival
+cmd origin set @s neoorigins:class neoorigins:class_miner
+
+cmd origin set @s neoorigins:origin origins_fantasy:fiend
+wait 40
+cmd origin evolve @s 1
+wait 40
+cmd time set 14000
+cmd tp @s 20.5 -60 0.5
+signature on
+wait 2
+signature off
+wait 20
+cmd tick rate 100
+wait 560
+cmd tick rate 20
+signature on
+wait 2
+signature off
+wait 30
+cmd heartforge linhagem @s ver
+cmd setblock 20 -60 0 lava
+wait 60
+cmd heartforge linhagem @s ver
+cmd kill @s
+wait 60
+cmd heartforge linhagem @s ver
+cmd origin set @s neoorigins:origin comamigos_balance:ent
+wait 40
+cmd origin evolve @s 1
+cmd time set 1000
+cmd tp @s 40.5 -60 0.5
+cmd effect give @s resistance 60 3
+wait 10
+cmd summon minecraft:husk 41 -60 1
+wait 60
+signature on
+wait 2
+signature off
+wait 7
+signature on
+wait 2
+signature off
+wait 6
+signature on
+wait 2
+signature off
+wait 220
+cmd heartforge linhagem @s ver
+cmd kill @e[type=husk]
+cmd gamerule hfLineageMemories false
+wait 20
+cmd heartforge linhagem @s ver
+lineage tela
+wait 60
+shotgui rs-regra
+cmd gamerule hfLineageMemories true
+wait 5
+quit

@@ -169,6 +169,12 @@
             "layer": "neoorigins:origin",
             "origin": "origins_fantasy:hag_two",
             "inverted": true
+          },
+          {
+            "type": "neoorigins:origin",
+            "layer": "neoorigins:origin",
+            "origin": "comamigos_balance:fallen_heart",
+            "inverted": true
           }
         ]
       }

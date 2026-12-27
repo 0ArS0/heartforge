@@ -1,0 +1,106 @@
+view 2
+wait 60
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd tp @s 0 -60 0 15 0
+hud off
+view 1
+lineage ja demon 9
+wait 12
+shot costas_demon_9
+lineage ja draconico 9
+wait 12
+shot costas_draconico_9
+lineage ja ent 9
+wait 12
+shot costas_ent_9
+lineage ja elfo 9
+wait 12
+shot costas_elfo_9
+lineage ja fallen 9
+wait 12
+shot costas_fallen_9
+lineage ja elfo 6
+wait 12
+shot costas_elfo_6
+lineage ja demon m
+wait 12
+shot costas_demon_m
+lineage ja demon 9
+walk on
+wait 14
+shot corre_demon_9
+lineage ja draconico 9
+wait 12
+shot corre_draconico_9
+lineage ja elfo 5
+wait 12
+shot corre_elfo_5
+walk off
+wait 10
+view 2
+lineage ja demon 7
+sneak on
+wait 8
+shot agacha_demon_7
+lineage ja fallen 9
+wait 8
+shot agacha_fallen_9
+sneak off
+cmd item replace entity @s armor.head with netherite_helmet
+cmd item replace entity @s armor.chest with netherite_chestplate
+cmd item replace entity @s armor.legs with netherite_leggings
+cmd item replace entity @s armor.feet with netherite_boots
+lineage ja demon 9
+wait 14
+shot armadura_demon_9
+lineage ja draconico 6
+wait 14
+shot armadura_draconico_6
+lineage ja ent 6
+wait 14
+shot armadura_ent_6
+lineage ja elfo 6
+wait 14
+shot armadura_elfo_6
+lineage ja fallen 8
+wait 14
+shot armadura_fallen_8
+cmd clear @s
+lineage ja demon 7
+wait 10
+lineage subir
+wait 14
+shot evolui_1
+wait 14
+shot evolui_2
+wait 10
+shot evolui_3
+wait 6
+shot evolui_4
+wait 20
+shot evolui_5
+lineage ja demon 9
+wait 5
+lineage encarnar
+wait 30
+shot encarna_1
+wait 24
+shot encarna_2
+wait 5
+shot encarna_3
+wait 30
+shot encarna_4
+lineage encarnar
+wait 24
+shot encarna_5
+lineage ja demon 9
+fps demon9
+lineage ja ent 9
+fps ent9
+lineage ja demon m
+fps demonM
+lineage sair
+fps nada
+quit

@@ -1,0 +1,57 @@
+# pack completo: a tela pela tecla, o caminho depois do Apice, o Coracao Caido e as asas do Draconico, sem e com shader
+view 1
+wait 200
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamemode survival
+cmd origin set @s neoorigins:class neoorigins:class_miner
+
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd tp @s 0.5 -60 0.5 0 5
+wait 100
+fps draconico_sem_shader
+lineage tela
+wait 60
+shotgui pc-1-tela
+fps tela
+lineage tela draconico 6 0
+wait 80
+shotgui pc-2-alem
+lineage tela draconico 10 1
+wait 80
+shotgui pc-3-encarnacao
+shot fecha
+cmd origin evolve @s 2
+wait 80
+hud off
+shot pc-4-drac-costas
+view 2
+wait 6
+shot pc-5-drac-frente
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+wait 100
+shot pc-6-caido-frente
+hud on
+view 0
+wait 10
+shot pc-7-caido-hud
+hud off
+view 2
+shaders on
+wait 300
+shot pc-8-caido-shader
+fps caido_shader
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+wait 100
+shot pc-9-drac-shader-frente
+view 1
+wait 10
+shot pc-10-drac-shader-costas
+hud on
+lineage tela
+wait 80
+shotgui pc-11-tela-shader
+quit

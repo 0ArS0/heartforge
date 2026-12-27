@@ -1,0 +1,51 @@
+shaders on
+view 2
+wait 100
+cmd time set noon
+cmd weather clear
+cmd tp @s 0 -60 0 15 0
+hud off
+lineage ja demon 9
+wait 16
+shot sh_demon_9
+lineage ja draconico 9
+wait 16
+shot sh_draconico_9
+lineage ja ent 9
+wait 16
+shot sh_ent_9
+lineage ja elfo 9
+wait 16
+shot sh_elfo_9
+lineage ja fallen 9
+wait 16
+shot sh_fallen_9
+lineage ja demon m
+wait 16
+shot sh_demon_m
+view 1
+lineage ja demon 9
+wait 14
+shot sh_costas_demon_9
+lineage ja elfo 9
+wait 14
+shot sh_costas_elfo_9
+cmd time set midnight
+view 2
+wait 40
+lineage ja demon 7
+wait 14
+shot sh_noite_demon_7
+lineage ja elfo 7
+wait 14
+shot sh_noite_elfo_7
+lineage ja fallen m
+wait 14
+shot sh_noite_fallen_m
+lineage ja draconico m
+wait 14
+shot sh_noite_draconico_m
+fps draconicoM
+lineage sair
+fps nada
+quit

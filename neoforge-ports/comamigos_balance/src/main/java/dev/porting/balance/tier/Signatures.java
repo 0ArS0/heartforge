@@ -93,7 +93,7 @@ public final class Signatures {
             "inchling_g", "sporeling", "frostborn", "strider", "siren_g", "piglin_g", "hiveling_g", "cinderborn", "sculkborn",
             "enderite", "necromancer", "gorgon", "kraken", "warden", "dwarf", "breeze", "monster_tamer", "vampire", "earth_mage",
             "water_mage", "fire_mage", "air_mage_g", "gravity_mage_g", "darkness_mage_g", "wraith", "skeleton", "slime", "asura",
-            "windwalker", "qi_cultivator", "golden_body", "iron_monk", "sword_immortal", "ent_g"};
+            "windwalker", "qi_cultivator", "golden_body", "iron_monk", "sword_immortal", "ent_g", "fallen_heart_g"};
     static final ResourceLocation WARDEN_RAGE = ResourceLocation.fromNamespaceAndPath("comamigos_balance", "warden_rage");
     private static final ResourceLocation WIND_SPEED = ResourceLocation.fromNamespaceAndPath("comamigos_balance", "sig/windwalker");
     private static final ResourceLocation WATER_MANA = ResourceLocation.fromNamespaceAndPath("comamigos_balance", "sig/water_mage");
@@ -156,6 +156,7 @@ public final class Signatures {
                 break;
             }
         }
+        if ("fallen_heart_g".equals(s.sig) && !s.sig.equals(found)) FallenHeart.reset(sp);
         s.sig = found;
     }
 
@@ -231,6 +232,7 @@ public final class Signatures {
     // ------------------------------------------------------------------ registration
     public static void register(IEventBus bus) {
         if (!ModList.get().isLoaded("neoorigins")) return;
+        FallenHeart.register(bus);
         bus.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> STATES.remove(e.getEntity().getUUID()));
         bus.addListener(ServerTickEvent.Post.class, e -> {
             long t = e.getServer().overworld().getGameTime();
@@ -331,6 +333,7 @@ public final class Signatures {
         if (!down || !s.sig.endsWith("_g")) return;
         ServerLevel l = sp.serverLevel();
         switch (s.sig) {
+            case "fallen_heart_g" -> FallenHeart.key(sp);
             case "ent_g" -> EntRace.onKey(sp);   // Enraizamento; agachado: Raízes Predatórias
             case "merling_g" -> {
                 if (!ready(sp, s, "Bolha das Marés", "k", 1800)) return;
@@ -430,6 +433,7 @@ public final class Signatures {
                 effect(sp, MobEffects.MOVEMENT_SPEED, 400, 0);
                 play(sp, SoundEvents.WITHER_SPAWN, 0.4f, 1.6f);
                 puff(sp, ParticleTypes.SOUL_FIRE_FLAME, 20, 0.4);
+                LineageTrials.pact(sp);
             }
             case "troll_g" -> {
                 if (!sp.onGround() || sp.isInWater()) {
@@ -726,6 +730,7 @@ public final class Signatures {
 
     // ------------------------------------------------------------------ tick
     private static void tick(ServerPlayer sp, St s, long t) {
+        if ("fallen_heart_g".equals(s.sig)) { FallenHeart.tick(sp); return; }
         ServerLevel l = sp.serverLevel();
         Vec3 pos = sp.position();
         boolean still = pos.distanceToSqr(s.lastPos) < 0.0004;

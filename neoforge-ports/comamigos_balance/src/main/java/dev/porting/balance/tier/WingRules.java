@@ -49,8 +49,8 @@ public final class WingRules {
             if (s.getTickCount() % 20 != 13) return;
             for (ServerPlayer sp : s.getPlayerList().getPlayers()) {
                 String want = WINGS.getOrDefault(OriginsCompat.race(sp), "");
-                // a Dracônico is born without wings: they grow with the first evolution
-                if (WingLoad.DRACONIC.equals(OriginsCompat.race(sp)) && WingLoad.raceTier(sp) < 1) want = "";
+                // the wings of a young Dracônico (client.DragonWings) cannot carry him yet: these are the ones that fly
+                if (WingLoad.DRACONIC.equals(OriginsCompat.race(sp)) && WingLoad.raceTier(sp) < WingLoad.RACE_AWAKEN) want = "";
                 if (want.equals(APPLIED.get(sp.getUUID()))) continue;
                 String name = sp.getGameProfile().getName();
                 run(s, want.isEmpty() ? "wings take " + name : "wings give " + name + " fantasticwings:" + want);

@@ -61,6 +61,11 @@ acrescente-o aqui no mesmo pull request que o corrige.
 
 ## Geradores
 
+- **O comando de origem aceita uma raça ausente da seleção.** Confira a lista `origins` de `origin_layers/origin.json` dentro do jar. A lista `exclude_random` só exclui do sorteio. Testar com `origin set` sozinho não valida o menu.
+
+- **`gen_affinities.py` está atrás dos textos publicados.** As linhas de afinidade e interdito foram melhoradas direto nos
+  JSON e o gerador devolve as antigas. Depois de rodá-lo, restaure com `git checkout` os `afinidade_*`, `interdito_*` e
+  `elf.json` que não eram o alvo da mudança.
 - **A ordem importa.** `gen_balance.py` reescreve arquivos de raça que `gen_races.py` também escreve, e
   `gen_affinities.py` lê o resultado dos dois. A ordem é: `gen_balance` → `gen_ent` → `gen_races` →
   `gen_affinities`. Rodar fora de ordem apaga as assinaturas das raças sem erro nenhum.
@@ -199,3 +204,27 @@ acrescente-o aqui no mesmo pull request que o corrige.
 - **Cliente leve no Linux.** `cliente-leve.sh` roda no Linux com `HEARTFORGE_ATLAUNCHER=~/.local/share/atlauncher`,
   `HEARTFORGE_INSTANCE=<pasta da instância>` e `JAVA_HOME` apontando para um Java 21 (o do ATLauncher fica em
   `runtimes/minecraft/java-runtime-delta/linux/java-runtime-delta`).
+
+- **Dois testes locais simultâneos podem trocar o jar durante a partida.** Antes de rodar testar-heartforge.ps1, confira se outro teste já iniciou na mesma pasta. A porta ainda pode estar livre durante o carregamento. Se houver sobreposição, descarte o resultado e repita isoladamente com o jar correto.
+
+- **"Target is invulnerable" no cliente leve.** O NeoOrigins protege quem ainda não terminou a escolha na tela, mesmo com a
+  raça dada por comando. Para testar golpes recebidos, ligue `[skip_initial_selection] enabled` no `gameplay.toml` do
+  cliente de teste.
+
+- **As asas do Dracônico são nossas, o voo é do Fantastic Wings.** O desenho vem de `looks3d/drac_wings.py` (exportado por
+  `looks3d/export_beyond.py draconico` para `heartforge_wings/`) e é posto no corpo por `client/DragonWings`; `LayerWingsMixin`
+  esconde o modelo do outro mod nele. Ao mexer em asa, confira que só um par aparece, parado e voando, nas etapas 0 a 3.
+
+- **Cliente leve com linhagens.** O NeoOrigins abre o seletor de classe por cima da tela até as duas escolhas existirem: dê
+  também a classe por comando, ou conclua o seletor com `click`. Dormir só passa a noite com `doDaylightCycle true`. Fechar
+  o cliente anterior é obrigatório antes do seguinte; o número em `_cliente/pid` nem sempre é o do jogo, confira a linha de
+  comando do `java.exe` (`teste/_cliente/args.txt`).
+- **Prova "de uma só vez" precisa de um fim escrito.** A noite fria do Dracônico guardava a contagem depois do amanhecer e
+  se completava em pedaços. Ao criar prova nova em `LineageTrials`, teste também o que deve zerá-la.
+- **Servidor de teste e cliente de teste ao mesmo tempo.** O servidor roda com prioridade baixa: com um jogo medindo FPS ao
+  lado, o carregamento das missões de outro mod passou de 60 s e o vigia derrubou o servidor. Rode um de cada vez. O erro do
+  Iron's Lib "Failed to handle Data response" é o site dele fora do ar ou o servidor já desligando: repita o teste.
+- **Tela que cobre tudo não pode pagar pelo que está atrás.** A tela da linhagem derrubava o FPS de 79 para 38 no pack completo:
+  o mundo seguia sendo desenhado por trás e o corpo (até 40 mil faces) era refeito a cada quadro. `LineageCoverMixin` não
+  desenha o mundo enquanto ela está aberta, e `LineageScreen.paint` pinta o corpo à parte, cerca de 30 vezes por segundo. Ao
+  mexer nela, rode `roteiros/linhagem-tela-fps.txt`; o cliente leve guarda o shader ligado da última vez, então confira qual é.

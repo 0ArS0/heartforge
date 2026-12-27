@@ -291,6 +291,34 @@
   "Nem %s resiste mais: os órgãos começam a derreter. Fuja AGORA.",
   "Nem %s resiste mais: os órgãos começam a derreter. Fuja AGORA."
  ],
+ "key.comamigos_balance.roar": [
+  "Rugido dracônico",
+  "Draconic roar"
+ ],
+ "key.comamigos_balance.warm": [
+  "Expiração térmica",
+  "Thermal exhale"
+ ],
+ "comamigos_balance.dragon.wait": [
+  "Teu fôlego retorna em %s s.",
+  "Your breath returns in %s s."
+ ],
+ "comamigos_balance.dragon.air": [
+  "Precisas de ar e da garganta livre.",
+  "You need air and a clear throat."
+ ],
+ "comamigos_balance.dragon.fuel": [
+  "Faltam brasas. Tuas glândulas precisam guardar %s.",
+  "Your glands must hold %s fuel."
+ ],
+ "comamigos_balance.dragon.target": [
+  "Segura alimento cru ou mira uma fogueira ou vela com a mão vazia.",
+  "Hold raw food or aim at a campfire or candle with an empty hand."
+ ],
+ "comamigos_balance.dragon.roar": [
+  "Teu rugido abalou %s criaturas.",
+  "Your roar shook %s creatures."
+ ],
  "key.comamigos_balance.dragon_breath": [
   "Habilidade da Raça (Assinatura)",
   "Habilidade da Raça (Assinatura)"

@@ -1,0 +1,191 @@
+# neoorigins-2 puzzleslib ForgeConfigAPIPort
+# Coracao Caido: percurso pessoal inteiro (Oco > Fragmentado > Devorador > Nexus) sem nenhuma prova contar abates.
+# Antes de rodar: [skip_initial_selection] enabled = true em _cliente/game/config/neoorigins/gameplay.toml. Sem isso o NeoOrigins
+# deixa invulneravel quem ainda nao escolheu tudo na tela, e as provas de defesa e resposta nunca recebem golpe.
+view 0
+wait 150
+cmd difficulty normal
+cmd time set midnight
+cmd gamerule doMobSpawning false
+cmd gamerule naturalRegeneration false
+cmd gamerule sendCommandFeedback true
+cmd gamemode survival
+cmd heartforge tier set 2
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+cmd origin set @s neoorigins:class neoorigins:class_miner
+cmd origin evolve @s 3
+wait 80
+# sair do ponto de chegada encerra a protecao de chegada, que deixa invulneravel
+cmd tp @s 60.5 -60 60.5 0 0
+wait 40
+cmd kill @e[type=!player]
+cmd say A1 vida do Oco, mesmo com a evolucao comum no Apice: esperado 14 + o que a classe der
+cmd attribute @s minecraft:generic.max_health get
+cmd attribute @s minecraft:generic.max_health modifier value get comamigos_balance:fallen_life
+cmd say A2 Falsa Cura: cura instantanea de 4 deve render 2
+cmd damage @s 6 minecraft:generic
+wait 15
+cmd data get entity @s Health
+cmd effect give @s minecraft:instant_health 1 0
+wait 10
+cmd data get entity @s Health
+cmd say A3 essencia: abate comum 3, grande chefe logo em seguida 12
+cmd summon zombie ~ ~ ~2 {NoAI:1b,Tags:[p1]}
+cmd damage @e[tag=p1,limit=1] 100 minecraft:player_attack by @s
+cmd summon warden ~ ~ ~4 {NoAI:1b,Tags:[p2]}
+cmd damage @e[tag=p2,limit=1] 2000 minecraft:player_attack by @s
+wait 30
+shot essencia15
+cmd say B prova do controle: tres especies ate a ultima batida. Porco e enderman ficam intactos
+cmd summon pig ~ ~ ~3 {NoAI:1b,Tags:[porco]}
+cmd summon enderman ~2 ~ ~2 {NoAI:1b,Tags:[ender]}
+cmd summon zombie ~ ~ ~3 {Tags:[a],PersistenceRequired:1b,attributes:[{id:generic.movement_speed,base:0}]}
+cmd summon skeleton ~1 ~ ~2 {NoAI:1b,Tags:[b]}
+cmd summon spider ~-2 ~ ~2 {NoAI:1b,Tags:[c]}
+wait 10
+cmd data get entity @e[tag=a,limit=1] Pos
+signature on
+wait 2
+signature off
+wait 50
+shot vazio_aberto
+wait 60
+cmd data get entity @e[tag=a,limit=1] Pos
+cmd data get entity @e[tag=a,limit=1] Health
+cmd data get entity @e[tag=porco,limit=1] Health
+cmd data get entity @e[tag=ender,limit=1] Health
+cmd attribute @s minecraft:generic.max_health modifier value get comamigos_balance:fallen_life
+cmd data get entity @s NeoForgeData.hf_fallen_heart
+shot fragmentado
+cmd kill @e[type=!player]
+wait 260
+shot barra
+cmd say C prova da defesa: ferido por tres presos no Vazio, fecha antes do fim
+cmd heartforge tier set 5
+cmd kill @e[type=!player]
+cmd summon warden ~ ~ ~4 {NoAI:1b,Tags:[p3]}
+cmd damage @e[tag=p3,limit=1] 2000 minecraft:player_attack by @s
+cmd summon warden ~ ~ ~4 {NoAI:1b,Tags:[p4]}
+cmd damage @e[tag=p4,limit=1] 2000 minecraft:player_attack by @s
+cmd effect give @s minecraft:saturation 5 5
+cmd tick sprint 1900t
+wait 160
+cmd summon zombie ~ ~ ~3 {NoAI:1b,Tags:[a2]}
+cmd summon skeleton ~1 ~ ~2 {NoAI:1b,Tags:[b2]}
+cmd summon spider ~-2 ~ ~2 {NoAI:1b,Tags:[c2]}
+wait 5
+signature on
+wait 2
+signature off
+wait 15
+cmd damage @s 1 minecraft:mob_attack by @e[tag=a2,limit=1]
+wait 22
+cmd damage @s 1 minecraft:mob_attack by @e[tag=b2,limit=1]
+wait 22
+cmd damage @s 1 minecraft:mob_attack by @e[tag=c2,limit=1]
+wait 10
+signature on
+wait 2
+signature off
+wait 10
+cmd attribute @s minecraft:generic.max_health modifier value get comamigos_balance:fallen_life
+cmd data get entity @s NeoForgeData.hf_fallen_heart
+shot devorador
+cmd say D prova da resposta: Wither e depois o Dragao
+cmd heartforge tier set 8
+cmd kill @e[type=!player]
+cmd effect give @s minecraft:saturation 5 5
+cmd effect give @s minecraft:instant_health 1 3
+cmd tick sprint 1900t
+wait 160
+cmd summon wither ~ ~ ~4 {NoAI:1b,Tags:[w]}
+wait 5
+signature on
+wait 2
+signature off
+wait 45
+cmd damage @s 1 minecraft:mob_attack by @e[tag=w,limit=1]
+wait 5
+signature on
+wait 2
+signature off
+wait 5
+cmd damage @e[tag=w,limit=1] 5 minecraft:player_attack by @s
+wait 5
+cmd data get entity @s NeoForgeData.hf_fallen_heart
+cmd damage @e[tag=w,limit=1] 5000 minecraft:player_attack by @s
+cmd summon warden ~ ~ ~4 {NoAI:1b,Tags:[p5]}
+cmd damage @e[tag=p5,limit=1] 5000 minecraft:player_attack by @s
+cmd effect give @s minecraft:saturation 5 5
+cmd tick sprint 1900t
+wait 160
+cmd summon ender_dragon ~ ~ ~5 {NoAI:1b,Tags:[dr]}
+wait 5
+signature on
+wait 2
+signature off
+wait 45
+cmd damage @s 1 minecraft:mob_attack by @e[tag=dr,limit=1]
+wait 5
+signature on
+wait 2
+signature off
+wait 5
+cmd damage @e[tag=dr,limit=1] 5 minecraft:player_attack by @s
+wait 5
+cmd attribute @s minecraft:generic.max_health modifier value get comamigos_balance:fallen_life
+cmd data get entity @s NeoForgeData.hf_fallen_heart
+shot nexus
+cmd kill @e[type=!player]
+cmd say E Ultimo Batimento: com 36 de essencia, golpe que deixa vivo com ate 4 pontos
+cmd effect give @s minecraft:instant_health 2 5
+wait 20
+cmd summon warden ~ ~ ~4 {NoAI:1b,Tags:[p6]}
+cmd damage @e[tag=p6,limit=1] 5000 minecraft:player_attack by @s
+cmd summon warden ~ ~ ~4 {NoAI:1b,Tags:[p7]}
+cmd damage @e[tag=p7,limit=1] 5000 minecraft:player_attack by @s
+cmd summon warden ~ ~ ~4 {NoAI:1b,Tags:[p8]}
+cmd damage @e[tag=p8,limit=1] 5000 minecraft:player_attack by @s
+wait 10
+cmd data get entity @s Health
+shot antes_batimento
+cmd damage @s 20 minecraft:generic
+wait 5
+cmd data get entity @s Health
+cmd data get entity @s AbsorptionAmount
+shot batimento
+cmd say F Reconstituicao: agachado, 8 s sem se ferir
+wait 170
+cmd data get entity @s Health
+sneak on
+wait 130
+sneak off
+cmd data get entity @s Health
+shot reconstituicao
+cmd say G trocar de raca tira os coracoes da raca; o percurso fica guardado
+cmd origin set @s neoorigins:origin neoorigins:human
+wait 60
+cmd attribute @s minecraft:generic.max_health modifier value get comamigos_balance:fallen_life
+cmd attribute @s minecraft:generic.max_health get
+cmd say H Draconico: ataque e velocidade no comeco e no Apice
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 0
+wait 40
+cmd attribute @s minecraft:generic.attack_damage get
+cmd attribute @s minecraft:generic.movement_speed get
+cmd origin evolve @s 3
+wait 40
+cmd attribute @s minecraft:generic.attack_damage get
+cmd attribute @s minecraft:generic.movement_speed get
+cmd say I rugido: 20 de vida, 30 com mais 60 por cento, e 60 de vida base que nao foge
+cmd kill @e[type=!player]
+cmd summon zombie ~ ~ ~4 {Tags:[r1],PersistenceRequired:1b}
+cmd summon zombie ~2 ~ ~4 {Tags:[r2],PersistenceRequired:1b,attributes:[{id:generic.max_health,base:30,modifiers:[{id:extra,amount:0.6,operation:add_multiplied_base}]}]}
+cmd summon zombie ~-2 ~ ~4 {Tags:[r3],PersistenceRequired:1b,attributes:[{id:generic.max_health,base:60}]}
+wait 4
+cmd attribute @e[tag=r2,limit=1] minecraft:generic.max_health get
+cmd heartforge rugido
+wait 3
+shot rugido
+wait 40
+quit

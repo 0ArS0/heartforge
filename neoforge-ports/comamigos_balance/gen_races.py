@@ -270,7 +270,7 @@ for oid in BURDEN:                                # races without a signature en
     write(ns, f'origins/origins/{path}.json', o)
 write('comamigos_balance', 'origins/powers/warden_rage.json', WARDEN_RAGE)
 _live = {f'sig_{oid.split(":")[1]}{suf}.json' for oid, (suf, _n, _d) in SIG.items()} | {f'{fardo(oid)}.json' for oid in BURDEN}
-_live |= {'sig_ent_g.json'}                      # the Ent (gen_ent.py) writes its own signature
+_live |= {'sig_ent_g.json', 'sig_fallen_heart_g.json'}  # signatures defined outside SIG
 _pdir = os.path.join(BAL, 'comamigos_balance', 'origins', 'powers')
 for _f in os.listdir(_pdir):                      # a race that changed its signature leaves no stale file behind
     if _f.startswith(('sig_', 'fardo_')) and _f not in _live:
@@ -294,6 +294,8 @@ if _dup:
     raise SystemExit(f'LORE entries already translated in POWER_PT (edit them there): {_dup}')
 
 layer = read('neoorigins', 'origins/origin_layers/origin.json')
+if 'comamigos_balance:fallen_heart' not in layer['origins']:
+    layer['origins'].append('comamigos_balance:fallen_heart')
 layer['origins'] = [o for o in layer['origins'] if not (isinstance(o, str) and o in DRAGONS)]
 write('neoorigins', 'origins/origin_layers/origin.json', layer)
 

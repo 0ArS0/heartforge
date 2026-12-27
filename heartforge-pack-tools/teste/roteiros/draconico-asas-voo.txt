@@ -1,0 +1,64 @@
+# Voo do Dracônico visto de lado e por trás, e as asas das etapas além do Ápice (prévia).
+# mods: neoorigins-2 FantasticWings puzzleslib ForgeConfigAPIPort iris-neoforge sodium-neoforge
+view 1
+wait 150
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamemode survival
+hud off
+shaders on
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+cmd tp @s 0.5 -60 0.5 0 -10
+wait 80
+cmd heartforge impulso
+wait 16
+shot voo_costas_1
+wait 3
+shot voo_costas_2
+view 2
+wait 5
+shot voo_frente
+view 1
+cmd tp @s 0.5 -60 0.5 0 5
+wait 40
+cmd gamemode creative
+lineage ja draconico 4
+wait 14
+shot alem_4
+lineage ja draconico 5
+wait 14
+shot alem_5
+lineage ja draconico 6
+wait 14
+shot alem_6
+lineage ja draconico 7
+wait 14
+shot alem_7
+lineage ja draconico 8
+wait 14
+shot alem_8
+lineage ja draconico 9
+wait 14
+shot alem_9
+lineage animar voar 0.1
+wait 14
+shot alem_9_voar_a
+lineage animar voar 0.35
+wait 14
+shot alem_9_voar_b
+lineage animar planar 0.2
+wait 14
+shot alem_9_planar
+lineage animar poder 0.5
+wait 14
+shot alem_9_poder
+view 2
+lineage animar pesado 0.4
+wait 14
+shot alem_9_pesado
+lineage animar bater 0.4
+wait 14
+shot alem_9_bater
+quit

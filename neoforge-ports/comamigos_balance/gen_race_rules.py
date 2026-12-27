@@ -21,10 +21,11 @@ TINY = [N + 'tiny', N + 'inchling']
 UNHOLY = [F + 'fiend', F + 'fiend_two', F + 'fiend_three', F + 'hag', F + 'hag_two']   # sangue infernal / pacto profano
 HUGE = [F + 'ogre', F + 'troll', N + 'golem']
 ENT = ['comamigos_balance:ent']
+FALLEN = ['comamigos_balance:fallen_heart']
 
 # origin -> races that can NOT pick it
 CLASS_RULES = {
-    N + 'class_paladin': UNDEAD + UNHOLY,        # a luz rejeita quem a morte ou o inferno já reclamou
+    N + 'class_paladin': UNDEAD + UNHOLY + FALLEN,        # a luz rejeita quem a morte ou o inferno já reclamou
     N + 'class_titan': TINY,
     N + 'class_rogue': HUGE,                     # grandes demais para andar nas sombras
     N + 'class_fisher': FIRE,                    # a água fere
@@ -33,7 +34,7 @@ CLASS_RULES = {
     N + 'class_lumberjack': ENT,                 # derrubar árvores seria derrubar irmãos
 }
 BACKGROUND_RULES = {
-    'origins_backgrounds:acolyte': UNDEAD + UNHOLY,      # nenhum templo aceitaria
+    'origins_backgrounds:acolyte': UNDEAD + UNHOLY + FALLEN,      # nenhum templo aceitaria
     'origins_backgrounds:fisher': FIRE,
     'origins_backgrounds_two:angler': FIRE,
     'origins_backgrounds:farmhand': UNDEAD + CONSTRUCT,   # vida comum de quem nunca morreu nem foi forjado

@@ -1,0 +1,209 @@
+view 2
+wait 40
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd tp @s 0 -60 0 180 0
+hud off
+lineage ja draconico 8
+wait 14
+view 2
+lineage animar voar 0.000
+wait 8
+shot v_draconico8_f0
+lineage animar voar 0.333
+wait 8
+shot v_draconico8_f2
+lineage animar voar 0.833
+wait 8
+shot v_draconico8_f5
+view 1
+lineage animar voar 0.333
+wait 6
+shot v_draconico8_c2
+lineage animar voar 0.833
+wait 6
+shot v_draconico8_c5
+lineage animar planar 0.3
+wait 6
+shot v_draconico8_cp
+lineage animar livre
+lineage ja demon 8
+wait 14
+view 2
+lineage animar voar 0.000
+wait 8
+shot v_demon8_f0
+lineage animar voar 0.333
+wait 8
+shot v_demon8_f2
+lineage animar voar 0.833
+wait 8
+shot v_demon8_f5
+view 1
+lineage animar voar 0.333
+wait 6
+shot v_demon8_c2
+lineage animar voar 0.833
+wait 6
+shot v_demon8_c5
+lineage animar planar 0.3
+wait 6
+shot v_demon8_cp
+lineage animar livre
+lineage ja draconico m
+wait 14
+view 2
+lineage animar voar 0.000
+wait 8
+shot v_draconicom_f0
+lineage animar voar 0.333
+wait 8
+shot v_draconicom_f2
+lineage animar voar 0.833
+wait 8
+shot v_draconicom_f5
+view 1
+lineage animar voar 0.333
+wait 6
+shot v_draconicom_c2
+lineage animar voar 0.833
+wait 6
+shot v_draconicom_c5
+lineage animar planar 0.3
+wait 6
+shot v_draconicom_cp
+lineage animar livre
+lineage ja demon m
+wait 14
+view 2
+lineage animar voar 0.000
+wait 8
+shot v_demonm_f0
+lineage animar voar 0.333
+wait 8
+shot v_demonm_f2
+lineage animar voar 0.833
+wait 8
+shot v_demonm_f5
+view 1
+lineage animar voar 0.333
+wait 6
+shot v_demonm_c2
+lineage animar voar 0.833
+wait 6
+shot v_demonm_c5
+lineage animar planar 0.3
+wait 6
+shot v_demonm_cp
+lineage animar livre
+lineage ja elfo m
+wait 14
+view 2
+lineage animar voar 0.000
+wait 8
+shot v_elfom_f0
+lineage animar voar 0.333
+wait 8
+shot v_elfom_f2
+lineage animar voar 0.833
+wait 8
+shot v_elfom_f5
+view 1
+lineage animar voar 0.333
+wait 6
+shot v_elfom_c2
+lineage animar voar 0.833
+wait 6
+shot v_elfom_c5
+lineage animar planar 0.3
+wait 6
+shot v_elfom_cp
+lineage animar livre
+view 2
+lineage ja draconico m
+wait 14
+shot m_draconico_0
+lineage animar bater 0.35
+wait 6
+shot m_draconico_bater
+lineage animar pesado 0.4
+wait 6
+shot m_draconico_pesado
+lineage animar poder 0.5
+wait 6
+shot m_draconico_poder
+lineage animar andar 0.25
+wait 8
+shot m_draconico_andar
+lineage animar livre
+wait 6
+lineage ja demon m
+wait 14
+shot m_demon_0
+lineage animar bater 0.35
+wait 6
+shot m_demon_bater
+lineage animar pesado 0.4
+wait 6
+shot m_demon_pesado
+lineage animar poder 0.5
+wait 6
+shot m_demon_poder
+lineage animar andar 0.25
+wait 8
+shot m_demon_andar
+lineage animar livre
+wait 6
+lineage ja ent m
+wait 14
+shot m_ent_0
+lineage animar bater 0.35
+wait 6
+shot m_ent_bater
+lineage animar pesado 0.4
+wait 6
+shot m_ent_pesado
+lineage animar poder 0.5
+wait 6
+shot m_ent_poder
+lineage animar andar 0.25
+wait 8
+shot m_ent_andar
+lineage animar livre
+wait 6
+lineage ja elfo m
+wait 14
+shot m_elfo_0
+lineage animar bater 0.35
+wait 6
+shot m_elfo_bater
+lineage animar pesado 0.4
+wait 6
+shot m_elfo_pesado
+lineage animar poder 0.5
+wait 6
+shot m_elfo_poder
+lineage animar andar 0.25
+wait 8
+shot m_elfo_andar
+lineage animar livre
+wait 6
+lineage ja fallen m
+wait 14
+shot m_fallen_0
+lineage animar bater 0.35
+wait 6
+shot m_fallen_bater
+lineage animar pesado 0.4
+wait 6
+shot m_fallen_pesado
+lineage animar poder 0.5
+wait 6
+shot m_fallen_poder
+lineage animar andar 0.25
+wait 8
+shot m_fallen_andar
+lineage animar livre
+wait 6
+quit

@@ -26,6 +26,7 @@ public class ComamigosBalance {
     public ComamigosBalance(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, BalanceConfig.SPEC);
         ModItems.register(modBus);
+        dev.porting.balance.tier.DragonRoars.register(modBus);
         dev.porting.balance.statue.BossStatue.register(modBus);   // estátuas-troféu dos chefes
         dev.porting.balance.tier.AncientSaplings.register(modBus);   // mudas das árvores gigantes do Bosque Exuberante (bétulas e carvalho)
         if (ModList.get().isLoaded("ftbquests") && ModList.get().isLoaded("ftbteams"))
@@ -38,6 +39,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.FiendSync.registerPayload(modBus);
         dev.porting.balance.tier.HunterMark.registerPayload(modBus);
         dev.porting.balance.tier.WingLoad.registerPayload(modBus);
+        dev.porting.balance.tier.LineageNet.register(modBus);
         dev.porting.balance.tier.Omen.registerPayload(modBus);
         modBus.addListener(AddPackFindersEvent.class, event -> {
             if (event.getPackType() == PackType.SERVER_DATA) {
@@ -55,6 +57,8 @@ public class ComamigosBalance {
             dev.porting.balance.tier.AutomatonCore.registerCommand(e.getDispatcher());
             if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.EntRace.registerCommand(e.getDispatcher());
             if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.WingDash.registerCommand(e.getDispatcher());
+            if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.DragonVoice.commands(e.getDispatcher());
+            if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.LineageMemories.commands(e.getDispatcher());
         });
         TierEvents.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.Curses.registerEvents(NeoForge.EVENT_BUS);
@@ -62,6 +66,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.AutomatonCore.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.SkillPoints.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.DragonBreath.register(NeoForge.EVENT_BUS);
+        if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.DragonVoice.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.FireBody.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.FiendFlesh.register(NeoForge.EVENT_BUS);   // Demônio: carne morta defumada sem castigo, carne viva queima
         dev.porting.balance.tier.FiendSync.register(NeoForge.EVENT_BUS);    // Demônio: poderes que o cliente precisa saber
@@ -81,6 +86,7 @@ public class ComamigosBalance {
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.EntRace.register(NeoForge.EVENT_BUS);   // Ent, Guardião Ancestral
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.DraconicEruption.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.WingDash.register(NeoForge.EVENT_BUS);   // Dracônico: Impulso Alar
+        if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.LineageMemories.register(NeoForge.EVENT_BUS);   // evoluir por lembranças vividas, não por abates
         dev.porting.balance.tier.Burdens.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.Omen.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.LootShares.register(NeoForge.EVENT_BUS);
@@ -124,6 +130,9 @@ public class ComamigosBalance {
             dev.porting.balance.client.RaceLookClient.register(modBus);   // Demônio, Ent e Elfo: visual esculpido por estágio
             dev.porting.balance.client.KeyDefaults.register(NeoForge.EVENT_BUS);   // teclas padrão do pack (config/heartforge/teclas.txt)
             dev.porting.balance.client.BrokenItemDecorator.register(modBus, NeoForge.EVENT_BUS);   // rachaduras nos itens partidos
+            dev.porting.balance.client.LineageHud.register(modBus, NeoForge.EVENT_BUS);   // lembrança acompanhada, avisos e a tela da linhagem no lugar da de origens
+            dev.porting.balance.client.LineageGallery.register(modBus, NeoForge.EVENT_BUS);   // /linhagem: ver em si as formas das raças, só nesta tela
+            dev.porting.balance.client.DragonWings.register(modBus, NeoForge.EVENT_BUS);   // as asas do Dracônico, em todas as etapas
             dev.porting.balance.client.DraconicClient.register(modBus);   // Dracônico: escamas, garras, brilho da Brasa
             dev.porting.balance.client.StoneTintFix.register(modBus);   // pedras tingidas do Waystones x terreno distante
             dev.porting.balance.client.HeatOverlay.register(modBus);

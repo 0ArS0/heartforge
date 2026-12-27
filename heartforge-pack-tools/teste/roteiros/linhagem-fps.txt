@@ -1,0 +1,36 @@
+# quanto a tela e as racas custam, contra um humano. mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort iris-neoforge sodium-neoforge
+view 1
+wait 150
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd origin set @s neoorigins:class neoorigins:class_miner
+
+cmd origin set @s neoorigins:origin neoorigins:human
+wait 60
+cmd tp @s 0.5 -60 0.5 0 5
+wait 60
+fps humano
+cmd origin set @s neoorigins:origin neoorigins:draconic
+wait 60
+fps drac_0
+lineage tela
+wait 60
+fps tela_etapa_1
+lineage tela draconico 9 0
+wait 80
+fps tela_etapa_9
+shot x
+cmd origin evolve @s 3
+wait 60
+fps drac_3
+shaders on
+wait 200
+fps drac_3_shader
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+wait 60
+fps caido_0_shader
+cmd origin set @s neoorigins:origin neoorigins:human
+wait 60
+fps humano_shader
+quit

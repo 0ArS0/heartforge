@@ -1,0 +1,156 @@
+# neoorigins-2 Origins-Fantasy
+wait 60
+cmd gamerule sendCommandFeedback true
+cmd gamerule doMobSpawning false
+cmd gamerule doWeatherCycle false
+cmd gamerule doDaylightCycle false
+cmd gamerule doFireTick false
+cmd gamerule naturalRegeneration true
+cmd difficulty normal
+cmd time set 1000
+cmd weather clear
+cmd gamemode survival
+cmd origin set @s neoorigins:class neoorigins:class_miner
+
+cmd origin set @s neoorigins:origin origins_fantasy:fiend
+wait 40
+cmd tp @s 0.5 -60 0.5 0 0
+cmd time set 14000
+cmd summon minecraft:zombie 2 -60 0 {Tags:["z"],NoAI:1b,Health:20f}
+signature on
+wait 2
+signature off
+wait 10
+cmd damage @e[tag=z,limit=1] 1 minecraft:player_attack by @s
+wait 420
+cmd heartforge linhagem @s ver
+cmd kill @e[tag=z]
+cmd clear @s
+cmd tp @s 0.5 -60 0.5 0 60
+sneak on
+wait 5
+use
+wait 5
+sneak off
+cmd summon minecraft:husk 0 -60 2 {NoAI:1b,Fire:200s}
+cmd summon minecraft:husk 1 -60 2 {NoAI:1b,Fire:200s}
+cmd summon minecraft:husk -1 -60 2 {NoAI:1b,Fire:200s}
+wait 40
+cmd heartforge linhagem @s ver
+cmd kill @e[type=husk]
+cmd origin evolve @s 2
+cmd heartforge linhagem @s ver
+cmd setblock 3 -61 3 soul_sand
+cmd setblock 3 -60 3 soul_fire
+cmd setblock 2 -60 3 candle[candles=4,lit=true]
+wait 120
+cmd heartforge linhagem @s ver
+cmd effect give @s instant_health 1 5
+cmd attribute @s minecraft:generic.max_health base set 40
+cmd damage @s 14 minecraft:magic
+cmd effect give @s saturation 1 5
+sneak on
+wait 5
+signature on
+wait 2
+signature off
+sneak off
+cmd summon minecraft:husk 0 -60 3 {NoAI:1b,Health:1000f,attributes:[{id:"minecraft:generic.max_health",base:1000}]}
+cmd summon minecraft:husk 1 -60 3 {NoAI:1b,Health:1000f,attributes:[{id:"minecraft:generic.max_health",base:1000}]}
+cmd summon minecraft:husk -1 -60 3 {NoAI:1b,Health:1000f,attributes:[{id:"minecraft:generic.max_health",base:1000}]}
+cmd summon minecraft:husk 2 -60 4 {NoAI:1b,Health:1000f,attributes:[{id:"minecraft:generic.max_health",base:1000}]}
+wait 270
+cmd heartforge linhagem @s ver
+cmd kill @e[type=husk]
+cmd attribute @s minecraft:generic.max_health base set 20
+cmd origin set @s neoorigins:origin comamigos_balance:ent
+cmd time set 1000
+wait 40
+cmd tp @s 20.5 -60 0.5 0 60
+cmd clear @s
+cmd setblock 20 -60 1 minecraft:oak_sapling
+wait 5
+use
+wait 15
+cmd heartforge linhagem @s ver
+cmd item replace entity @s weapon.mainhand with minecraft:birch_sapling 9
+cmd setblock 20 -60 1 air
+wait 10
+use
+wait 10
+cmd setblock 20 -60 1 minecraft:birch_log
+wait 120
+cmd heartforge linhagem @s ver
+cmd clear @s
+cmd setblock 20 -60 1 air
+cmd summon minecraft:pig 21 -60 2
+cmd summon minecraft:pig 20 -60 2
+cmd summon minecraft:pig 19 -60 2
+cmd summon minecraft:pig 19 -60 1
+cmd summon minecraft:pig 21 -60 0
+sneak on
+wait 5
+signature on
+wait 2
+signature off
+sneak off
+wait 110
+cmd heartforge linhagem @s ver
+lineage tela
+wait 60
+shotgui en-01
+shot fecha
+cmd origin evolve @s 2
+wait 30
+cmd setblock 18 -60 4 poppy
+cmd setblock 19 -60 4 dandelion
+cmd setblock 20 -60 4 allium
+cmd setblock 21 -60 4 cornflower
+cmd setblock 22 -60 4 azure_bluet
+wait 120
+cmd heartforge linhagem @s ver
+cmd origin set @s neoorigins:origin origins_fantasy:elf
+wait 40
+cmd time set 13000
+cmd tp @s 20.5 -60 0.5 -90 0
+wait 40
+cmd item replace entity @s weapon.mainhand with minecraft:bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd summon minecraft:husk 26 -60 0 {NoAI:1b,Tags:["h"],Health:1000f,attributes:[{id:"minecraft:generic.max_health",base:1000}]}
+hold on
+wait 25
+hold off
+wait 25
+hold on
+wait 25
+hold off
+wait 25
+walk on
+wait 60
+walk off
+cmd heartforge linhagem @s ver
+cmd origin evolve @s 1
+cmd time set 18000
+cmd kill @e[type=husk]
+cmd summon minecraft:husk 66 -60 0 {NoAI:1b,Tags:["h"],Health:1000f,attributes:[{id:"minecraft:generic.max_health",base:1000}]}
+cmd tp @s 20.5 -60 0.5 -90 -8
+wait 20
+hold on
+wait 25
+hold off
+wait 60
+cmd tp @s 20.5 -60 0.5 -90 -5
+hold on
+wait 25
+hold off
+wait 60
+cmd heartforge linhagem @s ver
+cmd origin evolve @s 2
+cmd fill 20 160 20 24 160 24 stone
+cmd tp @s 22.5 161 22.5
+wait 60
+cmd heartforge linhagem @s ver
+lineage tela
+wait 60
+shotgui el-01
+quit

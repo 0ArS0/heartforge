@@ -65,6 +65,7 @@ public final class RaceRules {
     static final Set<String> FIEND = Set.of(F + "fiend", F + "fiend_two", F + "fiend_three");
     static final Set<String> UNHOLY = union(FIEND, Set.of(F + "hag", F + "hag_two"));
     static final Set<String> ENT = Set.of(EntRace.RACE);
+    static final Set<String> FALLEN = Set.of(FallenHeart.RACE);
 
     // ---- class / background rules (must match gen_race_rules.py) ----
     static final ResourceLocation CLASS_LAYER = ResourceLocation.parse("neoorigins:class");
@@ -72,7 +73,7 @@ public final class RaceRules {
     static final ResourceLocation RACE_LAYER = ResourceLocation.parse("neoorigins:origin");
     static final Set<String> FIRE_FRAIL = Set.of(N + "blazeling", N + "cinderborn", N + "fire_mage");
     static final Map<String, Set<String>> FORBIDDEN = Map.ofEntries(
-            Map.entry(N + "class_paladin", union(UNDEAD, UNHOLY)),
+            Map.entry(N + "class_paladin", union(UNDEAD, union(UNHOLY, FALLEN))),
             Map.entry(N + "class_titan", Set.of(N + "tiny", N + "inchling")),
             Map.entry(N + "class_rogue", Set.of(F + "ogre", F + "troll", N + "golem")),
             Map.entry(N + "class_fisher", FIRE_FRAIL),
@@ -81,7 +82,7 @@ public final class RaceRules {
             Map.entry(N + "class_lumberjack", ENT),
             Map.entry("origins_backgrounds_two:woodsman", ENT),
             Map.entry("origins_backgrounds_two:butcher", ENT),
-            Map.entry("origins_backgrounds:acolyte", union(UNDEAD, UNHOLY)),
+            Map.entry("origins_backgrounds:acolyte", union(UNDEAD, union(UNHOLY, FALLEN))),
             Map.entry("origins_backgrounds:fisher", FIRE_FRAIL),
             Map.entry("origins_backgrounds_two:angler", FIRE_FRAIL),
             Map.entry("origins_backgrounds:farmhand", union(UNDEAD, CONSTRUCT)),
@@ -109,6 +110,7 @@ public final class RaceRules {
         GROVE_GUARDIAN(ENT, N + "class_herbalist"),
         ROOT_WALL(ENT, N + "class_sentinel"),
         LIVING_ORCHARD(ENT, N + "class_farmer"),
+        DEICIDE(FALLEN, ISS + "warlock"),
         VAMPIRE_ASCENT(Set.of(N + "vampire"), null);   // race + the Vampirism vampire faction
 
         final Set<String> races;
@@ -224,11 +226,13 @@ public final class RaceRules {
                 if (UNDEAD.contains(race) && !race.equals(N + "vampire")) return "A morte já te reclamou; a noite não tem o que oferecer.";
                 if (BLIGHT.contains(race)) return "A praga não reconhece seu corpo como carne.";
                 if (ENT.contains(race)) return "Seiva não é sangue: a sede da noite não tem o que beber em você.";
+                if (FALLEN.contains(race)) return "A sede procura um coração no seu peito e só encontra o vazio.";
             }
             case "werewolf" -> {
                 if (CONSTRUCT.contains(race) || UNDEAD.contains(race) || BLIGHT.contains(race) || race.equals(N + "draconic"))
                     return "A fera da lua não encontra um coração quente para morar.";
                 if (ENT.contains(race)) return "A fera da lua não cria raízes em madeira.";
+                if (FALLEN.contains(race)) return "A fera da lua não mora num peito sem coração.";
             }
             case "hunter" -> {
                 if (UNDEAD.contains(race)) return "O alho da injeção queima o que já está morto.";
@@ -392,6 +396,9 @@ public final class RaceRules {
         switch (a) {
             case DRAGON_KNIGHT -> {
                 if (melee) DragonBreath.addFuel(sp, 3f);
+            }
+            case DEICIDE -> {   // 1 de essência por golpe em grande chefe, uma vez a cada 2 s
+                if (Signatures.isBoss(e.getEntity()) && ready(sp, 40)) FallenHeart.addEssence(sp, 1);
             }
             case PACT_HAG -> {
                 if (ready(sp, 160)) e.getEntity().addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0), sp);
