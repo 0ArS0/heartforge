@@ -50,7 +50,8 @@ import java.util.Set;
  * show, "glow" pieces shine, and some pieces are painted with the wearer's own skin (the Elf's ears). A look may have
  * a tail (chain of segments), palette variants (the Ent's leaves follow his water) and extras (the Ent's forest mask).
  * Which look, stage and variant comes from the race team the server keeps (tier.RaceTeams):
- * hf_fiend_<infusão 0-3>.<stage>, hf_ent_<leaf 0-3>[m].<stage>, hf_elf[_two].<stage>.
+ * hf_fiend_<infusão 0-3>.<stage>, hf_ent_<leaf 0-3>[m].<stage>, hf_elf[_two].<stage>, hf_fallen_heart.<stage> (his own
+ * reconstruction, not the race evolution).
  */
 public final class RaceLookClient {
     private RaceLookClient() {}
@@ -104,8 +105,8 @@ public final class RaceLookClient {
         }
     }
 
-    private static final Look FIEND = new Look("fiend"), ENT = new Look("ent"), ELF = new Look("elf");
-    private static final Look[] LOOKS = {FIEND, ENT, ELF};
+    private static final Look FIEND = new Look("fiend"), ENT = new Look("ent"), ELF = new Look("elf"), FALLEN = new Look("fallen");
+    private static final Look[] LOOKS = {FIEND, ENT, ELF, FALLEN};
     private static final Map<String, List<BakedQuad>> QUADS = new HashMap<>();
 
     public static void register(IEventBus modBus) {
@@ -156,7 +157,16 @@ public final class RaceLookClient {
             float night = Mth.clamp((1f - p.clientLevel.getSkyDarken(partialTick)) / 0.8f, 0f, 1f);
             return new State(ELF, key, "", ELF_K[st - '0'] * (0.65f + 0.35f * night), "sempre");
         }
+        if (body.equals("fallen_heart")) return new State(FALLEN, key, "", beat(st - '0', p.tickCount + partialTick), null);
         return null;
+    }
+
+    /** The heart: nothing beats in the Oco, a stumbling beat in the Fragmentado, a steady double one from the Devorador on. */
+    private static float beat(int stage, float age) {
+        if (stage == 0) return 0.6f;
+        float x = Mth.frac(age / 28f + (stage == 1 ? 0.45f * Mth.sin(age * 0.045f) : 0f));
+        float a = (x - 0.12f) / 0.07f, b = (x - 0.36f) / 0.08f;
+        return 0.62f + 0.38f * Math.min(1f, (float) (Math.exp(-a * a) + 0.65 * Math.exp(-b * b)));
     }
 
     private static List<BakedQuad> quads(Look look, String part) {
@@ -182,7 +192,7 @@ public final class RaceLookClient {
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, float limbSwing,
                            float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (p.isInvisible() || p.isSpectator()) return;
+            if (p.isInvisible() || p.isSpectator() || LineageGallery.on(p)) return;
             State st = state(p, partialTick);
             if (st == null || (st.look.names.isEmpty() && st.look.skin.isEmpty())) return;
             Look look = st.look;

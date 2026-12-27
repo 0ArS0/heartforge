@@ -7,3 +7,8 @@ dependencies {
 base {
     archivesName = "heartforge-neoforge-${rootProject.minecraft_version}"
 }
+
+// First studies of the forms, no longer read by anything.
+processResources {
+    exclude 'heartforge_gallery/*.gz'
+}

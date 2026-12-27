@@ -1,0 +1,23 @@
+# neoorigins-2 Origins-Fantasy : a tecla da origem abre a tela da linhagem, e o botao "Origem e oficio" a antiga
+wait 100
+cmd origin set @s neoorigins:origin neoorigins:draconic
+wait 40
+key key.neoorigins.view_info
+wait 20
+click 0.143 0.26
+wait 10
+click 0.58 0.95
+wait 30
+shotgui ab-1
+click 0.143 0.26
+wait 10
+click 0.58 0.95
+wait 60
+shot ab-2
+key key.neoorigins.view_info
+wait 60
+shotgui ab-3
+click 0.80 0.03
+wait 50
+shotgui ab-4
+quit

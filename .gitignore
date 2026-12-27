@@ -54,3 +54,6 @@ heartforge.env
 !/test-server/user_jvm_args.txt
 rcon.env
 /heartforge-pack-tools/zips/extras/seed.txt
+
+# Evolucoes.html e outras paginas geradas para imprimir
+/heartforge-pack-tools/_docs/

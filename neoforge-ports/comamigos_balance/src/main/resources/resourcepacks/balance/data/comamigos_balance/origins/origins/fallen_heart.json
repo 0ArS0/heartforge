@@ -1,0 +1,25 @@
+{
+  "name": {
+    "text": "Coração Caído"
+  },
+  "description": {
+    "text": "Arrancaram o seu coração e você continuou de pé. Frágil no começo, se refaz com o que toma dos mortos: Oco, Fragmentado, Devorador e, por fim, Nexus."
+  },
+  "icon": {
+    "id": "minecraft:echo_shard"
+  },
+  "impact": "high",
+  "order": 71,
+  "powers": [
+    "comamigos_balance:sig_fallen_heart_g",
+    "comamigos_balance:fallen_essencia",
+    "comamigos_balance:fallen_reconstituicao",
+    "comamigos_balance:fallen_falsa_cura",
+    "comamigos_balance:fallen_ultimo_batimento",
+    "comamigos_balance:fallen_ritmos",
+    "comamigos_balance:afinidade_fallen_heart",
+    "comamigos_balance:interdito_fallen_heart"
+  ],
+  "upgrades": [],
+  "tier_powers": []
+}

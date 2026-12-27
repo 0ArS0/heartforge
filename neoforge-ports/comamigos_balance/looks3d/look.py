@@ -43,7 +43,7 @@ def tail_angles(anim, n, k, age=0.0, swing=0.0, speed=0.0):
 
 def skin_quads(P):
     """[(corners px, normal, shade)] for the layer painted with the wearer's skin."""
-    return [(c, d, s) for c, d, s in DV.quads([(c, d, round(s, 2)) for c, d, s in P.faces_skin()])]
+    return [(c, d, s) for c, d, s in DV.quads([(c, d, round(s, 2)) for c, d, s in getattr(P, 'faces_skin', list)()])]
 
 
 def export_look(assets, name, builds, ramps, glow, tails=None, variants=None):
@@ -120,6 +120,11 @@ def export_look(assets, name, builds, ramps, glow, tails=None, variants=None):
 
 
 # ---------------------------------------------------------------------------------------------------------- preview
+def skin_colour(i, corners, shade):
+    """What stands for the wearer's skin in a preview. The gallery swaps this for the texel the client reads."""
+    return tuple(int(v * shade) for v in SKIN_PREVIEW)
+
+
 def scene(parts, ramps, glow, tail=None, extras=(), age=0.0, swing=0.0, speed=0.0, walk=0.0):
     T, R, Sc = DP.T, DP.R, DP.Sc
     sw = math.sin(swing * 0.6662) * walk
@@ -142,7 +147,7 @@ def scene(parts, ramps, glow, tail=None, extras=(), age=0.0, swing=0.0, speed=0.
         add(M, DV.quads(P.faces('hug', ramps)), False)
         add(M, DV.quads(P.faces('out', ramps)), False)
         add(M, DV.quads(P.glow_faces(glow), PUSH), True)
-        add(M, [(c, d, tuple(int(v * s) for v in SKIN_PREVIEW)) for c, d, s in skin_quads(P)], False)
+        add(M, [(c, d, skin_colour(i, c, s)) for i, (c, d, s) in enumerate(skin_quads(P))], False)
 
     for name, (M, half, Mskin) in bones.items():
         for corners, d, col, g in DP.mannequin(name, half):

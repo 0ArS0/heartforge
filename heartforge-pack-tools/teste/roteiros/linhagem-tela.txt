@@ -1,0 +1,28 @@
+cmd time set noon
+cmd gamerule doDaylightCycle false
+wait 40
+lineage tela exemplo draconico 2 0
+wait 60
+shotgui tela-1-lembrancas
+lineage tela exemplo draconico 2 1
+wait 60
+shotgui tela-2-dons
+lineage tela exemplo draconico 2 2
+wait 60
+shotgui tela-3-fardos
+lineage tela exemplo draconico 2 4
+wait 60
+shotgui tela-4-caminho
+lineage tela exemplo ent 2 0
+wait 60
+shotgui tela-5-ent
+lineage tela exemplo fallen 2 0
+wait 60
+shotgui tela-6-caido
+lineage tela exemplo elfo 3 2
+wait 60
+shotgui tela-7-elfo-fardos
+lineage tela exemplo demon 5 0
+wait 60
+shotgui tela-8-demon-era
+quit

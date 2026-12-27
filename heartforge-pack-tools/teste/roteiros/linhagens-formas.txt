@@ -1,0 +1,127 @@
+view 2
+wait 60
+cmd time set noon
+cmd weather clear
+cmd tp @s 0 -60 0 15 0
+hud off
+lineage ja draconico 3
+wait 24
+shot draconico_3
+lineage ja draconico 4
+wait 24
+shot draconico_4
+lineage ja draconico 5
+wait 24
+shot draconico_5
+lineage ja draconico 6
+wait 24
+shot draconico_6
+lineage ja draconico 7
+wait 24
+shot draconico_7
+lineage ja draconico 8
+wait 24
+shot draconico_8
+lineage ja draconico 9
+wait 24
+shot draconico_9
+lineage ja draconico m
+wait 24
+shot draconico_m
+lineage ja demon 3
+wait 24
+shot demon_3
+lineage ja demon 4
+wait 24
+shot demon_4
+lineage ja demon 5
+wait 24
+shot demon_5
+lineage ja demon 6
+wait 24
+shot demon_6
+lineage ja demon 7
+wait 24
+shot demon_7
+lineage ja demon 8
+wait 24
+shot demon_8
+lineage ja demon 9
+wait 24
+shot demon_9
+lineage ja demon m
+wait 24
+shot demon_m
+lineage ja ent 3
+wait 24
+shot ent_3
+lineage ja ent 4
+wait 24
+shot ent_4
+lineage ja ent 5
+wait 24
+shot ent_5
+lineage ja ent 6
+wait 24
+shot ent_6
+lineage ja ent 7
+wait 24
+shot ent_7
+lineage ja ent 8
+wait 24
+shot ent_8
+lineage ja ent 9
+wait 24
+shot ent_9
+lineage ja ent m
+wait 24
+shot ent_m
+lineage ja elfo 3
+wait 24
+shot elfo_3
+lineage ja elfo 4
+wait 24
+shot elfo_4
+lineage ja elfo 5
+wait 24
+shot elfo_5
+lineage ja elfo 6
+wait 24
+shot elfo_6
+lineage ja elfo 7
+wait 24
+shot elfo_7
+lineage ja elfo 8
+wait 24
+shot elfo_8
+lineage ja elfo 9
+wait 24
+shot elfo_9
+lineage ja elfo m
+wait 24
+shot elfo_m
+lineage ja fallen 3
+wait 24
+shot fallen_3
+lineage ja fallen 4
+wait 24
+shot fallen_4
+lineage ja fallen 5
+wait 24
+shot fallen_5
+lineage ja fallen 6
+wait 24
+shot fallen_6
+lineage ja fallen 7
+wait 24
+shot fallen_7
+lineage ja fallen 8
+wait 24
+shot fallen_8
+lineage ja fallen 9
+wait 24
+shot fallen_9
+lineage ja fallen m
+wait 24
+shot fallen_m
+quit

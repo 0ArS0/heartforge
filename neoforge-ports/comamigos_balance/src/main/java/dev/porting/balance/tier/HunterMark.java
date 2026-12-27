@@ -164,6 +164,7 @@ public final class HunterMark {
         if (target.isAlive()) {
             marks.add(new Mark(target.getUUID(), target.getId(), now + DURATION[stage]));
             while (marks.size() > MAX_TARGETS[stage]) marks.remove(0);
+            LineageTrials.marked(sp, target);
         }
         send(sp);
     }

@@ -1,0 +1,21 @@
+{
+  "type": "neoorigins:resource",
+  "min": 0,
+  "max": 60,
+  "start_value": 0,
+  "regen_rate": 0,
+  "regen_interval": 20,
+  "hud_render": {
+    "label": "Essência",
+    "color": "#7236B8",
+    "animated": "neoorigins:tinted",
+    "tint_end": "#A98BFF",
+    "always_render": true
+  },
+  "name": {
+    "text": "Essência"
+  },
+  "description": {
+    "text": "O que você toma dos mortos. Cada inimigo abatido a até 32 blocos rende 3, uma vez a cada 3 s; um grande chefe rende sempre 12. O peito partido guarda até 24, depois 36, 48 e 60 conforme você se refaz. Morrer esvazia tudo."
+  }
+}

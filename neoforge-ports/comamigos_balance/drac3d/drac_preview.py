@@ -75,9 +75,9 @@ def mannequin(bone, half):
     return out
 
 
-def scene(t, age=0.0, swing=0.0, speed=0.0, walk=0.0):
+def scene(t, age=0.0, swing=0.0, speed=0.0, walk=0.0, parts=None):
     """[(4 world corners, world normal, colour, glow)]"""
-    parts = D.build(t)
+    parts = parts or D.build(t)
     sw = math.sin(swing * 0.6662) * walk
     bones = {
         'head': (T(0, 28, 0) @ Sc(1.03), (4, 4, 4), T(0, 28, 0)),

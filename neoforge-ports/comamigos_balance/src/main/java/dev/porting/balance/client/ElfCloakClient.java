@@ -104,9 +104,11 @@ public final class ElfCloakClient {
      *  mixin.ElfCloakCapeMixin), else 0. */
     public static int stage(AbstractClientPlayer p) {
         PlayerTeam t = p.getTeam();
-        if (t == null || p.isInvisible() || p.isSpectator()) return 0;
+        int preview = LineageGallery.cloak(p);
+        if (t == null && preview < 0 || p.isInvisible() || p.isSpectator()) return 0;
         var chest = p.getItemBySlot(EquipmentSlot.CHEST).getItem();
         if (chest instanceof ElytraItem || OWN_CAPE.get(chest.getClass())) return 0;
+        if (preview >= 0) return preview;
         return switch (t.getName()) {
             case "hf_elf.2", "hf_elf_two.2" -> 2;
             case "hf_elf.3", "hf_elf_two.3" -> 3;

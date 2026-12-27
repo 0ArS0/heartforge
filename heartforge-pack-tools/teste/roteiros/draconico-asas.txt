@@ -1,0 +1,92 @@
+# As asas do Dracônico em cada etapa: toco, pequenas, planam no Ascendente, batem no Ancestral. Sempre um só par, o nosso.
+# mods: neoorigins-2 FantasticWings puzzleslib ForgeConfigAPIPort   (com luz de verdade: iris-neoforge sodium-neoforge)
+view 1
+wait 150
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamemode survival
+hud off
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 0
+cmd tp @s 0.5 -60 0.5 0 5
+wait 60
+shot asa_0_costas
+view 2
+wait 4
+shot asa_0_frente
+view 1
+cmd origin evolve @s 1
+wait 60
+shot asa_1_costas
+view 2
+wait 4
+shot asa_1_frente
+view 1
+# no Despertar as asas ainda não abrem: cai como pedra
+cmd tp @s 0.5 20 0.5 0 20
+wait 6
+key key.toggle_flight
+wait 14
+shot asa_1_no_ar
+cmd data get entity @s Pos
+cmd origin evolve @s 2
+wait 60
+cmd tp @s 0.5 -60 0.5 0 5
+wait 10
+shot asa_2_costas
+view 2
+wait 4
+shot asa_2_frente
+view 1
+# no Ascendente planam
+cmd tp @s 0.5 60 0.5 0 20
+wait 6
+key key.toggle_flight
+wait 24
+shot asa_2_plana
+cmd data get entity @s Pos
+view 2
+wait 6
+shot asa_2_plana_frente
+view 1
+cmd data get entity @s Pos
+cmd origin evolve @s 3
+wait 60
+cmd tp @s 0.5 -60 0.5 0 5
+wait 30
+shot asa_3_costas
+view 2
+wait 4
+shot asa_3_frente
+view 1
+walk on
+wait 14
+shot asa_3_corre
+walk off
+sneak on
+wait 6
+shot asa_3_agacha
+sneak off
+cmd item replace entity @s armor.chest with iron_chestplate
+wait 8
+shot asa_3_peitoral
+cmd clear @s
+# no Ancestral decolam e batem
+cmd tp @s 0.5 -60 0.5 0 -10
+wait 20
+cmd heartforge impulso
+wait 14
+shot asa_3_decola
+wait 5
+shot asa_3_voa_1
+wait 4
+shot asa_3_voa_2
+wait 4
+shot asa_3_voa_3
+cmd data get entity @s Pos
+wait 10
+view 2
+wait 5
+shot asa_3_voa_frente
+quit

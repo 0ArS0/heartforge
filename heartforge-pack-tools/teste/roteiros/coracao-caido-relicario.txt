@@ -1,0 +1,54 @@
+# Relicario: as asas caidas nas costas, em cada movimento, sem encostar nos bracos. Rode sem mods extras ou com shader.
+view 2
+wait 60
+cmd kill @e[type=!player]
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd time set noon
+cmd weather clear
+cmd tp @s 0 -60 0 180 0
+hud off
+lineage ja fallen 4
+wait 14
+view 2
+lineage animar parado 0.1
+wait 8
+shot r_f
+view 1
+lineage animar parado 0.1
+wait 8
+shot r_c
+view 2
+lineage animar andar 0.25
+wait 8
+shot r_andar1
+view 1
+lineage animar andar 0.0
+wait 8
+shot r_andar2
+view 1
+lineage animar andar 0.5
+wait 8
+shot r_andar3
+view 1
+lineage animar correr 0.25
+wait 8
+shot r_correr
+view 2
+lineage animar bater 0.25
+wait 8
+shot r_bater1
+view 1
+lineage animar bater 0.25
+wait 8
+shot r_bater2
+view 1
+lineage animar pesado 0.4
+wait 8
+shot r_pesado
+view 2
+lineage animar poder 0.5
+wait 8
+shot r_poder
+lineage animar livre
+quit

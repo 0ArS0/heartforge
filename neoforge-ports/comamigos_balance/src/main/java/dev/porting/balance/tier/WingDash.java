@@ -101,6 +101,7 @@ public final class WingDash {
             v = new Vec3(flat.x * AIR_PUSH * power * reach, Math.max(v.y, 0.0) * 0.3 + AIR_LIFT * power, flat.z * AIR_PUSH * power * reach);
         }
         sp.resetFallDistance();
+        LineageTrials.dashed(sp);
         // the wings soften the landing; at Ápice they open and carry him instead (slow falling would spoil the glide)
         if (!flight) sp.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 90, 0, false, false, true));
         if (flight && net.neoforged.fml.ModList.get().isLoaded("fantasticwings")) DragonTakeoff.queue(sp);

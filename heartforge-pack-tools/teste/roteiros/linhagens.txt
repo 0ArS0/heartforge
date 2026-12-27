@@ -1,0 +1,39 @@
+view 2
+wait 100
+cmd time set noon
+cmd tp @s 0 -60 0 15 0
+hud off
+lineage draconico
+wait 22
+shot gal_draconico
+lineage draconico_primordial
+wait 22
+shot gal_draconico_primordial
+lineage demon
+wait 22
+shot gal_demon
+lineage demon_primordial
+wait 22
+shot gal_demon_primordial
+lineage ent
+wait 22
+shot gal_ent
+lineage ent_primordial
+wait 22
+shot gal_ent_primordial
+lineage elfo
+wait 22
+shot gal_elfo
+lineage elfo_primordial
+wait 22
+shot gal_elfo_primordial
+lineage fallen
+wait 22
+shot gal_fallen
+lineage fallen_primordial
+wait 22
+shot gal_fallen_primordial
+lineage sair
+wait 22
+shot gal_sair
+quit

@@ -59,6 +59,10 @@ public final class DousedEmber {
         });
     }
 
+    static boolean doused(ServerPlayer sp) {
+        return WET.contains(sp.getUUID());
+    }
+
     private static void tick(ServerPlayer sp) {
         if (!sp.isAlive() || sp.isSpectator() || !OriginsCompat.hasPower(sp, POWER)) {
             STORM.remove(sp.getUUID());
@@ -84,6 +88,7 @@ public final class DousedEmber {
             l.playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.5f, 1.2f + sp.getRandom().nextFloat() * 0.4f);
         }
         if (WET.add(sp.getUUID())) {
+            if (!sp.isInWaterOrBubble()) LineageTrials.doused(sp);
             sp.displayClientMessage(Component.translatable("comamigos_balance.doused_ember.enter").withStyle(ChatFormatting.AQUA), true);
         }
         InfernalIgnition.stop(sp, "comamigos_balance.ignition.doused");

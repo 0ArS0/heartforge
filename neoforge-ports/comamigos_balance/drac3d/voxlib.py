@@ -4,6 +4,8 @@ Space: px, origin at the centre of the bone box, y up, front = -z, +x = the play
 import math
 import random
 
+import numpy as np
+
 V = 0.5
 NB6 = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]
 NB26 = [(a, b, c) for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1) if (a, b, c) != (0, 0, 0)]
@@ -179,21 +181,39 @@ class Part:
     def tube(self, pts, r0, r1, mat, lvl=(2.0, 5.0), rings=0, rpow=1.0, layer='out', flat=(1, 1, 1), ring_depth=1.2):
         """Tapering horn/spike/tail along a spline. flat = per-axis squash of the cross-section."""
         sm, tot = catmull(pts, max(8, int(12 * max(1.0, math.dist(pts[0], pts[-1])))))
-        best = {}
-        for t, p in sm:
-            r = r1 + (r0 - r1) * (1 - t) ** rpow
-            c0 = self.cell(p)
-            if c0 not in best or best[c0][1] > 0.0:
-                best[c0] = (t, 0.0)
-            R = int(math.ceil(r / V)) + 1
-            for a in range(-R, R + 1):
-                for b in range(-R, R + 1):
-                    for cc in range(-R, R + 1):
-                        c = (c0[0] + a, c0[1] + b, c0[2] + cc)
-                        q = self.centre(c)
-                        d = math.sqrt(sum(((q[e] - p[e]) / flat[e]) ** 2 for e in range(3))) / max(r, 1e-6)
-                        if d <= 1.0 and (c not in best or d < best[c][1]):
-                            best[c] = (t, d)
+        # Every voxel near the spline keeps its closest sample (the first, on a tie), in the order the samples reach it: the
+        # noise is drawn in that order, so it must not change.
+        ts, ps = np.array([t for t, _ in sm]), np.array([p for _, p in sm], float)
+        rs = np.array([r1 + (r0 - r1) * (1 - t) ** rpow for t, _ in sm])
+        c0 = np.floor(ps / V).astype(int)
+        cs, ds, order, who = [], [], [], []
+        reach = np.ceil(rs / V).astype(int) + 1
+        width = (2 * int(reach.max()) + 1) ** 3 + 1
+        for R in np.unique(reach):
+            at = np.nonzero(reach == R)[0]
+            g = np.arange(-R, R + 1)
+            off = np.stack(np.meshgrid(g, g, g, indexing='ij'), -1).reshape(-1, 3)
+            for part in np.array_split(at, max(1, len(at) * len(off) // 400000)):
+                c = c0[part][:, None, :] + off[None]
+                e = ((c + 0.5) * V - ps[part][:, None, :]) / np.array(flat, float)
+                d = np.sqrt(e[..., 0] ** 2 + e[..., 1] ** 2 + e[..., 2] ** 2) / np.maximum(rs[part], 1e-6)[:, None]
+                a, b = np.nonzero(d <= 1.0)
+                cs.append(c[a, b])
+                ds.append(d[a, b])
+                order.append(part[a] * width + 1 + b)
+                who.append(part[a])
+        n = np.arange(len(ps))
+        cs, ds = np.concatenate(cs + [c0]), np.concatenate(ds + [np.zeros(len(n))])
+        order, who = np.concatenate(order + [n * width]), np.concatenate(who + [n])
+        lo = cs.min(0)
+        size = cs.max(0) - lo + 1
+        key = ((cs - lo) * np.array([size[1] * size[2], size[2], 1])).sum(1)
+        near = np.lexsort((order, ds, key))
+        near = near[np.r_[True, np.diff(key[near]) > 0]]
+        first = np.lexsort((order, key))
+        first = order[first[np.r_[True, np.diff(key[first]) > 0]]]
+        near = near[np.argsort(first)]
+        best = {tuple(c): (t, d) for c, t, d in zip(cs[near].tolist(), ts[who[near]].tolist(), ds[near].tolist())}
         for c, (t, d) in best.items():
             l = lvl[0] + (lvl[1] - lvl[0]) * t
             if rings and int(t * rings * 2) % 2 == 1 and t < 0.86:

@@ -1,0 +1,63 @@
+# neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+wait 60
+cmd gamerule sendCommandFeedback true
+cmd gamerule doMobSpawning false
+cmd gamerule doWeatherCycle false
+cmd gamerule doDaylightCycle false
+cmd gamerule doFireTick false
+cmd gamerule naturalRegeneration true
+cmd difficulty normal
+cmd time set 1000
+cmd weather clear
+cmd gamemode survival
+cmd origin set @s neoorigins:class neoorigins:class_miner
+
+cmd origin set @s neoorigins:origin neoorigins:draconic
+wait 40
+cmd tp @s 0.5 -60 0.5 0 0
+cmd heartforge linhagem @s viver 1.0 1.2 1.4
+wait 30
+cmd heartforge linhagem @s amanhecer
+cmd heartforge linhagem @s amanhecer
+cmd heartforge linhagem @s amanhecer
+wait 30
+shot dr-05-aviso
+lineage tela
+wait 60
+shotgui dr-05-pronto
+click 0.7 0.185
+wait 10
+shotgui dr-06-desperta
+wait 70
+shotgui dr-07-depois
+shot fecha
+cmd effect give @s minecraft:saturation 1 5
+cmd fill 0 -11 20 0 -10 20 stone
+cmd tp @s 0.5 -8 21.5 0 0
+wait 24
+cmd heartforge impulso
+wait 170
+cmd heartforge linhagem @s ver
+cmd fill -3 -60 1 3 -60 1 minecraft:iron_block
+cmd setblock 2 -60 2 minecraft:gold_block
+cmd setblock 2 -60 1 minecraft:waxed_oxidized_copper
+cmd fill -4 -57 -4 4 -57 4 stone
+cmd tp @s 0.5 -60 -0.5 0 0
+cmd spawnpoint @s 0 -60 0
+wait 130
+cmd heartforge linhagem @s ver
+cmd origin evolve @s 2
+wait 30
+cmd fillbiome -8 -64 -8 8 -40 8 minecraft:snowy_plains
+cmd time set 14000
+cmd tp @s 0.5 -56 0.5
+cmd tick rate 100
+wait 1500
+cmd heartforge linhagem @s ver
+cmd tick rate 20
+cmd execute in minecraft:the_nether run tp @s 0.5 200 0.5
+wait 40
+cmd heartforge linhagem @s ver
+cmd kill @s
+wait 60
+quit

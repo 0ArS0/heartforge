@@ -1,0 +1,48 @@
+# Visual das quatro formas do Coracao Caido. Rode SEM neoorigins: a equipe e posta por comando e ninguem a troca.
+view 2
+wait 120
+cmd kill @e[type=!player]
+cmd gamerule doMobSpawning false
+cmd time set noon
+cmd tp @s 0 -60 0 15 0
+cmd team add hf_fallen_heart.0
+cmd team add hf_fallen_heart.1
+cmd team add hf_fallen_heart.2
+cmd team add hf_fallen_heart.3
+hud off
+cmd team join hf_fallen_heart.0 @s
+wait 25
+shot f0_frente
+cmd team join hf_fallen_heart.1 @s
+wait 25
+shot f1_frente
+cmd team join hf_fallen_heart.2 @s
+wait 25
+shot f2_frente
+cmd team join hf_fallen_heart.3 @s
+wait 25
+shot f3_frente
+wait 60
+shot f3_giro
+view 1
+wait 20
+shot f3_costas
+cmd team join hf_fallen_heart.2 @s
+wait 25
+shot f2_costas
+view 2
+cmd item replace entity @s armor.chest with minecraft:diamond_chestplate
+cmd item replace entity @s armor.legs with minecraft:diamond_leggings
+cmd item replace entity @s armor.head with minecraft:diamond_helmet
+cmd item replace entity @s armor.feet with minecraft:diamond_boots
+cmd team join hf_fallen_heart.3 @s
+wait 25
+shot f3_armadura
+cmd team join hf_fallen_heart.1 @s
+wait 25
+shot f1_armadura
+cmd time set midnight
+cmd team join hf_fallen_heart.3 @s
+wait 25
+shot f3_noite
+quit

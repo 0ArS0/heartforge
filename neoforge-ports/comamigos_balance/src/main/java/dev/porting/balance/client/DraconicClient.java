@@ -47,7 +47,7 @@ import java.util.Set;
  * Dracônico, volcanic lineage. The whole look is voxel sculpture (generator: drac3d/drac_vox.py), one set per
  * evolution stage and per bone, in three layers: "hug" = scales lying on the skin (hidden under armour on that part),
  * "out" = horns, spikes, fins, claws (always drawn), "glow" = the furnace showing between the scales. The tail is a
- * chain of segments that sways and lifts with the walk. The server puts the player in team
+ * chain of segments that sways and lifts with the walk. The wings are in DragonWings. The server puts the player in team
  * hf_draconic_<brasa 0-3>.<stage 0-3> (tier.RaceTeams): the stage picks the models, the Brasa (gland fuel) only how
  * bright the glow is and how warm the scales look.
  */
@@ -56,8 +56,8 @@ public final class DraconicClient {
 
     private static final String[] BONES = {"head", "body", "arm_r", "arm_l", "leg_r", "leg_l"};
     /** glow strength and scale brightness per Brasa level: Cinzas, Brasa Fraca, Calor Estável, Fornalha Viva */
-    private static final float[] GLOW_K = {0.08f, 0.35f, 0.7f, 1.0f};
-    private static final float[] SCALE_K = {0.74f, 0.86f, 0.95f, 1.0f};
+    static final float[] GLOW_K = {0.08f, 0.35f, 0.7f, 1.0f};
+    static final float[] SCALE_K = {0.74f, 0.86f, 0.95f, 1.0f};
     private static final float HEAD_SCALE = 1.03f;      // clears the skin's hat layer
 
     private static final Set<String> NAMES = new HashSet<>();
@@ -107,7 +107,7 @@ public final class DraconicClient {
     }
 
     /** {brasa, stage} from the team hf_draconic_<b>.<t>, or null. */
-    private static int[] state(AbstractClientPlayer p) {
+    static int[] state(AbstractClientPlayer p) {
         PlayerTeam team = p.getTeam();
         if (team == null) return null;
         String n = team.getName();
@@ -140,7 +140,7 @@ public final class DraconicClient {
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, float limbSwing,
                            float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (p.isInvisible() || p.isSpectator() || NAMES.isEmpty()) return;
+            if (p.isInvisible() || p.isSpectator() || NAMES.isEmpty() || LineageGallery.on(p)) return;
             int[] st = state(p);
             if (st == null) return;
             int b = st[0], t = st[1];
@@ -153,7 +153,10 @@ public final class DraconicClient {
             boolean legs = armoured(p, EquipmentSlot.LEGS) || armoured(p, EquipmentSlot.FEET);
             boolean[] bare = {!armoured(p, EquipmentSlot.HEAD), !chest, !chest, !chest, !legs, !legs};
             float k = SCALE_K[b];
-            float g = GLOW_K[b] * (0.86f + 0.14f * Mth.sin(ageInTicks * 0.11f));       // the furnace breathes
+            float draw = LivingEmbers.inhale(p);
+            float rate = p.getHealth()<=8 ? .23f : p.isSleeping() ? .065f : .11f;
+            float pulse = Mth.sin(ageInTicks * rate);
+            float g = Mth.lerp(draw,GLOW_K[b]*(.86f+.14f*pulse),1f);       // the furnace breathes
             RenderType solidType = RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS);
             RenderType glowType = RenderType.eyes(InventoryMenu.BLOCK_ATLAS);
 
@@ -163,6 +166,7 @@ public final class DraconicClient {
                 parts[i].translateAndRotate(pose);
                 pose.translate(centre[i][0] / 16f, centre[i][1] / 16f, centre[i][2] / 16f);
                 pose.mulPose(Axis.ZP.rotationDegrees(180));         // model space is y-up; the parts are y-down
+                if (i == 1 && !chest) pose.scale(1f+.035f*draw,1f,1f+.018f*pulse+.09f*draw);
                 if (i == 0) pose.scale(HEAD_SCALE, HEAD_SCALE, HEAD_SCALE);
                 if (slim && (i == 2 || i == 3)) pose.scale(0.75f, 1f, 1f);
                 String base = BONES[i] + "_" + t;
@@ -179,16 +183,18 @@ public final class DraconicClient {
             int n = TAIL_N[t];
             float sp = Mth.clamp(limbSwingAmount * 1.4f, 0f, 1f);
             float tt = ageInTicks / 20f;
-            boolean streaming = p.isFallFlying() || p.isVisuallySwimming();       // laid out behind in flight and in water
+            boolean streaming = p.isFallFlying() || p.isVisuallySwimming() || DragonWings.flying(p);       // the body lies: the tail goes on from the legs
             pose.pushPose();
             m.body.translateAndRotate(pose);
             pose.translate(0f, 6f / 16f, 0f);
             pose.mulPose(Axis.ZP.rotationDegrees(180));
             pose.translate(TAIL_BASE[0] / 16f, TAIL_BASE[1] / 16f, TAIL_BASE[2] / 16f);
             for (int s = 0; s < n; s++) {
-                float b0 = s == 0 ? (streaming ? -0.2f : -1.0f) : 0.10f + 0.012f * s;
+                float b0 = s == 0 ? (streaming ? -1.42f : -1.0f) : 0.10f + 0.012f * s;
                 float l0 = s == 0 ? 0.55f : -0.04f;
                 if (streaming && s > 0) b0 *= 0.25f;
+                if (!streaming && p.isCrouching()) b0 += s==0 ? -.14f : .026f;
+                if (!streaming && p.isSprinting() && s==0) b0 += .2f;
                 float rx = -(b0 + sp * (streaming ? 0f : l0) + Mth.sin(tt * 2.1f - s * 0.5f) * 0.03f * (1 - sp)
                         + Mth.sin(limbSwing * 0.6662f - s * 0.4f) * 0.05f * sp);
                 float ry = Mth.sin(tt * 1.3f - s * 0.55f) * (0.04f + 0.012f * s) * (1 - sp * 0.5f)

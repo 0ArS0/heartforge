@@ -1,0 +1,25 @@
+# neoorigins-2 Origins-Fantasy : a ficha do Coracao Caido na tela da linhagem, forma a forma, e a tela sem as formas futuras
+wait 60
+cmd origin set @s neoorigins:class neoorigins:class_miner
+
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+wait 60
+lineage tela fallen 0 1
+wait 60
+shotgui cc-0-dons
+lineage tela fallen 0 2
+wait 60
+shotgui cc-1-fardos
+lineage tela fallen 0 3
+wait 60
+shotgui cc-2-poderes
+lineage tela fallen 1 0
+wait 60
+shotgui cc-3-frag
+lineage tela fallen 2 1
+wait 60
+shotgui cc-4-dev
+lineage tela fallen 3 1
+wait 60
+shotgui cc-5-nexus
+quit

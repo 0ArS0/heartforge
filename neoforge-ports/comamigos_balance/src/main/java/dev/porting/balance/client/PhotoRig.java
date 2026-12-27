@@ -108,6 +108,7 @@ public final class PhotoRig {
                 case "shot" -> { mc.setScreen(null); Screenshot.grab(mc.gameDirectory, arg + ".png", mc.getMainRenderTarget(), c -> LOG.info("PHOTO saved {}", arg)); wait = 5; }
                 case "inv" -> { mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)); wait = 5; }   // opens the inventory
                 case "shotgui" -> { Screenshot.grab(mc.gameDirectory, arg + ".png", mc.getMainRenderTarget(), c -> LOG.info("PHOTO saved {}", arg)); wait = 5; }   // picture with whatever screen is open
+                case "lineage" -> LOG.info("PHOTO lineage {} result {}",arg,LineageGallery.show(arg));
                 case "view" -> mc.options.setCameraType(net.minecraft.client.CameraType.values()[Integer.parseInt(arg)]);   // 0 first person, 1 from behind, 2 from the front
                 case "swing" -> mc.player.swing(arg.equals("off") ? net.minecraft.world.InteractionHand.OFF_HAND : net.minecraft.world.InteractionHand.MAIN_HAND);
                 case "use" -> {      // right click on whatever the crosshair is on, with the held item
@@ -147,7 +148,10 @@ public final class PhotoRig {
                     if (st != null) LOG.info("PHOTO clickchat handled {}", mc.screen.handleComponentClicked(st));
                     wait = 10;
                 }
+                case "stroll" -> { mc.options.keyUp.setDown(arg.equals("on")); wait = 2; }   // walks, without running
+                case "fly" -> { mc.player.getAbilities().flying = arg.equals("on"); mc.player.onUpdateAbilities(); wait = 2; }   // creative flight
                 case "sneak" -> { mc.options.keyShift.setDown(arg.equals("on")); wait = 4; }
+                case "walk" -> { mc.options.keyUp.setDown(arg.equals("on")); mc.options.keySprint.setDown(arg.equals("on")); wait = 2; }   // runs straight ahead
                 case "satchelswap" -> { net.neoforged.neoforge.network.PacketDistributor.sendToServer(new dev.porting.balance.tier.SatchelBar.Swap()); wait = 5; }
                 case "button" -> {   // presses the first button of the open screen whose text or class name contains the argument
                     boolean found = false;
@@ -161,6 +165,8 @@ public final class PhotoRig {
                     wait = 5;
                 }
                 case "armor" -> { LOG.info("PHOTO armor (client) {} | {}", arg, mc.player.getInventory().armor); wait = 2; }   // what this client thinks is worn
+                case "signature" -> net.neoforged.neoforge.network.PacketDistributor.sendToServer(
+                        new dev.porting.balance.tier.DragonBreath.Hold(arg.equals("on")));
                 case "key" -> {      // presses a key binding once, by its name (e.g. key.hoofprint.open)
                     boolean found = false;
                     for (net.minecraft.client.KeyMapping km : mc.options.keyMappings) {
@@ -174,6 +180,15 @@ public final class PhotoRig {
                             mc.screen.mouseScrolled(mc.screen.width / 2.0, mc.screen.height / 2.0, 0, Double.parseDouble(arg)));
                     else LOG.info("PHOTO scroll: no screen open");
                     wait = 3;
+                }
+                case "click" -> {    // clicks the open screen at a part of its width and height ("click 0.5 0.9"); then the pointer stays there
+                    String[] at = arg.split(" ");
+                    if (mc.screen != null) {
+                        double cx = Double.parseDouble(at[0]) * mc.screen.width, cy = Double.parseDouble(at[1]) * mc.screen.height;
+                        LOG.info("PHOTO click {} on {} -> {}", arg, mc.screen.getClass().getSimpleName(), mc.screen.mouseClicked(cx, cy, 0));
+                        if (mc.screen != null) mc.screen.mouseReleased(cx, cy, 0);
+                    }
+                    wait = 5;
                 }
                 case "stay" -> { state = 3; LOG.info("PHOTO stay: script over, game left open"); }   // ends the script without closing the game
                 case "quit" -> { state = 3; mc.stop(); }

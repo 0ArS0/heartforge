@@ -25,6 +25,7 @@
     "HunterMarkGlowMixin",
     "HunterMarkColorMixin",
     "ElfCloakCapeMixin",
+    "LineagePoseMixin",
     "EntityRenderDispatcherArrowMixin",
     "LoadingPumpEntityModelsMixin",
     "LoadingPumpBlockShapesMixin"

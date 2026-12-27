@@ -1,0 +1,134 @@
+view 2
+wait 40
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule sendCommandFeedback false
+cmd tp @s 0 -60 0 180 0
+hud off
+lineage ja demon 9
+wait 14
+view 1
+stroll on
+wait 16
+shot r_anda_1
+wait 5
+shot r_anda_2
+wait 5
+shot r_anda_3
+stroll off
+walk on
+wait 16
+shot r_corre_1
+wait 4
+shot r_corre_2
+walk off
+wait 14
+shot r_parado
+view 2
+swing main
+wait 2
+shot r_bate_1
+wait 2
+shot r_bate_2
+wait 2
+shot r_bate_3
+wait 14
+cmd item replace entity @s weapon.mainhand with netherite_sword
+cmd item replace entity @s weapon.offhand with shield
+cmd item replace entity @s armor.head with netherite_helmet
+cmd item replace entity @s armor.chest with netherite_chestplate
+cmd item replace entity @s armor.legs with netherite_leggings
+cmd item replace entity @s armor.feet with netherite_boots
+wait 10
+shot r_armado
+lineage animar andar 0.25
+wait 8
+shot r_armado_anda
+lineage animar pesado 0.4
+wait 6
+shot r_armado_pesado
+lineage animar livre
+wait 8
+cmd item replace entity @s weapon.mainhand with bow
+cmd give @s arrow 5
+hold on
+wait 24
+shot r_arco
+hold off
+wait 14
+sneak on
+wait 10
+shot r_agachado
+sneak off
+cmd clear @s
+cmd tp @s 0 -40 0 180 0
+wait 4
+fly on
+wait 24
+shot r_paira
+wait 7
+shot r_paira_2
+wait 7
+shot r_paira_3
+view 1
+stroll on
+wait 30
+shot r_voa_1
+wait 5
+shot r_voa_2
+wait 5
+shot r_voa_3
+wait 5
+shot r_voa_4
+stroll off
+fly off
+cmd tp @s 0 -60 0 180 0
+wait 20
+cmd wings give @s fantasticwings:dragon
+cmd gamemode survival
+cmd effect give @s minecraft:resistance 200 5
+wait 10
+shot r_fw_chao
+cmd tp @s 0 60 0 180 0
+wait 6
+key key.toggle_flight
+walk on
+wait 30
+shot r_fw_1
+wait 6
+shot r_fw_2
+wait 6
+shot r_fw_3
+walk off
+cmd gamemode creative
+lineage ja draconico m
+fly on
+walk on
+wait 40
+shot r_dm_1
+wait 7
+shot r_dm_2
+wait 7
+shot r_dm_3
+walk off
+fly off
+cmd tp @s 0 -60 0 180 0
+wait 30
+view 0
+lineage ja demon 9
+view 0
+wait 10
+shot r_primeira
+view 1
+lineage ja demon 9
+fps demon9
+lineage ja demon m
+fps demonM
+lineage ja draconico 9
+fps draconico9
+lineage sair
+wait 10
+shot r_saiu
+fps nada
+quit
