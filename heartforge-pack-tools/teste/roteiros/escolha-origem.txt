@@ -1,0 +1,54 @@
+# a tela de escolha (sangue, oficio, passado) no visual da linhagem: abre, escolhe, procura, gira, volta, confirma, fecha.
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+view 1
+wait 40
+shotgui eo-00-primeiro-quadro
+shot fecha
+wait 60
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd origin gui @s
+wait 60
+shotgui eo-0-abre
+click 0.12 0.45
+wait 60
+shotgui eo-1-primeira
+type drac
+wait 30
+click 0.12 0.21
+wait 80
+shotgui eo-2-draconico
+scroll -8
+wait 20
+shotgui eo-3-draconico-rolado
+click 0.93 0.95
+wait 80
+shotgui eo-4-oficio
+click 0.12 0.45
+wait 60
+shotgui eo-5-oficio-escolhido
+click 0.05 0.95
+wait 60
+shotgui eo-6-voltou
+type caido
+wait 30
+click 0.12 0.21
+wait 80
+shotgui eo-7-coracao-caido
+click 0.93 0.95
+wait 60
+click 0.12 0.45
+wait 40
+click 0.93 0.95
+wait 80
+shotgui eo-8-passado
+click 0.12 0.45
+wait 40
+click 0.93 0.95
+wait 100
+shotgui eo-9-fechou
+lineage tela
+wait 80
+shotgui eo-10-linhagem
+wait 5
+quit

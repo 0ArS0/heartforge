@@ -72,3 +72,6 @@ config = "comamigos_balance.waveycapes.mixins.json"
 
 [[mixins]]
 config = "comamigos_balance.corpse.mixins.json"
+
+[[mixins]]
+config = "comamigos_balance.startup.mixins.json"

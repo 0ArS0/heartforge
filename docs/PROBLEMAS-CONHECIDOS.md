@@ -228,3 +228,17 @@ acrescente-o aqui no mesmo pull request que o corrige.
   o mundo seguia sendo desenhado por trás e o corpo (até 40 mil faces) era refeito a cada quadro. `LineageCoverMixin` não
   desenha o mundo enquanto ela está aberta, e `LineageScreen.paint` pinta o corpo à parte, cerca de 30 vezes por segundo. Ao
   mexer nela, rode `roteiros/linhagem-tela-fps.txt`; o cliente leve guarda o shader ligado da última vez, então confira qual é.
+- **Névoa curta sem shader.** Sem shader, quem decide a distância da névoa é o Atmospherics
+  (`config/ambientfog/biome_fog.json`), não o Voxy nem o Sodium: por bioma, com valores separados para a noite, que já
+  valem no entardecer. Com 250 a 300 blocos o terreno distante vira uma mancha. O Roxy estica esse fim no terreno
+  distante, mas não o bastante. O jogo regrava o arquivo: só mexa nele com o jogo fechado.
+- **Abertura lenta: meça antes de culpar a quantidade de mods.** O `latest.log` traz a conta em "ModifyBakingResult ... took".
+  Em 27/12/2026, numa abertura de 356 s, o `foundation` (dentro do Wildernature) gastava 55 s montando todos os modelos do
+  jogo só para embrulhar os blocos imitadores, e o More Culling uns 30 s calculando formas de blocos que ninguém ia ver.
+  Ver `FoundationMimicSpeedMixin` e `MoreCullingShapesLaterMixin`.
+  Os ~70 s de tela parada depois do "atlas/chest.png" são o Entity Model Features lendo as animações das criaturas; um terço
+  disso eram exceções descartadas (`ModelMathSpeedMixin`). Para achar algo assim, tire vários `jcmd <pid> Thread.print`.
+- **Fechar à força o cliente de teste abre a janela do Crash Assistant**, que parece um crash do jogo da pessoa. Tire esse
+  jar da cópia de teste. Ao medir, confira também a memória: com `-Xmx` justo, a entrada no mundo fica 10 vezes mais lenta.
+- **O pack leve não cabe em 8 GB de RAM.** Medido em 27/12/2026, num mundo plano: 5,7 GB realmente em uso e 11,4 GB no
+  processo, com limite de 8 GB. Com limite de 6 GB ele abre o menu e fica sem memória ao entrar no mundo.

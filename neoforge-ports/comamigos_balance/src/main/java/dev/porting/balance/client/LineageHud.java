@@ -60,14 +60,15 @@ public final class LineageHud {
             if (covers()) e.setCanceled(true);
         });
         if (ModList.get().isLoaded("neoorigins")) bus.addListener(ScreenEvent.Opening.class, e -> {
+            e.setNewScreen(OriginChoiceScreen.instead(e.getNewScreen()));
             if (!Origins.is(e.getNewScreen())) return;
             if (!plain && LineageScreen.ownRace() >= 0) e.setNewScreen(new LineageScreen(new String[0]));
             plain = false;
         });
     }
 
-    /** The lineage screen hides everything behind it: neither world nor hud are drawn meanwhile (LineageCoverMixin). */
-    public static boolean covers() { return Minecraft.getInstance().screen instanceof LineageScreen; }
+    /** These screens hide everything behind it: neither world nor hud are drawn meanwhile (LineageCoverMixin). */
+    public static boolean covers() { return Minecraft.getInstance().screen instanceof LoreScreen; }
 
     /** Only touched with NeoOrigins installed. */
     private static final class Origins {
@@ -136,7 +137,7 @@ public final class LineageHud {
     private static void draw(GuiGraphics g, DeltaTracker delta) {
         listen();
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.player == null || mc.screen instanceof LineageScreen) return;
+        if (mc.options.hideGui || mc.player == null || covers()) return;
         following(g, mc.font);
         long t = Util.getMillis();
         if (notice != null && t - notice.from > SHOWN) notice = null;

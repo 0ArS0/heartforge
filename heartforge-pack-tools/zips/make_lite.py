@@ -9,7 +9,7 @@ OUT = ROOT + 'Heartforge-export/'
 L = ATL + 'instances/HeartforgeLite/'   # the user's tuned LITE: configs/options/shaders come from here
 if not os.path.isdir(L):                  # no such instance on this machine: the light pack as published holds the same files
     L = ROOT + 'heartforge-pack-lite/'
-KEPT = open(os.path.join(HERE, 'lite_kept.txt')).read().split('\n')
+KEPT = list(dict.fromkeys(open(os.path.join(HERE, 'lite_kept.txt')).read().split('\n')))   # a name listed twice went twice into the zip
 SKIP_FILES = {'resourceful-config-web.json', 'sodium-fingerprint.json', 'teclas_aplicadas.txt'}
 SKIP_DIRS = {'cache', 'search_index'}
 PACKS = ['FA+Player-v1.1.zip', 'FA+Player_Expressions-v1.2.zip', 'Heartforge Racas.zip', 'Icons v.1.14.zip', 'Refined Buckets 3.0.zip', 'Shiny Hearts.zip', 'Tears & Cheers 1.3 - Panorama.zip',
@@ -68,7 +68,9 @@ def user_options():
     return chr(10).join(out) + chr(10)
 
 
-MAIN_ONLY = {'bettervillage_1.properties', 'biomeswevegone/world_generation.json', 'libraryferret_1.properties'}
+MAIN_ONLY = {'bettervillage_1.properties', 'biomeswevegone/world_generation.json', 'libraryferret_1.properties',
+             'map_atlases-client.toml', 'map_atlases-common.toml', 'detailarmorbar.json',            # atlas without minimap/coords (pack rule)
+             'heartforge/teclas.txt'}                                                               # the pack's default controls (KeyDefaults)
 RAM = 8192
 manifest = {
     'minecraft': {'version': '1.21.1', 'modLoaders': [{'id': 'neoforge-21.1.265', 'primary': True}], 'recommendedRam': RAM},
@@ -96,11 +98,9 @@ with zipfile.ZipFile(OUT + 'Heartforge-Jogadores-LITE.zip', 'w', zipfile.ZIP_DEF
             if rel in MAIN_ONLY and os.path.exists(I + 'config/' + rel):
                 p = I + 'config/' + rel                 # gameplay / worldgen: always the pack's own values
             z.write(p, 'overrides/config/' + rel)
-    for rel in ('map_atlases-client.toml', 'map_atlases-common.toml', 'detailarmorbar.json'):   # atlas without minimap/coords (pack rule)
-        if os.path.exists(I + 'config/' + rel):
+    for rel in sorted(MAIN_ONLY):                                    # the ones the light pack did not have yet
+        if os.path.exists(I + 'config/' + rel) and 'overrides/config/' + rel not in z.namelist():
             z.write(I + 'config/' + rel, 'overrides/config/' + rel)
-    if os.path.exists(I + 'config/heartforge/teclas.txt'):           # the pack's default controls (KeyDefaults)
-        z.write(I + 'config/heartforge/teclas.txt', 'overrides/config/heartforge/teclas.txt')
     for root, dirs, files in os.walk(I + 'defaultconfigs'):
         for f in files:
             p = os.path.join(root, f)
