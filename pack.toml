@@ -1,12 +1,12 @@
 name = "Heartforge Lite"
 author = "Heartforge"
-version = "1.0.128"
+version = "1.0.129"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "fef96f5673fed443ba22cbaf41f786553abe66f33606dccc3d8ee6581259e9d0"
+hash = "68832c5dc93c9ebe61850ac823e3eda6d81a08327b1bb46f679a6897ba233f04"
 
 [versions]
 minecraft = "1.21.1"
