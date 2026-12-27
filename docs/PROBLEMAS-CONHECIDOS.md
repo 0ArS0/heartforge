@@ -231,7 +231,8 @@ acrescente-o aqui no mesmo pull request que o corrige.
 - **Névoa curta sem shader.** Sem shader, quem decide a distância da névoa é o Atmospherics
   (`config/ambientfog/biome_fog.json`), não o Voxy nem o Sodium: por bioma, com valores separados para a noite, que já
   valem no entardecer. Com 250 a 300 blocos o terreno distante vira uma mancha. O Roxy estica esse fim no terreno
-  distante, mas não o bastante. O jogo regrava o arquivo: só mexa nele com o jogo fechado.
+  distante, mas não o bastante. O jogo regrava o arquivo: só mexa nele com o jogo fechado. O arquivo lista só os 60 biomas do
+  jogo base: afastar a névoa neles (testado em 27/12/2026) não mudou uma montanha que parece ser de outro mod.
 - **Abertura lenta: meça antes de culpar a quantidade de mods.** O `latest.log` traz a conta em "ModifyBakingResult ... took".
   Em 27/12/2026, numa abertura de 356 s, o `foundation` (dentro do Wildernature) gastava 55 s montando todos os modelos do
   jogo só para embrulhar os blocos imitadores, e o More Culling uns 30 s calculando formas de blocos que ninguém ia ver.
