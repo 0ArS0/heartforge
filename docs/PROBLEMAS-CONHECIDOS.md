@@ -221,3 +221,6 @@ acrescente-o aqui no mesmo pull request que o corrige.
   comando do `java.exe` (`teste/_cliente/args.txt`).
 - **Prova "de uma só vez" precisa de um fim escrito.** A noite fria do Dracônico guardava a contagem depois do amanhecer e
   se completava em pedaços. Ao criar prova nova em `LineageTrials`, teste também o que deve zerá-la.
+- **Servidor de teste e cliente de teste ao mesmo tempo.** O servidor roda com prioridade baixa: com um jogo medindo FPS ao
+  lado, o carregamento das missões de outro mod passou de 60 s e o vigia derrubou o servidor. Rode um de cada vez. O erro do
+  Iron's Lib "Failed to handle Data response" é o site dele fora do ar ou o servidor já desligando: repita o teste.
