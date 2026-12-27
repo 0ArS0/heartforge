@@ -23,6 +23,7 @@ O filtro exclui aliados, criaturas com dono reconhecidas por OwnableEntity, mont
 
 O sopro normal já cozinhava alimentos e podia atear fogo ao chão. A nova ação é precisa e não cria fogo no terreno.
 
+- Pela tecla, basta segurar: uma língua de fogo de uns dois blocos sai da boca (só aparência, não fere nem acende nada) e o calor age a cada 2 s, com o mesmo custo de 3 por vez. Para sozinha sem brasas ou sem ar.
 - Na mão principal, até três unidades com receita de defumador são processadas por uso.
 - Com a mão principal vazia, mire uma vela ou fogueira apagada a até três blocos. A ação verifica permissão de construção e interação.
 - Se não houver alvo válido, a ação é recusada. Não aquece máquinas nem derrete blocos.

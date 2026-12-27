@@ -24,7 +24,8 @@ public final class DragonBreathClient {
     private static final KeyMapping HEAT = new KeyMapping("key.comamigos_balance.dragon_warm", KeyConflictContext.IN_GAME, KeyModifier.ALT, InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_G, "key.categories.comamigos_balance");
 
-    private static final CommandKey roar = new CommandKey(), heat = new CommandKey();
+    private static final CommandKey roar = new CommandKey();
+    private static boolean warming, letGo;
     private static long tick;
 
     /** Takes every click waiting on the key; a held key leaves several. */
@@ -46,13 +47,20 @@ public final class DragonBreathClient {
         gameBus.addListener(ClientTickEvent.Post.class, e -> {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null || mc.getConnection() == null) {
-                wasDown = false;
+                wasDown = warming = letGo = false;
                 return;
             }
             tick++;
             if (roar.fires(clicked(ROAR) && mc.screen == null && !mc.player.isPassenger(), ROAR.isDown(), tick)) mc.player.connection.sendCommand("heartforge rugido");
-            if (heat.fires(clicked(HEAT) && mc.screen == null, HEAT.isDown(), tick)) mc.player.connection.sendCommand("heartforge aquecer");
-            boolean down = KEY.isDown() && mc.screen == null
+            clicked(HEAT);
+            boolean warm = HEAT.isDown() && mc.screen == null;
+            if (warm != warming) {
+                warming = warm;
+                PacketDistributor.sendToServer(new DragonBreath.Warmth(warm));
+                letGo = true;
+            }
+            if (letGo && !warm && !KEY.isDown()) letGo = false;   // Alt let go first: the key still held must not start the great breath
+            boolean down = KEY.isDown() && mc.screen == null && !letGo
                     && !(HEAT.getKey().equals(KEY.getKey()) && HEAT.getKeyModifier() != KeyModifier.NONE && HEAT.getKeyModifier().isActive(KeyConflictContext.IN_GAME));   // same key, with Alt: the short breath
             if (down != wasDown) {
                 wasDown = down;

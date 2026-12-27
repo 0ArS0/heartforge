@@ -33,7 +33,7 @@ final class LineageGifts {
             List<OriginPanelStyle.Entry> all = new ArrayList<>(OriginPanelStyle.entries(OriginDetailViewModel.compute(ResourceLocation.parse(origin), true)));
             if (origin.equals(ORIGINS[0])) {                                                               // ours, outside what NeoOrigins knows
                 all.add(new OriginPanelStyle.Entry(OriginPanelStyle.Kind.ACTIVE, "Rugido dracônico", "Até oito inimigos à vista, a 16 passos, esquecem a presa e fogem por três segundos. Não fere. Gasta 15 do fôlego e volta em 60 s.", DragonBreathClient.roarKey(), Items.DRAGON_HEAD));
-                all.add(new OriginPanelStyle.Entry(OriginPanelStyle.Kind.ACTIVE, "Expiração térmica", "Assa até três porções do que estiver na mão ou, de mãos vazias, acende a vela ou a fogueira à frente. Gasta 3 do fôlego e volta em 2 s.", DragonBreathClient.heatKey(), Items.CAMPFIRE));
+                all.add(new OriginPanelStyle.Entry(OriginPanelStyle.Kind.ACTIVE, "Expiração térmica", "Enquanto você sustenta, uma língua de fogo sai da boca: assa três porções do que estiver na mão a cada 2 s ou, de mãos vazias, acende a vela ou a fogueira à frente. Gasta 3 do fôlego a cada vez. Não fere ninguém.", DragonBreathClient.heatKey(), Items.CAMPFIRE));
             }
             all.sort(Comparator.comparing(OriginPanelStyle.Entry::kind));
             return all.stream().map(e -> new Gift(e.kind().title, e.kind().color(true) & 0xFFFFFF, e.name(), e.desc(), e.key(), e.icon())).toList();

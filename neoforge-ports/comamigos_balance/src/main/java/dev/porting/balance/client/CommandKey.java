@@ -11,6 +11,7 @@ final class CommandKey {
     private static long last = Long.MIN_VALUE / 2;
 
     private boolean held;
+    static int sent;               // read by the test rig
 
     /** Call every tick: whether there were clicks since the last one, and whether the key is down now. */
     boolean fires(boolean clicked, boolean down, long tick) {
@@ -18,6 +19,7 @@ final class CommandKey {
         held = down;
         if (!fresh || tick - last < GAP) return false;
         last = tick;
+        sent++;
         return true;
     }
 }

@@ -31,6 +31,7 @@ public final class PhotoRig {
     private static final List<String> STEPS = new ArrayList<>();
     private static int state = 0, wait = 0, next = 0, idle = 0, fpsLeft = 0;
     private static long fpsSum = 0;
+    private static net.minecraft.client.KeyMapping heldKey;   // step "holdkey": clicks every tick, as a key kept down does
     private static String fpsLabel = "";
 
     public static void register(IEventBus gameBus, String script) {
@@ -85,6 +86,7 @@ public final class PhotoRig {
                 return;
             }
             if (state != 2 || mc.player == null) return;
+            if (heldKey != null) { heldKey.setDown(true); net.minecraft.client.KeyMapping.click(heldKey.getKey()); }
             // a minimised window has no picture to save: bring it back before going on
             if (mc.getWindow().getWidth() < 320 || org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(mc.getWindow().getWindow(), org.lwjgl.glfw.GLFW.GLFW_ICONIFIED) != 0) {
                 org.lwjgl.glfw.GLFW.glfwRestoreWindow(mc.getWindow().getWindow());
@@ -166,7 +168,14 @@ public final class PhotoRig {
                 }
                 case "armor" -> { LOG.info("PHOTO armor (client) {} | {}", arg, mc.player.getInventory().armor); wait = 2; }   // what this client thinks is worn
                 case "signature" -> net.neoforged.neoforge.network.PacketDistributor.sendToServer(
-                        new dev.porting.balance.tier.DragonBreath.Hold(arg.equals("on")));
+                        arg.startsWith("warm") ? new dev.porting.balance.tier.DragonBreath.Warmth(arg.endsWith("on"))
+                                : new dev.porting.balance.tier.DragonBreath.Hold(arg.equals("on")));
+                case "holdkey" -> {  // keeps a key binding down until "holdkey off"
+                    if (heldKey != null) heldKey.setDown(false);
+                    heldKey = null;
+                    for (net.minecraft.client.KeyMapping km : mc.options.keyMappings) if (km.getName().equals(arg)) heldKey = km;
+                    LOG.info("PHOTO holdkey {} -> {}; commands sent by keys so far: {}", arg, heldKey != null, CommandKey.sent);
+                }
                 case "key" -> {      // presses a key binding once, by its name (e.g. key.hoofprint.open)
                     boolean found = false;
                     for (net.minecraft.client.KeyMapping km : mc.options.keyMappings) {
