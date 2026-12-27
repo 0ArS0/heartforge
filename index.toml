@@ -70,7 +70,7 @@ hash = "f6d57ad1094c0c35ec20b9a60f86a7bbd7570844c6cf5180d8ffca5d6a9b2eae"
 
 [[files]]
 file = "config/ambientfog/biome_fog.json"
-hash = "da2f6467c49b80d4cea3d13043aa2b95914b37b0af148ffa43d63ad70ce7b9a6"
+hash = "a2987f684fbc78e4472089fcfec229e15635c1ab96948044f61b08d9a19acfac"
 
 [[files]]
 file = "config/ambientsounds-client.json"
@@ -542,7 +542,7 @@ hash = "0724139777a7a499a111d11ae1cc0cdd2928da7324083e49cea8ee11ca62fb3c"
 
 [[files]]
 file = "config/asyncparticles/asyncparticles-mixin.properties"
-hash = "3e0d0378e0c2c01e7f1daf31abd5f6fdc65ae2f410e19ca872c7eeb92ba91d12"
+hash = "04d56fd18dc31fce93bfeaca38d3ecfff1c03d1776bf594e84005980e960546b"
 
 [[files]]
 file = "config/asyncparticles/asyncparticles.json"
@@ -1194,7 +1194,7 @@ hash = "e25ac8cbb2e98c3753b51b40bc58c67bd1df572547572da08ce729e16f81ed56"
 
 [[files]]
 file = "config/bettervillage_1.properties"
-hash = "befc01bca0768ef596b51de8f2bc4f2712fbee888f7680b8be34262b3bbae9c8"
+hash = "c3246704aed3b7e5f45652d39b47c68901d38d1f9079f3a903bdb5507cf6f1c9"
 
 [[files]]
 file = "config/biomeblends-common.toml"
@@ -1294,7 +1294,7 @@ hash = "0b07be339a15a820659401d2eee37b557fc64154d9e489c09c50a97bb4344cfb"
 
 [[files]]
 file = "config/cinematic_respawn.properties"
-hash = "0da1e41b34258ad9c10dd58be5f2a53a1e7d87912e1f5a03040654d2c432d207"
+hash = "dce0461b8cd680aa14c5da4d99dd059d790ca7c5d8e6fa5fbe930d93acaa6639"
 
 [[files]]
 file = "config/cistj.json"
@@ -1682,7 +1682,7 @@ hash = "a4e7d2d6bac537024dda0a613d6edfbb114cb4971e692e010cf5a43cb743e675"
 
 [[files]]
 file = "config/fabric/indigo-renderer.properties"
-hash = "b4aa42451e082667c890aa8ed1945a147a16be98320f05c929fa15992f6540f1"
+hash = "b7357e42bc8f3b394853c07dfc19c2fd945a388c5673e37f7eb47502e8e9b632"
 
 [[files]]
 file = "config/fancytoasts/general.json"
@@ -2030,7 +2030,7 @@ hash = "f62fed23a4b423a3747e60fbd79b110d2ca34e473dfcabc147f95f1a03523966"
 
 [[files]]
 file = "config/handson_delight.properties"
-hash = "152842295bdd9469a74581d94ef6b555ecd938230d983637754bbe804439bb57"
+hash = "4a7aa04394b10ce724881f18ded0f8ed77bad21231d33f2ae3ee9b56b2ad795e"
 
 [[files]]
 file = "config/heartforge/bornal_mao.txt"
@@ -2038,7 +2038,7 @@ hash = "8901f8d5537d76c71d0b8ee1371c39f789fd345a5da0a0833205ce4ce4e5269b"
 
 [[files]]
 file = "config/heartforge/carregamento.properties"
-hash = "156389117ae3db997cf5b36a881bb7ad44438866b9a12fc01d34362c441bd137"
+hash = "c86a0e22f86534f3e51209bdb7946e28061880d5577a8edd6ee0352ce28b40c5"
 
 [[files]]
 file = "config/heartforge/teclas.txt"
@@ -2118,7 +2118,7 @@ hash = "4d3264b58c502afaeca3f44e8d2db0843c54b8ba957afd21a2d450fe10dafefb"
 
 [[files]]
 file = "config/iris.properties"
-hash = "a9fb8b6b123e28805b1d087ab787d283f545b7c84d817b751d10eb5299fdaafd"
+hash = "00f5242c4992f90969c0ce0c8e84570847b734f6a1eb7c729ff1aa30602aaed2"
 preserve = true
 
 [[files]]
@@ -2331,7 +2331,7 @@ hash = "a3570ac89dcdefb90e242ba728e71a90e43fa0201b1de3b81f02619ebf27eda0"
 
 [[files]]
 file = "config/libraryferret_1.properties"
-hash = "8839e8387f0700fcc0ecb939e4c9acf60f2436235efaadf388299835bc0e34cb"
+hash = "ab95115f4458a6958a93b9052c6e5127b7aaffa2cf0e74a89db76ee0f187216b"
 
 [[files]]
 file = "config/litematica.json"
@@ -2351,7 +2351,7 @@ hash = "12174fd2e7b7105aa4aa98a486df7baa470fd770ff30a731cf314c4fd571701a"
 
 [[files]]
 file = "config/litematica/litematica_sp-15.raze.host_25604_dim_minecraft_overworld.json"
-hash = "0efc2cef21fe055229b40c61479763816fa838d21ef43ca435d983bc3a4fe4b7"
+hash = "765d8d5c29f3c441118bb49ae241e8782849bc15b781ff5c2c6f4e8b36e60a62"
 
 [[files]]
 file = "config/litematica/litematica_sp-15.raze.host_25604_dim_minecraft_the_nether.json"
@@ -2871,7 +2871,7 @@ hash = "8e8b58cdda9ca683eaf6923e901341bb1f44e0fbb4fccad4d7db760629072662"
 
 [[files]]
 file = "config/respackopts/_respackopts.conf"
-hash = "20ec40bd848de64dbb03f20e5868608f23b33d0232170c64246b9d688b493747"
+hash = "8e42c76481421e2b3f3c83481e3920319b78b69c6c987e02e4c52bc7ea4e1be4"
 
 [[files]]
 file = "config/respackopts/armoredLegacy.json"
@@ -2987,7 +2987,7 @@ hash = "9f2e3cc1cd587fd9de6fd4a068e4c247fde401d3fc6fd9a0da36627ddc5611a3"
 
 [[files]]
 file = "config/rsls.properties"
-hash = "095df33dcbf833ceb34ef489e33fad20905842c833b703f7efc23386ea8447cf"
+hash = "f79eb2009462c9e9e97586d63ae5e7a2cca33bd098f87d017b7d147e43b3d0d1"
 
 [[files]]
 file = "config/scalablelux.properties"
@@ -4637,7 +4637,7 @@ hash = "18d586d964bd4b7bb7e37f9b0bbfae1dff34eca8cd4ae10980d57b5e51adaba2"
 
 [[files]]
 file = "mods/heartforge-neoforge-1.21.1-1.0.0.jar"
-hash = "320a6e58f9a3d778a9aeb27901f5c1b44bd0c1976878124ca37bb5be107e7dd4"
+hash = "0a561b7544df8f484dc64a4e596956577a5aee5f52700b42bf34eb0eb0e07a4a"
 
 [[files]]
 file = "mods/hoofprint-1.3.0+1.21.pw.toml"
@@ -5170,7 +5170,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "96f67a3526484cfca43140de50bc486bf067dff6797863ad41194fe0f58f03f8"
+hash = "54fefb70fcb54ef757f57ca4ba413c217aa8bdea98eff69dc741dadaeeee667f"
 preserve = true
 
 [[files]]
