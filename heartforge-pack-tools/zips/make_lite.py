@@ -7,6 +7,8 @@ ATL = (os.environ.get('HEARTFORGE_ATLAUNCHER') or os.path.join(os.environ.get('A
 I = (os.environ.get('HEARTFORGE_INSTANCE') or ATL + 'instances/HeartForge1121').replace(chr(92), '/').rstrip('/') + '/'
 OUT = ROOT + 'Heartforge-export/'
 L = ATL + 'instances/HeartforgeLite/'   # the user's tuned LITE: configs/options/shaders come from here
+if not os.path.isdir(L):                  # no such instance on this machine: the light pack as published holds the same files
+    L = ROOT + 'heartforge-pack-lite/'
 KEPT = open(os.path.join(HERE, 'lite_kept.txt')).read().split('\n')
 SKIP_FILES = {'resourceful-config-web.json', 'sodium-fingerprint.json', 'teclas_aplicadas.txt'}
 SKIP_DIRS = {'cache', 'search_index'}
