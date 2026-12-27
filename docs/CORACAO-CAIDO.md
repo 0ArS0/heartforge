@@ -69,8 +69,13 @@ simulados por comando.
 - Cura de 4 rendeu 2 no Oco. Último Batimento com 4 pontos de vida deu 4 de proteção.
 - Reconstituição de 4 para 6 pontos em 6,5 s agachado. Troca de raça removeu os corações da raça.
 - A barra de essência aparece acima dos corações e mostrou 3 depois de ganhar 15 e gastar 12.
+- 27/12/2026, `vazio-aberto.txt`: dois mortos no mesmo instante deram 6 de essência; mais vinte encheram os 24 do Oco. O Vazio aberto
+  no Oco (4 blocos), com e sem shader (Photon): chão, rachaduras, labaredas, fios, degrau de pedra e fechamento. FPS sem limite, no
+  cliente leve com shader: 403 sem ele e 400 com ele aberto.
 
 ## Não testei
+
+O Vazio aberto nas formas maiores (até 7 blocos), visto por outra pessoa, e no pack completo.
 
 Luta real, chefes do pack, morte e reconexão, grupo sem permissões, a afinidade Deicida, os interditos na tela de
 escolha, a posição da barra com armadura e com o pack completo. O visual por forma existe para as quatro

@@ -111,15 +111,15 @@ public final class VoidClient {
 
         void paint(Entity p) {
             VoidShape.paint(p.getX(), p.getZ(), reach(0), beat, darkPx, glowPx);
-            fill(dark, darkPx, 0);
-            fill(glow, glowPx, 0xFF000000);
+            fill(dark, darkPx);
+            fill(glow, glowPx);
         }
 
-        private static void fill(DynamicTexture t, int[] px, int solid) {
+        private static void fill(DynamicTexture t, int[] px) {
             NativeImage img = t.getPixels();
             if (img == null) return;
             for (int i = 0; i < px.length; i++) {                  // the image keeps blue first
-                int c = px[i] | solid;
+                int c = px[i];
                 img.setPixelRGBA(i & VoidShape.SIZE - 1, i / VoidShape.SIZE, c & 0xFF00FF00 | c >> 16 & 255 | (c & 255) << 16);
             }
             t.upload();
@@ -226,17 +226,17 @@ public final class VoidClient {
             }
             buffers.endBatch(type);
         }
-        // the cubes of both kinds are gathered in one go: two buffers of the shared source can't be open at once
+        // the lit cubes are solid first and only then shine a little: light alone, added over a bright sky or skin, turns white and pink
         for (int pass = 0; pass < 2; pass++) {
             boolean lit = pass == 1;
             RenderType type = lit ? LineageGallery.GLOW_TYPE : LineageGallery.SOLID_TYPE;
             VertexConsumer vc = buffers.getBuffer(type);
             int light = LevelRenderer.getLightColor(p.level(), p.blockPosition().above());
             VoidShape.Cubes out = (x, y, z, half, rgb, glow) -> {
-                if (glow != lit || half < 0.004f) return;
+                if (lit && !glow || half < 0.004f) return;
                 double cx = x - cam.x, cy = y - cam.y, cz = z - cam.z;
                 if (own && cx * cx + cy * cy + cz * cz < 2.6) return;     // never in front of his own eyes
-                cube(vc, m, (float) cx, (float) cy, (float) cz, half, 0xFF000000 | rgb, glow ? LightTexture.FULL_BRIGHT : light);
+                cube(vc, m, (float) cx, (float) cy, (float) cz, half, 0xFF000000 | (lit ? rgb >> 2 & 0x3F3F3F : rgb), glow ? LightTexture.FULL_BRIGHT : light);
             };
             VoidShape.flames(at.x, at.z, reach, age, beat, o::floor, out);
             float yaw = (p instanceof LivingEntity a ? Mth.rotLerp(pt, a.yBodyRotO, a.yBodyRot) : p.getYRot()) * Mth.DEG_TO_RAD;

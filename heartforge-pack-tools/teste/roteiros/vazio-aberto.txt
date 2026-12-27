@@ -24,6 +24,8 @@ wait 5
 cmd execute as @e[tag=m] run damage @s 500 minecraft:player_attack by @p
 wait 30
 shot va-1-dois-mortos
+cmd data get entity @s "neoforge:attachments"."neoorigins:origin_data"
+cmd data get entity @s "neoforge:attachments"
 cmd say B vinte no mesmo instante: esperado o teto da forma
 cmd summon zombie ~-2 ~ ~4 {NoAI:1b,Tags:[m]}
 cmd summon zombie ~-1 ~ ~4 {NoAI:1b,Tags:[m]}
@@ -49,6 +51,8 @@ wait 5
 cmd execute as @e[tag=m] run damage @s 500 minecraft:player_attack by @p
 wait 30
 shot va-2-vinte-mortos
+cmd data get entity @s "neoforge:attachments"."neoorigins:origin_data"
+cmd data get entity @s "neoforge:attachments"
 cmd effect give @s minecraft:saturation 5 5
 cmd effect give @s minecraft:resistance 600 4 true
 cmd summon zombie ~2 ~ ~2.4 {NoAI:1b,NoGravity:0b,Tags:[p],PersistenceRequired:1b,ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",count:1}]}
@@ -76,7 +80,7 @@ cmd tp @s 60.5 -60 60.5 0 70
 wait 8
 shot va-7-de-cima
 wait 12
-shot va-8-fechando
+shot va-8-quase-fechando
 wait 40
 shot va-9-fechado
 quit

@@ -12,7 +12,7 @@ final class VoidShape {
     static final int SIZE = 256;
     static final int BEAT = 20;                                    // ticks between beats, as in tier/FallenHeart
     private static final int[] DARK = {0xF007060B, 0xE00B0911, 0xCC100D18, 0xA8181322, 0x70221B30};
-    private static final int[] GLOW = {0, 0x2C1470, 0x4A1FD0, 0x7A45FF, 0xE4DCFF};
+    private static final int[] GLOW = {0, 0x2C1470, 0x4A1FD0, 0x7A45FF, 0xE4DCFF}, COLD = {0, 0x0C0740, 0x160C66, 0x281E96, 0x5248D8};   // under the glow, bluer: the sun warms it
     private static final float[] ROUGH = new float[SIZE * SIZE], CRACK = new float[SIZE * SIZE];
 
     interface Cubes { void cube(double x, double y, double z, float half, int rgb, boolean glow); }
@@ -69,7 +69,7 @@ final class VoidShape {
         return k * k;
     }
 
-    /** Paints the ground: dark as ARGB, glow as RGB to be added. cx, cz in blocks; beat = ticks since the last one. */
+    /** Paints the ground: dark as ARGB, glow to be added over it (clear where there is none: shaders paint a black pixel black). cx, cz in blocks; beat = ticks since the last one. */
     static void paint(double cx, double cz, float reach, float beat, int[] dark, int[] glow) {
         java.util.Arrays.fill(dark, 0);
         java.util.Arrays.fill(glow, 0);
@@ -85,7 +85,10 @@ final class VoidShape {
             float w = (d - wave) / 0.8f, lit = 0.25f + 1.1f * (float) Math.exp(-w * w) + 0.5f * pulse * Math.max(0f, 1f - d / 2f);
             float g = CRACK[at] * lit;
             if (in < 0.09f) g = Math.max(g, 0.3f + 0.4f * pulse);     // the torn edge
-            glow[at] = GLOW[g > 0.95f ? 4 : g > 0.6f ? 3 : g > 0.3f ? 2 : g > 0.12f ? 1 : 0];
+            int level = g > 0.95f ? 4 : g > 0.6f ? 3 : g > 0.3f ? 2 : g > 0.12f ? 1 : 0;
+            if (level == 0) continue;
+            glow[at] = 0xFF000000 | GLOW[level];
+            dark[at] = 0xF0000000 | COLD[level];      // the crack has its colour even where a shader dims the light
         }
     }
 
@@ -97,7 +100,7 @@ final class VoidShape {
             double fx = x + 0.1 + 0.8 * hash(x, z, 20 + n), fz = z + 0.1 + 0.8 * hash(x, z, 22 + n), dx = cx - fx, dz = cz - fz;
             double d = Math.sqrt(dx * dx + dz * dz);
             float near = 1f - (float) Math.abs(d - (reach - 0.55)) / 0.75f;
-            if (near <= 0 || d < 0.6) continue;
+            if (near <= 0.2f || d < 0.6) continue;
             double y = ground.at(x, z);
             if (Double.isNaN(y)) continue;
             float seed = hash(x, z, 24 + n) * 6.28f, h = (0.55f + 0.95f * hash(x, z, 26 + n)) * Math.min(1f, near * 1.5f) * tall * (0.85f + 0.15f * (float) Math.sin(age * 0.35f + seed));
@@ -138,7 +141,7 @@ final class VoidShape {
             float half = (0.018f + 0.016f * hash(i, id, 41) + 0.026f * near) * hold * (1f - 0.35f * s);
             boolean lit = near > 0.25f || i % 5 == 0;
             out.cube(ex + dx * s - dz / flat * side, ey + dy * s + 0.3 * bow, ez + dz * s + dx / flat * side, half,
-                    near > 0.7f ? 0xE4DCFF : lit ? 0x7A45FF : 0x0B0911, lit);
+                    near > 0.7f ? 0x8F80FF : lit ? 0x7A45FF : 0x0B0911, lit);
         }
     }
 }
