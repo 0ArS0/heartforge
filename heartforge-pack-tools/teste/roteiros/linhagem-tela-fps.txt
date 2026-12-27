@@ -1,0 +1,44 @@
+# a tela da linhagem nao pode custar mais que o jogo: fps fora, dentro e depois de fechar, sem e com shader; o mundo e a interface voltam ao fechar.
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort iris-neoforge sodium-neoforge (options.txt: maxFps 260, sem vsync)
+view 1
+wait 150
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd origin set @s neoorigins:class neoorigins:class_miner
+
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd tp @s 0.5 -60 0.5 0 5
+wait 100
+fps fora
+shotgui tf-0-fora
+lineage tela
+wait 60
+fps tela_etapa_1
+shotgui tf-1-tela
+lineage tela draconico 9 0
+wait 80
+fps tela_etapa_9
+shotgui tf-2-etapa9
+lineage tela demon 9 0
+wait 80
+shotgui tf-3-demonio
+lineage tela fallen 9 0
+wait 80
+shotgui tf-4-caido
+shot tf-5-fechou
+wait 40
+fps fora_depois
+shaders on
+wait 300
+shotgui tf-6-fora-shader
+fps fora_shader
+lineage tela draconico 9 0
+wait 80
+fps tela_etapa_9_shader
+shotgui tf-7-tela-shader
+shot tf-8-fechou-shader
+wait 40
+shotgui tf-9-fora-shader
+fps fora_shader_depois
+quit

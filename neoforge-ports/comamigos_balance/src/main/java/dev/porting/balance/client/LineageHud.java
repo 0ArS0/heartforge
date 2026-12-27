@@ -24,6 +24,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
@@ -55,12 +56,18 @@ public final class LineageHud {
             notice = null;
             WAITING.clear();
         });
+        bus.addListener(RenderGuiEvent.Pre.class, e -> {
+            if (covers()) e.setCanceled(true);
+        });
         if (ModList.get().isLoaded("neoorigins")) bus.addListener(ScreenEvent.Opening.class, e -> {
             if (!Origins.is(e.getNewScreen())) return;
             if (!plain && LineageScreen.ownRace() >= 0) e.setNewScreen(new LineageScreen(new String[0]));
             plain = false;
         });
     }
+
+    /** The lineage screen hides everything behind it: neither world nor hud are drawn meanwhile (LineageCoverMixin). */
+    public static boolean covers() { return Minecraft.getInstance().screen instanceof LineageScreen; }
 
     /** Only touched with NeoOrigins installed. */
     private static final class Origins {

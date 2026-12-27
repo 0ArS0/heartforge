@@ -224,3 +224,7 @@ acrescente-o aqui no mesmo pull request que o corrige.
 - **Servidor de teste e cliente de teste ao mesmo tempo.** O servidor roda com prioridade baixa: com um jogo medindo FPS ao
   lado, o carregamento das missões de outro mod passou de 60 s e o vigia derrubou o servidor. Rode um de cada vez. O erro do
   Iron's Lib "Failed to handle Data response" é o site dele fora do ar ou o servidor já desligando: repita o teste.
+- **Tela que cobre tudo não pode pagar pelo que está atrás.** A tela da linhagem derrubava o FPS de 79 para 38 no pack completo:
+  o mundo seguia sendo desenhado por trás e o corpo (até 40 mil faces) era refeito a cada quadro. `LineageCoverMixin` não
+  desenha o mundo enquanto ela está aberta, e `LineageScreen.paint` pinta o corpo à parte, cerca de 30 vezes por segundo. Ao
+  mexer nela, rode `roteiros/linhagem-tela-fps.txt`; o cliente leve guarda o shader ligado da última vez, então confira qual é.

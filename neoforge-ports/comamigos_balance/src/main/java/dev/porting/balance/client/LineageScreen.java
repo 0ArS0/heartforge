@@ -3,7 +3,15 @@ package dev.porting.balance.client;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.pipeline.TextureTarget;
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.porting.balance.tier.LineageNet;
 import dev.porting.balance.tier.TierSync;
 import java.io.InputStreamReader;
@@ -18,6 +26,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -29,6 +38,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.joml.Matrix4f;
 import org.lwjgl.glfw.GLFW;
 
 /**
@@ -70,7 +80,9 @@ final class LineageScreen extends Screen {
     private boolean turning, touched;
     private final long opened = Util.getMillis();
     private long changed = opened, bloomed = -10000;
-    private LineageGallery.Portrait portrait;
+    private LineageGallery.Portrait portrait, painted;
+    private RenderTarget canvas;                                                       // the body, painted some 30 times a second
+    private long paintedAt;
     private final List<Hit> hits = new ArrayList<>();
     private final Map<String, Float> shown = new HashMap<>();                              // bars grow to where they are
     private int mx, my, page;                                                          // page: where the open page begins
@@ -386,6 +398,58 @@ final class LineageScreen extends Screen {
         }
     }
 
+    /** Tens of thousands of faces: painted aside about 30 times a second (60 while turned by hand), and that picture shown in every frame. */
+    private void paint(GuiGraphics g, int w, int cx, int floor) {
+        if (Minecraft.useShaderTransparency()) {                                       // "fabulous" graphics paint on targets of their own
+            portrait.draw(g, cx, floor, w - 8, floor - TOP - 6, yaw);
+            return;
+        }
+        RenderTarget main = minecraft.getMainRenderTarget();
+        long now = Util.getMillis();
+        boolean fresh = canvas == null || canvas.width != main.width || canvas.height != main.height;
+        g.flush();
+        if (fresh) {
+            if (canvas == null) canvas = new TextureTarget(main.width, main.height, true, Minecraft.ON_OSX);
+            else canvas.resize(main.width, main.height, Minecraft.ON_OSX);
+        }
+        if (fresh || painted != portrait || now - paintedAt >= (turning ? 16 : 33)) {
+            painted = portrait;
+            paintedAt = now;
+            RenderSystem.disableScissor();                                             // it would hold the clearing back too
+            canvas.setClearColor(0f, 0f, 0f, 0f);
+            canvas.clear(Minecraft.ON_OSX);
+            canvas.bindWrite(true);
+            try {
+                portrait.draw(g, cx, floor, w - 8, floor - TOP - 6, yaw);
+                g.flush();
+            } finally {
+                main.bindWrite(true);
+            }
+        }
+        float right = w / (float) width, top = 1f - TOP / (float) height, bottom = BOTTOM / (float) height;
+        Matrix4f at = g.pose().last().pose();
+        RenderSystem.setShader(GameRenderer::getPositionTexShader);
+        RenderSystem.setShaderTexture(0, canvas.getColorTextureId());
+        RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        RenderSystem.disableDepthTest();
+        RenderSystem.enableBlend();                                                    // what was painted already carries its own alpha
+        RenderSystem.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+        BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+        b.addVertex(at, 0, height - BOTTOM, 0).setUv(0f, bottom);
+        b.addVertex(at, w, height - BOTTOM, 0).setUv(right, bottom);
+        b.addVertex(at, w, TOP, 0).setUv(right, top);
+        b.addVertex(at, 0, TOP, 0).setUv(0f, top);
+        BufferUploader.drawWithShader(b.buildOrThrow());
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.enableDepthTest();
+    }
+
+    @Override
+    public void removed() {
+        if (canvas != null) canvas.destroyBuffers();
+        canvas = null;
+    }
+
     private void body(GuiGraphics g) {
         int w = panelX(), cx = w / 2, floor = height - BOTTOM - 26;
         int c = race().colour;
@@ -396,7 +460,7 @@ final class LineageScreen extends Screen {
         if (!touched) yaw = 25f + 18f * Mth.sin((Util.getMillis() - opened) / 2600f);
         if (portrait != null && portrait.ready()) {
             g.enableScissor(0, TOP, w, height - BOTTOM);
-            portrait.draw(g, cx, floor, w - 8, floor - TOP - 6, yaw);
+            paint(g, w, cx, floor);
             g.disableScissor();
         } else words(g, "...", cx, height / 2f, 1f, FAINT, true);
         RenderSystem.disableDepthTest();
