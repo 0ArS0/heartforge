@@ -109,7 +109,7 @@
       "keys": ""
     },
     "easyPlaceToggle": {
-      "keys": ""
+      "keys": "PAGE_DOWN"
     },
     "executeOperation": {
       "keys": ""
@@ -399,7 +399,7 @@
     "schematicOverlayTypeExtra": false,
     "schematicOverlayTypeMissing": true,
     "schematicOverlayTypeWrongBlock": true,
-    "schematicOverlayTypeWrongState": true,
+    "schematicOverlayTypeWrongState": false,
     "schematicVerifierUseBlockModels": false,
     "ghostBlockAlpha": 0.5,
     "placementBoxSideAlpha": 0.2,

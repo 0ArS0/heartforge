@@ -1,6 +1,147 @@
 {
-  "favorites": [],
+  "favorites": [
+    {
+      "stack": "item:farmersdelight:bacon_and_eggs",
+      "recipe": "handson_delight:/farmersdelight/bacon_and_eggs"
+    },
+    {
+      "stack": "item:farmersdelight:noodle_soup",
+      "recipe": "farmersdelight:cooking/noodle_soup"
+    }
+  ],
   "lookup_history": [
+    "item:minecraft:bone_block",
+    {
+      "type": "item",
+      "id": "werewolves:cracked_bone",
+      "amount": 60
+    },
+    "item:iceandfire:tide_red_chestplate{\"minecraft:damage\":13}",
+    {
+      "type": "item",
+      "id": "iceandfire:sea_serpent_scales_red",
+      "amount": 10
+    },
+    {
+      "type": "item",
+      "id": "iceandfire:amphithere_feather",
+      "amount": 6
+    },
+    "item:minecraft:white_bed",
+    "item:minecraft:blue_bed",
+    "item:minecraft:bone",
+    "item:minecraft:bone_meal",
+    {
+      "type": "item",
+      "id": "minecraft:mutton",
+      "amount": 11
+    },
+    {
+      "type": "item",
+      "id": "minecraft:porkchop",
+      "amount": 11
+    },
+    {
+      "type": "item",
+      "id": "wildernature:turkey_meat",
+      "amount": 20
+    },
+    "item:wildernature:cooked_turkey_meat",
+    {
+      "type": "item",
+      "id": "farmersdelight:cooked_mutton_chops",
+      "amount": 2
+    },
+    "item:minecraft:cooked_mutton",
+    {
+      "type": "item",
+      "id": "farmersdelight:bacon",
+      "amount": 26
+    },
+    "item:farmersdelight:raw_pasta",
+    "item:farmersdelight:noodle_soup",
+    "item:farmersdelight:bacon_and_eggs",
+    {
+      "type": "item",
+      "id": "minecraft:egg",
+      "amount": 16
+    },
+    "item:minecraft:cooked_porkchop",
+    "item:farmersdelight:cooked_bacon",
+    "item:farmersdelight:stove",
+    "item:minecraft:bricks",
+    "item:farmersdelight:skillet",
+    "item:farmersdelight:cooking_pot",
+    "item:farmersdelight:cutting_board",
+    "item:botania:livingwood_bow",
+    "item:botania:livingwood_twig",
+    "item:simplybows:blossom_bow/blossom_bow",
+    "item:simplybows:bee_bow/bee_bow{\"minecraft:damage\":5}",
+    "item:quark:ancient_tome{\"quark:tome_enchantments\":{levels:{\"minecraft:efficiency\":5}}}",
+    "item:dwarfs_tyranny:mythril_pickaxe",
+    {
+      "type": "item",
+      "id": "dwarfs_tyranny:mythril_ore",
+      "amount": 2
+    },
+    "item:dwarfs_tyranny:mythril_ingot",
+    "item:iceandfire:dragonsteel_ice_pickaxe",
+    "item:botania:manasteel_pick",
+    "item:mythsandlegends:nightfrost_pickaxe",
+    "item:mythsandlegends:glacial_binding",
+    "item:occultism:spirit_attuned_pickaxe_head",
+    "item:occultism:iesnium_pickaxe",
+    "item:occultism:infused_pickaxe",
+    "item:minecraft:grindstone",
+    "item:occultism:spirit_grindstone",
+    "item:minecraft:waxed_oxidized_copper",
+    "item:waystones:waystone{\"waystones:waystone\":[I;1630353448,-2130884907,-1515694821,1651302551]}",
+    {
+      "type": "item",
+      "id": "morebridges:industrial_iron_nugget",
+      "amount": 9
+    },
+    {
+      "type": "item",
+      "id": "morebridges:industrial_iron_ingot",
+      "amount": 9
+    },
+    "item:create:industrial_iron_block",
+    {
+      "type": "item",
+      "id": "mythsandlegends:karakondjul_pelt",
+      "amount": 3
+    },
+    "item:minecraft:composter",
+    "item:minecraft:barrel",
+    "item:minecraft:lectern",
+    "item:minecraft:gray_bed",
+    "item:minecraft:black_bed",
+    "item:minecraft:magenta_bed",
+    "item:minecraft:pink_bed",
+    "item:minecraft:purple_bed",
+    "item:minecraft:blue_wool",
+    {
+      "type": "item",
+      "id": "create:limestone",
+      "amount": 18
+    },
+    "item:irons_spellbooks:frozen_bone",
+    "item:iceandfire:dragonbone",
+    "item:create:millstone",
+    {
+      "type": "item",
+      "id": "minecraft:name_tag",
+      "amount": 10
+    },
+    "item:minecraft:splash_potion{\"minecraft:potion_contents\":{potion:\"minecraft:weakness\"}}",
+    "item:mythsandlegends:gargoyle_fragment",
+    {
+      "type": "item",
+      "id": "mythsandlegends:gargoyle_shard",
+      "amount": 2
+    },
+    "item:mythsandlegends:stony_shield",
     {
       "type": "item",
       "id": "iceandfire:silver_ingot",
@@ -10,11 +151,6 @@
       "type": "item",
       "id": "occultism:raw_silver",
       "amount": 6
-    },
-    {
-      "type": "item",
-      "id": "minecraft:cooked_porkchop",
-      "amount": 56
     },
     "item:minecraft:stone_bricks",
     {
@@ -97,7 +233,6 @@
     "item:born_in_chaos_v1:rotten_soil",
     "item:too_many_bows:twin_shadows",
     "item:too_many_bows:spectral_whisper",
-    "item:botania:livingwood_bow",
     "item:too_many_bows:ethereal_hunter",
     "item:too_many_bows:verdant_vigor",
     "item:too_many_bows:wind_bow",
@@ -161,14 +296,12 @@
     "item:sophisticatedbackpacks:backpack{\"sophisticatedcore:accent_color\":-14869215,\"sophisticatedcore:main_color\":-14869215}",
     "item:farmersdelight:organic_compost",
     "item:farmersdelight:rich_soil",
-    "item:minecraft:bone_meal",
     "item:neoorigins:purple_orb",
     "item:neoorigins:orb_of_class",
     "item:neoorigins:orb_of_origin",
     "item:irons_spellbooks:blank_rune",
     "item:irons_spellbooks:shriving_stone",
     "item:irons_spellbooks:ice_rune",
-    "item:irons_spellbooks:frozen_bone",
     "item:irons_spellbooks:fire_rune",
     "item:irons_spellbooks:lightning_rune",
     "item:irons_spellbooks:cooldown_rune",
@@ -263,11 +396,6 @@
     "item:minecraft:spruce_planks",
     "item:minecraft:spruce_door",
     "item:minecraft:spruce_trapdoor",
-    {
-      "type": "item",
-      "id": "minecraft:barrel",
-      "amount": 3
-    },
     "item:toms_storage:adv_wireless_terminal",
     "item:minecraft:redstone_torch",
     "item:minecraft:spyglass",
@@ -352,17 +480,6 @@
     "item:biomeswevegone:black_rose",
     "item:biomeblends:biome_blend{\"biomeblends:blend_type\":\"biomeswevegone:rose_fields\"}",
     "item:iceandfire:silver_hoe",
-    "item:farmersdelight:cooked_bacon",
-    {
-      "type": "item",
-      "id": "farmersdelight:bacon",
-      "amount": 2
-    },
-    {
-      "type": "item",
-      "id": "minecraft:porkchop",
-      "amount": 64
-    },
     "item:rechiseled:red_nether_bricks_beams_connecting",
     {
       "type": "item",
@@ -407,7 +524,6 @@
     "item:create:dough",
     "item:create:wheat_flour",
     "item:farmersdelight:wheat_dough",
-    "item:farmersdelight:raw_pasta",
     "item:create:linear_chassis",
     "item:create:sticker",
     "item:create:mechanical_bearing",
@@ -418,7 +534,6 @@
     "item:create:clutch",
     "item:minecraft:nether_brick",
     "item:create:andesite_alloy",
-    "item:create:millstone",
     "item:create:crushing_wheel",
     {
       "type": "item",
@@ -458,10 +573,8 @@
     "item:everycomp:q/botania/vivid_bookshelf",
     "item:minecraft:leather",
     "item:minecraft:compass",
-    "item:minecraft:lectern",
     "item:minecraft:potion{\"minecraft:potion_contents\":{potion:\"fantasticwings:dragon_wings\"}}",
     "item:minecraft:potion{\"minecraft:potion_contents\":{potion:\"fantasticwings:angel_wings\"}}",
-    "item:minecraft:splash_potion{\"minecraft:potion_contents\":{potion:\"minecraft:weakness\"}}",
     "item:minecraft:potion{\"minecraft:potion_contents\":{potion:\"minecraft:weakness\"}}",
     {
       "type": "item",
@@ -717,14 +830,8 @@
       "id": "biomeswevegone:weeping_milkcap",
       "amount": 3
     },
-    {
-      "type": "item",
-      "id": "dwarfs_tyranny:mythril_ingot",
-      "amount": 2
-    },
     "item:botania:crafting_halo",
     "item:botania:obedience_stick",
-    "item:botania:livingwood_twig",
     "item:botania:pool_minecart",
     "item:minecraft:minecart",
     "item:botania:redstone_spreader",
@@ -760,7 +867,6 @@
     },
     "item:rechiseled:lapis_block_scales_slab",
     "item:minecraft:iron_trapdoor",
-    "item:farmersdelight:cooked_mutton_chops",
     {
       "type": "item",
       "id": "farmersdelight:mutton_chops",
@@ -779,33 +885,17 @@
       "amount": 4
     },
     "item:farmersdelight:tomato_sauce",
-    "item:farmersdelight:cooking_pot",
-    "item:farmersdelight:stove",
-    "item:minecraft:bricks",
     "item:farmersdelight:horse_feed",
     "item:minecraft:emerald{\"minecraft:custom_name\":\u0027{\"color\":\"red\",\"italic\":false,\"text\":\"Rupee\"}\u0027}",
     "item:effortlessbuilding:randomizer_tool",
     "item:oddities:giant_purple_orchid",
     "item:oddities:giant_white_orchid",
-    "item:quark:ancient_tome{\"quark:tome_enchantments\":{levels:{\"minecraft:looting\":3}}}",
-    "item:minecraft:grindstone",
     "item:minecraft:stone_slab",
     {
       "type": "item",
       "id": "bosses_of_mass_destruction:ancient_anima",
       "amount": 2
     },
-    {
-      "type": "item",
-      "id": "morebridges:industrial_iron_ingot",
-      "amount": 9
-    },
-    {
-      "type": "item",
-      "id": "create:industrial_iron_block",
-      "amount": 2
-    },
-    "item:waystones:waystone",
     {
       "type": "item",
       "id": "block_factorys_bosses:kraken_tooth",
@@ -865,13 +955,11 @@
     },
     "item:minecraft:beetroot",
     "item:farmersdelight:iron_knife",
-    "item:farmersdelight:cutting_board",
     "#item:minecraft:meat",
     "item:biomeswevegone:red_maple_sapling",
     "item:botania:lexicon{\"minecraft:custom_data\":{\"botania:elven_unlock\":1b}}",
     "item:quark:hollow_mangrove_log",
     "item:quark:vertical_cherry_planks",
-    "item:botania:manasteel_pick",
     "item:botania:mana_tablet",
     "item:botania:livingrock",
     "item:minecraft:brewing_stand",
@@ -1079,11 +1167,6 @@
     "item:werewolves:silver_sword",
     {
       "type": "item",
-      "id": "iceandfire:dragonbone",
-      "amount": 22
-    },
-    {
-      "type": "item",
       "id": "irons_spellbooks:uncommon_ink",
       "amount": 5
     },
@@ -1233,6 +1316,29 @@
     "item:iceandfire:dragonsteel_fire_sword"
   ],
   "craft_history": [
+    "minecraft:bone_block",
+    "werewolves:bone",
+    "minecraft:white_bed",
+    "farmersdelight:stove",
+    "minecraft:bricks",
+    "farmersdelight:skillet",
+    "farmersdelight:cutting_board",
+    "botania:livingwood_bow",
+    "botania:livingwood_twig",
+    "dwarfs_tyranny:mythril_pickaxe_recipe",
+    "minecraft:grindstone",
+    "minecraft:waxed_oxidized_cut_copper",
+    "minecraft:dark_oak_wood",
+    "morebridges:industrial_iron_block_from_ingots",
+    "minecraft:composter",
+    "minecraft:barrel",
+    "quark:building/crafting/bookshelves/lectern_with_variant_bookshelves",
+    "minecraft:blue_bed",
+    "minecraft:dye_blue_wool",
+    "born_in_chaos_v1:gnawed_bones_k",
+    "create:crafting/kinetics/gearbox_from_conversion",
+    "create:crafting/kinetics/millstone",
+    "minecraft:blaze_powder",
     "minecraft:stone_bricks",
     "quark:building/crafting/cobblestone_bricks",
     "mythsandlegends:spirit_suppressing_bell",
@@ -1305,7 +1411,6 @@
     "minecraft:glass_bottle",
     "minecraft:spruce_fence",
     "minecraft:red_nether_bricks",
-    "minecraft:barrel",
     "icys-better-horses:horse_stabilizer_gear",
     "icys-better-horses:canister",
     "icys-better-horses:horse_hooves_gear",
@@ -1364,7 +1469,6 @@
     "create:crafting/kinetics/piston_extension_pole",
     "create:crafting/kinetics/clutch",
     "create:crafting/materials/andesite_alloy_from_zinc",
-    "create:crafting/kinetics/millstone",
     "create:crafting/materials/andesite_alloy",
     "quark:building/crafting/mossy_cobblestone_bricks_from_moss_block",
     "minecraft:deepslate_brick_slab",
@@ -1383,7 +1487,6 @@
     "quark:building/crafting/stairs/mossy_cobblestone_bricks_stairs",
     "minecraft:book",
     "minecraft:compass",
-    "quark:building/crafting/bookshelves/lectern_with_variant_bookshelves",
     "quark:building/crafting/chests/crimson_chest",
     "minecraft:crimson_planks",
     "waystones:dormant_shard",
@@ -1392,7 +1495,6 @@
     "create:crafting/materials/sand_paper",
     "create:crafting/materials/rose_quartz",
     "create:crafting/kinetics/encased_chain_drive",
-    "create:crafting/kinetics/gearbox_from_conversion",
     "create:crafting/kinetics/vertical_gearbox",
     "create:crafting/kinetics/gearbox",
     "create:crafting/kinetics/mechanical_saw",
@@ -1438,7 +1540,6 @@
     "quark:building/crafting/glass/framed_glass",
     "minecraft:campfire",
     "block_factorys_bosses:lighting/ship_lantern",
-    "minecraft:blaze_powder",
     "simplyswords:iron_sai",
     "rechiseled:chisel",
     "cataclysm:stone_tiles",
@@ -1497,7 +1598,6 @@
     "botania:mushroom_9",
     "botania:crafting_halo",
     "botania:obedience_stick",
-    "botania:livingwood_twig",
     "botania:redstone_root",
     "botania:pool_minecart",
     "minecraft:minecart",
@@ -1519,21 +1619,16 @@
     "botania:forest_eye",
     "botania:lens_magnet",
     "botania:spark",
-    "werewolves:bone",
     "quark:automation/crafting/feeding_trough",
     "minecraft:iron_trapdoor",
     "farmersdelight:milk_bottle",
     "farmersdelight:cooking_pot",
-    "farmersdelight:stove",
-    "minecraft:bricks",
     "minecraft:bucket",
     "effortlessbuilding:randomizer_tool",
     "oddities:orchid_heart_recipe",
     "simplyswords:iron_katana",
-    "minecraft:grindstone",
     "minecraft:stone_slab",
     "born_in_chaos_v1:fused_bone_k",
-    "born_in_chaos_v1:gnawed_bones_k",
     "minecraft:oak_trapdoor",
     "biomeswevegone:maple_sign",
     "botania:fertilizer_dye",
@@ -1553,7 +1648,6 @@
     "minecraft:blue_dye",
     "biomeswevegone:maple_planks",
     "farmersdelight:iron_knife",
-    "farmersdelight:cutting_board",
     "botania:manasteel_hoe",
     "botania:manasteel_shovel",
     "botania:manasteel_axe",
@@ -1670,7 +1764,6 @@
     "everycomp:hc/biomeswevegone/zelkova_pillar_trim",
     "everycomp:hc/biomeswevegone/zelkova_corner_trim",
     "biomeswevegone:zelkova_wood",
-    "minecraft:white_bed",
     "biomeswevegone:zelkova_boat",
     "quark:tweaks/crafting/utility/better_stone_tools/shovel",
     "minecraft:oak_boat",
