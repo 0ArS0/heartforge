@@ -1,0 +1,38 @@
+# a tela da linhagem com e sem armadura (nada pode sumir de verdade), sem animacoes, e o rugido pela tecla.
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+view 1
+wait 120
+cmd time set noon
+cmd gamerule doMobSpawning false
+cmd origin set @s neoorigins:class neoorigins:class_miner
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd item replace entity @s armor.head with minecraft:diamond_helmet
+cmd item replace entity @s armor.chest with minecraft:diamond_chestplate
+cmd item replace entity @s armor.legs with minecraft:diamond_leggings
+cmd item replace entity @s armor.feet with minecraft:diamond_boots
+cmd item replace entity @s weapon.mainhand with minecraft:diamond_sword
+cmd item replace entity @s weapon.offhand with minecraft:shield
+wait 80
+shot fora
+lineage tela draconico 3 0
+wait 60
+shotgui ld-1-vestido
+click 0.205 0.842
+wait 40
+shotgui ld-2-despido
+lineage tela draconico 3 3
+wait 60
+shotgui ld-3-poderes
+shot ld-4-fechou
+armor depois
+cmd summon zombie ~4 ~ ~
+wait 40
+key key.comamigos_balance.dragon_roar
+wait 12
+shotgui ld-5-rugido
+wait 40
+key key.comamigos_balance.dragon_warm
+wait 12
+shotgui ld-6-expiracao
+wait 5
+quit

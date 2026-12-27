@@ -10,6 +10,7 @@
     "OriginDetailPanelMixin",
     "OriginButtonMixin",
     "OriginInfoScreenMixin",
+    "OriginSelectionAccessor",
     "ResourceHudOverlayMixin"
   ],
   "mixins": [

@@ -27,6 +27,7 @@
     "ElfCloakCapeMixin",
     "LineagePoseMixin",
     "LineageCoverMixin",
+    "LineageBareMixin",
     "EntityRenderDispatcherArrowMixin",
     "LoadingPumpEntityModelsMixin",
     "LoadingPumpBlockShapesMixin"

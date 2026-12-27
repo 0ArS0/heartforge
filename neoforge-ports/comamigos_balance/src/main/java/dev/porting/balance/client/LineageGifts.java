@@ -7,6 +7,7 @@ import java.util.Comparator;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 
 /** The powers of a lineage for LineageScreen, sorted as in the restyled detail panel. Only touched with NeoOrigins installed. */
 final class LineageGifts {
@@ -22,9 +23,18 @@ final class LineageGifts {
         return new int[]{ClientEvolutionConfig.getCurrentKills(), Math.max(1, ClientEvolutionConfig.killsForTier(stage))};
     }
 
-    static List<Gift> of(int race) {
+    /** Place in the book of lineages of an origin, or -1. */
+    static int lineage(ResourceLocation origin) { return origin == null ? -1 : List.of(ORIGINS).indexOf(origin.toString()); }
+
+    static List<Gift> of(int race) { return of(ORIGINS[race]); }
+
+    static List<Gift> of(String origin) {
         try {
-            List<OriginPanelStyle.Entry> all = new ArrayList<>(OriginPanelStyle.entries(OriginDetailViewModel.compute(ResourceLocation.parse(ORIGINS[race]), true)));
+            List<OriginPanelStyle.Entry> all = new ArrayList<>(OriginPanelStyle.entries(OriginDetailViewModel.compute(ResourceLocation.parse(origin), true)));
+            if (origin.equals(ORIGINS[0])) {                                                               // ours, outside what NeoOrigins knows
+                all.add(new OriginPanelStyle.Entry(OriginPanelStyle.Kind.ACTIVE, "Rugido dracônico", "Até oito inimigos à vista, a 16 passos, esquecem a presa e fogem por três segundos. Não fere. Gasta 15 do fôlego e volta em 60 s.", DragonBreathClient.roarKey(), Items.DRAGON_HEAD));
+                all.add(new OriginPanelStyle.Entry(OriginPanelStyle.Kind.ACTIVE, "Expiração térmica", "Assa até três porções do que estiver na mão ou, de mãos vazias, acende a vela ou a fogueira à frente. Gasta 3 do fôlego e volta em 2 s.", DragonBreathClient.heatKey(), Items.CAMPFIRE));
+            }
             all.sort(Comparator.comparing(OriginPanelStyle.Entry::kind));
             return all.stream().map(e -> new Gift(e.kind().title, e.kind().color(true) & 0xFFFFFF, e.name(), e.desc(), e.key(), e.icon())).toList();
         } catch (RuntimeException | LinkageError ex) {

@@ -60,6 +60,6 @@ if [ "$HF_ENSAIO" = "1" ]; then git diff --cached --stat | tail -15; git reset -
 
 git -c core.autocrlf=false commit -q -m "$MSG ($NEW)
 
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>"
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 GIT_TERMINAL_PROMPT=0 git push -q origin main
 echo "publicado $NEW"

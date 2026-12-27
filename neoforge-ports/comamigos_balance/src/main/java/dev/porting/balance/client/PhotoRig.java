@@ -190,6 +190,7 @@ public final class PhotoRig {
                     }
                     wait = 5;
                 }
+                case "type" -> { if (mc.screen != null) for (char c : arg.toCharArray()) mc.screen.charTyped(c, 0); wait = 3; }   // writes on the open screen
                 case "stay" -> { state = 3; LOG.info("PHOTO stay: script over, game left open"); }   // ends the script without closing the game
                 case "quit" -> { state = 3; mc.stop(); }
                 default -> LOG.warn("PHOTO unknown step {}", line);

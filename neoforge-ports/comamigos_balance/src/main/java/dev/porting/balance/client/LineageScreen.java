@@ -3,15 +3,7 @@ package dev.porting.balance.client;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.pipeline.TextureTarget;
-import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.porting.balance.tier.LineageNet;
 import dev.porting.balance.tier.TierSync;
 import java.io.InputStreamReader;
@@ -24,9 +16,7 @@ import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -38,7 +28,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.network.PacketDistributor;
-import org.joml.Matrix4f;
 import org.lwjgl.glfw.GLFW;
 
 /**
@@ -48,7 +37,7 @@ import org.lwjgl.glfw.GLFW;
  * (heartforge_gallery/linhagens.json); how far this character went comes from the server (LineageNet). It opens in place
  * of the origin screen of NeoOrigins for the five lineages (LineageHud). "/linhagem tela exemplo" shows made-up progress.
  */
-final class LineageScreen extends Screen {
+final class LineageScreen extends LoreScreen {
     /** target 0 = a memory nobody counts yet. */
     record Ask(String nature, String text, int target, String unit, boolean whole, String how) {}
 
@@ -57,16 +46,10 @@ final class LineageScreen extends Screen {
 
     record Race(String key, String name, int colour, String home, List<String[]> how, List<Stage> stages) {}
 
-    private record Hit(int x, int y, int w, int h, Runnable act) {
-        boolean in(double mx, double my) { return mx >= x && mx < x + w && my >= y && my < y + h; }
-    }
+    static final int BOTTOM = 46, LAST = 10, APEX = 3;
 
-    static final int TOP = 24, BOTTOM = 46, LAST = 10, APEX = 3;
-
-    static final int TEXT = 0xFFE9E2D6, SOFT = 0xFFA79F94, FAINT = 0xFF6B655E, GOOD = 0x86C96A, BAD = 0xDC5F4E, GOLD = 0xF0C45A;
     private static final int MEMORIES = 0, GIFTS = 1, BURDENS = 2, POWERS = 3, PATH = 4;
     private static final String[] TABS = {"Lembranças", "Dons", "Fardos", "Poderes", "O caminho"};
-    private static final String[][] MOVES = {{"parado", "Em repouso"}, {"andar", "Caminhar"}, {"correr", "Correr"}, {"voar", "Voar"}, {"bater", "Golpear"}, {"poder", "Poder"}};
     static final String[] CATEGORIES = {"Corpo", "Instinto", "Território", "Descoberta", "Domínio"};
     static final int[] CATEGORY_COLOURS = {0xE0705A, 0xE8B84A, 0x8CBF5A, 0x5AB4D8, 0xB48CE8};
     private static final Item[] CATEGORY_ICONS = {Items.GOLDEN_APPLE, Items.IRON_SWORD, Items.CAMPFIRE, Items.COMPASS, Items.NETHER_STAR};
@@ -75,17 +58,13 @@ final class LineageScreen extends Screen {
 
     private final boolean sample;
     private CompoundTag known = new CompoundTag();
-    private int race, own = -1, current, stage, tab, move;
-    private float scroll, reach, yaw = 25f, underline = -1, underWide;
-    private boolean turning, touched;
-    private final long opened = Util.getMillis();
+    private int race, own = -1, current, stage, tab;
+    private static boolean bare;                                                       // the body without armour nor held things, while the game is open
+    private float scroll, reach, underline = -1, underWide;
     private long changed = opened, bloomed = -10000;
-    private LineageGallery.Portrait portrait, painted;
-    private RenderTarget canvas;                                                       // the body, painted some 30 times a second
-    private long paintedAt;
-    private final List<Hit> hits = new ArrayList<>();
+    private LineageGallery.Portrait portrait;
     private final Map<String, Float> shown = new HashMap<>();                              // bars grow to where they are
-    private int mx, my, page;                                                          // page: where the open page begins
+    private int page;                                                                  // page: where the open page begins
     private List<LineageGifts.Gift> gifts;
 
     static List<Race> book() {
@@ -221,11 +200,6 @@ final class LineageScreen extends Screen {
         gifts = null;
         scroll = 0;
         changed = Util.getMillis();
-        move();
-    }
-
-    private void move() {
-        if (portrait != null) portrait.play(MOVES[move][0]);
     }
 
     private void go(int to) {
@@ -250,9 +224,9 @@ final class LineageScreen extends Screen {
         click(1.2f);
     }
 
-    private void nextMove(int by) {
-        do move = Math.floorMod(move + by, MOVES.length); while (portrait != null && portrait.ready() && !portrait.knows(MOVES[move][0]));
-        move();
+    private void undress() {
+        bare = !bare;
+        repaint();                                                                     // at once, not at the next painting
         click(1.4f);
     }
 
@@ -288,13 +262,6 @@ final class LineageScreen extends Screen {
     public boolean isPauseScreen() { return false; }
 
     // ---- drawing
-    private static int mix(int a, int b, float k) {
-        int r = (int) Mth.lerp(k, a >> 16 & 255, b >> 16 & 255), g = (int) Mth.lerp(k, a >> 8 & 255, b >> 8 & 255), l = (int) Mth.lerp(k, a & 255, b & 255);
-        return r << 16 | g << 8 | l;
-    }
-
-    private static int alpha(int rgb, float a) { return (int) (Mth.clamp(a, 0f, 1f) * 255) << 24 | rgb & 0xFFFFFF; }
-
     /** The race's colour, light enough to be read. */
     private int bright() { return 0xFF000000 | mix(race().colour, 0xFFFFFF, race == 4 ? 0.45f : 0.2f); }
 
@@ -302,21 +269,7 @@ final class LineageScreen extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        int c = race().colour, deep = mix(0x07060A, c, 0.07f);
-        g.fillGradient(0, 0, width, height, 0xFF000000 | mix(0x050407, c, 0.02f), 0xFF000000 | deep);
-        int cx = panelX() / 2, half = panelX() / 2;                                    // light behind the body
-        for (int x = -half; x < half; x += 2) {
-            float k = 1f - Math.abs(x) / (float) half;
-            g.fillGradient(cx + x, TOP, cx + x + 2, height - BOTTOM, alpha(c, 0.02f * k), alpha(c, 0.30f * k * k));
-        }
-        float t = (Util.getMillis() - opened) / 1000f;                                 // embers, leaves, moonlight: motes of the lineage
-        for (int i = 0; i < 46; i++) {
-            float seed = i * 0.6180339f % 1f, speed = 5f + 9f * (i * 0.371f % 1f), room = height - TOP - BOTTOM;
-            float up = (t * speed + seed * room * 3f) % room, x = width * (i * 0.7548776f % 1f) + Mth.sin(t * 0.6f + i) * 7f;
-            float glow = Mth.sin(up / room * Mth.PI) * (x < panelX() ? 0.55f : 0.16f);
-            int size = i % 5 == 0 ? 2 : 1, y = (int) (height - BOTTOM - up);
-            g.fill((int) x, y, (int) x + size, y + size, alpha(mix(c, 0xFFFFFF, 0.35f), glow));
-        }
+        backdrop(g, race().colour, 0, panelX(), height - BOTTOM);
     }
 
     @Override
@@ -333,36 +286,7 @@ final class LineageScreen extends Screen {
         panel(g);
         bloom(g);
         g.pose().popPose();
-        float in = (Util.getMillis() - opened) / 220f;
-        if (in < 1f) {
-            g.pose().pushPose();
-            g.pose().translate(0, 0, 500);
-            g.fill(0, 0, width, height, alpha(0, 1f - in));
-            g.pose().popPose();
-        }
-    }
-
-    private void words(GuiGraphics g, String s, float x, float y, float size, int colour, boolean centred) {
-        g.pose().pushPose();
-        g.pose().translate(x, y, 0);
-        g.pose().scale(size, size, 1f);
-        g.drawString(font, s, centred ? -font.width(s) / 2 : 0, 0, colour, true);
-        g.pose().popPose();
-    }
-
-    private void diamond(GuiGraphics g, int cx, int cy, int r, int colour) {
-        for (int i = -r; i <= r; i++) {
-            int w = r - Math.abs(i);
-            g.fill(cx - w, cy + i, cx + w + 1, cy + i + 1, colour);
-        }
-    }
-
-    private void frame(GuiGraphics g, int x, int y, int w, int h, int fill, int edge) {
-        g.fill(x, y, x + w, y + h, fill);
-        g.fill(x + 2, y, x + w - 2, y + 1, edge);
-        g.fill(x + 2, y + h - 1, x + w - 2, y + h, edge);
-        g.fill(x, y + 2, x + 1, y + h - 2, edge);
-        g.fill(x + w - 1, y + 2, x + w, y + h - 2, edge);
+        curtain(g);
     }
 
     private void top(GuiGraphics g) {
@@ -398,88 +322,27 @@ final class LineageScreen extends Screen {
         }
     }
 
-    /** Tens of thousands of faces: painted aside about 30 times a second (60 while turned by hand), and that picture shown in every frame. */
-    private void paint(GuiGraphics g, int w, int cx, int floor) {
-        if (Minecraft.useShaderTransparency()) {                                       // "fabulous" graphics paint on targets of their own
-            portrait.draw(g, cx, floor, w - 8, floor - TOP - 6, yaw);
-            return;
-        }
-        RenderTarget main = minecraft.getMainRenderTarget();
-        long now = Util.getMillis();
-        boolean fresh = canvas == null || canvas.width != main.width || canvas.height != main.height;
-        g.flush();
-        if (fresh) {
-            if (canvas == null) canvas = new TextureTarget(main.width, main.height, true, Minecraft.ON_OSX);
-            else canvas.resize(main.width, main.height, Minecraft.ON_OSX);
-        }
-        if (fresh || painted != portrait || now - paintedAt >= (turning ? 16 : 33)) {
-            painted = portrait;
-            paintedAt = now;
-            RenderSystem.disableScissor();                                             // it would hold the clearing back too
-            canvas.setClearColor(0f, 0f, 0f, 0f);
-            canvas.clear(Minecraft.ON_OSX);
-            canvas.bindWrite(true);
-            try {
-                portrait.draw(g, cx, floor, w - 8, floor - TOP - 6, yaw);
-                g.flush();
-            } finally {
-                main.bindWrite(true);
-            }
-        }
-        float right = w / (float) width, top = 1f - TOP / (float) height, bottom = BOTTOM / (float) height;
-        Matrix4f at = g.pose().last().pose();
-        RenderSystem.setShader(GameRenderer::getPositionTexShader);
-        RenderSystem.setShaderTexture(0, canvas.getColorTextureId());
-        RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
-        RenderSystem.disableDepthTest();
-        RenderSystem.enableBlend();                                                    // what was painted already carries its own alpha
-        RenderSystem.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
-        BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-        b.addVertex(at, 0, height - BOTTOM, 0).setUv(0f, bottom);
-        b.addVertex(at, w, height - BOTTOM, 0).setUv(right, bottom);
-        b.addVertex(at, w, TOP, 0).setUv(right, top);
-        b.addVertex(at, 0, TOP, 0).setUv(0f, top);
-        BufferUploader.drawWithShader(b.buildOrThrow());
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.enableDepthTest();
-    }
-
-    @Override
-    public void removed() {
-        if (canvas != null) canvas.destroyBuffers();
-        canvas = null;
-    }
-
     private void body(GuiGraphics g) {
         int w = panelX(), cx = w / 2, floor = height - BOTTOM - 26;
-        int c = race().colour;
-        for (int i = -7; i <= 7; i++) {                                                // where the body stands
-            int half = (int) (w * 0.33f * Math.sqrt(1 - i * i / 56.0));
-            g.fill(cx - half, floor + i, cx + half, floor + i + 1, alpha(mix(c, 0x000000, 0.5f), 0.30f - Math.abs(i) * 0.02f));
-        }
-        if (!touched) yaw = 25f + 18f * Mth.sin((Util.getMillis() - opened) / 2600f);
+        pedestal(g, cx, floor, w, race().colour);
+        idle();
         if (portrait != null && portrait.ready()) {
             g.enableScissor(0, TOP, w, height - BOTTOM);
-            paint(g, w, cx, floor);
+            paint(g, 0, w, height - BOTTOM, portrait, () -> portrait.draw(g, cx, floor, w - 8, floor - TOP - 6, yaw, bare));
             g.disableScissor();
         } else words(g, "...", cx, height / 2f, 1f, FAINT, true);
         RenderSystem.disableDepthTest();
         RenderSystem.enableDepthTest();
         int y = height - BOTTOM - 14;
-        String name = MOVES[move][1];
+        String text = bare ? "Mostrar armadura e itens" : "Ocultar armadura e itens";
+        int bw = font.width(text) + 12;
+        Hit h = new Hit(cx - bw / 2, y - 4, bw, 15, this::undress);
+        hits.add(h);
         g.pose().pushPose();
         g.pose().translate(0, 0, 400);
-        words(g, name, cx, y, 1f, SOFT, true);
-        int side = Math.min(48, w / 2 - 10);
-        arrow(g, cx - side, y, "<", () -> nextMove(-1));
-        arrow(g, cx + side, y, ">", () -> nextMove(1));
+        frame(g, h.x(), h.y(), bw, 15, h.in(mx, my) ? 0x30FFFFFF : 0x18FFFFFF, 0x40FFFFFF);
+        g.drawString(font, text, h.x() + 6, y, h.in(mx, my) ? TEXT : SOFT, false);
         g.pose().popPose();
-    }
-
-    private void arrow(GuiGraphics g, int x, int y, String s, Runnable act) {
-        Hit h = new Hit(x - 8, y - 4, 16, 16, act);
-        hits.add(h);
-        words(g, s, x, y, 1f, h.in(mx, my) ? 0xFFFFFFFF : bright(), true);
     }
 
     private void path(GuiGraphics g) {
@@ -499,7 +362,7 @@ final class LineageScreen extends Screen {
             Hit h = new Hit(x - step / 2, y0 + 4, step, BOTTOM - 4, null);
             boolean over = h.in(mx, my);
             int to = i;
-            hits.add(new Hit(h.x, h.y, h.w, h.h, () -> go(to)));
+            hits.add(new Hit(h.x(), h.y(), h.w(), h.h(), () -> go(to)));
             if (i == stage) {
                 float p = 0.35f + 0.2f * Mth.sin(Util.getMillis() / 380f);
                 diamond(g, x, y, r + 4, alpha(c, p));
@@ -667,13 +530,6 @@ final class LineageScreen extends Screen {
         words(g, stage().name, cx, cy - 8 - 14 * t, 2f, alpha(0xFFFFFF, Math.min(1f, (1 - t) * 2.5f)) | 0x05000000, true);
     }
 
-    private int wrap(GuiGraphics g, String text, int x, int y, int w, int colour) {
-        for (FormattedCharSequence l : font.split(Component.literal(text), w)) {
-            g.drawString(font, l, x, y, colour, false);
-            y += 10;
-        }
-        return y;
-    }
 
     private int heading(GuiGraphics g, String title, int x, int y, int w, int tone) {
         g.drawString(font, title, x, y, 0xFF000000 | mix(tone, 0xFFFFFF, 0.2f), false);
@@ -865,31 +721,13 @@ final class LineageScreen extends Screen {
         if (gifts == null) gifts = gifted() ? LineageGifts.of(race) : List.of();
         if (gifts.isEmpty()) return wrap(g, "Os dons desta linhagem ainda dormem.", x, y, w, SOFT);
         y = wrap(g, "Tudo o que o seu sangue já sabe fazer, e com que gesto chamar.", x, y, w, FAINT) + 4;
-        String last = "";
-        for (LineageGifts.Gift d : gifts) {
-            int tone = 0xFF000000 | d.colour();
-            if (!d.kind().equals(last)) {
-                if (!last.isEmpty()) y += 4;
-                g.drawString(font, d.kind(), x, y, tone, false);
-                g.fill(x + font.width(d.kind()) + 5, y + 4, x + w, y + 5, alpha(d.colour(), 0.3f));
-                y += 13;
-                last = d.kind();
-            }
-            int start = y;
-            boolean seen = y > TOP - 40 && y < height;
-            if (seen) g.renderItem(new ItemStack(d.icon()), x, y - 1);
-            g.drawString(font, d.name(), x + 21, y, TEXT, false);
-            if (!d.key().isEmpty()) g.drawString(font, d.key(), x + w - font.width(d.key()), y, tone, false);
-            y = wrap(g, d.text(), x + 21, y + 11, w - 21, SOFT);
-            y = Math.max(y, start + 18) + 5;
-        }
-        return y;
+        return gifts(g, gifts, x, y, w);
     }
 
     // ---- hands
     @Override
     public boolean mouseClicked(double x, double y, int button) {
-        for (int i = hits.size() - 1; i >= 0; i--) if (hits.get(i).in(x, y)) { hits.get(i).act.run(); return true; }
+        for (int i = hits.size() - 1; i >= 0; i--) if (hits.get(i).in(x, y)) { hits.get(i).act().run(); return true; }
         turning = x < panelX();
         return true;
     }

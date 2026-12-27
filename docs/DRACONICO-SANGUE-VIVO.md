@@ -1,10 +1,10 @@
 # Dracônico · Sangue Vivo
 
-Primeira etapa da linhagem vulcânica. Implementação local, sem publicação. Nenhuma mudança nas condições de evolução, nos dados de origem, no voo do Ápice, na força das asas, nos atributos ou no custo do Impulso Alar.
+Primeira etapa da linhagem vulcânica. Publicada na 1.0.128; as teclas iniciais vêm na seguinte. Nenhuma mudança nas condições de evolução, nos dados de origem, no voo do Ápice, na força das asas, nos atributos ou no custo do Impulso Alar.
 
 ## Como usar
 
-Em Controles, procure **Rugido dracônico** e **Expiração térmica**. As duas ações começam sem tecla para evitar conflitos. Também há comandos individuais. Os avisos de custo e recarga aparecem acima da barra de atalhos.
+Em Controles, procure **Rugido dracônico** e **Expiração térmica**. O rugido começa em **X** e a expiração em **Alt+G** (até a 1.0.128 começavam sem tecla, e ninguém as encontrava). As duas aparecem na aba Poderes da tela da linhagem. Também há comandos individuais. Os avisos de custo e recarga aparecem acima da barra de atalhos.
 
 | Ação | Comando | Custo nas glândulas | Recarga |
 |---|---|---:|---:|
@@ -63,4 +63,4 @@ A até 32 blocos, o cliente identifica a linhagem pela equipe visual já existen
 
 ## Ainda pendente
 
-Som autoral do rugido, asas em repouso, mergulho, covil e progressão ancestral continuam fora desta entrega. A prévia de transformação é separada e não concede poderes. A publicação depende de revisão da mudança de equilíbrio e autorização do grupo.
+Mergulho, covil, projétil de combustão, sopro concentrado, correntes térmicas, escamas temperadas, os poderes do quarto estágio em diante e os ritos continuam fora desta entrega. Já entraram na 1.0.128: 24 sons próprios de rugido (três por era do mundo) e as asas em repouso. O rugido não sai enquanto o personagem está montado, porque a mesma tecla faz a montaria descer. A prévia de transformação é separada e não concede poderes. A publicação depende de revisão da mudança de equilíbrio e autorização do grupo.

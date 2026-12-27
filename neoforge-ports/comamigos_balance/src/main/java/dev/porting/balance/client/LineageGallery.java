@@ -27,8 +27,10 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
@@ -227,7 +229,6 @@ public final class LineageGallery {
         private final int race, stage;
         private final CompletableFuture<Form> read;
         private int since = -1;
-        private String move = "parado";
         private float[] box;
 
         private Portrait(int race, int stage) {
@@ -239,20 +240,12 @@ public final class LineageGallery {
 
         boolean ready() { return read.isDone() && read.join() != null; }
 
-        boolean knows(String movement) { return !ready() || read.join().anim.names().contains(movement); }
-
-        void play(String movement) {
-            move = movement;
-            if (since >= 0) read.join().anim.play(movement);
-        }
-
         void tick() {
             LocalPlayer p = Minecraft.getInstance().player;
             if (!ready() || p == null) return;
             if (since < 0) {
                 since = clock;
                 read.join().anim.play("parado");
-                play(move);
             }
             read.join().anim.tick(p);
         }
@@ -272,47 +265,80 @@ public final class LineageGallery {
         }
 
         /** Feet at x, y; no wider nor taller than asked; yaw in degrees, 0 facing out of the screen. */
-        void draw(net.minecraft.client.gui.GuiGraphics g, int x, int y, int wide, int tall, float yaw) {
+        void draw(net.minecraft.client.gui.GuiGraphics g, int x, int y, int wide, int tall, float yaw, boolean undressed) {
             LocalPlayer p = Minecraft.getInstance().player;
             if (since < 0 || p == null) return;
             Form f = read.join();
             float[] b = size(f);                                         // wings may brush the edges, crowns may not
             float scale = Math.min(tall / Math.max(f.skin == 0 ? 0f : 2.3f, b[1] * (f.skin == 0 ? 1.05f : 1.2f)), wide / 2f / Math.max(0.9f, b[0] * 0.8f));
-            int r0 = LineageGallery.race, s0 = LineageGallery.stage, at0 = changedAt;
-            Form f0 = form;
-            CompletableFuture<Form> c0 = coming;
-            Matrix4f[] j0 = joints;
-            boolean d0 = drawing;
-            float body = p.yBodyRot, bodyO = p.yBodyRotO, yr = p.getYRot(), xr = p.getXRot(), xo = p.xRotO, head = p.yHeadRot, headO = p.yHeadRotO;
-            try {
-                LineageGallery.race = race;
-                LineageGallery.stage = stage;
-                changedAt = since;
-                form = f;
-                coming = null;
-                p.yBodyRot = p.yBodyRotO = p.yHeadRot = p.yHeadRotO = 180f + yaw;
-                p.setYRot(180f + yaw);
-                p.setXRot(0f);
-                p.xRotO = 0f;
-                net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(g, x, y, scale, new Vector3f(),
-                        new Quaternionf().rotateZ((float) Math.PI).rotateX(-0.12f), null, p);
-            } finally {
-                LineageGallery.race = r0;
-                LineageGallery.stage = s0;
-                changedAt = at0;
-                form = f0;
-                coming = c0;
-                joints = j0;
-                drawing = d0;
-                p.yBodyRot = body;
-                p.yBodyRotO = bodyO;
-                p.setYRot(yr);
-                p.setXRot(xr);
-                p.xRotO = xo;
-                p.yHeadRot = head;
-                p.yHeadRotO = headO;
-            }
+            body(g, x, y, scale, yaw, undressed, race, stage, since, f);
         }
+    }
+
+    /** This player's own body with a form over it, or as it is (form null), still and turned by yaw. */
+    static void body(net.minecraft.client.gui.GuiGraphics g, int x, int y, float scale, float yaw, boolean undressed, int race, int stage, int since, Form f) {
+        LocalPlayer p = Minecraft.getInstance().player;
+        if (p == null) return;
+        var bodies = Minecraft.getInstance().getEntityRenderDispatcher();
+        if (bodies.camera == null) bodies.prepare(p.level(), Minecraft.getInstance().gameRenderer.getMainCamera(), p);   // a screen over the very first frame of a world
+        int r0 = LineageGallery.race, s0 = LineageGallery.stage, at0 = changedAt;
+        Form f0 = form;
+        CompletableFuture<Form> c0 = coming;
+        Matrix4f[] j0 = joints;
+        boolean d0 = drawing;
+        float body = p.yBodyRot, bodyO = p.yBodyRotO, yr = p.getYRot(), xr = p.getXRot(), xo = p.xRotO, head = p.yHeadRot, headO = p.yHeadRotO;
+        Inventory bag = p.getInventory();
+        List<ItemStack> worn = List.copyOf(bag.armor);
+        ItemStack held = bag.getSelected(), off = bag.offhand.get(0);
+        try {
+            bare = undressed;
+            if (undressed) {                                         // only for this drawing, and only in this copy of the player
+                java.util.Collections.fill(bag.armor, ItemStack.EMPTY);
+                bag.offhand.set(0, ItemStack.EMPTY);
+                if (Inventory.isHotbarSlot(bag.selected)) bag.items.set(bag.selected, ItemStack.EMPTY);
+            }
+            LineageGallery.race = race;
+            LineageGallery.stage = stage;
+            changedAt = since;
+            form = f;
+            coming = null;
+            p.yBodyRot = p.yBodyRotO = p.yHeadRot = p.yHeadRotO = 180f + yaw;
+            p.setYRot(180f + yaw);
+            p.setXRot(0f);
+            p.xRotO = 0f;
+            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(g, x, y, scale, new Vector3f(),
+                    new Quaternionf().rotateZ((float) Math.PI).rotateX(-0.12f), null, p);
+        } finally {
+            bare = false;
+            if (undressed) {
+                for (int i = 0; i < worn.size(); i++) bag.armor.set(i, worn.get(i));
+                bag.offhand.set(0, off);
+                if (Inventory.isHotbarSlot(bag.selected)) bag.items.set(bag.selected, held);
+            }
+            LineageGallery.race = r0;
+            LineageGallery.stage = s0;
+            changedAt = at0;
+            form = f0;
+            coming = c0;
+            joints = j0;
+            drawing = d0;
+            p.yBodyRot = body;
+            p.yBodyRotO = bodyO;
+            p.setYRot(yr);
+            p.setXRot(xr);
+            p.xRotO = xo;
+            p.yHeadRot = head;
+            p.yHeadRotO = headO;
+        }
+    }
+
+    private static boolean bare;
+
+    /** Things worn outside the armour slots (backpack, belt, cloak), left out of the body drawn without its things. */
+    public static boolean leavesOut(Object layer) {
+        if (!bare) return false;
+        String name = layer.getClass().getName();
+        return name.startsWith("top.theillusivec4.curios.") || name.startsWith("net.p3pp3rf1y.sophisticatedbackpacks.");
     }
 
     static Portrait portrait(int race, int stage) { return new Portrait(race, stage); }
