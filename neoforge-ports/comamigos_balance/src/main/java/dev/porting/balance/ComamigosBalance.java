@@ -39,6 +39,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.FiendSync.registerPayload(modBus);
         dev.porting.balance.tier.HunterMark.registerPayload(modBus);
         dev.porting.balance.tier.WingLoad.registerPayload(modBus);
+        dev.porting.balance.tier.VoidBeat.registerPayload(modBus);
         dev.porting.balance.tier.LineageNet.register(modBus);
         dev.porting.balance.tier.Omen.registerPayload(modBus);
         modBus.addListener(AddPackFindersEvent.class, event -> {
@@ -144,6 +145,7 @@ public class ComamigosBalance {
             if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.client.NightEyesClient.register(NeoForge.EVENT_BUS);
             if (ModList.get().isLoaded("tailslegacy")) dev.porting.balance.client.TailsSelfClient.register(NeoForge.EVENT_BUS);
             dev.porting.balance.client.RacePackClient.register(NeoForge.EVENT_BUS);
+            dev.porting.balance.client.VoidClient.register(NeoForge.EVENT_BUS);   // Coração Caído: o Vazio aberto
             dev.porting.balance.client.HunterMarkClient.register(NeoForge.EVENT_BUS);   // Elfo: vida das presas marcadas
             dev.porting.balance.client.ElfLeavesClient.register(NeoForge.EVENT_BUS);   // Elfo no Ápice: folhas caem do corpo
             dev.porting.balance.client.ElfCloakClient.register(modBus, NeoForge.EVENT_BUS);   // Elfo Ascendido e no Ápice: manto da lua, que se move como capa

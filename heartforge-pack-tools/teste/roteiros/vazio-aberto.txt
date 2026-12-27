@@ -1,0 +1,82 @@
+# neoorigins-2 puzzleslib ForgeConfigAPIPort
+# Coracao Caido: 20 inimigos mortos no mesmo instante enchem 60 de essencia, e o desenho do Vazio aberto (de tras, de frente, de cima,
+# em primeira pessoa, em chao com degraus e fechando).
+# Antes de rodar: [skip_initial_selection] enabled = true em _cliente/game/config/neoorigins/gameplay.toml (ver fallen-heart.txt).
+view 1
+wait 150
+cmd difficulty normal
+cmd time set noon
+cmd weather clear
+cmd gamerule doMobSpawning false
+cmd gamerule sendCommandFeedback true
+cmd gamemode survival
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+cmd origin set @s neoorigins:class neoorigins:class_miner
+wait 80
+cmd tp @s 60.5 -60 60.5 0 0
+wait 40
+cmd kill @e[type=!player]
+wait 20
+cmd say A dois mortos no mesmo instante: esperado 6
+cmd summon zombie ~ ~ ~4 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~1 ~ ~4 {NoAI:1b,Tags:[m]}
+wait 5
+cmd execute as @e[tag=m] run damage @s 500 minecraft:player_attack by @p
+wait 30
+shot va-1-dois-mortos
+cmd say B vinte no mesmo instante: esperado o teto da forma
+cmd summon zombie ~-2 ~ ~4 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~-1 ~ ~4 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~0 ~ ~4 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~1 ~ ~4 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~2 ~ ~4 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~-2 ~ ~5 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~-1 ~ ~5 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~0 ~ ~5 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~1 ~ ~5 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~2 ~ ~5 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~-2 ~ ~6 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~-1 ~ ~6 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~0 ~ ~6 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~1 ~ ~6 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~2 ~ ~6 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~-2 ~ ~7 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~-1 ~ ~7 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~0 ~ ~7 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~1 ~ ~7 {NoAI:1b,Tags:[m]}
+cmd summon zombie ~2 ~ ~7 {NoAI:1b,Tags:[m]}
+wait 5
+cmd execute as @e[tag=m] run damage @s 500 minecraft:player_attack by @p
+wait 30
+shot va-2-vinte-mortos
+cmd effect give @s minecraft:saturation 5 5
+cmd effect give @s minecraft:resistance 600 4 true
+cmd summon zombie ~2 ~ ~2.4 {NoAI:1b,NoGravity:0b,Tags:[p],PersistenceRequired:1b,ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",count:1}]}
+cmd summon zombie ~-2.4 ~ ~1.6 {NoAI:1b,Tags:[p],PersistenceRequired:1b,ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",count:1}]}
+cmd summon husk ~0.6 ~ ~-3 {NoAI:1b,Tags:[p],PersistenceRequired:1b}
+cmd setblock ~3 ~ ~-1 minecraft:stone_slab
+cmd setblock ~3 ~ ~0 minecraft:stone
+cmd tp @s 60.5 -60 60.5 0 25
+wait 10
+signature on
+wait 2
+signature off
+wait 4
+shot va-3-abrindo
+wait 14
+shot va-4-atras
+view 2
+wait 8
+shot va-5-frente
+view 0
+wait 8
+shot va-6-primeira-pessoa
+view 1
+cmd tp @s 60.5 -60 60.5 0 70
+wait 8
+shot va-7-de-cima
+wait 12
+shot va-8-fechando
+wait 40
+shot va-9-fechado
+quit

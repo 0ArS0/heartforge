@@ -44,11 +44,20 @@ Valores calculados, antes de defesas. Dano por alvo numa abertura completa:
 
 - O dano subiu porque a raça ganhou uma fraqueza que não tinha: a Falsa Cura reduz comida, poção e magia em todas as formas.
 - 7, 8, 9 e 11 corações ficam abaixo dos 10, 11, 12 e 13 da maioria das raças.
-- Abate comum: 3 de essência, uma vez a cada 3 s. Grande chefe: 12, sempre (antes podia se perder nessa pausa).
+- Abate comum: 3 de essência por morte. Grande chefe: 12. Antes, depois de um abate, os 3 s seguintes não rendiam nada: vinte
+  mortos de um só golpe davam 3. Agora dão 60, até o teto da forma (24, 36, 48 ou 60). O que segura o abuso é o teto e a recarga
+  de 90 s do Vazio, que gasta no máximo 30 por abertura; quem matava um inimigo a cada 3 s já juntava 90 nesse tempo.
 - Afinidade Deicida (Bruxo): 1 de essência por golpe em grande chefe, uma vez a cada 2 s.
 - Interditos: Paladino, acólito, vampiro e lobisomem.
 - O Vazio não toca criaturas neutras que não estejam atrás do personagem e não empurra os alvos.
 - Recarga do Vazio 90 s; Reconstituição 6 de essência por meio coração; Último Batimento 36 por 2 corações, 180 s.
+
+## O Vazio aberto na tela
+
+O servidor manda `VoidBeat` a cada batida (quem, alcance, presos) para quem está por perto; `client/VoidClient.java` desenha com
+as formas de `client/VoidShape.java`: chão que escurece e racha, luz correndo para dentro a cada batida, labaredas negras na borda
+do alcance e fios dos presos até o peito. `VoidShape` não usa nada do jogo, então dá para desenhar uma prévia fora dele. Sem
+batida por 32 ticks o desenho se fecha sozinho. Roteiro: `heartforge-pack-tools/teste/roteiros/vazio-aberto.txt`.
 
 ## Testei
 

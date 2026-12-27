@@ -1,13 +1,14 @@
 package dev.porting.balance.tier;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -53,7 +54,7 @@ final class FallenHeart {
     private static final int COOLDOWN = 1800, BEAT_COOLDOWN = 3600, BEAT_COST = 36;
 
     private static final class Fight {
-        long next, healAt, gainAt, answerUntil;
+        long next, healAt, answerUntil;
         int pulses, stage;
         LivingEntity boss;                                     // last great boss that wounded him in this opening
         final Set<LivingEntity> touched = new HashSet<>(), woundedBy = new HashSet<>();
@@ -134,7 +135,8 @@ final class FallenHeart {
     }
 
     static void reset(ServerPlayer p) {
-        FIGHTS.remove(p.getUUID());
+        Fight f = FIGHTS.remove(p.getUUID());
+        if (f != null && f.next != 0) VoidBeat.send(p, 0, List.of());
         var life = p.getAttribute(Attributes.MAX_HEALTH);
         if (life != null) life.removeModifier(LIFE);
         if (p.isAlive()) p.setHealth(Math.min(p.getHealth(), p.getMaxHealth()));
@@ -191,15 +193,7 @@ final class FallenHeart {
     private static void kill(LivingDeathEvent e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !is(p) || !enemy(p, e.getEntity())
                 || p.distanceToSqr(e.getEntity()) > 32 * 32) return;
-        if (Signatures.isBoss(e.getEntity())) {                // never lost to the pause between common kills
-            addEssence(p, 12);
-            return;
-        }
-        Fight f = fight(p);
-        long t = p.serverLevel().getGameTime();
-        if (t < f.gainAt) return;
-        f.gainAt = t + 60;
-        addEssence(p, 3);
+        addEssence(p, Signatures.isBoss(e.getEntity()) ? 12 : 3);   // every death counts: what he can hold and the Vazio's rest are the limits
     }
 
     static void key(ServerPlayer p) {
@@ -241,6 +235,7 @@ final class FallenHeart {
 
     private static void close(ServerPlayer p, Fight f, long t) {
         f.next = 0;
+        VoidBeat.send(p, 0, List.of());
         data(p).putLong("ready", t + COOLDOWN);
         sound(p, 0.6f, 0.9f);
         say(p, "O vazio se fecha.", ChatFormatting.DARK_PURPLE);
@@ -279,9 +274,11 @@ final class FallenHeart {
         p.causeFoodExhaustion(2f);
         boolean last = f.pulses == SECONDS[f.stage];
         int r = RADIUS[f.stage];
+        List<Integer> held = new ArrayList<>();
         for (LivingEntity a : p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(r),
                 a -> a.isAlive() && threat(p, a) && p.distanceToSqr(a) <= r * r && p.hasLineOfSight(a))) {
             f.touched.add(a);
+            if (held.size() < VoidBeat.MOST) held.add(a.getId());
             if (last) record(p, 0, a);
             if (!Signatures.isBoss(a)) a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 0), p);
             if (f.pulses % 2 != 0) continue;
@@ -293,9 +290,8 @@ final class FallenHeart {
                 pulsing = false;
             }
             if (shield <= 10) a.invulnerableTime = shield;     // the pulse doesn't eat the next sword blow
-            p.serverLevel().sendParticles(ParticleTypes.REVERSE_PORTAL, a.getX(), a.getY() + a.getBbHeight() / 2, a.getZ(), 6, 0.2, 0.3, 0.2, 0.02);
         }
-        p.serverLevel().sendParticles(ParticleTypes.REVERSE_PORTAL, p.getX(), p.getY() + 1, p.getZ(), 8, 0.5, 0.5, 0.5, 0.02);
+        VoidBeat.send(p, r, held);
     }
 
     private static void sound(ServerPlayer p, float volume, float pitch) {
