@@ -180,6 +180,11 @@ public final class Signatures {
         return true;
     }
 
+    /** At his altar the race key's rest runs faster. */
+    static void rest(ServerPlayer sp, int ticks) {
+        st(sp).cd.computeIfPresent("k", (k, until) -> until - ticks);
+    }
+
     private static boolean onCooldown(ServerPlayer sp, St s, String key) {
         return now(sp) < s.cd.getOrDefault(key, 0L);
     }
@@ -423,12 +428,14 @@ public final class Signatures {
                 play(sp, SoundEvents.AMETHYST_BLOCK_CHIME, 1f, 1.4f);
             }
             case "fiend_g" -> {
-                if (sp.getHealth() <= 7f) {
+                float price = Lair.cost(sp, 6f);
+                if (sp.getHealth() <= price + 1f) {
                     say(sp, "Pacto Infernal: sangue de menos para pagar o preço.", ChatFormatting.RED);
                     return;
                 }
                 if (!ready(sp, s, "Pacto Infernal", "k", 2400)) return;
-                sp.hurt(sp.damageSources().magic(), 6f);
+                sp.hurt(sp.damageSources().magic(), price);
+                LairPiece.heat(sp, Kin.DEMON);
                 effect(sp, MobEffects.DAMAGE_BOOST, 400, 1);
                 effect(sp, MobEffects.MOVEMENT_SPEED, 400, 0);
                 play(sp, SoundEvents.WITHER_SPAWN, 0.4f, 1.6f);

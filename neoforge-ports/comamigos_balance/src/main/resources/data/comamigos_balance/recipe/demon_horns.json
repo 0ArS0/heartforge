@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "B B",
+  "GDG",
+  "OOO"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:blaze_rod"
+  },
+  "O": {
+   "item": "minecraft:red_nether_bricks"
+  },
+  "G": {
+   "item": "minecraft:gold_block"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:demon_horns",
+  "count": 1
+ }
+}

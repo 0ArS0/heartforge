@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "HNH",
+  "CSC",
+  "DND"
+ ],
+ "key": {
+  "H": {
+   "item": "minecraft:flowering_azalea"
+  },
+  "C": {
+   "item": "minecraft:honeycomb_block"
+  },
+  "S": {
+   "item": "minecraft:spore_blossom"
+  },
+  "N": {
+   "item": "minecraft:netherite_ingot"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:ent_mask",
+  "count": 1
+ }
+}

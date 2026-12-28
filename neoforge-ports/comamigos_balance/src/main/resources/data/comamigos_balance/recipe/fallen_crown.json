@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ETE",
+  "GKG",
+  "DND"
+ ],
+ "key": {
+  "K": {
+   "item": "minecraft:recovery_compass"
+  },
+  "E": {
+   "item": "minecraft:emerald_block"
+  },
+  "T": {
+   "item": "minecraft:nether_star"
+  },
+  "G": {
+   "item": "minecraft:gold_block"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  },
+  "N": {
+   "item": "minecraft:netherite_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:fallen_crown",
+  "count": 1
+ }
+}

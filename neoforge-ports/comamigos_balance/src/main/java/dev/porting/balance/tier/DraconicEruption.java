@@ -52,6 +52,7 @@ public final class DraconicEruption {
             if (!DragonBreath.spendFuel(sp, COST)) return;
             READY.put(sp.getUUID(), t + COOLDOWN);
             erupt(sp, l);
+            DragonTrials.erupted(sp);
         });
     }
 

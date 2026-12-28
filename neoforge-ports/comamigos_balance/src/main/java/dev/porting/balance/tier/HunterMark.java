@@ -108,7 +108,7 @@ public final class HunterMark {
         bus.addListener(LivingDamageEvent.Post.class, HunterMark::onArrowHit);
         bus.addListener(LivingIncomingDamageEvent.class, e -> {
             if (!(e.getEntity() instanceof ServerPlayer sp) || !isMelee(e.getSource())) return;
-            if (OriginsCompat.hasPower(sp, FRAGILE)) e.setAmount(e.getAmount() * FRAGILE_TAKEN);
+            if (OriginsCompat.hasPower(sp, FRAGILE) && !Lair.sheltered(sp)) e.setAmount(e.getAmount() * FRAGILE_TAKEN);
         });
         bus.addListener(PlayerEvent.PlayerLoggedInEvent.class, e -> {
             if (e.getEntity() instanceof ServerPlayer sp) {

@@ -49,6 +49,7 @@ public final class PhotoRig {
         Minecraft mc = Minecraft.getInstance();
         try {
             mc.options.pauseOnLostFocus = false;
+            if (state == 0 && mc.player != null) state = 1;      // opened straight into a server (--quickPlayMultiplayer)
             if (state == 0) {
                 if (mc.screen instanceof TitleScreen && mc.getOverlay() == null) {
                     if (++idle < 60) return;
@@ -197,6 +198,22 @@ public final class PhotoRig {
                         LOG.info("PHOTO click {} on {} -> {}", arg, mc.screen.getClass().getSimpleName(), mc.screen.mouseClicked(cx, cy, 0));
                         if (mc.screen != null) mc.screen.mouseReleased(cx, cy, 0);
                     }
+                    wait = 5;
+                }
+                case "close" -> { if (mc.screen != null) mc.screen.onClose(); wait = 5; }   // closes the open screen, as Esc does
+                case "drag" -> {     // presses at one point of the open screen, pulls to another and lets go ("drag x1 y1 x2 y2", parts of the screen), as the mouse does
+                    String[] at = arg.split(" ");
+                    net.minecraft.client.gui.screens.Screen s = mc.screen;
+                    if (s != null) {
+                        double ax = Double.parseDouble(at[0]) * s.width, ay = Double.parseDouble(at[1]) * s.height, bx = Double.parseDouble(at[2]) * s.width, by = Double.parseDouble(at[3]) * s.height;
+                        if (!net.neoforged.neoforge.client.ClientHooks.onScreenMouseClickedPre(s, ax, ay, 0)) s.mouseClicked(ax, ay, 0);
+                        for (int i = 1; i <= 10; i++) {
+                            double x = ax + (bx - ax) * i / 10, y = ay + (by - ay) * i / 10;
+                            if (!net.neoforged.neoforge.client.ClientHooks.onScreenMouseDragPre(s, x, y, 0, (bx - ax) / 10, (by - ay) / 10)) s.mouseDragged(x, y, 0, (bx - ax) / 10, (by - ay) / 10);
+                        }
+                        if (!net.neoforged.neoforge.client.ClientHooks.onScreenMouseReleasedPre(s, bx, by, 0)) s.mouseReleased(bx, by, 0);
+                        LOG.info("PHOTO drag {} on {}", arg, s.getClass().getSimpleName());
+                    } else LOG.info("PHOTO drag: no screen open");
                     wait = 5;
                 }
                 case "type" -> { if (mc.screen != null) for (char c : arg.toCharArray()) mc.screen.charTyped(c, 0); wait = 3; }   // writes on the open screen

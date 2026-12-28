@@ -31,7 +31,7 @@ find "$G/mods" -maxdepth 1 -name '*.jar' -delete
 find "$G/screenshots" -maxdepth 1 -name '*.png' -delete
 [ -d "$G/saves/hf_photo" ] && mv "$G/saves/hf_photo" "$T/mundo_antigo_$(date +%s)"
 cp "$JAR" "$G/mods/"
-for pat in "$@"; do for f in "$INST/mods/"*; do case "$(basename "$f")" in *"$pat"*) cp "$f" "$G/mods/";; esac; done; done
+for pat in "$@"; do for f in "$INST/mods/"*"$pat"*; do [ -f "$f" ] && cp "$f" "$G/mods/"; done; done || true
 # jars que ainda nao estao na instancia (mod em avaliacao): HF_MODS_EXTRA=<pasta>
 [ -n "$HF_MODS_EXTRA" ] && cp "$HF_MODS_EXTRA"/*.jar "$G/mods/"
 echo "mods neste teste:"; ls "$G/mods"

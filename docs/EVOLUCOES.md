@@ -2,7 +2,7 @@
 
 > Gerado por `gen_evolucoes.py` a partir de `linhagens.py`, a mesma fonte da tela de linhagem. Mude lá, não aqui.
 
-O que está pronto no código, ainda sem publicar: a base e as três primeiras evoluções das cinco raças, com os poderes, os fardos e as memórias descritos aqui. Dracônico, Demon, Ent e Elfo deixam de evoluir por abates. No pack publicado hoje ainda valem os abates. Tudo o que vem depois do Ápice, os Ritos e os habitats é proposta: não existe nas regras e os números não foram testados.
+No jogo: a base e as três primeiras evoluções das cinco raças, com os poderes, os fardos e as memórias descritos aqui, e os cinco habitats. Do Dracônico, também o Mergulho e a quarta forma, Dragão da Montanha, com o seu Rito. O resto depois do Ápice e a Encarnação são proposta: não existem nas regras e os números não foram testados.
 
 ## Como se evolui
 
@@ -28,16 +28,18 @@ O que está pronto no código, ainda sem publicar: a base e as três primeiras e
 | I | II | O núcleo no lugar | Descanso no habitat enche o recurso da raça 10% mais rápido |
 | II | III | 100 pontos, 3 tipos de peça | 20% mais rápido e percepção de quem se aproxima |
 | III | IV | 400 pontos, 5 tipos | Os poderes da raça custam 15% menos ali dentro |
-| IV | VI | 1.200 pontos, 7 tipos | O corpo se recupera do próprio mal (frio, chuva, seca, veneno, quebra) |
-| V | VII | 3.000 pontos, 9 tipos | O trono: presença no território e a porta para a Encarnação |
+| IV | VI | 1.200 pontos, 7 tipos | O mal da raça não morde ali dentro. No covil: chuva e frio não esfriam as glândulas |
+| V | VII | 3.000 pontos, 9 tipos | O trono: criaturas fracas não atacam ninguém perto do dono, e a porta para a Encarnação |
 
-| Raça | Núcleo | Receita proposta | O que vale pontos |
+| Raça | Núcleo | Receita | O que vale pontos, além de ouro 10, esmeralda 15, diamante 40, crânio 40 e netherita 150 |
 |---|---|---|---|
-| Dracônico | Coração de Brasa | 1 bloco de ouro, 4 blocos de magma, 4 obsidianas | cobre 1, ferro 3, ouro 10, esmeralda 15, diamante 40, netherita 150, relíquia 75 a 250 |
-| Demon | Altar do Pacto | 1 bloco de ouro, 4 areias das almas, 4 tijolos do Nether | vela 1, fogo das almas 5, bloco de quartzo 5, magma 5, ouro 10, crânio 40, netherita 150 |
-| Ent | Semente-Mãe | 1 muda, 4 blocos de musgo, 4 blocos de osso | flor 1, árvore plantada 5, colmeia 15, espécie nova de planta 20, árvore gigante 75 |
-| Elfo | Espelho de Luar | 1 bloco de ametista, 4 vidros, 4 pós de pedra luminosa | lanterna 2, vidro colorido 1, ametista 10, estante 5, flor da noite 10, relíquia 75 a 250 |
-| Coração Caído | Relicário Partido | 1 fragmento de eco, 4 ametistas, 4 ardósias profundas | vela 1, sculk 3, ametista 10, osso 3, fragmento de eco 40, relíquia 75 a 250 |
+| Dracônico | Coração de Brasa | 1 bloco de diamante, 2 de ouro, 2 de magma, 4 obsidianas | cobre 1, ferro 3, relíquia 75 a 250 |
+| Demon | Altar do Pacto | 1 bloco de diamante, 2 de ouro, 4 areias das almas, 2 tijolos do Nether | vela 1, fogo das almas 3, magma 3, âncora 15, detritos ancestrais 75 |
+| Ent | Semente-Mãe | 1 bloco de diamante, 2 de ouro, 4 musgos, 1 muda, 1 bloco de osso | flor 1, muda 2, colmeia 15, flor de esporos 40, espécie diferente de planta 20 |
+| Elfo | Espelho de Luar | 1 bloco de diamante, 2 de ouro, 4 ametistas, 2 pedras luminosas | flor 1, lanterna 2, ametista 3, estante 3, conduíte 75 |
+| Coração Caído | Relicário Partido | 1 bloco de diamante, 2 de ouro, 4 ardósias polidas, 2 ametistas | vela 1, osso 2, sculk 3, ametista 3, gritador 40, catalisador 40 |
+
+As peças de cada forma, o tesouro inteiro e os benefícios de cada raça: [ALTARES.md](ALTARES.md) e [DRACONICO-SANGUE-VIVO.md](DRACONICO-SANGUE-VIVO.md).
 
 ## Equilíbrio proposto
 
@@ -96,7 +98,7 @@ O que está pronto no código, ainda sem publicar: a base e as três primeiras e
 - Descoberta: Conhecer três terras diferentes do Nether. *Pise em três biomas diferentes do Nether.*
 - Domínio: Acertar o sopro em três inimigos enquanto plana. *Num só voo, com as asas abertas, acerte três inimigos diferentes com o sopro. Pousar recomeça.*
 
-**Desperta:** +3 corações no total; +2 de dano nos golpes e passo mais rápido; As asas crescem inteiras e batem de verdade: voo livre; Erupção Instintiva quando a vida está por um fio.
+**Desperta:** +3 corações no total; +2 de dano nos golpes e passo mais rápido; As asas crescem inteiras e batem de verdade: voo livre; Mergulho: agachar em pleno voo, olhando para baixo, fecha as asas e troca altura por velocidade; Erupção Instintiva quando a vida está por um fio.
 
 **Pesa:** Erupção: consome 30 do fôlego das glândulas.
 
@@ -104,21 +106,21 @@ O que está pronto no código, ainda sem publicar: a base e as três primeiras e
 
 **Pede:** 6 memórias, em pelo menos 3 naturezas.
 
-- Corpo: Congelar por inteiro e se soltar só com o próprio sopro
-- Corpo: Atravessar 60 blocos por baixo da lava sem subir
-- Corpo: Encher as glândulas do zero num lugar gelado
-- Instinto: Sobreviver à Erupção Instintiva e aguentar 60 s sem se curar, com o inimigo por perto
-- Instinto: Despencar 100 blocos e só abrir as asas a menos de 15 do chão
-- Território: Fundar o covil abaixo da altura 0 ou acima da 150 e guardá-lo uma noite inteira
-- Território: Juntar no covil um tesouro de cada mundo: superfície, Nether e um terceiro
-- Descoberta: Cruzar cinco biomas num voo só
-- Descoberta: Pousar em três regiões do Nether onde nunca esteve
-- Domínio: Mergulhar 80 blocos, rasar o chão por 40 e recuperar 40 de altura
-- Domínio: Acertar um sopro completo em pleno voo, em cinco inimigos de uma vez
-- Domínio: Voar 5 minutos sob tempestade sem tocar o chão
-- **Rito, O Voo Sem Chão:** Numa tempestade, sair do covil, cruzar três biomas, soltar um sopro completo acima das nuvens e voltar sem tocar chão nem água.
+- Corpo: Congelar por inteiro e se soltar só com o próprio sopro. *Deixe o frio congelar o corpo por inteiro e, ainda preso no gelo, solte o sopro. Descongelar de outro jeito recomeça.*
+- Corpo: Atravessar 60 blocos por baixo da lava sem subir. *Nade 60 blocos com a cabeça sempre dentro da lava. Subir para fora recomeça.*
+- Corpo: Esgotar as glândulas e enchê-las de novo num lugar gelado. *Numa terra de neve ou gelo, sopre até restar menos de um quarto das glândulas e espere ali até que encham. O corpo congelando não produz fogo. Sair recomeça.*
+- Instinto: Sobreviver à Erupção Instintiva e aguentar 60 s sem se curar, com o inimigo por perto. *Depois da Erupção Instintiva, fique 60 s com um inimigo a até 24 blocos. Comer, beber poção ou recuperar mais de 2 corações recomeça.*
+- Instinto: Mergulhar 100 blocos e só abrir as asas a menos de 15 do chão. *Em pleno voo, agache olhando para baixo e mergulhe 100 blocos de asas fechadas. Só as abra a menos de 15 do chão.*
+- Território: Fundar o covil abaixo da altura 0 ou acima da 150 e guardá-lo uma noite inteira. *Funde o covil abaixo da altura 0 ou acima da 150 e passe nele 400 s de uma mesma noite, sem dormir. Sair recomeça.*
+- Território: Juntar no covil um tesouro de cada mundo: superfície, Nether e um terceiro. *Junte a até 8 blocos do Coração de Brasa um bloco de metal ou gema da superfície, um de quartzo, netherita ou pedra luminosa do Nether e um de púrpura, ovo ou cabeça de dragão do End.*
+- Descoberta: Cruzar cinco biomas num voo só. *Cruze cinco biomas num só voo. Tocar o chão ou a água recomeça.*
+- Descoberta: Pousar em três regiões do Nether onde nunca esteve. *Pouse voando em três lugares do Nether, a pelo menos 500 blocos um do outro.*
+- Domínio: Mergulhar 80 blocos, rasar o chão por 40 e recuperar 40 de altura. *Num só voo: desça 80 blocos, siga por 40 a menos de 5 do chão e suba 40. Pousar recomeça.*
+- Domínio: Acertar um sopro completo em pleno voo, em cinco inimigos de uma vez. *Voando, com o Fogo Interior cheio, acerte cinco inimigos com um único sopro.*
+- Domínio: Voar 5 minutos sob tempestade sem tocar o chão. *Some 300 s de voo a céu aberto sob uma tempestade de raios. Tocar o chão ou a água recomeça.*
+- **Rito, O Voo Sem Chão:** Com seis lembranças assentadas, toque o Coração de Brasa durante uma tempestade de raios. Voe para longe do covil, cruze três biomas, solte um sopro completo acima da altura 192 e volte voando, sem tocar chão, água nem lava. Se falhar, só depois de três amanheceres.
 
-**Desperta:** Pressente quem se aproxima do covil, sem ver através das paredes; No covil, as glândulas enchem 20% mais rápido; Pousa de qualquer altura sem se ferir dentro dele.
+**Desperta:** Pouso devastador: um mergulho de 12 blocos ou mais, de asas fechadas até o chão, fere de 1 a 3 corações os inimigos a até 3 blocos. Gasta 20 de Fogo Interior; 12 s de descanso; Pressente quem se aproxima do covil, mesmo longe dele; Nenhuma queda o fere dentro do covil.
 
 ### 5. Senhor das Brasas (era IV)
 
@@ -193,7 +195,7 @@ O que está pronto no código, ainda sem publicar: a base e as três primeiras e
 - Ter as glândulas cheias e céu aberto sobre a cabeça
 - Uma vez por dia do mundo
 
-**Desperta:** 60 s como dragão inteiro: voo, sopro largo e rugido.
+**Desperta:** 60 s como dragão inteiro: voo, sopro largo e rugido; Só nesta forma o seu sopro acende a forja de dragão.
 
 **Pesa:** Mãos de dragão: não usa armas, armadura nem mochila. Depois da Encarnação: glândulas vazias e 3 minutos sem sopro.
 
@@ -767,6 +769,5 @@ O que está pronto no código, ainda sem publicar: a base e as três primeiras e
 
 - Aprovar os Ritos como obrigatórios.
 - Coração Caído: baixar as eras mínimas das três provas, para o Nexus vir antes da era III, e escolher quais grandes inimigos servem para a última.
-- Aprovar os cinco núcleos de habitat e os seus materiais. Nenhum existe ainda.
 - Demon: confirmar asas que só planam no Arquidemônio e batem no Primordial.
 - Escolher por qual raça começar. A sugestão é o Dracônico.

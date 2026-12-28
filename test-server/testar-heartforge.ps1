@@ -271,6 +271,10 @@ if ($CriarBaseline) {
 } elseif (Test-Path -LiteralPath $Baseline) {
   $base = @(Get-Content -LiteralPath $Baseline -Encoding UTF8)
   $new = @($sigs | Where-Object { $base -notcontains $_ })
+  # o IronsLib consulta o site do autor ao ligar: site fora do ar nao e defeito do pack (docs/PROBLEMAS-CONHECIDOS.md)
+  $site = 'io\.redspace\.ironslib\.IronsLib/\]: Failed to handle Data response'
+  if (@($new | Where-Object { $_ -match $site }).Count) { Note "o site do autor do IronsLib nao respondeu; nao conta como falha" }
+  $new = @($new | Where-Object { $_ -notmatch $site })
   if ($new.Count) { foreach ($n in ($new | Select-Object -First 15)) { Bad "erro NOVO (nao existia na linha de base): $n" } }
   else { Note "nenhum erro novo em relacao a linha de base ($($base.Count) erros conhecidos do modpack)" "OK" }
 } else {

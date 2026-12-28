@@ -1,0 +1,39 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ETE",
+  "AKA",
+  "DND"
+ ],
+ "key": {
+  "E": {
+   "item": "minecraft:emerald_block"
+  },
+  "T": {
+   "item": "minecraft:nether_star"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  },
+  "N": {
+   "item": "minecraft:netherite_block"
+  },
+  "A": {
+   "tag": "iceandfire:dragon_steels"
+  },
+  "K": {
+   "tag": "iceandfire:dragon_hearts"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:lair_crown",
+  "count": 1
+ }
+}

@@ -71,7 +71,7 @@ public final class DousedEmber {
         }
         ServerLevel l = sp.serverLevel();
         boolean rain = l.isRainingAt(sp.blockPosition()) || l.isRainingAt(sp.blockPosition().above());   // Entity#isInRain is private in 1.21.1
-        int storm = l.isThundering() && rain ? STORM.merge(sp.getUUID(), REFRESH_TICKS, Integer::sum) : 0;
+        int storm = l.isThundering() && rain && !Lair.sheltered(sp) ? STORM.merge(sp.getUUID(), REFRESH_TICKS, Integer::sum) : 0;
         if (storm == 0) STORM.remove(sp.getUUID());
         boolean wet = sp.isInWaterOrBubble() || storm >= STORM_EXPOSURE_TICKS;
         if (!wet) {

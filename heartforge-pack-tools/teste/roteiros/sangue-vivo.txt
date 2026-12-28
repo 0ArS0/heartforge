@@ -10,11 +10,15 @@ cmd origin evolve @s 3
 cmd tp @s 0.5 -60 0.5 0 0
 wait 50
 cmd item replace entity @s weapon.mainhand with minecraft:beef 4
+signature on
+wait 165
+signature off
+wait 10
 cmd heartforge aquecer
-cmd data get entity @s Inventory
-cmd heartforge aquecer
-wait 6
+wait 40
 shot termica
+wait 40
+cmd data get entity @s Inventory
 cmd summon minecraft:zombie 4 -60 0 {Tags:["fraco"],PersistenceRequired:1b}
 cmd summon minecraft:iron_golem 14 -60 9 {NoAI:1b,Tags:["controle"]}
 cmd data get entity @e[tag=fraco,limit=1] Pos
@@ -31,8 +35,12 @@ cmd difficulty peaceful
 cmd clear @s
 cmd setblock 0 -60 2 minecraft:campfire[lit=false]
 cmd tp @s 0.5 -60 0.5 0 43
+signature on
+wait 165
+signature off
+wait 10
 cmd heartforge aquecer
-cmd data get block 0 -60 2
+wait 80
 cmd execute if block 0 -60 2 minecraft:campfire[lit=true] run say FOGUEIRA_OK
 cmd time set noon
 cmd tp @s 0.5 -60 0.5 0 0

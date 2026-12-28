@@ -56,6 +56,9 @@ config = "comamigos_balance.wand.mixins.json"
 config = "comamigos_balance.maps.mixins.json"
 
 [[mixins]]
+config = "comamigos_balance.armorbar.mixins.json"
+
+[[mixins]]
 config = "comamigos_balance.dungeondifficulty.mixins.json"
 
 [[mixins]]
@@ -78,3 +81,6 @@ config = "comamigos_balance.startup.mixins.json"
 
 [[mixins]]
 config = "comamigos_balance.atmospherics.mixins.json"
+
+[[mixins]]
+config = "comamigos_balance.softimprints.mixins.json"

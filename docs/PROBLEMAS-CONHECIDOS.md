@@ -113,11 +113,11 @@ acrescente-o aqui no mesmo pull request que o corrige.
 
 - **Teste com shader ligado.** Sob shader, itens na mão são desenhados sem transparência (vidro vira leitoso) e
   modelos com emissão de luz ganham um halo. O que fica bonito sem shader pode ficar errado com ele.
-- **Barra de armadura acima de 20 parece quase vazia.** Com mais de 20 de armadura (diamante completo mais um
-  bônus de raça, por exemplo), a barra detalhada desenha só o excedente e deixa o resto vazio: 27,4 aparece como
-  três ícones e meio. O valor real está certo (`/attribute <conta> minecraft:generic.armor get`). Em
-  `config/detailarmorbar.json`, `toggleArmorOverflow: false` mostra a barra cheia; `toggleStackArmorBars: true` não
-  resolveu na foto. Em 24/12/2026 a troca ainda não tinha sido publicada.
+- **Barra de armadura acima de 20 parecia quase vazia (resolvido).** A barra detalhada jogava fora a primeira
+  fileira e desenhava só o excedente: 24 de armadura parecia 4. Agora `ArmorLayersMixin` mantém a primeira fileira e
+  `ArmorLayers` pinta as seguintes por cima (laranja, vermelho, violeta), com "2x", "3x" ao lado. Vale mesmo com
+  `toggleArmorOverflow` ligado na config de cada um. Para testar no cliente leve (roteiro `barra-armadura.txt`), a
+  barra detalhada exige o EclipseUI, e passar de 30 de armadura exige o AttributeFix, com Bookshelf e Prickle.
 - **A pose do braço do jogador não é nossa.** Mods de animação controlam os braços; mexer no modelo do jogador pelo
   caminho comum não tem efeito visível.
 - **Ordem dos pacotes de textura.** O pacote "Heartforge - Ajustes" tem de ficar acima dos pacotes que ele corrige.
@@ -184,6 +184,8 @@ acrescente-o aqui no mesmo pull request que o corrige.
   o nome que falta à chamada (a barra de armadura detalhada, por exemplo, pede `EclipseUI`).
 - **O mundo do cliente leve é pacífico.** Criatura hostil invocada some na hora ("No entity was found"). Ponha
   `cmd difficulty normal` no começo do roteiro que precisa de monstro ou chefe.
+- **Cura instantânea fere o Demônio.** `effect give @s instant_health` num roteiro mata quem ainda está com esse sangue: troque a linhagem
+  antes de curar.
 - **O mundo do cliente leve está no primeiro patamar.** Equipamento de patamar mais alto rende menos ali (diamante
   completo dá 15 de armadura, não 20). Conte com isso ao comparar números com o servidor.
 - **O Colosso de Ferro não aceita dano por comando.** O Ferrous Wroughtnaut só é ferido logo depois do próprio
@@ -193,7 +195,8 @@ acrescente-o aqui no mesmo pull request que o corrige.
   e pacotes de textura só aparecem no pack completo.
 - **Servidor de teste no Linux: 7 erros do Quark.** Montado no Linux, o servidor de teste registra
   `Entity quark:<crab|forgotten|foxhound|shiba|stoneling|toretoise|wraith> has no attributes`, com qualquer jar
-  (o publicado também). Não aparece no Windows, nos clientes nem no servidor real (log de 07/12/2026). Esses 7
+  (o publicado também). Não aparece nos clientes nem no servidor real (log de 07/12/2026). No Windows aparece às vezes,
+  com o PC ocupado e a subida lenta (26/12 e 28/12/2026, 8 minutos): rode de novo, sem gravar na linha de base. Esses 7
   entram na linha de base do teste no Linux. Ali também não há PowerShell: use `python3 test-server/testar-heartforge.py`,
   que faz as mesmas checagens do `testar-heartforge.ps1` com a mesma linha de base e os mesmos relatórios.
 - **Erro intermitente do Amendments no servidor de teste.** Às vezes a tag `amendments:wall_lanterns`, que o
@@ -252,7 +255,25 @@ acrescente-o aqui no mesmo pull request que o corrige.
 `RenderType.eyes` soma a luz: sem shader, pixel preto não aparece. Com shader, o pixel preto opaco é pintado de preto. Deixe transparente
 (alfa 0) o que não brilha. E cor clara somada sobre céu ou pele estoura para branco e rosa: desenhe a cor sólida e some só um pouco.
 
-## Teste de servidor falha com "Failed to handle Data response" do IronsLib
+## "Failed to handle Data response" do IronsLib no teste de servidor
 
-O mod busca um cache no site do autor ao ligar. Site fora do ar ou resposta tardia, com o servidor de teste já fechando, viram erro novo.
-Não é o nosso jar: confira se o site voltou e rode de novo. Não grave isso na linha de base.
+O mod busca um cache no site do autor ao ligar. Site fora do ar ou resposta tardia, com o servidor de teste já fechando, viram erro no registro.
+Não é o nosso jar. Desde 28/12/2026 o teste avisa e não reprova por essa mensagem, e só por ela; qualquer outro erro novo ainda reprova.
+
+## "Timed out" uns 30 segundos depois de entrar
+
+O PC que congela ao montar o mundo não responde, e o jogo derruba quem fica 30 s sem responder. Até a 1.0.130 isso expulsava quem tem PC
+lento logo depois de "joined the game". `SlowEntryKeepAliveMixin` e `SlowEntryReadTimeoutMixin` (servidor) dão 90 s nos três primeiros
+minutos da conexão; depois volta o limite normal, para quem cai no meio de uma luta não ficar parado apanhando. Para repetir o teste,
+suspenda o processo do cliente logo depois da entrada, num servidor de verdade: no mundo solo esse limite não existe.
+
+## "Não acho nenhum dragão" (e quase todos os que aparecem estão mortos)
+
+O Ice and Fire espalha ossadas de dragão como enfeite: nos arquivos do mundo são entidades `*_dragon` com `ModelDead: 1`. Em 28/12/2026 havia
+701 ossadas e 27 vivos. O nosso pack espaça tocas e ninhos em 96 chunks (o original usa 18 e 15), e a chance de 30% do próprio mod se soma a
+isso. Mudar o espaçamento só vale para terra nova. Dragão selvagem não some sozinho, mesmo com `canDespawn: true`: ele se declara permanente.
+
+## Livro escrito com título de mais de 32 letras expulsa quem o recebe
+
+O jogo recusa o título ao mandar o item pela rede ("Failed to encode") e a pessoa cai; o item também não é salvo. Livro criado por código
+passa por `BossCompassItem.title`. No mundo solo nada acontece, porque ali o item não atravessa a rede.

@@ -142,6 +142,12 @@ public final class InfernalIgnition {
         return ACTIVE.containsKey(sp.getUUID());
     }
 
+    /** At his altar the ignition's rest runs faster. */
+    static void rest(ServerPlayer sp, int ticks) {
+        long ready = sp.getPersistentData().getLong(CD_TAG);
+        if (!active(sp) && ready > sp.server.overworld().getGameTime()) sp.getPersistentData().putLong(CD_TAG, ready - ticks);
+    }
+
     /** Ends an active ignition (message key, or null for silent). The cooldown keeps running. */
     public static void stop(ServerPlayer sp, String msg) {
         if (ACTIVE.remove(sp.getUUID()) != null) finish(sp, msg);

@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BNB",
+  "BFB",
+  "GDG"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:amethyst_block"
+  },
+  "F": {
+   "item": "minecraft:ender_eye"
+  },
+  "N": {
+   "item": "minecraft:netherite_ingot"
+  },
+  "G": {
+   "item": "minecraft:gold_block"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:elf_arch",
+  "count": 1
+ }
+}

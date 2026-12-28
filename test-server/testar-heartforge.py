@@ -232,6 +232,10 @@ if a.criar_baseline:
 elif os.path.exists(BASELINE):
     base = set(l.lstrip('﻿').rstrip('\r\n') for l in open(BASELINE, encoding='utf8'))
     new = [s for s in sigs if s not in base]
+    # o IronsLib consulta o site do autor ao ligar: site fora do ar nao e defeito do pack (docs/PROBLEMAS-CONHECIDOS.md)
+    site = 'io.redspace.ironslib.IronsLib/]: Failed to handle Data response'
+    if any(site in n for n in new): note('o site do autor do IronsLib nao respondeu; nao conta como falha')
+    new = [n for n in new if site not in n]
     for n in new[:15]: bad(f'erro NOVO (nao existia na linha de base): {n}')
     if not new: note(f'nenhum erro novo em relacao a linha de base ({len(base)} erros conhecidos do modpack)', 'OK')
 else:

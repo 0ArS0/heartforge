@@ -166,7 +166,7 @@ public final class Burdens {
             if (!(e.getLevel() instanceof ServerLevel l)) return;
             Vec3 c = e.getExplosion().center();
             for (ServerPlayer sp : l.players()) {
-                if (has(sp, "fantasy_elf") && sp.distanceToSqr(c) <= 100) {
+                if (has(sp, "fantasy_elf") && sp.distanceToSqr(c) <= 100 && !Lair.sheltered(sp)) {
                     nausea(sp, 80);
                     sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1, false, false, true));
                     say(sp, "Ouvido Sensível: o estrondo te atordoa.");
