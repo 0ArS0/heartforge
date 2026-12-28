@@ -84,17 +84,19 @@ def textures(race):
 
 # ------------------------------------------------------------------------------------------------ shared pieces
 def candle(v, x, z, y, h, r=2.2, fire='lava'):
+    h, r = h * v.k, r * v.k
     v.tube([(x, y, z), (x + 0.3, y + h, z)], r, r * 0.85, 'wax', (-0.6, 1.2))
-    v.ball((x + r * 0.7, y + h * 0.7, z + r * 0.7), (1.2, 2.4, 1.2), 'wax', 1)
-    v.ball((x, y + h + 2.2, z), (1.1, 2.0, 1.1), fire)
+    v.ball((x + r * 0.7, y + h * 0.7, z + r * 0.7), (0.55 * r, 1.1 * r, 0.55 * r), 'wax', 1)
+    v.ball((x, y + h + 2.2 * v.k, z), (1.1 * v.k, 2.0 * v.k, 1.1 * v.k), fire)
 
 
 def candles(v, spots, seed=1, fire='lava'):
     """A clump of candles of different heights at each (x, z, y, how many)."""
+    v.k = {3: 0.5, 5: 0.6, 7: 0.85, 11: 1.0}[v.wide]
     r = np.random.default_rng(seed)
     for x, z, y, n in spots:
         for i in range(n):
-            a, d = r.random() * 6.28, 0 if i == 0 else 4 + 3.5 * r.random()
+            a, d = r.random() * 6.28, 0 if i == 0 else (4 + 3.5 * r.random()) * v.k
             candle(v, x + d * math.cos(a), z + d * math.sin(a), y, 13 - 2 * i + r.random() * 4 if i == 0 else 4 + r.random() * 6, 2.3 if i == 0 else 1.8, fire)
 
 
@@ -114,15 +116,16 @@ def block(v, x0, x1, y0, y1, z0, z1, mat, lvl=0.0, edge=1.4):
             lambda x, y, z: lvl + edge * ((y > y1 - v.s) & ((x < x0 + v.s) | (x > x1 - v.s) | (z > z1 - v.s) | (z < z0 + v.s))))
 
 
-def rivers(seed, n, r0, r1, at=(0, 0), step=7, turn=0.45, fork=0.22):
+def rivers(seed, n, r0, r1, at=(0, 0), step=7, turn=0.45, fork=0.22, wide=1.5):
     """Cracks as broken lines that run outwards and fork; -> f(x, z) = distance to the nearest one, less its width there."""
     r = np.random.default_rng(seed)
     seg, todo = [], [(math.radians(360 / n * i + 30 * r.random()), r0, None, 1.5) for i in range(n)]
+    todo = [(a, q, p, wide) for a, q, p, _ in todo]
     while todo:
         a, q, p, w = todo.pop()
         p = p or (at[0] + q * math.cos(a), at[1] + q * math.sin(a))
         h = a
-        while q < r1 and w > 0.5:
+        while q < r1 and w > wide * 0.33:
             h = a + (r.random() - 0.5) * 2 * turn
             e = (p[0] + step * math.cos(h), p[1] + step * math.sin(h))
             seg.append((p, e, w))
@@ -411,8 +414,8 @@ def heart_dead(v, at, r):
     X, Y, Z = at
     F = lambda x, y, z: ((x / 1.0 + 0.10 * y) ** 2 + (y * 0.80) ** 2 + (z * 1.12) ** 2 < 1 - 0.30 * np.clip(-y, 0, 1.3) * 0.9 + 0.10 * np.abs(x)) & (y > -1.25)
     g = lambda f: lambda x, y, z: f((x - X) / r, (y - Y) / r, (z - Z) / r)
-    run = rivers(11, 6, r * 0.12, r * 1.5, (r * 0.1, r * 0.1), r * 0.22, 0.7, 0.35)   # it broke from one blow, in front
-    crack = lambda x, y, z: run((x - X), (y - Y)) < 0.1
+    run = rivers(11, 6, r * 0.12, r * 1.5, (r * 0.1, r * 0.1), r * 0.22, 0.7, 0.35, max(0.55 * v.s, 0.055 * r))   # it broke from one blow, in front
+    crack = lambda x, y, z: run((x - X), (y - Y)) < 0
     v.where((X - r * 1.3, Y - r * 1.4, Z - r * 1.3), (X + r * 1.3, Y + r * 1.4, Z + r * 1.3), g(F), lambda x, y, z: np.where(crack(x, y, z), ID['lava'], np.where(v.noise(x, y, z, r * 0.3) > 0.8, ID['flesh'], ID['heart'])),
             lambda x, y, z: (v.noise(x, y, z, 5) - 0.4) * 2.4)
     for p, q, w in (((-0.3, 0.9), (-0.62, 1.62), 0.30), ((0.12, 1.0), (0.10, 1.85), 0.36), ((0.5, 0.8), (0.95, 1.45), 0.26)):
@@ -515,16 +518,408 @@ def fallen5():
     return v
 
 
-BUILD = {'demon': {5: demon5}, 'elf': {5: elf5}, 'ent': {5: ent5}, 'fallen': {5: fallen5}}
+# ------------------------------------------------------------------------------------------------ on the way there: forms 2 (3x3x3), 3 (5x5x5) and 4 (7x7x8)
+def bowl(v, x, z, y, r, h, mat='iron', flame='lava', high=0, seed=0):
+    """A dish on a foot with a fire in it."""
+    v.tube([(x, y, z), (x, y + h * 0.6, z)], r * 0.42, r * 0.30, mat, (0, 1), rings=4)
+    v.ball((x, y + 0.6, z), (r * 0.7, 1.6, r * 0.7), mat, 0.4)
+    v.where((x - r * 1.2, y + h * 0.55, z - r * 1.2), (x + r * 1.2, y + h, z + r * 1.2), lambda X, Y, Z: (np.hypot(X - x, Z - z) < r * (0.4 + 0.6 * (Y - y - h * 0.55) / (h * 0.45))) & (Y < y + h), mat, lambda X, Y, Z: 2.0 * (Y - y - h * 0.8) / h * 2)
+    fire(v, (x, y + h * 0.9, z), high or r * 2.6, r * 0.72, flame, seed)
+
+
+def star(r, w, ring=1.0):
+    pts = [(r * math.sin(math.radians(144 * i)), r * math.cos(math.radians(144 * i))) for i in range(6)]
+
+    def f(x, z):
+        m = np.abs(np.hypot(x, z) - r - 1.5 * w) < w * ring
+        for (ax, az), (bx, bz) in zip(pts, pts[1:]):
+            q = np.clip(((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2), 0, 1)
+            m |= np.hypot(x - ax - q * (bx - ax), z - az - q * (bz - az)) < w
+        return m
+    return f
+
+
+def demon2():
+    v = Vol(3, 3, 1, seed=71)
+    dais(v, [(23, 0, 3), (17, 3, 6)], broken=0.6, seed=2)
+    block(v, -7, 7, 6, 9, -7, 7, 'brick', 0.5)
+    block(v, -5, 5, 9, 18, -5, 5, 'stone', 0.3)
+    block(v, -8, 8, 18, 21, -8, 8, 'gold', 0.6)
+    fire(v, (0, 21, 0), 20, 5, 'soul', 9)
+    for a in (45, 135, 225, 315):
+        c, q = math.cos(math.radians(a)), math.sin(math.radians(a))
+        v.tube([(18 * c, 3, 18 * q), (22 * c, 14, 22 * q), (20 * c, 26, 20 * q), (12 * c, 35, 12 * q)], 3.2, 0.6, 'horn', (-1, 2.2), rings=9, depth=1)
+    candles(v, [(0, 19, 3, 3), (-19, 2, 3, 2), (19, -2, 3, 2)], 3)
+    return v
+
+
+def demon3():
+    v = Vol(5, 5, 1, seed=72)
+    dais(v, [(39, 0, 4), (32, 4, 8)], stairs=9, broken=0.8, seed=3)
+    carve(v, 8, star(24, 0.9), 30)
+    block(v, -9, 9, 8, 12, -20, -6, 'brick', 0.5)
+    v.tube([(0, 10, -15), (0, 44, -16)], 4.0, 3.0, 'horn', (-0.6, 0.8), rings=8)
+    ram(v, (0, 52, -11), 1.75)
+    block(v, -6, 6, 8, 17, 1, 11, 'stone', 0.3)
+    block(v, -8, 8, 17, 19, -1, 13, 'gold', 0.6)
+    fire(v, (0, 19, 6), 14, 3.6, 'soul', 9)
+    for s in (1, -1):
+        v.tube([(29 * s, 0, -18), (36 * s, 18, -18), (34 * s, 42, -14), (24 * s, 58, -8)], 4.6, 0.8, 'horn', (-1.4, 2.2), rings=11, depth=1.1)
+        bowl(v, 25 * s, 14, 8, 5.6, 17, 'iron', 'lava', 15, 4 + s)
+        chain(v, (24 * s, 56, -9), (7 * s, 30, -14), 7, 1.2, 'iron')
+    candles(v, [(-13, 24, 8, 3), (14, 25, 8, 3), (-33, 0, 4, 3), (33, -2, 4, 3), (-22, -20, 8, 3), (23, -20, 8, 3)], 6)
+    return v
+
+
+def demon4():
+    v = Vol(7, 8, 2, seed=73)
+    dais(v, [(55, 0, 6), (45, 6, 12)], stairs=13, broken=1.2, seed=4)
+    carve(v, 12, star(33, 1.3), 40)
+    arch = lambda x, y, g: np.abs(x) < np.where(y < 74, 25 - g, np.sqrt(np.maximum(0, (54 - g) ** 2 - (y - 74) ** 2)) - 29)
+    v.where((-30, 12, -40), (30, 126, -28), lambda x, y, z: arch(x, y, 0) & (y > 12) & (z > -38) & (z < -30), 'iron', lambda x, y, z: 0.4 + 1.3 * ~arch(x, y, 4))
+    v.where((-30, 14, -34), (30, 126, -26), lambda x, y, z: arch(x, y, 5) & ~arch(x, y, 7.5) & (y > 16) & (z > -32) & (z < -28), 'lava')
+    v.where((-30, 14, -34), (30, 126, -26), lambda x, y, z: arch(x, y, 9) & (y > 16) & (z > -32) & (z < -29), 'crim', lambda x, y, z: 0.8 - 1.4 * ((x + 100) % 9 < 1.6))
+    v.tube([(0, 118, -34), (0, 127, -34)], 2.6, 0.8, 'iron', (0.8, 2.4))
+    ram(v, (0, 82, -23), 2.6)
+    block(v, -11, 11, 12, 16, -4, 14, 'brick', 0.5)
+    block(v, -8, 8, 16, 26, -2, 12, 'stone', 0.3)
+    block(v, -12, 12, 26, 29, -5, 15, 'gold', 0.6)
+    fire(v, (0, 29, 5), 20, 5.4, 'soul', 9)
+    for s in (1, -1):
+        v.tube([(41 * s, 0, -22), (52 * s, 26, -24), (50 * s, 58, -20), (36 * s, 82, -12)], 6.6, 1.2, 'horn', (-1.4, 2.2), rings=12, depth=1.2)
+        v.tube([(44 * s, 0, 10), (52 * s, 16, 12), (50 * s, 34, 16), (42 * s, 46, 20)], 5.0, 1.0, 'horn', (-1.4, 2.2), rings=8, depth=1.2)
+        chain(v, (36 * s, 78, -13), (12 * s, 40, -28), 9, 2.2, 'iron')
+        bowl(v, 31 * s, 24, 12, 8, 24, 'iron', 'lava', 22, 6 + s)
+    candles(v, [(-18, 38, 12, 4), (19, 39, 12, 4), (-46, 28, 6, 3), (47, 30, 6, 3), (-34, -12, 12, 3), (35, -14, 12, 3)], 8)
+    return v
+
+
+def crescent(v, c, r, thick, mat='lava', turn=0.0, cut=0.86, off=0.42):
+    """A moon standing up: the full disc less another one, moved aside."""
+    X, Y, Z = c
+    ca, sa = math.cos(turn), math.sin(turn)
+    v.where((X - r - 1, Y - r - 1, Z - thick), (X + r + 1, Y + r + 1, Z + thick), lambda x, y, z: (np.hypot(x - X, y - Y) < r) & (np.hypot(x - X - off * r * ca, y - Y - off * r * sa) > cut * r) & (np.abs(z - Z) < thick / 2), mat, 0.8)
+
+
+def pool(v, z, y, r, moon=True):
+    v.where((-r - 5, y - 4, z - r - 5), (r + 5, y + 4, z + r + 5), lambda x, Y, Z: (np.hypot(x, Z - z) < r + 4) & (np.hypot(x, Z - z) > r) & (Y >= y - 4) & (Y < y + 3), 'brick', lambda x, Y, Z: 1.2 * (Y > y + 1.5))
+    v.where((-r - 1, y - 4, z - r - 1), (r + 1, y + 2, z + r + 1), lambda x, Y, Z: (np.hypot(x, Z - z) <= r) & (Y >= y - 4) & (Y < y + 1),
+            lambda x, Y, Z: np.where(moon & (np.hypot(x, Z - z) < r * 0.55) & (np.hypot(x - r * 0.24, Z - z + r * 0.10) > r * 0.5), ID['lava'], ID['water']), 0.8)
+
+
+def flowers(v, n, r0, r1, y, seed, skip=None):
+    r = np.random.default_rng(seed)
+    for _ in range(n):
+        a, q = r.random() * 6.28, r0 + (r1 - r0) * r.random()
+        x, z = q * math.cos(a), q * math.sin(a)
+        if skip and skip(x, z):
+            continue
+        v.tube([(x, y, z), (x + r.random() * 2 - 1, y + 3 + 4 * r.random(), z)], 0.9, 0.7, 'leaf', (-0.5, 1))
+        if r.random() < 0.6:
+            v.ball((x, y + 7, z), 1.7, 'leafl', 2)
+
+
+def lantern(v, x, y0, y1, z, k=1.0):
+    v.tube([(x, y0, z), (x, y1 + 7 * k, z)], 0.7, 0.7, 'silver', (0, 1))
+    v.where((x - 5, y1 - 5, z - 5), (x + 5, y1 + 8, z + 5), lambda X, Y, Z: np.abs(X - x) + np.abs(Z - z) < (4.6 - np.abs(Y - y1) * 0.6) * k, 'lava')
+    v.where((x - 6, y1 + 2, z - 6), (x + 6, y1 + 9, z + 6), lambda X, Y, Z: (np.abs(X - x) + np.abs(Z - z) < (5.0 - (Y - y1 - 3 * k) * 1.0) * k) & (Y > y1 + 3 * k), 'silver', 1)
+
+
+def elf2():
+    v = Vol(3, 3, 1, seed=81)
+    dais(v, [(23, 0, 3), (18, 3, 5)], broken=0.4, seed=2)
+    pool(v, 4, 6, 9)
+    for s in (1, -1):
+        v.tube([(9 * s, 4, -11), (15 * s, 14, -13), (13 * s, 26, -12), (7 * s, 33, -11)], 2.4, 1.2, 'silver', (0, 1.6), rings=8, depth=0.5)
+        v.tube([(13 * s, 24, -12), (18 * s, 29, -12), (17 * s, 36, -11)], 1.3, 0.5, 'silver', (0.4, 2))
+    crescent(v, (0, 34, -11), 11, 4, turn=0.5)
+    flowers(v, 16, 18, 22, 3, 5, lambda x, z: z > 14)
+    return v
+
+
+def elf3():
+    v = Vol(5, 5, 1, seed=82)
+    dais(v, [(39, 0, 3), (32, 3, 6)], stairs=10, broken=0.5, seed=3)
+    pool(v, 11, 7, 13)
+    for s in (1, -1):
+        v.tube([(28 * s, 0, -14), (30 * s, 20, -17), (28 * s, 42, -18), (20 * s, 62, -16), (9 * s, 70, -14), (-2 * s, 72, -14)], 5.4, 2.0, 'bark', (-0.6, 1.4), rpow=0.8)
+        for x, z in ((37, -4), (22, -6), (35, -26)):
+            v.tube([(28 * s, 8, -15), ((28 + x) / 2 * s, 5, (-15 + z) / 2), (x * s, 1, z)], 3.0, 1.0, 'bark', (0, 0.6))
+        for i, (p, q, r) in enumerate((((28, 40, -18), (35, 48, -12), 6.5), ((24, 54, -17), (31, 64, -20), 7.5), ((14, 64, -15), (17, 73, -16), 6.5), ((29, 28, -17), (36, 32, -22), 5.0))):
+            p, q = np.array(p, float) * (s, 1, 1), np.array(q, float) * (s, 1, 1)
+            v.tube([p, (p + q) / 2 + (0, 2, 0), q], 1.8, 0.8, 'bark', (0, 1.4))
+            leaves(v, q + (0, 1, 0), r, ('leaf', 'leafl', 'leaf'), 60 + i + (20 if s > 0 else 0))
+        lantern(v, 33 * s, 46, 32, -11, 0.85)
+        x = 25 * s
+        v.tube([(x, 5, 24), (x, 22, 24)], 2.2, 1.6, 'stone', (0, 1), rings=4, depth=0.6)
+        v.ball((x, 25, 24), 3.0, 'lava')
+        v.tube([(x - 4 * s, 21, 24), (x - 5 * s, 28, 24), (x, 32, 24), (x + 4 * s, 28, 24)], 1.1, 0.5, 'silver', (0.4, 2))
+    crescent(v, (0, 44, -14), 16, 5, turn=0.5)
+    chain(v, (0, 71, -14), (-5, 57, -14), 1, 0.9, 'silver')
+    v.tube([(-26, 34, -17), (-22, 32, -15), (-15, 37, -14)], 1.8, 1.2, 'silver', (0, 1.4))
+    v.tube([(27, 26, -17), (18, 24, -15), (9, 30, -14)], 1.8, 1.2, 'silver', (0, 1.4))
+    flowers(v, 30, 32, 37, 3, 6, lambda x, z: z > 22 and abs(x) < 14)
+    return v
+
+
+def elf4():
+    v = Vol(7, 8, 2, seed=83)
+    dais(v, [(55, 0, 4), (45, 4, 8)], stairs=13, broken=0.6, seed=4)
+    pool(v, 18, 10, 17)
+    C, R = (0.0, 64.0, -20.0), 29.0
+    d = lambda x, y: np.hypot(x - C[0], y - C[1])
+    v.where((-32, 32, -25), (32, 97, -15), lambda x, y, z: (d(x, y) < R) & (np.abs(z + 20) < 2.6),
+            lambda x, y, z: np.where((d(x, y) < 21) & (np.hypot(x - 9, y - 68) > 18), ID['lava'], np.where(v.noise(x * 3, y * 3, z * 0, 3.1) > 0.91, ID['lava'], np.where(v.noise(x, y, z * 0, 11) > 0.55, ID['water'], ID['night']))), lambda x, y, z: 0.8 - d(x, y) / R)
+    ring = [(C[0] + (R + 1.5) * math.cos(a), C[1] + (R + 1.5) * math.sin(a), -20) for a in np.linspace(0, 2 * math.pi, 41)]
+    v.tube(ring, 3.4, 3.4, 'silver', (0.4, 0.4), rings=28, depth=0.7)
+    for i in range(4):                                                            # only four of the eight faces yet
+        a = math.radians(90 + 90 * i)
+        c = (C[0] + (R + 2) * math.cos(a), C[1] + (R + 2) * math.sin(a), -16.0)
+        v.where((c[0] - 8, c[1] - 8, c[2] - 3), (c[0] + 8, c[1] + 8, c[2] + 3), lambda x, y, z: (np.hypot(x - c[0], y - c[1]) < 6.6) & (np.abs(z - c[2]) < 2), 'silver', 1.2)
+        side, lit = (1 if i < 2 else -1), math.cos(math.radians(90 * i))
+        v.where((c[0] - 8, c[1] - 8, c[2] - 1), (c[0] + 8, c[1] + 8, c[2] + 5), lambda x, y, z: (np.hypot(x - c[0], y - c[1]) < 5.2) & (np.abs(z - c[2] - 1.6) < 2),
+                lambda x, y, z: np.where((x - c[0]) * side > -lit * np.sqrt(np.maximum(0, 27 - (y - c[1]) ** 2)), ID['lava'], ID['night']), 0.4)
+    for s in (1, -1):
+        v.tube([(22 * s, 7, -20), (27 * s, 20, -23), (15 * s, 30, -23), (20 * s, 41, -21)], 3.6, 1.8, 'silver', (0, 1.2), rings=9, depth=0.6)
+        v.tube([(41 * s, 0, -20), (43 * s, 30, -25), (41 * s, 64, -27), (32 * s, 92, -26), (12 * s, 106, -23)], 7.6, 2.4, 'bark', (-0.6, 1.2), rpow=0.8)
+        for x, z in ((52, -4), (32, -4), (52, -34), (36, -42)):
+            v.tube([(41 * s, 11, -21), ((41 + x) / 2 * s, 6, (-21 + z) / 2), (x * s, 2, z)], 4.2, 1.6, 'bark', (0, 0.6))
+        for i, (p, q, r) in enumerate((((41, 62, -27), (50, 72, -22), 8.6), ((38, 78, -27), (49, 92, -28), 9.6), ((24, 100, -25), (30, 114, -26), 9.0), ((42, 44, -26), (50, 48, -34), 7.0), ((36, 84, -27), (34, 92, -40), 8.0))):
+            p, q = np.array(p, float) * (s, 1, 1), np.array(q, float) * (s, 1, 1)
+            v.tube([p, (p + q) / 2 + (0, 3, 0), q], 2.6, 1.2, 'bark', (0, 1.4))
+            leaves(v, q + (0, 1, 0), r, ('leaf', 'leafl', 'leaf'), 40 + i + (30 if s > 0 else 0))
+        lantern(v, 49 * s, 68, 47, -20, 1.0)
+        v.tube([(30 * s, 88, -26), (26 * s, 82, -23), (21 * s, 86, -21)], 2.0, 1.6, 'silver', (0, 1.4))
+        x = 35 * s
+        v.tube([(x, 7, 32), (x, 30, 32)], 3.0, 2.2, 'stone', (0, 1), rings=5, depth=0.6)
+        v.ball((x, 35, 32), 3.8, 'lava')
+        v.tube([(x - 5 * s, 29, 32), (x - 6 * s, 38, 32), (x, 43, 32), (x + 6 * s, 38, 32)], 1.6, 0.7, 'silver', (0.4, 2))
+        v.tube([(4 * s, 103, -22), (12 * s, 112, -24), (13 * s, 122, -20)], 2.0, 0.7, 'silver', (0.4, 2.2))
+        v.tube([(9 * s, 109, -23), (19 * s, 118, -23)], 1.6, 0.6, 'silver', (0.6, 2.2))
+    v.ball((0, 104, -21), (5, 5, 4), 'silver', 1)
+    v.ball((0, 104, -17.5), (2.8, 2.8, 2), 'lava')
+    flowers(v, 40, 46, 54, 4, 7, lambda x, z: z > 30 and abs(x) < 18)
+    return v
+
+
+def ground(v, r, h, seed=0, bare=0.70):
+    H = lambda x, z: h * np.clip(1.15 - np.hypot(x, z) / r, 0, 1) ** 0.7 * (0.7 + 0.6 * v.noise(x, 0 * x, z, r / 8)) + 1.5
+    v.where((-r - 4, 0, -r - 4), (r + 4, h * 1.6 + 3, r + 4), lambda x, y, z: (np.hypot(x, z) < r * (0.94 + 0.08 * v.noise(x, 0 * x, z, 6))) & (y < H(x, z)),
+            lambda x, y, z: np.where(v.noise(x, y, z, 6) > bare, ID['woodd'], ID['moss']), lambda x, y, z: (v.noise(x, y, z, 3) - 0.5) * 2.6)
+    return H
+
+
+def meadow(v, H, n, r0, r1, seed, k=1.0):
+    r = np.random.default_rng(seed)
+    for i in range(n):
+        a, q = r.random() * 6.28, r0 + (r1 - r0) * r.random()
+        x, z = q * math.cos(a), q * math.sin(a)
+        y = float(H(np.array(x), np.array(z))) - 1
+        v.tube([(x, y, z), (x, y + (4 + 2 * r.random()) * k, z)], 0.8 * k, 0.6 * k, 'leaf', (0, 1))
+        v.ball((x, y + 6.5 * k, z), 1.6 * k, ('bloom', 'shroom', 'leafl', 'bloom')[i % 4], 1.6)
+
+
+def bark_of(v, z0, k):
+    return lambda w, x, y, z: np.where(v.noise(np.arctan2(z - z0, x) * k, y * 0.22, 0 * z, 4) > 0.56, ID['wood'], ID['woodd'])
+
+
+def ent2():
+    v = Vol(3, 3, 1, seed=91)
+    H = ground(v, 23, 4)
+    bark = bark_of(v, 0, 12)
+    for i in range(6):                                                            # roots hold the seed; from it, a first stem with two leaves
+        a = math.radians(60 * i + 15)
+        c, q = math.cos(a), math.sin(a)
+        v.tube([(20 * c, 2, 20 * q), (13 * c, 7, 13 * q), (8.6 * c, 14, 8.6 * q), (4 * c, 21, 4 * q)], 2.6, 1.2, bark, (0, 1))
+    v.ball((0, 12, 0), (6.4, 8, 6.4), 'lava')
+    v.tube([(0, 19, 0), (1, 28, 1), (-1, 36, 0)], 2.2, 1.2, 'leaf', (0, 1))
+    for s, y0, L, up_, m in ((1, 29, 19, 13, 'leafl'), (-1, 31, 18, 10, 'leafl'), (1, 24, 12, 3, 'leaf'), (-1, 25, 12, 2, 'leaf')):
+        mid = lambda t: y0 + up_ * np.sin(t * 2.2) / 0.81                            # it rises, then bows at the tip
+        v.where((min(0, L * s), y0 - 6, -8), (max(0, L * s), y0 + 20, 8), lambda x, y, z: (x * s > 0) & (np.abs(z) < 6.6 * L / 19 * np.sin(np.pi * np.clip(x * s / L, 0, 1) ** 0.8)) & (np.abs(y - mid(x * s / L) - np.abs(z) * 0.35) < 1.2),
+                m, lambda x, y, z: 1.4 - 2.2 * (np.abs(z) < 0.8) - 0.10 * np.abs(z))
+    v.tube([(-1, 36, 0), (0, 42, 0)], 1.4, 0.8, 'leafl', (1, 2))
+    v.ball((0, 43, 0), 2.6, 'bloom', 1.8)
+    meadow(v, H, 13, 14, 21, 4, 0.8)
+    return v
+
+
+def ent3():
+    v = Vol(5, 5, 1, seed=92)
+    H = ground(v, 38, 5)
+    bark = bark_of(v, -3, 16)
+    for i in range(8):
+        a = math.radians(45 * i + 10)
+        c, q = math.cos(a), math.sin(a)
+        v.tube([(7 * c, 14, 7 * q - 3), (17 * c, 7, 17 * q - 2), (32 * c, 2, 32 * q)], 4.6, 1.2, bark, (0, 0.8))
+    for i in range(5):
+        a = i * 1.256
+        P = lambda t, r, y: (math.cos(a + 1.4 * t) * r, y, math.sin(a + 1.4 * t) * r - 3)
+        v.tube([P(0, 9, 3), P(0.4, 6.4, 18), P(0.8, 5.6, 34), P(1, 7, 46)], 5.2, 3.0, bark, (-0.4, 0.8))
+    v.cut((-7, 8, 0), (7, 28, 20), lambda x, y, z: (x / 6) ** 2 + ((y - 18) / 9) ** 2 + ((z - 8) / 9) ** 2 < 1)
+    v.ball((0, 17, 2), (4.6, 6.4, 4.6), 'lava')
+    for i, (q, rad) in enumerate((((0, 62, -3), 15), ((17, 54, 4), 11), ((-17, 55, 2), 11), ((6, 55, -18), 11), ((-5, 56, 14), 10.5), ((23, 46, -10), 7), ((-23, 45, -9), 7))):
+        q = np.array(q, float)
+        v.tube([(q[0] * 0.2, 40, -3 + q[2] * 0.2), (q[0] * 0.6, 47, q[2] * 0.6), q], 3.0, 1.2, bark, (0, 1))
+        leaves(v, q, rad, ('leaf', 'leafl', 'leafd'), 70 + i, 5, 0.7)
+    r = np.random.default_rng(9)
+    for i in range(14):
+        a = r.random() * 6.28
+        x, z = 25 * math.cos(a), 25 * math.sin(a)
+        if i < 9:
+            v.ball((x, 52 + 8 * r.random(), z), 1.8, 'bloom', 1.6)
+        else:
+            v.tube([(x * 0.7, 46, z * 0.7), (x * 0.7, 37, z * 0.7)], 0.7, 0.7, 'leafd')
+            v.ball((x * 0.7, 35, z * 0.7), (2, 2.6, 2), 'lava')
+    for x, z, k in ((-28, 18, 4.5), (29, 14, 5), (4, -33, 4.5)):
+        v.ball((x, k * 0.6, z), (k, k * 0.9, k * 0.9), 'stone', 0.3, rough=0.5)
+    for x, y, z, k in ((9, 13, 5, 3.4), (-9, 22, 2, 3)):
+        v.where((x - k, y - 1, z - k), (x + k, y + 3, z + k), lambda X, Y, Z: (np.hypot(X - x, Z - z) < k * (1 - (Y - y) * 0.16)) & (Y > y) & (Y < y + 2.4), lambda X, Y, Z: np.where(Y < y + 1, ID['bloom'], ID['shroom']), 0.8)
+    meadow(v, H, 24, 20, 35, 5, 0.9)
+    return v
+
+
+def ent4():
+    v = Vol(7, 8, 2, seed=93)
+    H = ground(v, 54, 7)
+    bark = bark_of(v, -8, 22)
+    for i in range(9):
+        a = math.radians(40 * i + 12)
+        c, q = math.cos(a), math.sin(a)
+        v.tube([(9 * c, 24, 9 * q - 8), (22 * c, 11, 22 * q - 5), (34 * c, 6, 34 * q - 2), (47 * c, 2, 47 * q)], 7.6, 1.8, bark, (0, 0.8))
+    for i in range(6):
+        a = i * math.pi / 3
+        P = lambda t, r, y: (math.cos(a + 1.4 * t) * r, y, math.sin(a + 1.4 * t) * r - 8)
+        v.tube([P(0, 15, 3), P(0.35, 11, 24), P(0.7, 9.4, 48), P(1, 11, 74)], 9, 5.6, bark, (-0.4, 0.6))
+    v.tube([(0, 0, -8), (0, 74, -8)], 13, 10, bark, (0, 0))
+    f = 5.5
+    for s in (1, -1):                                                             # the face is waking: eyes half shut
+        v.ball((6.6 * s, 54, f), (4.8, 3.2, 5), 'woodd', -3)
+        v.ball((6.6 * s, 53.2, f + 3.0), (3.0, 1.2, 2.6), 'lava')
+        v.tube([(1.6 * s, 57, f + 4), (7 * s, 59.4, f + 4), (14 * s, 57, f - 2), (17 * s, 62, f - 7)], 2.8, 1.0, 'wood', (0.8, 1.8))
+    v.tube([(0, 58, f + 2), (0, 51, f + 5.4), (0, 46, f + 6)], 2.0, 3.2, 'wood', (0.8, 1.8))
+    v.cut((-10, 9, -2), (10, 38, 28), lambda x, y, z: (x / 9) ** 2 + ((y - 24) / 12) ** 2 + ((z - 11) / 13) ** 2 < 1)
+    v.ball((0, 23, 5), (6, 8.4, 6), 'lava')
+    r = np.random.default_rng(3)
+    for i in range(16):
+        x = -11 + 22 * i / 15
+        drop = (3 if abs(x) < 6 else 15 + 8 * (abs(x) - 6) / 5) + 3 * r.random()
+        v.tube([(x * 0.8, 42, f + 3 - 0.03 * x * x), (x * 1.1, 42 - drop, f + 2.5 - 0.03 * x * x)], 1.9, 0.9, 'moss', (1.2, -0.6))
+    for i, (q, rad) in enumerate((((0, 106, -8), 20), ((30, 94, 2), 17), ((-31, 93, 0), 17), ((15, 98, 25), 15), ((-16, 97, 25), 15), ((18, 96, -32), 16), ((-18, 97, -31), 16), ((41, 80, -16), 10.5), ((-41, 78, -14), 10.5))):
+        q = np.array(q, float)
+        v.tube([(q[0] * 0.2, 64, -8 + (q[2] + 8) * 0.2), (q[0] * 0.6, 78, -8 + (q[2] + 8) * 0.6), q], 5.4, 1.8, bark, (0, 1))
+        leaves(v, q, rad, ('leaf', 'leafl', 'leafd'), 80 + i, 6, 0.64)
+        for k in range(4):
+            a = r.random() * 6.28
+            x, z = q[0] + math.cos(a) * rad * 0.85, q[2] + math.sin(a) * rad * 0.85
+            if k < 2:
+                v.ball((x, q[1] + 2, z), 2.2, 'bloom', 1.6)
+            elif k == 2:
+                v.tube([(x, q[1] - 4, z), (x + 1, q[1] - 14, z), (x, q[1] - 20 - 10 * r.random(), z)], 1.4, 0.8, 'leaf', (-0.6, 1), rings=5, depth=1.2)
+            else:
+                v.tube([(x * 0.95, q[1] - 4, z * 0.95), (x * 0.95, q[1] - 13, z * 0.95)], 0.8, 0.8, 'leafd')
+                v.ball((x * 0.95, q[1] - 15, z * 0.95), (2.4, 3, 2.4), 'lava')
+    for x, z, k in ((-40, 28, 6), (41, 24, 7), (46, -14, 5.5), (-46, -10, 6)):
+        v.ball((x, k * 0.5, z), (k, k * 0.9, k * 0.9), 'stone', 0.3, rough=0.5)
+        v.ball((x, k * 1.1, z), (k * 0.8, k * 0.35, k * 0.7), 'moss', 1)
+    for x, y, z, k in ((15, 20, 4, 5), (-16, 32, 0, 4.4), (17, 40, -4, 4)):
+        v.where((x - k, y - 1, z - k), (x + k, y + 4, z + k), lambda X, Y, Z: (np.hypot(X - x, Z - z) < k * (1 - (Y - y) * 0.14)) & (Y > y) & (Y < y + 3.6), lambda X, Y, Z: np.where(Y < y + 1.8, ID['bloom'], ID['shroom']), 0.8)
+    meadow(v, H, 28, 28, 49, 6, 1.1)
+    return v
+
+
+def cage(v, z, y0, y1, w, d, n, r, mat='bone', s_gap=0.62):
+    """Pairs of ribs round something; open in front."""
+    for i in range(n):
+        t = i / max(1, n - 1)
+        y = y0 + (y1 - y0) * t
+        k = 0.78 + 0.22 * math.sin(math.pi * (0.2 + 0.7 * t))
+        for s in (1, -1):
+            v.tube([(1.5 * s, y + 3, z - d), (w * 0.8 * k * s, y + 5, z - d * 0.55), (w * k * s, y + 1, z), (w * 0.86 * k * s, y - 4, z + d * 0.65), (w * s_gap * k * s, y - 6, z + d)], r, r * 0.3, mat, (-0.8, 1.9), mid=r * 0.8, rings=6, depth=0.35)
+
+
+def fallen2():
+    v = Vol(3, 3, 1, seed=101)
+    dais(v, [(23, 0, 3), (17, 3, 6)], broken=1.0, seed=2)
+    run = rivers(3, 7, 7, 23, (0, 0), 4)
+    carve(v, 6, lambda x, z: run(x, z) < -0.5, 16)
+    v.where((-9, 6, -9), (9, 12, 9), lambda x, y, z: (octa(x, z) < 8.6 - 0.5 * (y > 10)) & (y >= 6) & (y < 12), 'brick', 0.4)
+    back = [(0, 6, -10), (0, 20, -13), (0, 34, -10), (0, 43, -4)]
+    v.tube(back, 2.4, 1.2, 'bone', (-0.6, 0.8))
+    C, _ = spline(back, 0.5)
+    for i in range(8):
+        v.ball(C[int(len(C) * (0.08 + 0.12 * i))], (3.2, 1.4, 2.8), 'bone', 0.7)
+    heart_dead(v, (0, 22, 0), 8.4)
+    cage(v, 0, 17, 32, 12, 10, 3, 1.7)
+    candles(v, [(-16, 14, 3, 3), (16, 13, 3, 2), (-19, -8, 3, 2), (18, -9, 3, 2)], 4)
+    return v
+
+
+def fallen3():
+    v = Vol(5, 5, 1, seed=102)
+    dais(v, [(39, 0, 4), (32, 4, 8)], stairs=9, broken=1.2, seed=3)
+    run = rivers(6, 8, 12, 39, (0, -6), 5)
+    carve(v, 8, lambda x, z: run(x, z) < -0.4, 31)
+    block(v, -13, 13, 8, 11, -22, 8, 'stone', 0.4)                                 # a tomb, and out of it what was in it
+    block(v, -11, 11, 11, 20, -20, 6, 'brick', 0)
+    block(v, -13, 13, 20, 23, -22, 8, 'stone', 0.6)
+    back = [(0, 22, -18), (0, 42, -21), (0, 58, -17), (0, 72, -9)]
+    v.tube(back, 3.6, 1.8, 'bone', (-0.6, 0.8))
+    C, _ = spline(back, 0.5)
+    for i in range(12):
+        v.ball(C[int(len(C) * (0.04 + 0.08 * i))], (4.8, 1.9, 4.0), 'bone', 0.7)
+    heart_dead(v, (0, 42, -5), 12)
+    cage(v, -5, 34, 59, 19, 13, 4, 2.4)
+    for s in (1, -1):
+        hand(v, (11 * s, 24.5, 3), -s, 0.95)
+        v.tube([(5 * s, 34, -6), (10 * s, 28, -14), (16 * s, 14, -16), (24 * s, 9, -10), (33 * s, 6, -2)], 2.0, 0.8, 'flesh', (0.4, 0.4), rings=12, depth=0.6)
+    candles(v, [(-26, 14, 8, 3), (26, 13, 8, 3), (-14, 24, 8, 2), (15, 25, 8, 2), (-34, -8, 4, 3), (34, -10, 4, 3), (-22, -24, 8, 3), (23, -23, 8, 3)], 5)
+    return v
+
+
+def fallen4():
+    v = Vol(7, 8, 2, seed=103)
+    dais(v, [(55, 0, 6), (45, 6, 12)], stairs=13, broken=1.8, seed=4)
+    run = rivers(7, 9, 16, 55, (0, -8), 6)
+    carve(v, 12, lambda x, z: run(x, z) < 0, 44)
+    block(v, -17, 17, 12, 17, -26, 6, 'stone', 0.4)
+    back = [(0, 14, -32), (0, 48, -36), (0, 82, -31), (0, 106, -20)]
+    v.tube(back, 5.0, 2.6, 'bone', (-0.6, 0.6))
+    C, _ = spline(back, 1.0)
+    for i in range(13):
+        q = C[int((len(C) - 1) * (0.04 + 0.075 * i))]
+        v.ball(q, (6.6, 2.6, 5.8), 'bone', 0.7)
+        v.tube([q, q + (0, 1, -7)], 1.8, 0.8, 'bone', (-0.6, 1.8))
+    heart_dead(v, (0, 66, -10), 17)
+    cage(v, -10, 50, 92, 28, 18, 4, 3.4, s_gap=0.66)
+    for s in (1, -1):                                                             # the wings begin: bare bone, no skin yet
+        m = lambda *p: np.array((p[0] * s, p[1], p[2]), float)
+        wr = m(37, 116, -34)
+        v.tube([m(8, 88, -33), m(24, 96, -40), wr], 3.6, 2.6, 'bone', (-0.4, 1))
+        v.ball(wr, 3.6, 'bone', 1.2)
+        for tip, out in ((m(53, 46, -20), 9), (m(51, 22, -14), 7), (m(43, 13, -18), 3)):
+            v.tube([wr, (wr + tip) / 2 + m(out, 8, 1), tip], 2.2, 1.0, 'bone', (0.2, 1.4))
+        hand(v, (15 * s, 19, 2), -s, 1.2)
+        v.tube([(7 * s, 54, -12), (14 * s, 40, -24), (20 * s, 20, -26), (30 * s, 13, -16), (42 * s, 11, -4), (52 * s, 5, 8)], 3.0, 1.2, 'flesh', (0.4, 0.4), rings=14, depth=0.6)
+    candles(v, [(-34, 24, 12, 4), (35, 23, 12, 4), (-18, 38, 12, 3), (19, 39, 12, 3), (-49, 16, 6, 3), (49, 14, 6, 3)], 7)
+    return v
+
+
+NAMES = {'demon': {2: 'Pira', 3: 'Círculo', 4: 'Santuário', 5: 'Trono de Cinzas'}, 'elf': {2: 'Fonte', 3: 'Arco', 4: 'Observatório', 5: 'Espelho da Lua'},
+         'ent': {2: 'Broto', 3: 'Árvore Jovem', 4: 'Ancião', 5: 'Árvore-Mãe'}, 'fallen': {2: 'Urna', 3: 'Tumba', 4: 'Capela', 5: 'Trono Vazio'}}
+BUILD = {'demon': {2: demon2, 3: demon3, 4: demon4, 5: demon5}, 'elf': {2: elf2, 3: elf3, 4: elf4, 5: elf5}, 'ent': {2: ent2, 3: ent3, 4: ent4, 5: ent5}, 'fallen': {2: fallen2, 3: fallen3, 4: fallen4, 5: fallen5}}
 
 if __name__ == '__main__':
     from PIL import Image
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
-    for race in sys.argv[2:] or list(BUILD):
+    only = [int(a) for a in sys.argv[2:] if a.isdigit()]
+    for race in [a for a in sys.argv[2:] if not a.isdigit()] or list(BUILD):
         use(race)
         tex = textures(race)
+        row = Image.new('RGB', (1900, 620))
         for n, f in BUILD[race].items():
+            if only and n not in only:
+                continue
             t0 = time.time()
             v = f()
             a, b = preview(v, tex, 24, 12), preview(v, tex, -38, 26)
@@ -532,4 +927,7 @@ if __name__ == '__main__':
             im.paste(a, (0, 0))
             im.paste(b, (a.width, 0))
             im.save(os.path.join(out, f'altar_{race}_{n}.png'))
+            row.paste(preview(v, tex, 24, 14, 475, 620), (475 * (n - 2), 0))
             print(race, n, 'voxels', int((v.m > 0).sum()), 'seconds', round(time.time() - t0, 1), flush=True)
+        if not only:
+            row.save(os.path.join(out, f'linha_{race}.png'))
