@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/block",
+ "loader": "comamigos_balance:lair",
+ "form": "demon_seal",
+ "kin": "demon",
+ "render_type": "minecraft:solid"
+}

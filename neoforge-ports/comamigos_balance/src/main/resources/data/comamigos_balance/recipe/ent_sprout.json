@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "B B",
+  "GDG",
+  "OOO"
+ ],
+ "key": {
+  "B": {
+   "tag": "minecraft:saplings"
+  },
+  "O": {
+   "item": "minecraft:moss_block"
+  },
+  "G": {
+   "item": "minecraft:gold_block"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:ent_sprout",
+  "count": 1
+ }
+}

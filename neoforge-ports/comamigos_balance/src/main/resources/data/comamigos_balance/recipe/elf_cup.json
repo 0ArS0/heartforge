@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "B B",
+  "GDG",
+  "OOO"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:glowstone"
+  },
+  "O": {
+   "item": "minecraft:calcite"
+  },
+  "G": {
+   "item": "minecraft:gold_block"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:elf_cup",
+  "count": 1
+ }
+}

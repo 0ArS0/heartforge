@@ -56,6 +56,7 @@ final class FallenHeart {
     private static final class Fight {
         long next, healAt, answerUntil;
         int pulses, stage;
+        float owed;                                            // of the essence each beat takes
         LivingEntity boss;                                     // last great boss that wounded him in this opening
         final Set<LivingEntity> touched = new HashSet<>(), woundedBy = new HashSet<>();
     }
@@ -156,7 +157,7 @@ final class FallenHeart {
             if (pulsing) e.setCanceled(true);                  // the void pulls life, it doesn't shove
         });
         bus.addListener(LivingHealEvent.class, e -> {
-            if (!mending && e.getEntity() instanceof ServerPlayer p && is(p)) e.setAmount(e.getAmount() * HEAL[stage(p)]);
+            if (!mending && e.getEntity() instanceof ServerPlayer p && is(p)) e.setAmount(e.getAmount() * (Lair.sheltered(p) ? 1f : HEAL[stage(p)]));
         });
         bus.addListener(LivingDamageEvent.Post.class, FallenHeart::damage);
         bus.addListener(EventPriority.LOWEST, LivingDeathEvent.class, FallenHeart::kill);
@@ -215,6 +216,7 @@ final class FallenHeart {
         else {
             f.stage = stage(p);
             f.pulses = 0;
+            f.owed = 0;
             f.boss = null;
             f.touched.clear();
             f.woundedBy.clear();
@@ -239,6 +241,12 @@ final class FallenHeart {
         data(p).putLong("ready", t + COOLDOWN);
         sound(p, 0.6f, 0.9f);
         say(p, "O vazio se fecha.", ChatFormatting.DARK_PURPLE);
+    }
+
+    /** At his reliquary the Vazio's rest runs faster. */
+    static void rest(ServerPlayer p, int ticks) {
+        long ready = data(p).getLong("ready");
+        if (fight(p).next == 0 && ready > p.serverLevel().getGameTime()) data(p).putLong("ready", ready - ticks);
     }
 
     static void tick(ServerPlayer p) {
@@ -270,7 +278,10 @@ final class FallenHeart {
         }
         f.next = t + 20;
         f.pulses++;
-        addEssence(p, -3);
+        f.owed += Lair.cost(p, 3f);
+        addEssence(p, -(int) f.owed);
+        f.owed -= (int) f.owed;
+        LairPiece.heat(p, Kin.FALLEN);
         p.causeFoodExhaustion(2f);
         boolean last = f.pulses == SECONDS[f.stage];
         int r = RADIUS[f.stage];

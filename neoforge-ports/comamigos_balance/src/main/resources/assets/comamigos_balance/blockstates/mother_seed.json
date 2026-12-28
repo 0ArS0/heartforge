@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "nivel=0": {
+   "model": "comamigos_balance:block/mother_seed_0"
+  },
+  "nivel=1": {
+   "model": "comamigos_balance:block/mother_seed_1"
+  },
+  "nivel=2": {
+   "model": "comamigos_balance:block/mother_seed_2"
+  },
+  "nivel=3": {
+   "model": "comamigos_balance:block/mother_seed_3"
+  },
+  "nivel=4": {
+   "model": "comamigos_balance:block/mother_seed_4"
+  },
+  "nivel=5": {
+   "model": "comamigos_balance:block/mother_seed_5"
+  }
+ }
+}

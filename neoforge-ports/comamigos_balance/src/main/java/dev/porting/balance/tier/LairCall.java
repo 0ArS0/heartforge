@@ -66,7 +66,7 @@ final class LairCall {
     static void offer(ServerPlayer p, int level, BlockPos heart, ItemStack held) {
         CompoundTag d = data(p);
         ServerLevel l = p.serverLevel();
-        if (level < LEVEL) { Lair.say(p, "call_small", Lair.name(LEVEL)); return; }
+        if (level < LEVEL) { Lair.say(p, "call_small", Lair.name(Kin.DRACONIC, LEVEL)); return; }
         if (Tiers.current(p.server) < ERA) { Lair.say(p, "call_young"); return; }
         if (l.dimension() != Level.OVERWORLD) { Lair.say(p, "call_sky"); return; }
         if (waiting(d, p)) { point(p, d); return; }

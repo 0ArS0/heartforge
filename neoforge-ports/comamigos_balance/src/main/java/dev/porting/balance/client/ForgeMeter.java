@@ -3,6 +3,7 @@ package dev.porting.balance.client;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.porting.balance.ComamigosBalance;
+import dev.porting.balance.tier.Kin;
 import dev.porting.balance.tier.LairPiece;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -36,14 +37,22 @@ public final class ForgeMeter {
     private ForgeMeter() {}
 
     private static final int W = 48, H = 50, ICON_W = 32, ICON_H = 40, OX = 8, OY = 7;
-    private static final int[][] RAMP = {{92, 22, 8}, {150, 40, 10}, {214, 78, 14}, {250, 132, 28}, {255, 188, 66}, {255, 232, 150}};
+    /** What fills the piece, from dark to bright: fire; the souls of the pact; moonlight; sap; the light in the cracks. By lineage. */
+    private static final int[][][] RAMPS = {
+            {{92, 22, 8}, {150, 40, 10}, {214, 78, 14}, {250, 132, 28}, {255, 188, 66}, {255, 232, 150}},
+            {{10, 74, 88}, {18, 128, 140}, {42, 184, 188}, {111, 228, 220}, {170, 244, 236}, {224, 255, 250}},
+            {{38, 62, 120}, {70, 112, 184}, {116, 166, 226}, {168, 208, 250}, {214, 234, 255}, {250, 253, 255}},
+            {{120, 62, 10}, {181, 98, 14}, {220, 138, 28}, {243, 178, 54}, {253, 213, 102}, {255, 240, 178}},
+            {{44, 20, 112}, {74, 31, 208}, {106, 56, 240}, {138, 100, 255}, {184, 164, 255}, {230, 222, 255}}};
+    private static final int[] FIRST = {0, 1, 3, 2, 4};                             // the book's order (LineageScreen.ownRace) against Kin's
+    private static int[][] ramp = RAMPS[0];
     private static final int[][] SMOKE = {{18, 0}, {19, -2}, {18, -4}, {27, -1}, {28, -3}, {27, -6}, {23, -3}}, SPARKS = {{15, 3}, {22, 6}, {31, 4}, {27, 9}};
     private static final String EDITOR = "com.cyberday1.neoorigins.client.ResourceHudEditorScreen";
     private static final ResourceLocation PICTURE = ResourceLocation.fromNamespaceAndPath(ComamigosBalance.MOD_ID, "forge_meter");
     private static final Map<String, NativeImage> IMAGES = new HashMap<>();
 
     private static DynamicTexture canvas;
-    private static String piece = "";
+    private static String piece = "", plate = "plate";
     private static float shown;                       // the level on the screen: it slides after the real one
     private static long drawn = -1;
     private static float px = -1, py = -1;            // where it was put, as a part of the free width and height; -1 = its own corner
@@ -119,7 +128,7 @@ public final class ForgeMeter {
     private static int y(int height) { load(); return py < 0 ? height - H - 14 : Math.round(py * (height - H)); }
 
     // ---- the screen that moves the bars: the plate is dragged there like them
-    private static boolean editing(Screen s) { return s != null && s.getClass().getName().equals(EDITOR) && LineageScreen.ownRace() == 0; }
+    private static boolean editing(Screen s) { return s != null && s.getClass().getName().equals(EDITOR) && LineageScreen.ownRace() >= 0; }
 
     private static boolean over(Screen s, double mx, double my) {
         int x = x(s.width), y = y(s.height);
@@ -136,7 +145,7 @@ public final class ForgeMeter {
             g.pose().translate(0, 0, 200);
             draw(g, held(), x, y);
             if (dragging || over(s, e.getMouseX(), e.getMouseY())) g.renderOutline(x - 2, y - 2, W + 4, H + 4, dragging ? 0xFFFFD668 : 0xFFB07A26);
-            Component name = Component.translatable("comamigos_balance.lair.meter");
+            Component name = Component.translatable(kin(held()).meter());
             int w = Minecraft.getInstance().font.width(name);
             g.drawString(Minecraft.getInstance().font, name, Mth.clamp(x + W / 2 - w / 2, 2, Math.max(2, s.width - w - 2)), y >= 14 ? y - 12 : y + H + 4, 0xE9E2D6);
             g.pose().popPose();
@@ -186,11 +195,19 @@ public final class ForgeMeter {
         });
     }
 
+    /** Whose piece it is; with none in the hand, the lineage of whoever looks. */
+    private static Kin kin(ItemStack held) {
+        return held != null ? ((LairPiece) held.getItem()).kin : Kin.values()[FIRST[Math.max(0, LineageScreen.ownRace())]];
+    }
+
     /** held null = only an example, for the screen where it is moved. */
     private static void draw(GuiGraphics g, ItemStack held, int x, int y) {
         Minecraft mc = Minecraft.getInstance();
         long now = mc.level == null ? 0 : mc.level.getGameTime();
-        String name = held == null ? "lair_ribs" : BuiltInRegistries.ITEM.getKey(held.getItem()).getPath();
+        Kin kin = kin(held);
+        ramp = RAMPS[kin.ordinal()];
+        plate = kin == Kin.DRACONIC ? "plate" : "plate_" + kin.id;
+        String name = held == null ? kin.pieces.get(1) : BuiltInRegistries.ITEM.getKey(held.getItem()).getPath();
         boolean ready = held != null && LairPiece.tempered(held);
         float real = held == null ? 0.55f : ready ? 1 : LairPiece.fill(held, now);
         if (canvas == null) {
@@ -214,12 +231,14 @@ public final class ForgeMeter {
         return 0xFF000000 | (int) Mth.clamp(b, 0, 255) << 16 | (int) Mth.clamp(g, 0, 255) << 8 | (int) Mth.clamp(r, 0, 255);
     }
 
+    private static int of(int[] c, double k) { return rgb(c[0] * k, c[1] * k, c[2] * k); }
+
     private static boolean solid(NativeImage icon, int x, int y) {
         return x >= 0 && y >= 0 && x < ICON_W && y < ICON_H && (icon.getPixelRGBA(x, y) >>> 24) > 0;
     }
 
     private static void paint(NativeImage out, float fill, float t, boolean cooling, boolean ready) {
-        out.copyFrom(image(ready ? "plate_ready" : "plate"));
+        out.copyFrom(image(ready ? plate + "_ready" : plate));
         NativeImage icon = image(piece);
         if (icon.getWidth() != ICON_W) return;
         int top = ICON_H, low = 0;
@@ -231,18 +250,18 @@ public final class ForgeMeter {
                 int X = x + OX, Y = y + OY;
                 if (!solid(icon, x, y)) {
                     if (solid(icon, x + 1, y) || solid(icon, x - 1, y) || solid(icon, x, y + 1) || solid(icon, x, y - 1))
-                        out.setPixelRGBA(X, Y, ready ? rgb(255, 196, 84) : y >= wave ? rgb(196, 74, 16) : rgb(9, 7, 11));
+                        out.setPixelRGBA(X, Y, ready ? of(ramp[4], 1) : y >= wave ? of(ramp[1], 1.15) : rgb(9, 7, 11));
                     continue;
                 }
                 int c = icon.getPixelRGBA(x, y), r = c & 255, gr = c >> 8 & 255, b = c >> 16 & 255;
                 double lum = (r + gr + b) / 3.0;
                 if (ready) {
                     double shine = 1.12 + 0.10 * Math.sin(t * 0.5 + (x + y) * 0.18);
-                    out.setPixelRGBA(X, Y, rgb(r * shine + 34, gr * shine + 20, b * shine + 4));
+                    out.setPixelRGBA(X, Y, rgb(r * shine + ramp[4][0] * 0.13, gr * shine + ramp[4][1] * 0.11, b * shine + ramp[4][2] * 0.07));
                 } else if (y >= wave) {                                                     // the fire keeps the relief of the piece
-                    if (y - wave < 1.2) { out.setPixelRGBA(X, Y, cooling ? rgb(232, 120, 48) : rgb(255, 240, 180)); continue; }
+                    if (y - wave < 1.2) { out.setPixelRGBA(X, Y, cooling ? of(ramp[3], 0.92) : of(ramp[5], 1.04)); continue; }
                     double k = lum / 255 * 3.4 + 1.2 + 1.5 * Math.max(0, 1 - (y - wave) / 5) + 0.5 * Math.sin(x * 0.8 + y * 0.6 + t) - (cooling ? 1.3 : 0);
-                    int[] f = RAMP[(int) Mth.clamp(k, 0, 5)];
+                    int[] f = ramp[(int) Mth.clamp(k, 0, 5)];
                     out.setPixelRGBA(X, Y, rgb(f[0], f[1], f[2]));
                 } else {                                                                    // cold: a shadow of itself
                     double v = 22 + lum * 0.34;
@@ -256,7 +275,7 @@ public final class ForgeMeter {
             if (Y >= 0 && Y < H) out.setPixelRGBA(SMOKE[i][0], Y, rgb(128, 124, 136));
         } else for (int i = 0; i < SPARKS.length; i++) {
             int Y = (int) line + OY - (SPARKS[i][1] + step * 2 + i) % 11;
-            if (Y > 8 && Y < H - 8) out.setPixelRGBA(SPARKS[i][0], Y, rgb(255, 190, 80));
+            if (Y > 8 && Y < H - 8) out.setPixelRGBA(SPARKS[i][0], Y, of(ramp[4], 1));
         }
     }
 }

@@ -1,0 +1,7 @@
+{
+ "loader": "comamigos_balance:lair",
+ "form": "demon_1",
+ "kin": "demon",
+ "cold": true,
+ "render_type": "minecraft:solid"
+}

@@ -1,0 +1,80 @@
+# O ritual do Coracao Caido: no pacifico os inimigos somem e nao ha essencia, por isso a dificuldade normal.
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd time set 3000
+cmd heartforge tier set 7
+cmd fill -40 -61 -40 40 -61 40 minecraft:grass_block
+hud on
+cmd gamemode survival
+cmd difficulty normal
+cmd gamemode survival
+cmd effect clear @s
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+wait 20
+cmd effect give @s minecraft:instant_health 1 5
+cmd effect give @s minecraft:saturation 3 5
+cmd tp @s 0.5 -60 -2.5 0 60
+wait 10
+cmd item replace entity @s weapon.mainhand with comamigos_balance:broken_reliquary
+wait 6
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+wait 30
+use
+wait 25
+shotgui rit-fallen-1-fundado
+cmd tp @s 0.5 -60 -3.5 0 30
+cmd fill -4 -60 2 -4 -58 2 minecraft:diamond_block
+cmd setblock 3 -60 2 minecraft:candle
+cmd setblock 4 -60 2 minecraft:gold_block
+cmd setblock 4 -60 3 minecraft:amethyst_block
+cmd item replace entity @s weapon.mainhand with comamigos_balance:fallen_urn
+wait 30
+cmd summon minecraft:zombie -3 -60 -5 {NoAI:1b,Tags:[m]}
+cmd summon minecraft:zombie -2 -60 -5 {NoAI:1b,Tags:[m]}
+cmd summon minecraft:zombie -1 -60 -5 {NoAI:1b,Tags:[m]}
+cmd summon minecraft:zombie 0 -60 -5 {NoAI:1b,Tags:[m]}
+cmd summon minecraft:zombie 1 -60 -5 {NoAI:1b,Tags:[m]}
+cmd summon minecraft:zombie 2 -60 -5 {NoAI:1b,Tags:[m]}
+cmd summon minecraft:zombie 3 -60 -5 {NoAI:1b,Tags:[m]}
+wait 5
+cmd execute as @e[tag=m] run damage @s 500 minecraft:player_attack by @p
+wait 25
+signature on
+wait 3
+signature off
+wait 60
+shotgui rit-fallen-2-enchendo
+cmd data get entity @s SelectedItem.components
+wait 40
+cmd data get entity @s SelectedItem.components
+shotgui rit-fallen-3-pronta
+cmd fill -4 -61 -6 3 -61 -3 minecraft:grass_block
+cmd effect clear @s
+cmd tp @s 0.5 -60 -2.5 0 55
+wait 10
+cmd item replace entity @s weapon.offhand from entity @s weapon.mainhand
+cmd item replace entity @s weapon.mainhand with comamigos_balance:demon_horns
+wait 5
+use
+wait 8
+shotgui rit-fallen-4-peca-alheia
+cmd item replace entity @s weapon.mainhand from entity @s weapon.offhand
+cmd item replace entity @s weapon.offhand with minecraft:air
+wait 5
+use
+wait 45
+cmd execute if block 0 -60 -2 comamigos_balance:broken_reliquary[nivel=2] run say fallen ergueu a segunda forma
+cmd data get block 0 -60 -2
+cmd tp @s 2.5 -59 -5 27 22
+wait 5
+shotgui rit-fallen-5-erguida
+cmd time set 3000
+cmd fill -8 -60 -9 8 -48 8 minecraft:air
+cmd fill -8 -61 -9 8 -61 8 minecraft:grass_block
+cmd kill @e[type=!player]
+wait 6
+quit

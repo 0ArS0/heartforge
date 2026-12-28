@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "B B",
+  "GDG",
+  "OOO"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:bone_block"
+  },
+  "O": {
+   "item": "minecraft:deepslate_bricks"
+  },
+  "G": {
+   "item": "minecraft:gold_block"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:fallen_urn",
+  "count": 1
+ }
+}

@@ -49,7 +49,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -60,7 +59,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * The Dracônico's lair: one Coração de Brasa per dragon, anywhere he likes. What he hoards around it (blocks of metal and gems,
+ * The place of a lineage: the Dracônico's lair and, by the same rules, the altars of the other four (Kin). Told here as the lair:
+ * one Coração de Brasa per dragon, anywhere he likes. What he hoards around it (blocks of metal and gems,
  * trophies) is worth points; points, different kinds of treasure and the world's era make its level, from Ninho to Trono.
  * The heart alone is only a Ninho: each greater form is a sculpture that takes the ground around it (LairForm) and asks for a piece forged in
  * the dragon's own fire (LairPiece). The treasure must keep up: the lair is worth the lesser of its form and its hoard.
@@ -83,25 +83,36 @@ public final class Lair {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ComamigosBalance.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ComamigosBalance.MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ComamigosBalance.MOD_ID);
-    public static final DeferredBlock<HeartBlock> BLOCK = BLOCKS.registerBlock("ember_heart", HeartBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(5f, 1200f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().noLootTable()
-                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
-                    .lightLevel(s -> s.getValue(HeartBlock.LEVEL) == 0 ? 0 : 7 + s.getValue(HeartBlock.LEVEL)));
+    private static final Map<Kin, DeferredBlock<HeartBlock>> CORES = new java.util.EnumMap<>(Kin.class);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HeartEntity>> TYPE = TYPES.register("ember_heart",
-            () -> BlockEntityType.Builder.of(HeartEntity::new, BLOCK.get()).build(null));
-    public static final DeferredItem<BlockItem> ITEM = ITEMS.registerItem("ember_heart", p -> new BlockItem(BLOCK.get(), p),
-            new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.RARE));
-    /** What raises it: PIECES.get(form - 2). */
-    public static final List<DeferredItem<LairPiece>> PIECES = new java.util.ArrayList<>();
+            () -> BlockEntityType.Builder.of(HeartEntity::new, CORES.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
+    /** The core of each lineage, then what raises it, form by form. */
+    public static final List<DeferredItem<? extends Item>> GOODS = new java.util.ArrayList<>();
+    private static final Map<Kin, List<DeferredItem<LairPiece>>> PIECES = new java.util.EnumMap<>(Kin.class);
 
     static {
-        LairForm.register();
-        String[] names = {"lair_claws", "lair_ribs", "lair_skull", "lair_crown"};
-        for (int f = 2; f <= 5; f++) {
-            int form = f;
-            PIECES.add(ITEMS.registerItem(names[f - 2], p -> new LairPiece(p, form), new Item.Properties().stacksTo(1).fireResistant().rarity(f < 4 ? Rarity.RARE : Rarity.EPIC)));
+        for (Kin kin : Kin.values()) {
+            CORES.put(kin, BLOCKS.registerBlock(kin.core, p -> new HeartBlock(p, kin),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(5f, 1200f).sound(sound(kin)).noOcclusion().noLootTable()
+                            .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                            .lightLevel(s -> s.getValue(HeartBlock.LEVEL) == 0 ? 0 : 7 + s.getValue(HeartBlock.LEVEL))));
+            LairForm.register(kin);
+            GOODS.add(ITEMS.registerItem(kin.core, p -> new BlockItem(core(kin), p), new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.RARE)));
+            List<DeferredItem<LairPiece>> raise = new java.util.ArrayList<>();
+            for (int f = 2; f <= 5; f++) {
+                int form = f;
+                raise.add(ITEMS.registerItem(kin.pieces.get(f - 2), p -> new LairPiece(p, kin, form), new Item.Properties().stacksTo(1).fireResistant().rarity(f < 4 ? Rarity.RARE : Rarity.EPIC)));
+            }
+            PIECES.put(kin, raise);
+            GOODS.addAll(raise);
         }
     }
+
+    static SoundType sound(Kin kin) { return kin == Kin.ENT ? SoundType.WOOD : kin == Kin.ELF ? SoundType.AMETHYST : kin == Kin.FALLEN ? SoundType.BONE_BLOCK : SoundType.NETHERITE_BLOCK; }
+
+    static HeartBlock core(Kin kin) { return CORES.get(kin).get(); }
+
+    public static LairPiece piece(Kin kin, int form) { return PIECES.get(kin).get(form - 2).get(); }
 
     /** Where each dragon now in his lair stands: its level. */
     private static final Map<UUID, Integer> HOME = new HashMap<>();
@@ -115,7 +126,7 @@ public final class Lair {
 
     /** The heart and every block of the sculptures. */
     public static Block[] blocks() {
-        return java.util.stream.Stream.concat(java.util.stream.Stream.of((Block) BLOCK.get()), LairForm.PARTS.stream().map(DeferredBlock::get)).toArray(Block[]::new);
+        return java.util.stream.Stream.concat(CORES.values().stream().map(DeferredBlock::get), LairForm.PARTS.values().stream().flatMap(List::stream).map(DeferredBlock::get)).toArray(Block[]::new);
     }
 
     // ---- what the dragon knows of his lair
@@ -124,8 +135,6 @@ public final class Lair {
     static BlockPos place(ServerPlayer p) { return data(p).contains("at") ? BlockPos.of(data(p).getLong("at")) : null; }
 
     private static boolean sameWorld(ServerPlayer p) { return data(p).getString("dim").equals(p.level().dimension().location().toString()); }
-
-    private static boolean dragon(Player p) { return p instanceof ServerPlayer sp && ModList.get().isLoaded("neoorigins") && WingLoad.DRACONIC.equals(OriginsCompat.race(sp)); }
 
     /** Is he in it, and what level is it? 0 = not there. */
     static int level(ServerPlayer p) { return HOME.getOrDefault(p.getUUID(), 0); }
@@ -141,12 +150,14 @@ public final class Lair {
 
     private static HeartEntity heart(ServerPlayer p) {
         BlockPos at = place(p);
-        return at != null && sameWorld(p) && p.serverLevel().isLoaded(at) && p.serverLevel().getBlockEntity(at) instanceof HeartEntity h && p.getUUID().equals(h.owner) ? h : null;
+        return at != null && sameWorld(p) && p.serverLevel().isLoaded(at) && p.serverLevel().getBlockEntity(at) instanceof HeartEntity h && p.getUUID().equals(h.owner) && h.kin() == Kin.of(p) ? h : null;
     }
 
-    static Component name(int form) { return Component.translatable("comamigos_balance.lair.name." + form); }
+    static Component name(Kin kin, int form) { return Component.translatable(kin.text("name." + form)); }
 
-    static void say(ServerPlayer p, String key, Object... args) { p.displayClientMessage(Component.translatable("comamigos_balance.lair." + key, args), true); }
+    static void say(ServerPlayer p, String key, Object... args) { say(p, Kin.DRACONIC, key, args); }
+
+    static void say(ServerPlayer p, Kin kin, String key, Object... args) { p.displayClientMessage(Component.translatable(kin.text(key), args), true); }
 
     /** The lair moves its own blocks: none of them takes it for a blow. */
     private static void shape(Runnable work) {
@@ -157,6 +168,7 @@ public final class Lair {
     // ---- life
     public static void events(IEventBus bus) {
         LairCall.events(bus);
+        LairRest.register(bus);
         bus.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> { HOME.remove(e.getEntity().getUUID()); WARNED.remove(e.getEntity().getUUID()); });
         bus.addListener(PlayerEvent.Clone.class, e -> {
             CompoundTag old = e.getOriginal().getPersistentData().getCompound(KEY);
@@ -178,18 +190,20 @@ public final class Lair {
         });
         // a Dragão da Montanha never falls badly at home
         bus.addListener(LivingFallEvent.class, e -> {
-            if (e.getEntity() instanceof ServerPlayer p && level(p) > 0 && LineageMemories.stage(p) >= 4) e.setCanceled(true);
+            if (e.getEntity() instanceof ServerPlayer p && level(p) > 0 && Kin.of(p) == Kin.DRACONIC && LineageMemories.stage(p) >= 4) e.setCanceled(true);
         });
     }
 
     private static void second(ServerPlayer p) {
         BlockPos at = place(p);
-        if (at == null || !dragon(p) || !p.isAlive()) { HOME.remove(p.getUUID()); return; }
+        Kin kin = Kin.of(p);
+        if (at == null || kin == null || !p.isAlive()) { HOME.remove(p.getUUID()); return; }
         HeartEntity h = heart(p);
         boolean in = h != null && at.closerToCenterThan(p.position(), REACH);
         if (in) {
             if (HOME.put(p.getUUID(), h.level) == null) h.count = 0;                       // just came home: look at the treasure at once
             if (h.count-- <= 0) { h.count = 10; h.weigh(p); }
+            LairRest.second(p, kin);
         } else HOME.remove(p.getUUID());
         int l = h == null ? 0 : h.level;
         if (h != null && (in ? l >= 2 : LineageMemories.stage(p) >= 4)) watch(p, at);
@@ -204,7 +218,7 @@ public final class Lair {
             if (!threat || !e.isAlive()) continue;
             double dx = e.getX() - at.getX() - 0.5, dz = e.getZ() - at.getZ() - 0.5;
             String side = Math.abs(dx) > Math.abs(dz) ? dx > 0 ? "east" : "west" : dz > 0 ? "south" : "north";
-            say(p, "near", Component.translatable("comamigos_balance.lair." + side));
+            say(p, Kin.of(p), "near", Component.translatable("comamigos_balance.lair." + side));
             p.playNotifySound(SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 0.7f, 0.8f);
             WARNED.put(p.getUUID(), now + 400);
             return;
@@ -225,8 +239,20 @@ public final class Lair {
     }
 
     /** The treasure around the heart: how many of each kind. */
-    static Map<String, Integer> hoard(Level l, BlockPos at) {
+    static Map<String, Integer> hoard(Level l, BlockPos at, Kin kin) {
         Map<String, Integer> out = new HashMap<>();
+        if (kin != Kin.DRACONIC) {
+            java.util.Set<Block> species = new java.util.HashSet<>();
+            for (BlockPos b : BlockPos.betweenClosed(at.offset(-HOARD, -HOARD_HEIGHT, -HOARD), at.offset(HOARD, HOARD_HEIGHT, HOARD))) {
+                BlockState s = l.getBlockState(b);
+                String k = kind(kin, s);
+                if (k == null) continue;
+                out.merge(k, 1, Integer::sum);
+                if (kin == Kin.ENT && s.getBlock() instanceof net.minecraft.world.level.block.BushBlock) species.add(s.getBlock());
+            }
+            if (!species.isEmpty()) out.put("species", Math.min(Kin.MOST_SPECIES, species.size()));
+            return out;
+        }
         for (BlockPos b : BlockPos.betweenClosed(at.offset(-HOARD, -HOARD_HEIGHT, -HOARD), at.offset(HOARD, HOARD_HEIGHT, HOARD))) {
             String k = kind(l.getBlockState(b));
             if (k != null) out.merge(k, 1, Integer::sum);
@@ -234,9 +260,20 @@ public final class Lair {
         return out;
     }
 
+    static String kind(Kin kin, BlockState s) {
+        if (kin == Kin.DRACONIC) return kind(s);
+        if (s.is(BossStatue.BLOCK.get())) return "relic";
+        Kin.Treasure t = kin.of(s);
+        return t == null ? null : t.name() + ":" + t.worth();
+    }
+
     static int points(Map<String, Integer> hoard) {
         int n = 0;
-        for (var e : hoard.entrySet()) n += WORTH.get(e.getKey()) * Math.min(MOST, e.getValue());
+        for (var e : hoard.entrySet()) {
+            String k = e.getKey();
+            int worth = k.equals("species") ? Kin.SPECIES : k.indexOf(':') > 0 ? Integer.parseInt(k.substring(k.indexOf(':') + 1)) : WORTH.get(k);
+            n += worth * Math.min(MOST, e.getValue());
+        }
         return n;
     }
 
@@ -250,31 +287,34 @@ public final class Lair {
     static InteractionResult touch(Level l, BlockPos pos, Player who, ItemStack held) {
         if (!(who instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
         if (!(l.getBlockEntity(pos) instanceof HeartEntity h)) return InteractionResult.CONSUME;
-        if (!p.getUUID().equals(h.owner) || !pos.equals(place(p))) { say(p, "other"); return InteractionResult.CONSUME; }
+        Kin kin = h.kin();
+        if (!p.getUUID().equals(h.owner) || !pos.equals(place(p)) || Kin.of(p) != kin) { say(p, kin, "other"); return InteractionResult.CONSUME; }
         if (h.rise >= 0) return InteractionResult.CONSUME;
         h.weigh(p);
         int form = h.form();
         if (held.getItem() instanceof LairPiece piece) { raise(p, h, held, piece); return InteractionResult.CONSUME; }
-        if (LairCall.bone(held)) { LairCall.offer(p, h.level, pos, held); return InteractionResult.CONSUME; }
-        if (DragonTrials.callRite(p)) return InteractionResult.CONSUME;
+        if (kin == Kin.DRACONIC && LairCall.bone(held)) { LairCall.offer(p, h.level, pos, held); return InteractionResult.CONSUME; }
+        if (kin == Kin.DRACONIC && DragonTrials.callRite(p)) return InteractionResult.CONSUME;
         if (h.built > form && !h.grow(p)) return InteractionResult.CONSUME;                      // it was greater elsewhere: here it lacks room
         int n = h.level + 1;
-        if (h.level == 5) say(p, "full", name(5), h.points);
-        else if (h.points < POINTS[n] || h.kinds < KINDS[n]) say(p, "status", ROMAN[h.level], name(h.level), h.points, POINTS[n], h.kinds, KINDS[n]);
-        else if (Tiers.current(p.server) < ERA[n]) say(p, "status_young", ROMAN[h.level], name(h.level));
-        else say(p, "status_piece", ROMAN[h.level], name(h.level), PIECES.get(n - 2).get().getDescription());
+        if (h.level == 5) say(p, kin, "full", name(kin, 5), h.points);
+        else if (h.points < POINTS[n] || h.kinds < KINDS[n]) say(p, kin, "status", ROMAN[h.level], name(kin, h.level), h.points, POINTS[n], h.kinds, KINDS[n]);
+        else if (Tiers.current(p.server) < ERA[n]) say(p, kin, "status_young", ROMAN[h.level], name(kin, h.level));
+        else say(p, kin, "status_piece", ROMAN[h.level], name(kin, h.level), piece(kin, n).getDescription());
         return InteractionResult.CONSUME;
     }
 
     /** A forged piece is offered to the heart: everything is checked before it is taken. */
     private static void raise(ServerPlayer p, HeartEntity h, ItemStack held, LairPiece piece) {
         int n = piece.form;
-        if (n <= h.built) { say(p, "piece_past"); return; }
-        if (n > h.built + 1) { say(p, "piece_early", name(n), name(n - 1)); return; }
-        if (!LairPiece.tempered(held)) { say(p, "piece_cold"); return; }
+        Kin kin = h.kin();
+        if (piece.kin != kin) { say(p, kin, "piece_other"); return; }
+        if (n <= h.built) { say(p, kin, "piece_past"); return; }
+        if (n > h.built + 1) { say(p, kin, "piece_early", name(kin, n), name(kin, n - 1)); return; }
+        if (!LairPiece.tempered(held)) { say(p, kin, "piece_cold"); return; }
         if (h.form() < h.built) { h.grow(p); return; }
-        if (h.points < POINTS[n] || h.kinds < KINDS[n]) { say(p, "piece_poor", name(n), h.points, POINTS[n], h.kinds, KINDS[n]); return; }
-        if (Tiers.current(p.server) < ERA[n]) { say(p, "piece_young", name(n)); return; }
+        if (h.points < POINTS[n] || h.kinds < KINDS[n]) { say(p, kin, "piece_poor", name(kin, n), h.points, POINTS[n], h.kinds, KINDS[n]); return; }
+        if (Tiers.current(p.server) < ERA[n]) { say(p, kin, "piece_young", name(kin, n)); return; }
         h.built = n;
         if (!h.grow(p)) { h.built = n - 1; return; }
         if (!p.isCreative()) held.shrink(1);
@@ -286,16 +326,19 @@ public final class Lair {
         public static final IntegerProperty LEVEL = IntegerProperty.create("nivel", 0, 5);          // 0 = cold
         public static final net.minecraft.world.level.block.state.properties.DirectionProperty FACING =
                 net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
-        private static final MapCodec<HeartBlock> CODEC = simpleCodec(HeartBlock::new);
+        public final Kin kin;
+        private final MapCodec<HeartBlock> codec;
         private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 14, 14);
 
-        public HeartBlock(Properties p) {
+        public HeartBlock(Properties p, Kin kin) {
             super(p);
+            this.kin = kin;
+            codec = simpleCodec(q -> new HeartBlock(q, kin));
             registerDefaultState(stateDefinition.any().setValue(LEVEL, 0).setValue(FACING, Direction.SOUTH));
         }
 
         @Override
-        protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
+        protected MapCodec<? extends BaseEntityBlock> codec() { return codec; }
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(LEVEL, FACING); }
@@ -305,8 +348,13 @@ public final class Lair {
 
         @Override
         protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
-            int f = s.getValue(LEVEL), half = f < 2 ? 0 : LairForm.of(f).wide / 2;
-            return f < 2 ? SHAPE : LairForm.shape(f, half, 0, half, s.getValue(FACING));
+            int f = s.getValue(LEVEL);
+            if (f < 2) {
+                if (kin == Kin.DRACONIC) return SHAPE;
+                f = 1;
+            }
+            int half = LairForm.of(kin, f).wide / 2;
+            return LairForm.shape(kin, f, half, 0, half, s.getValue(FACING));
         }
 
         @Override
@@ -319,9 +367,9 @@ public final class Lair {
         public BlockState getStateForPlacement(BlockPlaceContext c) {
             BlockState mine = defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite());    // the sculpture looks at whoever set it down
             if (!(c.getPlayer() instanceof ServerPlayer p)) return mine;
-            String no = !dragon(p) ? "blood" : Tiers.current(p.server) < ERA[1] ? "young" : null;
+            String no = Kin.of(p) != kin ? "blood" : Tiers.current(p.server) < ERA[1] ? "young" : null;
             if (no == null) return mine.setValue(LEVEL, 1);
-            say(p, no);
+            say(p, kin, no);
             p.inventoryMenu.sendAllDataToRemote();                             // his game already thought it was placed
             return null;
         }
@@ -337,9 +385,9 @@ public final class Lair {
             d.putLong("at", pos.asLong());
             d.putString("dim", l.dimension().location().toString());
             p.getPersistentData().put(KEY, d);
-            say(p, moved ? "moved" : "founded");
+            say(p, kin, moved ? "moved" : "founded");
             l.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1f, 0.6f);
-            ((ServerLevel) l).sendParticles(ParticleTypes.LAVA, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0);
+            ((ServerLevel) l).sendParticles(kin.burst, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0);
         }
 
         @Override
@@ -349,7 +397,7 @@ public final class Lair {
 
         @Override
         protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack st, BlockState s, Level l, BlockPos pos, Player who, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
-            if (!(st.getItem() instanceof LairPiece) && !LairCall.bone(st)) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            if (!(st.getItem() instanceof LairPiece) && !(kin == Kin.DRACONIC && LairCall.bone(st))) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             touch(l, pos, who, st);
             return net.minecraft.world.ItemInteractionResult.sidedSuccess(l.isClientSide);
         }
@@ -360,15 +408,15 @@ public final class Lair {
                     && sl.getServer().getPlayerList().getPlayer(h.owner) instanceof ServerPlayer p && pos.equals(place(p)) && sameWorld(p)) {
                 p.getPersistentData().remove(KEY);
                 HOME.remove(p.getUUID());
-                say(p, "lost");
+                say(p, kin, "lost");
             }
             super.onRemove(s, l, pos, now, moved);
-            if (!s.is(now.getBlock()) && !l.isClientSide) shape(() -> LairForm.clear(l, pos));
+            if (!s.is(now.getBlock()) && !l.isClientSide) shape(() -> LairForm.clear(l, pos, kin));
         }
 
         @Override
         protected List<ItemStack> getDrops(BlockState s, LootParams.Builder b) {
-            ItemStack out = new ItemStack(ITEM.get());                                    // it remembers how great it was
+            ItemStack out = new ItemStack(this);                                    // it remembers how great it was
             if (b.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY) instanceof HeartEntity h && h.built > 1) {
                 CompoundTag t = new CompoundTag();
                 t.putInt("built", h.built);
@@ -386,7 +434,7 @@ public final class Lair {
         public void animateTick(BlockState s, Level l, BlockPos pos, net.minecraft.util.RandomSource r) {
             int n = s.getValue(LEVEL);
             if (n == 1 && r.nextInt(4) == 0)
-                l.addParticle(ParticleTypes.SMALL_FLAME, pos.getX() + 0.3 + r.nextDouble() * 0.4, pos.getY() + 0.85, pos.getZ() + 0.3 + r.nextDouble() * 0.4, 0, 0.01, 0);
+                l.addParticle(kin == Kin.DRACONIC ? ParticleTypes.SMALL_FLAME : kin.spark, pos.getX() + 0.3 + r.nextDouble() * 0.4, pos.getY() + 0.85, pos.getZ() + 0.3 + r.nextDouble() * 0.4, 0, 0.01, 0);
         }
     }
 
@@ -400,26 +448,28 @@ public final class Lair {
 
         int form() { return getBlockState().getValue(HeartBlock.LEVEL); }
 
+        Kin kin() { return ((HeartBlock) getBlockState().getBlock()).kin; }
+
         /** A heart whose dragon went elsewhere, or who is no dragon any more, goes cold and its sculpture falls. */
         static void tick(Level l, BlockPos pos, BlockState s, HeartEntity h) {
             if (h.rise >= 0 && l.getGameTime() % 7 == 0) h.layer();
             if ((l.getGameTime() + pos.asLong()) % 40 != 0 || h.owner == null || !(l.getServer().getPlayerList().getPlayer(h.owner) instanceof ServerPlayer p)) return;
-            boolean alive = dragon(p) && pos.equals(place(p)) && data(p).getString("dim").equals(l.dimension().location().toString());
+            boolean alive = Kin.of(p) == h.kin() && pos.equals(place(p)) && data(p).getString("dim").equals(l.dimension().location().toString());
             int form = s.getValue(HeartBlock.LEVEL);
             if (alive && form == 0) l.setBlockAndUpdate(pos, s.setValue(HeartBlock.LEVEL, 1));
             else if (!alive && form > 0) {
                 h.rise = -1;
-                shape(() -> LairForm.clear(l, pos));
+                shape(() -> LairForm.clear(l, pos, h.kin()));
                 l.setBlockAndUpdate(pos, s.setValue(HeartBlock.LEVEL, 0));
             }
         }
 
         /** Starts to raise the greatest form it has, if there is room; if not, shows its dragon what is in the way. */
         boolean grow(ServerPlayer p) {
-            LairForm f = LairForm.of(built);
-            BlockPos bad = LairForm.obstacle(level(), built, worldPosition, getBlockState().getValue(HeartBlock.FACING));
+            LairForm f = LairForm.of(kin(), built);
+            BlockPos bad = LairForm.obstacle(level(), kin(), built, worldPosition, getBlockState().getValue(HeartBlock.FACING));
             if (bad != null) {
-                say(p, "room", name(built), f.wide, f.high, level().getBlockState(bad).getBlock().getName());
+                say(p, kin(), "room", name(kin(), built), f.wide, f.high, level().getBlockState(bad).getBlock().getName());
                 ServerLevel l = (ServerLevel) level();
                 l.sendParticles(p, ParticleTypes.FLAME, true, bad.getX() + 0.5, bad.getY() + 0.5, bad.getZ() + 0.5, 40, 0.35, 0.35, 0.35, 0.01);
                 double r = f.wide / 2.0, cx = worldPosition.getX() + 0.5, cz = worldPosition.getZ() + 0.5;
@@ -438,32 +488,33 @@ public final class Lair {
         private void layer() {
             ServerLevel l = (ServerLevel) level();
             Direction face = getBlockState().getValue(HeartBlock.FACING);
-            LairForm f = LairForm.of(to);
+            Kin kin = kin();
+            LairForm f = LairForm.of(kin, to);
             int y = rise;
             shape(() -> {
                 if (y == 0) l.setBlock(worldPosition, getBlockState().setValue(HeartBlock.LEVEL, to), 2 | 16);
                 for (BlockPos at : BlockPos.betweenClosed(worldPosition.offset(-5, y, -5), worldPosition.offset(5, y, 5))) {
                     BlockState s = l.getBlockState(at);
-                    if (s.getBlock() instanceof LairForm.PartBlock b && b.form != to && worldPosition.equals(b.heart(at, s))) l.setBlock(at, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16 | 32);
+                    if (s.getBlock() instanceof LairForm.PartBlock b && b.kin == kin && b.form != to && worldPosition.equals(b.heart(at, s))) l.setBlock(at, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16 | 32);
                 }
-                LairForm.each(to, worldPosition, face, y, (at, s) -> {
+                LairForm.each(kin, to, worldPosition, face, y, (at, s) -> {
                     if (l.getBlockState(at).canBeReplaced()) l.setBlock(at, s, 2 | 16 | 32);
                 });
             });
             double x = worldPosition.getX() + 0.5, z = worldPosition.getZ() + 0.5, half = f.wide / 2.0;
             makeWay(l, new net.minecraft.world.phys.AABB(worldPosition).inflate(f.wide / 2, 0, f.wide / 2).expandTowards(0, f.high - 1, 0), x, z, half);
-            l.sendParticles(ParticleTypes.LAVA, x, worldPosition.getY() + y + 0.5, z, 10 + 4 * to, half * 0.6, 0.2, half * 0.6, 0);
+            l.sendParticles(kin.burst, x, worldPosition.getY() + y + 0.5, z, 10 + 4 * to, half * 0.6, 0.2, half * 0.6, 0);
             l.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, x, worldPosition.getY() + 0.4, z, 6 + 2 * to, half * 0.7, 0.1, half * 0.7, 0.02);
-            l.playSound(null, worldPosition, SoundEvents.DEEPSLATE_BRICKS_PLACE, SoundSource.BLOCKS, 1.6f, 0.5f + 0.03f * y);
+            l.playSound(null, worldPosition, kin == Kin.ENT ? SoundEvents.ROOTED_DIRT_PLACE : SoundEvents.DEEPSLATE_BRICKS_PLACE, SoundSource.BLOCKS, 1.6f, 0.5f + 0.03f * y);
             l.playSound(null, worldPosition, SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS, 1.2f, 0.6f);
             if (++rise < f.high) { setChanged(); return; }
             rise = -1;
             setChanged();
-            l.playSound(null, worldPosition, SoundEvents.ENDER_DRAGON_GROWL, SoundSource.BLOCKS, 1.2f, 0.95f - to * 0.06f);
-            l.sendParticles(ParticleTypes.FLAME, x, worldPosition.getY() + f.high * 0.5, z, 40 * to, half * 0.7, f.high * 0.3, half * 0.7, 0.05);
+            l.playSound(null, worldPosition, kin.voice, SoundSource.BLOCKS, kin == Kin.DEMON ? 0.5f : 1.2f, 0.95f - to * 0.06f);
+            l.sendParticles(kin.spark, x, worldPosition.getY() + f.high * 0.5, z, 40 * to, half * 0.7, f.high * 0.3, half * 0.7, 0.05);
             if (owner != null && l.getServer().getPlayerList().getPlayer(owner) instanceof ServerPlayer p) {
                 weigh(p);
-                if (level == to) say(p, "risen", ROMAN[to], name(to));
+                if (level == to) say(p, kin, "risen", ROMAN[to], name(kin, to));
             }
         }
 
@@ -490,7 +541,7 @@ public final class Lair {
         /** Counts the treasure again and settles the level: no greater than its form. */
         void weigh(ServerPlayer p) {
             if (rise >= 0) return;
-            Map<String, Integer> found = hoard(level(), worldPosition);
+            Map<String, Integer> found = hoard(level(), worldPosition, kin());
             int was = level;
             points = Lair.points(found);
             kinds = found.size();
@@ -498,8 +549,8 @@ public final class Lair {
             if (was == level) return;
             setChanged();
             if (HOME.containsKey(p.getUUID())) HOME.put(p.getUUID(), level);
-            say(p, level > was ? "grew" : "shrank", ROMAN[level], name(level));
-            if (level > was) level().playSound(null, worldPosition, SoundEvents.ENDER_DRAGON_GROWL, SoundSource.BLOCKS, 0.7f, 0.8f + level * 0.05f);
+            say(p, kin(), level > was ? "grew" : "shrank", ROMAN[level], name(kin(), level));
+            if (level > was) level().playSound(null, worldPosition, kin().voice, SoundSource.BLOCKS, kin() == Kin.DEMON ? 0.3f : 0.7f, 0.8f + level * 0.05f);
         }
 
         private Level level() { return super.level; }
@@ -525,7 +576,7 @@ public final class Lair {
             level = Math.clamp(t.getInt("nivel"), 1, 5);
             built = Math.clamp(t.getInt("built"), 1, 5);
             to = Math.clamp(t.getInt("to"), 2, 5);
-            rise = t.contains("rise") ? Math.min(t.getInt("rise"), LairForm.of(to).high - 1) : -1;
+            rise = t.contains("rise") ? Math.min(t.getInt("rise"), LairForm.of(kin(), to).high - 1) : -1;
         }
     }
 }

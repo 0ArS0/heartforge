@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BNB",
+  "BFB",
+  "GDG"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:crying_obsidian"
+  },
+  "F": {
+   "item": "minecraft:ghast_tear"
+  },
+  "N": {
+   "item": "minecraft:netherite_ingot"
+  },
+  "G": {
+   "item": "minecraft:gold_block"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:demon_ram",
+  "count": 1
+ }
+}
