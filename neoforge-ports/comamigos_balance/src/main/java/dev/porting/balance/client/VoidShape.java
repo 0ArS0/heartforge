@@ -12,8 +12,23 @@ final class VoidShape {
     static final int SIZE = 256;
     static final int BEAT = 20;                                    // ticks between beats, as in tier/FallenHeart
     private static final int[] DARK = {0xF007060B, 0xE00B0911, 0xCC100D18, 0xA8181322, 0x70221B30};
-    private static final int[] GLOW = {0, 0x2C1470, 0x4A1FD0, 0x7A45FF, 0xE4DCFF}, COLD = {0, 0x0C0740, 0x160C66, 0x281E96, 0x5248D8};   // under the glow, bluer: the sun warms it
-    private static final float[] ROUGH = new float[SIZE * SIZE], CRACK = new float[SIZE * SIZE];
+
+    /** What the light is made of. glow by strength; cold: what lies under it (bluer in the violet one: the sun warms it); near: the beat on a thread; mote: the unlit crumbs. */
+    record Look(int[] glow, int[] cold, int near, int mote) {
+        int spark() { return glow[3]; }
+    }
+
+    static final Look VIOLET = new Look(new int[]{0, 0x2C1470, 0x4A1FD0, 0x7A45FF, 0xE4DCFF}, new int[]{0, 0x0C0740, 0x160C66, 0x281E96, 0x5248D8}, 0x8F80FF, 0x0B0911);
+    /** In the order of tier/TakenKinds.Nature. */
+    static final Look[] LOOKS = {
+            new Look(new int[]{0, 0x4A0A0C, 0x941412, 0xD4302A, 0xF2D9B8}, new int[]{0, 0x2A0608, 0x4A0C0E, 0x7A1814, 0xA8402E}, 0xE8604A, 0xD8CDB4),
+            new Look(new int[]{0, 0x0A2A5A, 0x1458A8, 0x2E9CE0, 0xD4F4FF}, new int[]{0, 0x061A3C, 0x0C2E62, 0x154A8C, 0x3C80B8}, 0x6CC4F4, 0x2A6FA8),
+            new Look(new int[]{0, 0x5A1C04, 0xB84408, 0xFF8A1C, 0xFFE9B0}, new int[]{0, 0x341004, 0x5E2206, 0x8E3C0A, 0xC06A20}, 0xFFB850, 0x5A2A14),
+            new Look(new int[]{0, 0x2A2C30, 0x5A6068, 0x9AA4AC, 0xEEF4F4}, new int[]{0, 0x16181C, 0x282C32, 0x454C54, 0x78828A}, 0xC4CCD0, 0xB8B4A6),
+            new Look(new int[]{0, 0x3E2610, 0x84541E, 0xD09038, 0xFFEBB8}, new int[]{0, 0x221508, 0x40280F, 0x664218, 0x946A2C}, 0xE8B45C, 0x6E4A24),
+            new Look(new int[]{0, 0x123A10, 0x2A7A20, 0x5CC83C, 0xE2FFC8}, new int[]{0, 0x0A2208, 0x163E12, 0x28641E, 0x4C9034}, 0x8CE068, 0x3E7A2C),
+            VIOLET};
+    private static final float[] ROUGH = new float[SIZE * SIZE], CRACK = new float[SIZE * SIZE], PATCH = new float[SIZE * SIZE];
 
     interface Cubes { void cube(double x, double y, double z, float half, int rgb, boolean glow); }
 
@@ -22,6 +37,7 @@ final class VoidShape {
     static {
         for (int z = 0; z < SIZE; z++) for (int x = 0; x < SIZE; x++)
             ROUGH[z * SIZE + x] = 0.6f * noise(x, z, 16, 1) + 0.3f * noise(x, z, 32, 2) + 0.1f * noise(x, z, 128, 3);
+        for (int z = 0; z < SIZE; z++) for (int x = 0; x < SIZE; x++) PATCH[z * SIZE + x] = 0.7f * noise(x, z, 12, 10) + 0.3f * noise(x, z, 48, 11);
         int cells = 12;
         float wide = SIZE / (float) cells;
         for (int z = 0; z < SIZE; z++) for (int x = 0; x < SIZE; x++) {
@@ -70,7 +86,7 @@ final class VoidShape {
     }
 
     /** Paints the ground: dark as ARGB, glow to be added over it (clear where there is none: shaders paint a black pixel black). cx, cz in blocks; beat = ticks since the last one. */
-    static void paint(double cx, double cz, float reach, float beat, int[] dark, int[] glow) {
+    static void paint(double cx, double cz, float reach, float beat, Look a, Look b, int[] dark, int[] glow) {
         java.util.Arrays.fill(dark, 0);
         java.util.Arrays.fill(glow, 0);
         int r = Math.min(127, (int) Math.ceil(reach * 16) + 2), mx = (int) Math.floor(cx * 16), mz = (int) Math.floor(cz * 16);
@@ -87,13 +103,14 @@ final class VoidShape {
             if (in < 0.09f) g = Math.max(g, 0.3f + 0.4f * pulse);     // the torn edge
             int level = g > 0.95f ? 4 : g > 0.6f ? 3 : g > 0.3f ? 2 : g > 0.12f ? 1 : 0;
             if (level == 0) continue;
-            glow[at] = 0xFF000000 | GLOW[level];
-            dark[at] = 0xF0000000 | COLD[level];      // the crack has its colour even where a shader dims the light
+            Look look = PATCH[at] < 0.5f ? a : b;
+            glow[at] = 0xFF000000 | look.glow[level];
+            dark[at] = 0xF0000000 | look.cold[level];      // the crack has its colour even where a shader dims the light
         }
     }
 
     /** Black flames where it ends. They stay on their spot of ground and die down as the edge moves away. */
-    static void flames(double cx, double cz, float reach, float age, float beat, Ground ground, Cubes out) {
+    static void flames(double cx, double cz, float reach, float age, float beat, Look a, Look b, Ground ground, Cubes out) {
         int r = (int) Math.ceil(reach) + 1, bx = (int) Math.floor(cx), bz = (int) Math.floor(cz);
         float tall = 1f + 0.6f * Math.clamp(1f - age / 14f, 0f, 1f) + 0.35f * pulse(beat);
         for (int z = bz - r; z <= bz + r; z++) for (int x = bx - r; x <= bx + r; x++) for (int n = 0; n < 2; n++) {
@@ -110,26 +127,27 @@ final class VoidShape {
                 float half = 0.016f + 0.072f * (1f - t) * Math.min(1f, near * 1.6f);
                 boolean lit = k == steps - 1 && n == 0;
                 out.cube(fx + dx / d * lean - dz / d * sway, y + up + half * 0.6, fz + dz / d * lean + dx / d * sway, half,
-                        lit ? 0x7A45FF : t > 0.6f ? 0x2F2642 : t > 0.3f ? 0x181322 : 0x07060B, lit);
+                        lit ? (hash(x, z, 28) < 0.5f ? a : b).spark() : t > 0.6f ? 0x2F2642 : t > 0.3f ? 0x181322 : 0x07060B, lit);
             }
         }
     }
 
     /** Crumbs of dark lifted from the floor into the chest. */
-    static void crumbs(double cx, double feet, double cz, double hx, double hy, double hz, float reach, float age, Cubes out) {
+    static void crumbs(double cx, double feet, double cz, double hx, double hy, double hz, float reach, float age, Look a, Look b, Cubes out) {
         int all = 8 + Math.round(reach * 2);
         for (int i = 0; i < all; i++) {
+            Look look = (i / 3 & 1) == 0 ? a : b;
             float life = 24 + 16 * hash(i, 0, 30), run = age / life + hash(i, 1, 30), t = run - (float) Math.floor(run);
             int turn = (int) Math.floor(run);
-            double a = 6.283 * hash(i, turn, 31) + 1.5 * t, from = reach * (0.3 + 0.6 * hash(i, turn, 32)), k = t * t;
-            double x = cx + Math.cos(a) * from, z = cz + Math.sin(a) * from;
+            double turned = 6.283 * hash(i, turn, 31) + 1.5 * t, from = reach * (0.3 + 0.6 * hash(i, turn, 32)), k = t * t;
+            double x = cx + Math.cos(turned) * from, z = cz + Math.sin(turned) * from;
             float half = 0.034f * Math.min(1f, t * 6f) * (1f - 0.6f * t);
-            out.cube(x + (hx - x) * k, feet + 0.05 + (hy - feet) * Math.pow(t, 1.4), z + (hz - z) * k, half, i % 3 == 0 ? 0x7A45FF : 0x0B0911, i % 3 == 0);
+            out.cube(x + (hx - x) * k, feet + 0.05 + (hy - feet) * Math.pow(t, 1.4), z + (hz - z) * k, half, i % 3 == 0 ? look.spark() : i % 3 == 1 ? look.mote : 0x0B0911, i % 3 == 0);
         }
     }
 
     /** What is torn from one caught creature on its way to the chest. hold: 1 while it is held, 0 when let go. */
-    static void thread(double ex, double ey, double ez, double hx, double hy, double hz, int id, float age, float beat, float hold, Cubes out) {
+    static void thread(double ex, double ey, double ez, double hx, double hy, double hz, int id, float age, float beat, float hold, Look a, Look b, Cubes out) {
         double dx = hx - ex, dy = hy - ey, dz = hz - ez, flat = Math.max(0.01, Math.sqrt(dx * dx + dz * dz));
         int all = (int) Math.clamp(Math.sqrt(dx * dx + dy * dy + dz * dz) * 8, 6, 56);
         float seed = hash(id, 0, 40) * 6.28f, run = age * 0.03f, burst = 1f - beat / 12f;       // the beat travels down the thread
@@ -140,8 +158,9 @@ final class VoidShape {
             float near = Math.max(0f, 1f - Math.abs(1f - s - burst) * 6f);
             float half = (0.018f + 0.016f * hash(i, id, 41) + 0.026f * near) * hold * (1f - 0.35f * s);
             boolean lit = near > 0.25f || i % 5 == 0;
+            Look look = (i / 5 & 1) == 0 ? a : b;
             out.cube(ex + dx * s - dz / flat * side, ey + dy * s + 0.3 * bow, ez + dz * s + dx / flat * side, half,
-                    near > 0.7f ? 0x8F80FF : lit ? 0x7A45FF : 0x0B0911, lit);
+                    near > 0.7f ? look.near : lit ? look.spark() : 0x0B0911, lit);
         }
     }
 }

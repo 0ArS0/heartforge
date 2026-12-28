@@ -1,0 +1,152 @@
+# Coracoes tomados no pack completo, com e sem shader. So com o jogo da pessoa fechado
+view 0
+wait 200
+cmd difficulty normal
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamemode survival
+cmd heartforge tier set 8
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+cmd origin set @s neoorigins:class neoorigins:class_cleric
+wait 100
+cmd kill @e[type=!player]
+cmd heartforge coracoes @s ritmo 3
+cmd tp @s 60.5 -60 60.5 0 0
+hud off
+shaders on
+wait 200
+view 2
+cmd time set 6000
+cmd heartforge coracoes @s ritmo 0
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar ignis
+cmd tp @s 60.5 -60 60.5 0 0
+wait 45
+shot pc_v0_ignis
+cmd time set 6000
+cmd heartforge coracoes @s ritmo 3
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar vampire_baron
+cmd heartforge coracoes @s dar wither
+cmd tp @s 60.5 -60 60.5 0 0
+wait 45
+shot pc_v3_baron_wither
+cmd time set 18000
+cmd heartforge coracoes @s ritmo 3
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar warden
+cmd heartforge coracoes @s dar lord_pumpkinhead
+cmd tp @s 60.5 -60 60.5 0 0
+wait 45
+shot pc_v3_noite
+cmd time set 6000
+cmd heartforge coracoes @s ritmo 1
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar gaia
+cmd heartforge coracoes @s dar cogwork
+cmd tp @s 60.5 -60 60.5 0 0
+wait 45
+shot pc_v1_dia
+cmd item replace entity @s armor.chest with netherite_chestplate
+wait 20
+shot pc_v1_peitoral
+cmd item replace entity @s armor.chest with air
+cmd heartforge coracoes @s ritmo 3
+cmd time set 6000
+cmd heartforge coracoes @s tirar
+wait 40
+fps shader_sem_1
+cmd heartforge coracoes @s dar leviathan
+cmd heartforge coracoes @s dar vampire_baron
+wait 40
+fps shader_com_1
+cmd heartforge coracoes @s tirar
+wait 40
+fps shader_sem_2
+cmd heartforge coracoes @s dar leviathan
+cmd heartforge coracoes @s dar vampire_baron
+wait 40
+fps shader_com_2
+cmd heartforge coracoes @s tirar
+wait 40
+fps shader_sem_3
+cmd heartforge coracoes @s dar leviathan
+cmd heartforge coracoes @s dar vampire_baron
+wait 40
+fps shader_com_3
+view 0
+cmd item replace entity @s weapon.mainhand with comamigos_balance:kraken_heart
+hud on
+wait 40
+shot pc_mao
+hud off
+cmd item replace entity @s weapon.mainhand with air
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 100000 minecraft:player_attack by @p
+wait 25
+cmd effect give @s saturation 1 5
+cmd tp @s 60.5 -60 60.5 0 40
+view 1
+cmd summon husk ~2 ~ ~2.4 {NoAI:1b,Tags:[a]}
+signature on
+wait 45
+shot pc_vazio
+signature off
+wait 2
+signature on
+wait 2
+signature off
+view 0
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar ignis
+cmd effect give @s saturation 1 20
+cmd effect give @s water_breathing 600
+cmd fill 58 -60 58 62 -57 62 water
+cmd tick sprint 700t
+wait 120
+hud on
+cmd data get entity @s Health
+shot pc_ignis_agua
+cmd fill 50 -60 50 70 -56 70 air
+wait 20
+cmd heartforge coracoes @s dar cyclops
+wait 40
+lineage tela fallen 3 1
+wait 40
+shotgui pc_tela
+close
+shaders off
+wait 100
+view 2
+cmd time set 6000
+cmd tp @s 60.5 -60 60.5 0 0
+hud off
+wait 45
+shot pc_sem_shader
+quit

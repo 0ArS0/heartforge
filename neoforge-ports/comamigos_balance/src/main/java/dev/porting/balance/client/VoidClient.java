@@ -4,9 +4,12 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.logging.LogUtils;
+import dev.porting.balance.tier.TakenHearts;
+import dev.porting.balance.tier.TakenKinds;
 import dev.porting.balance.tier.VoidBeat;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -22,6 +25,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.IEventBus;
@@ -55,6 +59,7 @@ public final class VoidClient {
         final int[] light = new int[WIDE * WIDE];
         final Map<Integer, Held> held = new HashMap<>();
         int radius, age, beat, closing = -1, x0, z0;
+        VoidShape.Look a = VoidShape.VIOLET, b = a;
 
         Open() {
             int n = made++;
@@ -110,9 +115,16 @@ public final class VoidClient {
         }
 
         void paint(Entity p) {
-            VoidShape.paint(p.getX(), p.getZ(), reach(0), beat, darkPx, glowPx);
+            List<String> hearts = p instanceof Player q ? TakenHearts.held(q) : List.of();     // his light is what beats in the chest: two natures share the ground
+            a = hearts.isEmpty() ? VoidShape.VIOLET : look(hearts.get(0));
+            b = hearts.isEmpty() ? a : look(hearts.get(hearts.size() - 1));
+            VoidShape.paint(p.getX(), p.getZ(), reach(0), beat, a, b, darkPx, glowPx);
             fill(dark, darkPx);
             fill(glow, glowPx);
+        }
+
+        private static VoidShape.Look look(String heart) {
+            return VoidShape.LOOKS[TakenKinds.ALL.get(heart).nature().ordinal()];
         }
 
         private static void fill(DynamicTexture t, int[] px) {
@@ -238,15 +250,15 @@ public final class VoidClient {
                 if (own && cx * cx + cy * cy + cz * cz < 2.6) return;     // never in front of his own eyes
                 cube(vc, m, (float) cx, (float) cy, (float) cz, half, 0xFF000000 | (lit ? rgb >> 2 & 0x3F3F3F : rgb), glow ? LightTexture.FULL_BRIGHT : light);
             };
-            VoidShape.flames(at.x, at.z, reach, age, beat, o::floor, out);
+            VoidShape.flames(at.x, at.z, reach, age, beat, o.a, o.b, o::floor, out);
             float yaw = (p instanceof LivingEntity a ? Mth.rotLerp(pt, a.yBodyRotO, a.yBodyRot) : p.getYRot()) * Mth.DEG_TO_RAD;
             double hx = at.x - Mth.sin(yaw) * 0.13, hy = at.y + p.getBbHeight() * 0.68, hz = at.z + Mth.cos(yaw) * 0.13;
-            if (o.closing < 0) VoidShape.crumbs(at.x, at.y, at.z, hx, hy, hz, reach, age, out);
+            if (o.closing < 0) VoidShape.crumbs(at.x, at.y, at.z, hx, hy, hz, reach, age, o.a, o.b, out);
             for (var held : o.held.entrySet()) {
                 Held h = held.getValue();
                 if (h.at == null) continue;
                 Vec3 f = h.from.lerp(h.at, pt);
-                VoidShape.thread(f.x, f.y, f.z, hx, hy, hz, held.getKey(), age, beat, Mth.lerp(pt, h.before, h.hold), out);
+                VoidShape.thread(f.x, f.y, f.z, hx, hy, hz, held.getKey(), age, beat, Mth.lerp(pt, h.before, h.hold), o.a, o.b, out);
             }
             buffers.endBatch(type);
         }

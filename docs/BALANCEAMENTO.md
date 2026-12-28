@@ -61,6 +61,7 @@ Se o número veio de conta e não de medição em jogo, diga isso.
 | Quebra de blocos em área (Demolição e manopla) | `tier/AreaBreak.java` |
 | Quantidade e força de monstros | `tier/SpawnBalance.java` e `config/comamigos_balance-common.toml`, seção `[spawns]` |
 | Poderes das raças | `gen_balance.py`, `gen_races.py`; mecânicas em `tier/Signatures.java` e nas classes de cada raça |
+| Corações tomados do Coração Caído (dom, maldição, acordes) | textos, naturezas e acordes em `gen_taken.py`; números em `tier/TakenGifts.java` (os dois têm de combinar); medidas em `docs/CORACOES-TOMADOS.md` |
 | Afinidade raça + classe | `tier/RaceRules.java` e `gen_affinities.py` (os dois têm de combinar) |
 | Talentos | `gen_skills.py`, `tier/TalentAffinity.java` |
 | Distância e raridade de estruturas | `rebalance_spacing.py` e a configuração do mod |

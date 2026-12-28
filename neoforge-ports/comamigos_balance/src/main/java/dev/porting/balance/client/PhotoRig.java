@@ -31,6 +31,7 @@ public final class PhotoRig {
     private static final List<String> STEPS = new ArrayList<>();
     private static int state = 0, wait = 0, next = 0, idle = 0, fpsLeft = 0;
     private static long fpsSum = 0;
+    private static int dig;
     private static net.minecraft.client.KeyMapping heldKey;   // step "holdkey": clicks every tick, as a key kept down does
     private static String fpsLabel = "";
 
@@ -87,6 +88,10 @@ public final class PhotoRig {
                 return;
             }
             if (state != 2 || mc.player == null) return;
+            if (dig > 0) {            // survival digging: the game itself only does it with the mouse caught by the window
+                dig--;
+                if (mc.gameMode != null && mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit && hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) mc.gameMode.continueDestroyBlock(hit.getBlockPos(), hit.getDirection());
+            }
             if (heldKey != null) { heldKey.setDown(true); net.minecraft.client.KeyMapping.click(heldKey.getKey()); }
             // a minimised window has no picture to save: bring it back before going on
             if (mc.getWindow().getWidth() < 320 || org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(mc.getWindow().getWindow(), org.lwjgl.glfw.GLFW.GLFW_ICONIFIED) != 0) {
@@ -131,6 +136,7 @@ public final class PhotoRig {
                         LOG.info("PHOTO break -> {}", mc.gameMode.startDestroyBlock(hit.getBlockPos(), hit.getDirection()));
                     wait = 5;
                 }
+                case "dig" -> dig = Integer.parseInt(arg);   // digs what is under the crosshair for this many ticks, by hand or with the held tool
                 case "tip" -> {      // the tooltip of the held item, line by line, into the log
                     for (net.minecraft.network.chat.Component c : net.minecraft.client.gui.screens.Screen.getTooltipFromItem(mc, mc.player.getMainHandItem()))
                         LOG.info("PHOTO tip | {}", c.getString());

@@ -1,0 +1,343 @@
+# Coracoes tomados, dons e maldicoes medidos no jogo. Mods: neoorigins-2 puzzleslib ForgeConfigAPIPort
+view 0
+wait 120
+cmd difficulty normal
+cmd time set 1000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule naturalRegeneration false
+cmd gamerule doImmediateRespawn true
+cmd gamerule sendCommandFeedback true
+cmd gamemode survival
+cmd heartforge tier set 8
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+cmd origin set @s neoorigins:class neoorigins:class_miner
+wait 60
+cmd tp @s 60.5 -60 60.5 0 0
+wait 30
+cmd kill @e[type=!player]
+wait 25
+cmd heartforge coracoes @s ritmo 3
+cmd say 1 sem coracao: golpe de 10, esperado 90
+cmd heartforge coracoes @s tirar
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd kill @e[type=!player]
+wait 25
+wait 2
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 12
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd data get entity @e[tag=a,limit=1] Health
+cmd say 2 abaddon +12: 88.8
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar abaddon
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd kill @e[type=!player]
+wait 25
+wait 2
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 12
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd data get entity @e[tag=a,limit=1] Health
+cmd say 3 rei morto: 88 e depois 78
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar dead_king
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd kill @e[type=!player]
+wait 25
+wait 2
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 12
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd data get entity @e[tag=a,limit=1] Health
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd data get entity @e[tag=a,limit=1] Health
+cmd say 4 ciclope: 90 e depois 78.5
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar cyclops
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd kill @e[type=!player]
+wait 25
+wait 2
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 12
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd data get entity @e[tag=a,limit=1] Health
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd data get entity @e[tag=a,limit=1] Health
+cmd say 5 teto de dois, abaddon + rei morto: 88 e nao 86.8
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar abaddon
+cmd heartforge coracoes @s dar dead_king
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd kill @e[type=!player]
+wait 25
+wait 2
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 12
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd data get entity @e[tag=a,limit=1] Health
+cmd say 6 wither e ignis no golpe
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar wither
+cmd heartforge coracoes @s dar ignis
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd kill @e[type=!player]
+wait 25
+wait 2
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 12
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd data get entity @e[tag=a,limit=1] Health
+cmd data get entity @e[tag=a,limit=1] active_effects
+cmd data get entity @e[tag=a,limit=1] Fire
+cmd say 7 corpo: vida, armadura, empurrao, velocidade, salto, nado
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar ender_dragon
+cmd heartforge coracoes @s dar ancient_remnant
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd attribute @s minecraft:generic.max_health get
+cmd attribute @s minecraft:generic.armor get
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar monstrosity
+cmd heartforge coracoes @s dar orchid_queen
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd attribute @s minecraft:generic.knockback_resistance get
+cmd attribute @s minecraft:generic.movement_speed get
+cmd attribute @s minecraft:generic.jump_strength get
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar obsidilith
+cmd heartforge coracoes @s dar amarok
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+wait 25
+cmd attribute @s minecraft:generic.armor get
+cmd attribute @s minecraft:generic.movement_speed get
+cmd say 8 sol do Barao: de 5 de vida para em 4
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar vampire_baron
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd effect clear @s
+cmd damage @s 17 minecraft:generic
+wait 20
+cmd data get entity @s Health
+wait 260
+cmd data get entity @s Health
+cmd say 9 carne do Wither parado 45 s: para em 10
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar wither
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd tick sprint 5000t
+wait 200
+cmd data get entity @s Health
+cmd say 10 golpes recebidos de 10 pela frente e pelas costas (colosso: 9 e 12)
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar wroughtnaut
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd kill @e[type=!player]
+wait 25
+wait 2
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 12
+cmd damage @s 10 minecraft:mob_attack by @e[tag=a,limit=1]
+wait 2
+cmd data get entity @s Health
+wait 15
+cmd effect give @s minecraft:instant_health 1 5
+cmd tp @s 60.5 -60 60.5 180 0
+wait 15
+cmd damage @s 10 minecraft:mob_attack by @e[tag=a,limit=1]
+wait 2
+cmd data get entity @s Health
+cmd tp @s 60.5 -60 60.5 0 0
+cmd say 11 doppelganger: o primeiro golpe erra, o segundo acerta
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar doppelganger
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd kill @e[type=!player]
+wait 25
+wait 2
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 12
+cmd damage @s 6 minecraft:mob_attack by @e[tag=a,limit=1]
+wait 2
+shot sombra_erra
+cmd data get entity @s Health
+wait 15
+cmd damage @s 6 minecraft:mob_attack by @e[tag=a,limit=1]
+wait 2
+cmd data get entity @s Health
+wait 15
+cmd say 12 espinhos e lentidao: atacante perde 1.2 e fica lento
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar void_blossom
+cmd heartforge coracoes @s dar dread_queen
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd kill @e[type=!player]
+wait 25
+wait 2
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 12
+cmd damage @s 8 minecraft:mob_attack by @e[tag=a,limit=1]
+wait 3
+cmd data get entity @e[tag=a,limit=1] Health
+cmd data get entity @e[tag=a,limit=1] active_effects
+cmd say 13 fogo: ashlord 0, sentinela metade (de 8 em 22: 22 e 18)
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar ashlord
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd damage @s 8 minecraft:in_fire
+wait 2
+cmd data get entity @s Health
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar scorched_sentinel
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd damage @s 8 minecraft:in_fire
+wait 2
+cmd data get entity @s Health
+cmd say 14 Kraken puxa, e repousa
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar kraken
+wait 25
+cmd tp @s 60.5 -60 60.5 0 0
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd kill @e[type=!player]
+wait 25
+cmd summon husk ~ ~ ~7 {Silent:1b,Tags:[a],PersistenceRequired:1b,attributes:[{id:"generic.movement_speed",base:0}]}
+wait 10
+cmd data get entity @e[tag=a,limit=1] Pos
+cmd data get entity @s Pos
+sneak on
+signature on
+wait 2
+shot kraken_puxa
+signature off
+wait 12
+cmd data get entity @e[tag=a,limit=1] Pos
+signature on
+wait 2
+shot kraken_repousa
+signature off
+sneak off
+cmd say 15 Arauto: raio de 8
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar harbinger
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd kill @e[type=!player]
+wait 25
+wait 2
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 12
+sneak on
+signature on
+wait 2
+signature off
+sneak off
+wait 5
+cmd data get entity @e[tag=a,limit=1] Health
+cmd say 16 ossos leais: se erguem e lutam
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar bonescaller
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd kill @e[type=!player]
+wait 25
+cmd summon husk ~ ~ ~3 {NoAI:1b,Tags:[b]}
+cmd summon husk ~3 ~ ~5 {NoAI:1b,Silent:1b,Tags:[c]}
+wait 5
+cmd damage @e[tag=b,limit=1] 100 minecraft:player_attack by @s
+wait 30
+shot ossos
+cmd execute as @e[tag=hf_shade] run data get entity @s CustomName
+wait 100
+cmd data get entity @e[tag=c,limit=1] Health
+cmd say 17 cura: abaddon e a Falsa Cura; pocao de cura com o Rei Morto
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar dead_king
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd damage @s 10 minecraft:generic
+wait 12
+cmd data get entity @s Health
+cmd item replace entity @s weapon.mainhand with minecraft:potion[potion_contents={potion:"minecraft:healing"}]
+hold on
+wait 45
+hold off
+cmd data get entity @s Health
+cmd say 18 o que foi tirado nao deixa resto
+cmd heartforge coracoes @s tirar
+wait 25
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 12
+cmd attribute @s minecraft:generic.max_health get
+cmd attribute @s minecraft:generic.armor get
+cmd attribute @s minecraft:generic.movement_speed get
+cmd attribute @s minecraft:generic.knockback_resistance get
+quit

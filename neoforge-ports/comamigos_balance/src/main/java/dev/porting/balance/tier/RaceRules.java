@@ -226,13 +226,13 @@ public final class RaceRules {
                 if (UNDEAD.contains(race) && !race.equals(N + "vampire")) return "A morte já te reclamou; a noite não tem o que oferecer.";
                 if (BLIGHT.contains(race)) return "A praga não reconhece seu corpo como carne.";
                 if (ENT.contains(race)) return "Seiva não é sangue: a sede da noite não tem o que beber em você.";
-                if (FALLEN.contains(race)) return "A sede procura um coração no seu peito e só encontra o vazio.";
+                if (FALLEN.contains(race) && !TakenHearts.bleeds(sp)) return "A sede procura um coração no seu peito e só encontra o vazio.";
             }
             case "werewolf" -> {
                 if (CONSTRUCT.contains(race) || UNDEAD.contains(race) || BLIGHT.contains(race) || race.equals(N + "draconic"))
                     return "A fera da lua não encontra um coração quente para morar.";
                 if (ENT.contains(race)) return "A fera da lua não cria raízes em madeira.";
-                if (FALLEN.contains(race)) return "A fera da lua não mora num peito sem coração.";
+                if (FALLEN.contains(race) && !TakenHearts.bleeds(sp)) return "A fera da lua não mora num peito sem coração.";
             }
             case "hunter" -> {
                 if (UNDEAD.contains(race)) return "O alho da injeção queima o que já está morto.";

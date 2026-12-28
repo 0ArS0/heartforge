@@ -4,6 +4,9 @@
   "package": "dev.porting.balance.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "TakenBodyMixin",
+    "TakenSnowMixin",
+    "TakenRegenMixin",
     "ItemStackDurabilityMixin",
     "AnvilFreeRepairMixin",
     "ChunkGeneratorStructureStateAccessor",

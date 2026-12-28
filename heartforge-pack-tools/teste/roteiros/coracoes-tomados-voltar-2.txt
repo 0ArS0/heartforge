@@ -1,0 +1,21 @@
+# Coracoes tomados: sair e voltar, 2 de 2. So com HF_MESMO_MUNDO=1, logo depois do -1 e com os mesmos mods
+view 0
+wait 60
+cmd say depois de voltar: o mesmo
+cmd heartforge coracoes @s ver
+cmd data get entity @s "neoforge:attachments"."vampirism:faction_player_handler"
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s Health
+view 2
+wait 40
+shot voltou
+view 0
+cmd execute in minecraft:the_end run tp @s 100 80 0
+wait 100
+cmd say no Fim: o mesmo
+cmd heartforge coracoes @s ver
+cmd attribute @s minecraft:generic.max_health get
+view 2
+wait 20
+shot fim
+quit

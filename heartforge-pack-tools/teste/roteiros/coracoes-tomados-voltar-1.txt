@@ -1,0 +1,28 @@
+# Coracoes tomados: sair e voltar, 1 de 2. Rode este, e depois o -2 com HF_MESMO_MUNDO=1. Mods: neoorigins-2 puzzleslib ForgeConfigAPIPort Vampirism- Werewolves teamlapen
+view 0
+wait 120
+cmd difficulty normal
+cmd gamerule doDaylightCycle false
+cmd time set 18000
+cmd gamerule doMobSpawning false
+cmd gamerule naturalRegeneration false
+cmd gamemode survival
+cmd heartforge tier set 8
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+cmd origin set @s neoorigins:class neoorigins:class_miner
+wait 60
+cmd heartforge coracoes @s ritmo 3
+cmd heartforge coracoes @s dar vampire_baron
+wait 40
+cmd vampirism level vampirism:vampire 4
+wait 20
+cmd heartforge coracoes @s dar ender_dragon
+wait 30
+cmd effect give @s minecraft:instant_health 1 5
+wait 20
+cmd say antes de sair: dois coracoes, vampiro 4, 28 de vida
+cmd heartforge coracoes @s ver
+cmd data get entity @s "neoforge:attachments"."vampirism:faction_player_handler"
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s Health
+quit

@@ -41,6 +41,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.HunterMark.registerPayload(modBus);
         dev.porting.balance.tier.WingLoad.registerPayload(modBus);
         dev.porting.balance.tier.VoidBeat.registerPayload(modBus);
+        dev.porting.balance.tier.TakenHearts.registerPayload(modBus);
         dev.porting.balance.tier.LineageNet.register(modBus);
         dev.porting.balance.tier.Omen.registerPayload(modBus);
         modBus.addListener(AddPackFindersEvent.class, event -> {
@@ -61,6 +62,7 @@ public class ComamigosBalance {
             if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.WingDash.registerCommand(e.getDispatcher());
             if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.DragonVoice.commands(e.getDispatcher());
             if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.LineageMemories.commands(e.getDispatcher());
+            if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.TakenHearts.commands(e.getDispatcher());
         });
         TierEvents.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.Curses.registerEvents(NeoForge.EVENT_BUS);
@@ -89,6 +91,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.HolyWeakness.register(NeoForge.EVENT_BUS); // Demônio: Profano (fraqueza sagrada)
         if (ModList.get().isLoaded("biomeswevegone")) dev.porting.balance.tier.ZelkovaOdds.register(NeoForge.EVENT_BUS);   // zelkova: 90% vermelha
         dev.porting.balance.tier.Signatures.register(NeoForge.EVENT_BUS);
+        if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.TakenHearts.register(NeoForge.EVENT_BUS);   // Coração Caído: os corações que ele toma
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.EntRace.register(NeoForge.EVENT_BUS);   // Ent, Guardião Ancestral
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.DraconicEruption.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.WingDash.register(NeoForge.EVENT_BUS);   // Dracônico: Impulso Alar
@@ -118,6 +121,7 @@ public class ComamigosBalance {
         if (ModList.get().isLoaded("puffish_skills")) dev.porting.balance.tier.TalentCompat.register(NeoForge.EVENT_BUS);
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
             dev.porting.balance.client.EffectTooltips.register(NeoForge.EVENT_BUS);
+            dev.porting.balance.client.TakenClient.register(modBus, NeoForge.EVENT_BUS);   // corações tomados: no peito e na mão
             dev.porting.balance.client.WeightTooltip.register(NeoForge.EVENT_BUS);
             dev.porting.balance.client.CompassClient.register(modBus);
             dev.porting.balance.client.BossStatueClient.register(modBus);

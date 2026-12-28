@@ -227,6 +227,11 @@ acrescente-o aqui no mesmo pull request que o corrige.
 - **Servidor de teste e cliente de teste ao mesmo tempo.** O servidor roda com prioridade baixa: com um jogo medindo FPS ao
   lado, o carregamento das missões de outro mod passou de 60 s e o vigia derrubou o servidor. Rode um de cada vez. O erro do
   Iron's Lib "Failed to handle Data response" é o site dele fora do ar ou o servidor já desligando: repita o teste.
+- **Ao medir FPS, troque uma coisa por vez.** O peito com o coração do Barão custava 11%, e a culpa caiu nas faces do desenho. Com um
+  décimo delas a queda continuou: era o vampiro que o Barão faz, e não o coração. Meça também com outro coração, de dia e de noite, em três idas e voltas
+  (`roteiros/coracoes-tomados-custo.txt`).
+- **Item 3D nosso na mão, em primeira pessoa, só vale visto no pack completo.** O Punchy deita na palma tudo o que se segura; no cliente leve o coração
+  aparecia de pé. `TakenClient.stand` o levanta quando esse mod está presente.
 - **Tela que cobre tudo não pode pagar pelo que está atrás.** A tela da linhagem derrubava o FPS de 79 para 38 no pack completo:
   o mundo seguia sendo desenhado por trás e o corpo (até 40 mil faces) era refeito a cada quadro. `LineageCoverMixin` não
   desenha o mundo enquanto ela está aberta, e `LineageScreen.paint` pinta o corpo à parte, cerca de 30 vezes por segundo. Ao
@@ -242,6 +247,13 @@ acrescente-o aqui no mesmo pull request que o corrige.
   Ver `FoundationMimicSpeedMixin` e `MoreCullingShapesLaterMixin`.
   Os ~70 s de tela parada depois do "atlas/chest.png" são o Entity Model Features lendo as animações das criaturas; um terço
   disso eram exceções descartadas (`ModelMathSpeedMixin`). Para achar algo assim, tire vários `jcmd <pid> Thread.print`.
+- **"zip END header not found" ao abrir o jogo** é jar cortado: copiado no meio de um build ou de um download. O cliente de teste recusa
+  jar assim. Na instância de alguém, apague o jar cortado e abra de novo: o atualizador baixa outro.
+- **Personagem que não perde vida no cliente de teste.** Numa pasta `_cliente` nova, o NeoOrigins deixa invulnerável quem ainda tem escolha
+  de origem pendente. Antes de concluir que um golpe não fere, tire a dúvida com `cmd damage @s 5`. E o ofício de minerador já quebra pedra
+  com a mão: prova de mineração usa outro ofício.
+- **`isDay()` ao acordar ainda diz noite.** O jogo muda a hora, acorda todos e só depois recalcula a claridade. No evento de acordar, use a hora.
+- **Texto com `%` em `I18n.get`** sai com "Format error:" na frente. Use `Component.translatable(...).getString()`.
 - **Fechar à força o cliente de teste abre a janela do Crash Assistant**, que parece um crash do jogo da pessoa. Tire esse
   jar da cópia de teste. Ao medir, confira também a memória: com `-Xmx` justo, a entrada no mundo fica 10 vezes mais lenta.
 - **O pack leve não cabe em 8 GB de RAM.** Medido em 27/12/2026, num mundo plano: 5,7 GB realmente em uso e 11,4 GB no

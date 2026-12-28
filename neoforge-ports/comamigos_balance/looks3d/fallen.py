@@ -303,7 +303,8 @@ def bare(p, r):
     return 'flesh' if vnoise(p[0] / 2.4 + 5, p[1] / 3.0, p[2] / 2.4, 171) > 0.70 else 'void'
 
 
-def body(t, back=True):
+def body(t, back=True, own=True):
+    """own = False: without the heart that is his, to make room for one he has taken."""
     P = P2('body', (4, 6, 2))
     hw, hy0, hy1 = 3.1, CY - 3.1, CY + 3.1                             # the hole
 
@@ -349,7 +350,8 @@ def body(t, back=True):
     if t >= 1:
         for (x0, y0), (x1, y1) in (((2.6, 3.4), (1.0, 3.4)), ((-2.6, 0.4), (-1.2, 0.8)), ((2.4, 0.2), (0.6, 0.8)), ((-2.6, 3.2), (-1.4, 2.6)))[:t + 1]:
             P.tube([(x0, y0, -2.7), ((x0 + x1) / 2, (y0 + y1) / 2 - 0.4, -2.8), (x1, y1, -2.9)], 0.3, 0.26, 'flesh', (1.0, 2.0), layer='hug')
-        heart(P, t, -6, 'hug')                                           # hung in there by a few sinews
+        if own:
+            heart(P, t, -6, 'hug')                                       # hung in there by a few sinews
     # the back: the spine shows from the start, then bone breaks out beside it
     for y in ((4.0, 2.2, 0.4), (4.6, 2.8, 1.0, -0.8, -2.6), (4.6, 2.8, 1.0, -0.8, -2.6), (4.6, 2.8, 1.0, -0.8, -2.6))[t] if back else ():
         k = 1.0 if t == 0 else 1.3
@@ -370,6 +372,24 @@ def body(t, back=True):
                 if s < 0 and ty == 8.4:
                     tx, ty = 7.6, 7.2                                    # one of them snapped
                 spike(P, (px * s, py, 2.8), (tx * s, ty, 6.0), r, bend=0.24)      # out past the head before they rise
+    return P
+
+
+def frame(t):
+    """The hollow and its ribs brought out over a chestplate, for a taken heart to come through it (that one is 0.6 px further out too)."""
+    P = P2('frame', (4, 6, 2))
+    inside = lambda i, j, k: (abs((i + 0.5) * V * k) / 3.1) ** 2.6 + (abs(((j + 0.5) * V - CY) * k) / 3.1) ** 2.6 < 1.0
+    for i in range(-8, 8):
+        for j in range(-6, 12):
+            if inside(i, j, 1):
+                P.put((i, j, -6), 'void', 0.2, 'out')
+            elif inside(i, j, 0.88):
+                P.put((i, j, -6), 'flesh', 1.2, 'out')
+                P.put((i, j, -7), 'flesh', 4.6 if (j + 0.5) * V > CY else 2.4, 'out')
+    for k, y in enumerate((3.9, 2.5, 1.1, -0.2)):
+        for s in (1, -1):
+            ln = (1.5, 1.0, 1.3, 0.8)[k if s > 0 else (k + 2) % 4] * (1.0, 1.1, 0.7, 0.35)[t]
+            P.tube([(3.8 * s, y - 0.3, -3.0), (3.3 * s, y, -3.9), ((3.0 - ln) * s, y - 0.25, -4.1)], 0.5, 0.26, 'bone', (3.0, 5.6), layer='out')
     return P
 
 
@@ -460,12 +480,24 @@ def leg(t):
     return P
 
 
+def taken(t):
+    """What the game draws instead of the chest when a taken heart beats in it (client/TakenClient.java draws the heart)."""
+    out = {'body@moldura': frame(t)}
+    if t >= 1:
+        out['body@tomado'] = body(t, own=False)
+    return bedded(out)
+
+
 def build(t):
     a, l = arm(t), leg(t)
     out = {'head': head(t), 'body': body(t), 'arm_r': a, 'arm_l': a.mirrored('arm_l'), 'leg_r': l, 'leg_l': l.mirrored('leg_l')}
     out['head@elmo'] = head_over(t)
     if t >= 1:
         out['body@elmo'] = chest_over(t)
+    return bedded(out)
+
+
+def bedded(out):
     for P in out.values():
         # light is added over what is behind it: on the wearer's own clothes violet turns pink, so every crack gets a dark bed
         for i, (c, d, lv) in enumerate(P.decals):
@@ -503,6 +535,12 @@ def scene(t, builds=None):
 
 if __name__ == '__main__':
     builds = {str(t): build(t) for t in range(4)}
+    tk, gtk = look.tokens(RAMPS), look.glow_tokens(GLOW)
+    for parts in builds.values():                                        # their grain is settled first, so that the new ones change nothing in them
+        for P in parts.values():
+            P.faces('hug', tk), P.faces('out', tk), P.glow_faces(gtk)
+    for t in range(4):
+        builds[str(t)] |= taken(t)
     if len(sys.argv) > 1 and sys.argv[1] != '-':
         print(look.export_look(sys.argv[1], 'fallen', builds, RAMPS, GLOW), 'models')
     if len(sys.argv) > 2:

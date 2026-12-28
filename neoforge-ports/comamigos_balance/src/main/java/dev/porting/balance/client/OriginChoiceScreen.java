@@ -304,7 +304,7 @@ final class OriginChoiceScreen extends LoreScreen implements PickerScreen {
         LineageGallery.Portrait p = portrait;
         g.enableScissor(left, TOP, right, foot);
         paint(g, left, right, foot, p == null ? this : p, () -> {
-            if (p != null) p.draw(g, cx, floor, w - 8, tall, yaw, true);
+            if (p != null) p.draw(g, cx, floor, w - 8, tall, yaw, true, false);
             else LineageGallery.body(g, cx, floor, Math.min(tall / 2.4f, w / 1.6f), yaw, true, -1, 0, 0, null);
         });
         g.disableScissor();

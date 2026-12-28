@@ -217,10 +217,19 @@ public final class RaceLookClient {
                 pose.mulPose(Axis.ZP.rotationDegrees(180));         // model space is y-up; the parts are y-down
                 if (i == 0) pose.scale(HEAD_SCALE, HEAD_SCALE, HEAD_SCALE);
                 if (slim && (i == 2 || i == 3)) pose.scale(0.75f, 1f, 1f);
-                piece(pose, buffers, look, BONES[i] + "_" + st.key, st.variant, bare[i], 1f, g, light, overlay, solidType, glowType);
+                boolean taken = i == 1 && look == FALLEN && TakenClient.carries(p);       // a taken heart beats there: his own makes room
+                piece(pose, buffers, look, (taken && !st.key.equals("0") ? "body-tomado" : BONES[i]) + "_" + st.key, st.variant, bare[i], 1f, g, light, overlay, solidType, glowType);
                 if (st.extra != null)
                     piece(pose, buffers, look, BONES[i] + "-" + st.extra + "_" + st.key, st.variant, true, 1f, g, light, overlay, solidType, glowType);
-                if (!bare[i])   // what shows on the armour itself (the Elf's eyes on the face of the helmet)
+                if (taken) {
+                    if (!bare[i]) {
+                        pose.pushPose();
+                        pose.translate(0f, 0f, -0.09f / 16f);
+                        piece(pose, buffers, look, "body-moldura_" + st.key, st.variant, true, 1f, g, light, overlay, solidType, glowType);
+                        pose.popPose();
+                    }
+                    TakenClient.chest(p, st.key.charAt(0) - '0', pose, buffers, light, overlay, !bare[i], ageInTicks);
+                } else if (!bare[i])   // what shows on the armour itself (the Elf's eyes on the face of the helmet)
                     piece(pose, buffers, look, BONES[i] + "-elmo_" + st.key, st.variant, true, 1f, g, light, overlay, solidType, glowType);
                 float[][] sk = look.skin.get(BONES[i] + "_" + st.key);
                 if (sk != null) skin(pose, buffers.getBuffer(skinType), sk, light, overlay);

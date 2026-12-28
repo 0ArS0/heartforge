@@ -72,7 +72,7 @@ final class FallenHeart {
         return FIGHTS.computeIfAbsent(p.getUUID(), k -> new Fight());
     }
 
-    private static CompoundTag data(ServerPlayer p) {
+    static CompoundTag data(ServerPlayer p) {
         var root = p.getPersistentData();
         if (!root.contains(KEY)) root.put(KEY, new CompoundTag());
         return root.getCompound(KEY);
@@ -126,6 +126,27 @@ final class FallenHeart {
         if (want != now) OriginsCompat.changeResource(p, ESSENCE, want - now);
     }
 
+    /** Life that comes back whole, without the loss of the Falsa Cura. */
+    static void mend(ServerPlayer p, float life) {
+        mending = true;
+        try {
+            p.heal(life);
+        } finally {
+            mending = false;
+        }
+    }
+
+    /** Some seconds without a wound, and the Vazio closed. */
+    static boolean calm(ServerPlayer p) {
+        Fight f = fight(p);
+        return f.next == 0 && p.serverLevel().getGameTime() >= f.healAt;
+    }
+
+    /** The damage of this moment is a beat of the Vazio, not a blow of his hand. */
+    static boolean pulsing() {
+        return pulsing;
+    }
+
     private static boolean enemy(ServerPlayer p, LivingEntity e) {
         return e instanceof Enemy && !(e instanceof OwnableEntity) && !p.isAlliedTo(e) && !e.isAlliedTo(p);
     }
@@ -148,7 +169,10 @@ final class FallenHeart {
         bus.addListener(PlayerEvent.Clone.class, e -> {
             FIGHTS.remove(e.getEntity().getUUID());
             var d = e.getOriginal().getPersistentData().getCompound(KEY);
-            if (!d.isEmpty()) e.getEntity().getPersistentData().put(KEY, d.copy());
+            if (d.isEmpty()) return;
+            var kept = d.copy();
+            if (e.isWasDeath()) TakenHearts.forget(kept);
+            e.getEntity().getPersistentData().put(KEY, kept);
         });
         bus.addListener(PlayerEvent.PlayerRespawnEvent.class, e -> {
             if (!e.isEndConquered() && e.getEntity() instanceof ServerPlayer p && is(p)) addEssence(p, -CAP[3]);
@@ -209,7 +233,9 @@ final class FallenHeart {
             if (!early) return;
             f.answerUntil = t + 100;
             for (LivingEntity a : stood) record(p, 1, a);
-        } else if (p.isShiftKeyDown()) status(p);
+        } else if (p.isShiftKeyDown()) {
+            if (!TakenGifts.power(p)) status(p);
+        }
         else if (wait > 0) say(p, "O vazio repousa por mais " + (wait + 19) / 20 + " s.", ChatFormatting.GRAY);
         else if (essence(p) < 3) say(p, "O peito está vazio. Falta essência.", ChatFormatting.RED);
         else if (p.getFoodData().getFoodLevel() <= 6) say(p, "Faminto demais para abrir o vazio.", ChatFormatting.RED);
@@ -232,7 +258,17 @@ final class FallenHeart {
         String text = NAMES[s];
         if (s < 3) text += Tiers.current(p.server) < GATE[s] ? " · o próximo ritmo só desperta na " + ERAS[s] + " era"
                 : " · lembranças " + data(p).getCompound("marks").size() + " de " + REQUIRED[s];
-        say(p, text, ChatFormatting.LIGHT_PURPLE);
+        var hearts = TakenHearts.held(p);
+        if (hearts.isEmpty()) {
+            say(p, text, ChatFormatting.LIGHT_PURPLE);
+            return;
+        }
+        var line = Component.literal(text + " · ");
+        var names = Component.empty();
+        for (String h : hearts) names.append(names.getSiblings().isEmpty() ? "" : ", ").append(TakenHearts.name(h));
+        line.append(TakenHearts.text("held", names));
+        for (String c : TakenHearts.chords(hearts)) line.append(" · ").append(TakenHearts.text("chord." + c));
+        TakenHearts.say(p, line);
     }
 
     private static void close(ServerPlayer p, Fight f, long t) {
@@ -255,18 +291,14 @@ final class FallenHeart {
             return;
         }
         body(p);
+        TakenGifts.tick(p);
         Fight f = fight(p);
         long t = p.serverLevel().getGameTime();
         if (f.next == 0) {
             if (t % 60 == 0 && stage(p) >= 1 && t >= f.healAt && p.isShiftKeyDown()
                     && p.getHealth() < p.getMaxHealth() && essence(p) >= 9) {
                 float before = p.getHealth();
-                mending = true;
-                try {
-                    p.heal(1);
-                } finally {
-                    mending = false;
-                }
+                mend(p, 1);
                 if (p.getHealth() > before) addEssence(p, -6);
             }
             return;
@@ -291,7 +323,7 @@ final class FallenHeart {
             f.touched.add(a);
             if (held.size() < VoidBeat.MOST) held.add(a.getId());
             if (last) record(p, 0, a);
-            if (!Signatures.isBoss(a)) a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 0), p);
+            if (!Signatures.isBoss(a)) a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, TakenHearts.chord(p, "gravity") ? 50 : 30, 0), p);
             if (f.pulses % 2 != 0) continue;
             int shield = a.invulnerableTime;
             pulsing = true;

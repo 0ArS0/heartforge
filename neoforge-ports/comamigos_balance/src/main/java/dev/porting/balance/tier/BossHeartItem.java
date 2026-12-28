@@ -69,6 +69,10 @@ public class BossHeartItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        if (TakenHearts.slots(player) > 0 && TakenHearts.refusal(player, def) instanceof Component no) {
+            if (!level.isClientSide) player.displayClientMessage(no, true);
+            return InteractionResultHolder.fail(player.getItemInHand(hand));
+        }
         if (def.key() && !player.isShiftKeyDown()) {
             if (!level.isClientSide) {
                 Msg.chat(player, Component.translatableWithFallback("comamigos_balance.boss_heart.sneak",
@@ -81,7 +85,8 @@ public class BossHeartItem extends Item {
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        if (entity instanceof ServerPlayer sp) {
+        if (entity instanceof ServerPlayer sp && TakenHearts.slots(sp) > 0) TakenHearts.take(sp, def);       // Coração Caído: it stays
+        else if (entity instanceof ServerPlayer sp) {
             for (String fx : def.buffs()) apply(sp, fx, buffSeconds(def.tier()));
             for (String fx : def.debuffs()) apply(sp, fx, debuffSeconds(def.tier()));
         }
@@ -118,6 +123,7 @@ public class BossHeartItem extends Item {
         int r = rarityLevel(def.tier());
         tooltip.add(Component.translatableWithFallback("comamigos_balance.rarity." + RARITY_KEY[r], RARITY_PT[r])
                 .withStyle(RARITY_COLOR[r], ChatFormatting.BOLD));
+        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient() && TakenHearts.describeMine(def, tooltip)) return;
         tooltip.add(Component.translatableWithFallback("comamigos_balance.boss_heart.eat", "Ao comer:").withStyle(ChatFormatting.GRAY));
         for (String fx : def.buffs()) tooltip.add(line(fx, buffSeconds(def.tier()), ChatFormatting.BLUE));
         for (String fx : def.debuffs()) tooltip.add(line(fx, debuffSeconds(def.tier()), ChatFormatting.RED));

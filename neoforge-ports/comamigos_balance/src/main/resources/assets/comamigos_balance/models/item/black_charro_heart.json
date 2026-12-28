@@ -1,6 +1,28 @@
 {
   "parent": "minecraft:item/generated",
+  "loader": "neoforge:separate_transforms",
   "textures": {
     "layer0": "comamigos_balance:item/black_charro_heart"
+  },
+  "base": {
+    "parent": "minecraft:item/generated",
+    "loader": "neoforge:item_layers",
+    "textures": {
+      "layer0": "comamigos_balance:item/black_charro_heart"
+    }
+  },
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "comamigos_balance:item/heart_in_hand"
+    },
+    "firstperson_lefthand": {
+      "parent": "comamigos_balance:item/heart_in_hand"
+    },
+    "thirdperson_righthand": {
+      "parent": "comamigos_balance:item/heart_in_hand"
+    },
+    "thirdperson_lefthand": {
+      "parent": "comamigos_balance:item/heart_in_hand"
+    }
   }
 }

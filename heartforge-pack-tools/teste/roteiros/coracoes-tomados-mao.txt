@@ -1,0 +1,76 @@
+# Coracoes tomados na mao: em primeira pessoa e para quem olha. Mods: neoorigins-2 puzzleslib ForgeConfigAPIPort punchy geckolib
+view 0
+wait 120
+cmd time set 6000
+cmd gamerule doMobSpawning false
+cmd gamerule sendCommandFeedback false
+wait 60
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with comamigos_balance:kraken_heart
+wait 50
+view 0
+wait 5
+shot mao_kraken
+view 2
+wait 5
+shot fora_kraken
+view 0
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with comamigos_balance:ignis_heart
+wait 50
+view 0
+wait 5
+shot mao_ignis
+view 2
+wait 5
+shot fora_ignis
+view 0
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with comamigos_balance:vampire_baron_heart
+wait 50
+view 0
+wait 5
+shot mao_vampire_baron
+view 2
+wait 5
+shot fora_vampire_baron
+view 0
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with comamigos_balance:gaia_heart
+wait 50
+view 0
+wait 5
+shot mao_gaia
+view 2
+wait 5
+shot fora_gaia
+view 0
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with comamigos_balance:cogwork_heart
+wait 50
+view 0
+wait 5
+shot mao_cogwork
+view 2
+wait 5
+shot fora_cogwork
+view 0
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with comamigos_balance:wither_heart
+wait 50
+view 0
+wait 5
+shot mao_wither
+view 2
+wait 5
+shot fora_wither
+view 0
+cmd tp @s 60.5 -60 60.5 130 40
+wait 20
+shot mao_giro
+cmd item replace entity @s weapon.offhand with comamigos_balance:kraken_heart
+cmd item replace entity @s weapon.mainhand with air
+cmd tp @s 60.5 -60 60.5 0 0
+wait 50
+shot mao_esquerda
+quit

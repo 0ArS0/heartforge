@@ -8,6 +8,8 @@
 # O roteiro e uma lista de passos, um por linha (ver LEIA-ME.md desta pasta): cmd, wait, shot, inv, hold, sneak...
 # Fotos saem em teste/_cliente/game/screenshots, o log em teste/_cliente/game/logs/latest.log.
 #
+# HF_MESMO_MUNDO=1 abre de novo o mundo da rodada anterior: e assim que se prova sair e voltar ao jogo.
+#
 # Precisa de: Java 21 (JAVA_HOME ou "java" no PATH), Python 3, e o jar do mod ja compilado.
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -23,13 +25,15 @@ PY=python; for p in python3 python; do "$p" -c "" >/dev/null 2>&1 && { PY="$p"; 
 [ $# -ge 2 ] || { sed -n 2,12p "$0"; exit 1; }
 SCRIPT="$1"; MIN="$2"; shift 2
 [ -f "$JAR" ] || { echo "jar nao encontrado: $JAR (rode o build antes)"; exit 1; }
+# copiado no meio de um build, o jar vem cortado e o jogo abre so para mostrar "zip END header not found"
+"$PY" -c "import sys,zipfile; sys.exit(not zipfile.is_zipfile(sys.argv[1]))" "$(cygpath -m "$JAR")" || { echo "jar incompleto: $JAR (o build ainda esta escrevendo?)"; exit 1; }
 [ -f "$INST/instance.json" ] || { echo "instancia nao encontrada: $INST (defina HEARTFORGE_INSTANCE)"; exit 1; }
 
 T="$HERE/_cliente"; G="$T/game"
 mkdir -p "$G/mods" "$G/screenshots"
 find "$G/mods" -maxdepth 1 -name '*.jar' -delete
 find "$G/screenshots" -maxdepth 1 -name '*.png' -delete
-[ -d "$G/saves/hf_photo" ] && mv "$G/saves/hf_photo" "$T/mundo_antigo_$(date +%s)"
+[ -z "$HF_MESMO_MUNDO" ] && [ -d "$G/saves/hf_photo" ] && mv "$G/saves/hf_photo" "$T/mundo_antigo_$(date +%s)"
 cp "$JAR" "$G/mods/"
 for pat in "$@"; do for f in "$INST/mods/"*"$pat"*; do [ -f "$f" ] && cp "$f" "$G/mods/"; done; done || true
 # jars que ainda nao estao na instancia (mod em avaliacao): HF_MODS_EXTRA=<pasta>

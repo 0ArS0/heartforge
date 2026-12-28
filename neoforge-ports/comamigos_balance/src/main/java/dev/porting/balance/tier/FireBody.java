@@ -141,6 +141,7 @@ public final class FireBody {
         // fire bodies and the automaton never thirst; neither does the undead blood of a vampire (race or Vampirism)
         return OriginsCompat.hasPower(sp, POWER) || OriginsCompat.hasPower(sp, AutomatonCore.ENERGY)
                 || "neoorigins:vampire".equals(OriginsCompat.race(sp)) || RaceRules.isVampirismVampire(sp)
+                || FallenHeart.is(sp) && !TakenHearts.thirsts(sp)   // no heart, no thirst: some of the hearts he takes bring it back
                 || EntRace.is(sp);   // the Ent's own Hidratação replaces thirst
     }
 

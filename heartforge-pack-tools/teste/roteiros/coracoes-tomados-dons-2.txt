@@ -1,0 +1,528 @@
+# Coracoes tomados: os dons e maldicoes que o primeiro roteiro nao mede, parte 2. Mods: neoorigins-2 puzzleslib ForgeConfigAPIPort
+view 0
+wait 120
+cmd difficulty normal
+cmd time set 1000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule naturalRegeneration false
+cmd gamerule doImmediateRespawn true
+cmd gamerule sendCommandFeedback true
+cmd gamemode survival
+cmd heartforge tier set 8
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+cmd origin set @s neoorigins:class neoorigins:class_miner
+wait 60
+cmd kill @e[type=!player]
+wait 25
+cmd heartforge coracoes @s ritmo 3
+cmd say 1 yeti: 5 s na neve fofa, frio 0
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar yeti
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd setblock 60 -60 60 powder_snow
+wait 100
+cmd data get entity @s TicksFrozen
+cmd setblock 60 -60 60 air
+cmd say 2 fome no deserto, sem: com o yeti o dobro
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd fillbiome 50 -61 50 70 -50 70 desert
+cmd effect give @s saturation 1 20
+wait 25
+cmd effect give @s hunger 6 40
+wait 130
+cmd data get entity @s foodSaturationLevel
+cmd say 2 fome no deserto, yeti: com o yeti o dobro
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar yeti
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd fillbiome 50 -61 50 70 -50 70 desert
+cmd effect give @s saturation 1 20
+wait 25
+cmd effect give @s hunger 6 40
+wait 130
+cmd data get entity @s foodSaturationLevel
+cmd fillbiome 50 -61 50 70 -50 70 plains
+cmd say 3 frostmaw: vizinho perde 2 e fica lento
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar frostmaw
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd summon husk ~1 ~ ~4 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd data get entity @e[tag=b,limit=1] Health
+cmd data get entity @e[tag=b,limit=1] active_effects
+cmd say 4 krampus: 17 de fome depois do amanhecer
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar krampus
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd effect give @s saturation 1 20
+cmd time set 23900
+wait 30
+cmd gamerule doDaylightCycle true
+wait 130
+food
+cmd gamerule doDaylightCycle false
+cmd time set 1000
+cmd say 5 saque de 40, sem: la 40 sem, uns 48 com
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd clear @s
+cmd summon husk 64 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 65 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 66 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 67 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 68 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 69 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 70 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 71 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 64 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 65 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 66 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 67 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 68 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 69 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 70 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 71 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 65 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 66 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 67 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 68 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 69 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 70 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 71 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 65 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 66 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 67 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 68 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 69 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 70 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 71 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 65 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 66 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 67 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 68 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 69 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 70 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 71 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd execute as @e[type=item] run data merge entity @s {PickupDelay:0}
+cmd tp @e[type=item] @s
+wait 40
+cmd clear @s white_wool 0
+cmd clear @s mutton 0
+cmd clear @s
+cmd say 5 saque de 40, krampus: la 40 sem, uns 48 com
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar krampus
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd clear @s
+cmd summon husk 64 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 65 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 66 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 67 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 68 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 69 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 70 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 71 -60 64 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 64 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 65 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 66 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 67 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 68 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 69 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 70 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 71 -60 65 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 65 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 66 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 67 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 68 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 69 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 70 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 71 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 65 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 66 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 67 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 68 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 69 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 70 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 71 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 65 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 66 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 67 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 68 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 69 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 70 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+cmd summon husk 71 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:entities/sheep/white"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd execute as @e[type=item] run data merge entity @s {PickupDelay:0}
+cmd tp @e[type=item] @s
+wait 40
+cmd clear @s white_wool 0
+cmd clear @s mutton 0
+cmd clear @s
+cmd say 6 umvuthi: ao sol cura 1 a cada 6 s, de 20 menos 10
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar umvuthi
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd damage @s 10 minecraft:generic
+wait 14
+cmd data get entity @s Health
+wait 260
+cmd data get entity @s Health
+cmd say 7 cornelia tres dias seca (18) e construto um dia sem redstone (0.085)
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar cornelia
+cmd heartforge coracoes @s dar cogwork
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd clear @s
+cmd tick sprint 70000t
+wait 1400
+cmd attribute @s minecraft:generic.max_health get
+cmd attribute @s minecraft:generic.movement_speed get
+cmd give @s redstone 1
+wait 45
+cmd attribute @s minecraft:generic.movement_speed get
+cmd setblock 60 -60 60 water
+wait 45
+cmd attribute @s minecraft:generic.max_health get
+cmd setblock 60 -60 60 air
+cmd fill 55 -60 55 66 -60 66 air replace water
+cmd clear @s
+cmd say 8 scylla: molhado, o golpe salta 3
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar scylla
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd setblock 60 -60 60 water
+cmd summon husk 60.5 -60 63.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd summon husk 62.5 -60 64.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd data get entity @e[tag=b,limit=1] Health
+cmd setblock 60 -60 60 air
+wait 10
+cmd fill 50 -60 50 70 -60 70 air replace water
+cmd weather thunder
+cmd tick sprint 6000t
+wait 160
+cmd data get entity @s Health
+cmd weather clear
+cmd say 9 lich noturno: 60 s de sol tiram essencia
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar night_lich
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 25
+wait 5
+shot lich_antes
+cmd tick sprint 24100t
+wait 260
+shot lich_depois
+cmd say 10 lich noturno: agachado cai devagar
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar night_lich
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd tp @s 60.5 -30 60.5 0 0
+sneak on
+wait 30
+cmd data get entity @s active_effects
+wait 60
+sneak off
+wait 60
+cmd data get entity @s Health
+cmd say 11 helvar: aparar devolve 40 por cento de 8
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar helvar
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd item replace entity @s weapon.mainhand with shield
+wait 10
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+hold on
+wait 6
+cmd damage @s 8 minecraft:mob_attack by @e[tag=a,limit=1]
+wait 14
+hold off
+cmd data get entity @e[tag=a,limit=1] Health
+cmd data get entity @s Health
+cmd say 12 helvar: fugindo 5 s fica fraco
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar helvar
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon husk ~ ~ ~-3 {Silent:1b,Tags:[a]}
+wait 30
+walk on
+wait 130
+walk off
+cmd data get entity @s active_effects
+cmd say 13 egide: aparar deixa lento, machado nao baixa
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar warborn_aegis
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd item replace entity @s weapon.mainhand with shield
+wait 10
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+hold on
+wait 10
+cmd damage @s 8 minecraft:mob_attack by @e[tag=a,limit=1]
+wait 14
+hold off
+cmd data get entity @s active_effects
+cmd data get entity @s Health
+cmd say 14 maledictus: atravessa o inimigo de z 64.5
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar maledictus
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon husk ~ ~ ~4 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+sneak on
+signature on
+wait 4
+signature off
+sneak off
+wait 10
+cmd data get entity @s Pos
+cmd say 15 maledictus: no decimo golpe de 10 perde 2.5
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar maledictus
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd data get entity @s Health
+cmd data get entity @e[tag=a,limit=1] Health
+cmd say 16 dread lich: morto-vivo a 6 blocos ignora, ate apanhar
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar dread_lich
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd tick sprint 700t
+wait 30
+cmd summon husk ~ ~ ~6 {Silent:1b,Tags:[a],Health:20f}
+wait 100
+cmd data get entity @s Health
+cmd execute at @s run data get entity @e[tag=a,limit=1] Pos
+cmd damage @e[tag=a,limit=1] 2 minecraft:player_attack by @s
+wait 14
+wait 120
+cmd data get entity @s Health
+cmd say 17 dread lich: na neve congela
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar dread_lich
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd fillbiome 50 -61 50 70 -50 70 snowy_plains
+wait 60
+cmd data get entity @s TicksFrozen
+cmd fillbiome 50 -61 50 70 -50 70 plains
+cmd say 18 gaia: na grama, calmo, cura 1 a cada 6 s
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar gaia
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd damage @s 10 minecraft:generic
+wait 14
+cmd data get entity @s Health
+wait 420
+cmd data get entity @s Health
+quit
