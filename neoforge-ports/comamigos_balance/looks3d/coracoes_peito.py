@@ -52,7 +52,7 @@ def swell(m, rgb, t):
     m, rgb = np.take_along_axis(m, k, 2), np.take_along_axis(rgb, k[..., None], 2)
     px, py, pz = -x * SCALE, (y - 15.0) * SCALE + fallen.CY, 2.5 + (z - BACK) * THIN
     for h, side, tip in ribs(t):
-        d = np.hypot(np.maximum(0, tip - 0.1 - px * side), (py - h + 0.06)
+        d = np.hypot(np.maximum(0, tip - 0.1 - px * side), py - h + 0.06)
         m[(d < 0.52) & (pz > 3.0)] = 0
     free = (m == 0) & (sm > 0)
     m[free], rgb[free] = SINEW, srgb[free]
