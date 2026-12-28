@@ -172,7 +172,7 @@ Hoje os efeitos do coração são fortes porque acabam logo (até resistência I
 
 - **48 esculturas em voxel**, no estilo das que já existem, seguindo o desenho de cada ícone. O ícone da bolsa continua o de hoje.
 - **Na mão** aparece a escultura, para você e para quem olha.
-- **No peito** o coração fica dentro da cavidade e bate. Cada um do seu jeito: o de engrenagens gira, o do Wither bate três vezes, o de
+- **No peito** o coração sai do escuro da cavidade: o meio vem à luz, as bordas e o fundo somem na sombra, as costelas passam na frente. E bate. Cada um do seu jeito: o de engrenagens gira, o do Wither bate três vezes, o de
   Ignis queima, o do Construto trava e volta.
 - **Dois, três ou quatro corações:** cada escultura é cortada em fatias iguais no gerador, com a face do corte fechada. As fatias encostam no mesmo plano e
   nunca ocupam o mesmo espaço, então não há como uma atravessar a outra. Uma costura de luz une todas.
@@ -184,13 +184,17 @@ Hoje os efeitos do coração são fortes porque acabam logo (até resistência I
 | | Limite |
 |---|---|
 | Tamanho somado ao pack | 1 MB no total, os 48 juntos (não é 1 MB cada) |
-| Faces por coração no peito | 400 |
+| Faces por coração no peito | o que couber na queda de FPS abaixo (ver nota) |
 | Queda de FPS com a única pessoa da raça na tela, com quatro corações | 1% |
 | Memória | só carrega os corações que alguém por perto está usando |
 | Rede | uma mensagem ao mudar ou ao se aproximar, nada por instante |
 
-Tamanho, pelo que já existe: o Trono do Dracônico tem 34.656 faces e ocupa 131 KB, perto de 4 bytes por face. Um coração de 400 faces daria uns
-1,5 KB; os 48, com as fatias, algo entre 0,1 e 0,3 MB. É conta, não medida; a amostra dos seis primeiros dá o número real.
+Medido nas 48 esculturas (28/12/2026, 64 voxels de lado, `coracoes.py`): forma e cores comprimidas somam 424 KB, dentro do limite. As fatias
+não ocupam espaço: o jogo corta a partir do volume inteiro. Faces, já juntando as planas e com a cor vinda de uma imagem: de 4.697 a 12.579 por
+coração inteiro. No peito, só com a metade da frente: 7.003 com um coração (Barão) e 4.745 com quatro.
+
+**O limite de 400 faces não vale mais** com esse nível de detalhe. Quem decide passa a ser a queda de FPS de 1%, medida no jogo. Se passar, o
+peito usa uma versão simplificada da mesma escultura, e a completa fica para a mão e para quem está perto. Ainda não foi medido.
 
 Colisão: um teste automático passa cada coração, inteiro e cortado, pelas 11 formas e por todas as animações, e falha se um voxel
 atravessar corpo, costela, armadura ou outra metade.
