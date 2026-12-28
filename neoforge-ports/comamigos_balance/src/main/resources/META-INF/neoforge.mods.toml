@@ -78,3 +78,6 @@ config = "comamigos_balance.startup.mixins.json"
 
 [[mixins]]
 config = "comamigos_balance.atmospherics.mixins.json"
+
+[[mixins]]
+config = "comamigos_balance.softimprints.mixins.json"

@@ -49,6 +49,7 @@ public final class PhotoRig {
         Minecraft mc = Minecraft.getInstance();
         try {
             mc.options.pauseOnLostFocus = false;
+            if (state == 0 && mc.player != null) state = 1;      // opened straight into a server (--quickPlayMultiplayer)
             if (state == 0) {
                 if (mc.screen instanceof TitleScreen && mc.getOverlay() == null) {
                     if (++idle < 60) return;

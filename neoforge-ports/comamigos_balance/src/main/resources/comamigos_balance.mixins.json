@@ -12,7 +12,9 @@
     "EntityBroadcastMixin",
     "LanternStandMixin",
     "LavaSwimMixin",
-    "LivingJumpAccessor"
+    "LivingJumpAccessor",
+    "SlowEntryKeepAliveMixin",
+    "SlowEntryReadTimeoutMixin"
   ],
   "injectors": {
     "defaultRequire": 1
