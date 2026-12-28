@@ -1,0 +1,506 @@
+{
+ "comamigos_balance.taken.abaddon.curse": [
+  "Toda cura chega 20% menor.",
+  "Toda cura chega 20% menor."
+ ],
+ "comamigos_balance.taken.abaddon.gift": [
+  "Você fere 12% mais, sempre.",
+  "Você fere 12% mais, sempre."
+ ],
+ "comamigos_balance.taken.alpha_werewolf.curse": [
+  "Na noite de lua cheia a fera toma o corpo: as mãos não abrem baús nem seguram armas.",
+  "Na noite de lua cheia a fera toma o corpo: as mãos não abrem baús nem seguram armas."
+ ],
+ "comamigos_balance.taken.alpha_werewolf.gift": [
+  "A fera da lua acorda em você na mesma hora: você se torna lobisomem.",
+  "A fera da lua acorda em você na mesma hora: você se torna lobisomem."
+ ],
+ "comamigos_balance.taken.amarok.curse": [
+  "Ferido, você uiva sem querer e chama os inimigos a até 24 blocos.",
+  "Ferido, você uiva sem querer e chama os inimigos a até 24 blocos."
+ ],
+ "comamigos_balance.taken.amarok.gift": [
+  "Você corre 10% mais, e outros 10% à noite.",
+  "Você corre 10% mais, e outros 10% à noite."
+ ],
+ "comamigos_balance.taken.ancient_remnant.curse": [
+  "Seu corpo só se refaz sozinho quando você está parado.",
+  "Seu corpo só se refaz sozinho quando você está parado."
+ ],
+ "comamigos_balance.taken.ancient_remnant.gift": [
+  "Areia nenhuma te atrasa, e você ganha 2 de armadura.",
+  "Areia nenhuma te atrasa, e você ganha 2 de armadura."
+ ],
+ "comamigos_balance.taken.ashlord.curse": [
+  "Carne e peixe crus queimam na sua mão: só desce o que passou pelo fogo.",
+  "Carne e peixe crus queimam na sua mão: só desce o que passou pelo fogo."
+ ],
+ "comamigos_balance.taken.ashlord.gift": [
+  "Fogo não te fere, e a lava fere só metade. Ali corre sangue: você pode ser mordido.",
+  "Fogo não te fere, e a lava fere só metade. Ali corre sangue: você pode ser mordido."
+ ],
+ "comamigos_balance.taken.asleep": [
+  "O sangue que você tomou adormece.",
+  "O sangue que você tomou adormece."
+ ],
+ "comamigos_balance.taken.awake": [
+  "O sangue que dormia acorda.",
+  "O sangue que dormia acorda."
+ ],
+ "comamigos_balance.taken.beast": [
+  "A fera não sabe usar isto.",
+  "A fera não sabe usar isto."
+ ],
+ "comamigos_balance.taken.black_charro.curse": [
+  "Todo aldeão cobra 25% mais caro de você.",
+  "Todo aldeão cobra 25% mais caro de você."
+ ],
+ "comamigos_balance.taken.black_charro.gift": [
+  "À noite, sua montaria corre 20% mais.",
+  "À noite, sua montaria corre 20% mais."
+ ],
+ "comamigos_balance.taken.boat": [
+  "O barco não te aguenta.",
+  "O barco não te aguenta."
+ ],
+ "comamigos_balance.taken.bones_name": [
+  "Ossos leais",
+  "Ossos leais"
+ ],
+ "comamigos_balance.taken.bonescaller.curse": [
+  "Lobos sem dono te atacam assim que sentem o cheiro.",
+  "Lobos sem dono te atacam assim que sentem o cheiro."
+ ],
+ "comamigos_balance.taken.bonescaller.gift": [
+  "A cada 60 s, um inimigo que você mata se ergue como esqueleto e luta por você durante 30 s.",
+  "A cada 60 s, um inimigo que você mata se ergue como esqueleto e luta por você durante 30 s."
+ ],
+ "comamigos_balance.taken.cogwork.curse": [
+  "Você precisa de corda: um dia inteiro sem pó de redstone na bolsa e o passo emperra, 15% mais lento.",
+  "Você precisa de corda: um dia inteiro sem pó de redstone na bolsa e o passo emperra, 15% mais lento."
+ ],
+ "comamigos_balance.taken.cogwork.gift": [
+  "Cada inimigo morto conserta um pouco o que está na sua mão.",
+  "Cada inimigo morto conserta um pouco o que está na sua mão."
+ ],
+ "comamigos_balance.taken.cornelia.curse": [
+  "Cada dia inteiro sem tocar água custa 1 coração, até 3. Molhar-se devolve todos.",
+  "Cada dia inteiro sem tocar água custa 1 coração, até 3. Molhar-se devolve todos."
+ ],
+ "comamigos_balance.taken.cornelia.gift": [
+  "Você respira debaixo da água.",
+  "Você respira debaixo da água."
+ ],
+ "comamigos_balance.taken.cyclops.curse": [
+  "Você só enxerga bem no centro: o que vem dos lados e das costas fere 15% mais.",
+  "Você só enxerga bem no centro: o que vem dos lados e das costas fere 15% mais."
+ ],
+ "comamigos_balance.taken.cyclops.gift": [
+  "Golpes seguidos no mesmo alvo ferem 15% mais.",
+  "Golpes seguidos no mesmo alvo ferem 15% mais."
+ ],
+ "comamigos_balance.taken.dead_king.curse": [
+  "Poção de cura ou de regeneração te queima por dentro: 2 corações, sem tirar os 2 últimos.",
+  "Poção de cura ou de regeneração te queima por dentro: 2 corações, sem tirar os 2 últimos."
+ ],
+ "comamigos_balance.taken.dead_king.gift": [
+  "O primeiro golpe em cada inimigo fere 20% mais.",
+  "O primeiro golpe em cada inimigo fere 20% mais."
+ ],
+ "comamigos_balance.taken.doppelganger.curse": [
+  "Uma vez por noite, a sua sombra se ergue e te ataca.",
+  "Uma vez por noite, a sua sombra se ergue e te ataca."
+ ],
+ "comamigos_balance.taken.doppelganger.gift": [
+  "A cada 90 s, um golpe erra você e acerta a sombra.",
+  "A cada 90 s, um golpe erra você e acerta a sombra."
+ ],
+ "comamigos_balance.taken.dread_lich.curse": [
+  "Nenhum fogo te aquece: em lugar gelado, o frio pesa nas pernas e embaça a vista.",
+  "Nenhum fogo te aquece: em lugar gelado, o frio pesa nas pernas e embaça a vista."
+ ],
+ "comamigos_balance.taken.dread_lich.gift": [
+  "Mortos-vivos comuns te ignoram até você ferir um deles.",
+  "Mortos-vivos comuns te ignoram até você ferir um deles."
+ ],
+ "comamigos_balance.taken.dread_queen.curse": [
+  "O calor do Nether e do deserto tira 2 corações enquanto durar.",
+  "O calor do Nether e do deserto tira 2 corações enquanto durar."
+ ],
+ "comamigos_balance.taken.dread_queen.gift": [
+  "Quem te fere de perto fica lento por 2 s.",
+  "Quem te fere de perto fica lento por 2 s."
+ ],
+ "comamigos_balance.taken.dream": [
+  "O sono não te descansou.",
+  "O sono não te descansou."
+ ],
+ "comamigos_balance.taken.dwarf_king.curse": [
+  "Cobiça: ao trocar o que tem na mão, seus dedos demoram 1 s para largar, e os golpes saem fracos.",
+  "Cobiça: ao trocar o que tem na mão, seus dedos demoram 1 s para largar, e os golpes saem fracos."
+ ],
+ "comamigos_balance.taken.dwarf_king.gift": [
+  "Debaixo da terra, você minera 15% mais rápido.",
+  "Debaixo da terra, você minera 15% mais rápido."
+ ],
+ "comamigos_balance.taken.early": [
+  "O mundo ainda é jovem demais para este coração bater.",
+  "O mundo ainda é jovem demais para este coração bater."
+ ],
+ "comamigos_balance.taken.ender_dragon.curse": [
+  "Cristais que explodem e flechas de luz ferem 50% mais.",
+  "Cristais que explodem e flechas de luz ferem 50% mais."
+ ],
+ "comamigos_balance.taken.ender_dragon.gift": [
+  "Você ganha 2 corações. Ali corre sangue: você pode ser mordido.",
+  "Você ganha 2 corações. Ali corre sangue: você pode ser mordido."
+ ],
+ "comamigos_balance.taken.ender_guardian.curse": [
+  "Cada salto de pérola custa 2 corações, sem tirar os 2 últimos.",
+  "Cada salto de pérola custa 2 corações, sem tirar os 2 últimos."
+ ],
+ "comamigos_balance.taken.ender_guardian.gift": [
+  "Projéteis ferem 20% menos.",
+  "Projéteis ferem 20% menos."
+ ],
+ "comamigos_balance.taken.fits": [
+  "Há lugar no peito.",
+  "Há lugar no peito."
+ ],
+ "comamigos_balance.taken.frostmaw.curse": [
+  "O sono não te descansa: você acorda fraco por 2 min.",
+  "O sono não te descansa: você acorda fraco por 2 min."
+ ],
+ "comamigos_balance.taken.frostmaw.gift": [
+  "A cada 4 s, um golpe firme solta uma rajada de gelo que fere e atrasa quem está em volta do alvo.",
+  "A cada 4 s, um golpe firme solta uma rajada de gelo que fere e atrasa quem está em volta do alvo."
+ ],
+ "comamigos_balance.taken.gaia.curse": [
+  "Longe do verde, no Nether, no Fim ou debaixo da terra, seu corpo não se refaz sozinho.",
+  "Longe do verde, no Nether, no Fim ou debaixo da terra, seu corpo não se refaz sozinho."
+ ],
+ "comamigos_balance.taken.gaia.gift": [
+  "De pé sobre a grama e sem lutar, meio coração volta a cada 6 s.",
+  "De pé sobre a grama e sem lutar, meio coração volta a cada 6 s."
+ ],
+ "comamigos_balance.taken.gauntlet.curse": [
+  "Mãos pesadas: o arco demora 25% mais para armar.",
+  "Mãos pesadas: o arco demora 25% mais para armar."
+ ],
+ "comamigos_balance.taken.gauntlet.gift": [
+  "Cada quarto golpe é um soco que arremessa.",
+  "Cada quarto golpe é um soco que arremessa."
+ ],
+ "comamigos_balance.taken.harbinger.curse": [
+  "Depois do raio você superaquece: 5 s de passo muito pesado.",
+  "Depois do raio você superaquece: 5 s de passo muito pesado."
+ ],
+ "comamigos_balance.taken.harbinger.gift": [
+  "Agache e chame o Vazio mirando um inimigo a até 20 blocos: um raio de 4 corações o atinge. Repousa 45 s.",
+  "Agache e chame o Vazio mirando um inimigo a até 20 blocos: um raio de 4 corações o atinge. Repousa 45 s."
+ ],
+ "comamigos_balance.taken.held": [
+  "No peito: %s",
+  "No peito: %s"
+ ],
+ "comamigos_balance.taken.helvar.curse": [
+  "Correr por 5 s com um inimigo no encalço te enfraquece.",
+  "Correr por 5 s com um inimigo no encalço te enfraquece."
+ ],
+ "comamigos_balance.taken.helvar.gift": [
+  "Erguer o escudo no instante do golpe devolve 40% dele a quem o deu.",
+  "Erguer o escudo no instante do golpe devolve 40% dele a quem o deu."
+ ],
+ "comamigos_balance.taken.ignis.curse": [
+  "Mergulhar apaga você: meio coração por segundo, até restarem 2.",
+  "Mergulhar apaga você: meio coração por segundo, até restarem 2."
+ ],
+ "comamigos_balance.taken.ignis.gift": [
+  "Seus golpes põem fogo no alvo por 3 s.",
+  "Seus golpes põem fogo no alvo por 3 s."
+ ],
+ "comamigos_balance.taken.kraken.curse": [
+  "Barco nenhum te aguenta: em 5 s ele te larga na água.",
+  "Barco nenhum te aguenta: em 5 s ele te larga na água."
+ ],
+ "comamigos_balance.taken.kraken.gift": [
+  "Agache e chame o Vazio mirando um inimigo a até 8 blocos: um tentáculo o arrasta até você. Repousa 30 s.",
+  "Agache e chame o Vazio mirando um inimigo a até 8 blocos: um tentáculo o arrasta até você. Repousa 30 s."
+ ],
+ "comamigos_balance.taken.krampus.curse": [
+  "Ele cobra o presente: a cada amanhecer, 3 de fome a menos.",
+  "Ele cobra o presente: a cada amanhecer, 3 de fome a menos."
+ ],
+ "comamigos_balance.taken.krampus.gift": [
+  "Um em cada cinco inimigos que você mata larga algo a mais.",
+  "Um em cada cinco inimigos que você mata larga algo a mais."
+ ],
+ "comamigos_balance.taken.last": [
+  "Bate até você cair.",
+  "Bate até você cair."
+ ],
+ "comamigos_balance.taken.leaves": [
+  "O peito está cheio. Sai: %s",
+  "O peito está cheio. Sai: %s"
+ ],
+ "comamigos_balance.taken.leviathan.curse": [
+  "Fora dela, a sede chega duas vezes mais rápido.",
+  "Fora dela, a sede chega duas vezes mais rápido."
+ ],
+ "comamigos_balance.taken.leviathan.gift": [
+  "Na água, você resiste a 15% do dano.",
+  "Na água, você resiste a 15% do dano."
+ ],
+ "comamigos_balance.taken.lord_pumpkinhead.curse": [
+  "Machado te fere 30% mais.",
+  "Machado te fere 30% mais."
+ ],
+ "comamigos_balance.taken.lord_pumpkinhead.gift": [
+  "À noite, criaturas fracas fogem de você.",
+  "À noite, criaturas fracas fogem de você."
+ ],
+ "comamigos_balance.taken.maledictus.curse": [
+  "O espelho cobra: um em cada dez golpes seus volta com um quarto da força.",
+  "O espelho cobra: um em cada dez golpes seus volta com um quarto da força."
+ ],
+ "comamigos_balance.taken.maledictus.gift": [
+  "Agache e chame o Vazio com um inimigo na mira, a até 6 blocos: você o atravessa num passo. Repousa 20 s.",
+  "Agache e chame o Vazio com um inimigo na mira, a até 6 blocos: você o atravessa num passo. Repousa 20 s."
+ ],
+ "comamigos_balance.taken.maze_mother.curse": [
+  "Longe da água, um golpe faz o mundo ondular por alguns segundos.",
+  "Longe da água, um golpe faz o mundo ondular por alguns segundos."
+ ],
+ "comamigos_balance.taken.maze_mother.gift": [
+  "Debaixo da água, você enxerga até o fundo.",
+  "Debaixo da água, você enxerga até o fundo."
+ ],
+ "comamigos_balance.taken.minotaur.curse": [
+  "Em corredor estreito e sem céu você perde o rumo e anda 15% mais devagar.",
+  "Em corredor estreito e sem céu você perde o rumo e anda 15% mais devagar."
+ ],
+ "comamigos_balance.taken.minotaur.gift": [
+  "Correr por 3 s junta uma investida: o primeiro inimigo no caminho leva 2 corações de dano e voa longe.",
+  "Correr por 3 s junta uma investida: o primeiro inimigo no caminho leva 2 corações de dano e voa longe."
+ ],
+ "comamigos_balance.taken.miss": [
+  "O golpe atravessou a sua sombra.",
+  "O golpe atravessou a sua sombra."
+ ],
+ "comamigos_balance.taken.monstrosity.curse": [
+  "Você anda 10% mais devagar, e 20% na chuva.",
+  "Você anda 10% mais devagar, e 20% na chuva."
+ ],
+ "comamigos_balance.taken.monstrosity.gift": [
+  "Nada te empurra.",
+  "Nada te empurra."
+ ],
+ "comamigos_balance.taken.nature": [
+  "Natureza: %s",
+  "Natureza: %s"
+ ],
+ "comamigos_balance.taken.nature.blood": [
+  "Sangue",
+  "Sangue"
+ ],
+ "comamigos_balance.taken.nature.death": [
+  "Morte",
+  "Morte"
+ ],
+ "comamigos_balance.taken.nature.fire": [
+  "Fogo",
+  "Fogo"
+ ],
+ "comamigos_balance.taken.nature.sap": [
+  "Seiva",
+  "Seiva"
+ ],
+ "comamigos_balance.taken.nature.sea": [
+  "Mar",
+  "Mar"
+ ],
+ "comamigos_balance.taken.nature.stone": [
+  "Pedra e metal",
+  "Pedra e metal"
+ ],
+ "comamigos_balance.taken.nature.void": [
+  "Vazio",
+  "Vazio"
+ ],
+ "comamigos_balance.taken.night_lich.curse": [
+  "A luz do dia apaga o que você guardou: 1 de essência por minuto sob o sol.",
+  "A luz do dia apaga o que você guardou: 1 de essência por minuto sob o sol."
+ ],
+ "comamigos_balance.taken.night_lich.gift": [
+  "No ar, segure o passo agachado e você desce devagar.",
+  "No ar, segure o passo agachado e você desce devagar."
+ ],
+ "comamigos_balance.taken.none": [
+  "O peito está vazio.",
+  "O peito está vazio."
+ ],
+ "comamigos_balance.taken.obsidilith.curse": [
+  "Você não nada: na água, afunda.",
+  "Você não nada: na água, afunda."
+ ],
+ "comamigos_balance.taken.obsidilith.gift": [
+  "Parado, nada te empurra e você ganha 4 de armadura.",
+  "Parado, nada te empurra e você ganha 4 de armadura."
+ ],
+ "comamigos_balance.taken.orchid_queen.curse": [
+  "Na neve e no frio, seus golpes perdem 15% da força.",
+  "Na neve e no frio, seus golpes perdem 15% da força."
+ ],
+ "comamigos_balance.taken.orchid_queen.gift": [
+  "Você salta mais alto, e as abelhas por perto te defendem.",
+  "Você salta mais alto, e as abelhas por perto te defendem."
+ ],
+ "comamigos_balance.taken.raw": [
+  "Cru, isto queima na sua mão.",
+  "Cru, isto queima na sua mão."
+ ],
+ "comamigos_balance.taken.rest": [
+  "O coração repousa por mais %s s.",
+  "O coração repousa por mais %s s."
+ ],
+ "comamigos_balance.taken.same": [
+  "Este coração já bate em você.",
+  "Este coração já bate em você."
+ ],
+ "comamigos_balance.taken.sandworm.curse": [
+  "Seu passo é pesado: agachar não esconde mais você.",
+  "Seu passo é pesado: agachar não esconde mais você."
+ ],
+ "comamigos_balance.taken.sandworm.gift": [
+  "Você cava terra e areia duas vezes e meia mais rápido.",
+  "Você cava terra e areia duas vezes e meia mais rápido."
+ ],
+ "comamigos_balance.taken.scorched_sentinel.curse": [
+  "Seus passos deixam cinza, e os inimigos te percebem de 30% mais longe.",
+  "Seus passos deixam cinza, e os inimigos te percebem de 30% mais longe."
+ ],
+ "comamigos_balance.taken.scorched_sentinel.gift": [
+  "Fogo e lava ferem só metade.",
+  "Fogo e lava ferem só metade."
+ ],
+ "comamigos_balance.taken.sculptor.curse": [
+  "Você cai como pedra: a queda fere 50% mais.",
+  "Você cai como pedra: a queda fere 50% mais."
+ ],
+ "comamigos_balance.taken.sculptor.gift": [
+  "Pedra se quebra na sua mão vazia como sob uma picareta.",
+  "Pedra se quebra na sua mão vazia como sob uma picareta."
+ ],
+ "comamigos_balance.taken.scylla.curse": [
+  "Na tempestade, os raios procuram por você. Nunca tiram seus 2 últimos corações.",
+  "Na tempestade, os raios procuram por você. Nunca tiram seus 2 últimos corações."
+ ],
+ "comamigos_balance.taken.scylla.gift": [
+  "Na água ou na chuva, a cada 3 s um golpe solta uma descarga que salta para outro inimigo.",
+  "Na água ou na chuva, a cada 3 s um golpe solta uma descarga que salta para outro inimigo."
+ ],
+ "comamigos_balance.taken.sea_serpent.curse": [
+  "Fogo te fere 25% mais.",
+  "Fogo te fere 25% mais."
+ ],
+ "comamigos_balance.taken.sea_serpent.gift": [
+  "Você nada 30% mais rápido.",
+  "Você nada 30% mais rápido."
+ ],
+ "comamigos_balance.taken.shadow": [
+  "A sua sombra se levantou.",
+  "A sua sombra se levantou."
+ ],
+ "comamigos_balance.taken.shadow_name": [
+  "Sua sombra",
+  "Sua sombra"
+ ],
+ "comamigos_balance.taken.sneak": [
+  "Este coração serve à forja. Agache para tomá-lo mesmo assim.",
+  "Este coração serve à forja. Agache para tomá-lo mesmo assim."
+ ],
+ "comamigos_balance.taken.swapped": [
+  "%s toma o lugar de %s.",
+  "%s toma o lugar de %s."
+ ],
+ "comamigos_balance.taken.title": [
+  "No seu peito:",
+  "No seu peito:"
+ ],
+ "comamigos_balance.taken.took": [
+  "%s bate no seu peito.",
+  "%s bate no seu peito."
+ ],
+ "comamigos_balance.taken.tyros.curse": [
+  "Cada golpe dado nesse estado também gasta a sua fome.",
+  "Cada golpe dado nesse estado também gasta a sua fome."
+ ],
+ "comamigos_balance.taken.tyros.gift": [
+  "Com menos de metade da vida, você fere 15% mais.",
+  "Com menos de metade da vida, você fere 15% mais."
+ ],
+ "comamigos_balance.taken.umvuthi.curse": [
+  "No escuro total, a luz do peito te entrega: os inimigos a até 24 blocos te enxergam.",
+  "No escuro total, a luz do peito te entrega: os inimigos a até 24 blocos te enxergam."
+ ],
+ "comamigos_balance.taken.umvuthi.gift": [
+  "Sob o sol aberto, meio coração volta a cada 6 s.",
+  "Sob o sol aberto, meio coração volta a cada 6 s."
+ ],
+ "comamigos_balance.taken.vampire_baron.curse": [
+  "O sol te queima mesmo de chapéu, até restarem 2 corações. Só sangue mata a sua fome.",
+  "O sol te queima mesmo de chapéu, até restarem 2 corações. Só sangue mata a sua fome."
+ ],
+ "comamigos_balance.taken.vampire_baron.gift": [
+  "O sangue da noite acorda em você na mesma hora: você se torna vampiro.",
+  "O sangue da noite acorda em você na mesma hora: você se torna vampiro."
+ ],
+ "comamigos_balance.taken.void_blossom.curse": [
+  "Você desabrocha: ao cair abaixo de metade da vida, o próprio veneno te toma por 4 s.",
+  "Você desabrocha: ao cair abaixo de metade da vida, o próprio veneno te toma por 4 s."
+ ],
+ "comamigos_balance.taken.void_blossom.gift": [
+  "Espinhos: quem te fere de perto leva 15% de volta.",
+  "Espinhos: quem te fere de perto leva 15% de volta."
+ ],
+ "comamigos_balance.taken.warborn_aegis.curse": [
+  "Depois de aparar um golpe, 2 s de passo pesado.",
+  "Depois de aparar um golpe, 2 s de passo pesado."
+ ],
+ "comamigos_balance.taken.warborn_aegis.gift": [
+  "Machado nenhum derruba o seu escudo.",
+  "Machado nenhum derruba o seu escudo."
+ ],
+ "comamigos_balance.taken.warden.curse": [
+  "Em lugar claro, a vista escurece.",
+  "Em lugar claro, a vista escurece."
+ ],
+ "comamigos_balance.taken.warden.gift": [
+  "No escuro, você sente quem se move a até 16 blocos.",
+  "No escuro, você sente quem se move a até 16 blocos."
+ ],
+ "comamigos_balance.taken.wither.curse": [
+  "Sua carne também apodrece: parado por 30 s, você perde meio coração a cada 10 s, até restarem 5.",
+  "Sua carne também apodrece: parado por 30 s, você perde meio coração a cada 10 s, até restarem 5."
+ ],
+ "comamigos_balance.taken.wither.gift": [
+  "Seus golpes apodrecem o alvo por 3 s.",
+  "Seus golpes apodrecem o alvo por 3 s."
+ ],
+ "comamigos_balance.taken.wroughtnaut.curse": [
+  "O que vem pelas costas fere 20% mais.",
+  "O que vem pelas costas fere 20% mais."
+ ],
+ "comamigos_balance.taken.wroughtnaut.gift": [
+  "O que vem pela frente fere 10% menos.",
+  "O que vem pela frente fere 10% menos."
+ ],
+ "comamigos_balance.taken.yeti.curse": [
+  "No calor do deserto e do Nether, a fome gasta o dobro.",
+  "No calor do deserto e do Nether, a fome gasta o dobro."
+ ],
+ "comamigos_balance.taken.yeti.gift": [
+  "O frio não te congela, e a neve fofa sustenta seus pés.",
+  "O frio não te congela, e a neve fofa sustenta seus pés."
+ ]
+}

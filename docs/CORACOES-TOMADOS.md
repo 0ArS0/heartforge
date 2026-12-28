@@ -54,84 +54,84 @@ Dom e maldição de cada um. A força do dom cresce pouco com a era do chefe; a 
 
 | Coração | Era | Dom | Maldição |
 |---|---:|---|---|
-| Barão Vampiro | 1 | Vira vampiro na hora, no primeiro nível | O sol fere mesmo com chapéu, e só sangue mata a fome |
-| Lobisomem Alfa | 1 | Vira lobisomem na hora, no primeiro nível | Na lua cheia a fera toma o corpo: não abre baú nem usa arma |
-| Skor, o Yeti | 2 | Não congela; anda na neve fofa | No deserto e no Nether, a fome gasta o dobro |
-| Ciclope | 2 | +15% de dano contra o alvo em que está fixo | Só enxerga bem no centro: o que vem pelos lados fere 15% mais |
-| Minotauro | 4 | Correr 3 s carrega uma investida que atropela | Em corredor estreito perde o rumo: a bússola e o mapa não funcionam |
-| Frostmaw | 4 | O golpe forte solta uma rajada de gelo curta | Não consegue dormir: acorda sempre no meio da noite |
-| Krampus | 4 | Inimigo morto por ele larga um pouco mais | Cobra o presente dele: a cada amanhecer acorda com 3 de fome a menos |
-| Amarok | 6 | +10% de velocidade; mais 10% à noite | Uivo involuntário ao ser ferido: atrai o que estiver a 24 blocos |
-| Umvuthi | 5 | Sob sol aberto, cura meio coração a cada 6 s | No escuro total, a luz do peito denuncia: todo inimigo o enxerga de longe |
-| Sirok, o Verme da Areia | 3 | Cava terra e areia muito mais rápido | Passo pesado: agachar não esconde mais o barulho |
+| Barão Vampiro | 1 | O sangue da noite acorda em você na mesma hora: você se torna vampiro. | O sol te queima mesmo de chapéu, até restarem 2 corações. Só sangue mata a sua fome. |
+| Lobisomem Alfa | 1 | A fera da lua acorda em você na mesma hora: você se torna lobisomem. | Na noite de lua cheia a fera toma o corpo: as mãos não abrem baús nem seguram armas. |
+| Skor, o Yeti | 2 | O frio não te congela, e a neve fofa sustenta seus pés. | No calor do deserto e do Nether, a fome gasta o dobro. |
+| Ciclope | 2 | Golpes seguidos no mesmo alvo ferem 15% mais. | Você só enxerga bem no centro: o que vem dos lados e das costas fere 15% mais. |
+| Minotauro | 4 | Correr por 3 s junta uma investida: o primeiro inimigo no caminho leva 2 corações de dano e voa longe. | Em corredor estreito e sem céu você perde o rumo e anda 15% mais devagar. |
+| Frostmaw | 4 | A cada 4 s, um golpe firme solta uma rajada de gelo que fere e atrasa quem está em volta do alvo. | O sono não te descansa: você acorda fraco por 2 min. |
+| Krampus | 4 | Um em cada cinco inimigos que você mata larga algo a mais. | Ele cobra o presente: a cada amanhecer, 3 de fome a menos. |
+| Amarok | 6 | Você corre 10% mais, e outros 10% à noite. | Ferido, você uiva sem querer e chama os inimigos a até 24 blocos. |
+| Umvuthi | 5 | Sob o sol aberto, meio coração volta a cada 6 s. | No escuro total, a luz do peito te entrega: os inimigos a até 24 blocos te enxergam. |
+| Sirok, o Verme da Areia | 3 | Você cava terra e areia duas vezes e meia mais rápido. | Seu passo é pesado: agachar não esconde mais você. |
 
 ### Mar
 
 | Coração | Era | Dom | Maldição |
 |---|---:|---|---|
-| Capitã Cornelia | 2 | Respira debaixo da água (não tem sangue: não vira vampiro) | Em terra seca, a cada dia sem tocar água perde 1 coração até se molhar |
-| Mãe do Labirinto | 2 | Enxerga no fundo do mar | Longe da água, a tela ondula por 2 s ao tomar um golpe |
-| Scylla | 6 | Na chuva e na água, golpes soltam uma descarga curta | Raios procuram por ele em tempestade |
-| Leviatã | 6 | Na água, resiste a 15% do dano | Fora dela, a sede desce em dobro |
-| Nerakyss, o Kraken | 6 | Tentáculo puxa o alvo mirado a até 8 blocos (30 s) | Nenhum barco o aguenta: afunda em 5 s |
-| Serpente Marinha | 6 | Nada 30% mais rápido | Fogo fere 25% mais |
+| Capitã Cornelia | 2 | Você respira debaixo da água. | Cada dia inteiro sem tocar água custa 1 coração, até 3. Molhar-se devolve todos. |
+| Mãe do Labirinto | 2 | Debaixo da água, você enxerga até o fundo. | Longe da água, um golpe faz o mundo ondular por alguns segundos. |
+| Scylla | 6 | Na água ou na chuva, a cada 3 s um golpe solta uma descarga que salta para outro inimigo. | Na tempestade, os raios procuram por você. Nunca tiram seus 2 últimos corações. |
+| Leviatã | 6 | Na água, você resiste a 15% do dano. | Fora dela, a sede chega duas vezes mais rápido. |
+| Nerakyss, o Kraken | 6 | Agache e chame o Vazio mirando um inimigo a até 8 blocos: um tentáculo o arrasta até você. Repousa 30 s. | Barco nenhum te aguenta: em 5 s ele te larga na água. |
+| Serpente Marinha | 6 | Você nada 30% mais rápido. | Fogo te fere 25% mais. |
 
 ### Fogo
 
 | Coração | Era | Dom | Maldição |
 |---|---:|---|---|
-| Ignis | 4 | Golpes incendeiam por 3 s | Água fere: meio coração por segundo mergulhado |
-| Monstruosidade de Netherite | 4 | Imune a empurrão | 10% mais lento, e a chuva o deixa ainda mais |
-| Sentinela Chamuscada | 4 | Fogo e lava ferem metade | Deixa pegadas de cinza que os inimigos seguem |
-| Ashlord | 4 | Fogo não fere; tem sangue, pode ser vampiro | Comida crua queima na mão; só come assado |
-| Eco de Tyros | 5 | Abaixo de meia vida, +15% de dano | Cada golpe dado nesse estado custa um pouco de fome |
-| Abaddon | 6 | +12% de dano sempre | Cura recebida cai mais 20% |
+| Ignis | 4 | Seus golpes põem fogo no alvo por 3 s. | Mergulhar apaga você: meio coração por segundo, até restarem 2. |
+| Monstruosidade de Netherite | 4 | Nada te empurra. | Você anda 10% mais devagar, e 20% na chuva. |
+| Sentinela Chamuscada | 4 | Fogo e lava ferem só metade. | Seus passos deixam cinza, e os inimigos te percebem de 30% mais longe. |
+| Ashlord | 4 | Fogo não te fere, e a lava fere só metade. Ali corre sangue: você pode ser mordido. | Carne e peixe crus queimam na sua mão: só desce o que passou pelo fogo. |
+| Eco de Tyros | 5 | Com menos de metade da vida, você fere 15% mais. | Cada golpe dado nesse estado também gasta a sua fome. |
+| Abaddon | 6 | Você fere 12% mais, sempre. | Toda cura chega 20% menor. |
 
 ### Morte
 
 | Coração | Era | Dom | Maldição |
 |---|---:|---|---|
-| Rei Anão | 1 | Minera 15% mais rápido debaixo da terra | Cobiça: larga ouro da mão devagar demais, e troca de item demora |
-| Invocador Supremo | 1 | A cada 60 s, um esqueleto aliado se ergue de um morto | Cães e lobos o atacam sempre |
-| Charro Negro | 1 | À noite, cavalo mais rápido e sem medo | Toda troca com aldeão custa 25% mais |
-| Rei Morto | 3 | O primeiro golpe em cada inimigo fere 20% mais | Terreno sagrado e poção de cura o ferem |
-| Lich Noturno | 3 | Cai devagar, se quiser | A luz do dia apaga a essência: perde 1 por minuto ao sol |
-| Helvar | 3 | Bloqueio no instante certo devolve parte do golpe | Fugir correndo de inimigo por 5 s o enfraquece |
-| Wither | 4 | Golpes apodrecem o alvo por 3 s | A própria carne apodrece: parado 30 s, perde meio coração por vez até 5 |
-| Maledictus | 5 | Atravessa um inimigo num avanço curto (20 s) | Espelha: um a cada dez golpes dados volta com um quarto da força |
-| Lich do Pavor | 5 | Mortos-vivos comuns o ignoram até ele atacar | Fogueira e tocha na mão não esquentam: sente frio em todo lugar gelado |
-| Rainha do Pavor | 6 | Quem o fere de perto fica lento por 2 s | Calor do Nether e do deserto tira 2 corações enquanto durar |
-| Remanescente Antigo | 3 | Areia e vento não o atrasam; +2 de armadura | Só cura naturalmente parado |
+| Rei Anão | 1 | Debaixo da terra, você minera 15% mais rápido. | Cobiça: ao trocar o que tem na mão, seus dedos demoram 1 s para largar, e os golpes saem fracos. |
+| Invocador Supremo | 1 | A cada 60 s, um inimigo que você mata se ergue como esqueleto e luta por você durante 30 s. | Lobos sem dono te atacam assim que sentem o cheiro. |
+| Charro Negro | 1 | À noite, sua montaria corre 20% mais. | Todo aldeão cobra 25% mais caro de você. |
+| Rei Morto | 3 | O primeiro golpe em cada inimigo fere 20% mais. | Poção de cura ou de regeneração te queima por dentro: 2 corações, sem tirar os 2 últimos. |
+| Lich Noturno | 3 | No ar, segure o passo agachado e você desce devagar. | A luz do dia apaga o que você guardou: 1 de essência por minuto sob o sol. |
+| Helvar | 3 | Erguer o escudo no instante do golpe devolve 40% dele a quem o deu. | Correr por 5 s com um inimigo no encalço te enfraquece. |
+| Wither | 4 | Seus golpes apodrecem o alvo por 3 s. | Sua carne também apodrece: parado por 30 s, você perde meio coração a cada 10 s, até restarem 5. |
+| Maledictus | 5 | Agache e chame o Vazio com um inimigo na mira, a até 6 blocos: você o atravessa num passo. Repousa 20 s. | O espelho cobra: um em cada dez golpes seus volta com um quarto da força. |
+| Lich do Pavor | 5 | Mortos-vivos comuns te ignoram até você ferir um deles. | Nenhum fogo te aquece: em lugar gelado, o frio pesa nas pernas e embaça a vista. |
+| Rainha do Pavor | 6 | Quem te fere de perto fica lento por 2 s. | O calor do Nether e do deserto tira 2 corações enquanto durar. |
+| Remanescente Antigo | 3 | Areia nenhuma te atrasa, e você ganha 2 de armadura. | Seu corpo só se refaz sozinho quando você está parado. |
 
 ### Pedra e metal
 
 | Coração | Era | Dom | Maldição |
 |---|---:|---|---|
-| Égide de Guerra | 2 | O escudo nunca é quebrado por machado | Não consegue correr e bloquear por 2 s depois |
-| Colosso Ferroso | 1 | +3 de armadura pela frente | Pelas costas, os golpes ignoram metade da armadura |
-| Manopla do Nether | 4 | A cada quarto golpe, um soco que arremessa | Mãos pesadas: arco e besta demoram 25% mais |
-| Tongbi, o Escultor | 5 | Pedra se quebra na mão como com picareta | Cai como pedra: dano de queda 50% maior |
-| Construto de Engrenagens | 5 | A cada morte, ferramenta na mão se conserta um pouco | Precisa de corda: sem redstone na bolsa por um dia, fica lento |
-| Arauto | 6 | A cada 45 s, um raio no alvo mirado | Superaquece: depois do raio, 5 s sem poder correr |
+| Égide de Guerra | 2 | Machado nenhum derruba o seu escudo. | Depois de aparar um golpe, 2 s de passo pesado. |
+| Colosso Ferroso | 1 | O que vem pela frente fere 10% menos. | O que vem pelas costas fere 20% mais. |
+| Manopla do Nether | 4 | Cada quarto golpe é um soco que arremessa. | Mãos pesadas: o arco demora 25% mais para armar. |
+| Tongbi, o Escultor | 5 | Pedra se quebra na sua mão vazia como sob uma picareta. | Você cai como pedra: a queda fere 50% mais. |
+| Construto de Engrenagens | 5 | Cada inimigo morto conserta um pouco o que está na sua mão. | Você precisa de corda: um dia inteiro sem pó de redstone na bolsa e o passo emperra, 15% mais lento. |
+| Arauto | 6 | Agache e chame o Vazio mirando um inimigo a até 20 blocos: um raio de 4 corações o atinge. Repousa 45 s. | Depois do raio você superaquece: 5 s de passo muito pesado. |
 
 ### Seiva
 
 | Coração | Era | Dom | Maldição |
 |---|---:|---|---|
-| Lorde Cabeça de Abóbora | 2 | Dá medo: criaturas fracas fogem à noite | Machado fere 30% mais |
-| Guardião de Gaia | 5 | De pé em grama, cura devagar | Longe do verde (Nether, Fim, caverna), não cura sozinho |
-| Flor do Vazio | 5 | Espinhos: devolve 15% do dano de perto | Desabrocha: ao ficar com metade da vida, solta veneno em si por 4 s |
-| Rainha das Orquídeas | 2 | Pulo mais alto; abelhas o defendem | Inverno e neve o deixam fraco |
+| Lorde Cabeça de Abóbora | 2 | À noite, criaturas fracas fogem de você. | Machado te fere 30% mais. |
+| Guardião de Gaia | 5 | De pé sobre a grama e sem lutar, meio coração volta a cada 6 s. | Longe do verde, no Nether, no Fim ou debaixo da terra, seu corpo não se refaz sozinho. |
+| Flor do Vazio | 5 | Espinhos: quem te fere de perto leva 15% de volta. | Você desabrocha: ao cair abaixo de metade da vida, o próprio veneno te toma por 4 s. |
+| Rainha das Orquídeas | 2 | Você salta mais alto, e as abelhas por perto te defendem. | Na neve e no frio, seus golpes perdem 15% da força. |
 
 ### Vazio
 
 | Coração | Era | Dom | Maldição |
 |---|---:|---|---|
-| Dragão do Fim | 7 | +2 corações; tem sangue, pode ser vampiro | Cristais e flechas de luz ferem 50% mais |
-| Guardião do Ender | 7 | Projétil fere 20% menos | Teleporte (pérola, portal pequeno) tira 2 corações |
-| Warden | 7 | Sente quem se move a 16 blocos, no escuro | Meio cego: a visão escurece em lugar claro |
-| Doppelganger Sombrio | 7 | Uma vez a cada 90 s, um golpe erra e acerta a sombra | Uma sombra sua aparece uma vez por noite e o ataca |
-| Obsidilith | 8 | Recuo zero e +4 de armadura parado | Não nada: na água, afunda |
+| Dragão do Fim | 7 | Você ganha 2 corações. Ali corre sangue: você pode ser mordido. | Cristais que explodem e flechas de luz ferem 50% mais. |
+| Guardião do Ender | 7 | Projéteis ferem 20% menos. | Cada salto de pérola custa 2 corações, sem tirar os 2 últimos. |
+| Warden | 7 | No escuro, você sente quem se move a até 16 blocos. | Em lugar claro, a vista escurece. |
+| Doppelganger Sombrio | 7 | A cada 90 s, um golpe erra você e acerta a sombra. | Uma vez por noite, a sua sombra se ergue e te ataca. |
+| Obsidilith | 8 | Parado, nada te empurra e você ganha 4 de armadura. | Você não nada: na água, afunda. |
 
 ## Acordes: dois corações que se entendem
 

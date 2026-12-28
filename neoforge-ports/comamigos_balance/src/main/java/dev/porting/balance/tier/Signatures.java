@@ -156,7 +156,10 @@ public final class Signatures {
                 break;
             }
         }
-        if ("fallen_heart_g".equals(s.sig) && !s.sig.equals(found)) FallenHeart.reset(sp);
+        if ("fallen_heart_g".equals(s.sig) && !s.sig.equals(found)) {
+            FallenHeart.reset(sp);
+            TakenHearts.leave(sp);
+        }
         s.sig = found;
     }
 
