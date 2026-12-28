@@ -8,8 +8,8 @@ cmd gamerule doMobSpawning false
 cmd gamerule sendCommandFeedback false
 cmd tp @s 0.5 -60 0.5 0 60
 wait 40
-cmd setblock 0 -60 2 chest[type=right,facing=north]
-cmd setblock 1 -60 2 chest[type=left,facing=north]
+cmd setblock 0 -60 2 chest[type=left,facing=north]
+cmd setblock 1 -60 2 chest[type=right,facing=north]
 cmd item replace block 0 -60 2 container.0 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"dwarfs_tyranny:skeleton_dwarf_king"}]
 cmd item replace block 0 -60 2 container.1 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"born_in_chaos_v1:supreme_bonescaller_stage_2"}]
 cmd item replace block 0 -60 2 container.2 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"mythsandlegends:black_charro"}]

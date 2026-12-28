@@ -289,3 +289,15 @@ isso. Mudar o espaçamento só vale para terra nova. Dragão selvagem não some 
 
 O jogo recusa o título ao mandar o item pela rede ("Failed to encode") e a pessoa cai; o item também não é salvo. Livro criado por código
 passa por `BossCompassItem.title`. No mundo solo nada acontece, porque ali o item não atravessa a rede.
+
+## Ícone de item que desenha uma criatura derruba o FPS
+
+As estátuas de chefe desenhavam a criatura inteira, com animação, em cada espaço da bolsa e em cada quadro: um baú cheio delas eram 48 chefes
+na tela. `BossStatueClient` esculpe cada chefe uma vez, no máximo 4 ms por quadro, e daí em diante o ícone é uma imagem pronta e o bloco é
+uma malha parada. Item novo que mostra criatura segue o mesmo caminho.
+
+## Item na mão muda de eixo por um quadro ao trocar de mão
+
+O punchy desenha a nossa mão com os contextos de terceira pessoa, então "é a minha mão?" não se responde pelo contexto. Responder pela distância
+até a câmera também falha: durante a troca a mão se afasta e, por um quadro, o item é tratado como o de outra pessoa e deita. `TakenClient.mine()`
+pergunta se há um corpo sendo desenhado (`RenderLivingEvent`). Para ver esse tipo de defeito use o passo `burst`; numa foto só ele não aparece.

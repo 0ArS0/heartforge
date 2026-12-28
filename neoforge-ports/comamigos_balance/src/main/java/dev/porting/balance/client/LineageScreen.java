@@ -743,7 +743,7 @@ final class LineageScreen extends LoreScreen {
     /** One heart: its nature, what it gives and what it takes. */
     private int heart(GuiGraphics g, ItemStack icon, String name, String nature, int tone, String mark, String gift, String curse, int x, int y, int w) {
         List<FormattedCharSequence> gives = font.split(Component.literal(gift), w - 52), takes = font.split(Component.literal(curse), w - 52);
-        int h = 32 + (gives.size() + takes.size()) * 10;
+        int h = 25 + (gives.size() + takes.size()) * 10;
         g.fillGradient(x, y, x + w, y + h, alpha(mix(tone, 0x0C0A0F, 0.76f), 0.9f), alpha(0x0C0A0F, 0.7f));
         g.fill(x, y, x + 2, y + h, 0xFF000000 | tone);
         float beat = Math.max(0f, Mth.sin(Util.getMillis() / 260f)), size = 1.7f + 0.12f * beat * beat;

@@ -12,7 +12,7 @@ final class StatueShape {
     private StatueShape() {}
 
     static final int EACH = 8;                                 // numbers of one corner: x y z, u v, normal; four corners make a face
-    static final int PICTURE = 160;                            // px across; it covers two slots by two, for what sticks out of its own
+    static final int PICTURE = 160;                            // px across; it covers two slots by two, to see what sticks out of its own
     private static final int FINE = 2, WIDE = PICTURE * FINE;  // painted this much bigger and brought down, for soft edges
 
     /** A skin as numbers (ABGR, as the game keeps them). */
@@ -98,8 +98,36 @@ final class StatueShape {
         return new Matrix4f().rotateYXZ(1.0821041f, 3.2375858f, 0f).rotateYXZ(-0.3926991f, 2.3561945f, 0f).transformDirection(new Vector3f(x, y, z).normalize());
     }
 
-    /** What is seen of the pieces from the front (+z), between -1 and 1. Safe away from the drawing thread. */
+    /** What is seen of the pieces from the front (+z), between -1 and 1, all of it inside the slot. Safe away from the drawing thread. */
     static int[] paint(List<Piece> pieces) {
+        int[] out = look(pieces);
+        for (int i = 0; i < 2; i++) {                           // twice: the first look may have been cut at the edge of the picture
+            Matrix4f into = inside(out);
+            if (into == null) break;
+            pieces = pieces.stream().map(q -> new Piece(q.faces, new Matrix4f(into).mul(q.at), q.skin, q.tile)).toList();
+            out = look(pieces);
+        }
+        return out;
+    }
+
+    /** What brings a picture that leaves its slot (the middle half) back into it, smaller only if it must be; null if it is inside. */
+    private static Matrix4f inside(int[] px) {
+        int x0 = PICTURE, y0 = PICTURE, x1 = 0, y1 = 0, slot = PICTURE / 4, half = PICTURE / 2;
+        for (int i = 0; i < px.length; i++) if (px[i] >>> 24 > 40) {
+            x0 = Math.min(x0, i % PICTURE);
+            x1 = Math.max(x1, i % PICTURE + 1);
+            y0 = Math.min(y0, i / PICTURE);
+            y1 = Math.max(y1, i / PICTURE + 1);
+        }
+        if (x0 >= x1 || x0 >= slot - 2 && y0 >= slot - 2 && x1 <= PICTURE - slot + 2 && y1 <= PICTURE - slot + 2) return null;
+        float left = (float) x0 / half - 1, right = (float) x1 / half - 1, top = 1 - (float) y0 / half, foot = 1 - (float) y1 / half;
+        float s = Math.min(1f, 1f / Math.max(right - left, top - foot));
+        return new Matrix4f().translation(back(left * s, right * s), back(foot * s, top * s), 0).scale(s);
+    }
+
+    private static float back(float from, float to) { return from < -0.5f ? -0.5f - from : to > 0.5f ? 0.5f - to : 0f; }
+
+    private static int[] look(List<Piece> pieces) {
         int[] big = new int[WIDE * WIDE];
         float[] near = new float[WIDE * WIDE];
         Arrays.fill(near, Float.NEGATIVE_INFINITY);
