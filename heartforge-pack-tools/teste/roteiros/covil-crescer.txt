@@ -1,0 +1,94 @@
+# O covil cresce por peças forjadas: recusa peça fria, temperar no sopro, falta de espaço, Toca, quebrar e recolocar, retratos.
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd time set 3000
+cmd gamemode survival
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+cmd heartforge tier set 7
+cmd tp @s 0.5 -60 -1.5 0 40
+wait 100
+cmd fill -3 -60 -3 3 -58 3 minecraft:air
+cmd item replace entity @s weapon.mainhand with comamigos_balance:ember_heart
+wait 30
+shotgui cr-0-antes
+use
+wait 20
+shotgui cr-0-posto
+wait 40
+cmd data get block 0 -60 0
+cmd item replace entity @s weapon.mainhand with comamigos_balance:lair_claws
+wait 5
+tip
+cmd fill 7 -60 -5 8 -58 -5 minecraft:gold_block
+cmd fill 7 -60 -4 8 -60 -4 minecraft:diamond_block
+cmd fill 7 -60 -3 8 -60 -3 minecraft:iron_block
+use
+wait 10
+shotgui cr-1-fria
+signature on
+wait 170
+signature off
+wait 5
+signature on
+wait 3
+signature off
+wait 30
+shotgui cr-2-forjando
+wait 60
+shotgui cr-3-forjada
+cmd data get entity @s SelectedItem
+cmd setblock 1 -58 1 minecraft:oak_planks
+use
+wait 5
+cmd fill -3 -60 -3 3 -59 3 minecraft:air replace minecraft:fire
+shotgui cr-4-espaco
+wait 30
+cmd setblock 1 -58 1 minecraft:air
+use
+wait 60
+shotgui cr-5-toca
+cmd data get block 0 -60 0
+cmd data get entity @s Pos
+cmd data get entity @s SelectedItem
+cmd tp @s 0.5 -60 -5.5 0 10
+wait 20
+shotgui cr-6-toca
+cmd item replace entity @s weapon.mainhand with comamigos_balance:lair_skull
+cmd tp @s 0.5 -60 -3.2 0 10
+wait 10
+use
+wait 10
+shotgui cr-7-cedo
+cmd item replace entity @s weapon.mainhand with minecraft:netherite_pickaxe
+wait 20
+holdkey key.attack
+wait 70
+holdkey off
+wait 20
+cmd data get entity @s Inventory
+cmd execute as @e[type=item] run data get entity @s Item
+cmd execute if block 1 -60 0 minecraft:air run say LIMPO
+cmd clear @s
+cmd kill @e[type=item]
+cmd give @s comamigos_balance:ember_heart[block_entity_data={id:"comamigos_balance:ember_heart",built:3}]
+cmd tp @s 0.5 -60 -1.5 0 40
+wait 10
+use
+wait 50
+use
+wait 80
+cmd data get block 0 -60 0
+cmd data get entity @s Pos
+cmd gamemode spectator
+hud off
+cmd tp @s 5.5 -56 -8 30 14
+wait 20
+shot cr-8-salao
+cmd tp @s -4 -57 -7 -30 10
+wait 20
+shot cr-9-salao
+quit

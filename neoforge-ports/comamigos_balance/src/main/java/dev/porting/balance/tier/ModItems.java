@@ -97,6 +97,7 @@ public final class ModItems {
                 out.accept(RESPEC.get());
                 out.accept(RESET.get());
                 out.accept(Lair.ITEM.get());
+                for (DeferredItem<LairPiece> i : Lair.PIECES) out.accept(i.get());
                 dev.porting.balance.statue.BossStatue.fillTab(out);
                 AncientSaplings.fillTab(out);
             })

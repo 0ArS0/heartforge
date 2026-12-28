@@ -62,6 +62,31 @@ A até 32 blocos, o cliente identifica a linhagem pela equipe visual já existen
 - Grupo real, permissões de não operador, pacote completo, chefes, animais de companhia, oito alvos simultâneos, fogo amigo, velas e proteções de terrenos de terceiros.
 - Duração exata do medo, persistência da recarga após morte, sincronização entre clientes e desempenho em bases grandes. Não ouvi o áudio durante o roteiro.
 
+## O covil
+
+Um Coração de Brasa por dragão, em qualquer lugar. Sozinho, ele é o Ninho. Cada forma maior é uma escultura que ocupa o chão em volta e
+precisa de três coisas: tesouro ao redor, a era certa do mundo e uma peça temperada no fogo do próprio dragão.
+
+| Forma | Ocupa | Era | Tesouro | Peça | Receita | Sopros cheios |
+|---|---|---|---|---|---|---|
+| I, Ninho | 1 bloco | II | nenhum | Coração de Brasa | 4 obsidianas, 2 blocos de magma, 2 de ouro, 1 de diamante | nenhum |
+| II, Toca | 3 x 3, altura 3 | III | 100 pontos, 3 tipos | Garras de Basalto | 2 blocos de osso, 2 de ouro, 1 de diamante, 3 obsidianas | 1 |
+| III, Salão | 5 x 5, altura 5 | IV | 400 pontos, 5 tipos | Costelas do Ancião | 4 blocos de osso, 2 de ouro, 1 de diamante, 1 vara de blaze, 1 barra de netherita | 4 |
+| IV, Fortaleza | 7 x 7, altura 8 | VI | 1.200 pontos, 7 tipos | Crânio Acorrentado | 1 crânio de esqueleto wither, 2 barras de netherita, 2 blocos de diamante, 2 obsidianas choronas, 2 correntes | 7 |
+| V, Trono | 11 x 11, altura 12 | VII | 3.000 pontos, 9 tipos | Coroa do Trono | 1 estrela do Nether, 1 cabeça de dragão, 1 bloco de netherita, 2 blocos de diamante, 2 de ouro, 2 de esmeralda | 12 |
+
+- **Temperar:** a peça sai fria da bancada. Na mão principal, dentro do covil, cada sopro cheio aquece 7 pulsos; ela perde 1 a cada 10 s.
+  Pede 7, 21, 42 ou 70. Medido no jogo com as Costelas: 7, 13, 19 e pronta no quarto sopro, um sopro a cada 14 s. Os 7 da Fortaleza e os
+  12 do Trono (perto de 3 minutos sem parar, com comida à mão) são calculados a partir daí.
+- **Espaço:** se algo estiver no caminho, nada é destruído nem gasto: o chão necessário aparece marcado e o que atrapalha, em chamas.
+  O tesouro conta até 8 blocos do coração e 4 de altura; no Trono sobram 3 blocos de cada lado para ele.
+- **Quebrar:** qualquer parte derruba tudo e devolve o coração, que lembra a forma já paga. Recolocado e tocado, ele se ergue de novo.
+- **Tesouro a menos:** a escultura fica, mas o covil vale só o que o tesouro sustenta.
+- **Outro dono, outra raça:** a escultura cai e o coração esfria; volta quando o dono volta a ser dragão.
+- **Por dentro:** esculturas em `looks3d/covil.py`; `python looks3d/covil.py --export` grava `assets/comamigos_balance/lair/*.bin`, lidos por
+  `tier/LairForm` (colisão e luz) e `client/LairClient` (desenho). Cada bloco mostra só a sua parte e entra na malha do terreno, sem custo por
+  quadro. Mudar o tamanho de uma forma já publicada deixa peças soltas em mundos onde ela existe.
+
 ## Ainda pendente
 
-Mergulho, covil, projétil de combustão, sopro concentrado, correntes térmicas, escamas temperadas, os poderes do quarto estágio em diante e os ritos continuam fora desta entrega. Já entraram na 1.0.128: 24 sons próprios de rugido (três por era do mundo) e as asas em repouso. O rugido não sai enquanto o personagem está montado, porque a mesma tecla faz a montaria descer. A prévia de transformação é separada e não concede poderes. A publicação depende de revisão da mudança de equilíbrio e autorização do grupo.
+Projétil de combustão, sopro concentrado, correntes térmicas, escamas temperadas e tudo do quinto estágio em diante (Senhor das Brasas), com as suas memórias e Ritos, ainda não existem. Já entraram na 1.0.128: 24 sons próprios de rugido (três por era do mundo) e as asas em repouso. O rugido não sai enquanto o personagem está montado, porque a mesma tecla faz a montaria descer. A prévia de transformação é separada e não concede poderes. A publicação depende de revisão da mudança de equilíbrio e autorização do grupo.

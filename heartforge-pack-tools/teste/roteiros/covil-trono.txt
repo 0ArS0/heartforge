@@ -1,62 +1,60 @@
-# Coração de Brasa: retratos de perto, Trono (nível V) e o que ele faz, e o que cai ao quebrar.
+# Trono (forma e nível V): o que ele faz com as criaturas fracas, e o que cai ao quebrar.
 # mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
 view 0
 wait 60
 cmd gamerule doMobSpawning false
 cmd gamerule doDaylightCycle false
 cmd time set noon
-cmd fill -8 -61 28 8 -61 40 minecraft:polished_blackstone
-cmd fill -8 -60 38 8 -55 38 minecraft:blackstone
-cmd setblock -4 -60 35 comamigos_balance:ember_heart[nivel=0]
-cmd setblock -2 -60 35 comamigos_balance:ember_heart[nivel=1]
-cmd setblock -1 -60 34 comamigos_balance:ember_heart[nivel=2]
-cmd setblock 1 -60 34 comamigos_balance:ember_heart[nivel=3]
-cmd setblock 2 -60 35 comamigos_balance:ember_heart[nivel=4]
-cmd setblock 4 -60 35 comamigos_balance:ember_heart[nivel=5]
-hud off
-cmd gamemode spectator
-cmd tp @s -2.2 -60.1 32.4 0 26
-wait 30
-shot ct-1
-cmd tp @s 3.2 -60.1 32.4 0 26
-wait 15
-shot ct-2
-cmd tp @s 4.5 -60.2 33.3 0 34
-wait 15
-shot ct-3
-hud on
 cmd gamemode survival
 cmd origin set @s neoorigins:origin neoorigins:draconic
 cmd origin evolve @s 3
 cmd heartforge tier set 7
-cmd fill 3 -60 5 6 -58 5 minecraft:netherite_block
-cmd fill 3 -60 6 6 -56 6 minecraft:diamond_block
-cmd fill 3 -60 7 6 -57 7 minecraft:iron_block
-cmd fill 3 -60 4 6 -59 4 minecraft:emerald_block
-cmd fill 3 -60 3 6 -57 3 minecraft:gold_block
-cmd setblock -3 -60 5 minecraft:waxed_oxidized_copper
-cmd setblock -4 -60 5 minecraft:lapis_block
-cmd setblock -5 -60 5 minecraft:redstone_block
-cmd setblock -6 -60 5 minecraft:amethyst_block
-cmd setblock -7 -60 5 minecraft:quartz_block
-cmd tp @s 0.5 -60 0.5 0 60
-cmd item replace entity @s weapon.mainhand with comamigos_balance:ember_heart
+cmd fill 8 -60 -4 8 -58 4 minecraft:netherite_block
+cmd fill 7 -60 -8 7 -57 8 minecraft:diamond_block
+cmd fill -8 -60 -8 -8 -60 8 minecraft:iron_block
+cmd fill -8 -59 -8 -8 -59 8 minecraft:emerald_block
+cmd fill -8 -58 -8 -8 -58 8 minecraft:gold_block
+cmd fill -8 -57 -8 -8 -57 0 minecraft:lapis_block
+cmd fill -8 -57 1 -8 -57 4 minecraft:amethyst_block
+cmd fill -8 -57 5 -8 -57 7 minecraft:quartz_block
+cmd setblock -8 -57 8 minecraft:redstone_block
+cmd setblock -7 -60 0 minecraft:waxed_oxidized_copper
+cmd tp @s 0.5 -60 -1.5 0 40
+wait 80
+cmd fill -3 -60 -3 3 -58 3 minecraft:air
+cmd item replace entity @s weapon.mainhand with comamigos_balance:ember_heart[block_entity_data={id:"comamigos_balance:ember_heart",built:5}]
 wait 30
 use
-wait 60
-cmd data get block 0 -60 1
+wait 50
+use
+wait 110
+cmd data get block 0 -60 0
+cmd tp @s 0.5 -60 -7.5 0 5
 shotgui ct-4-trono
 cmd time set midnight
-cmd summon minecraft:zombie 8 -60 0 {Tags:["z"]}
-cmd summon minecraft:pillager 0 -60 -9 {Tags:["pi"]}
-wait 120
+cmd difficulty normal
+cmd tp @s 0.5 -60 -9.5 180 0
+cmd summon minecraft:zombie 0.5 -60 -15.5 {Tags:["z"],PersistenceRequired:1b}
+wait 20
+cmd data get entity @e[tag=z,limit=1] Pos
+wait 100
 cmd data get entity @e[tag=z,limit=1] Pos
 cmd data get entity @s Health
+shotgui ct-5-zumbi
+cmd heartforge tier set 6
+cmd tp @s 0.5 -60 -50.5 180 0
+cmd summon minecraft:zombie 0.5 -60 -56.5 {Tags:["y"],PersistenceRequired:1b}
+wait 120
+cmd data get entity @e[tag=y,limit=1] Pos
+cmd data get entity @s Health
+cmd tp @s 0.5 -60 -9.5 180 0
 cmd kill @e[type=!player,type=!item]
 cmd time set noon
-cmd item replace entity @s weapon.mainhand with minecraft:diamond_pickaxe
+cmd item replace entity @s weapon.mainhand with minecraft:netherite_pickaxe
+cmd tp @s 0.5 -60 -6.8 0 30
+wait 10
 holdkey key.attack
-wait 28
+wait 60
 holdkey off
 cmd execute as @e[type=item] run data get entity @s Item
 cmd data get entity @s Inventory

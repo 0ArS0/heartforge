@@ -121,6 +121,7 @@ public class ComamigosBalance {
             dev.porting.balance.client.WeightTooltip.register(NeoForge.EVENT_BUS);
             dev.porting.balance.client.CompassClient.register(modBus);
             dev.porting.balance.client.BossStatueClient.register(modBus);
+            dev.porting.balance.client.LairClient.register(modBus);
             if (System.getProperty("heartforge.photo") != null)      // ferramenta de teste: dorme no jogo normal
                 dev.porting.balance.client.PhotoRig.register(NeoForge.EVENT_BUS, System.getProperty("heartforge.photo"));
             dev.porting.balance.client.SatchelClient.register(modBus, NeoForge.EVENT_BUS);

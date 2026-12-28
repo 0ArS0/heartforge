@@ -519,7 +519,7 @@ public final class DragonBreath {
         sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 6, 3, false, false, false));
 
         int step = s.breathTotal - s.breath;
-        if (step % 10 == 5) cookHeldMeat(sp, l);
+        if (step % 10 == 5 && !LairPiece.breathe(sp)) cookHeldMeat(sp, l);
         if (step % 4 == 0) igniteBlocks(sp, l, m, look);
         if (step % HIT_EVERY != 0) return;
         int tier = TierData.get(sp.server).tier();

@@ -1,6 +1,6 @@
-"""The Coração de Brasa (tier/Lair): a heart of fire under a cracked black shell, in a bowl of obsidian, held by four golden claws. One model for each
-level of the lair (0 = cold): the heart swells, the claws rise and the cracks open. Voxel boxes over a small painted sheet.
-Writes textures/block/ember_heart*.png (+ the glow's .mcmeta), models/block, models/item, blockstates, the recipe and the pickaxe tag.
+"""The Coração de Brasa (tier/Lair): a heart of fire under a cracked black shell, in a bowl of obsidian, held by four golden claws. This is the
+Ninho and the cold heart (0); the greater forms, from Toca to Trono, and the four pieces that raise them are sculptures of looks3d/covil.py.
+Writes textures/block/ember_heart*.png (+ the glow's .mcmeta), models, blockstates, recipes and tags of all of it.
 
 usage: python gen_lair.py
 """
@@ -182,13 +182,34 @@ if __name__ == '__main__':
     noise(16, COLD, 9).save(os.path.join(tex, 'ember_heart_cold.png'))
     ember().save(os.path.join(tex, 'ember_heart.png'))
     save(os.path.join(tex, 'ember_heart.png.mcmeta'), {'animation': {'frametime': 2, 'interpolate': True}})
-    for n in range(6):
+    for n in range(2):
         with open(os.path.join(A, 'models', 'block', f'ember_heart_{n}.json'), 'w', encoding='utf8', newline='\n') as f:
             json.dump(model(n), f, separators=(',', ':'))
-    save(os.path.join(A, 'blockstates', 'ember_heart.json'), {'variants': {f'nivel={n}': {'model': f'{NS}ember_heart_{n}'} for n in range(6)}})
+    turn = {'south': 0, 'west': 90, 'north': 180, 'east': 270}
+    var = {f'nivel={n},facing={f}': {'model': f'{NS}ember_heart_{n}', 'y': y} for n in range(2) for f, y in turn.items()}
+    for n in range(2, 6):
+        save(os.path.join(A, 'models', 'block', f'ember_lair_{n}.json'), {'loader': 'comamigos_balance:lair', 'form': str(n), 'render_type': 'minecraft:solid'})
+        save(os.path.join(A, 'blockstates', f'ember_lair_{n}.json'), {'variants': {'': {'model': f'{NS}ember_lair_{n}'}}})
+        var.update({f'nivel={n},facing={f}': {'model': f'{NS}ember_lair_{n}'} for f in turn})
+    save(os.path.join(A, 'blockstates', 'ember_heart.json'), {'variants': var})
     save(os.path.join(A, 'models', 'item', 'ember_heart.json'), {'parent': NS + 'ember_heart_1'})
-    save(os.path.join(RES, 'data', 'comamigos_balance', 'recipe', 'ember_heart.json'),
-         {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['OMO', 'MGM', 'OMO'],
-          'key': {'O': {'item': 'minecraft:obsidian'}, 'M': {'item': 'minecraft:magma_block'}, 'G': {'item': 'minecraft:gold_block'}},
-          'result': {'id': 'comamigos_balance:ember_heart', 'count': 1}})
-    print('faces per level:', [sum(len(b['faces']) for b in model(n)['elements']) for n in range(6)])
+    # what it costs: obsidian, gold and bone are easy; the rest marks the era the form belongs to
+    O, C, M, G, D = ('minecraft:' + q for q in ('obsidian', 'crying_obsidian', 'magma_block', 'gold_block', 'diamond_block'))
+    B, F, N, S, H = ('minecraft:' + q for q in ('bone_block', 'blaze_rod', 'netherite_ingot', 'wither_skeleton_skull', 'chain'))
+    for name, pattern, key in (
+            ('ember_heart', ('OMO', 'GDG', 'OMO'), {'O': O, 'M': M, 'G': G, 'D': D}),
+            ('lair_claws', ('B B', 'GDG', 'OOO'), {'B': B, 'G': G, 'D': D, 'O': O}),
+            ('lair_ribs', ('BNB', 'BFB', 'GDG'), {'B': B, 'N': N, 'F': F, 'G': G, 'D': D}),
+            ('lair_skull', ('HNH', 'CSC', 'DND'), {'H': H, 'N': N, 'C': C, 'S': S, 'D': D}),
+            ('lair_crown', ('ETE', 'GKG', 'DND'), {'E': 'minecraft:emerald_block', 'T': 'minecraft:nether_star', 'G': G, 'K': 'minecraft:dragon_head', 'D': D, 'N': 'minecraft:netherite_block'})):
+        save(os.path.join(RES, 'data', 'comamigos_balance', 'recipe', name + '.json'), {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': list(pattern),
+             'key': {k: {'item': v} for k, v in key.items()}, 'result': {'id': 'comamigos_balance:' + name, 'count': 1}})
+        if name != 'ember_heart':
+            save(os.path.join(A, 'models', 'item', name + '.json'), {'parent': 'minecraft:block/block', 'loader': 'comamigos_balance:lair', 'form': name, 'render_type': 'minecraft:solid'})
+    mine = ['comamigos_balance:ember_heart'] + [f'comamigos_balance:ember_lair_{n}' for n in range(2, 6)]
+    tags = os.path.join(RES, 'data', 'minecraft', 'tags', 'block')
+    path = os.path.join(tags, 'mineable', 'pickaxe.json')
+    old = json.load(open(path, encoding='utf8'))['values']
+    save(path, {'replace': False, 'values': old + [m for m in mine if m not in old]})
+    save(os.path.join(RES, 'data', 'create', 'tags', 'block', 'non_movable.json'), {'replace': False, 'values': mine})
+    print('faces:', [sum(len(b['faces']) for b in model(n)['elements']) for n in range(2)])
