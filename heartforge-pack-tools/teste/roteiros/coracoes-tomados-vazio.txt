@@ -1,0 +1,686 @@
+# Coracoes tomados: os dons e maldicoes que o primeiro roteiro nao mede, parte 5. Mods: neoorigins-2 puzzleslib ForgeConfigAPIPort
+view 0
+wait 120
+cmd difficulty normal
+cmd time set 1000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule naturalRegeneration false
+cmd gamerule doImmediateRespawn true
+cmd gamerule sendCommandFeedback true
+cmd gamemode survival
+cmd heartforge tier set 8
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+cmd origin set @s neoorigins:class neoorigins:class_miner
+wait 60
+cmd kill @e[type=!player]
+wait 25
+cmd heartforge coracoes @s ritmo 3
+cmd gamerule doImmediateRespawn true
+cmd effect give @s resistance 600 4 true
+cmd setblock 63 -60 60 stone
+cmd say vazio 
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd time set 6000
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 25
+cmd effect give @s saturation 1 5
+cmd effect give @s resistance 600 4 true
+hud off
+cmd tp @s 60.5 -60 60.5 0 40
+view 1
+cmd summon husk ~2 ~ ~2.4 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd summon husk ~-2.4 ~ ~1.6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+signature on
+wait 45
+shot vz_00_nenhum
+signature off
+wait 2
+signature on
+wait 2
+signature off
+view 0
+cmd kill @e[type=!player]
+cmd tick sprint 1400t
+wait 30
+cmd say vazio cyclops
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar cyclops
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd time set 18000
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 25
+cmd effect give @s saturation 1 5
+cmd effect give @s resistance 600 4 true
+hud off
+cmd tp @s 60.5 -60 60.5 0 40
+view 1
+cmd summon husk ~2 ~ ~2.4 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd summon husk ~-2.4 ~ ~1.6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+signature on
+wait 45
+shot vz_01_cyclops
+signature off
+wait 2
+signature on
+wait 2
+signature off
+view 0
+cmd kill @e[type=!player]
+cmd tick sprint 1400t
+wait 30
+cmd say vazio scylla
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar scylla
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd time set 6000
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 25
+cmd effect give @s saturation 1 5
+cmd effect give @s resistance 600 4 true
+hud off
+cmd tp @s 60.5 -60 60.5 0 40
+view 1
+cmd summon husk ~2 ~ ~2.4 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd summon husk ~-2.4 ~ ~1.6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+signature on
+wait 45
+shot vz_02_scylla
+signature off
+wait 2
+signature on
+wait 2
+signature off
+view 0
+cmd kill @e[type=!player]
+cmd tick sprint 1400t
+wait 30
+cmd say vazio ashlord
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar ashlord
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd time set 18000
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 25
+cmd effect give @s saturation 1 5
+cmd effect give @s resistance 600 4 true
+hud off
+cmd tp @s 60.5 -60 60.5 0 40
+view 1
+cmd summon husk ~2 ~ ~2.4 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd summon husk ~-2.4 ~ ~1.6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+signature on
+wait 45
+shot vz_03_ashlord
+signature off
+wait 2
+signature on
+wait 2
+signature off
+view 0
+cmd kill @e[type=!player]
+cmd tick sprint 1400t
+wait 30
+cmd say vazio wither
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar wither
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd time set 6000
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 25
+cmd effect give @s saturation 1 5
+cmd effect give @s resistance 600 4 true
+hud off
+cmd tp @s 60.5 -60 60.5 0 40
+view 1
+cmd summon husk ~2 ~ ~2.4 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd summon husk ~-2.4 ~ ~1.6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+signature on
+wait 45
+shot vz_04_wither
+signature off
+wait 2
+signature on
+wait 2
+signature off
+view 0
+cmd kill @e[type=!player]
+cmd tick sprint 1400t
+wait 30
+cmd say vazio harbinger
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar harbinger
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd time set 18000
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 25
+cmd effect give @s saturation 1 5
+cmd effect give @s resistance 600 4 true
+hud off
+cmd tp @s 60.5 -60 60.5 0 40
+view 1
+cmd summon husk ~2 ~ ~2.4 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd summon husk ~-2.4 ~ ~1.6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+signature on
+wait 45
+shot vz_05_harbinger
+signature off
+wait 2
+signature on
+wait 2
+signature off
+view 0
+cmd kill @e[type=!player]
+cmd tick sprint 1400t
+wait 30
+cmd say vazio gaia
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar gaia
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd time set 6000
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 25
+cmd effect give @s saturation 1 5
+cmd effect give @s resistance 600 4 true
+hud off
+cmd tp @s 60.5 -60 60.5 0 40
+view 1
+cmd summon husk ~2 ~ ~2.4 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd summon husk ~-2.4 ~ ~1.6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+signature on
+wait 45
+shot vz_06_gaia
+signature off
+wait 2
+signature on
+wait 2
+signature off
+view 0
+cmd kill @e[type=!player]
+cmd tick sprint 1400t
+wait 30
+cmd say vazio warden
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar warden
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd time set 18000
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 25
+cmd effect give @s saturation 1 5
+cmd effect give @s resistance 600 4 true
+hud off
+cmd tp @s 60.5 -60 60.5 0 40
+view 1
+cmd summon husk ~2 ~ ~2.4 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd summon husk ~-2.4 ~ ~1.6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+signature on
+wait 45
+shot vz_07_warden
+signature off
+wait 2
+signature on
+wait 2
+signature off
+view 0
+cmd kill @e[type=!player]
+cmd tick sprint 1400t
+wait 30
+cmd say vazio cyclops-wither
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar cyclops
+cmd heartforge coracoes @s dar wither
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd time set 6000
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 25
+cmd effect give @s saturation 1 5
+cmd effect give @s resistance 600 4 true
+hud off
+cmd tp @s 60.5 -60 60.5 0 40
+view 1
+cmd summon husk ~2 ~ ~2.4 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd summon husk ~-2.4 ~ ~1.6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+signature on
+wait 45
+shot vz_08_cyclops-wither
+signature off
+wait 2
+signature on
+wait 2
+signature off
+view 0
+cmd kill @e[type=!player]
+cmd tick sprint 1400t
+wait 30
+cmd say vazio scylla-ignis
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar scylla
+cmd heartforge coracoes @s dar ignis
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd time set 18000
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 25
+cmd effect give @s saturation 1 5
+cmd effect give @s resistance 600 4 true
+hud off
+cmd tp @s 60.5 -60 60.5 0 40
+view 1
+cmd summon husk ~2 ~ ~2.4 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd summon husk ~-2.4 ~ ~1.6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+signature on
+wait 45
+shot vz_09_scylla-ignis
+signature off
+wait 2
+signature on
+wait 2
+signature off
+view 0
+cmd kill @e[type=!player]
+cmd tick sprint 1400t
+wait 30
+cmd say vazio gaia-obsidilith
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar gaia
+cmd heartforge coracoes @s dar obsidilith
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd time set 6000
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 25
+cmd effect give @s saturation 1 5
+cmd effect give @s resistance 600 4 true
+hud off
+cmd tp @s 60.5 -60 60.5 0 40
+view 1
+cmd summon husk ~2 ~ ~2.4 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd summon husk ~-2.4 ~ ~1.6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+signature on
+wait 45
+shot vz_10_gaia-obsidilith
+signature off
+wait 2
+signature on
+wait 2
+signature off
+view 0
+cmd kill @e[type=!player]
+cmd tick sprint 1400t
+wait 30
+quit

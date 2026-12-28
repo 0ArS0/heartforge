@@ -5,8 +5,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 A = os.path.join(HERE, 'src/main/resources/assets/comamigos_balance/models/item')
 HANDS = ('firstperson_righthand', 'firstperson_lefthand', 'thirdperson_righthand', 'thirdperson_lefthand')
 IN_HAND = {'parent': 'minecraft:builtin/entity', 'gui_light': 'front', 'display': {
-    **{h: {'rotation': [0, 200 if 'right' in h else 160, 0], 'translation': [0, 3.2, 0], 'scale': [0.6] * 3} for h in HANDS[:2]},
-    **{h: {'rotation': [55, 180, 0], 'translation': [0, 2.4, 1.0], 'scale': [0.5] * 3} for h in HANDS[2:]}}}
+    **{h: {'rotation': [0, 14 if 'right' in h else -14, 0], 'translation': [0, 4.2, 0], 'scale': [0.5] * 3} for h in HANDS[:2]},
+    **{h: {'rotation': [70, 180, 0], 'translation': [0, 1.6, 0.6], 'scale': [0.42] * 3} for h in HANDS[2:]}}}
 
 
 def write(name, obj):

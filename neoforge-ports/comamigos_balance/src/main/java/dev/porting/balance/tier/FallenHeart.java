@@ -266,7 +266,9 @@ final class FallenHeart {
         var line = Component.literal(text + " · ");
         var names = Component.empty();
         for (String h : hearts) names.append(names.getSiblings().isEmpty() ? "" : ", ").append(TakenHearts.name(h));
-        TakenHearts.say(p, line.append(TakenHearts.text("held", names)));
+        line.append(TakenHearts.text("held", names));
+        for (String c : TakenHearts.chords(hearts)) line.append(" · ").append(TakenHearts.text("chord." + c));
+        TakenHearts.say(p, line);
     }
 
     private static void close(ServerPlayer p, Fight f, long t) {
@@ -321,7 +323,7 @@ final class FallenHeart {
             f.touched.add(a);
             if (held.size() < VoidBeat.MOST) held.add(a.getId());
             if (last) record(p, 0, a);
-            if (!Signatures.isBoss(a)) a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 0), p);
+            if (!Signatures.isBoss(a)) a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, TakenHearts.chord(p, "gravity") ? 50 : 30, 0), p);
             if (f.pulses % 2 != 0) continue;
             int shield = a.invulnerableTime;
             pulsing = true;

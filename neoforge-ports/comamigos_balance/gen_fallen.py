@@ -46,17 +46,22 @@ POWERS = {
     'fallen_ultimo_batimento': simple('Último Batimento',
         'Nexus: quando um golpe te deixa vivo com 2 corações ou menos, 36 de essência viram 2 corações de proteção por '
         '8 s. Recarga de 180 s.'),
+    'fallen_coracoes': simple('Corações Tomados',
+        'O coração de um grande chefe, quando você o come, fica: ele bate no buraco do seu peito, dá um dom e cobra uma maldição '
+        'até a sua morte, que leva todos. O Oco guarda um; do Fragmentado em diante, dois. Com o peito cheio, o mais antigo se desfaz. '
+        'Só bate coração de uma era que o mundo já alcançou. Sem coração você não sente sede; alguns a trazem de volta, e os que '
+        'têm sangue deixam a noite ou a lua te morder.'),
     'fallen_ritmos': simple('Os Três Ritmos',
         'Seu corpo não amadurece com a matança: ele se refaz em três provas. Oco (7 corações) vira Fragmentado (8) da '
         'segunda era em diante, ao sustentar o Vazio até a última batida com um inimigo dentro, por três espécies. '
         'Fragmentado vira Devorador (9) da quinta era em diante, ao ser ferido por quem está preso no Vazio, aguentar e '
         'fechá-lo antes do fim, por três espécies. Devorador vira Nexus (11) da oitava era em diante, ao ser ferido por um '
         'grande chefe com o Vazio aberto, fechá-lo antes do fim e revidar em 5 s, contra dois chefes diferentes. Fechar '
-        'antes do fim pede duas batidas e 3 de essência guardada. Agache + G mostra o que falta.'),
+        'antes do fim pede duas batidas e 3 de essência guardada. Agache + G mostra o que falta, ou solta o poder do coração tomado que tiver um.'),
 }
 
 BASE = ['sig_fallen_heart_g', 'fallen_essencia', 'fallen_reconstituicao', 'fallen_falsa_cura', 'fallen_ultimo_batimento',
-        'fallen_ritmos']
+        'fallen_coracoes', 'fallen_ritmos']
 ORIGIN = {
     "name": {"text": "Coração Caído"},
     "description": {"text": "Arrancaram o seu coração e você continuou de pé. Frágil no começo, se refaz com o que toma dos "

@@ -1,5 +1,6 @@
 package dev.porting.balance.tier;
 
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -62,4 +63,19 @@ public final class TakenKinds {
             new Kind("warden", Nature.VOID, false, false),
             new Kind("doppelganger", Nature.VOID, false, false),
             new Kind("obsidilith", Nature.VOID, false, false)).collect(Collectors.toUnmodifiableMap(Kind::id, k -> k));
+
+    /** What two natures make together. */
+    public record Chord(String id, Nature a, Nature b) {}
+
+    public static final List<Chord> CHORDS = List.of(
+            new Chord("funeral", Nature.BLOOD, Nature.DEATH),
+            new Chord("fever", Nature.BLOOD, Nature.FIRE),
+            new Chord("tide", Nature.BLOOD, Nature.SEA),
+            new Chord("graft", Nature.BLOOD, Nature.SAP),
+            new Chord("steam", Nature.SEA, Nature.FIRE),
+            new Chord("anchor", Nature.SEA, Nature.STONE),
+            new Chord("forge", Nature.FIRE, Nature.STONE),
+            new Chord("hush", Nature.DEATH, Nature.VOID),
+            new Chord("mulch", Nature.SAP, Nature.DEATH),
+            new Chord("gravity", Nature.STONE, Nature.VOID));
 }

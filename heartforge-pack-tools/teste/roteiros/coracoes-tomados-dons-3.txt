@@ -1,0 +1,619 @@
+# Coracoes tomados: os dons e maldicoes que o primeiro roteiro nao mede, parte 3. Mods: neoorigins-2 puzzleslib ForgeConfigAPIPort
+view 0
+wait 120
+cmd difficulty normal
+cmd time set 1000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule naturalRegeneration false
+cmd gamerule doImmediateRespawn true
+cmd gamerule sendCommandFeedback true
+cmd gamemode survival
+cmd heartforge tier set 8
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+cmd origin set @s neoorigins:class neoorigins:class_miner
+wait 60
+cmd kill @e[type=!player]
+wait 25
+cmd heartforge coracoes @s ritmo 3
+cmd fill 80 -61 80 96 -54 96 stone hollow
+cmd time set 18000
+cmd say 1 gaia debaixo da terra, sem: cura da comida so sem ela
+cmd heartforge coracoes @s tirar
+cmd tp @s 88.5 -60 84.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd effect give @s saturation 1 20
+cmd gamerule naturalRegeneration true
+cmd damage @s 12 minecraft:generic
+wait 14
+cmd data get entity @s Health
+wait 160
+cmd data get entity @s Health
+cmd gamerule naturalRegeneration false
+cmd say 1 gaia debaixo da terra, gaia: cura da comida so sem ela
+cmd heartforge coracoes @s tirar
+cmd tp @s 88.5 -60 84.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar gaia
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd effect give @s saturation 1 20
+cmd gamerule naturalRegeneration true
+cmd damage @s 12 minecraft:generic
+wait 14
+cmd data get entity @s Health
+wait 160
+cmd data get entity @s Health
+cmd gamerule naturalRegeneration false
+cmd say 2 guardiao: no escuro ve quem se move
+cmd heartforge coracoes @s tirar
+cmd tp @s 88.5 -60 84.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar warden
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon zombified_piglin 88.5 -60 92.5 {Silent:1b,Tags:[a]}
+wait 10
+cmd execute as @e[tag=a] run damage @s 1 minecraft:player_attack by @p
+wait 25
+cmd data get entity @e[tag=a,limit=1] active_effects
+shot guardiao_escuro
+cmd time set 1000
+cmd tp @s 60.5 -60 60.5 0 0
+wait 45
+cmd data get entity @s active_effects
+shot guardiao_luz
+cmd time set 18000
+cmd say 3 umvuthi: na escuridao total e notado (piglin em paz vem)
+cmd heartforge coracoes @s tirar
+cmd tp @s 88.5 -60 84.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar umvuthi
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd fill 80 -61 80 96 -54 96 stone hollow
+cmd summon zombified_piglin 88.5 -60 94.5 {Silent:1b,Tags:[a]}
+wait 160
+cmd data get entity @e[tag=a,limit=1] Pos
+cmd data get entity @s Health
+cmd say 4 doppelganger: a sombra da noite, fere e nao mata
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar doppelganger
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd tick sprint 9000t
+wait 200
+cmd data get entity @s Health
+cmd data get entity @s NeoForgeData.hf_fallen_heart.taken
+cmd say 5 aboboras: o fraco foge
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar lord_pumpkinhead
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon husk ~ ~ ~5 {Silent:1b,Tags:[a]}
+wait 100
+cmd data get entity @e[tag=a,limit=1] Pos
+cmd data get entity @s Health
+cmd say 6 aboboras: machado 30 por cento (de 10: 13)
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar lord_pumpkinhead
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd item replace entity @e[tag=a,limit=1] weapon.mainhand with iron_axe
+cmd damage @s 10 minecraft:mob_attack by @e[tag=a,limit=1]
+wait 14
+cmd data get entity @s Health
+cmd say 7 manopla: no quarto golpe empurra
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar gauntlet
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon husk ~ ~ ~3 {Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd attribute @e[tag=a,limit=1] minecraft:generic.movement_speed base set 0
+cmd damage @e[tag=a,limit=1] 2 minecraft:player_attack by @s
+wait 12
+cmd data get entity @e[tag=a,limit=1] Pos[2]
+cmd damage @e[tag=a,limit=1] 2 minecraft:player_attack by @s
+wait 12
+cmd data get entity @e[tag=a,limit=1] Pos[2]
+cmd damage @e[tag=a,limit=1] 2 minecraft:player_attack by @s
+wait 12
+cmd data get entity @e[tag=a,limit=1] Pos[2]
+cmd damage @e[tag=a,limit=1] 2 minecraft:player_attack by @s
+wait 12
+cmd data get entity @e[tag=a,limit=1] Pos[2]
+cmd say 8 escultor, sem: queda de 13 blocos (10 vira 15)
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd tp @s 60.5 -47 60.5 0 0
+wait 50
+cmd data get entity @s Health
+cmd say 9 escultor, sem: pedra com a mao em 25 instantes
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd clear @s
+cmd setblock 60 -59 62 stone
+cmd tp @s 60.5 -60 60.5 0 10
+wait 10
+holdkey key.attack
+wait 25
+holdkey off
+cmd execute if block 60 -59 62 air
+wait 30
+cmd execute if entity @e[type=item]
+cmd setblock 60 -59 62 air
+cmd say 8 escultor, sculptor: queda de 13 blocos (10 vira 15)
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar sculptor
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd tp @s 60.5 -47 60.5 0 0
+wait 50
+cmd data get entity @s Health
+cmd say 9 escultor, sculptor: pedra com a mao em 25 instantes
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar sculptor
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd clear @s
+cmd setblock 60 -59 62 stone
+cmd tp @s 60.5 -60 60.5 0 10
+wait 10
+holdkey key.attack
+wait 25
+holdkey off
+cmd execute if block 60 -59 62 air
+wait 30
+cmd execute if entity @e[type=item]
+cmd setblock 60 -59 62 air
+cmd say 10 verme, sem: terra com a mao em 10 instantes
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd setblock 60 -59 62 dirt
+cmd tp @s 60.5 -60 60.5 0 10
+wait 10
+holdkey key.attack
+wait 9
+holdkey off
+cmd execute if block 60 -59 62 air
+cmd setblock 60 -59 62 air
+cmd say 10 verme, sandworm: terra com a mao em 10 instantes
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar sandworm
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd setblock 60 -59 62 dirt
+cmd tp @s 60.5 -60 60.5 0 10
+wait 10
+holdkey key.attack
+wait 9
+holdkey off
+cmd execute if block 60 -59 62 air
+cmd setblock 60 -59 62 air
+cmd say 11 charro: montaria corre a noite, e vende caro (4 vira 5)
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar black_charro
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon horse ~ ~ ~2 {Tame:1b,Tags:[a],NoAI:1b}
+wait 5
+cmd ride @s mount @e[tag=a,limit=1]
+wait 45
+cmd data get entity @e[tag=a,limit=1] active_effects
+cmd ride @s dismount
+wait 10
+cmd kill @e[tag=a]
+cmd tp @s 60.5 -60 60.5 0 0
+cmd summon villager 60.5 -60 62.5 {NoAI:1b,Tags:[v],VillagerData:{profession:"minecraft:farmer",level:2,type:"minecraft:plains"},Offers:{Recipes:[{buy:{id:"minecraft:emerald",count:4},sell:{id:"minecraft:bread",count:1},maxUses:9}]}}
+wait 15
+use
+wait 10
+shotgui charro_troca
+cmd data get entity @e[tag=v,limit=1] Offers.Recipes[0].specialPrice
+close
+wait 10
+cmd data get entity @e[tag=v,limit=1] Offers.Recipes[0].specialPrice
+cmd say 12 alfa na lua cheia: bau e espada recusados, a mao nao
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar alpha_werewolf
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd setblock 60 -60 62 chest
+cmd tp @s 60.5 -60 60.5 0 40
+wait 10
+use
+wait 5
+shotgui alfa_bau
+close
+cmd setblock 60 -60 62 air
+cmd tp @s 60.5 -60 60.5 0 0
+cmd summon husk ~ ~ ~2 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd item replace entity @s weapon.mainhand with iron_sword
+wait 25
+key key.attack
+wait 10
+cmd data get entity @e[tag=a,limit=1] Health
+cmd item replace entity @s weapon.mainhand with air
+wait 25
+key key.attack
+wait 10
+cmd data get entity @e[tag=a,limit=1] Health
+cmd time set 1000
+cmd say 13 tyros: abaixo da metade 15 por cento (88.5)
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar tyros
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd damage @s 14 minecraft:generic
+wait 14
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd data get entity @e[tag=a,limit=1] Health
+cmd say 14 orquideas: no frio menos 15 por cento (91.5)
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar orchid_queen
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd fillbiome 50 -61 50 70 -50 70 snowy_plains
+wait 10
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd damage @e[tag=a,limit=1] 10 minecraft:player_attack by @s
+wait 14
+cmd data get entity @e[tag=a,limit=1] Health
+cmd fillbiome 50 -61 50 70 -50 70 plains
+cmd say 15 leviata na agua: de 10, 8.5
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar leviathan
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd setblock 60 -60 60 water
+wait 10
+cmd summon husk 60.5 -60 63.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd damage @s 10 minecraft:mob_attack by @e[tag=a,limit=1]
+wait 14
+cmd data get entity @s Health
+cmd setblock 60 -60 60 air
+wait 5
+cmd fill 50 -60 50 70 -60 70 air replace water
+wait 20
+cmd say 16 serpente: fogo de 8 vira 10
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar sea_serpent
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd damage @s 8 minecraft:in_fire
+wait 14
+cmd data get entity @s Health
+cmd say 17 guardiao do ender: flecha de 10 vira 8, perola tira 4
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar ender_guardian
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd damage @s 10 minecraft:arrow
+wait 14
+cmd data get entity @s Health
+cmd effect give @s instant_health 1 5
+cmd item replace entity @s weapon.mainhand with ender_pearl
+cmd tp @s 60.5 -60 60.5 0 30
+wait 15
+hold on
+wait 2
+hold off
+wait 30
+cmd data get entity @s Health
+cmd say 18 rei anao: trocar de mao cansa um instante
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar dwarf_king
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd item replace entity @s weapon.mainhand with iron_sword
+wait 25
+cmd item replace entity @s weapon.mainhand with iron_pickaxe
+wait 4
+cmd data get entity @s active_effects
+cmd say 19 ashlord: carne crua recusada
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar ashlord
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd effect give @s hunger 5 60
+wait 105
+cmd item replace entity @s weapon.mainhand with beef 3
+food
+hold on
+wait 45
+hold off
+food
+cmd data get entity @s SelectedItem.count
+cmd say 20 ignis debaixo da agua: para em 4
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar ignis
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd fill 58 -60 58 62 -57 62 water
+cmd tick sprint 500t
+wait 60
+cmd data get entity @s Health
+cmd fill 50 -60 50 70 -56 70 air
+wait 20
+cmd say 21 mae do labirinto: apanhar fora da agua entonteia
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar maze_mother
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd damage @s 3 minecraft:mob_attack by @e[tag=a,limit=1]
+wait 14
+cmd data get entity @s active_effects
+cmd say 22 flor do vazio: ao cruzar a metade envenena
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar void_blossom
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd damage @s 13 minecraft:generic
+wait 14
+cmd data get entity @s active_effects
+cmd say 23 minotauro: a corrida termina em 4
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar minotaur
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd tp @s 60.5 -60 40.5 0 0
+cmd summon husk 60.5 -60 63.5 {Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+walk on
+wait 95
+walk off
+cmd data get entity @e[tag=a,limit=1] Health
+cmd say 24 amarok: o uivo chama
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar amarok
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon zombified_piglin ~ ~ ~14 {Silent:1b,Tags:[a]}
+cmd summon husk ~ ~ ~-2 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd damage @s 2 minecraft:mob_attack by @e[tag=b,limit=1]
+wait 14
+wait 90
+cmd data get entity @e[tag=a,limit=1] Pos
+cmd data get entity @s Health
+cmd say 25 frostmaw: dorme a noite e acorda fraco
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar frostmaw
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd time set 14000
+cmd gamerule doDaylightCycle true
+cmd setblock 60 -60 62 red_bed[part=foot,facing=south]
+cmd setblock 60 -60 63 red_bed[part=head,facing=south]
+cmd tp @s 60.5 -60 60.5 0 40
+wait 25
+use
+wait 160
+cmd data get entity @s active_effects
+cmd time query daytime
+cmd gamerule doDaylightCycle false
+cmd time set 1000
+cmd say 26 kraken: o barco o larga na agua
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar kraken
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd fill 58 -60 58 62 -60 62 water
+cmd summon boat 60.5 -59 60.5 {Tags:[a]}
+cmd ride @s mount @e[tag=a,limit=1]
+cmd tick sprint 1400t
+wait 100
+cmd data get entity @s RootVehicle
+cmd fill 58 -60 58 62 -60 62 air
+cmd say 27 outra dimensao: os coracoes seguem
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar gaia
+cmd heartforge coracoes @s dar wither
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd execute in minecraft:the_nether run tp @s 0 100 0
+wait 100
+cmd heartforge coracoes @s ver
+view 2
+wait 10
+shot nether
+view 0
+cmd execute in minecraft:overworld run tp @s 60.5 -60 60.5 0 0
+wait 60
+quit

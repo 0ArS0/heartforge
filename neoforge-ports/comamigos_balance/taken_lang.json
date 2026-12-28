@@ -75,6 +75,90 @@
   "A cada 60 s, um inimigo que você mata se ergue como esqueleto e luta por você durante 30 s.",
   "A cada 60 s, um inimigo que você mata se ergue como esqueleto e luta por você durante 30 s."
  ],
+ "comamigos_balance.taken.chord": [
+  "Acorde: %s",
+  "Acorde: %s"
+ ],
+ "comamigos_balance.taken.chord.anchor": [
+  "Âncora",
+  "Âncora"
+ ],
+ "comamigos_balance.taken.chord.anchor.does": [
+  "Parado, nada te empurra.",
+  "Parado, nada te empurra."
+ ],
+ "comamigos_balance.taken.chord.fever": [
+  "Febre",
+  "Febre"
+ ],
+ "comamigos_balance.taken.chord.fever.does": [
+  "Ferido, seus golpes ficam 8% mais rápidos por 4 s.",
+  "Ferido, seus golpes ficam 8% mais rápidos por 4 s."
+ ],
+ "comamigos_balance.taken.chord.forge": [
+  "Forja",
+  "Forja"
+ ],
+ "comamigos_balance.taken.chord.forge.does": [
+  "Sua armadura se gasta 25% menos.",
+  "Sua armadura se gasta 25% menos."
+ ],
+ "comamigos_balance.taken.chord.funeral": [
+  "Sangue Fúnebre",
+  "Sangue Fúnebre"
+ ],
+ "comamigos_balance.taken.chord.funeral.does": [
+  "Ferir um morto-vivo, ou quem está apodrecendo, devolve um pouco de vida: até meio coração a cada 3 s.",
+  "Ferir um morto-vivo, ou quem está apodrecendo, devolve um pouco de vida: até meio coração a cada 3 s."
+ ],
+ "comamigos_balance.taken.chord.graft": [
+  "Enxerto",
+  "Enxerto"
+ ],
+ "comamigos_balance.taken.chord.graft.does": [
+  "Comer fruta, baga ou legume devolve meio coração, uma vez a cada 10 s.",
+  "Comer fruta, baga ou legume devolve meio coração, uma vez a cada 10 s."
+ ],
+ "comamigos_balance.taken.chord.gravity": [
+  "Gravidade",
+  "Gravidade"
+ ],
+ "comamigos_balance.taken.chord.gravity.does": [
+  "Quem o Vazio aberto prende fica preso 1 s a mais.",
+  "Quem o Vazio aberto prende fica preso 1 s a mais."
+ ],
+ "comamigos_balance.taken.chord.hush": [
+  "Silêncio",
+  "Silêncio"
+ ],
+ "comamigos_balance.taken.chord.hush.does": [
+  "Agachado, as criaturas só te notam 25% mais de perto.",
+  "Agachado, as criaturas só te notam 25% mais de perto."
+ ],
+ "comamigos_balance.taken.chord.mulch": [
+  "Adubo",
+  "Adubo"
+ ],
+ "comamigos_balance.taken.chord.mulch.does": [
+  "O inimigo que você mata faz crescer até três pés da plantação em volta. Repousa 5 s.",
+  "O inimigo que você mata faz crescer até três pés da plantação em volta. Repousa 5 s."
+ ],
+ "comamigos_balance.taken.chord.steam": [
+  "Vapor",
+  "Vapor"
+ ],
+ "comamigos_balance.taken.chord.steam.does": [
+  "Entrar na água solta uma nuvem: por 4 s, os inimigos a até 5 blocos te perdem de vista. Repousa 30 s.",
+  "Entrar na água solta uma nuvem: por 4 s, os inimigos a até 5 blocos te perdem de vista. Repousa 30 s."
+ ],
+ "comamigos_balance.taken.chord.tide": [
+  "Maré Alta",
+  "Maré Alta"
+ ],
+ "comamigos_balance.taken.chord.tide.does": [
+  "Em noite de lua cheia, a fome gasta metade.",
+  "Em noite de lua cheia, a fome gasta metade."
+ ],
  "comamigos_balance.taken.cogwork.curse": [
   "Você precisa de corda: um dia inteiro sem pó de redstone na bolsa e o passo emperra, 15% mais lento.",
   "Você precisa de corda: um dia inteiro sem pó de redstone na bolsa e o passo emperra, 15% mais lento."
@@ -259,6 +343,10 @@
   "À noite, criaturas fracas fogem de você.",
   "À noite, criaturas fracas fogem de você."
  ],
+ "comamigos_balance.taken.makes": [
+  "Com %s, forma um acorde. %s: %s",
+  "Com %s, forma um acorde. %s: %s"
+ ],
  "comamigos_balance.taken.maledictus.curse": [
   "O espelho cobra: um em cada dez golpes seus volta com um quarto da força.",
   "O espelho cobra: um em cada dez golpes seus volta com um quarto da força."
@@ -420,8 +508,8 @@
   "Este coração serve à forja. Agache para tomá-lo mesmo assim."
  ],
  "comamigos_balance.taken.swapped": [
-  "%s toma o lugar de %s.",
-  "%s toma o lugar de %s."
+  "%s bate no seu peito. Desfez-se: %s.",
+  "%s bate no seu peito. Desfez-se: %s."
  ],
  "comamigos_balance.taken.title": [
   "No seu peito:",

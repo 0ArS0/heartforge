@@ -62,6 +62,7 @@ public class ComamigosBalance {
             if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.WingDash.registerCommand(e.getDispatcher());
             if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.DragonVoice.commands(e.getDispatcher());
             if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.LineageMemories.commands(e.getDispatcher());
+            if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.TakenHearts.commands(e.getDispatcher());
         });
         TierEvents.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.Curses.registerEvents(NeoForge.EVENT_BUS);

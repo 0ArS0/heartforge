@@ -61,6 +61,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -70,6 +71,7 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
+import net.neoforged.neoforge.event.entity.living.ArmorHurtEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -112,7 +114,9 @@ public final class TakenGifts {
         final Set<UUID> struck = new HashSet<>();
         Vec3 last = Vec3.ZERO;
         float strength = 1;
-        long struckAt, undeadUntil;
+        long struckAt, undeadUntil, fever, steam;
+        final Set<UUID> blind = new HashSet<>();
+        boolean wet;
         int target = -1, still, run, chased, blows, mirror, boat, sun;
     }
 
@@ -273,6 +277,8 @@ public final class TakenGifts {
             }
             default -> { }
         }
+        if (still && TakenHearts.chord(p, "anchor")) hold = 1;
+        attr(p, Attributes.ATTACK_SPEED, p.level().getGameTime() < s.fever ? 0.08 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         var add = AttributeModifier.Operation.ADD_VALUE;
         attr(p, Attributes.MAX_HEALTH, Math.max(-6, life), add);
         attr(p, Attributes.MOVEMENT_SPEED, speed, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
@@ -285,7 +291,7 @@ public final class TakenGifts {
 
     static void clear(ServerPlayer p) {
         for (Holder<Attribute> a : List.of(Attributes.MAX_HEALTH, Attributes.MOVEMENT_SPEED, Attributes.ARMOR, Attributes.KNOCKBACK_RESISTANCE,
-                Attributes.JUMP_STRENGTH, Attributes.MOVEMENT_EFFICIENCY, NeoForgeMod.SWIM_SPEED)) attr(p, a, 0, AttributeModifier.Operation.ADD_VALUE);
+                Attributes.JUMP_STRENGTH, Attributes.MOVEMENT_EFFICIENCY, Attributes.ATTACK_SPEED, NeoForgeMod.SWIM_SPEED)) attr(p, a, 0, AttributeModifier.Operation.ADD_VALUE);
         STATES.remove(p.getUUID());
     }
 
@@ -318,6 +324,9 @@ public final class TakenGifts {
         s.run = p.isSprinting() ? s.run + 10 : 0;
         body(p, s);
         for (String h : TakenHearts.held(p)) every(p, s, h, t, p.tickCount % 20 == 3);
+        boolean in = p.isInWater();
+        if (in && !s.wet && TakenHearts.chord(p, "steam") && ready(p, "steam", 600)) steam(p, s, t);
+        s.wet = in;
     }
 
     /** Twice a second for each heart; second = once a second. */
@@ -393,7 +402,7 @@ public final class TakenGifts {
                 }
             }
             case "helvar" -> {
-                boolean chased = p.isSprinting() && !l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(10), m -> m.getTarget() == p).isEmpty();
+                boolean chased = p.isSprinting() && !l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), m -> m.getTarget() == p).isEmpty();
                 s.chased = chased ? s.chased + 10 : 0;
                 if (s.chased >= 100) effect(p, MobEffects.WEAKNESS, 60, 0);
             }
@@ -421,6 +430,32 @@ public final class TakenGifts {
                 if (second && night(l)) shadow(p);
             }
             default -> { }
+        }
+    }
+
+    /** Vapor: whoever is near loses him for a while. */
+    private static void steam(ServerPlayer p, St s, long t) {
+        p.serverLevel().sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 0.8, p.getZ(), 90, 2, 0.7, 2, 0.03);
+        sound(p, SoundEvents.LAVA_EXTINGUISH, 0.8f, 0.8f);
+        s.blind.clear();
+        s.steam = t + 80;
+        for (LivingEntity e : enemies(p, p.getBoundingBox().inflate(5))) if (e instanceof Mob m && !Signatures.isBoss(e)) {
+            s.blind.add(e.getUUID());
+            if (m.getTarget() == p) m.setTarget(null);
+            m.getNavigation().stop();
+        }
+    }
+
+    /** Adubo: only what was planted grows; the ground around is left as it is. */
+    private static void mulch(ServerPlayer p, BlockPos at) {
+        ServerLevel l = p.serverLevel();
+        int fed = 0;
+        for (BlockPos q : BlockPos.betweenClosed(at.offset(-3, -1, -3), at.offset(3, 1, 3))) {
+            BlockState b = l.getBlockState(q);
+            if (!b.is(BlockTags.CROPS) || !(b.getBlock() instanceof BonemealableBlock plant) || !plant.isValidBonemealTarget(l, q, b)) continue;
+            plant.performBonemeal(l, l.random, q, b);
+            l.sendParticles(ParticleTypes.HAPPY_VILLAGER, q.getX() + 0.5, q.getY() + 0.4, q.getZ() + 0.5, 6, 0.3, 0.2, 0.3, 0);
+            if (++fed == 3) return;
         }
     }
 
@@ -559,7 +594,7 @@ public final class TakenGifts {
                 ready(p, heart, 600);
                 line(l, from, to, ParticleTypes.SQUID_INK, 0.35);
                 Vec3 pull = p.position().subtract(e.position());
-                e.setDeltaMovement(pull.normalize().scale(Math.min(1.5, 0.3 + pull.length() * 0.16)).add(0, 0.25, 0));
+                e.setDeltaMovement(pull.normalize().scale(Math.max(0.2, (pull.length() - 1.5) / 4.6)).add(0, 0.25, 0));   // it lands in front of him
                 e.hurtMarked = true;
                 sound(p, SoundEvents.FISHING_BOBBER_RETRIEVE, 1, 0.5f);
             }
@@ -681,12 +716,18 @@ public final class TakenGifts {
             s.target = e.getEntity().getId();
             s.struckAt = by.level().getGameTime();
             if (e.getEntity().getType().is(EntityTypeTags.UNDEAD)) s.undeadUntil = s.struckAt + 600;
+            if (TakenHearts.chord(by, "funeral") && by.getHealth() < by.getMaxHealth()
+                    && (e.getEntity().getType().is(EntityTypeTags.UNDEAD) || e.getEntity().hasEffect(MobEffects.WITHER)) && ready(by, "funeral", 60)) by.heal(Math.min(1, e.getNewDamage() * 0.05f));
             if (src.getDirectEntity() == by) for (String h : TakenHearts.held(by)) blow(by, s, h, e.getEntity(), e.getNewDamage());
         }
         ServerPlayer p = bearer(e.getEntity());
         if (p == null || !p.isAlive()) return;
         LivingEntity a = src.getEntity() instanceof LivingEntity q && q != p ? q : null;
         boolean near = a != null && src.getDirectEntity() == a;
+        if (a != null && TakenHearts.chord(p, "fever")) {
+            st(p).fever = p.level().getGameTime() + 80;
+            body(p, st(p));
+        }
         for (String h : TakenHearts.held(p)) switch (h) {
             case "amarok" -> {
                 if (a == null || !ready(p, "howl", 200)) break;
@@ -757,7 +798,8 @@ public final class TakenGifts {
     // ---------------------------------------------------------------- what mixins ask (both sides)
     /** How fast hunger is spent. */
     public static float hunger(Player p) {
-        return has(p, "yeti") && hot(p) ? 2 : 1;
+        if (TakenHearts.held(p).isEmpty()) return 1;
+        return (has(p, "yeti") && hot(p) ? 2 : 1) * (TakenHearts.chord(p, "tide") && fullMoon(p) ? 0.5f : 1);
     }
 
     /** His body doesn't close by itself now (only what food does: potions and magic still work). */
@@ -801,6 +843,7 @@ public final class TakenGifts {
             if (p == null || !enemy0(e.getEntity())) return;
             ItemStack tool = p.getMainHandItem();
             if (has(p, "cogwork") && tool.isDamageableItem() && tool.isDamaged()) tool.setDamageValue(Math.max(0, tool.getDamageValue() - 4));
+            if (TakenHearts.chord(p, "mulch") && ready(p, "mulch", 100)) mulch(p, e.getEntity().blockPosition());
             if (has(p, "bonescaller") && !Signatures.isBoss(e.getEntity()) && ready(p, "bones", 1200))
                 rise(p, EntityType.SKELETON, e.getEntity().position(), "bones_name", false, 600);
         });
@@ -820,7 +863,12 @@ public final class TakenGifts {
             if (e.getEntity().getTags().contains(SHADE)) e.setCanceled(true);
         });
         bus.addListener(LivingChangeTargetEvent.class, e -> {
-            if (!(bearer(e.getNewAboutToBeSetTarget()) instanceof ServerPlayer p) || !has(p, "dread_lich")) return;
+            if (!(bearer(e.getNewAboutToBeSetTarget()) instanceof ServerPlayer p)) return;
+            if (p.level().getGameTime() < st(p).steam && st(p).blind.contains(e.getEntity().getUUID())) {
+                e.setCanceled(true);
+                return;
+            }
+            if (!has(p, "dread_lich")) return;
             if (e.getEntity().getType().is(EntityTypeTags.UNDEAD) && !Signatures.isBoss(e.getEntity()) && !SHADES.containsKey(e.getEntity().getUUID())
                     && p.level().getGameTime() > st(p).undeadUntil && e.getEntity().getLastHurtByMob() != p) e.setCanceled(true);
         });
@@ -830,6 +878,14 @@ public final class TakenGifts {
             if (has(p, "helvar") && p.getTicksUsingItem() <= 12 && e.getDamageSource().getEntity() instanceof LivingEntity a && a != p) {
                 strike(a, p.damageSources().thorns(p), e.getBlockedDamage() * 0.4f);
                 sound(p, SoundEvents.ANVIL_LAND, 0.5f, 1.7f);
+            }
+        });
+        bus.addListener(ArmorHurtEvent.class, e -> {
+            if (!(bearer(e.getEntity()) instanceof ServerPlayer p) || !TakenHearts.chord(p, "forge")) return;
+            for (EquipmentSlot q : List.copyOf(e.getArmorMap().keySet())) {
+                float worn = e.getNewDamage(q) * 0.75f;           // whole numbers only: what is left over is drawn by lot
+                int whole = (int) worn;
+                e.setNewDamage(q, whole + (p.getRandom().nextFloat() < worn - whole ? 1 : 0));
             }
         });
         bus.addListener(LivingFallEvent.class, e -> {
@@ -856,6 +912,7 @@ public final class TakenGifts {
             if (p == null) return;
             if (has(p, "sandworm") && p.isDiscrete()) e.modifyVisibility(1.25);
             if (has(p, "scorched_sentinel")) e.modifyVisibility(1.3);
+            if (p.isDiscrete() && TakenHearts.chord(p, "hush")) e.modifyVisibility(0.75);
         });
         bus.addListener(LivingEquipmentChangeEvent.class, e -> {
             if (e.getSlot() != EquipmentSlot.MAINHAND || e.getFrom().isEmpty() || e.getFrom().is(e.getTo().getItem())
@@ -878,7 +935,10 @@ public final class TakenGifts {
             if (p instanceof ServerPlayer sp) TakenHearts.say(sp, TakenHearts.text("raw"));
         });
         bus.addListener(LivingEntityUseItemEvent.Finish.class, e -> {
-            if (!(bearer(e.getEntity()) instanceof ServerPlayer p) || !has(p, "dead_king")) return;
+            if (!(bearer(e.getEntity()) instanceof ServerPlayer p)) return;
+            if ((e.getItem().is(Tags.Items.FOODS_FRUIT) || e.getItem().is(Tags.Items.FOODS_VEGETABLE) || e.getItem().is(Tags.Items.FOODS_BERRY))
+                    && TakenHearts.chord(p, "graft") && p.getHealth() < p.getMaxHealth() && ready(p, "graft", 200)) p.heal(1);
+            if (!has(p, "dead_king")) return;
             var potion = e.getItem().get(DataComponents.POTION_CONTENTS);
             if (potion == null) return;
             for (MobEffectInstance f : potion.getAllEffects()) if (f.is(MobEffects.HEAL) || f.is(MobEffects.REGENERATION)) {

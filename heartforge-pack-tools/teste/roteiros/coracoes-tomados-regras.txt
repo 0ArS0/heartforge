@@ -1,0 +1,113 @@
+# Coracoes tomados, regras: comer guarda, era, repetido, peito cheio, morte, troca de raca. Mods: neoorigins-2 puzzleslib ForgeConfigAPIPort
+view 0
+wait 120
+cmd difficulty normal
+cmd time set 1000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule naturalRegeneration false
+cmd gamerule doImmediateRespawn true
+cmd gamerule sendCommandFeedback true
+cmd gamemode survival
+cmd heartforge tier set 1
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+cmd origin set @s neoorigins:class neoorigins:class_miner
+wait 60
+cmd tp @s 60.5 -60 60.5 0 0
+wait 30
+cmd kill @e[type=!player]
+cmd say A comer guarda: Barao no Oco, sem efeitos passageiros
+cmd item replace entity @s weapon.mainhand with comamigos_balance:vampire_baron_heart 3
+wait 5
+tip
+view 2
+shot mao_frente
+view 0
+wait 2
+shot mao_primeira
+hold on
+wait 45
+hold off
+wait 5
+view 2
+wait 25
+shot barao
+cmd heartforge coracoes @s ver
+cmd effect give @s minecraft:luck 1
+cmd say B repetido: nada acontece, os 2 que sobraram continuam
+hold on
+wait 45
+hold off
+cmd clear @s comamigos_balance:vampire_baron_heart 0
+cmd say C era: Ignis e da quarta
+cmd item replace entity @s weapon.mainhand with comamigos_balance:ignis_heart
+wait 4
+tip
+hold on
+wait 45
+hold off
+cmd heartforge coracoes @s ver
+cmd say D peito cheio: o Lobisomem Alfa toma o lugar do Barao
+cmd item replace entity @s weapon.mainhand with comamigos_balance:alpha_werewolf_heart
+wait 4
+tip
+hold on
+wait 45
+hold off
+wait 10
+shot troca_aviso
+cmd heartforge coracoes @s ver
+cmd say E Fragmentado: dois lugares
+cmd heartforge coracoes @s ritmo 1
+cmd item replace entity @s weapon.mainhand with comamigos_balance:bonescaller_heart
+hold on
+wait 45
+hold off
+wait 30
+shot dois
+cmd heartforge coracoes @s ver
+cmd say F coracao da forja pede agachar
+cmd heartforge tier set 4
+cmd item replace entity @s weapon.mainhand with comamigos_balance:wither_heart
+wait 4
+hold on
+wait 45
+hold off
+cmd heartforge coracoes @s ver
+sneak on
+hold on
+wait 45
+hold off
+sneak off
+cmd heartforge coracoes @s ver
+cmd say G totem: a morte impedida nao tira nada
+cmd item replace entity @s weapon.mainhand with minecraft:totem_of_undying
+cmd damage @s 500 minecraft:generic
+wait 20
+cmd heartforge coracoes @s ver
+cmd say H morte: perde tudo
+cmd item replace entity @s weapon.mainhand with minecraft:air
+cmd kill @s
+wait 60
+cmd heartforge coracoes @s ver
+cmd attribute @s minecraft:generic.max_health get
+cmd say I troca de raca apaga
+cmd heartforge coracoes @s dar ender_dragon
+wait 25
+cmd attribute @s minecraft:generic.max_health get
+cmd origin set @s neoorigins:origin neoorigins:human
+wait 50
+cmd attribute @s minecraft:generic.max_health get
+cmd item replace entity @s weapon.mainhand with comamigos_balance:cyclops_heart
+wait 4
+tip
+hold on
+wait 45
+hold off
+cmd data get entity @s active_effects
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+wait 40
+cmd heartforge coracoes @s ver
+quit

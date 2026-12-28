@@ -1,6 +1,12 @@
 # Corações tomados: plano para o Coração Caído
 
-Proposta em revisão; os três pontos em aberto foram decididos pelo Arthur em 27/12/2026 e já estão no texto. **Nada daqui está no código.** Os números são ponto de partida, calculados e não medidos.
+Proposta em revisão; os três pontos em aberto foram decididos pelo Arthur em 27/12/2026 e já estão no texto. 
+**Estado em 28/12/2026:** as regras, os 48 dons e maldições, o sangue, a sede e o visual estão no código (ramo `coracoes-tomados`), ainda não
+publicados. Faltam os acordes, a cor do Vazio por natureza, a tela da linhagem e o terceiro e o quarto lugar, que dependem de formas que ainda
+não existem no jogo. A coluna "Testado" fica em [Provas](#provas).
+
+A tabela dos 48 é escrita por `gen_taken.py`: mude lá, nunca aqui. O mesmo arquivo escreve os textos do jogo e a natureza que o código lê; os
+efeitos ficam em `tier/TakenGifts.java`.
 
 ## A ideia
 
@@ -34,6 +40,8 @@ Cada coração pertence a uma de sete naturezas. É ela que define as regras do 
 | Pedra e metal | 6 | não | não | faísca, bronze |
 | Seiva | 4 | sim | não | folhas, verde |
 | Vazio | 5 | não | só o Dragão do Fim | o visual de hoje, violeta |
+
+Sem coração nenhum ele deixou de sentir sede (antes sentia, como as outras raças).
 
 Com duas naturezas, vale o que habilita: se uma tem sede, o corpo tem sede; se uma tem sangue, pode ser mordido.
 
@@ -133,22 +141,38 @@ Dom e maldição de cada um. A força do dom cresce pouco com a era do chefe; a 
 | Doppelganger Sombrio | 7 | A cada 90 s, um golpe erra você e acerta a sombra. | Uma vez por noite, a sua sombra se ergue e te ataca. |
 | Obsidilith | 8 | Parado, nada te empurra e você ganha 4 de armadura. | Você não nada: na água, afunda. |
 
+### O que mudou em relação ao plano, e por quê
+
+| Coração | Era no plano | Ficou | Motivo |
+|---|---|---|---|
+| Minotauro | bússola e mapa não funcionam | 15% mais lento em corredor | o mapa é de outro mod |
+| Frostmaw | não consegue dormir | dorme, mas acorda fraco | não dormir impediria a noite de passar para todos |
+| Kraken | o barco afunda | o barco o larga na água | afundar destruiria o barco e o que há nele |
+| Ashlord | fogo não fere | fogo não, lava pela metade | imunidade a lava na quarta era seria demais |
+| Rei Morto | terreno sagrado e cura ferem | só poção de cura ou regeneração | não existe "terreno sagrado" para medir |
+| Colosso | armadura pela frente | 10% menos pela frente, 20% mais pelas costas | armadura não tem lado no jogo |
+| Guardião do Ender | pérola e portal pequeno | só a pérola | os portais são de vários mods |
+| Obsidilith, Construto, Lich Noturno | sem número | com número | faltava no plano |
+
+Os poderes que pedem um alvo (Kraken, Maledictus, Arauto) saem com agachar + a tecla do Vazio; sem alvo na mira, a tecla mostra o que falta,
+como antes. Para cuidar do servidor: `/heartforge coracoes <quem> ver | dar <coração> | tirar | ritmo <0-3>` (só administração).
+
 ## Acordes: dois corações que se entendem
 
 Além dos dois dons e das duas maldições, alguns pares ganham um efeito próprio. Os outros funcionam normalmente, sem acorde.
 
-| Par | Nome | Efeito |
+| Par | Acorde | Efeito |
 |---|---|---|
-| Sangue + Morte (Barão + Wither) | Sangue Fúnebre | Ferir quem está apodrecendo cura 5% do dano |
-| Sangue + Fogo | Febre | Ferido, os golpes ficam 8% mais rápidos por 4 s |
-| Sangue + Mar | Maré Alta | Na lua cheia, a fome gasta metade |
-| Sangue + Seiva | Enxerto | Comer planta cura um pouco |
-| Mar + Fogo | Vapor | Entrar na água solta uma nuvem que cega em volta (30 s) |
-| Mar + Pedra e metal | Âncora | Parado, não é empurrado |
-| Fogo + Pedra e metal | Forja | Armadura gasta 25% menos |
-| Morte + Vazio | Silêncio | Agachado, criaturas demoram mais a notar |
-| Seiva + Morte | Adubo | Inimigo morto por ele faz crescer o que há em volta |
-| Pedra e metal + Vazio | Gravidade | O Vazio aberto prende 1 s a mais |
+| Sangue + Morte | Sangue Fúnebre | Ferir um morto-vivo, ou quem está apodrecendo, devolve um pouco de vida: até meio coração a cada 3 s. |
+| Sangue + Fogo | Febre | Ferido, seus golpes ficam 8% mais rápidos por 4 s. |
+| Sangue + Mar | Maré Alta | Em noite de lua cheia, a fome gasta metade. |
+| Sangue + Seiva | Enxerto | Comer fruta, baga ou legume devolve meio coração, uma vez a cada 10 s. |
+| Mar + Fogo | Vapor | Entrar na água solta uma nuvem: por 4 s, os inimigos a até 5 blocos te perdem de vista. Repousa 30 s. |
+| Mar + Pedra e metal | Âncora | Parado, nada te empurra. |
+| Fogo + Pedra e metal | Forja | Sua armadura se gasta 25% menos. |
+| Morte + Vazio | Silêncio | Agachado, as criaturas só te notam 25% mais de perto. |
+| Seiva + Morte | Adubo | O inimigo que você mata faz crescer até três pés da plantação em volta. Repousa 5 s. |
+| Pedra e metal + Vazio | Gravidade | Quem o Vazio aberto prende fica preso 1 s a mais. |
 
 ## Balanceamento
 

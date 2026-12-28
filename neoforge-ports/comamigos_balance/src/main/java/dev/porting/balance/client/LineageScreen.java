@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.porting.balance.tier.LineageNet;
+import dev.porting.balance.tier.TakenHearts;
 import dev.porting.balance.tier.TierSync;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -672,9 +673,28 @@ final class LineageScreen extends LoreScreen {
         return y + h + 3;
     }
 
+    /** The hearts he carries now, only in his own form of his own lineage. */
+    private List<String> beating() {
+        return mine() && race().key.equals("fallen") && stage == current && minecraft.player != null ? TakenHearts.held(minecraft.player) : List.of();
+    }
+
+    private static String taken(String heart, String what) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("comamigos_balance", heart + "_heart"))
+                .getDescription().getString() + ": " + said(heart + "." + what);
+    }
+
+    private static String said(String key) { return net.minecraft.client.resources.language.I18n.get("comamigos_balance.taken." + key); }
+
     private int gives(GuiGraphics g, int x, int y, int w) {
         Stage s = stage();
         int i = 0;
+        List<String> hearts = beating();
+        if (!hearts.isEmpty()) {
+            y = heading(g, "O que bate no seu peito", x, y, w, GOOD);
+            for (String h : hearts) y = line(g, taken(h, "gift"), true, true, i++, x, y, w);
+            for (String c : TakenHearts.chords(hearts)) y = line(g, "Acorde, " + said("chord." + c) + ": " + said("chord." + c + ".does"), true, true, i++, x, y, w);
+            y += 5;
+        }
         y = heading(g, stage == 0 ? "O que nasce com você" : stage == LAST ? "Enquanto dura" : "O que desperta nesta forma", x, y, w, GOOD);
         for (String t : s.gives) y = line(g, t, true, true, i++, x, y, w);
         if (!s.kept.isEmpty()) {
@@ -687,6 +707,12 @@ final class LineageScreen extends LoreScreen {
     private int weighs(GuiGraphics g, int x, int y, int w) {
         Stage s = stage();
         int i = 0;
+        List<String> hearts = beating();
+        if (!hearts.isEmpty()) {
+            y = heading(g, "O que os corações cobram", x, y, w, BAD);
+            for (String h : hearts) y = line(g, taken(h, "curse"), false, true, i++, x, y, w);
+            y += 5;
+        }
         y = heading(g, stage == 0 ? "O que pesa desde o berço" : stage == LAST ? "O preço" : "O que passa a pesar nesta forma", x, y, w, BAD);
         if (s.weighs.isEmpty()) y = wrap(g, "Nenhum fardo novo.", x, y, w, SOFT) + 3;
         for (String t : s.weighs) y = line(g, t, false, true, i++, x, y, w);

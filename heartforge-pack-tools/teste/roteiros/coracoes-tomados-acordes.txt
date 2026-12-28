@@ -1,0 +1,654 @@
+# Coracoes tomados: os dons e maldicoes que o primeiro roteiro nao mede, parte 4. Mods: neoorigins-2 puzzleslib ForgeConfigAPIPort
+view 0
+wait 120
+cmd difficulty normal
+cmd time set 1000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule naturalRegeneration false
+cmd gamerule doImmediateRespawn true
+cmd gamerule sendCommandFeedback true
+cmd gamemode survival
+cmd heartforge tier set 8
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+cmd origin set @s neoorigins:class neoorigins:class_miner
+wait 60
+cmd kill @e[type=!player]
+wait 25
+cmd heartforge coracoes @s ritmo 3
+cmd say 1 sangue funebre, 1: golpe de 40 em morto-vivo devolve ate 1 (x a cura da raca)
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar cyclops
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd damage @s 10 minecraft:generic
+wait 14
+cmd data get entity @s Health
+cmd damage @e[tag=a,limit=1] 40 minecraft:player_attack by @s
+wait 14
+cmd data get entity @s Health
+cmd damage @e[tag=a,limit=1] 40 minecraft:player_attack by @s
+wait 14
+cmd data get entity @s Health
+cmd say 1 sangue funebre, 2: golpe de 40 em morto-vivo devolve ate 1 (x a cura da raca)
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar cyclops
+cmd heartforge coracoes @s dar wither
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd damage @s 10 minecraft:generic
+wait 14
+cmd data get entity @s Health
+cmd damage @e[tag=a,limit=1] 40 minecraft:player_attack by @s
+wait 14
+cmd data get entity @s Health
+cmd damage @e[tag=a,limit=1] 40 minecraft:player_attack by @s
+wait 14
+cmd data get entity @s Health
+cmd say 2 febre: ferido, golpes 8 por cento mais rapidos por 4 s
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar cyclops
+cmd heartforge coracoes @s dar ignis
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd attribute @s minecraft:generic.attack_speed get
+cmd damage @s 2 minecraft:mob_attack by @e[tag=a,limit=1]
+wait 14
+cmd attribute @s minecraft:generic.attack_speed get
+wait 90
+cmd attribute @s minecraft:generic.attack_speed get
+cmd time set 18000
+cmd say 3 mare alta, 1: na lua cheia a fome gasta metade
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar cyclops
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd effect give @s saturation 1 20
+wait 25
+cmd effect give @s hunger 6 40
+wait 130
+cmd data get entity @s foodSaturationLevel
+cmd say 3 mare alta, 2: na lua cheia a fome gasta metade
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar cyclops
+cmd heartforge coracoes @s dar scylla
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd effect give @s saturation 1 20
+wait 25
+cmd effect give @s hunger 6 40
+wait 130
+cmd data get entity @s foodSaturationLevel
+cmd time set 1000
+cmd say 4 enxerto: comer maca devolve 1
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar cyclops
+cmd heartforge coracoes @s dar void_blossom
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd damage @s 6 minecraft:generic
+wait 14
+cmd effect give @s hunger 5 60
+wait 105
+cmd item replace entity @s weapon.mainhand with apple 3
+cmd data get entity @s Health
+hold on
+wait 37
+hold off
+wait 5
+cmd data get entity @s Health
+cmd say 5 vapor: na agua, quem esta perto te perde por 4 s
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar scylla
+cmd heartforge coracoes @s dar ignis
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd fill 60 -60 60 60 -60 60 air
+cmd summon husk 60.5 -60 65.5 {Silent:1b,Tags:[a],PersistenceRequired:1b}
+wait 25
+cmd data get entity @e[tag=a,limit=1] Pos[2]
+cmd setblock 60 -60 60 water
+wait 6
+shot ac_vapor
+wait 60
+cmd data get entity @e[tag=a,limit=1] Pos[2]
+wait 80
+cmd data get entity @e[tag=a,limit=1] Pos[2]
+cmd setblock 60 -60 60 air
+cmd fill 50 -60 50 70 -60 70 air replace water
+cmd say 6 ancora: parado 1 s, empurrao 1
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar scylla
+cmd heartforge coracoes @s dar harbinger
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+wait 40
+cmd attribute @s minecraft:generic.knockback_resistance get
+cmd say 7 forja, 1: peitoral depois de 40 golpes (40, uns 30)
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar ignis
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd item replace entity @s armor.chest with diamond_chestplate
+cmd effect give @s resistance 60 3
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd data get entity @s Inventory[{Slot:102b}].components
+cmd item replace entity @s armor.chest with air
+cmd effect clear @s
+cmd say 7 forja, 2: peitoral depois de 40 golpes (40, uns 30)
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar ignis
+cmd heartforge coracoes @s dar harbinger
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd item replace entity @s armor.chest with diamond_chestplate
+cmd effect give @s resistance 60 3
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd damage @s 4 minecraft:mob_attack by @e[tag=a,limit=1]
+cmd effect give @s instant_health 1 3
+wait 10
+cmd data get entity @s Inventory[{Slot:102b}].components
+cmd item replace entity @s armor.chest with air
+cmd effect clear @s
+cmd say 8 silencio, 1: agachado, husk a 24 blocos vem ou nao
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar wither
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+sneak on
+wait 10
+cmd summon husk 60.5 -60 84.5 {Silent:1b,Tags:[a],PersistenceRequired:1b}
+wait 150
+cmd data get entity @e[tag=a,limit=1] Pos
+sneak off
+cmd say 8 silencio, 2: agachado, husk a 24 blocos vem ou nao
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar wither
+cmd heartforge coracoes @s dar obsidilith
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+sneak on
+wait 10
+cmd summon husk 60.5 -60 84.5 {Silent:1b,Tags:[a],PersistenceRequired:1b}
+wait 150
+cmd data get entity @e[tag=a,limit=1] Pos
+sneak off
+cmd say 9 adubo: trigo novo em volta de quem morre cresce em tres
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar void_blossom
+cmd heartforge coracoes @s dar wither
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd fill 59 -61 63 61 -61 65 farmland[moisture=7]
+cmd fill 59 -60 63 61 -60 65 wheat[age=0]
+cmd summon husk 60.5 -60 64.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+cmd damage @e[tag=a,limit=1] 1000 minecraft:player_attack by @s
+wait 14
+wait 10
+cmd execute if block 59 -60 63 wheat[age=0]
+cmd execute if block 60 -60 63 wheat[age=0]
+cmd execute if block 61 -60 63 wheat[age=0]
+cmd execute if block 59 -60 64 wheat[age=0]
+cmd execute if block 60 -60 64 wheat[age=0]
+cmd execute if block 61 -60 64 wheat[age=0]
+cmd execute if block 59 -60 65 wheat[age=0]
+cmd execute if block 60 -60 65 wheat[age=0]
+cmd execute if block 61 -60 65 wheat[age=0]
+cmd fill 59 -60 63 61 -60 65 air
+cmd fill 59 -61 63 61 -61 65 grass_block
+cmd say 10 gravidade, 1: quem o Vazio prende fica lento por 30 ou 50
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar harbinger
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 25
+cmd effect give @s saturation 1 5
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+signature on
+wait 3
+cmd data get entity @e[tag=a,limit=1] active_effects[0].duration
+signature off
+signature on
+wait 3
+signature off
+cmd kill @e[type=!player]
+cmd tick sprint 1400t
+wait 40
+cmd say 10 gravidade, 2: quem o Vazio prende fica lento por 30 ou 50
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar harbinger
+cmd heartforge coracoes @s dar obsidilith
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
+cmd summon husk 57 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 66 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 67 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 57 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 58 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 59 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 60 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 61 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 62 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 63 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+cmd summon husk 64 -60 68 {NoAI:1b,Silent:1b,Tags:[q],DeathLootTable:"minecraft:empty"}
+wait 5
+cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
+wait 25
+cmd effect give @s saturation 1 5
+cmd summon husk ~ ~ ~3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[a],Health:100f,attributes:[{id:"generic.max_health",base:100},{id:"generic.armor",base:0}]}
+wait 8
+signature on
+wait 3
+cmd data get entity @e[tag=a,limit=1] active_effects[0].duration
+signature off
+signature on
+wait 3
+signature off
+cmd kill @e[type=!player]
+cmd tick sprint 1400t
+wait 40
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar cyclops
+cmd heartforge coracoes @s dar ignis
+wait 40
+lineage tela fallen 3 1
+wait 40
+shotgui ac_dons
+close
+wait 5
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar cyclops
+cmd heartforge coracoes @s dar ignis
+wait 40
+lineage tela fallen 3 2
+wait 40
+shotgui ac_fardos
+close
+wait 5
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar cyclops
+cmd item replace entity @s weapon.mainhand with comamigos_balance:ignis_heart
+wait 30
+tip
+cmd item replace entity @s weapon.mainhand with comamigos_balance:wither_heart
+wait 15
+tip
+quit

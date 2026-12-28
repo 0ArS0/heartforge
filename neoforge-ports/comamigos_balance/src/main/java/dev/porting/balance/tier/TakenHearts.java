@@ -1,14 +1,23 @@
 package dev.porting.balance.tier;
 
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import dev.porting.balance.ComamigosBalance;
 import dev.porting.balance.tier.TakenKinds.Kind;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -95,6 +104,26 @@ public final class TakenHearts {
         return held(p).contains(heart);
     }
 
+    private static final Map<List<String>, Set<String>> CHORDS = new ConcurrentHashMap<>();
+
+    /** What these hearts make together. */
+    public static Set<String> chords(List<String> hearts) {
+        return hearts.size() < 2 ? Set.of() : CHORDS.computeIfAbsent(hearts, h -> {
+            var natures = h.stream().map(i -> TakenKinds.ALL.get(i).nature()).collect(Collectors.toSet());
+            return TakenKinds.CHORDS.stream().filter(c -> natures.contains(c.a()) && natures.contains(c.b())).map(TakenKinds.Chord::id).collect(Collectors.toUnmodifiableSet());
+        });
+    }
+
+    static boolean chord(Player p, String id) {
+        return chords(held(p)).contains(id);
+    }
+
+    private static Set<String> newer(List<String> before, List<String> after) {
+        Set<String> out = new TreeSet<>(chords(after));
+        out.removeAll(chords(before));
+        return out;
+    }
+
     /** How many hearts fit in his chest; 0 = not of this race. */
     public static int slots(Player p) {
         if (p instanceof ServerPlayer sp) return ModList.get().isLoaded("neoorigins") && FallenHeart.is(sp) ? SLOTS[FallenHeart.stage(sp)] : 0;
@@ -142,18 +171,62 @@ public final class TakenHearts {
 
     static void take(ServerPlayer p, BossHeartItem.Def def) {
         if (refusal(p, def) != null) return;
-        String heart = id(def), out = leaving(p);
+        String heart = id(def);
+        List<String> before = held(p);
+        String out = add(p, heart);
+        p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 1.6f, 0.7f);
+        MutableComponent said = out == null ? text("took", name(heart)) : text("swapped", name(heart), name(out));
+        for (String c : newer(before, held(p))) said.append(" ").append(text("chord", text("chord." + c)));
+        say(p, said);
+    }
+
+    /** Puts it in; what had to leave for it, or null. */
+    private static String add(ServerPlayer p, String heart) {
+        String out = leaving(p);
         List<String> now = new ArrayList<>(held(p));
         if (out != null) now.remove(out);
         now.add(heart);
         write(p, now);
         settle(p, true);
-        p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 1.6f, 0.7f);
-        say(p, out == null ? text("took", name(heart)) : text("swapped", name(heart), name(out)));
+        return out;
     }
 
     static void say(ServerPlayer p, MutableComponent text) {
         p.displayClientMessage(text.withStyle(s -> s.withColor(0xA98BFF)), true);
+    }
+
+    /** For whoever looks after the server: see, give back or take away; the stage too. Asks for permission in each part, never at the root. */
+    public static void commands(com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> d) {
+        d.register(Commands.literal("heartforge").then(Commands.literal("coracoes").requires(s -> s.hasPermission(2)).then(Commands.argument("quem", EntityArgument.player())
+                .then(Commands.literal("ver").executes(c -> report(c.getSource(), EntityArgument.getPlayer(c, "quem"))))
+                .then(Commands.literal("dar").then(Commands.argument("coracao", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(TakenKinds.ALL.keySet(), b)).executes(c -> {
+                    ServerPlayer p = EntityArgument.getPlayer(c, "quem");
+                    String heart = StringArgumentType.getString(c, "coracao");
+                    if (slots(p) == 0 || !TakenKinds.ALL.containsKey(heart) || has(p, heart)) return 0;
+                    add(p, heart);
+                    return report(c.getSource(), p);
+                })))
+                .then(Commands.literal("tirar").executes(c -> {
+                    ServerPlayer p = EntityArgument.getPlayer(c, "quem");
+                    if (slots(p) == 0) return 0;
+                    write(p, List.of());
+                    settle(p, false);
+                    return report(c.getSource(), p);
+                }))
+                .then(Commands.literal("ritmo").then(Commands.argument("estagio", IntegerArgumentType.integer(0, 3)).executes(c -> {
+                    ServerPlayer p = EntityArgument.getPlayer(c, "quem");
+                    if (slots(p) == 0) return 0;
+                    FallenHeart.data(p).putInt("stage", IntegerArgumentType.getInteger(c, "estagio"));
+                    settle(p, false);
+                    return report(c.getSource(), p);
+                }))))));
+    }
+
+    private static int report(net.minecraft.commands.CommandSourceStack to, ServerPlayer p) {
+        to.sendSuccess(() -> Component.literal(p.getGameProfile().getName() + ": " + held(p) + " de " + slots(p) + "; sede " + thirsts(p) + ", sangue " + bleeds(p) + "; "
+                + FallenHeart.data(p)), true);
+        return 1;
     }
 
     // ---------------------------------------------------------------- keeping
@@ -225,6 +298,12 @@ public final class TakenHearts {
         String gone = leaving(p);
         out.add(no != null ? no.copy().withStyle(ChatFormatting.GRAY) : gone == null ? text("fits").withStyle(ChatFormatting.GRAY)
                 : text("leaves", name(gone)).withStyle(ChatFormatting.GOLD));
+        if (no == null) {
+            List<String> now = new ArrayList<>(held(p)), next = new ArrayList<>(now);
+            if (gone != null) next.remove(gone);
+            next.add(k.id());
+            for (String c : newer(now, List.copyOf(next))) out.add(text("makes", name(next.get(0)), text("chord." + c), text("chord." + c + ".does")).withStyle(ChatFormatting.AQUA));
+        }
         out.add(text("last").withStyle(ChatFormatting.DARK_GRAY));
         if (def.key()) out.add(text("sneak").withStyle(ChatFormatting.GOLD));
     }

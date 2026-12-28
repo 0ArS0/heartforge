@@ -1,0 +1,127 @@
+# Coracoes tomados, visual: um a dois coracoes em cada etapa, com e sem peitoral, e FPS com e sem. Mods: neoorigins-2 puzzleslib ForgeConfigAPIPort
+view 0
+wait 120
+cmd difficulty normal
+cmd time set 1000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule naturalRegeneration false
+cmd gamerule doImmediateRespawn true
+cmd gamerule sendCommandFeedback true
+cmd gamemode survival
+cmd heartforge tier set 8
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+cmd origin set @s neoorigins:class neoorigins:class_miner
+wait 60
+cmd tp @s 60.5 -60 60.5 0 0
+wait 30
+cmd kill @e[type=!player]
+hud off
+view 2
+cmd attribute @s minecraft:generic.scale base set 0.6
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s ritmo 0
+cmd heartforge coracoes @s dar vampire_baron
+wait 45
+shot v0_vampire_baron
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s ritmo 0
+cmd heartforge coracoes @s dar wither
+wait 45
+shot v0_wither
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s ritmo 0
+cmd heartforge coracoes @s dar ignis
+wait 45
+shot v0_ignis
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s ritmo 0
+cmd heartforge coracoes @s dar kraken
+wait 45
+shot v0_kraken
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s ritmo 0
+cmd heartforge coracoes @s dar cogwork
+wait 45
+shot v0_cogwork
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s ritmo 0
+cmd heartforge coracoes @s dar gaia
+wait 45
+shot v0_gaia
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s ritmo 0
+cmd heartforge coracoes @s dar warden
+wait 45
+shot v0_warden
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s ritmo 0
+cmd heartforge coracoes @s dar umvuthi
+wait 45
+shot v0_umvuthi
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s ritmo 1
+cmd heartforge coracoes @s dar vampire_baron
+cmd heartforge coracoes @s dar wither
+wait 45
+shot v1_vampire_baron-wither
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s ritmo 1
+cmd heartforge coracoes @s dar leviathan
+cmd heartforge coracoes @s dar ignis
+wait 45
+shot v1_leviathan-ignis
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s ritmo 2
+cmd heartforge coracoes @s dar cogwork
+cmd heartforge coracoes @s dar gaia
+wait 45
+shot v2_cogwork-gaia
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s ritmo 2
+cmd heartforge coracoes @s dar maledictus
+cmd heartforge coracoes @s dar krampus
+wait 45
+shot v2_maledictus-krampus
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s ritmo 3
+cmd heartforge coracoes @s dar vampire_baron
+cmd heartforge coracoes @s dar alpha_werewolf
+wait 45
+shot v3_vampire_baron-alpha_werewolf
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s ritmo 3
+cmd heartforge coracoes @s dar warden
+cmd heartforge coracoes @s dar lord_pumpkinhead
+wait 45
+shot v3_warden-lord_pumpkinhead
+cmd item replace entity @s armor.chest with minecraft:diamond_chestplate
+wait 10
+shot peitoral_3
+cmd heartforge coracoes @s ritmo 0
+wait 30
+shot peitoral_0
+cmd item replace entity @s armor.chest with minecraft:air
+cmd effect clear @s
+cmd heartforge coracoes @s ritmo 1
+cmd heartforge coracoes @s dar ignis
+cmd heartforge coracoes @s dar kraken
+wait 60
+fps com_dois
+wait 110
+cmd heartforge coracoes @s tirar
+wait 60
+fps sem
+wait 110
+cmd heartforge coracoes @s dar ignis
+cmd heartforge coracoes @s dar kraken
+wait 60
+fps com_dois_de_novo
+wait 110
+cmd heartforge coracoes @s tirar
+wait 60
+fps sem_de_novo
+wait 110
+quit
