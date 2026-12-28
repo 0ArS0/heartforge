@@ -272,13 +272,15 @@ public final class TakenClient {
         float size = (float) Math.cbrt(Math.abs(m.determinant3x3()));
         org.joml.Vector3f where = m.getTranslation(new org.joml.Vector3f());
         org.joml.Quaternionf eye = com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix().getNormalizedRotation(new org.joml.Quaternionf()).conjugate();
-        where.add(eye.transform(new org.joml.Vector3f(0, 0.2f * size, 0)));
+        where.add(eye.transform(new org.joml.Vector3f(0, 0.28f * size, 0)));
         eye.rotateY(turn * Mth.DEG_TO_RAD);
         m.translation(where).rotate(eye).scale(size);
         at.normal().rotation(eye);
     }
 
     private static final class InHand extends BlockEntityWithoutLevelRenderer {
+        private static final float BIGGER = 1.18f;             // than what the model of the hand asks for
+
         InHand() {
             super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
         }
@@ -289,7 +291,7 @@ public final class TakenClient {
             String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath(), heart = path.substring(0, path.length() - "_heart".length());
             Shape s = shape(-1, List.of(heart));
             if (s == null) return;
-            float beat = beat(List.of(heart), (Util.getMillis() % 3600000) / 50f), k = 1 + 0.04f * beat;
+            float beat = beat(List.of(heart), (Util.getMillis() % 3600000) / 50f), k = BIGGER * (1 + 0.04f * beat);
             pose.pushPose();
             pose.translate(0.5f, 0.45f, 0.5f);
             if (PALM && mine(ctx, pose.last().pose())) stand(pose.last(), ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND ? -14 : 14);
