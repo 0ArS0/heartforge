@@ -156,6 +156,7 @@ public final class Lair {
 
     // ---- life
     public static void events(IEventBus bus) {
+        LairCall.events(bus);
         bus.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> { HOME.remove(e.getEntity().getUUID()); WARNED.remove(e.getEntity().getUUID()); });
         bus.addListener(PlayerEvent.Clone.class, e -> {
             CompoundTag old = e.getOriginal().getPersistentData().getCompound(KEY);
@@ -254,6 +255,7 @@ public final class Lair {
         h.weigh(p);
         int form = h.form();
         if (held.getItem() instanceof LairPiece piece) { raise(p, h, held, piece); return InteractionResult.CONSUME; }
+        if (LairCall.bone(held)) { LairCall.offer(p, h.level, pos, held); return InteractionResult.CONSUME; }
         if (DragonTrials.callRite(p)) return InteractionResult.CONSUME;
         if (h.built > form && !h.grow(p)) return InteractionResult.CONSUME;                      // it was greater elsewhere: here it lacks room
         int n = h.level + 1;
@@ -347,7 +349,7 @@ public final class Lair {
 
         @Override
         protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack st, BlockState s, Level l, BlockPos pos, Player who, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
-            if (!(st.getItem() instanceof LairPiece)) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            if (!(st.getItem() instanceof LairPiece) && !LairCall.bone(st)) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             touch(l, pos, who, st);
             return net.minecraft.world.ItemInteractionResult.sidedSuccess(l.isClientSide);
         }

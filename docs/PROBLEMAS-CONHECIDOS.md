@@ -193,7 +193,8 @@ acrescente-o aqui no mesmo pull request que o corrige.
   e pacotes de textura só aparecem no pack completo.
 - **Servidor de teste no Linux: 7 erros do Quark.** Montado no Linux, o servidor de teste registra
   `Entity quark:<crab|forgotten|foxhound|shiba|stoneling|toretoise|wraith> has no attributes`, com qualquer jar
-  (o publicado também). Não aparece no Windows, nos clientes nem no servidor real (log de 07/12/2026). Esses 7
+  (o publicado também). Não aparece nos clientes nem no servidor real (log de 07/12/2026). No Windows aparece às vezes,
+  com o PC ocupado e a subida lenta (26/12 e 28/12/2026, 8 minutos): rode de novo, sem gravar na linha de base. Esses 7
   entram na linha de base do teste no Linux. Ali também não há PowerShell: use `python3 test-server/testar-heartforge.py`,
   que faz as mesmas checagens do `testar-heartforge.ps1` com a mesma linha de base e os mesmos relatórios.
 - **Erro intermitente do Amendments no servidor de teste.** Às vezes a tag `amendments:wall_lanterns`, que o
@@ -263,6 +264,12 @@ O PC que congela ao montar o mundo não responde, e o jogo derruba quem fica 30 
 lento logo depois de "joined the game". `SlowEntryKeepAliveMixin` e `SlowEntryReadTimeoutMixin` (servidor) dão 90 s nos três primeiros
 minutos da conexão; depois volta o limite normal, para quem cai no meio de uma luta não ficar parado apanhando. Para repetir o teste,
 suspenda o processo do cliente logo depois da entrada, num servidor de verdade: no mundo solo esse limite não existe.
+
+## "Não acho nenhum dragão" (e quase todos os que aparecem estão mortos)
+
+O Ice and Fire espalha ossadas de dragão como enfeite: nos arquivos do mundo são entidades `*_dragon` com `ModelDead: 1`. Em 28/12/2026 havia
+701 ossadas e 27 vivos. O nosso pack espaça tocas e ninhos em 96 chunks (o original usa 18 e 15), e a chance de 30% do próprio mod se soma a
+isso. Mudar o espaçamento só vale para terra nova. Dragão selvagem não some sozinho, mesmo com `canDespawn: true`: ele se declara permanente.
 
 ## Livro escrito com título de mais de 32 letras expulsa quem o recebe
 

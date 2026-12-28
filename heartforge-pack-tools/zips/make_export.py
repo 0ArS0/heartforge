@@ -7,7 +7,7 @@ ATL = (os.environ.get('HEARTFORGE_ATLAUNCHER') or os.path.join(os.environ.get('A
 I = (os.environ.get('HEARTFORGE_INSTANCE') or ATL + 'instances/HeartForge1121').replace(chr(92), '/').rstrip('/') + '/'
 OUT = ROOT + 'Heartforge-export/'
 SERVER_LIST = ROOT + 'servidor-1.21.1-mods.txt'
-SKIP_FILES = {'resourceful-config-web.json', 'teclas_aplicadas.txt'}  # holds a web-editor password
+SKIP_FILES = {'resourceful-config-web.json', 'teclas_aplicadas.txt', 'lembranca.txt', 'medidor.txt'}  # holds a web-editor password
 SKIP_DIRS = {'cache', 'search_index'}
 # single-player LOD generator (and its dependency): on the server, LOD Server Support streams the far terrain instead
 CLIENT_SKIP_PREFIX = ('Voxy World Gen', 'better_modlist')

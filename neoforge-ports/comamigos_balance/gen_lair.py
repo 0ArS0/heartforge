@@ -196,15 +196,23 @@ if __name__ == '__main__':
     # what it costs: obsidian, gold and bone are easy; the rest marks the era the form belongs to
     O, C, M, G, D = ('minecraft:' + q for q in ('obsidian', 'crying_obsidian', 'magma_block', 'gold_block', 'diamond_block'))
     B, F, N, S, H = ('minecraft:' + q for q in ('bone_block', 'blaze_rod', 'netherite_ingot', 'wither_skeleton_skull', 'chain'))
-    for name, pattern, key in (
+    # with dragons in the world the greater pieces ask for what only dragons give: bones (any carcass, IV), a skull (VI), steel and the heart of
+    # one brought down (VII); without them, the plain recipes of before
+    X, W = 'iceandfire:dragonbone', '#iceandfire:dragon_skulls'
+    loaded = {'type': 'neoforge:mod_loaded', 'modid': 'iceandfire'}
+    crown = {'E': 'minecraft:emerald_block', 'T': 'minecraft:nether_star', 'D': D, 'N': 'minecraft:netherite_block'}
+    for name, pattern, key, *when in (
             ('ember_heart', ('OMO', 'GDG', 'OMO'), {'O': O, 'M': M, 'G': G, 'D': D}),
             ('lair_claws', ('B B', 'GDG', 'OOO'), {'B': B, 'G': G, 'D': D, 'O': O}),
-            ('lair_ribs', ('BNB', 'BFB', 'GDG'), {'B': B, 'N': N, 'F': F, 'G': G, 'D': D}),
-            ('lair_skull', ('HNH', 'CSC', 'DND'), {'H': H, 'N': N, 'C': C, 'S': S, 'D': D}),
-            ('lair_crown', ('ETE', 'GKG', 'DND'), {'E': 'minecraft:emerald_block', 'T': 'minecraft:nether_star', 'G': G, 'K': 'minecraft:dragon_head', 'D': D, 'N': 'minecraft:netherite_block'})):
-        save(os.path.join(RES, 'data', 'comamigos_balance', 'recipe', name + '.json'), {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': list(pattern),
-             'key': {k: {'item': v} for k, v in key.items()}, 'result': {'id': 'comamigos_balance:' + name, 'count': 1}})
-        if name != 'ember_heart':
+            ('lair_ribs', ('BNB', 'BFB', 'GDG'), {'B': X, 'N': N, 'F': F, 'G': G, 'D': D}, loaded),
+            ('lair_ribs_plain', ('BNB', 'BFB', 'GDG'), {'B': B, 'N': N, 'F': F, 'G': G, 'D': D}, {'type': 'neoforge:not', 'value': loaded}),
+            ('lair_skull', ('NWN', 'HSH', 'DCD'), {'W': W, 'H': H, 'N': N, 'C': C, 'S': S, 'D': D}, loaded),
+            ('lair_skull_plain', ('HNH', 'CSC', 'DND'), {'H': H, 'N': N, 'C': C, 'S': S, 'D': D}, {'type': 'neoforge:not', 'value': loaded}),
+            ('lair_crown', ('ETE', 'AKA', 'DND'), {**crown, 'A': '#iceandfire:dragon_steels', 'K': '#iceandfire:dragon_hearts'}, loaded),
+            ('lair_crown_plain', ('ETE', 'GKG', 'DND'), {**crown, 'G': G, 'K': 'minecraft:dragon_head'}, {'type': 'neoforge:not', 'value': loaded})):
+        save(os.path.join(RES, 'data', 'comamigos_balance', 'recipe', name + '.json'), {**({'neoforge:conditions': when} if when else {}), 'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': list(pattern),
+             'key': {k: {'tag': v[1:]} if v[0] == '#' else {'item': v} for k, v in key.items()}, 'result': {'id': 'comamigos_balance:' + name.removesuffix('_plain'), 'count': 1}})
+        if name != 'ember_heart' and not name.endswith('_plain'):
             save(os.path.join(A, 'models', 'item', name + '.json'), {'parent': 'minecraft:block/block', 'loader': 'comamigos_balance:lair', 'form': name, 'render_type': 'minecraft:solid'})
     mine = ['comamigos_balance:ember_heart'] + [f'comamigos_balance:ember_lair_{n}' for n in range(2, 6)]
     tags = os.path.join(RES, 'data', 'minecraft', 'tags', 'block')

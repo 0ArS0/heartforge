@@ -2,7 +2,7 @@
 
 > Gerado por `gen_evolucoes.py` a partir de `linhagens.py`, a mesma fonte da tela de linhagem. Mude lá, não aqui.
 
-No jogo: a base e as três primeiras evoluções das cinco raças, com os poderes, os fardos e as memórias descritos aqui. Pronto no código, ainda sem publicar: o Coração de Brasa (covil do Dracônico), o Mergulho e a quarta forma, Dragão da Montanha, com o seu Rito. O resto depois do Ápice e os habitats das outras raças são proposta: não existem nas regras e os números não foram testados.
+No jogo: a base e as três primeiras evoluções das cinco raças, com os poderes, os fardos e as memórias descritos aqui. Do Dracônico, também o Coração de Brasa (o covil), o Mergulho e a quarta forma, Dragão da Montanha, com o seu Rito. O resto depois do Ápice e os habitats das outras raças são proposta: não existem nas regras e os números não foram testados.
 
 ## Como se evolui
 
@@ -193,7 +193,7 @@ No jogo: a base e as três primeiras evoluções das cinco raças, com os podere
 - Ter as glândulas cheias e céu aberto sobre a cabeça
 - Uma vez por dia do mundo
 
-**Desperta:** 60 s como dragão inteiro: voo, sopro largo e rugido.
+**Desperta:** 60 s como dragão inteiro: voo, sopro largo e rugido; Só nesta forma o seu sopro acende a forja de dragão.
 
 **Pesa:** Mãos de dragão: não usa armas, armadura nem mochila. Depois da Encarnação: glândulas vazias e 3 minutos sem sopro.
 

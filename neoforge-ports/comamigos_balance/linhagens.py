@@ -66,7 +66,7 @@ RACES = {
           ['Tocar o fundo do mundo e o teto do céu no mesmo dia', 'Chegar ao último coração, sobreviver e não se curar até o amanhecer',
            'Guardar no covil uma relíquia de cada era vivida', 'Encontrar os ossos de um dragão antigo e passar a noite ao lado deles', 'Num só voo: mergulhar, rasar, soprar, rugir e pousar no covil'],
           ('A Primeira Chama', 'Entregar o próprio fogo ao trono e caminhar, sem asas nem sopro, até o lugar onde a sua história começou e de volta. No fim, reacender.')),
-        S('Encarnação Primordial', ['60 s como dragão inteiro: voo, sopro largo e rugido'],
+        S('Encarnação Primordial', ['60 s como dragão inteiro: voo, sopro largo e rugido', 'Só nesta forma o seu sopro acende a forja de dragão'],
           ['Ser Dragão Primordial, com o covil no quinto nível', 'Ter as glândulas cheias e céu aberto sobre a cabeça', 'Uma vez por dia do mundo'])]),
     'demon': dict(title='Demon', colour=0xff4a14, home='Santuário de brasas', source='chama do corpo', table='Demon', stages=[
         S('Base', ['Pacto Infernal: entrega 3 corações para golpear mais forte e correr mais por 20 s', 'O fogo não o fere', 'Toque Infernal: a mão vazia acende fogo']),

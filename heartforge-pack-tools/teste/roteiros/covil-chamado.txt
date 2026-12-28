@@ -1,0 +1,327 @@
+# O Chamado: ossos de dragão no coração do Salão trazem um dragão adulto, que pousa longe.
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort IceAndFireCE uranus jupiter
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd time set noon
+cmd gamemode survival
+cmd difficulty normal
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+cmd heartforge tier set 4
+cmd fill 8 -60 -4 8 -58 4 minecraft:diamond_block
+cmd fill -8 -60 -8 -8 -60 8 minecraft:iron_block
+cmd fill -8 -59 -8 -8 -59 8 minecraft:emerald_block
+cmd fill -8 -58 -8 -8 -58 8 minecraft:gold_block
+cmd fill -8 -57 -8 -8 -57 0 minecraft:lapis_block
+cmd tp @s 0.5 -60 -1.5 0 40
+wait 80
+cmd fill -3 -60 -3 3 -58 3 minecraft:air
+cmd item replace entity @s weapon.mainhand with comamigos_balance:ember_heart[block_entity_data={id:"comamigos_balance:ember_heart",built:2}]
+wait 30
+use
+wait 50
+use
+wait 90
+cmd tp @s 0.5 -60 -3.5 0 20
+cmd item replace entity @s weapon.mainhand with iceandfire:dragonbone 9
+wait 20
+use
+wait 15
+shotgui ch-0-toca
+cmd data merge block 0 -60 0 {built:3}
+wait 10
+cmd item replace entity @s weapon.mainhand with minecraft:air
+wait 10
+use
+wait 110
+cmd tp @s 0.5 -60 -4.5 0 10
+cmd item replace entity @s weapon.mainhand with iceandfire:dragonbone 9
+wait 20
+use
+wait 15
+shotgui ch-1-era
+cmd heartforge tier set 5
+wait 20
+use
+wait 15
+shotgui ch-2-fogo
+signature on
+wait 165
+signature off
+wait 30
+use
+wait 12
+shotgui ch-3-chamado
+cmd data get entity @s NeoForgeData.hf_lair_call
+cmd data get entity @s SelectedItem
+wait 60
+shotgui ch-4-osso
+use
+wait 15
+cmd gamemode creative
+cmd tp @s 500 -60 0
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-00
+cmd tp @s 462 -60 191
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-01
+cmd tp @s 354 -60 354
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-02
+cmd tp @s 191 -60 462
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-03
+cmd tp @s 0 -60 500
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-04
+cmd tp @s -191 -60 462
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-05
+cmd tp @s -354 -60 354
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-06
+cmd tp @s -462 -60 191
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-07
+cmd tp @s -500 -60 0
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-08
+cmd tp @s -462 -60 -191
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-09
+cmd tp @s -354 -60 -354
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-10
+cmd tp @s -191 -60 -462
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-11
+cmd tp @s -0 -60 -500
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-12
+cmd tp @s 191 -60 -462
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-13
+cmd tp @s 354 -60 -354
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-14
+cmd tp @s 462 -60 -191
+wait 40
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:fire_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:fire_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:ice_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:ice_dragon] run tp @s ~ ~6 ~-26 0 10
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s AgeTicks
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Health
+cmd execute as @e[type=iceandfire:lightning_dragon] run data get entity @s Gender
+cmd execute at @e[type=iceandfire:lightning_dragon] run tp @s ~ ~6 ~-26 0 10
+wait 12
+shot ch-5-15
+cmd data get entity @s NeoForgeData.hf_lair_call
+cmd tp @s 0.5 -60 -4.5 0 10
+wait 60
+cmd gamemode survival
+use
+wait 12
+shotgui ch-6-de-novo
+quit

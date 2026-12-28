@@ -723,6 +723,54 @@
   "Algo se aproxima do covil, vindo do %s.",
   "Something draws near the lair, from the %s."
  ],
+ "comamigos_balance.lair.call_small": [
+  "O chamado só atravessa o céu a partir desta forma do covil: %s.",
+  "The call only crosses the sky from this form of the lair on: %s."
+ ],
+ "comamigos_balance.lair.call_young": [
+  "Os grandes dragões ainda não escutam. O mundo precisa chegar à quinta era.",
+  "The great dragons do not listen yet. The world must reach its fifth era."
+ ],
+ "comamigos_balance.lair.call_sky": [
+  "Daqui o chamado não alcança céu nenhum.",
+  "From here the call reaches no sky at all."
+ ],
+ "comamigos_balance.lair.call_rest": [
+  "O céu ainda guarda o eco do último chamado. Dias que faltam: %s.",
+  "The sky still holds the echo of the last call. Days left: %s."
+ ],
+ "comamigos_balance.lair.call_bones": [
+  "O coração pede %s ossos de dragão.",
+  "The heart asks for %s dragon bones."
+ ],
+ "comamigos_balance.lair.call_fire": [
+  "Falta fogo na garganta. Encha-a antes de oferecer os ossos.",
+  "Your throat lacks fire. Fill it before you offer the bones."
+ ],
+ "comamigos_balance.lair.call_made": [
+  "Os ossos ardem e o céu responde: um dragão pousa para o lado do %s.",
+  "The bones burn and the sky answers: a dragon lands to the %s."
+ ],
+ "comamigos_balance.lair.call_point": [
+  "O osso estremece para o lado do %s: uns %s passos.",
+  "The bone shivers to the %s: some %s paces."
+ ],
+ "comamigos_balance.lair.call_moved": [
+  "O dragão não quis aquele chão e segue adiante, para o lado do %s.",
+  "The dragon did not care for that ground and moves on, to the %s."
+ ],
+ "comamigos_balance.lair.call_here": [
+  "Um rugido vem do %s. Ele está perto.",
+  "A roar comes from the %s. It is near."
+ ],
+ "comamigos_balance.lair.call_lost": [
+  "O dragão seguiu viagem. Os ossos voltam, e o coração pode chamar outra vez.",
+  "The dragon flew on. The bones return, and the heart may call again."
+ ],
+ "item.comamigos_balance.lair_piece.call": [
+  "Neste salão, %s ossos de dragão oferecidos ao coração,\ncom a garganta cheia de fogo, chamam um dragão selvagem.\nEle pousa longe, e o osso na mão aponta o rumo.",
+  "In this hall, %s dragon bones offered to the heart,\nwith a throat full of fire, call a wild dragon.\nIt lands far away, and a bone in the hand points the way."
+ ],
  "comamigos_balance.lair.north": [
   "norte",
   "north"

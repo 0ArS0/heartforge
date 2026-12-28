@@ -1,0 +1,39 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:mod_loaded",
+    "modid": "iceandfire"
+   }
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "HNH",
+  "CSC",
+  "DND"
+ ],
+ "key": {
+  "H": {
+   "item": "minecraft:chain"
+  },
+  "N": {
+   "item": "minecraft:netherite_ingot"
+  },
+  "C": {
+   "item": "minecraft:crying_obsidian"
+  },
+  "S": {
+   "item": "minecraft:wither_skeleton_skull"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:lair_skull",
+  "count": 1
+ }
+}

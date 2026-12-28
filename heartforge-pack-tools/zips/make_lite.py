@@ -10,7 +10,7 @@ L = ATL + 'instances/HeartforgeLite/'   # the user's tuned LITE: configs/options
 if not os.path.isdir(L):                  # no such instance on this machine: the light pack as published holds the same files
     L = ROOT + 'heartforge-pack-lite/'
 KEPT = list(dict.fromkeys(open(os.path.join(HERE, 'lite_kept.txt')).read().split('\n')))   # a name listed twice went twice into the zip
-SKIP_FILES = {'resourceful-config-web.json', 'sodium-fingerprint.json', 'teclas_aplicadas.txt'}
+SKIP_FILES = {'resourceful-config-web.json', 'sodium-fingerprint.json', 'teclas_aplicadas.txt', 'lembranca.txt', 'medidor.txt'}
 SKIP_DIRS = {'cache', 'search_index'}
 PACKS = ['FA+Player-v1.1.zip', 'FA+Player_Expressions-v1.2.zip', 'Heartforge Racas.zip', 'Icons v.1.14.zip', 'Refined Buckets 3.0.zip', 'Shiny Hearts.zip', 'Tears & Cheers 1.3 - Panorama.zip',
          'Gentler Weather Sounds 2.3.0.zip', 'Heartforge - Ajustes.zip']
