@@ -1,6 +1,8 @@
 """What the altars of altares.py begin with and what raises them: for each lineage the core (one block) and four pieces (two blocks a side,
 shrunk to one in the hand), made of the same materials.
-usage: python altares_pecas.py <preview dir> [demon elf ent fallen]"""
+usage: python altares_pecas.py <preview dir> [demon elf ent fallen]
+       python altares_pecas.py --export      writes, for the five sizes and the pieces, assets/comamigos_balance/lair/<lineage>_*.bin (tier/LairForm),
+       textures/block/lair/<lineage>/*.png and the images of the meter, textures/gui/forge/*.png (client/ForgeMeter)"""
 import math
 import os
 import sys
@@ -312,8 +314,53 @@ PIECES = {'demon': {'horns': demon_horns, 'ram': demon_ram, 'seal': demon_seal, 
           'ent': {'sprout': ent_sprout, 'knot': ent_knot, 'mask': ent_mask, 'crown': ent_crown},
           'fallen': {'urn': fallen_urn, 'hand': fallen_hand, 'ribs': fallen_ribs, 'crown': fallen_crown}}
 
+# the plate of the meter: its line of metal (dark, bright, when ready) and its claws
+PLATES = {'demon': (((120, 34, 28), (196, 70, 40), (111, 228, 220)), (120, 88, 74)), 'elf': (((118, 130, 150), (185, 198, 216), (225, 240, 255)), (206, 216, 230)),
+          'ent': (((92, 66, 36), (102, 136, 57), (253, 213, 102)), (132, 98, 59)), 'fallen': (((74, 56, 128), (138, 100, 255), (200, 184, 255)), (200, 188, 168))}
+# what shines breathes: how fast, and in what rhythm
+BREATH = {'demon': (3, lambda q: 0.5 + 0.5 * math.sin(2 * math.pi * q)), 'elf': (6, lambda q: 0.5 + 0.5 * math.sin(2 * math.pi * q)), 'ent': (5, lambda q: 0.5 + 0.5 * math.sin(2 * math.pi * q)),
+          'fallen': (3, lambda q: max(math.exp(-((q - 0.12) / 0.07) ** 2), 0.6 * math.exp(-((q - 0.36) / 0.08) ** 2)))}
+
+
+def write():
+    import json
+    from PIL import Image
+    from altares import BUILD, RAMPS, SHINE
+    from covil import hx
+    from covil_medidor import icon, plate
+    from covil_vol import MATS, export
+    res = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'assets', 'comamigos_balance')
+    save = lambda a, *p: (os.makedirs(os.path.dirname(os.path.join(res, 'textures', *p)), exist_ok=True), Image.fromarray(a.clip(0, 255).astype('uint8')).save(os.path.join(res, 'textures', *p)))
+    for race in SETS:
+        use(race)
+        tex = textures(race)
+        for i, m in enumerate(MATS[1:], 1):
+            t = tex[i]
+            if m in SHINE:
+                ramp = np.array([hx(q) for q in RAMPS[race][m].split()], float)
+                rank = np.unique(t.mean(2), return_inverse=True)[1].reshape(16, 16)
+                time, beat = BREATH[race]
+                t = np.concatenate([ramp[np.clip(np.round(rank - 0.4 + 1.1 * beat(f / 16)), 0, len(ramp) - 1).astype(int)] for f in range(16)])
+                here = os.path.join(res, 'textures', 'block', 'lair', race)
+                os.makedirs(here, exist_ok=True)
+                with open(os.path.join(here, m + '.png.mcmeta'), 'w', encoding='utf8', newline='\n') as f:
+                    json.dump({'animation': {'frametime': time, 'interpolate': True}}, f)
+            save(t, 'block', 'lair', race, m + '.png')
+        for n, f in {1: CORES[race], **BUILD[race]}.items():
+            export(f(), os.path.join(res, 'lair', f'{race}_{n}.bin'))
+        for name, f in PIECES[race].items():
+            v = f()
+            export(v, os.path.join(res, 'lair', f'{race}_{name}.bin'))
+            save(icon(v, tex), 'gui', 'forge', f'{race}_{name}.png')
+        save(plate(False, *PLATES[race]), 'gui', 'forge', f'plate_{race}.png')
+        save(plate(True, *PLATES[race]), 'gui', 'forge', f'plate_{race}_ready.png')
+
+
 if __name__ == '__main__':
     from PIL import Image
+    if sys.argv[1] == '--export':
+        write()
+        sys.exit()
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     races = sys.argv[2:] or list(SETS)

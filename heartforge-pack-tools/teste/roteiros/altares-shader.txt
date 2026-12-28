@@ -1,0 +1,125 @@
+# Os quatro tronos sob shader, de dia e de noite, com a medida de FPS de cada um e a do chao vazio.
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort + iris-neoforge sodium-neoforge
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd time set 3000
+cmd heartforge tier set 7
+cmd fill -40 -61 -40 40 -61 40 minecraft:grass_block
+shaders on
+wait 200
+cmd time set 3000
+cmd gamemode survival
+cmd origin set @s neoorigins:origin origins_fantasy:fiend
+wait 30
+cmd gamemode survival
+cmd tp @s 0.5 -60 -2.5 0 60
+wait 8
+cmd item replace entity @s weapon.mainhand with comamigos_balance:pact_altar[block_entity_data={id:"comamigos_balance:ember_heart",built:5}]
+wait 6
+use
+wait 20
+use
+wait 90
+cmd execute if block 0 -60 -2 comamigos_balance:pact_altar[nivel=5] run say demon forma 5 em pe
+hud off
+cmd gamemode spectator
+cmd tp @s 7.5 -54 -13.5 33 18
+wait 60
+shot sh-demon-dia
+fps demon_shader
+wait 110
+cmd time set 18000
+wait 60
+shot sh-demon-noite
+cmd fill -8 -60 -9 8 -48 8 minecraft:air
+cmd kill @e[type=item]
+wait 4
+cmd time set 3000
+cmd gamemode survival
+cmd origin set @s neoorigins:origin origins_fantasy:elf
+wait 30
+cmd gamemode survival
+cmd tp @s 0.5 -60 -2.5 0 60
+wait 8
+cmd item replace entity @s weapon.mainhand with comamigos_balance:moon_mirror[block_entity_data={id:"comamigos_balance:ember_heart",built:5}]
+wait 6
+use
+wait 20
+use
+wait 90
+cmd execute if block 0 -60 -2 comamigos_balance:moon_mirror[nivel=5] run say elf forma 5 em pe
+hud off
+cmd gamemode spectator
+cmd tp @s 7.5 -54 -13.5 33 18
+wait 60
+shot sh-elf-dia
+fps elf_shader
+wait 110
+cmd time set 18000
+wait 60
+shot sh-elf-noite
+cmd fill -8 -60 -9 8 -48 8 minecraft:air
+cmd kill @e[type=item]
+wait 4
+cmd time set 3000
+cmd gamemode survival
+cmd origin set @s neoorigins:origin comamigos_balance:ent
+wait 30
+cmd gamemode survival
+cmd tp @s 0.5 -60 -2.5 0 60
+wait 8
+cmd item replace entity @s weapon.mainhand with comamigos_balance:mother_seed[block_entity_data={id:"comamigos_balance:ember_heart",built:5}]
+wait 6
+use
+wait 20
+use
+wait 90
+cmd execute if block 0 -60 -2 comamigos_balance:mother_seed[nivel=5] run say ent forma 5 em pe
+hud off
+cmd gamemode spectator
+cmd tp @s 7.5 -54 -13.5 33 18
+wait 60
+shot sh-ent-dia
+fps ent_shader
+wait 110
+cmd time set 18000
+wait 60
+shot sh-ent-noite
+cmd fill -8 -60 -9 8 -48 8 minecraft:air
+cmd kill @e[type=item]
+wait 4
+cmd time set 3000
+cmd gamemode survival
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+wait 30
+cmd gamemode survival
+cmd tp @s 0.5 -60 -2.5 0 60
+wait 8
+cmd item replace entity @s weapon.mainhand with comamigos_balance:broken_reliquary[block_entity_data={id:"comamigos_balance:ember_heart",built:5}]
+wait 6
+use
+wait 20
+use
+wait 90
+cmd execute if block 0 -60 -2 comamigos_balance:broken_reliquary[nivel=5] run say fallen forma 5 em pe
+hud off
+cmd gamemode spectator
+cmd tp @s 7.5 -54 -13.5 33 18
+wait 60
+shot sh-fallen-dia
+fps fallen_shader
+wait 110
+cmd time set 18000
+wait 60
+shot sh-fallen-noite
+cmd fill -8 -60 -9 8 -48 8 minecraft:air
+cmd kill @e[type=item]
+wait 4
+cmd time set 3000
+wait 60
+fps vazio_shader
+wait 110
+quit

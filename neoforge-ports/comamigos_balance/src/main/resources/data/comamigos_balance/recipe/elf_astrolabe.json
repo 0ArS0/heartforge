@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "HNH",
+  "CSC",
+  "DND"
+ ],
+ "key": {
+  "H": {
+   "item": "minecraft:glowstone"
+  },
+  "C": {
+   "item": "minecraft:amethyst_block"
+  },
+  "S": {
+   "item": "minecraft:heart_of_the_sea"
+  },
+  "N": {
+   "item": "minecraft:netherite_ingot"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:elf_astrolabe",
+  "count": 1
+ }
+}

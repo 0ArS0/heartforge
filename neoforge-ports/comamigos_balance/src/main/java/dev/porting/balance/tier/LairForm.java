@@ -22,7 +22,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -38,7 +37,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 /**
- * The great forms of the lair, from Toca to Trono: a sculpture that fills many blocks (looks3d/covil.py --export). The Coração de Brasa
+ * The great forms of the lair, from Toca to Trono: a sculpture that fills many blocks (looks3d/covil.py --export; the altars: altares_pecas.py --export). The Coração de Brasa
  * stands in the middle of its floor and every other block of it is a PartBlock, whose state says which piece it is and which way the whole
  * looks. The file has, for each block, a 4x4x4 mask of what is solid, its light, and what is seen of it (client.LairClient draws that).
  */
@@ -50,9 +49,10 @@ public final class LairForm {
     private final long[] solid;
     private final byte[] light;
 
-    private static final LairForm[] FORMS = new LairForm[6];
-    static final List<DeferredBlock<PartBlock>> PARTS = new java.util.ArrayList<>();
+    private static final LairForm[][] FORMS = new LairForm[Kin.values().length][6];
+    static final java.util.Map<Kin, List<DeferredBlock<PartBlock>>> PARTS = new java.util.EnumMap<>(Kin.class);
     private static final Long2ObjectOpenHashMap<VoxelShape> SHAPES = new Long2ObjectOpenHashMap<>();
+    private static Kin whose;
     private static int making;                                                       // the form of the block being built: its properties depend on it
 
     private LairForm(DataInputStream in) throws IOException {
@@ -73,14 +73,15 @@ public final class LairForm {
         return new DataInputStream(new BufferedInputStream(new GZIPInputStream(in)));
     }
 
-    public static synchronized LairForm of(int form) {
-        if (FORMS[form] == null)
-            try (DataInputStream in = open(String.valueOf(form))) {
-                FORMS[form] = new LairForm(in);
+    public static synchronized LairForm of(Kin kin, int form) {
+        LairForm[] mine = FORMS[kin.ordinal()];
+        if (mine[form] == null)
+            try (DataInputStream in = open(kin.file(form))) {
+                mine[form] = new LairForm(in);
             } catch (IOException e) {
                 throw new IllegalStateException(e);
             }
-        return FORMS[form];
+        return mine[form];
     }
 
     /** What is seen of a sculpture, block by block. */
@@ -116,11 +117,13 @@ public final class LairForm {
     }
 
     // ---- the blocks
-    static void register() {
+    static void register(Kin kin) {
+        List<DeferredBlock<PartBlock>> mine = new java.util.ArrayList<>();
+        PARTS.put(kin, mine);
         for (int f = 2; f <= 5; f++) {
             int form = f;
-            PARTS.add(Lair.BLOCKS.registerBlock("ember_lair_" + f, p -> { making = form; return new PartBlock(p, form); },
-                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(5f, 1200f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().noLootTable().dynamicShape()
+            mine.add(Lair.BLOCKS.registerBlock(kin.part + f, p -> { whose = kin; making = form; return new PartBlock(p, kin, form); },
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(5f, 1200f).sound(Lair.sound(kin)).noOcclusion().noLootTable().dynamicShape()
                             .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK).isValidSpawn((s, l, p, t) -> false)
                             .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false)
                             .lightLevel(s -> ((PartBlock) s.getBlock()).light(s))));
@@ -128,9 +131,9 @@ public final class LairForm {
     }
 
     /** The state of each block of a form around its heart, but the heart itself. y < 0: every layer. */
-    static void each(int form, BlockPos heart, Direction facing, int onlyY, java.util.function.BiConsumer<BlockPos, BlockState> f) {
-        LairForm m = of(form);
-        PartBlock b = PARTS.get(form - 2).get();
+    static void each(Kin kin, int form, BlockPos heart, Direction facing, int onlyY, java.util.function.BiConsumer<BlockPos, BlockState> f) {
+        LairForm m = of(kin, form);
+        PartBlock b = PARTS.get(kin).get(form - 2).get();
         int half = m.wide / 2;
         for (int y = Math.max(0, onlyY); y < (onlyY < 0 ? m.high : Math.min(m.high, onlyY + 1)); y++)
             for (int x = 0; x < m.wide; x++)
@@ -141,27 +144,27 @@ public final class LairForm {
     }
 
     /** The first block that is in the way of a form, or null. */
-    static BlockPos obstacle(Level l, int form, BlockPos heart, Direction facing) {
+    static BlockPos obstacle(Level l, Kin kin, int form, BlockPos heart, Direction facing) {
         BlockPos[] bad = {null};
-        each(form, heart, facing, -1, (at, s) -> {
+        each(kin, form, heart, facing, -1, (at, s) -> {
             if (bad[0] != null) return;
             BlockState now = l.getBlockState(at);
-            if (l.isOutsideBuildHeight(at) || !now.canBeReplaced() && !(now.getBlock() instanceof PartBlock p && heart.equals(p.heart(at, now)))) bad[0] = at;
+            if (l.isOutsideBuildHeight(at) || !now.canBeReplaced() && !(now.getBlock() instanceof PartBlock p && p.kin == kin && heart.equals(p.heart(at, now)))) bad[0] = at;
         });
         return bad[0];
     }
 
     /** Takes away every block that belongs to this heart. */
-    static void clear(Level l, BlockPos heart) {
+    static void clear(Level l, BlockPos heart, Kin kin) {
         for (BlockPos at : BlockPos.betweenClosed(heart.offset(-5, 0, -5), heart.offset(5, 11, 5))) {
             BlockState s = l.getBlockState(at);
-            if (s.getBlock() instanceof PartBlock p && heart.equals(p.heart(at, s))) l.setBlock(at, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16 | 32);
+            if (s.getBlock() instanceof PartBlock p && p.kin == kin && heart.equals(p.heart(at, s))) l.setBlock(at, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16 | 32);
         }
     }
 
     /** The solid part of one block of a form. */
-    static VoxelShape shape(int form, int x, int y, int z, Direction facing) {
-        LairForm m = of(form);
+    static VoxelShape shape(Kin kin, int form, int x, int y, int z, Direction facing) {
+        LairForm m = of(kin, form);
         long bits = m.solid[m.index(x, y, z)];
         int turns = turns(facing);
         long key = bits * 31 + turns;
@@ -186,50 +189,52 @@ public final class LairForm {
         }
     }
 
-    static int light(int form, int x, int y, int z) {
-        LairForm m = of(form);
+    static int light(Kin kin, int form, int x, int y, int z) {
+        LairForm m = of(kin, form);
         return m.light[m.index(x, y, z)];
     }
 
     public static final class PartBlock extends Block {
         public static final net.minecraft.world.level.block.state.properties.DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+        public final Kin kin;
         public final int form;
         IntegerProperty x, y, z;
 
-        PartBlock(Properties p, int form) {
+        PartBlock(Properties p, Kin kin, int form) {
             super(p);
+            this.kin = kin;
             this.form = form;
             registerDefaultState(stateDefinition.any().setValue(FACING, Direction.SOUTH));
         }
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-            LairForm m = of(making);
+            LairForm m = of(whose, making);
             x = IntegerProperty.create("x", 0, m.wide - 1);
             y = IntegerProperty.create("y", 0, m.high - 1);
             z = IntegerProperty.create("z", 0, m.wide - 1);
             b.add(FACING, x, y, z);
         }
 
-        int light(BlockState s) { return LairForm.light(making, s.getValue(x), s.getValue(y), s.getValue(z)); }
+        int light(BlockState s) { return LairForm.light(whose, making, s.getValue(x), s.getValue(y), s.getValue(z)); }
 
-        public int cell(BlockState s) { return of(form).index(s.getValue(x), s.getValue(y), s.getValue(z)); }
+        public int cell(BlockState s) { return of(kin, form).index(s.getValue(x), s.getValue(y), s.getValue(z)); }
 
         BlockPos heart(BlockPos at, BlockState s) {
-            int half = of(form).wide / 2;
+            int half = of(kin, form).wide / 2;
             BlockPos d = turn(s.getValue(x) - half, s.getValue(y), s.getValue(z) - half, turns(s.getValue(FACING)));
             return at.offset(-d.getX(), -d.getY(), -d.getZ());
         }
 
         @Override
-        public String getDescriptionId() { return Lair.BLOCK.get().getDescriptionId(); }
+        public String getDescriptionId() { return Lair.core(kin).getDescriptionId(); }
 
         @Override
         protected RenderShape getRenderShape(BlockState s) { return RenderShape.MODEL; }
 
         @Override
         protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
-            return shape(form, s.getValue(x), s.getValue(y), s.getValue(z), s.getValue(FACING));
+            return shape(kin, form, s.getValue(x), s.getValue(y), s.getValue(z), s.getValue(FACING));
         }
 
         @Override
@@ -242,7 +247,7 @@ public final class LairForm {
         protected boolean isPathfindable(BlockState s, PathComputationType t) { return false; }
 
         @Override
-        public ItemStack getCloneItemStack(LevelReader l, BlockPos pos, BlockState s) { return new ItemStack(Lair.ITEM.get()); }
+        public ItemStack getCloneItemStack(LevelReader l, BlockPos pos, BlockState s) { return new ItemStack(Lair.core(kin)); }
 
         @Override
         protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos pos, Player who, BlockHitResult hit) {
@@ -251,7 +256,7 @@ public final class LairForm {
 
         @Override
         protected ItemInteractionResult useItemOn(ItemStack st, BlockState s, Level l, BlockPos pos, Player who, InteractionHand hand, BlockHitResult hit) {
-            if (!(st.getItem() instanceof LairPiece) && !LairCall.bone(st)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            if (!(st.getItem() instanceof LairPiece) && !(kin == Kin.DRACONIC && LairCall.bone(st))) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             Lair.touch(l, heart(pos, s), who, st);
             return ItemInteractionResult.sidedSuccess(l.isClientSide);
         }
@@ -260,7 +265,7 @@ public final class LairForm {
         @Override
         public BlockState playerWillDestroy(Level l, BlockPos pos, BlockState s, Player who) {
             BlockPos h = heart(pos, s);
-            if (!l.isClientSide && l.getBlockState(h).is(Lair.BLOCK.get())) l.destroyBlock(h, !who.isCreative(), who);
+            if (!l.isClientSide && l.getBlockState(h).is(Lair.core(kin))) l.destroyBlock(h, !who.isCreative(), who);
             return super.playerWillDestroy(l, pos, s, who);
         }
 
@@ -269,13 +274,13 @@ public final class LairForm {
             super.onRemove(s, l, pos, now, moved);
             if (l.isClientSide || Lair.shaping || now.getBlock() instanceof PartBlock) return;
             BlockPos h = heart(pos, s);
-            if (l.getBlockState(h).is(Lair.BLOCK.get())) l.destroyBlock(h, true);
+            if (l.getBlockState(h).is(Lair.core(kin))) l.destroyBlock(h, true);
         }
 
         @Override
         public void animateTick(BlockState s, Level l, BlockPos pos, RandomSource r) {
-            if (s.getLightEmission() < 11 || r.nextInt(24) != 0) return;
-            l.addParticle(r.nextInt(4) == 0 ? ParticleTypes.LAVA : ParticleTypes.SMALL_FLAME, pos.getX() + r.nextDouble(), pos.getY() + 0.3 + r.nextDouble() * 0.7, pos.getZ() + r.nextDouble(), 0, 0.01, 0);
+            if (s.getLightEmission() < 11 || r.nextInt(kin == Kin.DRACONIC ? 24 : 48) != 0) return;
+            l.addParticle(kin != Kin.DRACONIC ? kin.spark : r.nextInt(4) == 0 ? ParticleTypes.LAVA : ParticleTypes.SMALL_FLAME, pos.getX() + r.nextDouble(), pos.getY() + 0.3 + r.nextDouble() * 0.7, pos.getZ() + r.nextDouble(), 0, 0.01, 0);
         }
     }
 }

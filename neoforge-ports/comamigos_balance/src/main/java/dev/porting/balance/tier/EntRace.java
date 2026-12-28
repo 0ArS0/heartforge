@@ -91,7 +91,7 @@ public final class EntRace {
     static final class St {
         boolean ent, forest, dryWarned, emptyWarned;
         int still, sun, crack, leaf = 3, lastTouch, fire;
-        float drain;
+        float drain, extra;
         long rootUntil, rootCd, rootsCd;
         double lx, ly, lz;
     }
@@ -236,6 +236,11 @@ public final class EntRace {
         else if (l.isRainingAt(head) || l.isRainingAt(feet.above())) gain = l.isThundering() ? 2 : 1;
         if (rooted) gain = Math.max(gain * 2, soil ? 1 : 0);
         if (gain > 0) {
+            s.extra += gain * (Lair.pace(sp) - 1);                                    // at the seed the sap rises faster
+            if (s.extra >= 1f) {
+                s.extra--;
+                gain++;
+            }
             addWater(sp, Math.min(gain, MAX - h));
             h = Math.min(MAX, h + gain);
             s.drain = 0;
@@ -248,7 +253,7 @@ public final class EntRace {
                 rate = b.getBaseTemperature() >= 1.0f && !b.hasPrecipitation() ? 1f / 10f : 1f / 30f;
             }
             if (sp.isOnFire()) rate += 2f;
-            s.drain += rate;
+            s.drain += rate / Lair.pace(sp);
             if (s.drain >= 1f && h > 0) {
                 int d = Math.min(h, (int) s.drain);
                 addWater(sp, -d);
@@ -259,7 +264,8 @@ public final class EntRace {
         s.leaf = h >= 70 ? 3 : h >= 40 ? 2 : h >= 20 ? 1 : 0;
 
         // ---- dryness
-        if (h <= 15) {
+        boolean home = Lair.sheltered(sp);                                            // there thirst does not bite
+        if (h <= 15 && !home) {
             buff(sp, MobEffects.MOVEMENT_SLOWDOWN, 60, 0);
             buff(sp, MobEffects.WEAKNESS, 60, 0);
             if (!s.dryWarned) {
@@ -267,7 +273,7 @@ public final class EntRace {
                 say(sp, "Sua seiva engrossa: a madeira começa a ressecar.", ChatFormatting.GOLD);
             }
         } else if (h > 30) s.dryWarned = false;
-        if (h <= 0) {
+        if (h <= 0 && !home) {
             buff(sp, MobEffects.DIG_SLOWDOWN, 60, 0);
             if (!s.emptyWarned) {
                 s.emptyWarned = true;
@@ -281,6 +287,8 @@ public final class EntRace {
             s.emptyWarned = false;
             s.crack = 0;
         }
+
+        if (rooted) LairPiece.heat(sp, Kin.ENT);
 
         // ---- photosynthesis
         boolean sunlit = l.dimensionType().hasSkyLight() && !l.dimensionType().hasCeiling() && l.isDay()
@@ -433,7 +441,7 @@ public final class EntRace {
         int h = water(sp);
         int regen = h >= 80 ? 1 : h >= 20 ? 0 : -1;
         int res = h >= 80 ? (WingLoad.raceTier(sp) >= 3 ? 2 : 1) : h >= 50 ? 1 : 0;
-        addWater(sp, -Math.min(h, ROOT_COST));
+        addWater(sp, -Math.min(h, Math.round(Lair.cost(sp, ROOT_COST))));
         s.rootUntil = t + ROOT_TICKS;
         s.rootCd = t + ROOT_CD;
         if (regen >= 0) buff(sp, MobEffects.REGENERATION, ROOT_TICKS, regen);
@@ -493,12 +501,13 @@ public final class EntRace {
             return;
         }
         int h = water(sp);
-        if (h < ROOTS_COST) {
+        int price = Math.round(Lair.cost(sp, ROOTS_COST));
+        if (h < price) {
             say(sp, "Raízes Predatórias: seiva de menos para chamar as raízes.", ChatFormatting.GOLD);
             return;
         }
         double r = s.forest || s.rootUntil > t ? 8 : 5;
-        addWater(sp, -ROOTS_COST);
+        addWater(sp, -price);
         s.rootsCd = t + (RaceRules.aff(sp) == RaceRules.Aff.ROOT_WALL ? ROOTS_CD_SENTINEL : ROOTS_CD);
         // the roots spread out from the Ent as a wave (1 block every 2 ticks); a creature is caught when the wave reaches it
         final double ox = sp.getX(), oy = sp.getY(), oz = sp.getZ();

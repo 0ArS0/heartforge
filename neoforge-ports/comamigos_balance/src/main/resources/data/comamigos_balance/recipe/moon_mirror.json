@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "OMO",
+  "GDG",
+  "OBO"
+ ],
+ "key": {
+  "O": {
+   "item": "minecraft:amethyst_block"
+  },
+  "M": {
+   "item": "minecraft:glowstone"
+  },
+  "B": {
+   "item": "minecraft:glowstone"
+  },
+  "G": {
+   "item": "minecraft:gold_block"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:moon_mirror",
+  "count": 1
+ }
+}

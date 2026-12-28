@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "OMO",
+  "GDG",
+  "OBO"
+ ],
+ "key": {
+  "O": {
+   "item": "minecraft:polished_deepslate"
+  },
+  "M": {
+   "item": "minecraft:amethyst_block"
+  },
+  "B": {
+   "item": "minecraft:amethyst_block"
+  },
+  "G": {
+   "item": "minecraft:gold_block"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:broken_reliquary",
+  "count": 1
+ }
+}

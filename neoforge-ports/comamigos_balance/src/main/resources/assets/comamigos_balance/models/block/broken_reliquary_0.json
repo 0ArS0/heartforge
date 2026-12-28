@@ -1,0 +1,7 @@
+{
+ "loader": "comamigos_balance:lair",
+ "form": "fallen_1",
+ "kin": "fallen",
+ "cold": true,
+ "render_type": "minecraft:solid"
+}

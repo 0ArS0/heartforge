@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "nivel=0": {
+   "model": "comamigos_balance:block/pact_altar_0"
+  },
+  "nivel=1": {
+   "model": "comamigos_balance:block/pact_altar_1"
+  },
+  "nivel=2": {
+   "model": "comamigos_balance:block/pact_altar_2"
+  },
+  "nivel=3": {
+   "model": "comamigos_balance:block/pact_altar_3"
+  },
+  "nivel=4": {
+   "model": "comamigos_balance:block/pact_altar_4"
+  },
+  "nivel=5": {
+   "model": "comamigos_balance:block/pact_altar_5"
+  }
+ }
+}

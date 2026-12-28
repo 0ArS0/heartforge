@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/block",
+ "loader": "comamigos_balance:lair",
+ "form": "elf_astrolabe",
+ "kin": "elf",
+ "render_type": "minecraft:solid"
+}

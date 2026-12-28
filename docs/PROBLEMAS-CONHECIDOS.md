@@ -184,6 +184,8 @@ acrescente-o aqui no mesmo pull request que o corrige.
   o nome que falta à chamada (a barra de armadura detalhada, por exemplo, pede `EclipseUI`).
 - **O mundo do cliente leve é pacífico.** Criatura hostil invocada some na hora ("No entity was found"). Ponha
   `cmd difficulty normal` no começo do roteiro que precisa de monstro ou chefe.
+- **Cura instantânea fere o Demônio.** `effect give @s instant_health` num roteiro mata quem ainda está com esse sangue: troque a linhagem
+  antes de curar.
 - **O mundo do cliente leve está no primeiro patamar.** Equipamento de patamar mais alto rende menos ali (diamante
   completo dá 15 de armadura, não 20). Conte com isso ao comparar números com o servidor.
 - **O Colosso de Ferro não aceita dano por comando.** O Ferrous Wroughtnaut só é ferido logo depois do próprio

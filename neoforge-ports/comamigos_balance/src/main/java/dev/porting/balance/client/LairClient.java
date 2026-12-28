@@ -46,14 +46,20 @@ import net.neoforged.neoforge.common.util.TriState;
 public final class LairClient {
     private LairClient() {}
 
-    private static final String[] MATS = {"", "stone", "scale", "bone", "gold", "coin", "skin", "crust", "lava", "red", "gemr", "gemg", "gemb", "brick"};
-    private static final int LAVA = 8;
+    /** The materials of each lineage, in the order of its sculptures (looks3d/covil_vol.py, altares.py): textures/block/lair[/lineage]. */
+    private static final java.util.Map<String, String[]> MATS = java.util.Map.of(
+            "draconic", new String[] {"", "stone", "scale", "bone", "gold", "coin", "skin", "crust", "lava", "red", "gemr", "gemg", "gemb", "brick"},
+            "demon", new String[] {"", "stone", "brick", "lava", "horn", "bone", "gold", "iron", "ash", "crim", "wax", "soul"},
+            "elf", new String[] {"", "stone", "brick", "lava", "silver", "bark", "leaf", "leafl", "night", "gold", "water"},
+            "ent", new String[] {"", "stone", "brick", "lava", "wood", "woodd", "moss", "leaf", "leafl", "leafd", "bloom", "shroom", "hive"},
+            "fallen", new String[] {"", "stone", "brick", "lava", "bone", "iron", "hide", "heart", "flesh", "wax", "skin"});
+    private static final java.util.Set<String> SHINE = java.util.Set.of("lava", "soul");
     private static final Direction[] DIRS = {Direction.EAST, Direction.WEST, Direction.UP, Direction.DOWN, Direction.SOUTH, Direction.NORTH};
 
     public static void register(IEventBus modBus) {
         modBus.addListener(ModelEvent.RegisterGeometryLoaders.class, e -> e.register(ResourceLocation.fromNamespaceAndPath(ComamigosBalance.MOD_ID, "lair"), new Loader()));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((s, l, p, i) -> grey(i), Lair.blocks()));
-        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> Lair.PIECES.forEach(q -> e.register((s, i) -> grey(i), q.get())));
+        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> Lair.GOODS.forEach(q -> e.register((s, i) -> grey(i), q.get())));
         // the outline of so jagged a thing is only noise
         NeoForge.EVENT_BUS.addListener(RenderHighlightEvent.Block.class, e -> {
             if (e.getCamera().getEntity().level().getBlockState(e.getTarget().getBlockPos()).getBlock() instanceof LairForm.PartBlock) e.setCanceled(true);
@@ -68,28 +74,38 @@ public final class LairClient {
 
     private static final class Loader implements IGeometryLoader<Geometry> {
         @Override
-        public Geometry read(JsonObject json, JsonDeserializationContext c) { return new Geometry(json.get("form").getAsString()); }
+        public Geometry read(JsonObject json, JsonDeserializationContext c) { 
+            return new Geometry(json.get("form").getAsString(), json.has("kin") ? json.get("kin").getAsString() : "draconic", json.has("cold"));
+        }
     }
 
-    private record Geometry(String form) implements IUnbakedGeometry<Geometry> {
+    private record Geometry(String form, String kin, boolean cold) implements IUnbakedGeometry<Geometry> {
         @Override
         public BakedModel bake(IGeometryBakingContext c, ModelBaker b, Function<Material, TextureAtlasSprite> sprites, ModelState state, ItemOverrides o) {
-            TextureAtlasSprite[] s = new TextureAtlasSprite[MATS.length];
-            for (int i = 1; i < s.length; i++)
-                s[i] = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, ResourceLocation.fromNamespaceAndPath(ComamigosBalance.MOD_ID, "block/lair/" + MATS[i])));
-            return new Model(form, s, c.getTransforms());
+            String[] mats = MATS.get(kin);
+            TextureAtlasSprite[] s = new TextureAtlasSprite[mats.length];
+            int lit = 0;
+            for (int i = 1; i < s.length; i++) {
+                boolean shines = SHINE.contains(mats[i]);
+                if (shines && !cold) lit |= 1 << i;
+                s[i] = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, ResourceLocation.fromNamespaceAndPath(ComamigosBalance.MOD_ID,
+                        "block/lair/" + (kin.equals("draconic") ? "" : kin + "/") + (shines && cold ? "stone" : mats[i]))));
+            }
+            return new Model(form, s, lit, c.getTransforms());
         }
     }
 
     private static final class Model implements IDynamicBakedModel {
         private final String form;
         private final TextureAtlasSprite[] sprites;
+        private final int lit;                                                       // which materials shine, one bit each
         private final ItemTransforms transforms;
         private volatile LairForm.Quad[][] faces;                                    // read when first needed: most worlds never see a throne
         private volatile AtomicReferenceArray<List<BakedQuad>> baked;
         private volatile List<BakedQuad> item;
 
-        Model(String form, TextureAtlasSprite[] sprites, ItemTransforms transforms) {
+        Model(String form, TextureAtlasSprite[] sprites, int lit, ItemTransforms transforms) {
+            this.lit = lit;
             this.form = form;
             this.sprites = sprites;
             this.transforms = transforms;
@@ -108,12 +124,12 @@ public final class LairClient {
             if (s == null) return item();
             int cell, turns;
             if (s.getBlock() instanceof LairForm.PartBlock b) {
-                if (!form.equals(String.valueOf(b.form))) return List.of();
+                if (!form.equals(b.kin.file(b.form))) return List.of();
                 cell = b.cell(s);
                 turns = LairForm.turns(s.getValue(LairForm.PartBlock.FACING));
-            } else if (s.getBlock() instanceof Lair.HeartBlock) {
-                int n = Integer.parseInt(form), half = LairForm.of(n).wide / 2;
-                cell = LairForm.of(n).index(half, 0, half);
+            } else if (s.getBlock() instanceof Lair.HeartBlock b) {
+                LairForm f = LairForm.of(b.kin, Math.max(1, s.getValue(Lair.HeartBlock.LEVEL)));
+                cell = f.index(f.wide / 2, 0, f.wide / 2);
                 turns = LairForm.turns(s.getValue(Lair.HeartBlock.FACING));
             } else return List.of();
             int at = cell * 4 + turns;
@@ -126,10 +142,11 @@ public final class LairClient {
             return out;
         }
 
-        /** A piece in the hand: two blocks a side, shrunk to one. */
+        /** A piece in the hand: two blocks a side, shrunk to one; a core is one block as it is. */
         private List<BakedQuad> item() {
             if (item != null) return item;
             List<BakedQuad> out = new ArrayList<>();
+            if (faces.length == 1 && faces[0] != null) for (LairForm.Quad q : faces[0]) out.add(bake(q, 0, 0, 0, 0, 1));
             for (int i = 0; i < faces.length && faces.length == 8; i++)
                 if (faces[i] != null) for (LairForm.Quad q : faces[i]) out.add(bake(q, 0, (i >> 2) * 16, (i >> 1 & 1) * 16, (i & 1) * 16, 0.5f));
             return item = List.copyOf(out);
@@ -154,7 +171,7 @@ public final class LairClient {
                 case WEST -> new float[][] {{x0, y1, z0}, {x0, y0, z0}, {x0, y0, z1}, {x0, y1, z1}};
                 case EAST -> new float[][] {{x1, y1, z1}, {x1, y0, z1}, {x1, y0, z0}, {x1, y1, z0}};
             };
-            boolean lit = q.mat() == LAVA;
+            boolean lit = (this.lit >> q.mat() & 1) != 0;
             TextureAtlasSprite s = sprites[q.mat()];
             QuadBakingVertexConsumer out = new QuadBakingVertexConsumer();
             out.setDirection(d);

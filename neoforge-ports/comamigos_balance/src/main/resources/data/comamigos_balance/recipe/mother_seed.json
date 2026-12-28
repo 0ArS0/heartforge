@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "OMO",
+  "GDG",
+  "OBO"
+ ],
+ "key": {
+  "O": {
+   "item": "minecraft:moss_block"
+  },
+  "M": {
+   "tag": "minecraft:saplings"
+  },
+  "B": {
+   "item": "minecraft:bone_block"
+  },
+  "G": {
+   "item": "minecraft:gold_block"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:mother_seed",
+  "count": 1
+ }
+}

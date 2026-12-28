@@ -31,13 +31,8 @@ No jogo: a base e as três primeiras evoluções das cinco raças, com os podere
 | IV | VI | 1.200 pontos, 7 tipos | O mal da raça não morde ali dentro. No covil: chuva e frio não esfriam as glândulas |
 | V | VII | 3.000 pontos, 9 tipos | O trono: criaturas fracas não atacam ninguém perto do dono, e a porta para a Encarnação |
 
-| Raça | Núcleo | Receita proposta | O que vale pontos |
-|---|---|---|---|
-| Dracônico | Coração de Brasa | 1 bloco de diamante, 2 de ouro, 2 de magma, 4 obsidianas. Cada forma maior pede uma peça temperada no próprio sopro | cobre 1, ferro 3, ouro 10, esmeralda 15, diamante 40, netherita 150, relíquia 75 a 250 |
-| Demon | Altar do Pacto | 1 bloco de ouro, 4 areias das almas, 4 tijolos do Nether | vela 1, fogo das almas 5, bloco de quartzo 5, magma 5, ouro 10, crânio 40, netherita 150 |
-| Ent | Semente-Mãe | 1 muda, 4 blocos de musgo, 4 blocos de osso | flor 1, árvore plantada 5, colmeia 15, espécie nova de planta 20, árvore gigante 75 |
-| Elfo | Espelho de Luar | 1 bloco de ametista, 4 vidros, 4 pós de pedra luminosa | lanterna 2, vidro colorido 1, ametista 10, estante 5, flor da noite 10, relíquia 75 a 250 |
-| Coração Caído | Relicário Partido | 1 fragmento de eco, 4 ametistas, 4 ardósias profundas | vela 1, sculk 3, ametista 10, osso 3, fragmento de eco 40, relíquia 75 a 250 |
+Núcleos, receitas, peças, tesouro e benefícios de cada raça, como estão no jogo: [ALTARES.md](ALTARES.md) (Demon, Elfo, Ent e
+Coração Caído) e [DRACONICO-SANGUE-VIVO.md](DRACONICO-SANGUE-VIVO.md) (covil). O trono ainda não abre a Encarnação: ela não existe.
 
 ## Equilíbrio proposto
 
