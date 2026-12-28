@@ -1,12 +1,12 @@
 """The hearts the Coração Caído takes (docs/CORACOES-TOMADOS.md): each one a small solid sculpture, after the icon it has in the bag.
-One drawing serves the hand and the chest. Being solid, it can be cut in equal slices (2, 3 or 4 hearts in one chest): the cut shows
-meat, and a seam of light runs where the slices meet.
+One drawing serves the hand and the chest. Being solid, 2, 3 or 4 of them can share one chest: each keeps
+its side and they grow into one another where they meet.
 usage: python coracoes.py <preview dir> [names]"""
 import os
 import sys
 
 from coracao_base import *  # noqa: F401,F403
-from coracao_base import _skin, cv, math, np
+from coracao_base import _blur, _skin, cv, math, np
 
 sin, cos, pi, hyp = np.sin, np.cos, math.pi, np.hypot
 
@@ -1125,19 +1125,59 @@ HEARTS = {n: globals()[n] for n in NAMES if n in globals()}
 
 
 # ------------------------------------------------------------------------------------------------ out
-def slices(names):
-    """The hearts of one chest: [(materials, rgb)], each only in its own slice. What touches the cut burns with the seam's light."""
-    out = []
-    for k, n in enumerate(names):
-        m, rgb = (a.copy() for a in colours(HEARTS[n]()))
-        mine, edge = sector(k, len(names))
-        m[~mine] = 0
-        s = edge & (m > 0)
-        deep = np.broadcast_to(np.arange(N)[None, None, :] > 34, m.shape)
-        rgb[s] = np.where(deep[s][:, None], TABLE[ID['seam'], 4], TABLE[ID['seam'], 1])
-        m[s] = ID['seam']
-        out.append((m, rgb))
-    return out
+def _spread(rgb, known, steps=12):
+    """The colours of the skin carried a little way in and out of it."""
+    c, k = np.where(known[..., None], rgb, 0).astype(np.float32), known.copy()
+    for _ in range(steps):
+        t, n = np.zeros_like(c), np.zeros(k.shape, np.float32)
+        for ax in range(3):
+            for d in (1, -1):
+                q = np.roll(k, d, ax)
+                t += np.roll(c, d, ax) * q[..., None]
+                n += q
+        new = ~k & (n > 0)
+        c[new] = t[new] / n[new][:, None]
+        k |= new
+    return c
+
+
+def fused(names):
+    """The hearts of one chest grown into one: (materials, rgb). Each keeps its own side, and where they meet there is no cut and no line:
+    along a crooked border one shape swells or sinks into the other, and so do the colours."""
+    if len(names) == 1:
+        return colours(HEARTS[names[0]]())
+    n, v = len(names), fresh(77)
+    x, y, z = grid(v)
+    x = x + 5.0 * (v.noise(x, y, z, 4.5) - 0.5)
+    y = y - 15.0 + 5.0 * (v.noise(x + 30, y, z, 4.5) - 0.5)
+    ang, r = np.arctan2(x, y), np.hypot(x, y)                             # clockwise from the top
+    turn = {2: pi / 2, 3: pi / 3, 4: pi / 4}[n]
+    parts = []
+    for k, name in enumerate(names):
+        h = HEARTS[name]()
+        m, rgb = colours(h)
+        away = np.abs((ang - turn - 2 * pi * k / n + pi) % (2 * pi) - pi)
+        parts.append((m, _spread(rgb, bare(h)), bare(h), rgb, r * np.sin(np.clip(pi / n - away, -pi / 2, pi / 2))))
+    D = np.stack([q[4] for q in parts])
+
+    def share(soft):
+        e = np.exp(np.clip((D - D.max(0)) / soft, -40, 0))
+        return e / e.sum(0)
+    form, tint = share(1.5), share(0.42)
+    body = sum(w * _blur(np.pad((q[0] > 0).astype(np.float32), 4), 1)[4:-4, 4:-4, 4:-4] for w, q in zip(form, parts))
+    who = D.argmax(0)
+    own = np.choose(who, [q[0] for q in parts])
+    core = tint.max(0) > 0.97
+    pure = form.max(0) > 0.985                                           # far from the border nothing is touched
+    solid = np.where(pure, own > 0, body > 0.5)
+    rgb = sum(w[..., None] * q[1] for w, q in zip(tint, parts))
+    mine = np.stack([q[3] for q in parts])
+    kept = np.take_along_axis(mine, who[None, ..., None], 0)[0]
+    skin = np.choose(who, [q[2] for q in parts])
+    rgb = np.where((core & skin)[..., None] | (pure & (own > 0))[..., None], kept, rgb)
+    m = np.where(solid, np.where(own > 0, own, ID['meat']), 0)
+    rgb = np.where(solid[..., None], np.round(rgb / 6) * 6, 0)
+    return m, np.clip(rgb, 0, 255).astype(np.uint8)
 
 
 def _one(a):

@@ -174,8 +174,9 @@ Hoje os efeitos do coração são fortes porque acabam logo (até resistência I
 - **Na mão** aparece a escultura, para você e para quem olha.
 - **No peito** o coração sai do escuro da cavidade: o meio vem à luz, as bordas e o fundo somem na sombra, as costelas passam na frente. E bate. Cada um do seu jeito: o de engrenagens gira, o do Wither bate três vezes, o de
   Ignis queima, o do Construto trava e volta.
-- **Dois, três ou quatro corações:** cada escultura é cortada em fatias iguais no gerador, com a face do corte fechada. As fatias encostam no mesmo plano e
-  nunca ocupam o mesmo espaço, então não há como uma atravessar a outra. Uma costura de luz une todas.
+- **Dois, três ou quatro corações:** cada um guarda o seu lado e eles crescem um no outro, sem linha e sem corte. Numa fronteira torta, a forma
+  de um incha ou afunda até virar a do outro, e as cores vão junto (aprovado em 28/12/2026; a costura de luz foi recusada).
+- **Volume:** o meio passa das costelas, cada costela marca a carne em vez de atravessar, e nervos escuros prendem o coração ao fundo.
 - **Com peitoral** o coração aparece por cima da armadura, como já acontece hoje. Se algum peitoral atrapalhar, o coração tem prioridade.
 - Ao comer: a cavidade se abre, o coração voa da mão, encaixa e dá a primeira batida. Ao morrer: ele se parte e apaga.
 
@@ -189,9 +190,9 @@ Hoje os efeitos do coração são fortes porque acabam logo (até resistência I
 | Memória | só carrega os corações que alguém por perto está usando |
 | Rede | uma mensagem ao mudar ou ao se aproximar, nada por instante |
 
-Medido nas 48 esculturas (28/12/2026, 64 voxels de lado, `coracoes.py`): forma e cores comprimidas somam 424 KB, dentro do limite. As fatias
-não ocupam espaço: o jogo corta a partir do volume inteiro. Faces, já juntando as planas e com a cor vinda de uma imagem: de 4.697 a 12.579 por
-coração inteiro. No peito, só com a metade da frente: 7.003 com um coração (Barão) e 4.745 com quatro.
+Medido nas 48 esculturas (28/12/2026, 64 voxels de lado, `coracoes.py`): forma e cores comprimidas somam 424 KB, dentro do limite. Os corações
+juntos não ocupam espaço: o jogo os funde a partir do volume inteiro. Faces, já juntando as planas e com a cor vinda de uma imagem: de 4.697 a 12.579 por
+coração inteiro. No peito, só com a metade da frente: cerca de 6.200 com um coração (Barão) e 4.650 com quatro.
 
 **O limite de 400 faces não vale mais** com esse nível de detalhe. Quem decide passa a ser a queda de FPS de 1%, medida no jogo. Se passar, o
 peito usa uma versão simplificada da mesma escultura, e a completa fica para a mão e para quem está perto. Ainda não foi medido.

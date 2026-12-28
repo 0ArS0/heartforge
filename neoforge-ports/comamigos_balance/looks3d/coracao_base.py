@@ -608,10 +608,16 @@ def _blur(a, r):
     return a
 
 
-def colours(v):
+def colours_loose(v):
+    """colours(), for something that is meant to be apart from the heart."""
+    return colours(v, False)
+
+
+def colours(v, whole=True):
     """(material, rgb 0-255) of every voxel. Everything the painter knows: the sun, the dark of the hollows at three sizes, the worn edge,
     the shine of what is wet, polished or cut in facets, the grain of each stuff, and the light that burning parts throw on their neighbours."""
-    settle(v)
+    if whole:
+        settle(v)
     m, l = v.m.astype(int), v.l
     f = m > 0
     X, Y, Z = grid(v)
@@ -651,25 +657,6 @@ def colours(v):
     rgb = np.clip(np.round(rgb / 6) * 6, 0, 255)
     rgb[~f] = 0
     return m, rgb.astype(np.uint8)
-
-
-def sector(k, n):
-    """Which voxels belong to slice k of n, seen from the front, clockwise from the top; a seam between them."""
-    q = (np.arange(N) + 0.5) * UNIT
-    x, y = np.meshgrid(q - 16, q - 15.0, indexing='ij')
-    if n == 1:
-        return np.ones((N, N, N), bool), np.zeros((N, N, N), bool)
-    a0 = {2: 0.0, 3: math.pi / 2 - 2 * math.pi / 3, 4: 0.0}[n]
-    ang = (math.pi / 2 - np.arctan2(y, x) - a0) % (2 * math.pi)
-    who = np.minimum((ang / (2 * math.pi / n)).astype(int), n - 1)
-    if n == 2:
-        who = (x < 0).astype(int)
-    mine = who == k
-    edge = np.zeros_like(mine)
-    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        edge |= mine & ~np.roll(np.roll(mine, dx, 0), dy, 1)
-    edge[0] = edge[-1] = edge[:, 0] = edge[:, -1] = False
-    return np.repeat(mine[:, :, None], N, 2), np.repeat(edge[:, :, None], N, 2)
 
 
 def quads(m, rgb, painted=True):
