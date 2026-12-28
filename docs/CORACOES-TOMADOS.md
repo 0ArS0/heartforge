@@ -58,7 +58,7 @@ Dom e maldição de cada um. A força do dom cresce pouco com a era do chefe; a 
 | Ciclope | 2 | +15% de dano contra o alvo em que está fixo | Só enxerga bem no centro: o que vem pelos lados fere 15% mais |
 | Minotauro | 4 | Correr 3 s carrega uma investida que atropela | Em corredor estreito perde o rumo: a bússola e o mapa não funcionam |
 | Frostmaw | 4 | O golpe forte solta uma rajada de gelo curta | Não consegue dormir: acorda sempre no meio da noite |
-| Krampus | 4 | Inimigo morto por ele larga um pouco mais | Cobra presente: a cada amanhecer some um punhado de comida da bolsa |
+| Krampus | 4 | Inimigo morto por ele larga um pouco mais | Cobra o presente dele: a cada amanhecer acorda com 3 de fome a menos |
 | Amarok | 6 | +10% de velocidade; mais 10% à noite | Uivo involuntário ao ser ferido: atrai o que estiver a 24 blocos |
 | Umvuthi | 5 | Sob sol aberto, cura meio coração a cada 6 s | No escuro total, a luz do peito denuncia: todo inimigo o enxerga de longe |
 | Sirok, o Verme da Areia | 3 | Cava terra e areia muito mais rápido | Passo pesado: agachar não esconde mais o barulho |
