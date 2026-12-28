@@ -157,6 +157,7 @@ public final class TakenGifts {
         try {
             p.invulnerableTime = 0;
             p.hurt(p.damageSources().magic(), can);
+            if (p.isAlive() && p.getHealth() < floor) p.setHealth(floor);      // a craft or a potion may have made it heavier
         } finally {
             busy = was;
             p.invulnerableTime = shield;                       // it neither hides behind another blow nor hides the next one

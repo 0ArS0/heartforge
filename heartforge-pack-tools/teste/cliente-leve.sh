@@ -25,6 +25,8 @@ PY=python; for p in python3 python; do "$p" -c "" >/dev/null 2>&1 && { PY="$p"; 
 [ $# -ge 2 ] || { sed -n 2,12p "$0"; exit 1; }
 SCRIPT="$1"; MIN="$2"; shift 2
 [ -f "$JAR" ] || { echo "jar nao encontrado: $JAR (rode o build antes)"; exit 1; }
+# copiado no meio de um build, o jar vem cortado e o jogo abre so para mostrar "zip END header not found"
+"$PY" -c "import sys,zipfile; sys.exit(not zipfile.is_zipfile(sys.argv[1]))" "$(cygpath -m "$JAR")" || { echo "jar incompleto: $JAR (o build ainda esta escrevendo?)"; exit 1; }
 [ -f "$INST/instance.json" ] || { echo "instancia nao encontrada: $INST (defina HEARTFORGE_INSTANCE)"; exit 1; }
 
 T="$HERE/_cliente"; G="$T/game"

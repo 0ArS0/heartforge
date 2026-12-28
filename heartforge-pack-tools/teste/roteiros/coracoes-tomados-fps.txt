@@ -1,0 +1,40 @@
+# Coracoes tomados: quanto custa um portador na tela. Rode sem outro cliente aberto. Mods: neoorigins-2 puzzleslib ForgeConfigAPIPort
+view 2
+wait 120
+cmd time set 6000
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd weather clear
+cmd heartforge tier set 8
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+cmd origin set @s neoorigins:class neoorigins:class_miner
+wait 60
+cmd kill @e[type=!player]
+cmd heartforge coracoes @s ritmo 3
+cmd tp @s 60.5 -60 60.5 0 0
+hud off
+cmd heartforge coracoes @s dar leviathan
+cmd heartforge coracoes @s dar vampire_baron
+wait 200
+cmd heartforge coracoes @s tirar
+wait 40
+fps sem_1
+cmd heartforge coracoes @s dar leviathan
+cmd heartforge coracoes @s dar vampire_baron
+wait 40
+fps com_1
+cmd heartforge coracoes @s tirar
+wait 40
+fps sem_2
+cmd heartforge coracoes @s dar leviathan
+cmd heartforge coracoes @s dar vampire_baron
+wait 40
+fps com_2
+cmd heartforge coracoes @s tirar
+wait 40
+fps sem_3
+cmd heartforge coracoes @s dar leviathan
+cmd heartforge coracoes @s dar vampire_baron
+wait 40
+fps com_3
+quit

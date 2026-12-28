@@ -13,7 +13,7 @@ cmd gamerule sendCommandFeedback true
 cmd gamemode survival
 cmd heartforge tier set 8
 cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
-cmd origin set @s neoorigins:class neoorigins:class_miner
+cmd origin set @s neoorigins:class neoorigins:class_cleric
 wait 60
 cmd kill @e[type=!player]
 wait 25

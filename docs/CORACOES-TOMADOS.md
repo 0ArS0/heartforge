@@ -269,7 +269,9 @@ Medido em cliente leve (só este mod e o que ele exige), com `heartforge-pack-to
 | Silêncio: inimigo a 24 blocos, você agachado | não vem; sem o acorde, vem |
 | Sair do jogo e voltar, e ir ao Fim, com Barão e Dragão | corações, nível 4 de vampiro e vida iguais |
 | Barão, Alfa, nível que dorme e volta, sangue de antes da raça devolvido | como nas regras |
-| Um portador na tela, com dois corações | 0,35 a 0,7 ms por quadro antes de deixar de desenhar as faces de costas |
+| Um portador na tela, com dois corações | cerca de 0,5 ms por quadro (média de 256 para 224 FPS, em três idas e voltas com a máquina ocupada). A 60 FPS seriam uns 3%, acima da meta de 1%; em primeira pessoa o próprio peito não é desenhado |
+| Frostmaw: dormir uma noite | acorda com fraqueza por 2 min |
+| Gravidade: lentidão de quem o Vazio prende | 47 instantes no lugar de 26, lidos logo após a batida |
 | Servidor dedicado com o pack inteiro (192 mods) | sobe, 20 TPS, nenhum erro novo |
 
 Observação: `hydra` está na lista de chefes, mas não tem coração como item; ficou de fora.

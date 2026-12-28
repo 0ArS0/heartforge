@@ -242,6 +242,13 @@ acrescente-o aqui no mesmo pull request que o corrige.
   Ver `FoundationMimicSpeedMixin` e `MoreCullingShapesLaterMixin`.
   Os ~70 s de tela parada depois do "atlas/chest.png" são o Entity Model Features lendo as animações das criaturas; um terço
   disso eram exceções descartadas (`ModelMathSpeedMixin`). Para achar algo assim, tire vários `jcmd <pid> Thread.print`.
+- **"zip END header not found" ao abrir o jogo** é jar cortado: copiado no meio de um build ou de um download. O cliente de teste recusa
+  jar assim. Na instância de alguém, apague o jar cortado e abra de novo: o atualizador baixa outro.
+- **Personagem que não perde vida no cliente de teste.** Numa pasta `_cliente` nova, o NeoOrigins deixa invulnerável quem ainda tem escolha
+  de origem pendente. Antes de concluir que um golpe não fere, tire a dúvida com `cmd damage @s 5`. E o ofício de minerador já quebra pedra
+  com a mão: prova de mineração usa outro ofício.
+- **`isDay()` ao acordar ainda diz noite.** O jogo muda a hora, acorda todos e só depois recalcula a claridade. No evento de acordar, use a hora.
+- **Texto com `%` em `I18n.get`** sai com "Format error:" na frente. Use `Component.translatable(...).getString()`.
 - **Fechar à força o cliente de teste abre a janela do Crash Assistant**, que parece um crash do jogo da pessoa. Tire esse
   jar da cópia de teste. Ao medir, confira também a memória: com `-Xmx` justo, a entrada no mundo fica 10 vezes mais lenta.
 - **O pack leve não cabe em 8 GB de RAM.** Medido em 27/12/2026, num mundo plano: 5,7 GB realmente em uso e 11,4 GB no
