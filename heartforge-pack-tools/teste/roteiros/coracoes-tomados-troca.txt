@@ -1,0 +1,23 @@
+# Coracao: troca de mao e de item sem virar de eixo (uma foto por instante). Mods: punchy geckolib
+view 0
+wait 150
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule sendCommandFeedback false
+cmd tp @s 0.5 -60 0.5 0 60
+wait 40
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s hotbar.0 with comamigos_balance:kraken_heart
+cmd item replace entity @s hotbar.1 with comamigos_balance:vampire_baron_heart
+wait 40
+shot troca_antes
+tap key.swapOffhand
+burst troca_ida 16
+wait 30
+tap key.swapOffhand
+burst troca_volta 16
+wait 30
+tap key.hotbar.2
+burst troca_item 16
+quit

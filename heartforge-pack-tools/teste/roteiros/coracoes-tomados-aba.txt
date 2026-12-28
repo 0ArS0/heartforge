@@ -1,0 +1,48 @@
+# A aba dos coracoes na tela da linhagem: vazia, com um, com dois e um acorde, e a passagem para outra forma
+view 0
+wait 150
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule sendCommandFeedback false
+cmd heartforge tier set 8
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+cmd origin set @s neoorigins:class neoorigins:class_cleric
+wait 60
+cmd heartforge coracoes @s ritmo 0
+cmd heartforge coracoes @s tirar
+wait 40
+lineage tela
+wait 40
+shotgui aba_abre_vazio
+lineage tela fallen 0 5
+wait 40
+shotgui aba_vazio
+close
+cmd heartforge coracoes @s dar gaia
+wait 40
+lineage tela
+wait 40
+shotgui aba_um
+close
+cmd heartforge coracoes @s ritmo 1
+cmd heartforge coracoes @s dar cogwork
+wait 40
+lineage tela
+wait 40
+shotgui aba_dois
+close
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar ignis
+cmd heartforge coracoes @s dar cyclops
+wait 40
+lineage tela
+wait 40
+shotgui aba_acorde
+lineage tela fallen 2 0
+wait 40
+shotgui aba_outra_forma
+lineage tela draconico 1 5
+wait 40
+shotgui aba_outra_raca
+quit
