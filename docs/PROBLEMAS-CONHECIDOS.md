@@ -264,6 +264,12 @@ lento logo depois de "joined the game". `SlowEntryKeepAliveMixin` e `SlowEntryRe
 minutos da conexão; depois volta o limite normal, para quem cai no meio de uma luta não ficar parado apanhando. Para repetir o teste,
 suspenda o processo do cliente logo depois da entrada, num servidor de verdade: no mundo solo esse limite não existe.
 
+## "Não acho nenhum dragão" (e quase todos os que aparecem estão mortos)
+
+O Ice and Fire espalha ossadas de dragão como enfeite: nos arquivos do mundo são entidades `*_dragon` com `ModelDead: 1`. Em 28/12/2026 havia
+701 ossadas e 27 vivos. O nosso pack espaça tocas e ninhos em 96 chunks (o original usa 18 e 15), e a chance de 30% do próprio mod se soma a
+isso. Mudar o espaçamento só vale para terra nova. Dragão selvagem não some sozinho, mesmo com `canDespawn: true`: ele se declara permanente.
+
 ## Livro escrito com título de mais de 32 letras expulsa quem o recebe
 
 O jogo recusa o título ao mandar o item pela rede ("Failed to encode") e a pessoa cai; o item também não é salvo. Livro criado por código

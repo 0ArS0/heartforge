@@ -251,7 +251,7 @@ public final class LairForm {
 
         @Override
         protected ItemInteractionResult useItemOn(ItemStack st, BlockState s, Level l, BlockPos pos, Player who, InteractionHand hand, BlockHitResult hit) {
-            if (!(st.getItem() instanceof LairPiece)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            if (!(st.getItem() instanceof LairPiece) && !LairCall.bone(st)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             Lair.touch(l, heart(pos, s), who, st);
             return ItemInteractionResult.sidedSuccess(l.isClientSide);
         }

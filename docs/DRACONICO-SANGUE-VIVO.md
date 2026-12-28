@@ -74,13 +74,16 @@ precisa de três coisas: tesouro ao redor, a era certa do mundo e uma peça temp
 |---|---|---|---|---|---|---|
 | I, Ninho | 1 bloco | II | nenhum | Coração de Brasa | 4 obsidianas, 2 blocos de magma, 2 de ouro, 1 de diamante | nenhum |
 | II, Toca | 3 x 3, altura 3 | III | 100 pontos, 3 tipos | Garras de Basalto | 2 blocos de osso, 2 de ouro, 1 de diamante, 3 obsidianas | 1 |
-| III, Salão | 5 x 5, altura 5 | IV | 400 pontos, 5 tipos | Costelas do Ancião | 4 blocos de osso, 2 de ouro, 1 de diamante, 1 vara de blaze, 1 barra de netherita | 4 |
-| IV, Fortaleza | 7 x 7, altura 8 | VI | 1.200 pontos, 7 tipos | Crânio Acorrentado | 1 crânio de esqueleto wither, 2 barras de netherita, 2 blocos de diamante, 2 obsidianas choronas, 2 correntes | 7 |
-| V, Trono | 11 x 11, altura 12 | VII | 3.000 pontos, 9 tipos | Coroa do Trono | 1 estrela do Nether, 1 cabeça de dragão, 1 bloco de netherita, 2 blocos de diamante, 2 de ouro, 2 de esmeralda | 12 |
+| III, Salão | 5 x 5, altura 5 | IV | 400 pontos, 5 tipos | Costelas do Ancião | 4 ossos de dragão, 2 blocos de ouro, 1 de diamante, 1 vara de blaze, 1 barra de netherita | 4 |
+| IV, Fortaleza | 7 x 7, altura 8 | VI | 1.200 pontos, 7 tipos | Crânio Acorrentado | 1 crânio de dragão, 1 crânio de esqueleto wither, 2 barras de netherita, 2 blocos de diamante, 1 obsidiana chorona, 2 correntes | 7 |
+| V, Trono | 11 x 11, altura 12 | VII | 3.000 pontos, 9 tipos | Coroa do Trono | 1 coração de dragão, 2 barras de aço de dragão, 1 estrela do Nether, 1 bloco de netherita, 2 blocos de diamante, 2 de esmeralda | 12 |
 
 - **Temperar:** a peça sai fria da bancada. Com ela na mão, dentro do covil, o dragão se envolve em fogo (Alt+G): um Fogo Interior cheio aquece 7 pulsos; ela perde 1 a cada 10 s.
   Pede 7, 21, 42 ou 70. Medido no jogo com as Costelas: 7, 13, 19 e pronta no quarto fogo, um a cada 14 s. Os 7 da Fortaleza e os
   12 do Trono (perto de 3 minutos sem parar, com comida à mão) são calculados a partir daí.
+- **O que só dragão dá:** osso e crânio saem de qualquer ossada do mundo; coração e sangue, só de um dragão morto de verdade; o aço pede a forja
+  de dragão, sangue e um dragão domado para acendê-la. O sopro do Dracônico não a acende: isso fica para a Encarnação. Sem Ice and Fire
+  instalado valem as receitas antigas (`lair_*_plain.json`).
 - **Espaço:** se algo estiver no caminho, nada é destruído nem gasto: o chão necessário aparece marcado e o que atrapalha, em chamas.
   O tesouro conta até 8 blocos do coração e 4 de altura; no Trono sobram 3 blocos de cada lado para ele.
 - **Quebrar:** qualquer parte derruba tudo e devolve o coração, que lembra a forma já paga. Recolocado e tocado, ele se ergue de novo.
@@ -89,6 +92,29 @@ precisa de três coisas: tesouro ao redor, a era certa do mundo e uma peça temp
 - **Por dentro:** esculturas em `looks3d/covil.py`; `python looks3d/covil.py --export` grava `assets/comamigos_balance/lair/*.bin`, lidos por
   `tier/LairForm` (colisão e luz) e `client/LairClient` (desenho). Cada bloco mostra só a sua parte e entra na malha do terreno, sem custo por
   quadro. Mudar o tamanho de uma forma já publicada deixa peças soltas em mundos onde ela existe.
+
+## O Chamado
+
+O mundo do servidor tinha 27 dragões vivos em 28/12/2026 (contados nos arquivos salvos; mais 701 ossadas de enfeite), perto de um a cada
+19 km², e a campanha pede o coração de um adulto. O covil passa a poder chamar um.
+
+| | |
+|---|---|
+| Onde | no Coração de Brasa ou em qualquer parte da escultura, com o covil valendo nível III (Salão) ou mais, na superfície |
+| Era | V, a do dragão adulto na campanha |
+| Custo | 8 ossos de dragão e o Fogo Interior inteiro (cerca de 33 de 50 das glândulas) |
+| Repouso | 7 dias do mundo (2 h 20 min de servidor ligado); dormir não encurta |
+| O que vem | um dragão selvagem de 75 a 94 dias, macho ou fêmea, do elemento daquela terra |
+| Onde pousa | de 400 a 600 blocos do covil, nunca nele |
+
+- **Nada é carregado por causa dele:** só o lugar fica anotado; o dragão aparece quando quem chamou chega a 144 blocos.
+- **Casa de gente:** se alguém já passou dez minutos num raio de 64 blocos dali, ou se é água, ele pousa 160 blocos adiante, até 8 vezes.
+  Sem lugar, os ossos e o chamado voltam.
+- **Rumo:** com um osso de dragão na mão, quem chamou lê o lado e a distância. Tocar o coração com o osso diz o mesmo.
+- **Quem não vai buscá-lo** em 7 dias perde o chamado. Dragão que já pousou fica no mundo como os outros.
+- **Por que não mudamos a raridade dos ninhos:** só valeria em terra nova, e o mundo já está gerado até uns 12 mil blocos.
+- **Por dentro:** `tier/LairCall.java`; roteiro `covil-chamado.txt`. Visto no cliente leve, em mundo plano: as recusas (forma, era, fogo, repouso), 9 ossos
+  viram 1, uma fêmea de 91 dias com 369 de vida, a mudança de pouso e a devolução dos ossos. Não visto: terreno de verdade, água, luta.
 
 ## Ainda pendente
 

@@ -79,5 +79,8 @@ public final class LairPiece extends Item {
         boolean done = tempered(s);
         for (String line : Component.translatable("item.comamigos_balance.lair_piece." + (done ? "ready" : "cold"), Lair.name(form)).getString().split("\n"))
             out.add(Component.literal(line).withStyle(done ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+        if (form == LairCall.LEVEL && net.neoforged.fml.ModList.get().isLoaded("iceandfire"))
+            for (String line : Component.translatable("item.comamigos_balance.lair_piece.call", LairCall.BONES).getString().split("\n"))
+                out.add(Component.literal(line).withStyle(ChatFormatting.DARK_RED));
     }
 }
