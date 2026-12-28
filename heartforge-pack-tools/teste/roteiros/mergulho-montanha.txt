@@ -1,0 +1,86 @@
+# Dracônico: mergulho no Ápice (sem pouso devastador), quarta forma pela tela, pouso devastador, Trono.
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd difficulty normal
+cmd time set noon
+cmd gamemode survival
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+cmd heartforge tier set 3
+wait 40
+# 1) mergulho no Ápice: 60 blocos, olhando 60 graus para baixo
+cmd tp @s 0.5 -60 0.5 0 0
+wait 4
+cmd heartforge impulso
+wait 10
+cmd tp @s 0.5 10 0.5 0 60
+sneak on
+wait 4
+cmd data get entity @s Pos
+cmd data get entity @s Motion
+wait 2
+cmd data get entity @s Pos
+cmd data get entity @s Motion
+view 1
+shot md-1-mergulho
+wait 4
+cmd data get entity @s Motion
+wait 30
+sneak off
+cmd data get entity @s Pos
+cmd data get entity @s Health
+view 0
+# 2) lembranças da quarta forma
+cmd heartforge linhagem @s viver 4.0 4.1 4.2 4.5 4.6 4.7
+wait 10
+cmd heartforge linhagem @s ver
+cmd heartforge linhagem @s amanhecer
+cmd heartforge linhagem @s amanhecer
+cmd heartforge linhagem @s amanhecer
+cmd heartforge linhagem @s amanhecer
+cmd heartforge linhagem @s amanhecer
+cmd heartforge linhagem @s amanhecer
+wait 10
+cmd heartforge linhagem @s ver
+lineage tela
+wait 40
+shotgui md-2-falta-rito
+cmd heartforge linhagem @s rito
+wait 20
+shotgui md-3-pronto
+click 0.7 0.185
+wait 80
+shotgui md-4-depois
+cmd heartforge linhagem @s ver
+shot md-x
+# 3) pouso devastador
+cmd effect give @s minecraft:instant_health 1 5
+cmd fill -6 -60 -6 6 -60 30 minecraft:air
+cmd tp @s 0.5 -60 0.5 0 0
+wait 10
+cmd heartforge fogo
+wait 4
+cmd heartforge impulso
+wait 10
+cmd tp @s 0.5 -8 0.5 0 88
+cmd summon minecraft:husk 0.5 -60 2.5 {Tags:["h"],NoAI:1b}
+cmd summon minecraft:husk 2.5 -60 0.5 {Tags:["h"],NoAI:1b}
+cmd summon minecraft:cow -1.5 -60 0.5 {Tags:["v"],NoAI:1b}
+sneak on
+wait 14
+shotgui md-5-caindo
+wait 8
+shotgui md-6-pouso
+wait 10
+shotgui md-7-pouso
+sneak off
+cmd execute as @e[tag=h] run data get entity @s Health
+cmd data get entity @e[tag=v,limit=1] Health
+cmd data get entity @s Health
+cmd data get entity @s Pos
+cmd kill @e[type=!player]
+quit

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/block",
+ "loader": "comamigos_balance:lair",
+ "form": "lair_claws",
+ "render_type": "minecraft:solid"
+}

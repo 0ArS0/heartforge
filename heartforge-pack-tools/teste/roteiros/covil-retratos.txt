@@ -1,0 +1,73 @@
+# Toca, Salão e Fortaleza: retratos; FPS perto do Trono contra o mesmo lugar vazio; andar sobre ele.
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd time set 3000
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+cmd heartforge tier set 7
+cmd gamemode survival
+cmd tp @s 0.5 -60 -20.5 0 5
+wait 100
+fps vazio
+wait 120
+cmd tp @s 0.5 -60 -1.5 0 40
+cmd fill -3 -60 -3 3 -58 3 minecraft:air replace minecraft:fire
+cmd give @s comamigos_balance:ember_heart[block_entity_data={id:"comamigos_balance:ember_heart",built:4}]
+wait 10
+use
+wait 50
+use
+wait 90
+cmd data get block 0 -60 0
+hud off
+cmd gamemode spectator
+cmd tp @s 5 -56 -9 28 6
+wait 20
+shot rt-fort-1
+cmd tp @s -5 -55 -9 -28 6
+wait 20
+shot rt-fort-2
+cmd setblock 0 -60 0 minecraft:air
+wait 10
+cmd execute unless block 0 -57 -1 minecraft:air run say SOBROU
+cmd gamemode survival
+cmd clear @s
+cmd tp @s 0.5 -60 -1.5 0 40
+cmd fill -3 -60 -3 3 -58 3 minecraft:air replace minecraft:fire
+cmd give @s comamigos_balance:ember_heart[block_entity_data={id:"comamigos_balance:ember_heart",built:5}]
+wait 10
+use
+wait 50
+use
+wait 120
+cmd data get block 0 -60 0
+cmd tp @s 0.5 -60 -20.5 0 5
+wait 60
+fps trono
+wait 120
+cmd tp @s 0.5 -60 -9.5 0 0
+wait 20
+fps trono_perto
+wait 120
+shot rt-trono-frente
+hud on
+walk on
+wait 25
+walk off
+cmd data get entity @s Pos
+cmd item replace entity @s weapon.mainhand with minecraft:netherite_pickaxe
+wait 10
+cmd clear @s
+cmd give @s comamigos_balance:lair_claws
+cmd give @s comamigos_balance:lair_ribs
+cmd give @s comamigos_balance:lair_skull
+cmd give @s comamigos_balance:lair_crown
+wait 10
+shotgui rt-pecas
+inv
+wait 10
+shotgui rt-pecas-inv
+quit

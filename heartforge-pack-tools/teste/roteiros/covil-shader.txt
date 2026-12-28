@@ -1,0 +1,51 @@
+# Coração de Brasa com shader, e a lembrança da Erupção Instintiva (4.3).
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort + iris-neoforge sodium-neoforge
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd time set 14500
+cmd fill -8 -61 28 8 -61 40 minecraft:polished_blackstone
+cmd fill -8 -60 38 8 -55 38 minecraft:blackstone
+cmd setblock -4 -60 35 comamigos_balance:ember_heart[nivel=0]
+cmd setblock -2 -60 34 comamigos_balance:ember_heart[nivel=1]
+cmd setblock -1 -60 35 comamigos_balance:ember_heart[nivel=2]
+cmd setblock 1 -60 35 comamigos_balance:ember_heart[nivel=3]
+cmd setblock 2 -60 34 comamigos_balance:ember_heart[nivel=4]
+cmd setblock 4 -60 35 comamigos_balance:ember_heart[nivel=5]
+hud off
+cmd gamemode spectator
+cmd tp @s 0.5 -59.9 31 0 20
+wait 40
+shaders on
+wait 120
+shot sh-1-noite
+cmd tp @s 4.5 -60.2 33.3 0 34
+wait 30
+shot sh-2-trono
+cmd time set 4000
+wait 40
+shot sh-3-dia
+shaders off
+wait 60
+shot sh-4-dia-sem
+hud on
+cmd gamemode survival
+cmd difficulty normal
+cmd time set noon
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+cmd heartforge tier set 3
+cmd gamerule naturalRegeneration false
+cmd tp @s 0.5 -60 0.5 0 0
+wait 30
+cmd summon minecraft:zombie 0.5 -60 12 {NoAI:1b,PersistenceRequired:1b,ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",count:1}]}
+cmd summon minecraft:zombie 0.5 -60 2 {Tags:["b"],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",count:1}]}
+cmd damage @s 21 minecraft:mob_attack by @e[tag=b,limit=1]
+wait 40
+cmd heartforge linhagem @s ver
+cmd kill @e[tag=b]
+cmd tick sprint 70s
+wait 100
+cmd heartforge linhagem @s ver
+quit

@@ -1,0 +1,94 @@
+# O Voo Sem Chão: chamar sem tempestade, falhar pousando, esperar três amanheceres, cumprir.
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd time set noon
+cmd weather clear
+cmd gamemode survival
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+cmd heartforge tier set 3
+cmd fill -5 129 -5 5 129 5 minecraft:stone
+cmd fill -5 129 28 5 129 36 minecraft:stone
+cmd fillbiome -8 100 28 8 215 43 minecraft:desert
+cmd fillbiome -8 100 44 8 215 59 minecraft:jungle
+cmd fillbiome -8 100 60 8 215 75 minecraft:badlands
+cmd tp @s 0.5 130 0.5 0 60
+cmd item replace entity @s weapon.mainhand with comamigos_balance:ember_heart
+wait 20
+use
+cmd heartforge linhagem @s viver 4.0 4.1 4.2 4.5 4.6 4.7
+cmd heartforge linhagem @s amanhecer
+cmd heartforge linhagem @s amanhecer
+cmd heartforge linhagem @s amanhecer
+cmd heartforge linhagem @s amanhecer
+cmd heartforge linhagem @s amanhecer
+cmd heartforge linhagem @s amanhecer
+wait 10
+use
+wait 5
+shotgui rv-1-sem-tempestade
+cmd weather thunder
+wait 110
+use
+wait 5
+shotgui rv-2-chamou
+# falha: sai do covil e pousa
+cmd heartforge impulso
+wait 8
+cmd tp @s 0.5 150 32.5 0 20
+wait 26
+shotgui rv-3-longe
+cmd tp @s 0.5 131 32.5 0 0
+wait 30
+shotgui rv-4-falhou
+cmd heartforge linhagem @s ver
+cmd tp @s 0.5 130 0.5 0 60
+wait 20
+use
+wait 5
+shotgui rv-5-espera
+lineage tela
+wait 20
+shotgui rv-5b-tela-espera
+shot fecha
+cmd time add 3d
+wait 30
+cmd heartforge linhagem @s ver
+signature on
+wait 200
+use
+wait 5
+cmd heartforge impulso
+wait 8
+cmd tp @s 0.5 160 35.5 0 -10
+wait 22
+cmd tp @s 0.5 180 51.5 0 -10
+wait 22
+cmd tp @s 0.5 205 65.5 0 -10
+wait 46
+shotgui rv-6-terras
+signature off
+signature on
+wait 2
+signature off
+wait 12
+shotgui rv-7-sopro
+cmd data get entity @s Pos
+wait 45
+shotgui rv-7b-volte
+cmd tp @s 0.5 175 40.5 180 0
+wait 22
+cmd tp @s 0.5 145 14.5 180 0
+wait 30
+shotgui rv-8-volta
+cmd heartforge linhagem @s ver
+cmd tp @s 0.5 130 3.5 180 0
+wait 30
+lineage tela
+wait 30
+shotgui rv-9-tela
+quit

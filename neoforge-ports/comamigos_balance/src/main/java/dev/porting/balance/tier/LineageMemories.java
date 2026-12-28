@@ -65,13 +65,22 @@ public final class LineageMemories {
 
     private static void look(ServerPlayer p, Now n) {
         String race = LineageBook.key(OriginsCompat.race(p));
-        int tier = race.equals("fallen") ? FallenHeart.stage(p) : WingLoad.raceTier(p);
+        int tier = race.equals("fallen") ? FallenHeart.stage(p) : stage(p);
         boolean on = p.serverLevel().getGameRules().getBoolean(LineageNet.rule);
         if (!race.equals(n.race) || tier != n.tier || on != n.on) n.dirty = true;
         n.race = race;
         n.tier = tier;
         n.on = on;
     }
+
+    /** The evolution of this character: the three NeoOrigins keeps, and then our own, kept beside the memories. */
+    static int stage(ServerPlayer p) {
+        int tier = WingLoad.raceTier(p);
+        return tier < 3 ? tier : 3 + p.getPersistentData().getCompound(KEY).getCompound(LineageBook.key(OriginsCompat.race(p))).getInt("beyond");
+    }
+
+    /** Beyond the third form the world has to have come far enough: era III for the fourth, and so on; its memories may be lived one era before. */
+    static boolean early(ServerPlayer p, int form) { return form > 3 && Tiers.current(p.server) < form - 1; }
 
     /** Do memories, and not kills, make this character evolve? */
     public static boolean rules(ServerPlayer p) {
@@ -98,10 +107,15 @@ public final class LineageMemories {
 
     private static int state(CompoundTag d, String id) { return d.getCompound(id).getInt("s"); }
 
+    /** Up to the third form a leftover of an earlier one still serves; beyond it each form is lived in its own time. */
+    private static boolean fits(ServerPlayer p, Now n, int form) {
+        return n.tier < 3 ? form <= 3 : form == n.tier + 1 && form <= LineageBook.last(n.race) && Tiers.current(p.server) >= form - 2;
+    }
+
     /** May this character still live this memory now? Forms already reached stay open: one leftover may serve the next. */
     static boolean open(ServerPlayer p, String race, String id) {
         Now n = now(p);
-        return n.on && n.race.equals(race) && n.tier < 3 && id.charAt(0) - '0' <= n.tier + 1 && !p.isCreative() && !p.isSpectator()
+        return n.on && n.race.equals(race) && id.charAt(0) - '0' <= n.tier + 1 && fits(p, n, id.charAt(0) - '0') && !p.isCreative() && !p.isSpectator()
                 && p.isAlive() && state(data(p), id) == ACTIVE;
     }
 
@@ -137,7 +151,7 @@ public final class LineageMemories {
         String race = now(p).race;
         if (race.isEmpty() || race.equals("fallen")) return;
         CompoundTag d = data(p);
-        for (int s = 1; s <= 3; s++) for (LineageBook.Memory m : LineageBook.form(race, s).memories())
+        for (int s = 1; s <= LineageBook.last(race); s++) for (LineageBook.Memory m : LineageBook.form(race, s).memories())
             if (m.whole() && d.contains(m.id()) && state(d, m.id()) == ACTIVE) {
                 d.remove(m.id());
                 now(p).dirty = true;
@@ -196,7 +210,7 @@ public final class LineageMemories {
         d.putLong("day", today);                               // days nobody saw don't add up: each look counts one dawn at most
         int dawns = d.getInt("dawns") + 1;
         now(p).dirty = true;
-        LineageBook.Form next = LineageBook.form(now(p).race, Math.min(3, now(p).tier + 1));
+        LineageBook.Form next = LineageBook.form(now(p).race, Math.min(LineageBook.last(now(p).race), now(p).tier + 1));
         if (dawns < next.dawns()) {
             d.putInt("dawns", dawns);
             return;
@@ -207,13 +221,13 @@ public final class LineageMemories {
     }
 
     // ---- the change
-    private record Count(List<String> used, int have, int kinds, boolean ready) {}
+    private record Count(List<String> used, int have, int kinds, boolean enough, boolean ready) {}
 
     /** The settled memories that would be spent on the next form: its own first, then the leftovers it admits. */
     private static Count count(ServerPlayer p) {
         Now n = now(p);
         LineageBook.Form next = LineageBook.form(n.race, n.tier + 1);
-        if (next == null) return new Count(List.of(), 0, 0, false);
+        if (next == null) return new Count(List.of(), 0, 0, false, false);
         CompoundTag d = data(p);
         List<LineageBook.Memory> mine = new ArrayList<>(), old = new ArrayList<>();
         for (LineageBook.Memory m : next.memories()) if (state(d, m.id()) == SETTLED) mine.add(m);
@@ -225,11 +239,39 @@ public final class LineageMemories {
         int hunt = d.getInt("hunt" + (n.tier + 1)), have = all.size() + hunt;
         List<String> used = new ArrayList<>();
         for (LineageBook.Memory m : all) if (used.size() < next.need() - hunt) used.add(m.id());
-        return new Count(used, have, kinds.size(), have >= next.need() && kinds.size() >= next.kinds());
+        boolean enough = have >= next.need() && kinds.size() >= next.kinds();
+        return new Count(used, have, kinds.size(), enough, enough && !early(p, n.tier + 1) && (!next.rite() || d.getInt("rite") > n.tier));
+    }
+
+    // ---- the Rite that closes a form beyond the third
+    /** 0 it can begin, 1 not enough memories yet, 2 the world is young, 3 done, 4 or more: 3 + dawns to wait after failing; -1 no Rite to do. */
+    static int rite(ServerPlayer p) {
+        Now n = now(p);
+        LineageBook.Form next = LineageBook.form(n.race, n.tier + 1);
+        if (!n.on || next == null || !next.rite()) return -1;
+        CompoundTag d = data(p);
+        if (d.getInt("rite") > n.tier) return 3;
+        if (early(p, n.tier + 1)) return 2;
+        if (!count(p).enough) return 1;
+        long wait = d.getLong("riteAgain") - day(p);
+        return wait > 0 ? 3 + (int) Math.min(3, wait) : 0;
+    }
+
+    static void riteDone(ServerPlayer p) {
+        data(p).putInt("rite", now(p).tier + 1);
+        data(p).remove("riteAgain");
+        now(p).dirty = true;
+    }
+
+    /** Failing costs three dawns of preparation, never what was already lived. */
+    static void riteFailed(ServerPlayer p) {
+        data(p).putLong("riteAgain", day(p) + 3);
+        now(p).dirty = true;
     }
 
     /** Kills made before the memories came are not lost: they stand for part of the next form, never for all of it. */
     private static void credit(ServerPlayer p, Now n) {
+        if (n.tier >= 3) return;
         CompoundTag d = data(p);
         if (d.getBoolean("met")) return;
         d.putBoolean("met", true);
@@ -245,18 +287,21 @@ public final class LineageMemories {
     static void evolve(ServerPlayer p) {
         Now n = now(p);
         look(p, n);
-        if (!n.on || n.race.isEmpty() || n.race.equals("fallen") || n.tier >= 3 || !p.isAlive() || !GameplayConfig.isEvolutionEnabled()) return;
+        if (!n.on || n.race.isEmpty() || n.race.equals("fallen") || n.tier >= LineageBook.last(n.race) || !p.isAlive() || !GameplayConfig.isEvolutionEnabled()) return;
         Count c = count(p);
         if (!c.ready) return;
         for (String id : c.used) notes(p, id).putInt("s", USED);
-        PlayerOriginData o = p.getData(OriginAttachments.originData());
-        int from = o.getEvolutionTier(), to = from + 1;        // the same steps as NeoOrigins' own acceptEvolution
-        o.setEvolutionTier(to);
-        o.setDeclinedEvolutionTier(0);
-        EssenceEvolutionManager.applyTierPowerChange(p, from, to);
-        NeoOriginsNetwork.syncEvolutionToPlayer(p);
-        NeoOriginsNetwork.syncToPlayer(p);
-        KubeJSEventBridge.fireEvolutionTierChanged(p, from, to);
+        if (n.tier >= 3) data(p).putInt("beyond", n.tier - 2);
+        else {
+            PlayerOriginData o = p.getData(OriginAttachments.originData());
+            int from = o.getEvolutionTier(), to = from + 1;    // the same steps as NeoOrigins' own acceptEvolution
+            o.setEvolutionTier(to);
+            o.setDeclinedEvolutionTier(0);
+            EssenceEvolutionManager.applyTierPowerChange(p, from, to);
+            NeoOriginsNetwork.syncEvolutionToPlayer(p);
+            NeoOriginsNetwork.syncToPlayer(p);
+            KubeJSEventBridge.fireEvolutionTierChanged(p, from, to);
+        }
         var l = p.serverLevel();
         l.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1, p.getZ(), 60, 0.4, 0.9, 0.4, 0.12);
         l.sendParticles(ParticleTypes.FLASH, p.getX(), p.getY() + 1, p.getZ(), 1, 0, 0, 0, 0);
@@ -282,7 +327,7 @@ public final class LineageMemories {
             t.putBoolean("early", n.tier < 3 && Tiers.current(p.server) < FallenHeart.GATE[n.tier]);
         } else if (!n.race.isEmpty() && n.on) {
             CompoundTag d = data(p);
-            for (int s = 1; s <= 3; s++) for (LineageBook.Memory b : LineageBook.form(n.race, s).memories()) {
+            for (int s = 1; s <= LineageBook.last(n.race); s++) for (LineageBook.Memory b : LineageBook.form(n.race, s).memories()) {
                 CompoundTag from = d.getCompound(b.id());
                 if (from.getInt("n") == 0 && from.getInt("s") == ACTIVE) continue;
                 CompoundTag m = new CompoundTag();
@@ -294,9 +339,10 @@ public final class LineageMemories {
             t.putInt("have", c.have);
             t.putInt("kinds", c.kinds);
             t.putBoolean("ready", c.ready);
+            t.putInt("rite", rite(p));
             t.putInt("hunt", d.getInt("hunt" + (n.tier + 1)));
             String first = ListOrder.first(d);
-            LineageBook.Form next = LineageBook.form(n.race, Math.min(3, n.tier + 1));
+            LineageBook.Form next = LineageBook.form(n.race, Math.min(LineageBook.last(n.race), n.tier + 1));
             if (first != null) {
                 t.putString("first", first);
                 t.putInt("wait", Math.max(1, next.dawns() - d.getInt("dawns")));
@@ -329,6 +375,7 @@ public final class LineageMemories {
                     if (!n.race.isEmpty() && n.on && !n.race.equals("fallen")) {
                         credit(p, n);
                         dawn(p);
+                        if (data(p).contains("riteAgain")) n.dirty = true;   // the wait shortens with each dawn; sync() keeps still if nothing changed
                     }
                     if (n.race.equals("fallen")) n.dirty = true;   // his trials move elsewhere; sync() keeps still if nothing changed
                 }
@@ -350,7 +397,7 @@ public final class LineageMemories {
                         .then(Commands.literal("viver").then(Commands.argument("lembranca", StringArgumentType.greedyString()).executes(c -> {
                             ServerPlayer p = EntityArgument.getPlayer(c, "quem");
                             for (String id : StringArgumentType.getString(c, "lembranca").split(" ")) {
-                                if (!id.matches("[1-3]\\.[0-4]") || now(p).race.isEmpty() || LineageBook.memory(now(p).race, id) == null) return 0;
+                                if (!id.matches("[1-9]\\.\\d{1,2}") || now(p).race.isEmpty() || LineageBook.memory(now(p).race, id) == null) return 0;
                                 set(p, id, Integer.MAX_VALUE);
                             }
                             return 1;
@@ -360,6 +407,12 @@ public final class LineageMemories {
                             if (now(p).race.isEmpty() || now(p).race.equals("fallen")) return 0;
                             data(p).putLong("day", day(p) - 1);
                             dawn(p);
+                            return 1;
+                        }))
+                        .then(Commands.literal("rito").executes(c -> {
+                            ServerPlayer p = EntityArgument.getPlayer(c, "quem");
+                            if (rite(p) < 0) return 0;
+                            riteDone(p);
                             return 1;
                         }))
                         .then(Commands.literal("esquecer").executes(c -> {

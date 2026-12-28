@@ -1,0 +1,92 @@
+# Lembranças da quarta forma, vividas: gelo e sopro (4.0), por baixo da lava (4.1), glândulas do zero no frio (4.2), noite no covil fundo (4.5), três lugares do Nether (4.8).
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doFireTick false
+cmd difficulty normal
+cmd time set noon
+cmd gamemode survival
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+cmd heartforge tier set 3
+cmd effect give @s minecraft:saturation infinite 0
+wait 20
+# 4.1
+cmd fill -2 -60 18 2 -56 97 minecraft:obsidian
+cmd fill -1 -59 19 1 -57 96 minecraft:lava
+cmd tp @s 0.5 -59 20.5 0 0
+wait 22
+cmd tp @s 0.5 -59 32 0 0
+wait 21
+cmd tp @s 0.5 -59 43.5 0 0
+wait 21
+cmd tp @s 0.5 -59 55 0 0
+wait 21
+cmd tp @s 0.5 -59 66.5 0 0
+wait 21
+cmd tp @s 0.5 -59 78 0 0
+wait 21
+cmd tp @s 0.5 -59 89.5 0 0
+wait 21
+cmd heartforge linhagem @s ver
+cmd tp @s 0.5 -60 0.5 0 0
+# 4.0
+cmd fillbiome -8 -64 -8 8 -40 8 minecraft:snowy_plains
+cmd fill 0 -60 0 0 -59 0 minecraft:powder_snow
+wait 110
+signature on
+wait 80
+signature off
+wait 4
+cmd heartforge linhagem @s ver
+signature on
+wait 2
+signature off
+wait 20
+cmd heartforge linhagem @s ver
+cmd fill 0 -60 0 0 -59 0 minecraft:air
+wait 80
+# 4.2: esvazia e enche; 4.5: noite no covil
+signature on
+wait 170
+signature off
+wait 2
+signature on
+wait 2
+signature off
+wait 100
+signature on
+wait 170
+signature off
+cmd heartforge linhagem @s ver
+cmd item replace entity @s weapon.mainhand with comamigos_balance:ember_heart
+cmd tp @s 0.5 -60 0.5 0 60
+wait 6
+use
+cmd time set midnight
+cmd tick sprint 430s
+wait 400
+cmd heartforge linhagem @s ver
+# 4.8
+cmd execute in minecraft:the_nether run tp @s 0.5 128 0.5
+wait 30
+cmd heartforge impulso
+wait 70
+cmd execute in minecraft:the_nether run tp @s 600.5 128 0.5
+wait 30
+cmd heartforge impulso
+wait 70
+cmd execute in minecraft:the_nether run tp @s 700.5 128 0.5
+wait 30
+cmd heartforge impulso
+wait 70
+cmd heartforge linhagem @s ver
+cmd execute in minecraft:the_nether run tp @s 1200.5 128 0.5
+wait 30
+cmd heartforge impulso
+wait 70
+cmd heartforge linhagem @s ver
+quit

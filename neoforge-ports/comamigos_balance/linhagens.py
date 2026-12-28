@@ -1,7 +1,8 @@
 """What every evolution of the five lineages asks for and gives: the one source of the lineage screen (heartforge_gallery/linhagens.json,
 read by client/LineageScreen) and of docs/EVOLUCOES.md. The twelve memories of era III come from docs/ALEM-DO-APICE.md.
 
-Stages 1 to 3 are in the rules (tier/LineageMemories counts them, with the targets of lembrancas.py); everything from 4 on is a proposal.
+Stages 1 to 3 are in the rules (tier/LineageMemories counts them, with the targets of lembrancas.py), and stage 4 of the Dracônico
+(tier/DragonTrials); everything else from 4 on is a proposal. A stage counts in game when lembrancas.py has targets for it.
 
 usage: python linhagens.py            writes both files
 """
@@ -39,11 +40,12 @@ RACES = {
           ['Esvaziar as glândulas até a última chama e deixá-las encher sem lutar', 'Lançar-se de 40 blocos de altura e segurar a queda só com o Impulso Alar',
            'Reunir sob o seu teto um primeiro tesouro de três metais', 'Subir a pé ao ponto mais alto de três terras diferentes',
            'Acertar um inimigo com o sopro enquanto cai']),
-        S('Ápice', ['+3 corações no total', '+2 de dano nos golpes e passo mais rápido', 'As asas crescem inteiras e batem de verdade: voo livre', 'Erupção Instintiva quando a vida está por um fio'],
+        S('Ápice', ['+3 corações no total', '+2 de dano nos golpes e passo mais rápido', 'As asas crescem inteiras e batem de verdade: voo livre', 'Mergulho: agachar em pleno voo, olhando para baixo, fecha as asas e troca altura por velocidade', 'Erupção Instintiva quando a vida está por um fio'],
           ['Passar uma noite numa terra gelada sem deixar o corpo congelar', 'Ficar um minuto com 3 corações ou menos sem abandonar a luta',
            'Dormir acima da altura 150, a céu aberto', 'Conhecer três terras diferentes do Nether', 'Acertar o sopro em três inimigos enquanto plana']),
-        S('Dragão da Montanha', ['Pressente quem se aproxima do covil, sem ver através das paredes', 'No covil, as glândulas enchem 20% mais rápido', 'Pousa de qualquer altura sem se ferir dentro dele'],
-          rite=('O Voo Sem Chão', 'Numa tempestade, sair do covil, cruzar três biomas, soltar um sopro completo acima das nuvens e voltar sem tocar chão nem água.')),
+        S('Dragão da Montanha', ['Pouso devastador: um mergulho de 12 blocos ou mais, de asas fechadas até o chão, fere de 1 a 3 corações os inimigos a até 3 blocos. Gasta 20 de Fogo Interior; 12 s de descanso',
+                                  'Pressente quem se aproxima do covil, mesmo longe dele', 'Nenhuma queda o fere dentro do covil'],
+          rite=('O Voo Sem Chão', 'Com seis lembranças assentadas, toque o Coração de Brasa durante uma tempestade de raios. Voe para longe do covil, cruze três biomas, solte um sopro completo acima da altura 192 e volte voando, sem tocar chão, água nem lava. Se falhar, só depois de três amanheceres.')),
         S('Senhor das Brasas', ['Escolhe o fôlego: curto, com metade do custo e do alcance, ou inteiro', 'No covil, sopro e rugido custam 15% menos'],
           ['Usar o sopro dez vezes num dia sem deixar as glândulas abaixo da metade', 'Voltar de 2 corações à vida cheia sem comida nem poção',
            'Erguer o covil ao terceiro nível', 'Encher as glândulas em cinco fontes de calor diferentes', 'Com uma só carga de sopro, alcançar três grupos separados de inimigos'],
@@ -269,7 +271,7 @@ def build():
                 d['rito'] = list(s['rite'])
             if i in lifts:
                 d['livra'] = lifts[i]
-            if 1 <= i <= 3 and not trial:
+            if i in T.TRACK[key] and not trial:
                 d['ritmo'] = T.RHYTHM[i]
             if 1 <= i <= 3:
                 d['hoje'] = s['now'] or '%s abates' % f'{KILLS[i]:,}'.replace(',', '.')

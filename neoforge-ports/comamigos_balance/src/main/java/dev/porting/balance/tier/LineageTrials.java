@@ -51,7 +51,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * Watches the feats of the first three evolutions. Ids are "form.place", in the order of linhagens.py, which also holds the
+ * Watches the feats of the evolutions (those of the Dracônico beyond the third are in DragonTrials). Ids are "form.place", in the order of linhagens.py, which also holds the
  * targets; the words the player reads about each one are in lembrancas.py (TRACK) and must match the numbers here. Most of
  * it looks once per second at whoever still has something to live; the powers of each race call in with their own moments.
  */
@@ -106,16 +106,16 @@ final class LineageTrials {
     // ---- the world around
     private static long time(ServerPlayer p) { return p.server.getTickCount(); }
 
-    private static boolean night(ServerPlayer p) {
+    static boolean night(ServerPlayer p) {
         long t = p.server.overworld().getDayTime() % 24000;
         return t >= 13000 && t < 23000;
     }
 
-    private static boolean sky(ServerPlayer p) {
+    static boolean sky(ServerPlayer p) {
         return p.level().dimensionType().hasSkyLight() && p.level().canSeeSky(BlockPos.containing(p.getEyePosition()));
     }
 
-    private static String land(ServerPlayer p) {
+    static String land(ServerPlayer p) {
         return p.level().getBiome(p.blockPosition()).unwrapKey().map(k -> k.location().toString()).orElse("?");
     }
 
@@ -127,13 +127,13 @@ final class LineageTrials {
     }
 
     /** The first block like that within a box around, or null. */
-    private static BlockPos find(ServerPlayer p, BlockPos c, int r, int h, Predicate<BlockState> what) {
+    static BlockPos find(ServerPlayer p, BlockPos c, int r, int h, Predicate<BlockState> what) {
         for (BlockPos b : BlockPos.betweenClosed(c.offset(-r, -h, -r), c.offset(r, h, r))) if (what.test(p.level().getBlockState(b))) return b.immutable();
         return null;
     }
 
     /** Wings open, of any kind. */
-    private static boolean winged(ServerPlayer p) { return p.isFallFlying() || ModList.get().isLoaded("fantasticwings") && Wings.open(p); }
+    static boolean winged(ServerPlayer p) { return p.isFallFlying() || ModList.get().isLoaded("fantasticwings") && Wings.open(p); }
 
     private static final class Wings {
         static boolean open(ServerPlayer p) {
@@ -192,7 +192,10 @@ final class LineageTrials {
 
     // ---- registration
     static void register(IEventBus bus) {
-        bus.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> TRIES.remove(e.getEntity().getUUID()));
+        bus.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> {
+            TRIES.remove(e.getEntity().getUUID());
+            if (e.getEntity() instanceof ServerPlayer p) DragonTrials.stop(p);
+        });
         bus.addListener(EventPriority.LOWEST, LivingDeathEvent.class, e -> {
             if (e.getEntity() instanceof ServerPlayer p) stop(p);
         });
@@ -200,8 +203,11 @@ final class LineageTrials {
             long t = e.getServer().getTickCount();
             for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) {
                 LineageMemories.Now n = LineageMemories.now(p);
-                if (!n.on || n.race.isEmpty() || n.tier >= 3 || n.race.equals("fallen") || !p.isAlive()) continue;
-                if (n.race.equals(D)) fall(p, of(p));
+                if (!n.on || n.race.isEmpty() || n.race.equals("fallen") || n.tier >= LineageBook.last(n.race) || !p.isAlive()) continue;
+                if (n.race.equals(D)) {
+                    fall(p, of(p));
+                    if (n.tier >= 3) DragonTrials.tick(p);
+                }
                 if ((t + p.getId()) % 20 == 0) second(p, of(p), n.race, t / 20);
             }
         });
@@ -229,6 +235,7 @@ final class LineageTrials {
 
     private static void stop(ServerPlayer p) {
         TRIES.remove(p.getUUID());
+        DragonTrials.stop(p);
         LineageMemories.undo(p);
     }
 
@@ -246,7 +253,10 @@ final class LineageTrials {
         t.where = p.level().dimension();
         t.walked = winged(p) || p.isPassenger() || moved > 14 ? 0 : t.walked + 1;
         switch (race) {
-            case D -> dragon(p, t, sec);
+            case D -> {
+                dragon(p, t, sec);
+                if (LineageMemories.now(p).tier >= 3) DragonTrials.second(p);
+            }
             case F -> fiend(p, t, sec);
             case E -> ent(p, t, sec);
             default -> elf(p, t, sec, moved);
@@ -590,6 +600,7 @@ final class LineageTrials {
 
     /** Ate or drank: whatever had to come from the body alone starts over. */
     private static void fed(ServerPlayer p) {
+        DragonTrials.fed(p);
         Try t = of(p);
         t.basking = t.bathing = t.mending = t.raining = false;
     }
@@ -645,6 +656,7 @@ final class LineageTrials {
     }
 
     static void breathed(ServerPlayer p, LivingEntity e) {
+        DragonTrials.breathed(p, e);
         if (p.onGround() || !(e instanceof Enemy)) return;
         if (winged(p)) {
             if (open(p, D, "3.4")) LineageMemories.once(p, "3.4", e.getStringUUID());

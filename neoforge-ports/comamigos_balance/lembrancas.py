@@ -3,7 +3,7 @@ Read by linhagens.py. TRACK[race][stage] follows the order of the "asks" there: 
 is all or nothing (stopping starts it over) and how = what the character has to do, with the numbers the server uses
 (tier/LineageTrials reads target and rhythm from the generated file; every other number in a text is a constant there).
 """
-RHYTHM = (0, 1, 2, 3)                                                     # dawns for one memory to settle
+RHYTHM = (0, 1, 2, 3, 1)                                                     # dawns for one memory to settle
 
 TRACK = {
     'draconico': {
@@ -21,7 +21,19 @@ TRACK = {
             (60, 's', True, 'Fique 60 s seguidos com 3 corações ou menos, dando ou levando golpes ao menos a cada 10 s.'),
             (1, 'noite', False, 'Ponha a cama na altura 150 ou mais, sem nada acima dela, e durma até o amanhecer.'),
             (3, 'terras', False, 'Pise em três biomas diferentes do Nether.'),
-            (3, 'inimigos', True, 'Num só voo, com as asas abertas, acerte três inimigos diferentes com o sopro. Pousar recomeça.')]},
+            (3, 'inimigos', True, 'Num só voo, com as asas abertas, acerte três inimigos diferentes com o sopro. Pousar recomeça.')],
+        4: [(2, 'passos', True, 'Deixe o frio congelar o corpo por inteiro e, ainda preso no gelo, solte o sopro. Descongelar de outro jeito recomeça.'),
+            (60, 'blocos', True, 'Nade 60 blocos com a cabeça sempre dentro da lava. Subir para fora recomeça.'),
+            (50, 'de fôlego', True, 'Numa terra de neve ou gelo, sopre até restar menos de um quarto das glândulas e espere ali até que encham. O corpo congelando não produz fogo. Sair recomeça.'),
+            (60, 's', True, 'Depois da Erupção Instintiva, fique 60 s com um inimigo a até 24 blocos. Comer, beber poção ou recuperar mais de 2 corações recomeça.'),
+            (100, 'blocos', True, 'Em pleno voo, agache olhando para baixo e mergulhe 100 blocos de asas fechadas. Só as abra a menos de 15 do chão.'),
+            (400, 's', True, 'Funde o covil abaixo da altura 0 ou acima da 150 e passe nele 400 s de uma mesma noite, sem dormir. Sair recomeça.'),
+            (3, 'mundos', False, 'Junte a até 8 blocos do Coração de Brasa um bloco de metal ou gema da superfície, um de quartzo, netherita ou pedra luminosa do Nether e um de púrpura, ovo ou cabeça de dragão do End.'),
+            (5, 'biomas', True, 'Cruze cinco biomas num só voo. Tocar o chão ou a água recomeça.'),
+            (3, 'lugares', False, 'Pouse voando em três lugares do Nether, a pelo menos 500 blocos um do outro.'),
+            (3, 'passos', True, 'Num só voo: desça 80 blocos, siga por 40 a menos de 5 do chão e suba 40. Pousar recomeça.'),
+            (5, 'inimigos', True, 'Voando, com o Fogo Interior cheio, acerte cinco inimigos com um único sopro.'),
+            (300, 's', True, 'Some 300 s de voo a céu aberto sob uma tempestade de raios. Tocar o chão ou a água recomeça.')]},
     'demon': {
         1: [(60, 's', True, 'Mergulhe na lava e fique nela por 60 s seguidos. Sair recomeça a conta.'),
             (20, 's', True, 'Sele o Pacto Infernal, acerte ao menos um inimigo e esteja vivo 20 s depois.'),

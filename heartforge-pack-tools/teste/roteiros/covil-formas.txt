@@ -1,0 +1,45 @@
+# As quatro formas do covil e as quatro peças: retratos, sem e com shader.
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort + iris-neoforge sodium-neoforge
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd time set 3000
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+cmd heartforge tier set 7
+cmd fill -40 -61 -10 60 -61 60 minecraft:grass_block
+cmd tp @s 0.5 -60 -2.5 0 60
+cmd item replace entity @s weapon.mainhand with comamigos_balance:ember_heart[block_entity_data={id:"comamigos_balance:ember_heart",built:5}]
+wait 30
+use
+wait 60
+cmd data get block 0 -60 -1
+use
+wait 160
+cmd data get block 0 -60 -1
+cmd data get entity @s Pos
+hud off
+cmd gamemode spectator
+cmd tp @s 9 -54 -16 30 12
+wait 30
+shot cf-trono-1
+cmd tp @s -10 -50 -15 -35 18
+wait 20
+shot cf-trono-2
+cmd tp @s 3 -53 -9 20 -10
+wait 20
+shot cf-trono-3
+shaders on
+wait 160
+cmd tp @s 9 -54 -16 30 12
+wait 40
+shot cf-trono-sh-dia
+cmd time set 15000
+wait 60
+shot cf-trono-sh-noite
+cmd tp @s -10 -50 -15 -35 18
+wait 40
+shot cf-trono-sh-noite2
+shaders off
+quit

@@ -1,0 +1,61 @@
+# Trono (forma e nível V): o que ele faz com as criaturas fracas, e o que cai ao quebrar.
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd time set noon
+cmd gamemode survival
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+cmd heartforge tier set 7
+cmd fill 8 -60 -4 8 -58 4 minecraft:netherite_block
+cmd fill 7 -60 -8 7 -57 8 minecraft:diamond_block
+cmd fill -8 -60 -8 -8 -60 8 minecraft:iron_block
+cmd fill -8 -59 -8 -8 -59 8 minecraft:emerald_block
+cmd fill -8 -58 -8 -8 -58 8 minecraft:gold_block
+cmd fill -8 -57 -8 -8 -57 0 minecraft:lapis_block
+cmd fill -8 -57 1 -8 -57 4 minecraft:amethyst_block
+cmd fill -8 -57 5 -8 -57 7 minecraft:quartz_block
+cmd setblock -8 -57 8 minecraft:redstone_block
+cmd setblock -7 -60 0 minecraft:waxed_oxidized_copper
+cmd tp @s 0.5 -60 -1.5 0 40
+wait 80
+cmd fill -3 -60 -3 3 -58 3 minecraft:air
+cmd item replace entity @s weapon.mainhand with comamigos_balance:ember_heart[block_entity_data={id:"comamigos_balance:ember_heart",built:5}]
+wait 30
+use
+wait 50
+use
+wait 110
+cmd data get block 0 -60 0
+cmd tp @s 0.5 -60 -7.5 0 5
+shotgui ct-4-trono
+cmd time set midnight
+cmd difficulty normal
+cmd tp @s 0.5 -60 -9.5 180 0
+cmd summon minecraft:zombie 0.5 -60 -15.5 {Tags:["z"],PersistenceRequired:1b}
+wait 20
+cmd data get entity @e[tag=z,limit=1] Pos
+wait 100
+cmd data get entity @e[tag=z,limit=1] Pos
+cmd data get entity @s Health
+shotgui ct-5-zumbi
+cmd heartforge tier set 6
+cmd tp @s 0.5 -60 -50.5 180 0
+cmd summon minecraft:zombie 0.5 -60 -56.5 {Tags:["y"],PersistenceRequired:1b}
+wait 120
+cmd data get entity @e[tag=y,limit=1] Pos
+cmd data get entity @s Health
+cmd tp @s 0.5 -60 -9.5 180 0
+cmd kill @e[type=!player,type=!item]
+cmd time set noon
+cmd item replace entity @s weapon.mainhand with minecraft:netherite_pickaxe
+cmd tp @s 0.5 -60 -6.8 0 30
+wait 10
+holdkey key.attack
+wait 60
+holdkey off
+cmd execute as @e[type=item] run data get entity @s Item
+cmd data get entity @s Inventory
+quit

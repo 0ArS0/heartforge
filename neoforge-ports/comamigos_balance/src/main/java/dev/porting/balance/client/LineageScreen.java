@@ -114,7 +114,7 @@ final class LineageScreen extends LoreScreen {
     }
 
     private int stageNow() {
-        if (known.contains("tier")) return Mth.clamp(known.getInt("tier"), 0, APEX);
+        if (known.contains("tier")) return Mth.clamp(known.getInt("tier"), 0, LAST - 1);
         String t = team();
         return own < 0 || t.isEmpty() ? 0 : Mth.clamp(t.charAt(t.length() - 1) - '0', 0, APEX);
     }
@@ -181,10 +181,18 @@ final class LineageScreen extends LoreScreen {
 
     private boolean mine() { return own == race; }
 
+    /** The last form of this race that can be reached by now: from there on the book only tells. */
+    static int reach(int race) {
+        int n = APEX;
+        List<Stage> s = races.get(race).stages;
+        while (n + 1 < LAST && !s.get(n + 1).asks.isEmpty() && s.get(n + 1).asks.get(0).target > 0) n++;
+        return n;
+    }
+
     private boolean lived(int s) { return mine() && s <= current; }
 
     /** Is this the form the character is walking to, with memories (or trials) that count? */
-    private boolean walking() { return mine() && stage == current + 1 && stage <= APEX && (known.getBoolean("on") || trial(stage())); }
+    private boolean walking() { return mine() && stage == current + 1 && stage <= reach(race) && (known.getBoolean("on") || trial(stage())); }
 
     private static boolean trial(Stage s) { return s.need == 1; }
 
@@ -384,11 +392,11 @@ final class LineageScreen extends LoreScreen {
 
     private static final List<String> ROMAN = List.of("I", "II", "III", "IV", "V", "VI", "VII", "VIII");
 
-    private boolean walking(int s) { return mine() && s == current + 1 && s <= APEX && (known.getBoolean("on") || trial(race().stages.get(s))); }
+    private boolean walking(int s) { return mine() && s == current + 1 && s <= reach(race) && (known.getBoolean("on") || trial(race().stages.get(s))); }
 
     /** 0..1 of the form being walked to. */
     private float part() {
-        Stage s = race().stages.get(Math.min(APEX, current + 1));
+        Stage s = race().stages.get(Math.min(reach(race), current + 1));
         return trial(s) ? far(current + 1, 0) / (float) Math.max(1, s.asks.get(0).target) : Math.min(1f, known.getInt("have") / (float) s.need);
     }
 
@@ -400,7 +408,7 @@ final class LineageScreen extends LoreScreen {
         if (mine() && stage == current) { status = "É o que você é"; tone = bright(); }
         else if (lived(stage)) status = "Já vivido";
         else if (walking(stage)) { status = "O próximo passo"; tone = 0xFF000000 | GOLD; }
-        else if (stage > APEX) status = "Ainda dorme";
+        else if (stage > reach(race)) status = "Ainda dorme";
         int sw = status == null ? 0 : font.width(status) + 10;
         words(g, s.name, x, y, Math.min(1.6f, (w - sw - 6) / (float) Math.max(1, font.width(s.name))), 0xFFFFFFFF, false);
         if (status != null) {
@@ -485,7 +493,7 @@ final class LineageScreen extends LoreScreen {
         } else if (now) {
             full = Math.min(cells, known.getInt("have"));
             for (int f = 1; f <= stage; f++) for (int i = 0; i < race().stages.get(f).asks.size(); i++) if (state(f, i) == LIVED) wait++;
-            left = full + " de " + cells + " lembranças";
+            left = known.getInt("rite") == 0 && s.rite != null ? "Falta o Rito" : known.getInt("rite") == 2 && full >= cells ? "O mundo ainda não chegou à era desta forma" : known.getInt("rite") > 3 ? "O Rito ainda dorme" : full + " de " + cells + " lembranças";
             right = Math.min(known.getInt("kinds"), s.kinds) + " de " + s.kinds + " naturezas";
             if (wait > 0) {
                 int d = known.getInt("wait");
@@ -547,13 +555,13 @@ final class LineageScreen extends LoreScreen {
         Stage s = stage();
         if (stage == 0) return wrap(g, "Aqui a história começa. Nada é pedido a quem nasce.", x, y, w, SOFT);
         if (stage == LAST) y = wrap(g, "A Encarnação não é um degrau: é um chamado. Para que ela venha:", x, y, w, SOFT) + 4;
-        else if (stage > APEX) y = wrap(g, "Este trecho do caminho ainda dorme. O que se lê aqui é o que se conta dele.", x, y, w, FAINT) + 4;
+        else if (stage > reach(race)) y = wrap(g, "Este trecho do caminho ainda dorme. O que se lê aqui é o que se conta dele.", x, y, w, FAINT) + 4;
         else if (byHunt(s)) return hunt(g, s, x, y, w);
         else if (walking(stage) && known.getInt("hunt") > 0)
             y = wrap(g, "A caça de outros tempos já vale por " + (known.getInt("hunt") == 1 ? "uma lembrança" : known.getInt("hunt") + " lembranças") + ".", x, y, w, 0xFF000000 | GOLD) + 4;
         for (int i = 0; i < s.asks.size(); i++) y = card(g, s, i, x + slide(i), y, w);
         if (s.old > 0 && stage <= APEX && !lived(stage)) y = wrap(g, "Uma lembrança que sobrou de uma forma anterior também pode servir aqui.", x, y + 1, w, FAINT) + 2;
-        if (stage <= APEX && walking(stage)) y = wrap(g, "Toque numa lembrança para acompanhá-la durante a jornada.", x, y + 1, w, FAINT) + 2;
+        if (walking(stage)) y = wrap(g, "Toque numa lembrança para acompanhá-la durante a jornada.", x, y + 1, w, FAINT) + 2;
         if (s.rite != null) {
             List<FormattedCharSequence> lines = font.split(Component.literal(s.rite[1]), w - 14);
             int h = 20 + lines.size() * 10;
@@ -562,6 +570,14 @@ final class LineageScreen extends LoreScreen {
             g.drawString(font, "Rito · " + s.rite[0], x + 7, y + 5, bright(), false);
             int ly = y + 17;
             for (FormattedCharSequence l : lines) { g.drawString(font, l, x + 7, ly, TEXT, false); ly += 10; }
+            String now = !walking(stage) || !known.contains("rite") ? null : switch (known.getInt("rite")) {
+                case 0 -> "O covil espera";
+                case 1 -> "Antes, as lembranças";
+                case 2 -> "O mundo ainda é jovem";
+                case 3 -> "Cumprido";
+                default -> known.getInt("rite") == 4 ? "De novo ao amanhecer" : "De novo em " + (known.getInt("rite") - 3) + " amanheceres";
+            };
+            if (now != null) g.drawString(font, now, x + w - 6 - font.width(now), y + 5, known.getInt("rite") == 3 ? 0xFF000000 | GOOD : 0xFF000000 | GOLD, false);
             y += h + 3;
         }
         return y;
@@ -702,7 +718,7 @@ final class LineageScreen extends LoreScreen {
             y = top + h + 6;
         }
         y = heading(g, "As próximas formas", x, y + 2, w, race().colour);
-        for (int f = 1; f <= APEX; f++) {
+        for (int f = 1; f <= reach(race); f++) {
             Stage s = race().stages.get(f);
             boolean is = lived(f);
             diamond(g, x + 4, y + 4, 3, is ? bright() : 0xFF4A454F);

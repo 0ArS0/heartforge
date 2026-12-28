@@ -1,0 +1,102 @@
+# Lembranças da quarta forma, vividas: queda (4.4), cinco biomas (4.7), mergulho e rasante (4.9), três lugares do Nether (4.8), tesouros (4.6), sopro em cinco (4.10).
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doFireTick false
+cmd difficulty normal
+cmd time set noon
+cmd gamemode survival
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+cmd heartforge tier set 3
+cmd effect give @s minecraft:saturation infinite 0
+wait 20
+cmd fillbiome -8 -60 28 8 -10 43 minecraft:desert
+cmd fillbiome -8 -60 44 8 -10 59 minecraft:jungle
+cmd fillbiome -8 -60 60 8 -10 75 minecraft:badlands
+cmd fillbiome -8 -60 76 8 -10 91 minecraft:savanna
+# 4.4 com poção não vale; sem ela, sim
+cmd tp @s 0.5 53 0.5 0 0
+wait 60
+key key.toggle_flight
+wait 10
+cmd heartforge linhagem @s ver
+cmd tp @s 0.5 53 0.5 0 0
+wait 62
+key key.toggle_flight
+wait 10
+cmd heartforge linhagem @s ver
+cmd effect give @s minecraft:instant_health 1 5
+cmd tp @s 0.5 -60 0.5 0 0
+wait 80
+# 4.7
+cmd heartforge impulso
+wait 8
+cmd tp @s 0.5 -35 0.5 0 0
+wait 21
+cmd tp @s 0.5 -35 32.5 0 0
+wait 21
+cmd tp @s 0.5 -35 48.5 0 0
+wait 21
+cmd tp @s 0.5 -35 64.5 0 0
+wait 21
+cmd tp @s 0.5 -35 80.5 0 0
+wait 21
+cmd heartforge linhagem @s ver
+# 4.9
+cmd tp @s 0.5 40 80.5 0 0
+wait 21
+cmd tp @s 0.5 -10 80.5 0 0
+wait 21
+cmd tp @s 0.5 -57.5 80.5 0 0
+wait 3
+cmd tp @s 0.5 -57.5 101.5 0 0
+wait 3
+cmd tp @s 0.5 -57.5 124.5 0 0
+wait 3
+cmd heartforge linhagem @s ver
+cmd tp @s 0.5 -10 124.5 0 0
+wait 6
+cmd heartforge linhagem @s ver
+# 4.6
+cmd tp @s 0.5 -60 0.5 0 60
+cmd item replace entity @s weapon.mainhand with comamigos_balance:ember_heart
+wait 10
+use
+cmd setblock 3 -60 3 minecraft:gold_block
+cmd setblock 4 -60 3 minecraft:quartz_block
+cmd setblock 5 -60 3 minecraft:purpur_block
+wait 210
+cmd heartforge linhagem @s ver
+# 4.10
+signature on
+wait 170
+signature off
+cmd summon minecraft:husk -1.5 -60 6 {NoAI:1b}
+cmd summon minecraft:husk -0.7 -60 6.5 {NoAI:1b}
+cmd summon minecraft:husk 0.5 -60 6 {NoAI:1b}
+cmd summon minecraft:husk 1.3 -60 6.5 {NoAI:1b}
+cmd summon minecraft:husk 2.1 -60 6 {NoAI:1b}
+cmd summon minecraft:husk 0.5 -60 7.5 {NoAI:1b}
+cmd heartforge impulso
+wait 6
+cmd tp @s 0.5 -56 0.5 0 30
+signature on
+wait 90
+wait 2
+signature off
+wait 3
+cmd tp @s 0.5 -56 0.5 0 30
+signature on
+wait 2
+signature off
+wait 8
+cmd tp @s 0.5 -56 0.5 0 30
+wait 8
+shot lm-1-sopro
+wait 20
+cmd heartforge linhagem @s ver
+quit

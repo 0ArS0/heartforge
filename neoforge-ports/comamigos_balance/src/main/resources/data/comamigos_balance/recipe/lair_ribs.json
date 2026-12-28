@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BNB",
+  "BFB",
+  "GDG"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:bone_block"
+  },
+  "N": {
+   "item": "minecraft:netherite_ingot"
+  },
+  "F": {
+   "item": "minecraft:blaze_rod"
+  },
+  "G": {
+   "item": "minecraft:gold_block"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:lair_ribs",
+  "count": 1
+ }
+}
