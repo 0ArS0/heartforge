@@ -189,6 +189,7 @@ public final class PhotoRig {
                     if (heldKey != null) heldKey.setDown(false);
                     heldKey = null;
                     for (net.minecraft.client.KeyMapping km : mc.options.keyMappings) if (km.getName().equals(arg)) heldKey = km;
+                    if (heldKey != null) heldKey.setKeyModifierAndCode(net.neoforged.neoforge.client.settings.KeyModifier.NONE, heldKey.getKey());   // nobody holds Alt here
                     LOG.info("PHOTO holdkey {} -> {}; commands sent by keys so far: {}", arg, heldKey != null, CommandKey.sent);
                 }
                 case "key", "tap" -> {      // presses a key binding once, by its name (e.g. key.hoofprint.open); tap = with no wait after it

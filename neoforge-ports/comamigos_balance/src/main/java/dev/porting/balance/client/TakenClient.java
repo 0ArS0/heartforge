@@ -103,7 +103,9 @@ public final class TakenClient {
 
     public static void changed(TakenHearts.Sync s) {
         var level = Minecraft.getInstance().level;
-        if (s.fresh() && level != null && level.getEntity(s.who()) instanceof Player p) BORN.put(s.who(), p.tickCount);
+        if (!s.fresh() || level == null || !(level.getEntity(s.who()) instanceof Player p)) return;
+        BORN.put(s.who(), p.tickCount);
+        if (p == me()) HeartSign.tell();
     }
 
     public static void register(IEventBus modBus, IEventBus bus) {

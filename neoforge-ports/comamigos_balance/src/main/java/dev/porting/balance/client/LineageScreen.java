@@ -705,7 +705,7 @@ final class LineageScreen extends LoreScreen {
     /** The same, only where his own form is shown. */
     private List<String> beating() { return hearted() && stage == current ? carried() : List.of(); }
 
-    private static final int[] NATURE_COLOURS = {0xD8433F, 0x3E9BD8, 0xF08A32, 0xA9B8A0, 0xB9A27C, 0x6DBB4F, 0x9A6BFF};     // TakenKinds.Nature
+    static final int[] NATURE_COLOURS = {0xD8433F, 0x3E9BD8, 0xF08A32, 0xA9B8A0, 0xB9A27C, 0x6DBB4F, 0x9A6BFF};     // TakenKinds.Nature
 
     /** What beats in him: each heart with what it gives and what it takes, what they make together and what they do to the body. */
     private int hearts(GuiGraphics g, int x, int y, int w) {
@@ -764,7 +764,7 @@ final class LineageScreen extends LoreScreen {
         return y + h + 4;
     }
 
-    private static Item item(String heart) {
+    static Item item(String heart) {
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("comamigos_balance", heart + "_heart"));
     }
 

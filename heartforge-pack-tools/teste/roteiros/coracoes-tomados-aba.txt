@@ -1,4 +1,4 @@
-# A aba dos coracoes na tela da linhagem: vazia, com um, com dois e um acorde, e a passagem para outra forma
+# Icone dos coracoes na interface, Alt+O e a aba dos coracoes na tela da linhagem: vazia, com um, com dois e um acorde, e a passagem para outra forma
 view 0
 wait 150
 cmd time set noon
@@ -21,6 +21,9 @@ shotgui aba_vazio
 close
 cmd heartforge coracoes @s dar gaia
 wait 40
+shotgui icone_comeu
+wait 220
+shotgui icone_um
 lineage tela
 wait 40
 shotgui aba_um
@@ -35,7 +38,22 @@ close
 cmd heartforge coracoes @s tirar
 cmd heartforge coracoes @s dar ignis
 cmd heartforge coracoes @s dar cyclops
-wait 40
+wait 240
+shotgui icone_dois
+holdkey comamigos_balance.taken.feel
+wait 20
+shotgui icone_tecla
+holdkey off
+wait 20
+key key.neoorigins.edit_hud
+wait 20
+shotgui icone_h
+drag 0.02 0.42 0.8 0.3
+wait 10
+shotgui icone_h_movido
+close
+wait 10
+shotgui icone_movido
 lineage tela
 wait 40
 shotgui aba_acorde

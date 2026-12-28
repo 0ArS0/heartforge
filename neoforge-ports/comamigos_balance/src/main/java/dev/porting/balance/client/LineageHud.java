@@ -62,6 +62,7 @@ public final class LineageHud {
         if (ModList.get().isLoaded("neoorigins")) bus.addListener(ScreenEvent.Opening.class, e -> {
             e.setNewScreen(OriginChoiceScreen.instead(e.getNewScreen()));
             if (!Origins.is(e.getNewScreen())) return;
+            if (HeartSign.peeking()) { e.setCanceled(true); return; }                          // the same letter, with Alt
             if (!plain && LineageScreen.ownRace() >= 0) e.setNewScreen(new LineageScreen(new String[0]));
             plain = false;
         });

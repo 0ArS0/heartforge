@@ -14,7 +14,7 @@ I = (os.environ.get('HEARTFORGE_INSTANCE') or os.path.join(os.environ.get('APPDA
 OUT = sys.argv[1]
 UA = {'User-Agent': 'heartforge-pack-tool', 'Content-Type': 'application/json'}
 SKIP_MODS = ('Voxy World Gen', 'better_modlist')            # single-player LOD generator: the server streams LODs
-SKIP_FILES = {'teclas_aplicadas.txt', 'lembranca.txt', 'medidor.txt', 'resourceful-config-web.json', 'sodium-fingerprint.json'}
+SKIP_FILES = {'teclas_aplicadas.txt', 'lembranca.txt', 'medidor.txt', 'coracoes.txt', 'resourceful-config-web.json', 'sodium-fingerprint.json'}
 SKIP_DIRS = {'cache', 'search_index', 'backups'}
 PRESERVE = {'options.txt', 'config/sodium-options.json', 'config/sodium-extra-options.json', 'config/iris.properties',
             'config/voicechat/voicechat-client.properties', 'config/voxy-config.json', 'config/controlling.toml'}
