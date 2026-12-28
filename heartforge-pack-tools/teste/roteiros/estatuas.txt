@@ -1,0 +1,150 @@
+# Estatuas: um bau cheio delas aberto nao pode pesar, e no mundo tambem nao. Pack completo (as criaturas sao dos outros mods); no leve so aparecem as que houver.
+# Compare com o jar anterior: o mesmo roteiro.
+view 0
+wait 150
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule sendCommandFeedback false
+cmd tp @s 0.5 -60 0.5 0 60
+wait 40
+cmd setblock 0 -60 2 chest[type=left,facing=north]
+cmd setblock 1 -60 2 chest[type=right,facing=north]
+cmd item replace block 0 -60 2 container.0 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"dwarfs_tyranny:skeleton_dwarf_king"}]
+cmd item replace block 0 -60 2 container.1 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"born_in_chaos_v1:supreme_bonescaller_stage_2"}]
+cmd item replace block 0 -60 2 container.2 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"mythsandlegends:black_charro"}]
+cmd item replace block 0 -60 2 container.3 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"vampirism:vampire_baron"}]
+cmd item replace block 0 -60 2 container.4 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"werewolves:alpha_werewolf"}]
+cmd item replace block 0 -60 2 container.5 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"aquamirae:captain_cornelia"}]
+cmd item replace block 0 -60 2 container.6 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"block_factorys_bosses:yeti"}]
+cmd item replace block 0 -60 2 container.7 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"born_in_chaos_v1:lord_pumpkinhead"}]
+cmd item replace block 0 -60 2 container.8 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"mythsandlegends:warborn_aegis"}]
+cmd item replace block 0 -60 2 container.9 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"iceandfire:cyclops"}]
+cmd item replace block 0 -60 2 container.10 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"aquamirae:maze_mother"}]
+cmd item replace block 0 -60 2 container.11 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"irons_spellbooks:dead_king"}]
+cmd item replace block 0 -60 2 container.12 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"mowziesmobs:ferrous_wroughtnaut"}]
+cmd item replace block 0 -60 2 container.13 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"bosses_of_mass_destruction:lich"}]
+cmd item replace block 0 -60 2 container.14 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"block_factorys_bosses:underworld_knight"}]
+cmd item replace block 0 -60 2 container.15 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"block_factorys_bosses:sandworm"}]
+cmd item replace block 0 -60 2 container.16 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"iceandfire:hydra"}]
+cmd item replace block 0 -60 2 container.17 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"cataclysm:ancient_remnant"}]
+cmd item replace block 0 -60 2 container.18 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"minecraft:wither"}]
+cmd item replace block 0 -60 2 container.19 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"cataclysm:ignis"}]
+cmd item replace block 0 -60 2 container.20 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"cataclysm:netherite_monstrosity"}]
+cmd item replace block 0 -60 2 container.21 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"bosses_of_mass_destruction:gauntlet"}]
+cmd item replace block 0 -60 2 container.22 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"mowziesmobs:frostmaw"}]
+cmd item replace block 0 -60 2 container.23 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"born_in_chaos_v1:krampus"}]
+cmd item replace block 0 -60 2 container.24 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"mythsandlegends:scorched_sentinel"}]
+cmd item replace block 0 -60 2 container.25 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"block_factorys_bosses:infernal_dragon"}]
+cmd item replace block 0 -60 2 container.26 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"cataclysm:maledictus"}]
+cmd item replace block 1 -60 2 container.0 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"mowziesmobs:umvuthi"}]
+cmd item replace block 1 -60 2 container.1 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"mowziesmobs:sculptor"}]
+cmd item replace block 1 -60 2 container.2 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"botania:doppleganger"}]
+cmd item replace block 1 -60 2 container.3 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"bosses_of_mass_destruction:void_blossom"}]
+cmd item replace block 1 -60 2 container.4 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"irons_spellbooks:fire_boss"}]
+cmd item replace block 1 -60 2 container.5 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"mythsandlegends:cogwork_construct"}]
+cmd item replace block 1 -60 2 container.6 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"iceandfire:dread_lich"}]
+cmd item replace block 1 -60 2 container.7 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"cataclysm:scylla"}]
+cmd item replace block 1 -60 2 container.8 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"cataclysm:the_leviathan"}]
+cmd item replace block 1 -60 2 container.9 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"cataclysm:the_harbinger"}]
+cmd item replace block 1 -60 2 container.10 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"block_factorys_bosses:kraken"}]
+cmd item replace block 1 -60 2 container.11 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"iceandfire:sea_serpent"}]
+cmd item replace block 1 -60 2 container.12 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"mythsandlegends:amarok"}]
+cmd item replace block 1 -60 2 container.13 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"mythsandlegends:abaddon"}]
+cmd item replace block 1 -60 2 container.14 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"minecraft:ender_dragon"}]
+cmd item replace block 1 -60 2 container.15 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"cataclysm:ender_guardian"}]
+cmd item replace block 1 -60 2 container.16 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"minecraft:warden"}]
+cmd item replace block 1 -60 2 container.17 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"darkdoppelganger:dark_doppelganger"}]
+cmd item replace block 1 -60 2 container.18 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"bosses_of_mass_destruction:obsidilith"}]
+cmd item replace block 1 -60 2 container.19 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"oddities:queen_of_orchid"}]
+cmd item replace block 1 -60 2 container.20 with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"asterion:minotaur"}]
+cmd tp @s 0.5 -60 0.5 0 40
+wait 30
+fps mundo_antes
+use
+wait 5
+shotgui est_abrindo
+wait 200
+shotgui est_bau
+fps bau_estatuas
+close
+cmd item replace block 0 -60 2 container.0 with stone
+cmd item replace block 0 -60 2 container.1 with stone
+cmd item replace block 0 -60 2 container.2 with stone
+cmd item replace block 0 -60 2 container.3 with stone
+cmd item replace block 0 -60 2 container.4 with stone
+cmd item replace block 0 -60 2 container.5 with stone
+cmd item replace block 0 -60 2 container.6 with stone
+cmd item replace block 0 -60 2 container.7 with stone
+cmd item replace block 0 -60 2 container.8 with stone
+cmd item replace block 0 -60 2 container.9 with stone
+cmd item replace block 0 -60 2 container.10 with stone
+cmd item replace block 0 -60 2 container.11 with stone
+cmd item replace block 0 -60 2 container.12 with stone
+cmd item replace block 0 -60 2 container.13 with stone
+cmd item replace block 0 -60 2 container.14 with stone
+cmd item replace block 0 -60 2 container.15 with stone
+cmd item replace block 0 -60 2 container.16 with stone
+cmd item replace block 0 -60 2 container.17 with stone
+cmd item replace block 0 -60 2 container.18 with stone
+cmd item replace block 0 -60 2 container.19 with stone
+cmd item replace block 0 -60 2 container.20 with stone
+cmd item replace block 0 -60 2 container.21 with stone
+cmd item replace block 0 -60 2 container.22 with stone
+cmd item replace block 0 -60 2 container.23 with stone
+cmd item replace block 0 -60 2 container.24 with stone
+cmd item replace block 0 -60 2 container.25 with stone
+cmd item replace block 0 -60 2 container.26 with stone
+cmd item replace block 1 -60 2 container.0 with stone
+cmd item replace block 1 -60 2 container.1 with stone
+cmd item replace block 1 -60 2 container.2 with stone
+cmd item replace block 1 -60 2 container.3 with stone
+cmd item replace block 1 -60 2 container.4 with stone
+cmd item replace block 1 -60 2 container.5 with stone
+cmd item replace block 1 -60 2 container.6 with stone
+cmd item replace block 1 -60 2 container.7 with stone
+cmd item replace block 1 -60 2 container.8 with stone
+cmd item replace block 1 -60 2 container.9 with stone
+cmd item replace block 1 -60 2 container.10 with stone
+cmd item replace block 1 -60 2 container.11 with stone
+cmd item replace block 1 -60 2 container.12 with stone
+cmd item replace block 1 -60 2 container.13 with stone
+cmd item replace block 1 -60 2 container.14 with stone
+cmd item replace block 1 -60 2 container.15 with stone
+cmd item replace block 1 -60 2 container.16 with stone
+cmd item replace block 1 -60 2 container.17 with stone
+cmd item replace block 1 -60 2 container.18 with stone
+cmd item replace block 1 -60 2 container.19 with stone
+cmd item replace block 1 -60 2 container.20 with stone
+cmd item replace block 1 -60 2 container.21 with stone
+cmd item replace block 1 -60 2 container.22 with stone
+cmd item replace block 1 -60 2 container.23 with stone
+cmd item replace block 1 -60 2 container.24 with stone
+cmd item replace block 1 -60 2 container.25 with stone
+cmd item replace block 1 -60 2 container.26 with stone
+wait 20
+use
+wait 40
+fps bau_pedra
+close
+cmd fill 0 -60 2 1 -60 2 air
+cmd setblock -10 -60 12 comamigos_balance:boss_statue[facing=north]{entity:"dwarfs_tyranny:skeleton_dwarf_king"}
+cmd setblock -6 -60 12 comamigos_balance:boss_statue[facing=north]{entity:"born_in_chaos_v1:supreme_bonescaller_stage_2"}
+cmd setblock -2 -60 12 comamigos_balance:boss_statue[facing=north]{entity:"mythsandlegends:black_charro"}
+cmd setblock 2 -60 12 comamigos_balance:boss_statue[facing=north]{entity:"vampirism:vampire_baron"}
+cmd setblock 6 -60 12 comamigos_balance:boss_statue[facing=north]{entity:"werewolves:alpha_werewolf"}
+cmd setblock 10 -60 12 comamigos_balance:boss_statue[facing=north]{entity:"aquamirae:captain_cornelia"}
+cmd setblock -10 -60 20 comamigos_balance:boss_statue[facing=north]{entity:"block_factorys_bosses:yeti"}
+cmd setblock -6 -60 20 comamigos_balance:boss_statue[facing=north]{entity:"born_in_chaos_v1:lord_pumpkinhead"}
+cmd setblock -2 -60 20 comamigos_balance:boss_statue[facing=north]{entity:"mythsandlegends:warborn_aegis"}
+cmd setblock 2 -60 20 comamigos_balance:boss_statue[facing=north]{entity:"iceandfire:cyclops"}
+cmd setblock 6 -60 20 comamigos_balance:boss_statue[facing=north]{entity:"aquamirae:maze_mother"}
+cmd setblock 10 -60 20 comamigos_balance:boss_statue[facing=north]{entity:"irons_spellbooks:dead_king"}
+cmd tp @s 0.5 -58 -2.5 0 5
+wait 150
+shot est_mundo
+fps mundo_12
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"dwarfs_tyranny:skeleton_dwarf_king"}]
+wait 40
+shot est_mao
+quit

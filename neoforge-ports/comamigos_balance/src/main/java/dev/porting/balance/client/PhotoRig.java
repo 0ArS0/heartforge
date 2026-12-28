@@ -29,6 +29,8 @@ public final class PhotoRig {
 
     private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
     private static final List<String> STEPS = new ArrayList<>();
+    private static String burstLabel;
+    private static int burst = 0, burstAll = 0;
     private static int state = 0, wait = 0, next = 0, idle = 0, fpsLeft = 0;
     private static long fpsSum = 0;
     private static int dig;
@@ -103,6 +105,11 @@ public final class PhotoRig {
                 if (--fpsLeft == 0) LOG.info("PHOTO fps {} = {}", fpsLabel, fpsSum / 100);
                 return;
             }
+            if (burst > 0) {          // one picture a tick, for what passes too fast
+                String as = burstLabel + "_" + String.format(java.util.Locale.ROOT, "%02d", burstAll - burst--);
+                Screenshot.grab(mc.gameDirectory, as + ".png", mc.getMainRenderTarget(), c -> LOG.info("PHOTO saved {}", as));
+                return;
+            }
             if (wait > 0) { wait--; return; }
             if (next >= STEPS.size()) { state = 3; mc.stop(); return; }
             String line = STEPS.get(next++);
@@ -143,6 +150,7 @@ public final class PhotoRig {
                     wait = 2;
                 }
                 case "fps" -> { fpsLabel = arg; fpsSum = 0; fpsLeft = 100; }
+                case "burst" -> { String[] b = arg.split(" "); burstLabel = b[0]; burst = burstAll = Integer.parseInt(b[1]); }   // "burst name 20"
                 case "shaders" -> {
                     Object api = Class.forName("net.irisshaders.iris.api.v0.IrisApi").getMethod("getInstance").invoke(null);
                     Object cfg = api.getClass().getMethod("getConfig").invoke(api);
@@ -181,15 +189,16 @@ public final class PhotoRig {
                     if (heldKey != null) heldKey.setDown(false);
                     heldKey = null;
                     for (net.minecraft.client.KeyMapping km : mc.options.keyMappings) if (km.getName().equals(arg)) heldKey = km;
+                    if (heldKey != null) heldKey.setKeyModifierAndCode(net.neoforged.neoforge.client.settings.KeyModifier.NONE, heldKey.getKey());   // nobody holds Alt here
                     LOG.info("PHOTO holdkey {} -> {}; commands sent by keys so far: {}", arg, heldKey != null, CommandKey.sent);
                 }
-                case "key" -> {      // presses a key binding once, by its name (e.g. key.hoofprint.open)
+                case "key", "tap" -> {      // presses a key binding once, by its name (e.g. key.hoofprint.open); tap = with no wait after it
                     boolean found = false;
                     for (net.minecraft.client.KeyMapping km : mc.options.keyMappings) {
                         if (km.getName().equals(arg)) { net.minecraft.client.KeyMapping.click(km.getKey()); found = true; }
                     }
                     LOG.info("PHOTO key {} -> {}", arg, found ? "pressed" : "no such key binding");
-                    wait = 5;
+                    wait = p[0].equals("tap") ? 0 : 5;
                 }
                 case "scroll" -> {   // turns the wheel over the middle of the open screen: positive = in, negative = out
                     if (mc.screen != null) LOG.info("PHOTO scroll {} on {} -> {}", arg, mc.screen.getClass().getSimpleName(),

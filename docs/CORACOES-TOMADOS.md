@@ -1,8 +1,7 @@
 # Corações tomados: plano para o Coração Caído
 
 Proposta em revisão; os três pontos em aberto foram decididos pelo Arthur em 27/12/2026 e já estão no texto. 
-**Estado em 28/12/2026:** as regras, os 48 dons e maldições, o sangue, a sede e o visual estão no código (ramo `coracoes-tomados`), ainda não
-publicados. Também entraram os acordes, a cor do Vazio pela natureza e os corações na tela da linhagem. Faltam o terceiro e o quarto lugar,
+**Estado em 28/12/2026:** as regras, os 48 dons e maldições, o sangue, a sede e o visual foram publicados na 1.0.135. Também entraram os acordes, a cor do Vazio pela natureza e os corações na tela da linhagem. Faltam o terceiro e o quarto lugar,
 que dependem de formas que ainda não existem no jogo. O que foi visto funcionando está em [Provas](#provas).
 
 A tabela dos 48 é escrita por `gen_taken.py`: mude lá, nunca aqui. O mesmo arquivo escreve os textos do jogo e a natureza que o código lê; os
@@ -202,6 +201,11 @@ Hoje os efeitos do coração são fortes porque acabam logo (até resistência I
   de um incha ou afunda até virar a do outro, e as cores vão junto (aprovado em 28/12/2026; a costura de luz foi recusada).
 - **Volume:** o meio passa das costelas, cada costela marca a carne em vez de atravessar, e nervos escuros prendem o coração ao fundo.
 - **Com peitoral** o coração aparece por cima da armadura, como já acontece hoje. Se algum peitoral atrapalhar, o coração tem prioridade.
+- **Na tela da linhagem (O)** há uma aba "Corações", a primeira para quem tem a raça: um cartão por coração com o retrato vivo, a natureza, o
+  dom e a maldição, e embaixo o acorde. Com coração no peito a tela já abre nela.
+- **Na interface** ficam os ícones dos corações que batem. Segurar Alt+O mostra dom, maldição e acorde sem abrir tela; ao comer, o mesmo
+  cartão aparece sozinho por 9 s. Com o chat aberto, passar por cima mostra e clicar leva à aba. O lugar se arrasta na tela H, como o medidor
+  da forja, e fica em `config/heartforge/coracoes.txt` (nunca vai para o pack).
 - Ao comer: a cavidade se abre, o coração voa da mão, encaixa e dá a primeira batida. Ao morrer: ele se parte e apaga.
 
 ## Limites técnicos

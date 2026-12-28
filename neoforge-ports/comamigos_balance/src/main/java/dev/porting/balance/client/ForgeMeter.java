@@ -5,27 +5,20 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import dev.porting.balance.ComamigosBalance;
 import dev.porting.balance.tier.Kin;
 import dev.porting.balance.tier.LairPiece;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /**
@@ -47,7 +40,6 @@ public final class ForgeMeter {
     private static final int[] FIRST = {0, 1, 3, 2, 4};                             // the book's order (LineageScreen.ownRace) against Kin's
     private static int[][] ramp = RAMPS[0];
     private static final int[][] SMOKE = {{18, 0}, {19, -2}, {18, -4}, {27, -1}, {28, -3}, {27, -6}, {23, -3}}, SPARKS = {{15, 3}, {22, 6}, {31, 4}, {27, 9}};
-    private static final String EDITOR = "com.cyberday1.neoorigins.client.ResourceHudEditorScreen";
     private static final ResourceLocation PICTURE = ResourceLocation.fromNamespaceAndPath(ComamigosBalance.MOD_ID, "forge_meter");
     private static final Map<String, NativeImage> IMAGES = new HashMap<>();
 
@@ -55,16 +47,25 @@ public final class ForgeMeter {
     private static String piece = "", plate = "plate";
     private static float shown;                       // the level on the screen: it slides after the real one
     private static long drawn = -1;
-    private static float px = -1, py = -1;            // where it was put, as a part of the free width and height; -1 = its own corner
-    private static boolean loaded, dragging, lifted;
-    private static double grabX, grabY;
+    private static boolean lifted;
+    private static final MovableHud PLACE = new MovableHud("medidor.txt", W, H) {
+        @Override int homeX(int width) { return width - W - 6; }
+
+        @Override int homeY(int height) { return height - H - 14; }
+
+        @Override boolean wanted() { return LineageScreen.ownRace() >= 0; }
+
+        @Override void sample(GuiGraphics g, int x, int y) { draw(g, held(), x, y); }
+
+        @Override Component name() { return Component.translatable(kin(held()).meter()); }
+    };
 
     public static void register(IEventBus modBus, IEventBus bus) {
         modBus.addListener(RegisterGuiLayersEvent.class, e -> e.registerAbove(VanillaGuiLayers.SUBTITLE_OVERLAY,
                 ResourceLocation.fromNamespaceAndPath(ComamigosBalance.MOD_ID, "forge_meter"), (g, delta) -> {
                     ItemStack held = held();
-                    if (held == null || editing(Minecraft.getInstance().screen)) return;
-                    draw(g, held, x(g.guiWidth()), y(g.guiHeight()));
+                    if (held == null || PLACE.editing(Minecraft.getInstance().screen)) return;
+                    draw(g, held, PLACE.x(g.guiWidth()), PLACE.y(g.guiHeight()));
                 }));
         modBus.addListener(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent.class, e -> e.registerReloadListener(
                 (net.minecraft.server.packs.resources.ResourceManagerReloadListener) m -> { IMAGES.values().forEach(NativeImage::close); IMAGES.clear(); }));
@@ -83,7 +84,7 @@ public final class ForgeMeter {
             lifted = false;
             e.getGuiGraphics().pose().popPose();
         });
-        editor(bus);
+        PLACE.listen(bus);
     }
 
     private static ItemStack held() {
@@ -94,93 +95,8 @@ public final class ForgeMeter {
 
     private static float lift(GuiGraphics g) {
         if (held() == null) return 0;
-        int left = x(g.guiWidth()), top = y(g.guiHeight()), floor = g.guiHeight() - 30;
+        int left = PLACE.x(g.guiWidth()), top = PLACE.y(g.guiHeight()), floor = g.guiHeight() - 30;
         return left + W > g.guiWidth() - 130 && top + H > g.guiHeight() - 90 && top < floor ? floor - top + 3 : 0;
-    }
-
-    // ---- where it is
-    private static Path file() { return FMLPaths.CONFIGDIR.get().resolve("heartforge").resolve("medidor.txt"); }
-
-    private static void load() {
-        if (loaded) return;
-        loaded = true;
-        try {
-            if (!Files.exists(file())) return;
-            String[] at = Files.readString(file()).trim().split(" ");
-            px = Mth.clamp(Float.parseFloat(at[0]), 0, 1);
-            py = Mth.clamp(Float.parseFloat(at[1]), 0, 1);
-        } catch (Exception e) {
-            px = py = -1;
-        }
-    }
-
-    private static void save() {
-        try {
-            Files.createDirectories(file().getParent());
-            if (px < 0) Files.deleteIfExists(file());
-            else Files.writeString(file(), px + " " + py);
-        } catch (Exception ignored) {
-        }
-    }
-
-    private static int x(int width) { load(); return px < 0 ? width - W - 6 : Math.round(px * (width - W)); }
-
-    private static int y(int height) { load(); return py < 0 ? height - H - 14 : Math.round(py * (height - H)); }
-
-    // ---- the screen that moves the bars: the plate is dragged there like them
-    private static boolean editing(Screen s) { return s != null && s.getClass().getName().equals(EDITOR) && LineageScreen.ownRace() >= 0; }
-
-    private static boolean over(Screen s, double mx, double my) {
-        int x = x(s.width), y = y(s.height);
-        return mx >= x && mx < x + W && my >= y && my < y + H;
-    }
-
-    private static void editor(IEventBus bus) {
-        bus.addListener(ScreenEvent.Render.Post.class, e -> {
-            Screen s = e.getScreen();
-            if (!editing(s)) return;
-            GuiGraphics g = e.getGuiGraphics();
-            int x = x(s.width), y = y(s.height);
-            g.pose().pushPose();
-            g.pose().translate(0, 0, 200);
-            draw(g, held(), x, y);
-            if (dragging || over(s, e.getMouseX(), e.getMouseY())) g.renderOutline(x - 2, y - 2, W + 4, H + 4, dragging ? 0xFFFFD668 : 0xFFB07A26);
-            Component name = Component.translatable(kin(held()).meter());
-            int w = Minecraft.getInstance().font.width(name);
-            g.drawString(Minecraft.getInstance().font, name, Mth.clamp(x + W / 2 - w / 2, 2, Math.max(2, s.width - w - 2)), y >= 14 ? y - 12 : y + H + 4, 0xE9E2D6);
-            g.pose().popPose();
-        });
-        bus.addListener(ScreenEvent.MouseButtonPressed.Pre.class, e -> {
-            Screen s = e.getScreen();
-            if (!editing(s) || e.getButton() != 0) return;
-            for (var c : s.children())                                                     // "Reset" puts it back in its corner too
-                if (c instanceof AbstractWidget w && w.isMouseOver(e.getMouseX(), e.getMouseY())) {
-                    if (w.getMessage().getContents() instanceof TranslatableContents t && t.getKey().equals("screen.neoorigins.hud_editor.reset")) { px = py = -1; save(); }
-                    return;
-                }
-            if (!over(s, e.getMouseX(), e.getMouseY())) return;
-            dragging = true;
-            grabX = e.getMouseX() - x(s.width);
-            grabY = e.getMouseY() - y(s.height);
-            e.setCanceled(true);
-        });
-        bus.addListener(ScreenEvent.MouseDragged.Pre.class, e -> {
-            if (!dragging || !editing(e.getScreen())) return;
-            px = (float) Mth.clamp((e.getMouseX() - grabX) / (e.getScreen().width - W), 0, 1);
-            py = (float) Mth.clamp((e.getMouseY() - grabY) / (e.getScreen().height - H), 0, 1);
-            e.setCanceled(true);
-        });
-        bus.addListener(ScreenEvent.MouseButtonReleased.Pre.class, e -> {
-            if (!dragging) return;
-            dragging = false;
-            save();
-            if (editing(e.getScreen())) e.setCanceled(true);
-        });
-        bus.addListener(ScreenEvent.Closing.class, e -> {
-            if (!dragging) return;
-            dragging = false;
-            save();
-        });
     }
 
     // ---- the picture

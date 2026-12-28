@@ -41,6 +41,8 @@ Um por linha. Linha vazia ou começada por `#` é ignorada. O tempo é em ticks 
 | `fps <nome>` | mede quadros por segundo por 100 ticks e registra |
 | `satchelswap` | troca a barra de atalhos com o alforje |
 | `key <nome>` | aperta uma vez o atalho com esse nome interno (ex.: `key.hoofprint.open`) |
+| `tap <nome>` | igual a `key`, sem esperar depois: para começar uma sequência de fotos no mesmo instante |
+| `burst <nome> <n>` | tira n fotos em quadros seguidos, sem parar o jogo: para movimento rápido, como trocar de mão |
 | `scroll <n>` | gira a roda do mouse no meio da tela aberta (positivo aproxima, negativo afasta) |
 | `quit` | fecha o jogo; todo roteiro termina com este |
 

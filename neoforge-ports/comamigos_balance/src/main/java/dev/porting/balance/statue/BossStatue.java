@@ -282,12 +282,6 @@ public final class BossStatue {
 
     public static final class StatueEntity extends BlockEntity {
         public String entity = "";
-        /** Client only: the frozen creature drawn on the pedestal (or a marker that it could not be made). */
-        public Object shown;
-        public String shownFor;
-        public boolean logged;
-        public float reach;
-        public long born;
 
         public StatueEntity(BlockPos pos, BlockState state) {
             super(TYPE.get(), pos, state);

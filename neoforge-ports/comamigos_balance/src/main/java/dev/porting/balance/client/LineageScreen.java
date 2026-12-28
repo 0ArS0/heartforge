@@ -49,8 +49,8 @@ final class LineageScreen extends LoreScreen {
 
     static final int BOTTOM = 46, LAST = 10, APEX = 3;
 
-    private static final int MEMORIES = 0, GIFTS = 1, BURDENS = 2, POWERS = 3, PATH = 4;
-    private static final String[] TABS = {"Lembranças", "Dons", "Fardos", "Poderes", "O caminho"};
+    private static final int MEMORIES = 0, GIFTS = 1, BURDENS = 2, POWERS = 3, PATH = 4, HEARTS = 5;
+    private static final String[] TABS = {"Lembranças", "Dons", "Fardos", "Poderes", "O caminho", "Corações"};
     static final String[] CATEGORIES = {"Corpo", "Instinto", "Território", "Descoberta", "Domínio"};
     static final int[] CATEGORY_COLOURS = {0xE0705A, 0xE8B84A, 0x8CBF5A, 0x5AB4D8, 0xB48CE8};
     private static final Item[] CATEGORY_ICONS = {Items.GOLDEN_APPLE, Items.IRON_SWORD, Items.CAMPFIRE, Items.COMPASS, Items.NETHER_STAR};
@@ -73,7 +73,7 @@ final class LineageScreen extends LoreScreen {
         return races;
     }
 
-    /** words: "[exemplo] [raça] [0-10] [aba 0-4]", all optional. */
+    /** words: "[exemplo] [raça] [0-10] [aba 0-5]", all optional. */
     static boolean open(String words) {
         if (book().isEmpty()) return false;
         Minecraft.getInstance().setScreen(new LineageScreen(words.trim().isEmpty() ? new String[0] : words.trim().split(" ")));
@@ -110,7 +110,11 @@ final class LineageScreen extends LoreScreen {
         stage = own == race ? Math.min(current + 1, LAST) : 0;
         if (at + 1 < words.length) stage = Mth.clamp(Integer.parseInt(words[at + 1]), 0, LAST);
         if (at + 2 < words.length) tab = Mth.clamp(Integer.parseInt(words[at + 2]), 0, TABS.length - 1);
-        if (tab == POWERS && !gifted()) tab = 0;
+        else if (hearted() && !carried().isEmpty()) {                                  // the first thing he wants to know: what beats in him
+            tab = HEARTS;
+            if (at + 1 >= words.length) stage = current;
+        }
+        if (!tabs().contains(tab)) tab = 0;
         look();
     }
 
@@ -221,6 +225,7 @@ final class LineageScreen extends LoreScreen {
     private void turnTo(int r) {
         if (r == race) return;
         race = r;
+        if (!tabs().contains(tab)) tab = 0;
         stage = mine() ? Math.min(current + 1, LAST) : Math.min(stage, LAST);
         click(0.8f);
         look();
@@ -230,7 +235,12 @@ final class LineageScreen extends LoreScreen {
         if (t == tab) return;
         tab = t;
         scroll = 0;
+        changed = Util.getMillis();
         click(1.2f);
+        if (t == HEARTS && stage != current) {                                         // they beat in the body he has now
+            stage = current;
+            look();
+        }
     }
 
     private void undress() {
@@ -252,6 +262,7 @@ final class LineageScreen extends LoreScreen {
         if (is != own) {
             own = is;
             race = Math.max(is, 0);
+            if (!tabs().contains(tab)) tab = 0;
             current = stageNow();
             stage = Math.min(current + 1, LAST);
             look();
@@ -420,11 +431,11 @@ final class LineageScreen extends LoreScreen {
         g.drawString(font, (s.era.isEmpty() ? "" : "Era " + s.era + " · ") + s.theme, x, y, bright(), true);
         y = progress(g, s, x, y + 12, w);
 
-        int sum = 0, shownTabs = 0;
-        for (int i = 0; i < TABS.length; i++) if (i != POWERS || gifted()) { sum += font.width(TABS[i]); shownTabs++; }
-        int pad = Mth.clamp((w - sum) / shownTabs, 4, 16), tx = x;
-        for (int i = 0; i < TABS.length; i++) {
-            if (i == POWERS && !gifted()) continue;
+        List<Integer> tabs = tabs();
+        int sum = 0;
+        for (int i : tabs) sum += font.width(TABS[i]);
+        int pad = Mth.clamp((w - sum) / tabs.size(), 4, 16), tx = x;
+        for (int i : tabs) {
             int tw = font.width(TABS[i]) + pad, to = i;
             Hit h = new Hit(tx, y, tw, 15, () -> show(to));
             hits.add(h);
@@ -453,6 +464,7 @@ final class LineageScreen extends LoreScreen {
             case GIFTS -> gives(g, x, from, inner);
             case BURDENS -> weighs(g, x, from, inner);
             case POWERS -> gifts(g, x, from, inner);
+            case HEARTS -> hearts(g, x, from, inner);
             default -> way(g, x, from, inner);
         };
         g.disableScissor();
@@ -673,14 +685,91 @@ final class LineageScreen extends LoreScreen {
         return y + h + 3;
     }
 
-    /** The hearts he carries now, only in his own form of his own lineage. */
-    private List<String> beating() {
-        return mine() && race().key.equals("fallen") && stage == current && minecraft.player != null ? TakenHearts.held(minecraft.player) : List.of();
+    /** The pages of this lineage, in the order they are shown: the one of the hearts only for who has them. */
+    private List<Integer> tabs() {
+        List<Integer> out = new ArrayList<>();
+        if (hearted()) out.add(HEARTS);
+        for (int i = MEMORIES; i <= PATH; i++) if (i != POWERS || gifted()) out.add(i);
+        return out;
+    }
+
+    /** Is this his own lineage, the one that takes hearts? */
+    private boolean hearted() { return mine() && !sample && race().key.equals("fallen"); }
+
+    /** The hearts he carries now, oldest first. */
+    private static List<String> carried() {
+        LocalPlayer p = Minecraft.getInstance().player;
+        return p == null ? List.of() : TakenHearts.held(p);
+    }
+
+    /** The same, only where his own form is shown. */
+    private List<String> beating() { return hearted() && stage == current ? carried() : List.of(); }
+
+    static final int[] NATURE_COLOURS = {0xD8433F, 0x3E9BD8, 0xF08A32, 0xA9B8A0, 0xB9A27C, 0x6DBB4F, 0x9A6BFF};     // TakenKinds.Nature
+
+    /** What beats in him: each heart with what it gives and what it takes, what they make together and what they do to the body. */
+    private int hearts(GuiGraphics g, int x, int y, int w) {
+        List<String> hearts = carried();
+        int room = Math.max(TakenHearts.slots(minecraft.player), hearts.size()), i = 0;
+        y = heading(g, "O que bate no seu peito", x, y, w, race().colour);
+        for (String h : hearts) {
+            var kind = dev.porting.balance.tier.TakenKinds.ALL.get(h);
+            String mark = hearts.size() == room && i == 0 ? "Sai se outro entrar" : "";
+            y = heart(g, new ItemStack(item(h)), item(h).getDescription().getString(), said("nature." + kind.nature().name().toLowerCase(java.util.Locale.ROOT)),
+                    NATURE_COLOURS[kind.nature().ordinal()], mark, said(h + ".gift"), said(h + ".curse"), x + slide(i++), y, w);
+        }
+        if (hearts.isEmpty()) y = wrap(g, "O peito está vazio. Coma o coração de um grande chefe: ele passa a bater em você, com um dom e uma maldição, até você cair.", x, y, w, TEXT) + 4;
+        for (int k = hearts.size(); k < room; k++) {
+            int sx = x + slide(i++);
+            frame(g, sx, y, w, 18, 0x10FFFFFF, 0x30FFFFFF);
+            g.drawString(font, hearts.isEmpty() ? "Um lugar vazio" : "Ainda cabe outro coração", sx + 8, y + 5, FAINT, false);
+            y += 21;
+        }
+        var chords = TakenHearts.chords(hearts);
+        if (!chords.isEmpty()) {
+            y = heading(g, "O que eles fazem juntos", x, y + 4, w, GOLD);
+            for (String c : chords) y = line(g, "Acorde, " + said("chord." + c) + ": " + said("chord." + c + ".does"), true, true, i++, x, y, w);
+        }
+        y = heading(g, "O que fazem ao corpo", x, y + 4, w, mix(race().colour, 0x808080, 0.4f));
+        boolean thirst = false, blood = false;
+        for (String h : hearts) {
+            thirst |= dev.porting.balance.tier.TakenKinds.ALL.get(h).thirst();
+            blood |= dev.porting.balance.tier.TakenKinds.ALL.get(h).blood();
+        }
+        y = line(g, thirst ? "Sede: o corpo pede água outra vez." : "Sede: nenhuma. O corpo não pede água.", !thirst, thirst, i++, x, y, w);
+        return line(g, blood ? "Sangue: corre em você, e você pode ser mordido." : "Sangue: nenhum. Ninguém tem o que morder.", !blood, blood, i, x, y, w);
+    }
+
+    /** One heart: its nature, what it gives and what it takes. */
+    private int heart(GuiGraphics g, ItemStack icon, String name, String nature, int tone, String mark, String gift, String curse, int x, int y, int w) {
+        List<FormattedCharSequence> gives = font.split(Component.literal(gift), w - 52), takes = font.split(Component.literal(curse), w - 52);
+        int h = 25 + (gives.size() + takes.size()) * 10;
+        g.fillGradient(x, y, x + w, y + h, alpha(mix(tone, 0x0C0A0F, 0.76f), 0.9f), alpha(0x0C0A0F, 0.7f));
+        g.fill(x, y, x + 2, y + h, 0xFF000000 | tone);
+        float beat = Math.max(0f, Mth.sin(Util.getMillis() / 260f)), size = 1.7f + 0.12f * beat * beat;
+        g.pose().pushPose();
+        g.pose().translate(x + 23 - 8 * size, y + h / 2f - 8 * size, 0);
+        g.pose().scale(size, size, 0.01f);
+        g.renderItem(icon, 0, 0);
+        g.pose().popPose();
+        int tx = x + 44, ty = y + 5;
+        g.drawString(font, name, tx, ty, 0xFFFFFFFF, false);
+        String chip = nature + (mark.isEmpty() ? "" : " · " + mark);
+        boolean beside = font.width(name) + font.width(chip) + 14 < w - 44;
+        if (beside) g.drawString(font, chip, x + w - 6 - font.width(chip), ty, 0xFF000000 | mix(tone, 0xFFFFFF, 0.3f), false);
+        ty += 13;
+        for (FormattedCharSequence l : gives) { g.drawString(font, l, tx, ty, 0xFF000000 | mix(GOOD, 0xFFFFFF, 0.35f), false); ty += 10; }
+        ty += 3;
+        for (FormattedCharSequence l : takes) { g.drawString(font, l, tx, ty, 0xFF000000 | mix(BAD, 0xFFFFFF, 0.35f), false); ty += 10; }
+        return y + h + 4;
+    }
+
+    static Item item(String heart) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("comamigos_balance", heart + "_heart"));
     }
 
     private static String taken(String heart, String what) {
-        return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("comamigos_balance", heart + "_heart"))
-                .getDescription().getString() + ": " + said(heart + "." + what);
+        return item(heart).getDescription().getString() + ": " + said(heart + "." + what);
     }
 
     private static String said(String key) { return Component.translatable("comamigos_balance.taken." + key).getString(); }
@@ -802,7 +891,7 @@ final class LineageScreen extends LoreScreen {
             case GLFW.GLFW_KEY_RIGHT -> go(stage + 1);
             case GLFW.GLFW_KEY_DOWN -> scroll = Mth.clamp(scroll + 18, 0, reach);
             case GLFW.GLFW_KEY_UP -> scroll = Mth.clamp(scroll - 18, 0, reach);
-            case GLFW.GLFW_KEY_TAB -> show(tab == GIFTS + 1 && !gifted() ? PATH : (tab + 1) % TABS.length);
+            case GLFW.GLFW_KEY_TAB -> show(tabs().get((tabs().indexOf(tab) + 1) % tabs().size()));
             default -> {
                 for (KeyMapping k : minecraft.options.keyMappings)                     // the key that opened it closes it
                     if (k.getName().equals("key.neoorigins.view_info") && k.matches(key, scan)) { onClose(); return true; }

@@ -103,10 +103,17 @@ public final class TakenClient {
 
     public static void changed(TakenHearts.Sync s) {
         var level = Minecraft.getInstance().level;
-        if (s.fresh() && level != null && level.getEntity(s.who()) instanceof Player p) BORN.put(s.who(), p.tickCount);
+        if (!s.fresh() || level == null || !(level.getEntity(s.who()) instanceof Player p)) return;
+        BORN.put(s.who(), p.tickCount);
+        if (p == me()) HeartSign.tell();
     }
 
     public static void register(IEventBus modBus, IEventBus bus) {
+        if (PALM) {
+            bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, net.neoforged.neoforge.client.event.RenderLivingEvent.Pre.class, e -> body = true);
+            bus.addListener(net.neoforged.neoforge.client.event.RenderLivingEvent.Post.class, e -> body = false);
+            bus.addListener(net.neoforged.neoforge.client.event.RenderFrameEvent.Pre.class, e -> body = false);
+        }
         bus.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> {
             TakenHearts.SEEN.clear();
             BORN.clear();
@@ -261,9 +268,12 @@ public final class TakenClient {
     /** Punchy lays flat on the palm what is held, and draws one's own hand as if it were seen from outside. */
     private static final boolean PALM = net.neoforged.fml.ModList.get().isLoaded("punchy");
 
+    private static boolean body;                               // a living body is being drawn, with whatever it holds
+
+    /** One's own hand, wherever its swing takes it: held as if seen from outside, but by no body. (Far away = a body drawn on a screen.) */
     private static boolean mine(ItemDisplayContext ctx, Matrix4f at) {
-        if (ctx != ItemDisplayContext.THIRD_PERSON_RIGHT_HAND && ctx != ItemDisplayContext.THIRD_PERSON_LEFT_HAND) return false;
-        return Minecraft.getInstance().options.getCameraType().isFirstPerson() && at.m30() * at.m30() + at.m31() * at.m31() + at.m32() * at.m32() < 2 && !shadows();
+        if (body || ctx != ItemDisplayContext.THIRD_PERSON_RIGHT_HAND && ctx != ItemDisplayContext.THIRD_PERSON_LEFT_HAND) return false;
+        return Minecraft.getInstance().options.getCameraType().isFirstPerson() && at.m30() * at.m30() + at.m31() * at.m31() + at.m32() * at.m32() < 36 && !shadows();
     }
 
     /** Keeps where the hand is and how big things are there, and stands the heart up for who looks. */
