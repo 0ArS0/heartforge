@@ -29,8 +29,8 @@ public final class TakenShape {
         final float[] rgb = new float[ALL * 3];
     }
 
-    /** Faces: 4 corners (x y z u v) and the normal, 23 numbers each; the last "bright" ones shine and come again. Picture: ARGB, WIDE across. */
-    public record Mesh(float[] faces, int count, float[] bright, int brightCount, int[] picture, int[] glow, int high) {
+    /** Faces: 4 corners (x y z u v) and the normal, 23 numbers each; the "bright" ones shine over them. Pictures: ARGB, WIDE across. */
+    public record Mesh(float[] faces, int count, float[] bright, int brightCount, int[] picture, int[] glow, int high, int glowHigh) {
         public static final int EACH = 23, ACROSS = WIDE;
     }
 
@@ -280,44 +280,27 @@ public final class TakenShape {
     }
 
     // ---------------------------------------------------------------- faces
-    /** One face for each flat piece that can be seen; the colours go to a picture. chest: only what comes out of the hollow, in px of the
-     *  trunk (front = -z); otherwise the whole heart, in blocks, standing in the middle of the block. */
+    /** One sheet, or a few, for each layer of voxels in each direction: what can be seen of the layer is painted on it and the rest is clear.
+     *  A few hundred sheets look the same as the thousands of small faces they stand for. chest: only what comes out of the hollow, in px of
+     *  the trunk (front = -z); otherwise the whole heart, in blocks, standing in the middle of the block. */
     static Mesh mesh(Vol v, boolean chest) {
         boolean[] air = air(v.what);
-        List<int[]> flat = new ArrayList<>();                  // direction, layer, i, j, height, width, shines
-        int[][] left = new int[N][N];
+        Sheets all = sheets(v, air, chest, false), bright = sheets(v, air, chest, true);
+        return new Mesh(all.faces, all.count, bright.faces, bright.count, all.picture, bright.picture, all.high, bright.high);
+    }
+
+    private record Sheets(float[] faces, int count, int[] picture, int high) {}
+
+    private static Sheets sheets(Vol v, boolean[] air, boolean chest, boolean shine) {
+        List<int[]> flat = new ArrayList<>();                  // direction, layer, i, j, height, width
+        boolean[][] seen = new boolean[N][N];
         for (int d = 0; d < 6; d++) for (int p = 0; p < N; p++) {
             if (chest && d == 5 && p == K0) continue;          // its back, against the dark
-            boolean any = false;
-            for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) {
-                int c = cell(d, p, i, j), s = v.what[c] != 0 && open(air, c, d) ? 1 : 0;
-                left[i][j] = s;
-                any |= s != 0;
-            }
-            if (!any) continue;
-            for (int i = 0; i < N; i++) for (int j = 0; j < N; ) {
-                if (left[i][j] == 0) {
-                    j++;
-                    continue;
-                }
-                int w = 1, h = 1;
-                while (j + w < N && left[i][j + w] != 0) w++;
-                grow:
-                while (i + h < N) {
-                    for (int q = j; q < j + w; q++) if (left[i + h][q] == 0) break grow;
-                    h++;
-                }
-                int shines = 0;
-                for (int a = i; a < i + h; a++) for (int b = j; b < j + w; b++) {
-                    left[a][b] = 0;
-                    if (v.what[cell(d, p, a, b)] == SHINE) shines = 1;
-                }
-                flat.add(new int[]{d, p, i, j, h, w, shines});
-                j += w;
-            }
+            for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) seen[i][j] = seen(v, air, d, cell(d, p, i, j), shine);
+            cut(seen, 0, N, 0, N, d, p, flat);
         }
         flat.sort((a, b) -> b[4] - a[4]);                      // the tallest first: they are laid in rows, side by side
-        int x = 0, y = 0, row = 0, brights = 0;
+        int x = 0, y = 0, row = 0;
         int[][] spot = new int[flat.size()][];
         for (int k = 0; k < spot.length; k++) {
             int[] f = flat.get(k);
@@ -329,24 +312,77 @@ public final class TakenShape {
             spot[k] = new int[]{x, y};
             x += f[5];
             row = Math.max(row, f[4]);
-            brights += f[6];
         }
-        int high = Math.max(16, Integer.highestOneBit(Math.max(1, y + row - 1)) << 1);
-        int[] picture = new int[WIDE * high], glow = new int[WIDE * high];
-        Arrays.fill(glow, 0xFF000000);
-        float[] faces = new float[spot.length * Mesh.EACH], bright = new float[brights * Mesh.EACH];
-        int at = 0;
+        int high = Math.max(16, y + row);
+        int[] picture = new int[WIDE * high];                  // clear, and black where it is clear: a glow adds nothing there
+        float[] faces = new float[spot.length * Mesh.EACH];
         for (int k = 0; k < spot.length; k++) {
             int[] f = flat.get(k), s = spot[k];
             for (int a = 0; a < f[4]; a++) for (int b = 0; b < f[5]; b++) {
-                int c = cell(f[0], f[1], f[2] + a, f[3] + b), px = (s[1] + a) * WIDE + s[0] + b;
-                picture[px] = 0xFF000000 | (int) v.rgb[c * 3] << 16 | (int) v.rgb[c * 3 + 1] << 8 | (int) v.rgb[c * 3 + 2];
-                if (v.what[c] == SHINE) glow[px] = picture[px];
+                int c = cell(f[0], f[1], f[2] + a, f[3] + b);
+                if (seen(v, air, f[0], c, shine)) picture[(s[1] + a) * WIDE + s[0] + b] = 0xFF000000 | (int) v.rgb[c * 3] << 16 | (int) v.rgb[c * 3 + 1] << 8 | (int) v.rgb[c * 3 + 2];
             }
-            face(faces, k * Mesh.EACH, f, s, high, chest);
-            if (f[6] != 0) System.arraycopy(faces, k * Mesh.EACH, bright, at++ * Mesh.EACH, Mesh.EACH);
+            face(faces, k * Mesh.EACH, f, s, high, chest, shine);
         }
-        return new Mesh(faces, spot.length, bright, brights, picture, glow, high);
+        return new Sheets(faces, spot.length, picture, high);
+    }
+
+    private static boolean seen(Vol v, boolean[] air, int d, int c, boolean shine) {
+        return (shine ? v.what[c] == SHINE : v.what[c] != 0) && open(air, c, d);
+    }
+
+    private static final int PRICE = 400;                      // pixels of picture one more sheet has to save
+
+    /** The sheet that holds everything seen between these rows and columns, or two smaller ones when much of it would be empty. */
+    private static void cut(boolean[][] seen, int i0, int i1, int j0, int j1, int d, int p, List<int[]> out) {
+        int[][] rows = new int[N][], cols = new int[N][];      // first and last seen in each row and in each column
+        int a0 = N, a1 = -1, b0 = N, b1 = -1;
+        for (int i = i0; i < i1; i++) for (int j = j0; j < j1; j++) {
+            if (!seen[i][j]) continue;
+            if (rows[i] == null) rows[i] = new int[]{j, j};
+            if (cols[j] == null) cols[j] = new int[]{i, i};
+            rows[i][1] = j;
+            cols[j][1] = i;
+            a0 = Math.min(a0, i);
+            a1 = Math.max(a1, i);
+            b0 = Math.min(b0, j);
+            b1 = Math.max(b1, j);
+        }
+        if (a1 < 0) return;
+        int best = (a1 - a0 + 1) * (b1 - b0 + 1) - PRICE, at = -1;
+        int[] up = areas(rows, a0, a1, 1), down = areas(rows, a1, a0, -1), left = areas(cols, b0, b1, 1), right = areas(cols, b1, b0, -1);
+        for (int c = a0 + 1; c <= a1; c++) if (up[c - 1] + down[c] < best) {
+            best = up[c - 1] + down[c];
+            at = c;
+        }
+        for (int c = b0 + 1; c <= b1; c++) if (left[c - 1] + right[c] < best) {
+            best = left[c - 1] + right[c];
+            at = N + c;
+        }
+        if (at < 0) out.add(new int[]{d, p, a0, b0, a1 - a0 + 1, b1 - b0 + 1});
+        else if (at < N) {
+            cut(seen, a0, at, b0, b1 + 1, d, p, out);
+            cut(seen, at, a1 + 1, b0, b1 + 1, d, p, out);
+        } else {
+            cut(seen, a0, a1 + 1, b0, at - N, d, p, out);
+            cut(seen, a0, a1 + 1, at - N, b1 + 1, d, p, out);
+        }
+    }
+
+    /** From one end to each line: the size of the sheet that holds what was met on the way. */
+    private static int[] areas(int[][] lines, int from, int to, int step) {
+        int[] out = new int[N];
+        int lo = N, hi = -1, first = -1, last = -1;
+        for (int i = from; i != to + step; i += step) {
+            if (lines[i] != null) {
+                lo = Math.min(lo, lines[i][0]);
+                hi = Math.max(hi, lines[i][1]);
+                if (first < 0) first = i;
+                last = i;
+            }
+            out[i] = first < 0 ? 0 : (Math.abs(last - first) + 1) * (hi - lo + 1);
+        }
+        return out;
     }
 
     private static int cell(int d, int p, int i, int j) {
@@ -385,9 +421,9 @@ public final class TakenShape {
         return air;
     }
 
-    private static void face(float[] out, int o, int[] f, int[] spot, int high, boolean chest) {
+    private static void face(float[] out, int o, int[] f, int[] spot, int high, boolean chest, boolean over) {
         int d = f[0], ax = d / 2;
-        double p = f[1] + (d % 2 == 0 ? 1 : 0);
+        double p = f[1] + (d % 2 == 0 ? 1 : 0) + (over ? d % 2 == 0 ? 0.06 : -0.06 : 0);   // the light lies a hair above what it lights
         double[][] q = new double[4][3];
         double[] u = new double[4], w = new double[4];
         for (int c = 0; c < 4; c++) {

@@ -72,7 +72,7 @@ public final class TakenClient {
             id = ResourceLocation.fromNamespaceAndPath(MOD, "taken_heart_" + n);
             glowId = ResourceLocation.fromNamespaceAndPath(MOD, "taken_heart_glow_" + n);
             upload(id, m.picture(), m.high());
-            upload(glowId, m.glow(), m.high());
+            upload(glowId, m.glow(), m.glowHigh());
             solid = RenderType.entityCutout(id);
             bright = RenderType.eyes(glowId);
             mesh = m;
@@ -162,6 +162,33 @@ public final class TakenClient {
         return s.ready() ? s : null;
     }
 
+    /** While a shader draws what throws shadow: the heart is inside a body that already throws one. */
+    private static boolean shadows() {
+        return IRIS && Iris.shadows();
+    }
+
+    private static final boolean IRIS = net.neoforged.fml.ModList.get().isLoaded("iris");
+
+    private static final class Iris {                          // only touched with the shader mod installed
+        private static java.lang.invoke.MethodHandle asks;
+        private static boolean lost;
+
+        static boolean shadows() {
+            if (lost) return false;
+            try {
+                if (asks == null) {
+                    Class<?> api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
+                    Object one = api.getMethod("getInstance").invoke(null);
+                    asks = java.lang.invoke.MethodHandles.publicLookup().findVirtual(api, "isRenderingShadowPass", java.lang.invoke.MethodType.methodType(boolean.class)).bindTo(one);
+                }
+                return (boolean) asks.invoke();
+            } catch (Throwable t) {
+                lost = true;
+                return false;
+            }
+        }
+    }
+
     private static void draw(Shape s, Matrix4f at, org.joml.Matrix3f turn, MultiBufferSource buffers, int light, int overlay, float glow) {
         faces(buffers.getBuffer(s.solid), s.mesh.faces(), s.mesh.count(), at, turn, light, overlay, 0xFFFFFFFF);
         if (s.mesh.brightCount() == 0) return;
@@ -210,7 +237,7 @@ public final class TakenClient {
     /** Pose: that of the pieces of the trunk (y up, in blocks, its middle at 0). */
     static void chest(AbstractClientPlayer p, int stage, PoseStack pose, MultiBufferSource buffers, int light, int overlay, boolean armoured, float age) {
         List<String> hearts = TakenHearts.held(p);
-        if (hearts.isEmpty()) return;
+        if (hearts.isEmpty() || shadows()) return;
         Shape s = shape(Mth.clamp(stage, 0, 3), hearts);
         if (s == null) return;
         float beat = beat(hearts, age), in = 1;
@@ -231,6 +258,26 @@ public final class TakenClient {
     }
 
     // ---------------------------------------------------------------- in the hand
+    /** Punchy lays flat on the palm what is held, and draws one's own hand as if it were seen from outside. */
+    private static final boolean PALM = net.neoforged.fml.ModList.get().isLoaded("punchy");
+
+    private static boolean mine(ItemDisplayContext ctx, Matrix4f at) {
+        if (ctx != ItemDisplayContext.THIRD_PERSON_RIGHT_HAND && ctx != ItemDisplayContext.THIRD_PERSON_LEFT_HAND) return false;
+        return Minecraft.getInstance().options.getCameraType().isFirstPerson() && at.m30() * at.m30() + at.m31() * at.m31() + at.m32() * at.m32() < 2 && !shadows();
+    }
+
+    /** Keeps where the hand is and how big things are there, and stands the heart up for who looks. */
+    private static void stand(PoseStack.Pose at, float turn) {
+        Matrix4f m = at.pose();
+        float size = (float) Math.cbrt(Math.abs(m.determinant3x3()));
+        org.joml.Vector3f where = m.getTranslation(new org.joml.Vector3f());
+        org.joml.Quaternionf eye = com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix().getNormalizedRotation(new org.joml.Quaternionf()).conjugate();
+        where.add(eye.transform(new org.joml.Vector3f(0, 0.2f * size, 0)));
+        eye.rotateY(turn * Mth.DEG_TO_RAD);
+        m.translation(where).rotate(eye).scale(size);
+        at.normal().rotation(eye);
+    }
+
     private static final class InHand extends BlockEntityWithoutLevelRenderer {
         InHand() {
             super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
@@ -245,6 +292,7 @@ public final class TakenClient {
             float beat = beat(List.of(heart), (Util.getMillis() % 3600000) / 50f), k = 1 + 0.04f * beat;
             pose.pushPose();
             pose.translate(0.5f, 0.45f, 0.5f);
+            if (PALM && mine(ctx, pose.last().pose())) stand(pose.last(), ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND ? -14 : 14);
             pose.scale(k, k, k);
             pose.translate(-0.5f, -0.45f, -0.5f);
             draw(s, pose.last().pose(), pose.last().normal(), buffers, light, overlay, 0.35f + 0.5f * beat);

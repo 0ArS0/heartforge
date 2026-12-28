@@ -1,0 +1,94 @@
+# Pack completo com shader: o coracao na mao de pe, e quanto custa ser vampiro em qualquer raca (a base de comparacao do Barao)
+view 0
+wait 160
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule sendCommandFeedback false
+cmd origin set @s neoorigins:origin neoorigins:human
+cmd origin set @s neoorigins:class neoorigins:class_cleric
+wait 100
+cmd kill @e[type=!player]
+cmd tp @s 60.5 -60 60.5 0 0
+shaders on
+wait 200
+hud off
+view 2
+cmd vampirism level none
+cmd effect give @s saturation 1 20
+wait 60
+fps comum_1
+cmd vampirism level vampirism:vampire 1
+cmd effect give @s saturation 1 20
+wait 60
+fps vampiro_1
+cmd vampirism level none
+cmd effect give @s saturation 1 20
+wait 60
+fps comum_2
+cmd vampirism level vampirism:vampire 1
+cmd effect give @s saturation 1 20
+wait 60
+fps vampiro_2
+cmd vampirism level none
+cmd effect give @s saturation 1 20
+wait 60
+fps comum_3
+cmd vampirism level vampirism:vampire 1
+cmd effect give @s saturation 1 20
+wait 60
+fps vampiro_3
+cmd vampirism level none
+cmd effect give @s saturation 1 20
+wait 60
+fps comum_4
+cmd vampirism level vampirism:vampire 1
+cmd effect give @s saturation 1 20
+wait 60
+fps vampiro_4
+cmd vampirism level none
+cmd effect give @s saturation 1 20
+wait 60
+fps comum_5
+cmd vampirism level vampirism:vampire 1
+cmd effect give @s saturation 1 20
+wait 60
+fps vampiro_5
+cmd vampirism level none
+cmd effect give @s saturation 1 20
+wait 60
+fps comum_6
+cmd vampirism level vampirism:vampire 1
+cmd effect give @s saturation 1 20
+wait 60
+fps vampiro_6
+cmd vampirism level none
+cmd time set 6000
+view 0
+hud on
+cmd item replace entity @s weapon.mainhand with comamigos_balance:kraken_heart
+cmd tp @s 60.5 -60 60.5 0 0
+wait 60
+shot mao_kraken
+cmd item replace entity @s weapon.mainhand with comamigos_balance:ignis_heart
+cmd tp @s 60.5 -60 60.5 0 0
+wait 60
+shot mao_ignis
+cmd item replace entity @s weapon.mainhand with comamigos_balance:vampire_baron_heart
+cmd tp @s 60.5 -60 60.5 0 0
+wait 60
+shot mao_vampire_baron
+cmd item replace entity @s weapon.mainhand with comamigos_balance:gaia_heart
+cmd tp @s 60.5 -60 60.5 0 0
+wait 60
+shot mao_gaia
+cmd tp @s 60.5 -60 60.5 130 40
+wait 30
+shot mao_gaia_giro
+cmd item replace entity @s weapon.offhand with comamigos_balance:kraken_heart
+cmd item replace entity @s weapon.mainhand with air
+cmd tp @s 60.5 -60 60.5 0 0
+wait 60
+shot mao_esquerda
+quit

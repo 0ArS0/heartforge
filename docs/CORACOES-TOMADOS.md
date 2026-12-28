@@ -209,17 +209,17 @@ Hoje os efeitos do coração são fortes porque acabam logo (até resistência I
 | | Limite |
 |---|---|
 | Tamanho somado ao pack | 1 MB no total, os 48 juntos (não é 1 MB cada) |
-| Faces por coração no peito | o que couber na queda de FPS abaixo (ver nota) |
+| Faces por peito | cerca de 450 (ver nota) |
 | Queda de FPS com a única pessoa da raça na tela, com quatro corações | 1% |
 | Memória | só carrega os corações que alguém por perto está usando |
 | Rede | uma mensagem ao mudar ou ao se aproximar, nada por instante |
 
 Medido nas 48 esculturas (28/12/2026, 64 voxels de lado, `coracoes.py`): forma e cores comprimidas somam 424 KB, dentro do limite. Os corações
-juntos não ocupam espaço: o jogo os funde a partir do volume inteiro. Faces, já juntando as planas e com a cor vinda de uma imagem: de 4.697 a 12.579 por
-coração inteiro. No peito, só com a metade da frente: cerca de 6.200 com um coração (Barão) e 4.650 com quatro.
+juntos não ocupam espaço: o jogo os funde a partir do volume inteiro.
 
-**O limite de 400 faces não vale mais** com esse nível de detalhe. Quem decide passa a ser a queda de FPS de 1%, medida no jogo. Só as faces
-viradas para quem olha são desenhadas. Medida em [Provas](#provas).
+Cada camada de voxels é **um retângulo com recorte transparente**, e não uma face por mancha de cor: o desenho sai igual, voxel por voxel, com
+394 a 458 faces por peito, contra 4.500 a 6.900 da primeira versão. O peito também não é
+desenhado na passada de sombra do shader, porque fica dentro do corpo e a sombra dele não aparece. Medida em [Provas](#provas).
 
 Colisão: um teste automático passa cada coração, inteiro e cortado, pelas 11 formas e por todas as animações, e falha se um voxel
 atravessar corpo, costela, armadura ou outra metade.
@@ -269,7 +269,9 @@ Medido em cliente leve (só este mod e o que ele exige), com `heartforge-pack-to
 | Silêncio: inimigo a 24 blocos, você agachado | não vem; sem o acorde, vem |
 | Sair do jogo e voltar, e ir ao Fim, com Barão e Dragão | corações, nível 4 de vampiro e vida iguais |
 | Barão, Alfa, nível que dorme e volta, sangue de antes da raça devolvido | como nas regras |
-| Um portador na tela, com dois corações | cerca de 0,5 ms por quadro (média de 256 para 224 FPS, em três idas e voltas com a máquina ocupada). A 60 FPS seriam uns 3%, acima da meta de 1%; em primeira pessoa o próprio peito não é desenhado |
+| Um portador na tela, cliente leve | 612, 613 e 601 FPS sem corações; 612, 612 e 624 com dois |
+| Um portador na tela, pack completo com shader (média de três) | dia: 64 sem, 62 com Leviatã e Ignis; noite: 72 sem, 78 com. A variação entre rodadas é maior que a diferença |
+| O mesmo com o Barão, que faz do portador um vampiro | dia 56, noite 64: cerca de 12% a menos. É o preço de ser vampiro em qualquer raça: um humano foi de 160 para 122 na média de seis rodadas, cerca de 2 ms por quadro nos dois casos |
 | Frostmaw: dormir uma noite | acorda com fraqueza por 2 min |
 | Gravidade: lentidão de quem o Vazio prende | 47 instantes no lugar de 26, lidos logo após a batida |
 | Servidor dedicado com o pack inteiro (192 mods) | sobe, 20 TPS, nenhum erro novo |
