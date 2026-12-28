@@ -2,8 +2,8 @@
 
 Proposta em revisão; os três pontos em aberto foram decididos pelo Arthur em 27/12/2026 e já estão no texto. 
 **Estado em 28/12/2026:** as regras, os 48 dons e maldições, o sangue, a sede e o visual estão no código (ramo `coracoes-tomados`), ainda não
-publicados. Faltam os acordes, a cor do Vazio por natureza, a tela da linhagem e o terceiro e o quarto lugar, que dependem de formas que ainda
-não existem no jogo. A coluna "Testado" fica em [Provas](#provas).
+publicados. Também entraram os acordes, a cor do Vazio pela natureza e os corações na tela da linhagem. Faltam o terceiro e o quarto lugar,
+que dependem de formas que ainda não existem no jogo. O que foi visto funcionando está em [Provas](#provas).
 
 A tabela dos 48 é escrita por `gen_taken.py`: mude lá, nunca aqui. O mesmo arquivo escreve os textos do jogo e a natureza que o código lê; os
 efeitos ficam em `tier/TakenGifts.java`.
@@ -159,7 +159,7 @@ como antes. Para cuidar do servidor: `/heartforge coracoes <quem> ver | dar <cor
 
 ## Acordes: dois corações que se entendem
 
-Além dos dois dons e das duas maldições, alguns pares ganham um efeito próprio. Os outros funcionam normalmente, sem acorde.
+Além dos dois dons e das duas maldições, alguns pares de naturezas ganham um efeito próprio. O item avisa antes qual acorde vai se formar. Os outros funcionam normalmente, sem acorde.
 
 | Par | Acorde | Efeito |
 |---|---|---|
@@ -218,8 +218,8 @@ Medido nas 48 esculturas (28/12/2026, 64 voxels de lado, `coracoes.py`): forma e
 juntos não ocupam espaço: o jogo os funde a partir do volume inteiro. Faces, já juntando as planas e com a cor vinda de uma imagem: de 4.697 a 12.579 por
 coração inteiro. No peito, só com a metade da frente: cerca de 6.200 com um coração (Barão) e 4.650 com quatro.
 
-**O limite de 400 faces não vale mais** com esse nível de detalhe. Quem decide passa a ser a queda de FPS de 1%, medida no jogo. Se passar, o
-peito usa uma versão simplificada da mesma escultura, e a completa fica para a mão e para quem está perto. Ainda não foi medido.
+**O limite de 400 faces não vale mais** com esse nível de detalhe. Quem decide passa a ser a queda de FPS de 1%, medida no jogo. Só as faces
+viradas para quem olha são desenhadas. Medida em [Provas](#provas).
 
 Colisão: um teste automático passa cada coração, inteiro e cortado, pelas 11 formas e por todas as animações, e falha se um voxel
 atravessar corpo, costela, armadura ou outra metade.
@@ -242,5 +242,34 @@ atravessar corpo, costela, armadura ou outra metade.
 4. **Acordes**, cor do Vazio por natureza e tela da linhagem.
 5. **Provas:** morrer, totem, reconectar, trocar de dimensão e de raça, duas pessoas juntas, servidor sem permissões, colisão, FPS e tamanho.
    Só depois disso se fala em publicar.
+
+## Provas
+
+Medido em cliente leve (só este mod e o que ele exige), com `heartforge-pack-tools/teste/roteiros/coracoes-tomados-*.txt`. Golpe de 10 em alvo de
+100 de vida, salvo quando dito.
+
+| O quê | Medido |
+|---|---|
+| Sem coração / Abaddon / Rei Morto (1º e 2º golpe) / Ciclope (1º e 2º) | 10 / 11,2 / 12 e 10 / 10 e 11,5 |
+| Abaddon + Rei Morto, teto de 20% | 12, e não 13,2 |
+| Tyros abaixo da metade / Orquídeas no frio | 11,5 / 8,5 |
+| Colosso, golpe de 10 pela frente e pelas costas | 9 e 12 |
+| Leviatã na água / Guardião do Ender, projétil / Serpente, fogo de 8 | 8,5 / 8 / 10 |
+| Machado com a Cabeça de Abóbora / queda com o Escultor | 13 no lugar de 10 / 15 no lugar de 10 |
+| Dragão do Fim | 24 para 28 de vida |
+| Monstruosidade, Amarok de dia, Construto sem redstone por um dia | passo 0,09 / 0,11 / 0,085 (normal 0,10) |
+| Limite das maldições: Barão ao sol, Wither parado, raio da Scylla, sombra do Doppelganger | param em 4 / 10 / 4 / 4 de vida |
+| Krampus em 40 abates | 111 itens contra 98 |
+| Kraken, alvo a 7 blocos | para a 1,6 bloco |
+| Yeti no deserto: saciedade depois do mesmo esforço | 12, contra 16 sem ele |
+| Cornelia dois dias seca / depois de se molhar | 20 / 24 de vida |
+| Lich do Pavor: 5 s com um morto-vivo a 6 blocos / depois de feri-lo | nenhum dano / é atacado |
+| Sangue Fúnebre | 0,8 de vida por vez, no máximo a cada 3 s (a cura da raça já descontada) |
+| Febre / Maré Alta / Forja em 40 golpes | 4,00 para 4,32 golpes por segundo / 2 de saciedade no lugar de 4 / 31 de desgaste no lugar de 40 |
+| Silêncio: inimigo a 24 blocos, você agachado | não vem; sem o acorde, vem |
+| Sair do jogo e voltar, e ir ao Fim, com Barão e Dragão | corações, nível 4 de vampiro e vida iguais |
+| Barão, Alfa, nível que dorme e volta, sangue de antes da raça devolvido | como nas regras |
+| Um portador na tela, com dois corações | 0,35 a 0,7 ms por quadro antes de deixar de desenhar as faces de costas |
+| Servidor dedicado com o pack inteiro (192 mods) | sobe, 20 TPS, nenhum erro novo |
 
 Observação: `hydra` está na lista de chefes, mas não tem coração como item; ficou de fora.

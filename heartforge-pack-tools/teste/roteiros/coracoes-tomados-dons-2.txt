@@ -334,10 +334,10 @@ wait 5
 cmd execute as @e[tag=q] run damage @s 1000 minecraft:player_attack by @p
 wait 25
 wait 5
-cmd data get entity @s "neoforge:attachments"."neoorigins:origin_data"
-cmd tick sprint 2600t
-wait 80
-cmd data get entity @s "neoforge:attachments"."neoorigins:origin_data"
+shot lich_antes
+cmd tick sprint 24100t
+wait 260
+shot lich_depois
 cmd say 10 lich noturno: agachado cai devagar
 cmd heartforge coracoes @s tirar
 cmd tp @s 60.5 -60 60.5 0 0

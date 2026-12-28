@@ -89,7 +89,7 @@ SAY = {                                                                  # every
  'same': 'Este coração já bate em você.', 'early': 'O mundo ainda é jovem demais para este coração bater.',
  'sneak': 'Este coração serve à forja. Agache para tomá-lo mesmo assim.',
  'took': '%s bate no seu peito.', 'swapped': '%s bate no seu peito. Desfez-se: %s.', 'nature': 'Natureza: %s', 'held': 'No peito: %s', 'none': 'O peito está vazio.',
- 'chord': 'Acorde: %s', 'makes': 'Com %s, forma um acorde. %s: %s',
+ 'chord': 'Acorde: %s', 'makes': 'Com o %s, forma um acorde. %s: %s',
  'beast': 'A fera não sabe usar isto.', 'raw': 'Cru, isto queima na sua mão.', 'boat': 'O barco não te aguenta.', 'dream': 'O sono não te descansou.',
  'shadow': 'A sua sombra se levantou.', 'rest': 'O coração repousa por mais %s s.', 'miss': 'O golpe atravessou a sua sombra.',
  'asleep': 'O sangue que você tomou adormece.', 'awake': 'O sangue que dormia acorda.', 'shadow_name': 'Sua sombra', 'bones_name': 'Ossos leais',

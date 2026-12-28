@@ -132,7 +132,7 @@ cmd effect give @s minecraft:instant_health 1 5
 wait 24
 cmd damage @s 6 minecraft:generic
 wait 14
-cmd effect give @s hunger 5 60
+cmd effect give @s hunger 5 200
 wait 105
 cmd item replace entity @s weapon.mainhand with apple 3
 cmd data get entity @s Health
@@ -571,8 +571,8 @@ signature on
 wait 3
 signature off
 cmd kill @e[type=!player]
-cmd tick sprint 1400t
-wait 40
+cmd tick sprint 3000t
+wait 50
 cmd say 10 gravidade, 2: quem o Vazio prende fica lento por 30 ou 50
 cmd heartforge coracoes @s tirar
 cmd tp @s 60.5 -60 60.5 0 0
@@ -623,8 +623,19 @@ signature on
 wait 3
 signature off
 cmd kill @e[type=!player]
-cmd tick sprint 1400t
-wait 40
+cmd tick sprint 3000t
+wait 50
+cmd say 11 tela da linhagem
+cmd heartforge coracoes @s tirar
+cmd tp @s 60.5 -60 60.5 0 0
+cmd item replace entity @s weapon.mainhand with air
+cmd item replace entity @s weapon.offhand with air
+cmd heartforge coracoes @s dar cyclops
+wait 25
+cmd kill @e[type=!player]
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5
+wait 24
 cmd heartforge coracoes @s tirar
 cmd heartforge coracoes @s dar cyclops
 cmd heartforge coracoes @s dar ignis

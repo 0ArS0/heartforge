@@ -21,7 +21,7 @@ cmd heartforge coracoes @s ritmo 3
 cmd gamerule doImmediateRespawn true
 cmd effect give @s resistance 600 4 true
 cmd setblock 63 -60 60 stone
-cmd say vazio 
+cmd say 0 vazio 
 cmd heartforge coracoes @s tirar
 cmd tp @s 60.5 -60 60.5 0 0
 cmd item replace entity @s weapon.mainhand with air
@@ -78,9 +78,9 @@ wait 2
 signature off
 view 0
 cmd kill @e[type=!player]
-cmd tick sprint 1400t
-wait 30
-cmd say vazio cyclops
+cmd tick sprint 3000t
+wait 45
+cmd say 0 vazio cyclops
 cmd heartforge coracoes @s tirar
 cmd tp @s 60.5 -60 60.5 0 0
 cmd item replace entity @s weapon.mainhand with air
@@ -138,9 +138,9 @@ wait 2
 signature off
 view 0
 cmd kill @e[type=!player]
-cmd tick sprint 1400t
-wait 30
-cmd say vazio scylla
+cmd tick sprint 3000t
+wait 45
+cmd say 0 vazio scylla
 cmd heartforge coracoes @s tirar
 cmd tp @s 60.5 -60 60.5 0 0
 cmd item replace entity @s weapon.mainhand with air
@@ -198,9 +198,9 @@ wait 2
 signature off
 view 0
 cmd kill @e[type=!player]
-cmd tick sprint 1400t
-wait 30
-cmd say vazio ashlord
+cmd tick sprint 3000t
+wait 45
+cmd say 0 vazio ashlord
 cmd heartforge coracoes @s tirar
 cmd tp @s 60.5 -60 60.5 0 0
 cmd item replace entity @s weapon.mainhand with air
@@ -258,9 +258,9 @@ wait 2
 signature off
 view 0
 cmd kill @e[type=!player]
-cmd tick sprint 1400t
-wait 30
-cmd say vazio wither
+cmd tick sprint 3000t
+wait 45
+cmd say 0 vazio wither
 cmd heartforge coracoes @s tirar
 cmd tp @s 60.5 -60 60.5 0 0
 cmd item replace entity @s weapon.mainhand with air
@@ -318,9 +318,9 @@ wait 2
 signature off
 view 0
 cmd kill @e[type=!player]
-cmd tick sprint 1400t
-wait 30
-cmd say vazio harbinger
+cmd tick sprint 3000t
+wait 45
+cmd say 0 vazio harbinger
 cmd heartforge coracoes @s tirar
 cmd tp @s 60.5 -60 60.5 0 0
 cmd item replace entity @s weapon.mainhand with air
@@ -378,9 +378,9 @@ wait 2
 signature off
 view 0
 cmd kill @e[type=!player]
-cmd tick sprint 1400t
-wait 30
-cmd say vazio gaia
+cmd tick sprint 3000t
+wait 45
+cmd say 0 vazio gaia
 cmd heartforge coracoes @s tirar
 cmd tp @s 60.5 -60 60.5 0 0
 cmd item replace entity @s weapon.mainhand with air
@@ -438,9 +438,9 @@ wait 2
 signature off
 view 0
 cmd kill @e[type=!player]
-cmd tick sprint 1400t
-wait 30
-cmd say vazio warden
+cmd tick sprint 3000t
+wait 45
+cmd say 0 vazio warden
 cmd heartforge coracoes @s tirar
 cmd tp @s 60.5 -60 60.5 0 0
 cmd item replace entity @s weapon.mainhand with air
@@ -498,9 +498,9 @@ wait 2
 signature off
 view 0
 cmd kill @e[type=!player]
-cmd tick sprint 1400t
-wait 30
-cmd say vazio cyclops-wither
+cmd tick sprint 3000t
+wait 45
+cmd say 0 vazio cyclops-wither
 cmd heartforge coracoes @s tirar
 cmd tp @s 60.5 -60 60.5 0 0
 cmd item replace entity @s weapon.mainhand with air
@@ -559,9 +559,9 @@ wait 2
 signature off
 view 0
 cmd kill @e[type=!player]
-cmd tick sprint 1400t
-wait 30
-cmd say vazio scylla-ignis
+cmd tick sprint 3000t
+wait 45
+cmd say 0 vazio scylla-ignis
 cmd heartforge coracoes @s tirar
 cmd tp @s 60.5 -60 60.5 0 0
 cmd item replace entity @s weapon.mainhand with air
@@ -620,9 +620,9 @@ wait 2
 signature off
 view 0
 cmd kill @e[type=!player]
-cmd tick sprint 1400t
-wait 30
-cmd say vazio gaia-obsidilith
+cmd tick sprint 3000t
+wait 45
+cmd say 0 vazio gaia-obsidilith
 cmd heartforge coracoes @s tirar
 cmd tp @s 60.5 -60 60.5 0 0
 cmd item replace entity @s weapon.mainhand with air
@@ -681,6 +681,6 @@ wait 2
 signature off
 view 0
 cmd kill @e[type=!player]
-cmd tick sprint 1400t
-wait 30
+cmd tick sprint 3000t
+wait 45
 quit

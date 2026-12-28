@@ -169,11 +169,18 @@ public final class TakenClient {
         faces(buffers.getBuffer(s.bright), s.mesh.bright(), s.mesh.brightCount(), at, turn, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xFF000000 | g << 16 | g << 8 | g);
     }
 
+    /** Only the faces turned to the eye, half of them: positions are relative to it, except on the flat drawings of a screen. */
     private static void faces(VertexConsumer vc, float[] f, int count, Matrix4f at, org.joml.Matrix3f turn, int light, int overlay, int colour) {
         Vector3f p = new Vector3f(), n = new Vector3f();
+        boolean eye = com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix().m33() == 0;
+        float nx = 9, ny = 9, nz = 9;
         for (int k = 0, o = 0; k < count; k++, o += TakenShape.Mesh.EACH) {
-            turn.transform(n.set(f[o + 20], f[o + 21], f[o + 22])).normalize();
-            for (int c = 0, q = o; c < 4; c++, q += 5) {
+            if (f[o + 20] != nx || f[o + 21] != ny || f[o + 22] != nz)
+                turn.transform(n.set(nx = f[o + 20], ny = f[o + 21], nz = f[o + 22])).normalize();
+            at.transformPosition(p.set(f[o], f[o + 1], f[o + 2]));
+            if (eye && n.dot(p) > 0) continue;
+            vc.addVertex(p.x, p.y, p.z, colour, f[o + 3], f[o + 4], overlay, light, n.x, n.y, n.z);
+            for (int c = 1, q = o + 5; c < 4; c++, q += 5) {
                 at.transformPosition(p.set(f[q], f[q + 1], f[q + 2]));
                 vc.addVertex(p.x, p.y, p.z, colour, f[q + 3], f[q + 4], overlay, light, n.x, n.y, n.z);
             }

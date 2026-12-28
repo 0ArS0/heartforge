@@ -151,12 +151,15 @@ public final class TakenGifts {
     private static void wound(ServerPlayer p, float amount, float floor) {
         float can = Math.min(amount, p.getHealth() - floor);
         if (can <= 0 || p.isCreative() || p.isSpectator()) return;
+        int shield = p.invulnerableTime;
         boolean was = busy;
         busy = true;
         try {
+            p.invulnerableTime = 0;
             p.hurt(p.damageSources().magic(), can);
         } finally {
             busy = was;
+            p.invulnerableTime = shield;                       // it neither hides behind another blow nor hides the next one
         }
     }
 
@@ -924,7 +927,7 @@ public final class TakenGifts {
             if (has(e.getPlayer(), "ender_guardian")) wound(e.getPlayer(), 4, 4);
         });
         bus.addListener(PlayerWakeUpEvent.class, e -> {
-            if (!e.wakeImmediately() && !e.updateLevel() && bearer(e.getEntity()) instanceof ServerPlayer p && has(p, "frostmaw") && p.level().isDay()) {
+            if (!e.wakeImmediately() && !e.updateLevel() && bearer(e.getEntity()) instanceof ServerPlayer p && has(p, "frostmaw") && p.level().getDayTime() % DAY < 12000) {
                 effect(p, MobEffects.WEAKNESS, 2400, 0);
                 TakenHearts.say(p, TakenHearts.text("dream"));
             }

@@ -337,7 +337,7 @@ final class LineageScreen extends LoreScreen {
         idle();
         if (portrait != null && portrait.ready()) {
             g.enableScissor(0, TOP, w, height - BOTTOM);
-            paint(g, 0, w, height - BOTTOM, portrait, () -> portrait.draw(g, cx, floor, w - 8, floor - TOP - 6, yaw, bare));
+            paint(g, 0, w, height - BOTTOM, portrait, () -> portrait.draw(g, cx, floor, w - 8, floor - TOP - 6, yaw, bare, !beating().isEmpty()));       // with a taken heart, the one that beats in him
             g.disableScissor();
         } else words(g, "...", cx, height / 2f, 1f, FAINT, true);
         RenderSystem.disableDepthTest();
@@ -683,7 +683,7 @@ final class LineageScreen extends LoreScreen {
                 .getDescription().getString() + ": " + said(heart + "." + what);
     }
 
-    private static String said(String key) { return net.minecraft.client.resources.language.I18n.get("comamigos_balance.taken." + key); }
+    private static String said(String key) { return Component.translatable("comamigos_balance.taken." + key).getString(); }
 
     private int gives(GuiGraphics g, int x, int y, int w) {
         Stage s = stage();

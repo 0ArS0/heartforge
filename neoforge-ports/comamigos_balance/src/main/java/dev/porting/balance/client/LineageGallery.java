@@ -264,14 +264,14 @@ public final class LineageGallery {
             return box;
         }
 
-        /** Feet at x, y; no wider nor taller than asked; yaw in degrees, 0 facing out of the screen. */
-        void draw(net.minecraft.client.gui.GuiGraphics g, int x, int y, int wide, int tall, float yaw, boolean undressed) {
+        /** Feet at x, y; no wider nor taller than asked; yaw in degrees, 0 facing out of the screen. alive: his own body as it is now, not the form of the book. */
+        void draw(net.minecraft.client.gui.GuiGraphics g, int x, int y, int wide, int tall, float yaw, boolean undressed, boolean alive) {
             LocalPlayer p = Minecraft.getInstance().player;
             if (since < 0 || p == null) return;
             Form f = read.join();
             float[] b = size(f);                                         // wings may brush the edges, crowns may not
             float scale = Math.min(tall / Math.max(f.skin == 0 ? 0f : 2.3f, b[1] * (f.skin == 0 ? 1.05f : 1.2f)), wide / 2f / Math.max(0.9f, b[0] * 0.8f));
-            body(g, x, y, scale, yaw, undressed, race, stage, since, f);
+            body(g, x, y, scale, yaw, undressed, race, stage, since, alive ? null : f);
         }
     }
 

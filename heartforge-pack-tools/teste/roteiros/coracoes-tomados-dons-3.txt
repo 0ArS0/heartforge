@@ -196,9 +196,8 @@ cmd clear @s
 cmd setblock 60 -59 62 stone
 cmd tp @s 60.5 -60 60.5 0 10
 wait 10
-holdkey key.attack
-wait 25
-holdkey off
+dig 25
+wait 26
 cmd execute if block 60 -59 62 air
 wait 30
 cmd execute if entity @e[type=item]
@@ -232,9 +231,8 @@ cmd clear @s
 cmd setblock 60 -59 62 stone
 cmd tp @s 60.5 -60 60.5 0 10
 wait 10
-holdkey key.attack
-wait 25
-holdkey off
+dig 25
+wait 26
 cmd execute if block 60 -59 62 air
 wait 30
 cmd execute if entity @e[type=item]
@@ -252,9 +250,8 @@ wait 24
 cmd setblock 60 -59 62 dirt
 cmd tp @s 60.5 -60 60.5 0 10
 wait 10
-holdkey key.attack
-wait 9
-holdkey off
+dig 9
+wait 10
 cmd execute if block 60 -59 62 air
 cmd setblock 60 -59 62 air
 cmd say 10 verme, sandworm: terra com a mao em 10 instantes
@@ -271,9 +268,8 @@ wait 24
 cmd setblock 60 -59 62 dirt
 cmd tp @s 60.5 -60 60.5 0 10
 wait 10
-holdkey key.attack
-wait 9
-holdkey off
+dig 9
+wait 10
 cmd execute if block 60 -59 62 air
 cmd setblock 60 -59 62 air
 cmd say 11 charro: montaria corre a noite, e vende caro (4 vira 5)
@@ -461,7 +457,7 @@ cmd kill @e[type=!player]
 cmd effect clear @s
 cmd effect give @s minecraft:instant_health 1 5
 wait 24
-cmd effect give @s hunger 5 60
+cmd effect give @s hunger 5 200
 wait 105
 cmd item replace entity @s weapon.mainhand with beef 3
 food
@@ -481,6 +477,7 @@ cmd kill @e[type=!player]
 cmd effect clear @s
 cmd effect give @s minecraft:instant_health 1 5
 wait 24
+cmd effect give @s water_breathing 600
 cmd fill 58 -60 58 62 -57 62 water
 cmd tick sprint 500t
 wait 60
@@ -551,7 +548,11 @@ cmd summon husk ~ ~ ~-2 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[b],Healt
 wait 8
 cmd damage @s 2 minecraft:mob_attack by @e[tag=b,limit=1]
 wait 14
+cmd data get entity @e[tag=a,limit=1] AngerTime
+cmd data get entity @e[tag=a,limit=1] AngryAt
+cmd data get entity @s UUID
 wait 90
+cmd data get entity @e[tag=a,limit=1] AngerTime
 cmd data get entity @e[tag=a,limit=1] Pos
 cmd data get entity @s Health
 cmd say 25 frostmaw: dorme a noite e acorda fraco

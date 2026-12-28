@@ -8,6 +8,8 @@
 # O roteiro e uma lista de passos, um por linha (ver LEIA-ME.md desta pasta): cmd, wait, shot, inv, hold, sneak...
 # Fotos saem em teste/_cliente/game/screenshots, o log em teste/_cliente/game/logs/latest.log.
 #
+# HF_MESMO_MUNDO=1 abre de novo o mundo da rodada anterior: e assim que se prova sair e voltar ao jogo.
+#
 # Precisa de: Java 21 (JAVA_HOME ou "java" no PATH), Python 3, e o jar do mod ja compilado.
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -29,7 +31,7 @@ T="$HERE/_cliente"; G="$T/game"
 mkdir -p "$G/mods" "$G/screenshots"
 find "$G/mods" -maxdepth 1 -name '*.jar' -delete
 find "$G/screenshots" -maxdepth 1 -name '*.png' -delete
-[ -d "$G/saves/hf_photo" ] && mv "$G/saves/hf_photo" "$T/mundo_antigo_$(date +%s)"
+[ -z "$HF_MESMO_MUNDO" ] && [ -d "$G/saves/hf_photo" ] && mv "$G/saves/hf_photo" "$T/mundo_antigo_$(date +%s)"
 cp "$JAR" "$G/mods/"
 for pat in "$@"; do for f in "$INST/mods/"*"$pat"*; do [ -f "$f" ] && cp "$f" "$G/mods/"; done; done || true
 # jars que ainda nao estao na instancia (mod em avaliacao): HF_MODS_EXTRA=<pasta>
