@@ -1,5 +1,6 @@
 """The taken hearts where they belong: sunk in the hollow of the chest of each form, alone, in two, three and four, and over a chestplate.
 usage: python coracoes_peito.py <preview dir>"""
+import functools
 import math
 import os
 import sys
@@ -31,6 +32,17 @@ def ribs(t):
     return [(h, s, 3.0 - (1.5, 1.0, 1.3, 0.8)[k if s > 0 else (k + 2) % 4] * (1.0, 1.1, 0.7, 0.35)[t]) for k, h in enumerate((3.9, 2.5, 1.1, -0.2)) for s in (1, -1)]
 
 
+@functools.lru_cache(1)
+def sinews():
+    """What ties it to the dark behind it."""
+    v = C.fresh(5)
+    for i, a in enumerate((18, 52, 128, 160, 205, 248, 292, 335)):   # sinews, behind it
+        c, q = math.cos(math.radians(a)), math.sin(math.radians(a))
+        w = 1.0 if i % 2 else 0.7
+        C.cord(v, [(15.8 * c, 14.6 + 15.6 * q, -1.4), (11.5 * c + 1.6 * q, 14.6 + 11.5 * q, 0.2 + (i % 3) * 0.5), (5 * c, 14.6 + 5 * q, 1.4)], (w * 1.25, w * 0.8), 'ash', lambda u, e, f, g: -0.6 + 1.2 * f)
+    return C.colours_loose(v)
+
+
 def swell(m, rgb, t):
     """Pushed out through the hole: the middle bulges past the ribs, each rib sinks its own furrow in it (nothing passes through anything),
     and sinews run from it into the dark, so that it has a root there."""
@@ -38,12 +50,8 @@ def swell(m, rgb, t):
     k0 = int((BACK + 16) / UNIT)
     m, rgb = m.copy(), rgb.copy()
     m[:, :, :k0] = 0
-    v = C.fresh(5)
-    for i, a in enumerate((18, 52, 128, 160, 205, 248, 292, 335)):   # sinews, behind it
-        c, q = math.cos(math.radians(a)), math.sin(math.radians(a))
-        w = 1.0 if i % 2 else 0.7
-        C.cord(v, [(15.8 * c, 14.6 + 15.6 * q, -1.4), (11.5 * c + 1.6 * q, 14.6 + 11.5 * q, 0.2 + (i % 3) * 0.5), (5 * c, 14.6 + 5 * q, 1.4)], (w * 1.25, w * 0.8), 'ash', lambda u, e, f, g: -0.6 + 1.2 * f)
-    sm, srgb = C.colours_loose(v)
+    sm, srgb = sinews()
+    sm = sm.copy()
     sm[:, :, :k0] = 0
     dome = 1 - _smooth(np.hypot(x[:, :, 0] / 11.5, (y[:, :, 0] - 14.0) / 12.5), 0.12, 1.0)
     push = np.round(BULGE * dome).astype(int)

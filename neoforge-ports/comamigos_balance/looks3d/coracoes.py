@@ -1141,6 +1141,23 @@ def _spread(rgb, known, steps=12):
     return c
 
 
+def ripple(x, y, z, size):
+    """Smooth noise made only of whole numbers, so that the game (client/TakenShape.java) draws the very same border."""
+    q = [np.asarray(a, float) / size for a in (x, y, z)]
+    i = [np.floor(a).astype(np.int64) for a in q]
+    f = [a - b for a, b in zip(q, i)]
+    f = [a * a * (3 - 2 * a) for a in f]
+    v, M = 0, 0xffffffff
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                h = ((i[0] + dx) * 374761393 + (i[1] + dy) * 668265263 + (i[2] + dz) * 1440670441) & M
+                h = ((h ^ (h >> 13)) * 1274126177) & M
+                w = (f[0] if dx else 1 - f[0]) * (f[1] if dy else 1 - f[1]) * (f[2] if dz else 1 - f[2])
+                v = v + w * ((h ^ (h >> 16)) & M) / 4294967296.0
+    return v
+
+
 def fused(names):
     """The hearts of one chest grown into one: (materials, rgb). Each keeps its own side, and where they meet there is no cut and no line:
     along a crooked border one shape swells or sinks into the other, and so do the colours."""
@@ -1148,8 +1165,8 @@ def fused(names):
         return colours(HEARTS[names[0]]())
     n, v = len(names), fresh(77)
     x, y, z = grid(v)
-    x = x + 5.0 * (v.noise(x, y, z, 4.5) - 0.5)
-    y = y - 15.0 + 5.0 * (v.noise(x + 30, y, z, 4.5) - 0.5)
+    x = x + 5.0 * (ripple(x, y, z, 4.5) - 0.5)
+    y = y - 15.0 + 5.0 * (ripple(x + 30, y, z, 4.5) - 0.5)
     ang, r = np.arctan2(x, y), np.hypot(x, y)                             # clockwise from the top
     turn = {2: pi / 2, 3: pi / 3, 4: pi / 4}[n]
     parts = []

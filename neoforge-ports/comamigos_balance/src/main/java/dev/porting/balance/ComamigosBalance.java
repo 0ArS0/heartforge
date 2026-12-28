@@ -120,7 +120,7 @@ public class ComamigosBalance {
         if (ModList.get().isLoaded("puffish_skills")) dev.porting.balance.tier.TalentCompat.register(NeoForge.EVENT_BUS);
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
             dev.porting.balance.client.EffectTooltips.register(NeoForge.EVENT_BUS);
-            dev.porting.balance.client.TakenClient.register(NeoForge.EVENT_BUS);
+            dev.porting.balance.client.TakenClient.register(modBus, NeoForge.EVENT_BUS);   // corações tomados: no peito e na mão
             dev.porting.balance.client.WeightTooltip.register(NeoForge.EVENT_BUS);
             dev.porting.balance.client.CompassClient.register(modBus);
             dev.porting.balance.client.BossStatueClient.register(modBus);
