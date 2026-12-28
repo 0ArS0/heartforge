@@ -113,11 +113,11 @@ acrescente-o aqui no mesmo pull request que o corrige.
 
 - **Teste com shader ligado.** Sob shader, itens na mão são desenhados sem transparência (vidro vira leitoso) e
   modelos com emissão de luz ganham um halo. O que fica bonito sem shader pode ficar errado com ele.
-- **Barra de armadura acima de 20 parece quase vazia.** Com mais de 20 de armadura (diamante completo mais um
-  bônus de raça, por exemplo), a barra detalhada desenha só o excedente e deixa o resto vazio: 27,4 aparece como
-  três ícones e meio. O valor real está certo (`/attribute <conta> minecraft:generic.armor get`). Em
-  `config/detailarmorbar.json`, `toggleArmorOverflow: false` mostra a barra cheia; `toggleStackArmorBars: true` não
-  resolveu na foto. Em 24/12/2026 a troca ainda não tinha sido publicada.
+- **Barra de armadura acima de 20 parecia quase vazia (resolvido).** A barra detalhada jogava fora a primeira
+  fileira e desenhava só o excedente: 24 de armadura parecia 4. Agora `ArmorLayersMixin` mantém a primeira fileira e
+  `ArmorLayers` pinta as seguintes por cima (laranja, vermelho, violeta), com "2x", "3x" ao lado. Vale mesmo com
+  `toggleArmorOverflow` ligado na config de cada um. Para testar no cliente leve (roteiro `barra-armadura.txt`), a
+  barra detalhada exige o EclipseUI, e passar de 30 de armadura exige o AttributeFix, com Bookshelf e Prickle.
 - **A pose do braço do jogador não é nossa.** Mods de animação controlam os braços; mexer no modelo do jogador pelo
   caminho comum não tem efeito visível.
 - **Ordem dos pacotes de textura.** O pacote "Heartforge - Ajustes" tem de ficar acima dos pacotes que ele corrige.

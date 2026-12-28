@@ -1,0 +1,35 @@
+# A barra de armadura acima da primeira fileira: cheia, a camada seguinte por cima e o numero ao lado.
+# mods: DetailArmorBar OverflowingBars puzzleslib ForgeConfigAPIPort EclipseUI attributefix prickle bookshelf
+# O nome da foto diz o que foi somado, nao a armadura: a raca do personagem muda o valor. O AttributeFix entra porque sem ele o atributo para em 30.
+view 0
+wait 60
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd gamemode survival
+hud on
+cmd item replace entity @s armor.head with minecraft:diamond_helmet[enchantments={levels:{"minecraft:protection":4}}]
+cmd item replace entity @s armor.chest with minecraft:diamond_chestplate[enchantments={levels:{"minecraft:protection":4}}]
+cmd item replace entity @s armor.legs with minecraft:diamond_leggings[enchantments={levels:{"minecraft:protection":4}}]
+wait 30
+cmd attribute @s minecraft:generic.armor get
+shotgui arm-1-tres-pecas
+cmd item replace entity @s armor.feet with minecraft:diamond_boots[enchantments={levels:{"minecraft:protection":4}}]
+wait 30
+shotgui arm-2-completa
+cmd attribute @s minecraft:generic.armor modifier add t:a 4 add_value
+wait 20
+cmd attribute @s minecraft:generic.armor get
+shotgui arm-3-mais4
+cmd attribute @s minecraft:generic.armor modifier add t:b 3 add_value
+wait 20
+cmd attribute @s minecraft:generic.armor get
+shotgui arm-4-mais7
+cmd attribute @s minecraft:generic.armor modifier add t:c 3 add_value
+wait 20
+cmd attribute @s minecraft:generic.armor get
+shotgui arm-5-mais10
+cmd attribute @s minecraft:generic.armor modifier add t:d 25 add_value
+wait 20
+cmd attribute @s minecraft:generic.armor get
+shotgui arm-6-mais35
+quit
