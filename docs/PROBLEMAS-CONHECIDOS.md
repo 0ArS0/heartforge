@@ -256,3 +256,15 @@ acrescente-o aqui no mesmo pull request que o corrige.
 
 O mod busca um cache no site do autor ao ligar. Site fora do ar ou resposta tardia, com o servidor de teste já fechando, viram erro novo.
 Não é o nosso jar: confira se o site voltou e rode de novo. Não grave isso na linha de base.
+
+## "Timed out" uns 30 segundos depois de entrar
+
+O PC que congela ao montar o mundo não responde, e o jogo derruba quem fica 30 s sem responder. Até a 1.0.130 isso expulsava quem tem PC
+lento logo depois de "joined the game". `SlowEntryKeepAliveMixin` e `SlowEntryReadTimeoutMixin` (servidor) dão 90 s nos três primeiros
+minutos da conexão; depois volta o limite normal, para quem cai no meio de uma luta não ficar parado apanhando. Para repetir o teste,
+suspenda o processo do cliente logo depois da entrada, num servidor de verdade: no mundo solo esse limite não existe.
+
+## Livro escrito com título de mais de 32 letras expulsa quem o recebe
+
+O jogo recusa o título ao mandar o item pela rede ("Failed to encode") e a pessoa cai; o item também não é salvo. Livro criado por código
+passa por `BossCompassItem.title`. No mundo solo nada acontece, porque ali o item não atravessa a rede.

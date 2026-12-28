@@ -215,12 +215,19 @@ public class BossCompassItem extends Item {
         return p == null ? null : p.getFirst();
     }
 
+    /** A written book's title takes 32 letters and no more: past them the server drops whoever is shown the book, and can't save it. */
+    static String title(String boss) {
+        String name = boss.replaceAll("\\s*\\([^)]*\\)\\s*$", ""), full = "Ritual: " + name;      // without the "(where it comes from)"
+        if (full.length() > WrittenBookContent.TITLE_MAX_LENGTH) full = name;
+        return full.length() > WrittenBookContent.TITLE_MAX_LENGTH ? full.substring(0, WrittenBookContent.TITLE_MAX_LENGTH - 1) + "…" : full;
+    }
+
     private static ItemStack book(BossCompass.Entry e) {
         List<Filterable<Component>> pages = new ArrayList<>();
         for (String p : e.book()) pages.add(Filterable.passThrough(Component.literal(p)));
         if (pages.isEmpty()) pages.add(Filterable.passThrough(Component.literal("O rastro de " + e.name() + " se perdeu.")));
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
-        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough("Ritual: " + e.name()),
+        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough(title(e.name())),
                 "Cronista da Forja", 0, pages, true));
         return book;
     }
