@@ -2,7 +2,7 @@
 
 > Gerado por `gen_evolucoes.py` a partir de `linhagens.py`, a mesma fonte da tela de linhagem. Mude lá, não aqui.
 
-No jogo: a base e as três primeiras evoluções das cinco raças, com os poderes, os fardos e as memórias descritos aqui. Do Dracônico, também o Coração de Brasa (o covil), o Mergulho e a quarta forma, Dragão da Montanha, com o seu Rito. O resto depois do Ápice e os habitats das outras raças são proposta: não existem nas regras e os números não foram testados.
+No jogo: a base e as três primeiras evoluções das cinco raças, com os poderes, os fardos e as memórias descritos aqui, e os cinco habitats. Do Dracônico, também o Mergulho e a quarta forma, Dragão da Montanha, com o seu Rito. O resto depois do Ápice e a Encarnação são proposta: não existem nas regras e os números não foram testados.
 
 ## Como se evolui
 
@@ -31,8 +31,15 @@ No jogo: a base e as três primeiras evoluções das cinco raças, com os podere
 | IV | VI | 1.200 pontos, 7 tipos | O mal da raça não morde ali dentro. No covil: chuva e frio não esfriam as glândulas |
 | V | VII | 3.000 pontos, 9 tipos | O trono: criaturas fracas não atacam ninguém perto do dono, e a porta para a Encarnação |
 
-Núcleos, receitas, peças, tesouro e benefícios de cada raça, como estão no jogo: [ALTARES.md](ALTARES.md) (Demon, Elfo, Ent e
-Coração Caído) e [DRACONICO-SANGUE-VIVO.md](DRACONICO-SANGUE-VIVO.md) (covil). O trono ainda não abre a Encarnação: ela não existe.
+| Raça | Núcleo | Receita | O que vale pontos, além de ouro 10, esmeralda 15, diamante 40, crânio 40 e netherita 150 |
+|---|---|---|---|
+| Dracônico | Coração de Brasa | 1 bloco de diamante, 2 de ouro, 2 de magma, 4 obsidianas | cobre 1, ferro 3, relíquia 75 a 250 |
+| Demon | Altar do Pacto | 1 bloco de diamante, 2 de ouro, 4 areias das almas, 2 tijolos do Nether | vela 1, fogo das almas 3, magma 3, âncora 15, detritos ancestrais 75 |
+| Ent | Semente-Mãe | 1 bloco de diamante, 2 de ouro, 4 musgos, 1 muda, 1 bloco de osso | flor 1, muda 2, colmeia 15, flor de esporos 40, espécie diferente de planta 20 |
+| Elfo | Espelho de Luar | 1 bloco de diamante, 2 de ouro, 4 ametistas, 2 pedras luminosas | flor 1, lanterna 2, ametista 3, estante 3, conduíte 75 |
+| Coração Caído | Relicário Partido | 1 bloco de diamante, 2 de ouro, 4 ardósias polidas, 2 ametistas | vela 1, osso 2, sculk 3, ametista 3, gritador 40, catalisador 40 |
+
+As peças de cada forma, o tesouro inteiro e os benefícios de cada raça: [ALTARES.md](ALTARES.md) e [DRACONICO-SANGUE-VIVO.md](DRACONICO-SANGUE-VIVO.md).
 
 ## Equilíbrio proposto
 
@@ -762,6 +769,5 @@ Coração Caído) e [DRACONICO-SANGUE-VIVO.md](DRACONICO-SANGUE-VIVO.md) (covil)
 
 - Aprovar os Ritos como obrigatórios.
 - Coração Caído: baixar as eras mínimas das três provas, para o Nexus vir antes da era III, e escolher quais grandes inimigos servem para a última.
-- Aprovar os cinco núcleos de habitat e os seus materiais. Só o Coração de Brasa existe.
 - Demon: confirmar asas que só planam no Arquidemônio e batem no Primordial.
 - Escolher por qual raça começar. A sugestão é o Dracônico.

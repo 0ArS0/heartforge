@@ -16,9 +16,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, '..', '..')
 esc = html.escape
 
-STATUS = ('No jogo: a base e as três primeiras evoluções das cinco raças, com os poderes, os fardos e as memórias descritos aqui. Do Dracônico, também '
-          'o Coração de Brasa (o covil), o Mergulho e a quarta forma, Dragão da Montanha, com o seu Rito. O resto depois do Ápice e os habitats das outras '
-          'raças são proposta: não existem nas regras e os números não foram testados.')
+STATUS = ('No jogo: a base e as três primeiras evoluções das cinco raças, com os poderes, os fardos e as memórias descritos aqui, e os cinco '
+          'habitats. Do Dracônico, também o Mergulho e a quarta forma, Dragão da Montanha, com o seu Rito. O resto depois do Ápice e a Encarnação são '
+          'proposta: não existem nas regras e os números não foram testados.')
 HOW = [
     ('Memória', 'Um feito que o corpo não esquece. Cada uma vale uma única vez na vida do personagem. Repetir não soma.'),
     ('Natureza', 'Toda memória é de Corpo, Instinto, Território, Descoberta ou Domínio. É preciso variar.'),
@@ -37,11 +37,12 @@ HABITAT = [('I', 'II', 'O núcleo no lugar', 'Descanso no habitat enche o recurs
            ('III', 'IV', '400 pontos, 5 tipos', 'Os poderes da raça custam 15% menos ali dentro'),
            ('IV', 'VI', '1.200 pontos, 7 tipos', 'O mal da raça não morde ali dentro. No covil: chuva e frio não esfriam as glândulas'),
            ('V', 'VII', '3.000 pontos, 9 tipos', 'O trono: criaturas fracas não atacam ninguém perto do dono, e a porta para a Encarnação')]
-CORES = {'draconico': ('Coração de Brasa', '1 bloco de diamante, 2 de ouro, 2 de magma, 4 obsidianas. Cada forma maior pede uma peça temperada no próprio sopro', 'cobre 1, ferro 3, ouro 10, esmeralda 15, diamante 40, netherita 150, relíquia 75 a 250'),
-         'demon': ('Altar do Pacto', '1 bloco de ouro, 4 areias das almas, 4 tijolos do Nether', 'vela 1, fogo das almas 5, bloco de quartzo 5, magma 5, ouro 10, crânio 40, netherita 150'),
-         'ent': ('Semente-Mãe', '1 muda, 4 blocos de musgo, 4 blocos de osso', 'flor 1, árvore plantada 5, colmeia 15, espécie nova de planta 20, árvore gigante 75'),
-         'elfo': ('Espelho de Luar', '1 bloco de ametista, 4 vidros, 4 pós de pedra luminosa', 'lanterna 2, vidro colorido 1, ametista 10, estante 5, flor da noite 10, relíquia 75 a 250'),
-         'fallen': ('Relicário Partido', '1 fragmento de eco, 4 ametistas, 4 ardósias profundas', 'vela 1, sculk 3, ametista 10, osso 3, fragmento de eco 40, relíquia 75 a 250')}
+# o que esta no jogo; as pecas, o tesouro inteiro e os beneficios de cada raca: docs/ALTARES.md e docs/DRACONICO-SANGUE-VIVO.md
+CORES = {'draconico': ('Coração de Brasa', '1 bloco de diamante, 2 de ouro, 2 de magma, 4 obsidianas', 'cobre 1, ferro 3, relíquia 75 a 250'),
+         'demon': ('Altar do Pacto', '1 bloco de diamante, 2 de ouro, 4 areias das almas, 2 tijolos do Nether', 'vela 1, fogo das almas 3, magma 3, âncora 15, detritos ancestrais 75'),
+         'ent': ('Semente-Mãe', '1 bloco de diamante, 2 de ouro, 4 musgos, 1 muda, 1 bloco de osso', 'flor 1, muda 2, colmeia 15, flor de esporos 40, espécie diferente de planta 20'),
+         'elfo': ('Espelho de Luar', '1 bloco de diamante, 2 de ouro, 4 ametistas, 2 pedras luminosas', 'flor 1, lanterna 2, ametista 3, estante 3, conduíte 75'),
+         'fallen': ('Relicário Partido', '1 bloco de diamante, 2 de ouro, 4 ardósias polidas, 2 ametistas', 'vela 1, osso 2, sculk 3, ametista 3, gritador 40, catalisador 40')}
 BALANCE = [('Até o Ápice, antes', '1.000, 2.500 e 5.000 abates, somados'),
            ('Até o Ápice, agora', '12 memórias e pelo menos 26 amanheceres vistos no mundo (3 + 8 + 15), ou cerca de 8 h 40 sem dormir. Dormir encurta'),
            ('Quem já caçou', 'Ninguém perde etapa. Quem estava no meio recebe memórias na proporção dos abates, mas sempre vive pelo menos duas'),
@@ -52,7 +53,7 @@ BALANCE = [('Até o Ápice, antes', '1.000, 2.500 e 5.000 abates, somados'),
            ('Quem está atrasado', 'Uma era atrás: 4 memórias em 2 naturezas. Duas ou mais: 3 em 2. O Rito é igual para todos')]
 OPEN = ['Aprovar os Ritos como obrigatórios.',
         'Coração Caído: baixar as eras mínimas das três provas, para o Nexus vir antes da era III, e escolher quais grandes inimigos servem para a última.',
-        'Aprovar os cinco núcleos de habitat e os seus materiais. Só o Coração de Brasa existe.', 'Demon: confirmar asas que só planam no Arquidemônio e batem no Primordial.',
+        'Demon: confirmar asas que só planam no Arquidemônio e batem no Primordial.',
         'Escolher por qual raça começar. A sugestão é o Dracônico.']
 
 
@@ -71,8 +72,9 @@ def markdown(data):
     o = ['# Evoluções das linhagens', '', '> Gerado por `gen_evolucoes.py` a partir de `linhagens.py`, a mesma fonte da tela de linhagem. Mude lá, não aqui.', '', STATUS, '', '## Como se evolui', '']
     o += [f'- **{a}.** {b}' for a, b in HOW] + ['', '### Regras', ''] + ['- ' + r for r in RULES]
     o += ['', '## Habitats', '', '| Nível | Era | Pede | Dá |', '|---|---|---|---|'] + ['| ' + ' | '.join(h) + ' |' for h in HABITAT]
-    o += ['', '| Raça | Núcleo | Receita proposta | O que vale pontos |', '|---|---|---|---|']
+    o += ['', '| Raça | Núcleo | Receita | O que vale pontos, além de ouro 10, esmeralda 15, diamante 40, crânio 40 e netherita 150 |', '|---|---|---|---|']
     o += [f"| {data[k]['nome']} | {c[0]} | {c[1]} | {c[2]} |" for k, c in CORES.items()]
+    o += ['', 'As peças de cada forma, o tesouro inteiro e os benefícios de cada raça: [ALTARES.md](ALTARES.md) e [DRACONICO-SANGUE-VIVO.md](DRACONICO-SANGUE-VIVO.md).']
     o += ['', '## Equilíbrio proposto', '', '| | |', '|---|---|'] + [f'| {a} | {b} |' for a, b in BALANCE]
     for key, r in data.items():
         o += ['', f"## {r['nome']}"]
@@ -126,10 +128,10 @@ def page(data, folder):
                        ('5 a 9 · recurso, mobilidade, metabolismo, presença, manifestação', 'IV a VIII', '6 memórias, 3 naturezas, em cada uma', 'Sim, um por forma'),
                        ('Encarnação', 'VIII', 'Ser Primordial e ter o habitat no quinto nível', 'É um chamado, não um degrau')):
         o.append(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>')
-    o += ['</table><h3>Habitats</h3><p>A partir da era IV, a memória de Território de várias formas é erguer o habitat. Tudo nesta parte é proposta.</p><table><tr><th>Nível</th><th>Era</th><th>Pede</th><th>Dá, só lá dentro</th></tr>',
+    o += ['</table><h3>Habitats</h3><p>A partir da era IV, a memória de Território de várias formas é erguer o habitat.</p><table><tr><th>Nível</th><th>Era</th><th>Pede</th><th>Dá, só lá dentro</th></tr>',
           ''.join('<tr>' + ''.join(f'<td>{esc(c)}</td>' for c in h) + '</tr>' for h in HABITAT), '</table><br><table><tr><th>Raça</th><th>Núcleo</th><th>Receita</th><th>Pontos por peça</th></tr>',
           ''.join(f"<tr><td>{esc(data[k]['nome'])}</td><td>{esc(c[0])}</td><td>{esc(c[1])}</td><td>{esc(c[2])}</td></tr>" for k, c in CORES.items()),
-          '</table><p>Cada tipo de peça conta até um terço dos pontos do nível, para uma farm só não resolver.</p><h3>Equilíbrio proposto</h3><table>',
+          '</table><p>De cada tipo de peça contam no máximo 64, para uma farm só não resolver.</p><h3>Equilíbrio proposto</h3><table>',
           ''.join(f'<tr><th>{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in BALANCE), '</table>']
     for key, r in data.items():
         dark = '#%06x' % {'draconico': 0xb35600, 'demon': 0xb8300a, 'ent': 0x4a7f1c, 'elfo': 0x3f6fa8, 'fallen': 0x5b2fd0}[key]

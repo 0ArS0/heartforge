@@ -42,6 +42,20 @@ cmd attribute @s minecraft:generic.max_health get
 wait 1
 wait 12
 cmd effect clear @s
+cmd fill 55 -60 65 59 -57 65 minecraft:netherite_block
+cmd setblock 52 -60 66 minecraft:gold_block
+cmd setblock 53 -60 66 minecraft:emerald_block
+cmd setblock 54 -60 66 minecraft:diamond_block
+cmd setblock 55 -60 66 minecraft:beacon
+cmd setblock 56 -60 66 minecraft:wither_skeleton_skull
+cmd setblock 57 -60 66 minecraft:candle
+cmd setblock 58 -60 66 minecraft:amethyst_block
+cmd setblock 59 -60 66 minecraft:crying_obsidian
+cmd setblock 60 -60 66 minecraft:soul_lantern
+cmd setblock 61 -60 66 minecraft:poppy
+cmd setblock 62 -60 66 minecraft:moss_block
+cmd setblock 63 -60 66 minecraft:oak_log
+cmd setblock 64 -60 66 minecraft:bone_block
 cmd tp @s 60.5 -60 57.5 0 60
 wait 8
 cmd item replace entity @s weapon.mainhand with comamigos_balance:pact_altar[block_entity_data={id:"comamigos_balance:ember_heart",built:5}]
@@ -50,10 +64,11 @@ use
 wait 20
 use
 wait 90
+cmd data get block 60 -60 58
 cmd execute if block 60 -60 58 comamigos_balance:pact_altar[nivel=5] run say demon no trono
 cmd effect clear @s
 cmd tp @s 60.5 -60 51.5 0 0
-wait 25
+wait 240
 cmd say demon em casa
 cmd data get entity @s Health
 signature on
@@ -65,6 +80,7 @@ cmd fill 50 -60 48 70 -48 70 minecraft:air
 cmd kill @e[type=item]
 wait 6
 cmd origin set @s neoorigins:origin origins_fantasy:elf
+cmd origin evolve @s 3
 wait 30
 cmd effect clear @s
 cmd attribute @s minecraft:generic.max_health get
@@ -81,6 +97,20 @@ cmd data get entity @s Health
 wait 12
 cmd effect clear @s
 cmd effect give @s minecraft:instant_health 1 5
+cmd fill 55 -60 65 59 -57 65 minecraft:netherite_block
+cmd setblock 52 -60 66 minecraft:gold_block
+cmd setblock 53 -60 66 minecraft:emerald_block
+cmd setblock 54 -60 66 minecraft:diamond_block
+cmd setblock 55 -60 66 minecraft:beacon
+cmd setblock 56 -60 66 minecraft:wither_skeleton_skull
+cmd setblock 57 -60 66 minecraft:candle
+cmd setblock 58 -60 66 minecraft:amethyst_block
+cmd setblock 59 -60 66 minecraft:crying_obsidian
+cmd setblock 60 -60 66 minecraft:soul_lantern
+cmd setblock 61 -60 66 minecraft:poppy
+cmd setblock 62 -60 66 minecraft:moss_block
+cmd setblock 63 -60 66 minecraft:oak_log
+cmd setblock 64 -60 66 minecraft:bone_block
 cmd tp @s 60.5 -60 57.5 0 60
 wait 8
 cmd item replace entity @s weapon.mainhand with comamigos_balance:moon_mirror[block_entity_data={id:"comamigos_balance:ember_heart",built:5}]
@@ -89,11 +119,12 @@ use
 wait 20
 use
 wait 90
+cmd data get block 60 -60 58
 cmd execute if block 60 -60 58 comamigos_balance:moon_mirror[nivel=5] run say elf no trono
 cmd effect clear @s
 cmd tp @s 60.5 -60 51.5 0 0
 cmd effect give @s minecraft:instant_health 1 5
-wait 25
+wait 240
 cmd say elf em casa
 cmd data get entity @s Health
 cmd summon minecraft:husk ~ ~ ~-6 {NoAI:1b,Tags:[z]}
@@ -111,18 +142,23 @@ cmd attribute @s minecraft:generic.max_health get
 wait 1
 cmd effect give @s minecraft:instant_health 1 5
 wait 15
-cmd say ent fora de casa
-cmd data get entity @s Health
-cmd data get entity @s neoforge:attachments
-signature on
-wait 3
-signature off
-wait 6
-cmd data get entity @s neoforge:attachments
-cmd data get entity @s Health
 wait 12
 cmd effect clear @s
 cmd effect give @s minecraft:instant_health 1 5
+cmd fill 55 -60 65 59 -57 65 minecraft:netherite_block
+cmd setblock 52 -60 66 minecraft:gold_block
+cmd setblock 53 -60 66 minecraft:emerald_block
+cmd setblock 54 -60 66 minecraft:diamond_block
+cmd setblock 55 -60 66 minecraft:beacon
+cmd setblock 56 -60 66 minecraft:wither_skeleton_skull
+cmd setblock 57 -60 66 minecraft:candle
+cmd setblock 58 -60 66 minecraft:amethyst_block
+cmd setblock 59 -60 66 minecraft:crying_obsidian
+cmd setblock 60 -60 66 minecraft:soul_lantern
+cmd setblock 61 -60 66 minecraft:poppy
+cmd setblock 62 -60 66 minecraft:moss_block
+cmd setblock 63 -60 66 minecraft:oak_log
+cmd setblock 64 -60 66 minecraft:bone_block
 cmd tp @s 60.5 -60 57.5 0 60
 wait 8
 cmd item replace entity @s weapon.mainhand with comamigos_balance:mother_seed[block_entity_data={id:"comamigos_balance:ember_heart",built:5}]
@@ -131,11 +167,12 @@ use
 wait 20
 use
 wait 90
+cmd data get block 60 -60 58
 cmd execute if block 60 -60 58 comamigos_balance:mother_seed[nivel=5] run say ent no trono
 cmd effect clear @s
 cmd tp @s 60.5 -60 51.5 0 0
 cmd effect give @s minecraft:instant_health 1 5
-wait 25
+wait 240
 cmd say ent em casa
 cmd data get entity @s Health
 cmd data get entity @s neoforge:attachments
@@ -166,6 +203,20 @@ cmd data get entity @s Health
 wait 12
 cmd effect clear @s
 cmd effect give @s minecraft:instant_health 1 5
+cmd fill 55 -60 65 59 -57 65 minecraft:netherite_block
+cmd setblock 52 -60 66 minecraft:gold_block
+cmd setblock 53 -60 66 minecraft:emerald_block
+cmd setblock 54 -60 66 minecraft:diamond_block
+cmd setblock 55 -60 66 minecraft:beacon
+cmd setblock 56 -60 66 minecraft:wither_skeleton_skull
+cmd setblock 57 -60 66 minecraft:candle
+cmd setblock 58 -60 66 minecraft:amethyst_block
+cmd setblock 59 -60 66 minecraft:crying_obsidian
+cmd setblock 60 -60 66 minecraft:soul_lantern
+cmd setblock 61 -60 66 minecraft:poppy
+cmd setblock 62 -60 66 minecraft:moss_block
+cmd setblock 63 -60 66 minecraft:oak_log
+cmd setblock 64 -60 66 minecraft:bone_block
 cmd tp @s 60.5 -60 57.5 0 60
 wait 8
 cmd item replace entity @s weapon.mainhand with comamigos_balance:broken_reliquary[block_entity_data={id:"comamigos_balance:ember_heart",built:5}]
@@ -174,11 +225,12 @@ use
 wait 20
 use
 wait 90
+cmd data get block 60 -60 58
 cmd execute if block 60 -60 58 comamigos_balance:broken_reliquary[nivel=5] run say fallen no trono
 cmd effect clear @s
 cmd tp @s 60.5 -60 51.5 0 0
 cmd effect give @s minecraft:instant_health 1 5
-wait 25
+wait 240
 cmd say fallen em casa
 cmd data get entity @s Health
 cmd damage @s 8 minecraft:generic
