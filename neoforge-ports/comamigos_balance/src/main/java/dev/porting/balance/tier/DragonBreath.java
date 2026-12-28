@@ -119,8 +119,8 @@ public final class DragonBreath {
 
     private static final class State {
         boolean holding, loaded, announcedFull, mixingAnnounced, emptyAnnounced, inhaling;
-        int holdTicks, idle, ignition, breath, breathTotal, cooldown, fuelClock, lastMix = -1, lastFuel = -1;
-        float mix, fuel = GLAND_MAX, hungerDebt;
+        int holdTicks, idle, ignition, breath, breathTotal, cooldown, lastMix = -1, lastFuel = -1;
+        float mix, fuel = GLAND_MAX, hungerDebt, fuelClock;
     }
 
     private static final Map<UUID, State> STATES = new HashMap<>();
@@ -378,6 +378,7 @@ public final class DragonBreath {
                 s.breathTotal = Math.max(BREATH_TICKS_MIN, Math.round(BREATH_TICKS_AT_FULL * s.mix / 100f));
                 s.breath = s.breathTotal;
                 s.announcedFull = false;
+                DragonTrials.exhaled(sp, s.breathTotal >= BREATH_TICKS_AT_FULL * 0.95f);
                 FireBody.thaw(sp);
                 play(sp, SoundEvents.ENDER_DRAGON_SHOOT, 1.0f, 1.1f);
                 play(sp, SoundEvents.FIRECHARGE_USE, 0.9f, 0.7f);
@@ -401,7 +402,7 @@ public final class DragonBreath {
         } else {
             s.idle++;
             boolean sprint = sp.isSprinting();
-            boolean rain = l.isRainingAt(sp.blockPosition().above());
+            boolean rain = rained(sp);
             if (s.mix > 0 && (rain || sp.getTicksFrozen() > 0 || s.idle > IDLE_BEFORE_DECAY)) {      // the mixture cools (running doesn't matter)
                 float cool = DECAY * (sp.getTicksFrozen() > 0 ? 3f : 1f)   // the cold kills the fire
                         * (rain ? RAIN_DECAY : 1f);                                                   // and so does the rain
@@ -420,10 +421,13 @@ public final class DragonBreath {
         syncBars(sp, s);
     }
 
+    /** Rain weakens the fire, except in a lair of level IV or more. */
+    private static boolean rained(ServerPlayer sp) { return sp.serverLevel().isRainingAt(sp.blockPosition().above()) && !Lair.sheltered(sp); }
+
     /** 1. The glands make fuel over time, paid with hunger. */
     private static void produce(ServerPlayer sp, State s) {
-        if (s.fuel >= GLAND_MAX || ++s.fuelClock < FUEL_EVERY) return;
-        s.fuelClock = 0;
+        if (s.fuel >= GLAND_MAX || (s.fuelClock += Lair.pace(sp)) < FUEL_EVERY) return;
+        s.fuelClock -= FUEL_EVERY;
         if (sp.getTicksFrozen() > 0) return;                       // freezing: the glands stop
         var food = sp.getFoodData();
         if (food.getSaturationLevel() >= SAT_PER_FUEL) {
@@ -475,9 +479,9 @@ public final class DragonBreath {
             s.mixingAnnounced = true;
             say(sp, "comamigos_balance.breath.mixing", ChatFormatting.GOLD);
         }
-        float rate = MIX_PER_TICK * (l.isRainingAt(sp.blockPosition().above()) ? 0.5f : 1f);
+        float rate = MIX_PER_TICK * (rained(sp) ? 0.5f : 1f);
         float moved = Math.min(rate, Math.min(s.fuel * MIX_PER_FUEL, 100f - s.mix));
-        s.fuel = Math.max(0f, s.fuel - moved / MIX_PER_FUEL);
+        s.fuel = Math.max(0f, s.fuel - Lair.cost(sp, moved / MIX_PER_FUEL));
         s.mix += moved;
         l.sendParticles(ParticleTypes.SMOKE, m.x, m.y, m.z, 1, 0.05, 0.03, 0.05, 0.01);
         if (sp.tickCount % 4 == 0) l.sendParticles(ParticleTypes.SMALL_FLAME, m.x, m.y, m.z, 1, 0.06, 0.03, 0.06, 0.004);
@@ -519,7 +523,7 @@ public final class DragonBreath {
         if (step % 4 == 0) igniteBlocks(sp, l, m, look);
         if (step % HIT_EVERY != 0) return;
         int tier = TierData.get(sp.server).tier();
-        boolean rain = l.isRainingAt(sp.blockPosition().above());
+        boolean rain = rained(sp);
         float dmg = (0.8f + 0.35f * (tier - 1)) * (rain ? RAIN_DAMAGE : 1f);   // the burning and the scorching air add the rest
         DamageSource src = new DamageSource(l.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DAMAGE), sp);
         for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, sp.getBoundingBox().inflate(RANGE), e -> e != sp && e.isAlive())) {

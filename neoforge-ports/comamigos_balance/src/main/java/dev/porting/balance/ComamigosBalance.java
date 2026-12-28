@@ -27,6 +27,7 @@ public class ComamigosBalance {
         container.registerConfig(ModConfig.Type.COMMON, BalanceConfig.SPEC);
         ModItems.register(modBus);
         dev.porting.balance.tier.DragonRoars.register(modBus);
+        dev.porting.balance.tier.Lair.register(modBus);   // Coração de Brasa: o covil do Dracônico
         dev.porting.balance.statue.BossStatue.register(modBus);   // estátuas-troféu dos chefes
         dev.porting.balance.tier.AncientSaplings.register(modBus);   // mudas das árvores gigantes do Bosque Exuberante (bétulas e carvalho)
         if (ModList.get().isLoaded("ftbquests") && ModList.get().isLoaded("ftbteams"))
@@ -67,7 +68,11 @@ public class ComamigosBalance {
         dev.porting.balance.tier.AutomatonCore.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.SkillPoints.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.DragonBreath.register(NeoForge.EVENT_BUS);
-        if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.DragonVoice.register(NeoForge.EVENT_BUS);
+        if (ModList.get().isLoaded("neoorigins")) {
+            dev.porting.balance.tier.DragonVoice.register(NeoForge.EVENT_BUS);
+            dev.porting.balance.tier.DragonDive.register(NeoForge.EVENT_BUS);
+            dev.porting.balance.tier.Lair.events(NeoForge.EVENT_BUS);
+        }
         dev.porting.balance.tier.FireBody.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.FiendFlesh.register(NeoForge.EVENT_BUS);   // Demônio: carne morta defumada sem castigo, carne viva queima
         dev.porting.balance.tier.FiendSync.register(NeoForge.EVENT_BUS);    // Demônio: poderes que o cliente precisa saber

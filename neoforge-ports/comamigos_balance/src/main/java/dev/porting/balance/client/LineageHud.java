@@ -108,9 +108,9 @@ public final class LineageHud {
     }
 
     private static LineageScreen.Ask ask(int race, String id) {
-        if (race < 0 || !id.matches("[1-3]\\.[0-4]")) return null;
+        if (race < 0 || !id.matches("[1-9]\\.\\d{1,2}") || id.charAt(0) - '0' > LineageScreen.reach(race)) return null;
         List<LineageScreen.Ask> asks = LineageScreen.book().get(race).stages().get(id.charAt(0) - '0').asks();
-        int i = id.charAt(2) - '0';
+        int i = Integer.parseInt(id.substring(2));
         return i < asks.size() ? asks.get(i) : null;
     }
 

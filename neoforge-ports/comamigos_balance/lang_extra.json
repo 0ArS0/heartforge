@@ -670,5 +670,117 @@
  "comamigos_balance.boss.feeds": [
   "%s bebe a vida que acaba de se apagar, e suas feridas se fecham.",
   "%s drinks the life that has just gone out, and its wounds close."
+ ],
+ "block.comamigos_balance.ember_heart": [
+  "Coração de Brasa",
+  "Ember Heart"
+ ],
+ "comamigos_balance.lair.blood": [
+  "O coração de pedra fica frio na sua mão: não reconhece o seu sangue.",
+  "The stone heart stays cold in your hand: it does not know your blood."
+ ],
+ "comamigos_balance.lair.young": [
+  "A brasa ainda não pega. O mundo precisa chegar à segunda era.",
+  "The ember will not catch yet. The world must reach its second era."
+ ],
+ "comamigos_balance.lair.founded": [
+  "A brasa acende. Aqui começa o seu covil.",
+  "The ember wakes. Your lair begins here."
+ ],
+ "comamigos_balance.lair.moved": [
+  "A brasa acende aqui, e a do covil antigo esfria.",
+  "The ember wakes here, and the one in the old lair goes cold."
+ ],
+ "comamigos_balance.lair.lost": [
+  "O Coração de Brasa foi arrancado. O covil se desfaz.",
+  "The Ember Heart was torn out. The lair is no more."
+ ],
+ "comamigos_balance.lair.other": [
+  "Esta brasa não bate por você.",
+  "This ember does not beat for you."
+ ],
+ "comamigos_balance.lair.status": [
+  "Covil %s, %s · tesouro %s de %s · %s de %s espécies",
+  "Lair %s, %s · treasure %s of %s · %s of %s kinds"
+ ],
+ "comamigos_balance.lair.status_young": [
+  "Covil %s, %s · tesouro %s de %s · %s de %s espécies · o mundo ainda é jovem para mais",
+  "Lair %s, %s · treasure %s of %s · %s of %s kinds · the world is still too young for more"
+ ],
+ "comamigos_balance.lair.full": [
+  "Covil V, Trono · tesouro %s",
+  "Lair V, Throne · treasure %s"
+ ],
+ "comamigos_balance.lair.grew": [
+  "O covil cresce: %s, %s.",
+  "The lair grows: %s, %s."
+ ],
+ "comamigos_balance.lair.shrank": [
+  "Falta tesouro. O covil encolhe: %s, %s.",
+  "Treasure is missing. The lair shrinks: %s, %s."
+ ],
+ "comamigos_balance.lair.near": [
+  "Algo se aproxima do covil, vindo do %s.",
+  "Something draws near the lair, from the %s."
+ ],
+ "comamigos_balance.lair.north": [
+  "norte",
+  "north"
+ ],
+ "comamigos_balance.lair.south": [
+  "sul",
+  "south"
+ ],
+ "comamigos_balance.lair.east": [
+  "leste",
+  "east"
+ ],
+ "comamigos_balance.lair.west": [
+  "oeste",
+  "west"
+ ],
+ "comamigos_balance.dragon.land": [
+  "Pouso devastador!",
+  "Crushing landing!"
+ ],
+ "comamigos_balance.dragon.land_fire": [
+  "Sem %s de Fogo Interior, o pouso é só um pouso.",
+  "Without %s Inner Fire, a landing is just a landing."
+ ],
+ "comamigos_balance.rite.storm": [
+  "O Coração de Brasa espera uma tempestade de raios.",
+  "The Ember Heart waits for a thunderstorm."
+ ],
+ "comamigos_balance.rite.wait": [
+  "O fogo ainda guarda a queda. Tente de novo daqui a %s amanhecer(es).",
+  "The fire still remembers the fall. Try again in %s dawn(s)."
+ ],
+ "comamigos_balance.rite.begin": [
+  "O Voo Sem Chão começou. Deixe o covil voando e não toque em nada até voltar.",
+  "The Groundless Flight has begun. Leave the lair on the wing and touch nothing until you return."
+ ],
+ "comamigos_balance.rite.away": [
+  "O chão ficou para trás. Cruze três terras.",
+  "The ground is behind you. Cross three lands."
+ ],
+ "comamigos_balance.rite.lands": [
+  "%s de 3 terras cruzadas.",
+  "%s of 3 lands crossed."
+ ],
+ "comamigos_balance.rite.breathe": [
+  "Três terras cruzadas. Suba acima das nuvens e solte um sopro completo.",
+  "Three lands crossed. Climb above the clouds and let out a full breath."
+ ],
+ "comamigos_balance.rite.return": [
+  "O céu ouviu. Volte voando ao covil.",
+  "The sky heard you. Fly back to the lair."
+ ],
+ "comamigos_balance.rite.done": [
+  "O Rito se cumpriu. A montanha conhece o seu nome.",
+  "The Rite is fulfilled. The mountain knows your name."
+ ],
+ "comamigos_balance.rite.failed": [
+  "O voo tocou o chão. O Rito se apaga por três amanheceres.",
+  "The flight touched the ground. The Rite sleeps for three dawns."
  ]
 }

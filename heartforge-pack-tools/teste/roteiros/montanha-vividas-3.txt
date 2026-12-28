@@ -1,0 +1,85 @@
+# Lembranças da quarta forma, vividas: queda (4.4), sopro em cinco (4.10), gelo e sopro (4.0), glândulas do zero no frio (4.2).
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doFireTick false
+cmd difficulty normal
+cmd time set noon
+cmd gamemode survival
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+cmd heartforge tier set 3
+cmd effect give @s minecraft:saturation infinite 0
+cmd gamerule fallDamage false
+cmd tp @s 0.5 53 0.5 0 0
+wait 58
+cmd data get entity @s Pos
+key key.toggle_flight
+cmd data get entity @s Pos
+wait 6
+cmd heartforge linhagem @s ver
+cmd tp @s 0.5 -60 0.5 0 0
+wait 30
+cmd tp @s 0.5 53 0.5 0 0
+wait 62
+cmd data get entity @s Pos
+key key.toggle_flight
+cmd data get entity @s Pos
+wait 6
+cmd heartforge linhagem @s ver
+cmd tp @s 0.5 -60 0.5 0 0
+wait 30
+cmd heartforge impulso
+wait 8
+cmd tp @s 0.5 0 -20.5 0 0
+signature on
+wait 180
+shotgui lv-1-cheio
+cmd summon minecraft:husk -1.5 -60 6 {NoAI:1b}
+cmd summon minecraft:husk -0.7 -60 6.5 {NoAI:1b}
+cmd summon minecraft:husk 0.5 -60 6 {NoAI:1b}
+cmd summon minecraft:husk 1.3 -60 6.5 {NoAI:1b}
+cmd summon minecraft:husk 2.1 -60 6 {NoAI:1b}
+cmd summon minecraft:husk 0.5 -60 7.5 {NoAI:1b}
+cmd tp @s 0.5 -56 1.5 0 35
+signature off
+signature on
+wait 2
+signature off
+wait 5
+cmd tp @s 0.5 -56.5 1.5 0 35
+wait 6
+shotgui lv-2-sopro
+cmd tp @s 0.5 -56.5 1.5 0 35
+wait 25
+cmd heartforge linhagem @s ver
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 0 0
+cmd fillbiome -8 -64 -8 8 -40 8 minecraft:snowy_plains
+# 4.2
+wait 40
+signature on
+wait 220
+signature off
+wait 2
+cmd heartforge linhagem @s ver
+cmd tick sprint 200s
+wait 200
+cmd heartforge linhagem @s ver
+# 4.0
+cmd fill 0 -60 0 0 -59 0 minecraft:powder_snow
+wait 340
+cmd heartforge linhagem @s ver
+signature on
+wait 60
+signature off
+wait 4
+signature on
+wait 2
+signature off
+wait 20
+cmd heartforge linhagem @s ver
+quit

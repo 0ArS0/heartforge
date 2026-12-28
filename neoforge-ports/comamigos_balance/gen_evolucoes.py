@@ -16,9 +16,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, '..', '..')
 esc = html.escape
 
-STATUS = ('O que está pronto no código, ainda sem publicar: a base e as três primeiras evoluções das cinco raças, com os poderes, os fardos e as memórias descritos '
-          'aqui. Dracônico, Demon, Ent e Elfo deixam de evoluir por abates. No pack publicado hoje ainda valem os abates. Tudo o que vem depois do Ápice, os Ritos '
-          'e os habitats é proposta: não existe nas regras e os números não foram testados.')
+STATUS = ('No jogo: a base e as três primeiras evoluções das cinco raças, com os poderes, os fardos e as memórias descritos aqui. Pronto no código, ainda sem publicar: '
+          'o Coração de Brasa (covil do Dracônico), o Mergulho e a quarta forma, Dragão da Montanha, com o seu Rito. O resto depois do Ápice e os habitats das outras '
+          'raças são proposta: não existem nas regras e os números não foram testados.')
 HOW = [
     ('Memória', 'Um feito que o corpo não esquece. Cada uma vale uma única vez na vida do personagem. Repetir não soma.'),
     ('Natureza', 'Toda memória é de Corpo, Instinto, Território, Descoberta ou Domínio. É preciso variar.'),
@@ -35,8 +35,8 @@ RULES = ['A tentativa é inteira: falhou no meio, recomeça do zero.',
 HABITAT = [('I', 'II', 'O núcleo no lugar', 'Descanso no habitat enche o recurso da raça 10% mais rápido'),
            ('II', 'III', '100 pontos, 3 tipos de peça', '20% mais rápido e percepção de quem se aproxima'),
            ('III', 'IV', '400 pontos, 5 tipos', 'Os poderes da raça custam 15% menos ali dentro'),
-           ('IV', 'VI', '1.200 pontos, 7 tipos', 'O corpo se recupera do próprio mal (frio, chuva, seca, veneno, quebra)'),
-           ('V', 'VII', '3.000 pontos, 9 tipos', 'O trono: presença no território e a porta para a Encarnação')]
+           ('IV', 'VI', '1.200 pontos, 7 tipos', 'O mal da raça não morde ali dentro. No covil: chuva e frio não esfriam as glândulas'),
+           ('V', 'VII', '3.000 pontos, 9 tipos', 'O trono: criaturas fracas não atacam ninguém perto do dono, e a porta para a Encarnação')]
 CORES = {'draconico': ('Coração de Brasa', '1 bloco de ouro, 4 blocos de magma, 4 obsidianas', 'cobre 1, ferro 3, ouro 10, esmeralda 15, diamante 40, netherita 150, relíquia 75 a 250'),
          'demon': ('Altar do Pacto', '1 bloco de ouro, 4 areias das almas, 4 tijolos do Nether', 'vela 1, fogo das almas 5, bloco de quartzo 5, magma 5, ouro 10, crânio 40, netherita 150'),
          'ent': ('Semente-Mãe', '1 muda, 4 blocos de musgo, 4 blocos de osso', 'flor 1, árvore plantada 5, colmeia 15, espécie nova de planta 20, árvore gigante 75'),
@@ -52,7 +52,7 @@ BALANCE = [('Até o Ápice, antes', '1.000, 2.500 e 5.000 abates, somados'),
            ('Quem está atrasado', 'Uma era atrás: 4 memórias em 2 naturezas. Duas ou mais: 3 em 2. O Rito é igual para todos')]
 OPEN = ['Aprovar os Ritos como obrigatórios.',
         'Coração Caído: baixar as eras mínimas das três provas, para o Nexus vir antes da era III, e escolher quais grandes inimigos servem para a última.',
-        'Aprovar os cinco núcleos de habitat e os seus materiais. Nenhum existe ainda.', 'Demon: confirmar asas que só planam no Arquidemônio e batem no Primordial.',
+        'Aprovar os cinco núcleos de habitat e os seus materiais. Só o Coração de Brasa existe.', 'Demon: confirmar asas que só planam no Arquidemônio e batem no Primordial.',
         'Escolher por qual raça começar. A sugestão é o Dracônico.']
 
 
@@ -80,7 +80,7 @@ def markdown(data):
             trial, call = s['categorias'] == 0 and 1 <= i <= 3, i == 10
             o += ['', f"### {i}. {s['nome']}" + (f" (era {s['era']})" if s['era'] else '') if not call else f"### Encarnação: {s['nome']}", '']
             if i:
-                o += [f"**Pede:** {ask_line(s, trial, call)}." + (f" Antes: {s['hoje']}." if 'ritmo' in s else ''), '']
+                o += [f"**Pede:** {ask_line(s, trial, call)}." + (f" Antes: {s['hoje']}." if 'ritmo' in s and 'hoje' in s else ''), '']
                 for a, b, *track in s['pede']:
                     o += [(f'- {b}' if trial or call else f'- {a}: {b}') + (f'. *{track[3]}*' if track else '')]
                 if 'rito' in s:
@@ -141,7 +141,7 @@ def page(data, folder):
             o.append(f'<div class="st"><div class="pic"><img src="{pics[i]}"></div><div><h4>{esc(s["nome"])}</h4><div class="era">'
                      + ('Encarnação' if call else f'{i} · ' + ('Era ' + s['era'] + ' · ' if s['era'] else '') + esc(s['tema'])) + '</div>')
             if i:
-                o.append(f'<b class="k">{esc(ask_line(s, trial, call))}' + (f' <span class="now">· antes: {esc(s["hoje"])}</span>' if 'ritmo' in s else '') + '</b>')
+                o.append(f'<b class="k">{esc(ask_line(s, trial, call))}' + (f' <span class="now">· antes: {esc(s["hoje"])}</span>' if 'ritmo' in s and 'hoje' in s else '') + '</b>')
                 o.append(li(esc(b) if trial or call else f'<i>{a}</i> · {esc(b)}' for a, b, *_ in s['pede']))
                 if 'rito' in s:
                     o.append(f'<div class="rite"><b>Rito · {esc(s["rito"][0])}.</b> {esc(s["rito"][1])}</div>')

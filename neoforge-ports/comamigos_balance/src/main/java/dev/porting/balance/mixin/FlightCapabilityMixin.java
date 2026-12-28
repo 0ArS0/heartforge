@@ -124,7 +124,7 @@ public abstract class FlightCapabilityMixin {
         }
         float motionPitch = (float) -Math.toDegrees(Math.atan2(v.y, v.horizontalDistance()));
         if (dev.porting.balance.tier.WingLoad.glideOnly(p)) hf$glideHold = HF_GLIDE_HYSTERESIS;   // dragon wings: always the elytra's physics
-        else if (!jumping && v.y < 0 && p.getXRot() >= motionPitch) hf$glideHold = HF_GLIDE_HYSTERESIS;
+        else if (!jumping && (dev.porting.balance.tier.DragonDive.folds(p) || v.y < 0 && p.getXRot() >= motionPitch)) hf$glideHold = HF_GLIDE_HYSTERESIS;
         else if (jumping) hf$glideHold = 0;      // flapping always wins at once
         else if (hf$glideHold > 0) hf$glideHold--;
         if (hf$glideHold <= 0) {
@@ -150,6 +150,8 @@ public abstract class FlightCapabilityMixin {
             vec = vec.add(-look.x * d10 / d1, d10 * 3.2, -look.z * d10 / d1);
         }
         if (d1 > 0.0) vec = vec.add((look.x / d1 * d3 - vec.x) * 0.1, 0.0, (look.z / d1 * d3 - vec.z) * 0.1);
+        if (!jumping && dev.porting.balance.tier.DragonDive.folds(p) && vec.length() < dev.porting.balance.tier.DragonDive.FASTEST)
+            vec = vec.add(look.scale(dev.porting.balance.tier.DragonDive.PULL));                       // folded wings: height becomes speed
         p.setDeltaMovement(vec.multiply(0.99F, 0.98F, 0.99F));                                     // elytra drag
         p.fallDistance = 0.0F;
         hf$wasGliding = true;

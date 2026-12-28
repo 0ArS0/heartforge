@@ -1,6 +1,6 @@
 # Além do Ápice: como sair do quarto estágio
 
-Proposta para revisão. Nada daqui está no código. Os números são ponto de partida, calculados e não medidos em jogo.
+Proposta para revisão. Do que está aqui, só a forma Dragão da Montanha (Dracônico, era III), o seu Rito e o Coração de Brasa estão no código. O resto não existe ainda: os números são ponto de partida, calculados e não medidos em jogo.
 Base: documento "Sistema de linhagens do Heartforge" (memórias, categorias, eras e recuperação).
 
 ## O que torna difícil
@@ -36,9 +36,9 @@ O tema da era é território. Os valores são os da 1ª e 2ª memória.
 |---|---|
 | Corpo | Congelar por inteiro e se soltar só com o próprio sopro |
 | Corpo | Atravessar 60 blocos por baixo da lava sem subir |
-| Corpo | Encher as glândulas do zero num lugar gelado |
+| Corpo | Esgotar as glândulas e enchê-las de novo num lugar gelado |
 | Instinto | Sobreviver à Erupção Instintiva e aguentar 60 s sem se curar, com o inimigo por perto |
-| Instinto | Despencar 100 blocos e só abrir as asas a menos de 15 do chão |
+| Instinto | Mergulhar 100 blocos e só abrir as asas a menos de 15 do chão |
 | Território | Fundar o covil abaixo da altura 0 ou acima da 150 e guardá-lo uma noite inteira |
 | Território | Juntar no covil um tesouro de cada mundo: superfície, Nether e um terceiro |
 | Descoberta | Cruzar cinco biomas num voo só |

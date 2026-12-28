@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "nivel=0": {
+   "model": "comamigos_balance:block/ember_heart_0"
+  },
+  "nivel=1": {
+   "model": "comamigos_balance:block/ember_heart_1"
+  },
+  "nivel=2": {
+   "model": "comamigos_balance:block/ember_heart_2"
+  },
+  "nivel=3": {
+   "model": "comamigos_balance:block/ember_heart_3"
+  },
+  "nivel=4": {
+   "model": "comamigos_balance:block/ember_heart_4"
+  },
+  "nivel=5": {
+   "model": "comamigos_balance:block/ember_heart_5"
+  }
+ }
+}

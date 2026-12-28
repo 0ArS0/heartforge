@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "OMO",
+  "MGM",
+  "OMO"
+ ],
+ "key": {
+  "O": {
+   "item": "minecraft:obsidian"
+  },
+  "M": {
+   "item": "minecraft:magma_block"
+  },
+  "G": {
+   "item": "minecraft:gold_block"
+  }
+ },
+ "result": {
+  "id": "comamigos_balance:ember_heart",
+  "count": 1
+ }
+}

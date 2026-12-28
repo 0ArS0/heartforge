@@ -61,7 +61,7 @@ public final class DragonVoice {
         long now = p.server.overworld().getGameTime();
         int held = EXHALING.merge(p.getUUID(),1,Integer::sum)-1;
         if (!p.isAlive() || p.isSpectator()) { EXHALING.remove(p.getUUID()); return; }
-        if (!DragonBreath.canExhale(p) || DragonBreath.fuel(p)<WARM_COST) {
+        if (!DragonBreath.canExhale(p) || DragonBreath.fuel(p)<Lair.cost(p,WARM_COST)) {
             hint(p,DragonBreath.canExhale(p)?"fuel":"air",WARM_COST);
             EXHALING.remove(p.getUUID());                       // press again once there is breath
             return;
@@ -69,7 +69,7 @@ public final class DragonVoice {
         DragonBreath.flameTongue(p,held);
         if (now<p.getPersistentData().getLong(WARM) || held%10!=0) return;
         if (DragonBreath.warm(p)) {
-            DragonBreath.spendFuel(p,WARM_COST);
+            DragonBreath.spendFuel(p,Lair.cost(p,WARM_COST));
             DragonBreath.flush(p);
             p.getPersistentData().putLong(WARM,now+WARM_EVERY);
         } else if (held==0) hint(p,"target");
@@ -99,8 +99,8 @@ public final class DragonVoice {
         long wait = p.getPersistentData().getLong(key)-now;
         if (wait>0) return hint(p,"wait",(wait+19)/20);
         if (!DragonBreath.canExhale(p)) return hint(p,"air");
-        int cost = roar ? 15 : WARM_COST;
-        if (DragonBreath.fuel(p)<cost) return hint(p,"fuel",cost);
+        float cost = Lair.cost(p,roar ? 15 : WARM_COST);
+        if (DragonBreath.fuel(p)<cost) return hint(p,"fuel",(int) Math.ceil(cost));
         if (!roar && !DragonBreath.warm(p)) return hint(p,"target");
         DragonBreath.spendFuel(p,cost);
         DragonBreath.flush(p);
