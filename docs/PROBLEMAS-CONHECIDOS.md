@@ -255,10 +255,10 @@ acrescente-o aqui no mesmo pull request que o corrige.
 `RenderType.eyes` soma a luz: sem shader, pixel preto não aparece. Com shader, o pixel preto opaco é pintado de preto. Deixe transparente
 (alfa 0) o que não brilha. E cor clara somada sobre céu ou pele estoura para branco e rosa: desenhe a cor sólida e some só um pouco.
 
-## Teste de servidor falha com "Failed to handle Data response" do IronsLib
+## "Failed to handle Data response" do IronsLib no teste de servidor
 
-O mod busca um cache no site do autor ao ligar. Site fora do ar ou resposta tardia, com o servidor de teste já fechando, viram erro novo.
-Não é o nosso jar: confira se o site voltou e rode de novo. Não grave isso na linha de base.
+O mod busca um cache no site do autor ao ligar. Site fora do ar ou resposta tardia, com o servidor de teste já fechando, viram erro no registro.
+Não é o nosso jar. Desde 28/12/2026 o teste avisa e não reprova por essa mensagem, e só por ela; qualquer outro erro novo ainda reprova.
 
 ## "Timed out" uns 30 segundos depois de entrar
 
