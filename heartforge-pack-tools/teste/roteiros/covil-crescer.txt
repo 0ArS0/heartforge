@@ -1,4 +1,4 @@
-# O covil cresce por peças forjadas: recusa peça fria, temperar no sopro, falta de espaço, Toca, quebrar e recolocar, retratos.
+# O covil cresce por peças forjadas: recusa peça fria, temperar no próprio fogo, falta de espaço, Toca, quebrar e recolocar, retratos.
 # mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
 view 0
 wait 60
@@ -33,9 +33,9 @@ signature on
 wait 170
 signature off
 wait 5
-signature on
-wait 3
-signature off
+signature warm-on
+wait 75
+signature warm-off
 wait 30
 shotgui cr-2-forjando
 wait 60

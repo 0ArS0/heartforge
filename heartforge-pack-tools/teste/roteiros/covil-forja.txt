@@ -1,4 +1,4 @@
-# Forja longa (Costelas: três sopros cheios), a peça que esfria parada, receitas, e o Salão virado para outro lado.
+# Forja longa (Costelas: quatro fogos cheios), a peça que esfria parada, receitas, e o Salão virado para outro lado.
 # mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
 view 0
 wait 60
@@ -30,36 +30,36 @@ signature on
 wait 165
 signature off
 wait 5
-signature on
-wait 3
-signature off
+signature warm-on
+wait 75
+signature warm-off
 wait 90
 cmd data get entity @s SelectedItem
 signature on
 wait 165
 signature off
 wait 5
-signature on
-wait 3
-signature off
+signature warm-on
+wait 75
+signature warm-off
 wait 90
 cmd data get entity @s SelectedItem
 signature on
 wait 165
 signature off
 wait 5
-signature on
-wait 3
-signature off
+signature warm-on
+wait 75
+signature warm-off
 wait 90
 cmd data get entity @s SelectedItem
 signature on
 wait 165
 signature off
 wait 5
-signature on
-wait 3
-signature off
+signature warm-on
+wait 75
+signature warm-off
 wait 90
 cmd data get entity @s SelectedItem
 cmd item replace entity @s weapon.mainhand with comamigos_balance:lair_crown
@@ -68,9 +68,9 @@ signature on
 wait 165
 signature off
 wait 5
-signature on
-wait 3
-signature off
+signature warm-on
+wait 75
+signature warm-off
 wait 90
 cmd data get entity @s SelectedItem.components
 cmd item replace entity @s weapon.mainhand with comamigos_balance:lair_ribs[custom_data={tempered:1b}]

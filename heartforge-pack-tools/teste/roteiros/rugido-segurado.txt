@@ -12,33 +12,4 @@ holdkey key.comamigos_balance.dragon_roar
 wait 100
 holdkey off
 wait 60
-cmd item replace entity @s weapon.mainhand with minecraft:beef 16
-signature warm-on
-wait 10
-shotgui rs-1-lingua-primeira-pessoa
-view 2
-wait 10
-shotgui rs-2-lingua-de-frente
-view 1
-wait 90
-shotgui rs-3-lingua-de-tras
-cmd data get entity @s Inventory
-signature warm-off
-wait 20
-shotgui rs-4-parou
-cmd data get entity @s Inventory
-cmd clear @s
-cmd setblock 0 -60 2 minecraft:campfire[lit=false]
-cmd tp @s 0.5 -60 0.5 0 43
-wait 10
-signature warm-on
-wait 50
-signature warm-off
-cmd execute if block 0 -60 2 minecraft:campfire[lit=true] run say FOGUEIRA_OK
-wait 10
-cmd item replace entity @s weapon.mainhand with minecraft:stick
-signature warm-on
-wait 12
-shotgui rs-5-sem-alvo
-signature warm-off
 quit

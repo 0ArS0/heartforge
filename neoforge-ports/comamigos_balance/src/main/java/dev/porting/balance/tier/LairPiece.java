@@ -19,11 +19,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * What raises a lair to its next form. It leaves the workbench cold: only its dragon's own fire, breathed at it inside the lair, breath after
- * breath, tempers it. It cools between breaths, so the bigger ones ask for a full stomach and a steady rhythm.
+ * What raises a lair to its next form. It leaves the workbench cold: only its dragon's own fire, turned on himself inside the lair with the
+ * piece in his hand (DragonBreath.engulf), tempers it. It cools between fires, so the bigger ones ask for a full stomach and a steady rhythm.
  */
 public final class LairPiece extends Item {
-    /** Heat needed by form, in pulses of breath: a full breath gives 7. */
+    /** Heat needed by form, in pulses: a full chamber gives 7. */
     static final int[] HEAT = {0, 0, 7, 21, 42, 70};
     static final int COOLS = 200;                                                    // ticks to lose one pulse
     final int form;
@@ -43,8 +43,8 @@ public final class LairPiece extends Item {
         return (int) Math.max(0, t.getInt("heat") - Math.max(0, now - t.getLong("at")) / COOLS);
     }
 
-    /** The full breath goes over what the dragon holds: true if that is a piece (it is never cooked). */
-    static boolean breathe(ServerPlayer p) {
+    /** His own fire goes over what the dragon holds: true if that is a piece (it is never cooked). */
+    static boolean heat(ServerPlayer p) {
         ItemStack s = p.getItemInHand(InteractionHand.MAIN_HAND);
         if (!(s.getItem() instanceof LairPiece piece)) return false;
         if (tempered(s)) return true;
@@ -61,7 +61,7 @@ public final class LairPiece extends Item {
         if (h >= need) {
             s.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
             Lair.say(p, "forged", s.getHoverName());
-        } else Lair.say(p, "forging", s.getHoverName(), h * 100 / need);
+        } else Lair.say(p, "forging", s.getHoverName());
         return true;
     }
 

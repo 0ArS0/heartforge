@@ -57,9 +57,11 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  *                  The mixture cools down when unused (faster while sprinting) and water kills it.
  *  4. Ignição    - tapping the key fires a spark in the chamber.
  *  5. Expulsão   - the muscles squeeze the system and a cone of flame leaves the mouth: burns creatures, sets the
- *                  ground on fire, lights campfires/candles, melts snow and ice, cooks raw meat held in the main hand.
+ *                  ground on fire, lights campfires/candles, melts snow and ice.
  *                  The dragon is nearly rooted (Slowness IV) while expelling.
- * The client only reports key down/up (Hold payload).
+ *  5b. Fogo em si  - Alt with the key held turns the same fire on the dragon himself for as long as there is mixture: what he holds is
+ *                  cooked or tempered (LairPiece), and everything around him catches fire, wherever he looks.
+ * The client only reports key down/up (Hold and Warmth payloads).
  */
 public final class DragonBreath {
     private DragonBreath() {}
@@ -94,6 +96,7 @@ public final class DragonBreath {
     static final int BREATH_TICKS_MIN = 20;            // even a small mixture burns for ~1.2 s
     static final int HIT_EVERY = 6;                    // creatures are hit every 0.3 s
     static final int COOLDOWN = 40;
+    static final double ENGULF = 3.0;                  // how far the fire he turns on himself reaches
     static final double RANGE = 13.0, HALF_ANGLE_COS = Math.cos(Math.toRadians(25));
 
     public record Hold(boolean down) implements CustomPacketPayload {
@@ -106,7 +109,7 @@ public final class DragonBreath {
         }
     }
 
-    /** The exhale key (Alt with the breath key) went down or up. */
+    /** The key that turns the fire on himself (Alt with the breath key) went down or up. */
     public record Warmth(boolean down) implements CustomPacketPayload {
         public static final Type<Warmth> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ComamigosBalance.MOD_ID, "exhale_hold"));
         public static final StreamCodec<io.netty.buffer.ByteBuf, Warmth> CODEC = ByteBufCodecs.BOOL.map(Warmth::new, Warmth::down);
@@ -118,8 +121,8 @@ public final class DragonBreath {
     }
 
     private static final class State {
-        boolean holding, loaded, announcedFull, mixingAnnounced, emptyAnnounced, inhaling;
-        int holdTicks, idle, ignition, breath, breathTotal, cooldown, lastMix = -1, lastFuel = -1;
+        boolean holding, loaded, announcedFull, mixingAnnounced, emptyAnnounced, inhaling, engulfed;
+        int heated, holdTicks, idle, ignition, breath, breathTotal, cooldown, lastMix = -1, lastFuel = -1;
         float mix, fuel = GLAND_MAX, hungerDebt, fuelClock;
     }
 
@@ -139,7 +142,7 @@ public final class DragonBreath {
                         else if (!InfernalIgnition.onKey(sp, p.down())) Signatures.onKey(sp, p.down());   // every other race's ability on the same key (Demônio agachado: Ignição Infernal)
                     }
                 })).playToServer(Warmth.TYPE, Warmth.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
-                    if (ctx.player() instanceof ServerPlayer sp && (!p.down() || has(sp))) DragonVoice.onExhale(sp, p.down());
+                    if (ctx.player() instanceof ServerPlayer sp && has(sp)) engulf(sp, p.down());
                 })));
     }
 
@@ -258,39 +261,57 @@ public final class DragonBreath {
             && s.ignition == 0 && sp.getAirSupply() >= sp.getMaxAirSupply()/3;
     }
 
-    /** The look of the exhale: a tongue of fire of about two blocks from the mouth. It hurts nobody and lights nothing. */
-    static void flameTongue(ServerPlayer sp, long step) {
-        ServerLevel l = sp.serverLevel();
-        Vec3 look = sp.getLookAngle(), m = mouth(sp);
-        var rnd = sp.getRandom();
-        for (int i = 0; i < 3; i++) {
-            Vec3 dir = look.add((rnd.nextDouble() - 0.5) * 0.22, (rnd.nextDouble() - 0.5) * 0.18, (rnd.nextDouble() - 0.5) * 0.22).normalize();
-            l.sendParticles(i == 0 ? ParticleTypes.FLAME : ParticleTypes.SMALL_FLAME, m.x, m.y, m.z, 0, dir.x, dir.y, dir.z, 0.12 + rnd.nextDouble() * 0.14);
-        }
-        if (step % 5 == 0) l.sendParticles(ParticleTypes.SMOKE, m.x + look.x * 1.4, m.y + look.y * 1.4 + 0.1, m.z + look.z * 1.4, 1, 0.1, 0.05, 0.1, 0.01);
-        if (step == 0) play(sp, SoundEvents.BLAZE_SHOOT, 0.3f, 1.3f);
-        if (step % 12 == 0) play(sp, SoundEvents.FIRE_AMBIENT, 0.7f, 1.2f);
+    /** Turns the ready mixture on himself, or lets it go: what is left of it stays in the throat. */
+    static void engulf(ServerPlayer sp, boolean on) {
+        State s = state(sp);
+        if (!on || !sp.isAlive() || sp.isSpectator()) { s.engulfed = false; return; }
+        if (s.engulfed || s.cooldown > 0) return;
+        if (!canExhale(sp)) { sp.displayClientMessage(Component.translatable("comamigos_balance.dragon.air"), true); return; }
+        if (s.mix < MIN_TO_BREATHE) { say(sp, "comamigos_balance.breath.weak", ChatFormatting.GOLD); return; }
+        s.engulfed = true;
+        s.announcedFull = false;
+        FireBody.thaw(sp);
+        play(sp, SoundEvents.FLINTANDSTEEL_USE, 1.0f, 0.6f);
+        play(sp, SoundEvents.FIRECHARGE_USE, 0.9f, 0.6f);
+        play(sp, SoundEvents.ENDER_DRAGON_GROWL, 0.3f, 1.4f);
     }
 
-    /** Targeted heat without block destruction or spreading fire. */
-    static boolean warm(ServerPlayer sp) {
-        ServerLevel level = sp.serverLevel();
-        ItemStack held = sp.getMainHandItem();
-        if (!held.isEmpty()) {
-            if (level.getRecipeManager().getRecipeFor(RecipeType.SMOKING,new SingleRecipeInput(held),level).isEmpty())
-                return false;
-            cookHeldMeat(sp,level);
-            return true;
+    /** One tick inside his own fire. It burns the mixture as fast as the breath does, and there is no aiming it away from the house. */
+    private static void engulfed(ServerPlayer sp, State s, ServerLevel l) {
+        s.idle = 0;
+        s.mix = Math.max(0, s.mix - 100f / BREATH_TICKS_AT_FULL);
+        var rnd = sp.getRandom();
+        double h = sp.getBbHeight(), w = sp.getBbWidth();
+        for (int i = 0; i < 6; i++) {                                             // tongues that climb around the body
+            double a = sp.tickCount * 0.45 + i * Math.PI / 3, r = w * 0.7 + 0.35 + rnd.nextDouble() * 0.5;
+            l.sendParticles(ParticleTypes.FLAME, sp.getX() + Math.cos(a) * r, sp.getY() + rnd.nextDouble() * h * 0.8, sp.getZ() + Math.sin(a) * r, 0, -Math.sin(a) * 0.5, 0.9, Math.cos(a) * 0.5, 0.09);
         }
-        if (!(sp.pick(3,0,false) instanceof BlockHitResult hit) || hit.getType()!=HitResult.Type.BLOCK) return false;
-        BlockPos pos = hit.getBlockPos();
-        BlockState block = level.getBlockState(pos);
-        if (!sp.mayBuild() || !level.mayInteract(sp,pos) || !sp.mayUseItemAt(pos,hit.getDirection(),held)
-                || !(CampfireBlock.canLight(block) || CandleBlock.canLight(block))) return false;
-        if (!level.setBlockAndUpdate(pos,block.setValue(BlockStateProperties.LIT,true))) return false;
-        level.sendParticles(ParticleTypes.SMALL_FLAME,pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5,5,.1,.12,.1,.01);
-        play(sp,SoundEvents.CAMPFIRE_CRACKLE,.65f,1f);
-        return true;
+        if (sp.tickCount % 3 == 0) l.sendParticles(ParticleTypes.LARGE_SMOKE, sp.getX(), sp.getY() + h, sp.getZ(), 1, w * 0.5, 0.1, w * 0.5, 0.02);
+        if (sp.tickCount % 5 == 0) {
+            l.sendParticles(ParticleTypes.LAVA, sp.getX(), sp.getY() + 0.3, sp.getZ(), 1, w, 0.1, w, 0);
+            play(sp, SoundEvents.BLAZE_BURN, 0.8f, 0.6f + rnd.nextFloat() * 0.2f);
+        }
+        if (sp.tickCount % 10 == 0) play(sp, SoundEvents.FIRE_AMBIENT, 1.0f, 0.8f);
+        if (sp.getTicksFrozen() > 0) sp.setTicksFrozen(0);
+        sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 6, 3, false, false, false));
+        if (++s.heated % 10 == 0 && !LairPiece.heat(sp)) cookHeldMeat(sp, l);         // counted across presses: letting go and pressing again gains nothing
+        if (s.heated % 4 == 0) {
+            Vec3 from = sp.position().add(0, h * 0.5, 0);
+            for (int i = 0; i < 6; i++) {
+                double a = rnd.nextDouble() * Math.PI * 2;
+                lick(sp, l, from, from.add(new Vec3(Math.cos(a), -0.9 + rnd.nextDouble() * 1.5, Math.sin(a)).normalize().scale(ENGULF * (0.5 + rnd.nextDouble() * 0.5) + 1)));
+            }
+        }
+        if (s.heated % HIT_EVERY == 0) {
+            Vec3 c = sp.getBoundingBox().getCenter();
+            for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, sp.getBoundingBox().inflate(ENGULF), e -> burns(sp, e)))
+                if (e.getBoundingBox().getCenter().distanceTo(c) <= ENGULF + 0.5
+                        && l.clip(new ClipContext(c, e.getBoundingBox().getCenter(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, sp)).getType() == HitResult.Type.MISS) burn(sp, e);
+        }
+        if (s.mix > 0) return;
+        s.engulfed = false;
+        s.cooldown = COOLDOWN;
+        play(sp, SoundEvents.FIRE_EXTINGUISH, 0.3f, 1.4f);
     }
 
     static boolean has(ServerPlayer sp) {
@@ -343,6 +364,7 @@ public final class DragonBreath {
                 s.inhaling = false;
                 inhaleLock(sp, false, true);
             }
+            if (s != null) s.engulfed = false;
             if (s != null && (s.mix > 0 || s.breath > 0 || s.ignition > 0)) {
                 s.mix = 0;
                 s.breath = 0;
@@ -363,6 +385,7 @@ public final class DragonBreath {
             s.mix = 0;
             s.breath = 0;
             s.ignition = 0;
+            s.engulfed = false;
             play(sp, SoundEvents.FIRE_EXTINGUISH, 0.8f, 0.9f);
             Vec3 m = mouth(sp);
             l.sendParticles(ParticleTypes.CLOUD, m.x, m.y, m.z, 12, 0.2, 0.2, 0.2, 0.02);
@@ -396,6 +419,8 @@ public final class DragonBreath {
                 play(sp, SoundEvents.FIRE_EXTINGUISH, 0.3f, 1.4f);
             }
             s.idle = 0;
+        } else if (s.engulfed) {
+            engulfed(sp, s, l);
         } else if (s.holding && s.cooldown == 0) {
             s.holdTicks++;
             if (s.holdTicks >= TAP_TICKS) prepareAndMix(sp, s, l);
@@ -519,32 +544,37 @@ public final class DragonBreath {
         sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 6, 3, false, false, false));
 
         int step = s.breathTotal - s.breath;
-        if (step % 10 == 5 && !LairPiece.breathe(sp)) cookHeldMeat(sp, l);
         if (step % 4 == 0) igniteBlocks(sp, l, m, look);
         if (step % HIT_EVERY != 0) return;
-        int tier = TierData.get(sp.server).tier();
-        boolean rain = rained(sp);
-        float dmg = (0.8f + 0.35f * (tier - 1)) * (rain ? RAIN_DAMAGE : 1f);   // the burning and the scorching air add the rest
-        DamageSource src = new DamageSource(l.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DAMAGE), sp);
-        for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, sp.getBoundingBox().inflate(RANGE), e -> e != sp && e.isAlive())) {
-            if (sp.isAlliedTo(e)) continue;
-            if (e instanceof Player && !sp.server.isPvpAllowed()) continue;
-            if (e instanceof OwnableEntity own && sp.getUUID().equals(own.getOwnerUUID())) continue;
+        for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, sp.getBoundingBox().inflate(RANGE), e -> burns(sp, e))) {
             Vec3 c = e.getBoundingBox().getCenter();
             Vec3 to = c.subtract(m);
             double d = to.length();
             if (d > RANGE || d < 0.01) continue;
             if (to.normalize().dot(look) < HALF_ANGLE_COS && d > 1.5) continue;
             if (l.clip(new ClipContext(m, c, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, sp)).getType() != HitResult.Type.MISS) continue;
-            boolean hit = e.hurt(src, dmg);
-            if (hit) LineageTrials.breathed(sp, e);
-            if (!e.fireImmune()) {
-                e.igniteForSeconds(rain ? 3 : 6);                               // keeps burning afterwards, like Fire Aspect
-                // inside the jet the air itself scorches: Ar Escaldante III (II in the rain), lingering 2 s after leaving the flames
-                e.addEffect(new MobEffectInstance(ModItems.NETHER_HEAT, 40, rain ? 1 : 2, false, true, true), sp);
-            } else if (hit) {
-                e.igniteForSeconds(6);
-            }
+            burn(sp, e);
+        }
+    }
+
+    /** Can his fire hurt this one? Not allies, nor his own creatures, nor people where they don't fight each other. */
+    private static boolean burns(ServerPlayer sp, LivingEntity e) {
+        return e != sp && e.isAlive() && !sp.isAlliedTo(e) && !(e instanceof Player && !sp.server.isPvpAllowed())
+                && !(e instanceof OwnableEntity own && sp.getUUID().equals(own.getOwnerUUID()));
+    }
+
+    /** One touch of dragon fire. */
+    private static void burn(ServerPlayer sp, LivingEntity e) {
+        boolean rain = rained(sp);
+        float dmg = (0.8f + 0.35f * (TierData.get(sp.server).tier() - 1)) * (rain ? RAIN_DAMAGE : 1f);   // the burning and the scorching air add the rest
+        boolean hit = e.hurt(new DamageSource(sp.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DAMAGE), sp), dmg);
+        if (hit) LineageTrials.breathed(sp, e);
+        if (!e.fireImmune()) {
+            e.igniteForSeconds(rain ? 3 : 6);                               // keeps burning afterwards, like Fire Aspect
+            // inside the jet the air itself scorches: Ar Escaldante III (II in the rain), lingering 2 s after leaving the flames
+            e.addEffect(new MobEffectInstance(ModItems.NETHER_HEAT, 40, rain ? 1 : 2, false, true, true), sp);
+        } else if (hit) {
+            e.igniteForSeconds(6);
         }
     }
 
@@ -553,30 +583,35 @@ public final class DragonBreath {
         var rnd = sp.getRandom();
         for (int i = 0; i < 4; i++) {
             Vec3 dir = look.add((rnd.nextDouble() - 0.5) * 0.7, (rnd.nextDouble() - 0.5) * 0.6, (rnd.nextDouble() - 0.5) * 0.7).normalize();
-            Vec3 end = m.add(dir.scale(RANGE * (0.6 + rnd.nextDouble() * 0.4)));
-            BlockHitResult hit = l.clip(new ClipContext(m, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, sp));
-            if (hit.getType() != HitResult.Type.BLOCK) continue;
-            BlockPos pos = hit.getBlockPos();
-            if (!l.mayInteract(sp, pos) || !sp.mayUseItemAt(pos, hit.getDirection(), ItemStack.EMPTY)) continue;
-            BlockState st = l.getBlockState(pos);
-            if (st.is(Blocks.SNOW) || st.is(Blocks.POWDER_SNOW)) {
-                l.removeBlock(pos, false);
-                l.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 3, 0.3, 0.2, 0.3, 0.01);
-                continue;
-            }
-            if (st.is(Blocks.ICE) || st.is(Blocks.FROSTED_ICE)) {
-                l.setBlockAndUpdate(pos, l.dimensionType().ultraWarm() ? Blocks.AIR.defaultBlockState() : Blocks.WATER.defaultBlockState());
-                continue;
-            }
-            if ((CampfireBlock.canLight(st) || CandleBlock.canLight(st)) && st.hasProperty(BlockStateProperties.LIT)) {
-                l.setBlockAndUpdate(pos, st.setValue(BlockStateProperties.LIT, true));
-                continue;
-            }
-            if (rnd.nextFloat() > 0.45f) continue;          // not every lick of flame catches
-            Direction face = hit.getDirection();
-            BlockPos firePos = pos.relative(face);
-            if (BaseFireBlock.canBePlacedAt(l, firePos, face)) l.setBlockAndUpdate(firePos, BaseFireBlock.getState(l, firePos));
+            lick(sp, l, m, m.add(dir.scale(RANGE * (0.6 + rnd.nextDouble() * 0.4))));
         }
+    }
+
+    /** One tongue of flame from here to there, and what it does to the first block it touches. */
+    private static void lick(ServerPlayer sp, ServerLevel l, Vec3 m, Vec3 end) {
+        var rnd = sp.getRandom();
+        BlockHitResult hit = l.clip(new ClipContext(m, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, sp));
+        if (hit.getType() != HitResult.Type.BLOCK) return;
+        BlockPos pos = hit.getBlockPos();
+        if (!l.mayInteract(sp, pos) || !sp.mayUseItemAt(pos, hit.getDirection(), ItemStack.EMPTY)) return;
+        BlockState st = l.getBlockState(pos);
+        if (st.is(Blocks.SNOW) || st.is(Blocks.POWDER_SNOW)) {
+            l.removeBlock(pos, false);
+            l.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 3, 0.3, 0.2, 0.3, 0.01);
+            return;
+        }
+        if (st.is(Blocks.ICE) || st.is(Blocks.FROSTED_ICE)) {
+            l.setBlockAndUpdate(pos, l.dimensionType().ultraWarm() ? Blocks.AIR.defaultBlockState() : Blocks.WATER.defaultBlockState());
+            return;
+        }
+        if ((CampfireBlock.canLight(st) || CandleBlock.canLight(st)) && st.hasProperty(BlockStateProperties.LIT)) {
+            l.setBlockAndUpdate(pos, st.setValue(BlockStateProperties.LIT, true));
+            return;
+        }
+        if (rnd.nextFloat() > 0.45f) return;          // not every lick of flame catches
+        Direction face = hit.getDirection();
+        BlockPos firePos = pos.relative(face);
+        if (BaseFireBlock.canBePlacedAt(l, firePos, face)) l.setBlockAndUpdate(firePos, BaseFireBlock.getState(l, firePos));
     }
 
     /** Raw meat (anything a smoker cooks) held in the main hand gets cooked, up to COOK_PER_BREATH pieces at a time. */

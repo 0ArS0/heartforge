@@ -24,20 +24,15 @@ import java.util.Map;
 public final class DragonVoice {
     private record Flight(Vec3 source, long until) {}
     private static final Map<Monster, Flight> FLEE = new HashMap<>();
-    /** Who is holding the exhale key -> ticks held so far. */
-    private static final Map<java.util.UUID, Integer> EXHALING = new HashMap<>();
-    private static final int WARM_COST = 3, WARM_EVERY = 40;
-    private static final String ROAR = "hf_dragon_roar_until", WARM = "hf_dragon_warm_until";
+    private static final String ROAR = "hf_dragon_roar_until";
 
     public static void register(IEventBus bus) {
         bus.addListener(LivingChangeTargetEvent.class, e -> {
             if (!FLEE.isEmpty() && e.getNewAboutToBeSetTarget() != null
                     && e.getEntity() instanceof Monster mob && FLEE.containsKey(mob)) e.setCanceled(true);
         });
-        bus.addListener(net.neoforged.neoforge.event.server.ServerStoppedEvent.class, e -> { FLEE.clear(); EXHALING.clear(); });
-        bus.addListener(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent.class, e -> EXHALING.remove(e.getEntity().getUUID()));
+        bus.addListener(net.neoforged.neoforge.event.server.ServerStoppedEvent.class, e -> FLEE.clear());
         bus.addListener(ServerTickEvent.Post.class, e -> {
-            if (!EXHALING.isEmpty()) for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) if (EXHALING.containsKey(p.getUUID())) exhaling(p);
             if (FLEE.isEmpty()) return;
             long now = e.getServer().overworld().getGameTime();
             FLEE.entrySet().removeIf(entry -> {
@@ -48,31 +43,6 @@ public final class DragonVoice {
                 return false;
             });
         });
-    }
-
-    /** The exhale key went down or up (DragonBreath.Warmth). */
-    static void onExhale(ServerPlayer p, boolean down) {
-        if (!down || !p.isAlive() || p.isSpectator()) { EXHALING.remove(p.getUUID()); return; }
-        EXHALING.put(p.getUUID(),0);
-    }
-
-    /** While the key is held: a short flame leaves the mouth, and whatever is in reach is heated every two seconds. */
-    private static void exhaling(ServerPlayer p) {
-        long now = p.server.overworld().getGameTime();
-        int held = EXHALING.merge(p.getUUID(),1,Integer::sum)-1;
-        if (!p.isAlive() || p.isSpectator()) { EXHALING.remove(p.getUUID()); return; }
-        if (!DragonBreath.canExhale(p) || DragonBreath.fuel(p)<Lair.cost(p,WARM_COST)) {
-            hint(p,DragonBreath.canExhale(p)?"fuel":"air",WARM_COST);
-            EXHALING.remove(p.getUUID());                       // press again once there is breath
-            return;
-        }
-        DragonBreath.flameTongue(p,held);
-        if (now<p.getPersistentData().getLong(WARM) || held%10!=0) return;
-        if (DragonBreath.warm(p)) {
-            DragonBreath.spendFuel(p,Lair.cost(p,WARM_COST));
-            DragonBreath.flush(p);
-            p.getPersistentData().putLong(WARM,now+WARM_EVERY);
-        } else if (held==0) hint(p,"target");
     }
 
     private static void retreat(Monster mob, Vec3 from) {
@@ -94,18 +64,16 @@ public final class DragonVoice {
 
     private static int invoke(ServerPlayer p, boolean roar) {
         if (!p.isAlive() || p.isSpectator() || !DragonBreath.has(p)) return 0;
-        String key = roar ? ROAR : WARM;
+        if (!roar) { DragonBreath.engulf(p, true); return 1; }          // until the mixture ends
         long now = p.server.overworld().getGameTime();
-        long wait = p.getPersistentData().getLong(key)-now;
+        long wait = p.getPersistentData().getLong(ROAR)-now;
         if (wait>0) return hint(p,"wait",(wait+19)/20);
         if (!DragonBreath.canExhale(p)) return hint(p,"air");
-        float cost = Lair.cost(p,roar ? 15 : WARM_COST);
+        float cost = Lair.cost(p,15);
         if (DragonBreath.fuel(p)<cost) return hint(p,"fuel",(int) Math.ceil(cost));
-        if (!roar && !DragonBreath.warm(p)) return hint(p,"target");
         DragonBreath.spendFuel(p,cost);
         DragonBreath.flush(p);
-        p.getPersistentData().putLong(key,now+(roar?1200:WARM_EVERY));
-        if (!roar) { for (int i=0;i<4;i++) DragonBreath.flameTongue(p,i); return 1; }
+        p.getPersistentData().putLong(ROAR,now+1200);
 
         var level = p.serverLevel();
         DragonRoars.play(p);

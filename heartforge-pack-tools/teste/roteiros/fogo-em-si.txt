@@ -1,0 +1,70 @@
+# Alt+G: o dragão se envolve no próprio fogo. Cozinha, tempera, pega em tudo ao redor (mesmo olhando para cima), não fere o próprio nem o bicho dele.
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd time set 3000
+cmd gamemode survival
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+cmd heartforge tier set 7
+cmd fill -4 -61 -4 4 -57 4 minecraft:oak_planks hollow
+cmd fill -3 -60 -3 3 -58 3 minecraft:air
+cmd tp @s 0.5 -60 0.5 0 -90
+cmd summon minecraft:pig 2.5 -60 0.5 {Tags:["porco"],NoAI:1b}
+cmd summon minecraft:wolf -1.5 -60 0.5 {Tags:["lobo"],NoAI:1b}
+cmd execute as @e[tag=lobo] run data modify entity @s Owner set from entity @p UUID
+cmd item replace entity @s weapon.mainhand with minecraft:beef 40
+wait 60
+signature warm-on
+wait 20
+signature warm-off
+shotgui ag-0-vazio
+signature on
+wait 165
+signature off
+wait 10
+cmd data get entity @s Health
+signature warm-on
+wait 30
+shotgui ag-1-dentro
+signature warm-off
+wait 10
+cmd data get entity @s Inventory
+signature warm-on
+view 1
+wait 20
+shotgui ag-2-fora
+wait 40
+signature warm-off
+view 0
+cmd data get entity @s Inventory
+cmd data get entity @s Health
+cmd data get entity @e[tag=porco,limit=1] Health
+cmd data get entity @e[tag=lobo,limit=1] Health
+wait 200
+cmd tp @s 0.5 -56 -9.5 0 20
+wait 20
+shotgui ag-3-casa
+cmd kill @e[type=!player]
+cmd fill -8 -61 -8 8 -56 8 minecraft:air
+cmd fill -8 -61 -8 8 -61 8 minecraft:grass_block
+cmd tp @s 0.5 -60 -1.5 0 40
+cmd item replace entity @s weapon.mainhand with comamigos_balance:ember_heart
+wait 20
+use
+wait 60
+cmd item replace entity @s weapon.mainhand with comamigos_balance:lair_claws
+signature on
+wait 165
+signature off
+wait 10
+signature warm-on
+wait 40
+shotgui ag-4-forja
+wait 40
+signature warm-off
+cmd data get entity @s SelectedItem
+shotgui ag-5-forjada
+quit
