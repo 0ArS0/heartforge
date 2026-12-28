@@ -193,7 +193,8 @@ acrescente-o aqui no mesmo pull request que o corrige.
   e pacotes de textura só aparecem no pack completo.
 - **Servidor de teste no Linux: 7 erros do Quark.** Montado no Linux, o servidor de teste registra
   `Entity quark:<crab|forgotten|foxhound|shiba|stoneling|toretoise|wraith> has no attributes`, com qualquer jar
-  (o publicado também). Não aparece no Windows, nos clientes nem no servidor real (log de 07/12/2026). Esses 7
+  (o publicado também). Não aparece nos clientes nem no servidor real (log de 07/12/2026). No Windows aparece às vezes,
+  com o PC ocupado e a subida lenta (26/12 e 28/12/2026, 8 minutos): rode de novo, sem gravar na linha de base. Esses 7
   entram na linha de base do teste no Linux. Ali também não há PowerShell: use `python3 test-server/testar-heartforge.py`,
   que faz as mesmas checagens do `testar-heartforge.ps1` com a mesma linha de base e os mesmos relatórios.
 - **Erro intermitente do Amendments no servidor de teste.** Às vezes a tag `amendments:wall_lanterns`, que o
