@@ -1,6 +1,6 @@
 # Corações tomados: plano para o Coração Caído
 
-Proposta para revisão. **Nada daqui está no código.** Os números são ponto de partida, calculados e não medidos.
+Proposta em revisão; os três pontos em aberto foram decididos pelo Arthur em 27/12/2026 e já estão no texto. **Nada daqui está no código.** Os números são ponto de partida, calculados e não medidos.
 
 ## A ideia
 
@@ -11,7 +11,8 @@ peito e passa a mandar no corpo: dá um dom, cobra uma maldição e decide se al
 
 1. **Comer guarda.** Para as outras raças o coração continua como hoje: efeitos por alguns minutos. No Coração Caído esses efeitos
    passageiros saem, e entram o dom e a maldição, que duram até a morte.
-2. **Um lugar no Oco, dois do Fragmentado em diante.** Com dois, cada um ocupa metade do peito.
+2. **Os lugares crescem cada vez mais devagar**, como em Fibonacci: 1 no Oco, 2 no Fragmentado, 3 no Relicário (quinta forma) e 4 na
+   oitava. Entre uma e outra nada muda. Os corações dividem o peito em partes iguais.
 3. **Peito cheio:** comer outro troca o mais antigo. O item avisa antes qual vai sair. O que sai se desfaz, não volta para a bolsa.
 4. **Morreu, perdeu tudo:** corações, dons, maldições, sangue e sede. Totem que impede a morte preserva.
 5. **Repetido não soma.** Dois corações do mesmo chefe não são aceitos.
@@ -41,8 +42,9 @@ Com duas naturezas, vale o que habilita: se uma tem sede, o corpo tem sede; se u
 - **Barão Vampiro** transforma na hora, no primeiro nível de vampiro. **Lobisomem Alfa** faz o mesmo com o lobisomem.
 - Os outros corações com sangue só **permitem**: ele ainda precisa ser mordido ou beber, como qualquer um.
 - Barão e Lobisomem Alfa juntos: o corpo só aceita um sangue. Vale o comido por último, e o outro fica só com dom e maldição menores.
-- Perdeu o último coração com sangue: deixa de ser vampiro. **Proposta:** o nível alcançado adormece e volta quando ele comer outro
-  coração com sangue. Sem isso, uma morte apaga semanas de progresso, e ninguém arriscaria jogar assim.
+- Morreu ou perdeu o último coração com sangue: deixa de ser vampiro, e o nível alcançado **adormece**. Um coração com sangue sozinho não o
+  acorda: ele volta quando o corpo virar vampiro de novo, por mordida com um coração que tenha sangue, ou comendo outro Barão Vampiro.
+  O mesmo vale para o lobisomem.
 
 ## Os 48 corações
 
@@ -158,7 +160,7 @@ Hoje os efeitos do coração são fortes porque acabam logo (até resistência I
 | Teto de dano a mais | força III | +15%, quase sempre com condição |
 | Teto de defesa | resistência III, cerca de 60% | 15 a 20%, com condição |
 | Preço | 1 a 3 min de efeito ruim | maldição o tempo todo |
-| Dois corações | os efeitos somam | dano a mais somado no máximo +20%; maldições sempre inteiras |
+| Vários corações | os efeitos somam | dano a mais somado no máximo +20% com dois e +25% com três ou quatro; defesa no máximo 20%; maldições sempre inteiras |
 
 - A raça tem 7 a 11 corações de vida e cura reduzida; as outras têm 10 a 13. O espaço para os dons é essa diferença.
 - Coração custa derrubar o chefe de novo a cada morte. É a raça que mais perde ao morrer, e isso paga a versatilidade.
@@ -172,20 +174,23 @@ Hoje os efeitos do coração são fortes porque acabam logo (até resistência I
 - **Na mão** aparece a escultura, para você e para quem olha.
 - **No peito** o coração fica dentro da cavidade e bate. Cada um do seu jeito: o de engrenagens gira, o do Wither bate três vezes, o de
   Ignis queima, o do Construto trava e volta.
-- **Dois corações:** cada escultura é cortada ao meio no gerador, com a face do corte fechada. As metades encostam no mesmo plano e
-  nunca ocupam o mesmo espaço, então não há como uma atravessar a outra. Uma costura de luz une as duas.
-- **Com peitoral** o coração aparece encaixado na frente da armadura, com a borda de osso. Dá para ocultar na tela da linhagem.
+- **Dois, três ou quatro corações:** cada escultura é cortada em fatias iguais no gerador, com a face do corte fechada. As fatias encostam no mesmo plano e
+  nunca ocupam o mesmo espaço, então não há como uma atravessar a outra. Uma costura de luz une todas.
+- **Com peitoral** o coração aparece por cima da armadura, como já acontece hoje. Se algum peitoral atrapalhar, o coração tem prioridade.
 - Ao comer: a cavidade se abre, o coração voa da mão, encaixa e dá a primeira batida. Ao morrer: ele se parte e apaga.
 
 ## Limites técnicos
 
 | | Limite |
 |---|---|
-| Tamanho somado ao pack | 1 MB para os 48 |
+| Tamanho somado ao pack | 1 MB no total, os 48 juntos (não é 1 MB cada) |
 | Faces por coração no peito | 400 |
-| Queda de FPS com 4 pessoas usando dois corações | 2% |
+| Queda de FPS com a única pessoa da raça na tela, com quatro corações | 1% |
 | Memória | só carrega os corações que alguém por perto está usando |
 | Rede | uma mensagem ao mudar ou ao se aproximar, nada por instante |
+
+Tamanho, pelo que já existe: o Trono do Dracônico tem 34.656 faces e ocupa 131 KB, perto de 4 bytes por face. Um coração de 400 faces daria uns
+1,5 KB; os 48, com as fatias, algo entre 0,1 e 0,3 MB. É conta, não medida; a amostra dos seis primeiros dá o número real.
 
 Colisão: um teste automático passa cada coração, inteiro e cortado, pelas 11 formas e por todas as animações, e falha se um voxel
 atravessar corpo, costela, armadura ou outra metade.
@@ -202,7 +207,7 @@ atravessar corpo, costela, armadura ou outra metade.
 
 ## Etapas
 
-1. **Amostra visual:** Barão, Wither, Ignis, Kraken, Construto e Gaia; inteiros, na mão, no peito e em pares. **Para aqui e espera aprovação.**
+1. **Amostra visual:** Barão, Wither, Ignis, Kraken, Construto e Gaia; inteiros, na mão, no peito, em pares e em quatro. O tamanho real em KB vai junto. **Para aqui e espera aprovação.**
 2. **Regras:** guardar, trocar, perder, sede, sangue, vampiro e lobisomem, com esses seis.
 3. **Os outros 42**, em três levas, com imagens de cada leva.
 4. **Acordes**, cor do Vazio por natureza e tela da linhagem.
