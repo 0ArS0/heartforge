@@ -137,6 +137,7 @@ public class ComamigosBalance {
             dev.porting.balance.client.RaceLookClient.register(modBus);   // Demônio, Ent e Elfo: visual esculpido por estágio
             dev.porting.balance.client.KeyDefaults.register(NeoForge.EVENT_BUS);   // teclas padrão do pack (config/heartforge/teclas.txt)
             dev.porting.balance.client.BrokenItemDecorator.register(modBus, NeoForge.EVENT_BUS);   // rachaduras nos itens partidos
+            dev.porting.balance.client.ForgeMeter.register(modBus, NeoForge.EVENT_BUS);    // o medidor da peça do covil que esquenta
             dev.porting.balance.client.LineageHud.register(modBus, NeoForge.EVENT_BUS);   // lembrança acompanhada, avisos e a tela da linhagem no lugar da de origens
             dev.porting.balance.client.LineageGallery.register(modBus, NeoForge.EVENT_BUS);   // /linhagem: ver em si as formas das raças, só nesta tela
             dev.porting.balance.client.DragonWings.register(modBus, NeoForge.EVENT_BUS);   // as asas do Dracônico, em todas as etapas

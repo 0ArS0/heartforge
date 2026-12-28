@@ -1,0 +1,69 @@
+# O medidor da forja: fria, esquentando, esfriando, temperada; a tela que o arrasta (H), a volta ao canto e as legendas de som por cima.
+# mods: neoorigins-2 Origins-Fantasy FantasticWings puzzleslib ForgeConfigAPIPort
+view 0
+wait 60
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd time set 3000
+cmd gamemode survival
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin evolve @s 3
+cmd heartforge tier set 7
+cmd tp @s 0.5 -60 0.5 90 40
+wait 60
+cmd fill -4 -60 -3 3 -58 3 minecraft:air
+cmd give @s comamigos_balance:ember_heart[block_entity_data={id:"comamigos_balance:ember_heart",built:2}]
+wait 10
+use
+wait 50
+use
+wait 40
+cmd tp @s 6.5 -60 0.5 -90 0
+cmd effect give @s minecraft:saturation 200 3
+hud on
+cmd item replace entity @s weapon.mainhand with comamigos_balance:lair_claws
+wait 20
+shotgui medidor-1-fria
+signature on
+wait 165
+signature off
+wait 5
+signature warm-on
+wait 35
+shotgui medidor-2-esquentando
+cmd data get entity @s SelectedItem
+signature warm-off
+wait 60
+shotgui medidor-3-esfriando
+key key.neoorigins.edit_hud
+wait 15
+shotgui medidor-4-tela-h
+drag 0.95 0.88 0.30 0.40
+wait 10
+shotgui medidor-5-arrastado
+close
+wait 10
+shotgui medidor-6-novo-lugar
+key key.neoorigins.edit_hud
+wait 10
+drag 0.53 0.04 0.53 0.04
+wait 10
+shotgui medidor-7-de-volta
+close
+wait 10
+signature on
+wait 165
+signature off
+wait 5
+signature warm-on
+wait 80
+shotgui medidor-8-temperada
+signature warm-off
+cmd data get entity @s SelectedItem
+cmd item replace entity @s weapon.mainhand with comamigos_balance:lair_skull[custom_data={heat:30,at:0L}]
+wait 30
+shotgui medidor-9-cranio
+cmd item replace entity @s weapon.mainhand with minecraft:stick
+wait 10
+shotgui medidor-10-sem-peca
+quit

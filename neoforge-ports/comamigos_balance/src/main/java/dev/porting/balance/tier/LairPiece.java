@@ -35,13 +35,23 @@ public final class LairPiece extends Item {
 
     private static CompoundTag tag(ItemStack s) { return s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag(); }
 
-    static boolean tempered(ItemStack s) { return tag(s).getBoolean("tempered"); }
+    public static boolean tempered(ItemStack s) { return tag(s).getBoolean("tempered"); }
 
     /** How much heat it still holds now. */
     private static int heat(ItemStack s, long now) {
         CompoundTag t = tag(s);
         return (int) Math.max(0, t.getInt("heat") - Math.max(0, now - t.getLong("at")) / COOLS);
     }
+
+    /** For the forge meter (client): how full of heat it is, 0 to 1, sinking smoothly between pulses. */
+    public static float fill(ItemStack s, long now) {
+        CompoundTag t = tag(s);
+        float h = t.getInt("heat") - Math.max(0, now - t.getLong("at")) / (float) COOLS;
+        return Math.clamp(h / HEAT[((LairPiece) s.getItem()).form], 0f, 1f);
+    }
+
+    /** For the forge meter: no fire has reached it for a moment. */
+    public static boolean cooling(ItemStack s, long now) { return now - tag(s).getLong("at") > 25; }
 
     /** His own fire goes over what the dragon holds: true if that is a piece (it is never cooked). */
     static boolean heat(ServerPlayer p) {
@@ -61,7 +71,7 @@ public final class LairPiece extends Item {
         if (h >= need) {
             s.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
             Lair.say(p, "forged", s.getHoverName());
-        } else Lair.say(p, "forging", s.getHoverName());
+        }                                                                                // until then the forge meter shows it (client/ForgeMeter)
         return true;
     }
 

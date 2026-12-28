@@ -81,6 +81,7 @@ precisa de três coisas: tesouro ao redor, a era certa do mundo e uma peça temp
 - **Temperar:** a peça sai fria da bancada. Com ela na mão, dentro do covil, o dragão se envolve em fogo (Alt+G): um Fogo Interior cheio aquece 7 pulsos; ela perde 1 a cada 10 s.
   Pede 7, 21, 42 ou 70. Medido no jogo com as Costelas: 7, 13, 19 e pronta no quarto fogo, um a cada 14 s. Os 7 da Fortaleza e os
   12 do Trono (perto de 3 minutos sem parar, com comida à mão) são calculados a partir daí.
+- **Medidor:** com a peça na mão, uma plaquinha no canto inferior direito mostra a própria peça se enchendo de fogo, sem número. Parada, ela escurece e desce; temperada, brilha inteira. A tecla H (a tela que move as barras) arrasta a placa, e o "Reset" de lá a devolve ao canto. O lugar fica em `config/heartforge/medidor.txt`, que é pessoal e não entra no pack.
 - **O que só dragão dá:** osso e crânio saem de qualquer ossada do mundo; coração e sangue, só de um dragão morto de verdade; o aço pede a forja
   de dragão, sangue e um dragão domado para acendê-la. O sopro do Dracônico não a acende: isso fica para a Encarnação. Sem Ice and Fire
   instalado valem as receitas antigas (`lair_*_plain.json`).
