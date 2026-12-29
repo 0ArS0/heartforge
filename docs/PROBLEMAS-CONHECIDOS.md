@@ -301,3 +301,10 @@ uma malha parada. Item novo que mostra criatura segue o mesmo caminho.
 O punchy desenha a nossa mão com os contextos de terceira pessoa, então "é a minha mão?" não se responde pelo contexto. Responder pela distância
 até a câmera também falha: durante a troca a mão se afasta e, por um quadro, o item é tratado como o de outra pessoa e deita. `TakenClient.mine()`
 pergunta se há um corpo sendo desenhado (`RenderLivingEvent`). Para ver esse tipo de defeito use o passo `burst`; numa foto só ele não aparece.
+
+## "Internal Exception" e queda do servidor ao ouvir um som
+
+Alguns sons do servidor chegam aos mods na linha de execução da rede, não na do desenho. Mod que guarda o som numa lista comum quebra quando as
+duas mexem nela ao mesmo tempo, e um erro ali derruba a conexão. Aconteceu com o snappy_blocks (`Pops.sound`): só apanhar o erro esperado não
+bastou, porque ele muda de forma (`ConcurrentModificationException` em 02/12/2026, `NullPointerException` em 28/12/2026).
+`SnappySoundGuardMixin` passa o som para a linha do desenho. Proteção nova desse tipo faz o mesmo. A pilha fica em `debug/disconnect-*.txt`.
