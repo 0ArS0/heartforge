@@ -125,6 +125,12 @@ public final class PhotoRig {
                 case "shotgui" -> { Screenshot.grab(mc.gameDirectory, arg + ".png", mc.getMainRenderTarget(), c -> LOG.info("PHOTO saved {}", arg)); wait = 5; }   // picture with whatever screen is open
                 case "lineage" -> LOG.info("PHOTO lineage {} result {}",arg,LineageGallery.show(arg));
                 case "view" -> mc.options.setCameraType(net.minecraft.client.CameraType.values()[Integer.parseInt(arg)]);   // 0 first person, 1 from behind, 2 from the front
+                case "spoil" -> {    // "spoil <texture> <with> [over]": puts another picture in the place of a texture (see TextureWatch)
+                    String[] q = arg.split(" ");
+                    try { TextureWatch.spoil(net.minecraft.resources.ResourceLocation.parse(q[0]), net.minecraft.resources.ResourceLocation.parse(q[1]), q.length > 2); }
+                    catch (Exception e) { LOG.error("PHOTO spoil failed", e); }
+                    wait = 5;
+                }
                 case "swing" -> mc.player.swing(arg.equals("off") ? net.minecraft.world.InteractionHand.OFF_HAND : net.minecraft.world.InteractionHand.MAIN_HAND);
                 case "use" -> {      // right click on whatever the crosshair is on, with the held item
                     if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit && mc.gameMode != null)

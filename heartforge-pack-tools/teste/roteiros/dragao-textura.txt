@@ -1,0 +1,54 @@
+# Dragao de fogo pintado com a textura de outra coisa (28/12/2026). Fotografa o dragao limpo e de novo depois de cada suspeito. Pack completo.
+view 0
+wait 200
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule sendCommandFeedback false
+cmd tp @s 0.5 -58 -6 0 8
+cmd summon iceandfire:fire_dragon -9 -60 14 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1920000,AgingDisabled:1b,Gender:0b,Variant:"bronze"}
+cmd summon iceandfire:fire_dragon 11 -60 14 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1368000,AgingDisabled:1b,Gender:0b,Variant:"bronze",ModelDead:1b}
+cmd summon iceandfire:ice_dragon 0 -60 34 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1920000,AgingDisabled:1b,Gender:0b,Variant:"blue"}
+wait 100
+shot drg_limpo
+shaders off
+shot drg_sem_shader
+cmd item replace entity @s weapon.mainhand with golden_shovel
+wait 40
+shot drg_pa
+cmd item replace entity @s weapon.mainhand with spectral_arrow
+wait 40
+shot drg_flecha
+cmd summon spectral_arrow -5 -57 8 {NoGravity:1b}
+wait 20
+shot drg_flecha_solta
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_statue[block_entity_data={id:"comamigos_balance:boss_statue",entity:"iceandfire:hydra"}]
+inv
+wait 80
+shotgui drg_bolsa_estatua
+close
+shot drg_estatua
+cmd heartforge tier set 8
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin set @s neoorigins:class neoorigins:class_cleric
+wait 60
+shot drg_draconico
+lineage tela
+wait 60
+shotgui drg_tela
+close
+shot drg_depois_tela
+key key.neoorigins.view_info
+wait 40
+close
+shot drg_depois_origem
+cmd item replace entity @s weapon.mainhand with comamigos_balance:kraken_heart
+wait 40
+shot drg_coracao
+view 1
+shot drg_costas
+view 0
+cmd tp @s -9 -58 4 0 0
+wait 20
+shot drg_perto
+quit

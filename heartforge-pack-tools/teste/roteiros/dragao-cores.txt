@@ -1,0 +1,53 @@
+# Dragoes de todas as cores, estagio 4, vivos e mortos, com IA, para achar textura trocada. Pack completo.
+view 0
+wait 160
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule sendCommandFeedback false
+cmd gamemode spectator
+shaders off
+cmd tp @s 0 -40 -22 0 35
+wait 60
+cmd summon iceandfire:fire_dragon 33 -60 4 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"red"}
+cmd summon iceandfire:fire_dragon 33 -60 30 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"red",ModelDead:1b}
+cmd summon iceandfire:fire_dragon 11 -60 4 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"green"}
+cmd summon iceandfire:fire_dragon 11 -60 30 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"green",ModelDead:1b}
+cmd summon iceandfire:fire_dragon -11 -60 4 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"bronze"}
+cmd summon iceandfire:fire_dragon -11 -60 30 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"bronze",ModelDead:1b}
+cmd summon iceandfire:fire_dragon -33 -60 4 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"gray"}
+cmd summon iceandfire:fire_dragon -33 -60 30 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"gray",ModelDead:1b}
+wait 60
+shot cor_fire_dragon
+shaders on
+wait 60
+shot cor_fire_shader
+shaders off
+cmd tp @s 0 -40 378 0 35
+wait 60
+cmd summon iceandfire:ice_dragon 33 -60 404 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"blue"}
+cmd summon iceandfire:ice_dragon 33 -60 430 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"blue",ModelDead:1b}
+cmd summon iceandfire:ice_dragon 11 -60 404 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"white"}
+cmd summon iceandfire:ice_dragon 11 -60 430 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"white",ModelDead:1b}
+cmd summon iceandfire:ice_dragon -11 -60 404 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"sapphire"}
+cmd summon iceandfire:ice_dragon -11 -60 430 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"sapphire",ModelDead:1b}
+cmd summon iceandfire:ice_dragon -33 -60 404 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"silver"}
+cmd summon iceandfire:ice_dragon -33 -60 430 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"silver",ModelDead:1b}
+wait 60
+shot cor_ice_dragon
+cmd tp @s 0 -40 778 0 35
+wait 60
+cmd summon iceandfire:lightning_dragon 33 -60 804 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"electric"}
+cmd summon iceandfire:lightning_dragon 33 -60 830 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"electric",ModelDead:1b}
+cmd summon iceandfire:lightning_dragon 11 -60 804 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"amethyst"}
+cmd summon iceandfire:lightning_dragon 11 -60 830 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"amethyst",ModelDead:1b}
+cmd summon iceandfire:lightning_dragon -11 -60 804 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"copper"}
+cmd summon iceandfire:lightning_dragon -11 -60 830 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"copper",ModelDead:1b}
+cmd summon iceandfire:lightning_dragon -33 -60 804 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"black"}
+cmd summon iceandfire:lightning_dragon -33 -60 830 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"black",ModelDead:1b}
+wait 60
+shot cor_lightning_dragon
+cmd tp @s 0 -40 -22 0 35
+wait 60
+shot cor_fire_volta
+quit
