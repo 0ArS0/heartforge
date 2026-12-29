@@ -145,6 +145,7 @@ public class ComamigosBalance {
             dev.porting.balance.client.HeartSign.register(modBus, NeoForge.EVENT_BUS);     // o que bate no peito do Coração Caído
             dev.porting.balance.client.LineageHud.register(modBus, NeoForge.EVENT_BUS);   // lembrança acompanhada, avisos e a tela da linhagem no lugar da de origens
             dev.porting.balance.client.LineageGallery.register(modBus, NeoForge.EVENT_BUS);   // /linhagem: ver em si as formas das raças, só nesta tela
+            dev.porting.balance.client.TextureWatch.register(modBus, NeoForge.EVENT_BUS);  // criatura pintada com a imagem de outra coisa
             dev.porting.balance.client.DragonWings.register(modBus, NeoForge.EVENT_BUS);   // as asas do Dracônico, em todas as etapas
             dev.porting.balance.client.DraconicClient.register(modBus);   // Dracônico: escamas, garras, brilho da Brasa
             dev.porting.balance.client.StoneTintFix.register(modBus);   // pedras tingidas do Waystones x terreno distante

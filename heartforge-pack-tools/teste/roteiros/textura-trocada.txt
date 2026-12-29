@@ -1,0 +1,24 @@
+# A textura do dragao e trocada de proposito (numero reaproveitado, depois escrita por cima) e tem de voltar sozinha. Mods: IceAndFireCE jupiter uranus citadel
+view 0
+wait 100
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule sendCommandFeedback false
+cmd gamemode spectator
+cmd tp @s 0 -44 -22 0 32
+cmd summon iceandfire:fire_dragon 8 -60 4 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"green"}
+cmd summon iceandfire:fire_dragon -12 -60 4 {NoAI:1b,PersistenceRequired:1b,AgeTicks:1944000,AgingDisabled:1b,Gender:0b,Variant:"gray"}
+wait 100
+shot tex_antes
+spoil iceandfire:textures/entity/firedragon/green_4.png minecraft:textures/item/golden_shovel.png
+shot tex_trocada
+wait 140
+shot tex_voltou
+spoil iceandfire:textures/entity/firedragon/gray_4.png minecraft:textures/item/spectral_arrow.png over
+shot tex_por_cima
+wait 140
+shot tex_por_cima_voltou
+wait 200
+shot tex_fim
+quit

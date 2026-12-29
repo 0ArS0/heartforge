@@ -301,3 +301,21 @@ uma malha parada. Item novo que mostra criatura segue o mesmo caminho.
 O punchy desenha a nossa mão com os contextos de terceira pessoa, então "é a minha mão?" não se responde pelo contexto. Responder pela distância
 até a câmera também falha: durante a troca a mão se afasta e, por um quadro, o item é tratado como o de outra pessoa e deita. `TakenClient.mine()`
 pergunta se há um corpo sendo desenhado (`RenderLivingEvent`). Para ver esse tipo de defeito use o passo `burst`; numa foto só ele não aparece.
+
+## "Internal Exception" e queda do servidor ao ouvir um som
+
+Alguns sons do servidor chegam aos mods na linha de execução da rede, não na do desenho. Mod que guarda o som numa lista comum quebra quando as
+duas mexem nela ao mesmo tempo, e um erro ali derruba a conexão. Aconteceu com o snappy_blocks (`Pops.sound`): só apanhar o erro esperado não
+bastou, porque ele muda de forma (`ConcurrentModificationException` em 02/12/2026, `NullPointerException` em 28/12/2026).
+`SnappySoundGuardMixin` passa o som para a linha do desenho. Proteção nova desse tipo faz o mesmo. A pilha fica em `debug/disconnect-*.txt`.
+
+## Criatura pintada com a imagem de outra coisa (dragão sem corpo, asas em placas douradas)
+
+O arquivo está certo e o mod pede o certo; quem está errada é a imagem guardada na placa de vídeo sob o número daquela textura. Aconteceu com o
+dragão de fogo em 28/12/2026, no meio de uma sessão longa, vivo e morto, com e sem shader e com o Voxy desligado. No pack completo recém-aberto as
+12 cores saem certas, na 1.0.135 e na seguinte: não adianta procurar no arquivo nem fotografar um mundo novo. Trocar a textura de propósito
+(`spoil` no roteiro `textura-trocada.txt`) dá exatamente a mesma imagem. **Quem faz a troca ainda não é conhecido.**
+
+`TextureWatch` mede a textura das criaturas à vista contra o arquivo e recarrega a certa quando o tamanho não bate. Quando isso acontece, o
+`latest.log` ganha uma linha `Texture ... on the card and ... in its file`, e a imagem intrusa fica em `debug/heartforge-textura-*.png`: peça os
+dois a quem viu, porque são a pista do culpado. Ele só percebe troca por imagem de outro tamanho, e só olha a textura principal da criatura.
