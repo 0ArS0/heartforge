@@ -1,0 +1,47 @@
+# Colmeia e abelha vistas DENTRO de um servidor (no mundo solo tudo aparece mesmo quando falta alguma coisa no servidor).
+# Pack completo, com o servidor de teste ligado; "op Fotografo" no console do servidor logo que ele entrar.
+# Olha tambem para blocos com liquido: com o Jade no servidor, era isso que o derrubava.
+view 0
+wait 100
+join 127.0.0.1:25599
+wait 700
+cmd gamemode creative
+wait 20
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd fill -8 -60 -8 8 -50 12 air
+cmd tp @s 0.5 -60 0.5 0 0
+cmd setblock 0 -59 3 minecraft:beehive[facing=north,honey_level=5]{bees:[{entity_data:{id:"minecraft:bee",HasNectar:1b},min_ticks_in_hive:99999,ticks_in_hive:0},{entity_data:{id:"minecraft:bee",HasNectar:1b},min_ticks_in_hive:99999,ticks_in_hive:0},{entity_data:{id:"minecraft:bee"},min_ticks_in_hive:99999,ticks_in_hive:0},{entity_data:{id:"minecraft:bee"},min_ticks_in_hive:99999,ticks_in_hive:0},{entity_data:{id:"minecraft:bee",Age:-9000},min_ticks_in_hive:99999,ticks_in_hive:0}]}
+wait 80
+shot colmeia
+sneak on
+wait 20
+shot colmeia-agachado
+sneak off
+cmd setblock 0 -60 3 minecraft:campfire
+wait 40
+shot colmeia-fumaca
+cmd setblock 0 -60 3 minecraft:air
+cmd setblock 3 -59 3 minecraft:beehive[honey_level=2]
+cmd setblock 0 -59 3 minecraft:air
+cmd setblock 5 -60 3 minecraft:poppy
+cmd summon minecraft:bee 0.5 -58.47 2.0 {NoAI:1b,Tags:["realisticbees.ignorebee","a"],HasNectar:1b,hive_pos:[I;3,-59,3],flower_pos:[I;5,-60,3]}
+wait 60
+shot abelha
+cmd kill @e[tag=a]
+# liquidos
+cmd setblock 0 -59 3 minecraft:water_cauldron[level=3]
+wait 40
+shot caldeirao
+cmd setblock 0 -59 3 create:fluid_tank{TankContent:{Fluid:{id:"minecraft:water",amount:8000}},Size:1,Height:1}
+wait 60
+shot tanque
+cmd setblock 0 -59 3 create:basin
+wait 40
+shot bacia
+cmd setblock 0 -59 3 minecraft:chest{Items:[{Slot:0b,id:"minecraft:diamond",count:5}]}
+wait 40
+shot bau
+cmd setblock 0 -59 3 minecraft:air
+quit

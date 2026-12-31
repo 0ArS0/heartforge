@@ -1,27 +1,22 @@
 package dev.porting.balance.client;
 
-import java.util.List;
+import dev.porting.balance.tier.BeeSight;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.animal.Bee;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BeehiveBlock;
-import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.network.PacketDistributor;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.EntityAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IEntityComponentProvider;
-import snownee.jade.api.IServerDataProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.IWailaClientRegistration;
-import snownee.jade.api.IWailaCommonRegistration;
 import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 import snownee.jade.api.config.IPluginConfig;
@@ -31,23 +26,18 @@ import snownee.jade.api.theme.IThemeHelper;
  * What the eye learns from a hive and from a bee (the box Jade draws at the top of the screen). Jade alone counts the
  * bees and the honey; here the hive also says how many fit, who is out in the fields, whether smoke keeps it calm and
  * what stops it, and the bee says where its home and its flower are. Loaded only when Jade is present (it finds the
- * annotation by itself); if this side has no answer from the server, Jade's own two lines stay.
+ * annotation by itself). What only the server knows comes by our own messages (tier/BeeSight), never through Jade, which
+ * must stay off the server; while there is no answer, Jade's own lines stay.
  */
 @WailaPlugin
 public final class BeesOnSight implements IWailaPlugin {
     private static final ResourceLocation HIVE = id("hive_on_sight"), BEE = id("bee_on_sight");
     private static final ResourceLocation JADE_HIVE = ResourceLocation.withDefaultNamespace("beehive");
     private static final String T = "comamigos_balance.bees.";
-    private static final int HOME_RANGE = 32;
+    private static final long ASK_MS = 500, STALE_MS = 3000;
 
     private static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath("comamigos_balance", path);
-    }
-
-    @Override
-    public void register(IWailaCommonRegistration r) {
-        r.registerBlockDataProvider(Hive.INSTANCE, BeehiveBlockEntity.class);
-        r.registerEntityDataProvider(OneBee.INSTANCE, Bee.class);
     }
 
     @Override
@@ -56,25 +46,22 @@ public final class BeesOnSight implements IWailaPlugin {
         r.registerEntityComponent(OneBee.INSTANCE, Bee.class);
     }
 
-    /** How many bees fit in a hive: 3 by the game's own rule, more when the pack's bees are small. */
-    private static int room() {
-        if (room < 0) {
-            room = BeehiveBlockEntity.MAX_OCCUPANTS;
-            try {
-                roomField = Class.forName("com.serilum.realisticbees_common_neoforge.config.ConfigHandler").getField("beeHiveBeeSpace");
-            } catch (ReflectiveOperationException | LinkageError ignored) {
-                // not in this pack
-            }
-        }
-        try {
-            return roomField == null ? room : roomField.getInt(null);
-        } catch (ReflectiveOperationException e) {
-            return room;
-        }
-    }
+    private static BeeSight.Look wanted;
+    private static long wantedAt;
 
-    private static int room = -1;
-    private static java.lang.reflect.Field roomField;
+    /** What the server last said of this hive or bee (null while it has not), asking again twice a second. */
+    private static CompoundTag ask(BeeSight.Look what) {
+        long now = System.currentTimeMillis();
+        if (!what.equals(wanted) || now - wantedAt >= ASK_MS) {
+            var net = Minecraft.getInstance().getConnection();
+            if (net == null || !net.hasChannel(BeeSight.Look.TYPE)) return null;     // a server that does not know the question
+            wanted = what;
+            wantedAt = now;
+            PacketDistributor.sendToServer(what);
+        }
+        BeeSight.Seen seen = BeeSight.last;
+        return seen != null && seen.what().equals(what) && now - BeeSight.lastAt < STALE_MS ? seen.tag() : null;
+    }
 
     private static Component line(String key, ChatFormatting color, Object... args) {
         return Component.translatable(T + key, args).withStyle(color);
@@ -84,44 +71,14 @@ public final class BeesOnSight implements IWailaPlugin {
         return IThemeHelper.get().info(d.getInt(key));
     }
 
-    enum Hive implements IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
+    enum Hive implements IBlockComponentProvider {
         INSTANCE;
 
         @Override
-        public void appendServerData(CompoundTag data, BlockAccessor a) {
-            if (!(a.getBlockEntity() instanceof BeehiveBlockEntity hive)) return;
-            Level level = a.getLevel();
-            BlockPos pos = a.getPosition();
-            CompoundTag d = new CompoundTag();
-            int pollen = 0, young = 0;
-            List<BeehiveBlockEntity.Occupant> in = hive.collectComponents().getOrDefault(DataComponents.BEES, List.of());
-            for (BeehiveBlockEntity.Occupant o : in) {
-                CompoundTag bee = o.entityData().copyTag();
-                if (bee.getBoolean("HasNectar")) pollen++;
-                if (bee.getInt("Age") < 0) young++;
-            }
-            d.putInt("in", in.size());
-            d.putInt("room", room());
-            d.putInt("pollen", pollen);
-            d.putInt("young", young);
-            d.putInt("out", level.getEntitiesOfClass(Bee.class, new AABB(pos).inflate(HOME_RANGE), b -> pos.equals(b.getHivePos())).size());
-            d.putBoolean("smoke", hive.isSedated());
-            BlockState s = a.getBlockState();
-            if (s.hasProperty(BeehiveBlock.FACING)) {
-                Direction front = s.getValue(BeehiveBlock.FACING);
-                BlockPos door = pos.relative(front);
-                d.putBoolean("shut", !level.getBlockState(door).getCollisionShape(level, door).isEmpty());
-            }
-            d.putBoolean("rest", level.isNight() || level.isRaining());
-            data.put("hf_hive", d);
-        }
-
-        @Override
         public void appendTooltip(ITooltip tip, BlockAccessor a, IPluginConfig config) {
-            CompoundTag all = a.getServerData();
             BlockState s = a.getBlockState();
-            if (!all.contains("hf_hive") || !s.hasProperty(BeehiveBlock.HONEY_LEVEL)) return;
-            CompoundTag d = all.getCompound("hf_hive");
+            CompoundTag d = ask(new BeeSight.Look(a.getPosition(), -1));
+            if (d == null || !s.hasProperty(BeehiveBlock.HONEY_LEVEL)) return;
             IThemeHelper t = IThemeHelper.get();
             int in = d.getInt("in"), out = d.getInt("out"), honey = s.getValue(BeehiveBlock.HONEY_LEVEL);
             boolean full = honey >= BeehiveBlock.MAX_HONEY_LEVELS;
@@ -152,36 +109,8 @@ public final class BeesOnSight implements IWailaPlugin {
         }
     }
 
-    enum OneBee implements IEntityComponentProvider, IServerDataProvider<EntityAccessor> {
+    enum OneBee implements IEntityComponentProvider {
         INSTANCE;
-
-        @Override
-        public void appendServerData(CompoundTag data, EntityAccessor a) {
-            if (!(a.getEntity() instanceof Bee bee)) return;
-            Level level = a.getLevel();
-            CompoundTag d = new CompoundTag();
-            BlockPos home = bee.getHivePos();
-            if (home != null) {
-                d.putInt("home", away(bee, home));
-                if (level.isLoaded(home)) {
-                    BlockState s = level.getBlockState(home);
-                    if (s.hasProperty(BeehiveBlock.HONEY_LEVEL)) d.putInt("honey", s.getValue(BeehiveBlock.HONEY_LEVEL));
-                }
-            }
-            BlockPos flower = bee.getSavedFlowerPos();
-            if (flower != null && level.isLoaded(flower)) {
-                BlockState s = level.getBlockState(flower);
-                if (!s.isAir()) {
-                    d.putInt("flower", away(bee, flower));
-                    d.putString("flower_name", s.getBlock().getDescriptionId());
-                }
-            }
-            data.put("hf_bee", d);
-        }
-
-        private static int away(Bee bee, BlockPos to) {
-            return (int) Math.round(Math.sqrt(to.distToCenterSqr(bee.position())));
-        }
 
         @Override
         public void appendTooltip(ITooltip tip, EntityAccessor a, IPluginConfig config) {
@@ -189,8 +118,8 @@ public final class BeesOnSight implements IWailaPlugin {
             if (bee.hasStung()) tip.add(line("bee.stung", ChatFormatting.RED));
             else if (bee.isAngry()) tip.add(line("bee.angry", ChatFormatting.RED));
             if (bee.hasNectar()) tip.add(line("bee.pollen", ChatFormatting.GOLD));
-            if (!a.getServerData().contains("hf_bee")) return;
-            CompoundTag d = a.getServerData().getCompound("hf_bee");
+            CompoundTag d = ask(new BeeSight.Look(BlockPos.ZERO, bee.getId()));
+            if (d == null) return;
             if (!d.contains("home")) tip.add(line("bee.homeless", ChatFormatting.GRAY));
             else if (d.contains("honey")) tip.add(Component.translatable(T + "bee.home_honey", blocks(d, "home"), blocks(d, "honey"), BeehiveBlock.MAX_HONEY_LEVELS));
             else tip.add(Component.translatable(T + "bee.home", blocks(d, "home")));

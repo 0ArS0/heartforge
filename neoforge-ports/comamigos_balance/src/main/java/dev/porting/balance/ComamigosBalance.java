@@ -44,6 +44,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.TakenHearts.registerPayload(modBus);
         dev.porting.balance.tier.LineageNet.register(modBus);
         dev.porting.balance.tier.Omen.registerPayload(modBus);
+        dev.porting.balance.tier.BeeSight.registerPayload(modBus);        // o que o servidor sabe da colmeia para quem olha
         modBus.addListener(AddPackFindersEvent.class, event -> {
             if (event.getPackType() == PackType.SERVER_DATA) {
                 event.addPackFinders(

@@ -351,3 +351,6 @@ guarda líquido, o ajuste do Thirst Was Taken (`jade.MixinFluidView`) falha em s
 failure`) e para o servidor inteiro. Ele liga sem erro nenhum; só cai quando alguém olha. Por isso o Jade fica na lista
 "só cliente", e informação que depende do servidor tem de ser enviada pelo nosso mod. Confira esse tipo de coisa
 entrando num servidor de teste, não só no mundo solo.
+
+Colmeia e abelha já funcionam assim: `tier/BeeSight` pergunta ao servidor e `client/BeesOnSight` só desenha a resposta.
+O roteiro `abelhas-servidor.txt` entra num servidor de teste e fotografa as duas, mais blocos com líquido.
