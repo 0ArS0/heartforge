@@ -1,0 +1,6 @@
+{
+	"extraBeeSpawnsPerBee": { "value": 3 },
+	"beeHiveBeeSpace": { "value": 20 },
+	"preventBeeCampfireDamage": { "value": true },
+	"nectarDeliveriesPerHoneyLevel": { "value": 4 }
+}

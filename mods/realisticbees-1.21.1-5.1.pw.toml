@@ -1,0 +1,13 @@
+name = "realisticbees-1.21.1-5.1"
+filename = "realisticbees-1.21.1-5.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/tG6HkcWx/versions/m7kX0Amf/realisticbees-1.21.1-5.1.jar"
+hash-format = "sha1"
+hash = "6fc48f530feb1d594cc5256bdd3cb5625574f411"
+
+[update]
+[update.modrinth]
+mod-id = "tG6HkcWx"
+version = "m7kX0Amf"
