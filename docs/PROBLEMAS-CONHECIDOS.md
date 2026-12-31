@@ -309,6 +309,13 @@ duas mexem nela ao mesmo tempo, e um erro ali derruba a conexão. Aconteceu com 
 bastou, porque ele muda de forma (`ConcurrentModificationException` em 02/12/2026, `NullPointerException` em 28/12/2026).
 `SnappySoundGuardMixin` passa o som para a linha do desenho. Proteção nova desse tipo faz o mesmo. A pilha fica em `debug/disconnect-*.txt`.
 
+## O jogo fecha ao entrar no servidor depois de um mundo solo (ou o contrário)
+
+Os números internos dos blocos mudam entre um mundo solo e o servidor. O Roxy guarda uma tabela de cores por número, feita uma vez só
+(`RoxyColorBridge.MAPPERS`), e depois da troca o terreno distante pergunta a cor ao mod errado: `Cannot get property ... does not exist in Block{...}`
+com `ModelBakerySubsystem` na pilha (21/11, 03/12 e 31/12/2026). O bloco e o mod que aparecem no erro não têm culpa. `VoxyColorIds` esvazia a tabela
+quando os números mudam. Sem ele, o contorno é fechar o jogo antes de trocar. Outro mod que guarde coisas pelo número do bloco terá o mesmo defeito.
+
 ## Criatura pintada com a imagem de outra coisa (dragão sem corpo, asas em placas douradas)
 
 O arquivo está certo e o mod pede o certo; quem está errada é a imagem guardada na placa de vídeo sob o número daquela textura. Aconteceu com o
