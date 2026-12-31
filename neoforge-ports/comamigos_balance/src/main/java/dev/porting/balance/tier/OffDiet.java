@@ -26,12 +26,15 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  * A race's diet used to refuse the bite outright, which also locked those races out of every feat that asks for a
  * given food to be eaten. Now the bite goes down (see OriginDietMixin, which turns the refusal into a mark here) and
  * the body simply gets nothing out of it: hunger and saturation return to what they were before the bite, the good
- * effects the food brought are dropped, and the stomach turns for a while.
+ * effects the food brought are dropped, and the stomach turns for a while. What opens a path instead of feeding (the
+ * Third Eye of the Demon's Dream) stays: see the tag "survives_off_diet".
  */
 public final class OffDiet {
     private OffDiet() {}
 
     static final int NAUSEA_TICKS = 200;
+    private static final net.minecraft.tags.TagKey<MobEffect> SURVIVES = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.MOB_EFFECT,
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("comamigos_balance", "survives_off_diet"));
 
     private record Bite(Item item, int food, float saturation, Set<Holder<MobEffect>> had) {}
 
@@ -118,7 +121,7 @@ public final class OffDiet {
             starve(p, b);
             SETTLING.put(p.getUUID(), b);
             for (MobEffectInstance fx : java.util.List.copyOf(p.getActiveEffects())) {
-                if (fx.getEffect().value().getCategory() == MobEffectCategory.BENEFICIAL && !b.had.contains(fx.getEffect())) p.removeEffect(fx.getEffect());
+                if (fx.getEffect().value().getCategory() == MobEffectCategory.BENEFICIAL && !fx.getEffect().is(SURVIVES) && !b.had.contains(fx.getEffect())) p.removeEffect(fx.getEffect());
             }
             p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, NAUSEA_TICKS, 0, true, false, true));
             p.displayClientMessage(Component.translatableWithFallback("comamigos_balance.off_diet",

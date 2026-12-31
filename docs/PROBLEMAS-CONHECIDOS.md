@@ -326,3 +326,9 @@ dragão de fogo em 28/12/2026, no meio de uma sessão longa, vivo e morto, com e
 `TextureWatch` mede a textura das criaturas à vista contra o arquivo e recarrega a certa quando o tamanho não bate. Quando isso acontece, o
 `latest.log` ganha uma linha `Texture ... on the card and ... in its file`, e a imagem intrusa fica em `debug/heartforge-textura-*.png`: peça os
 dois a quem viu, porque são a pista do culpado. Ele só percebe troca por imagem de outro tamanho, e só olha a textura principal da criatura.
+
+## Comida que é chave de progresso não funciona para algumas linhagens
+
+A dieta da linhagem (`OffDiet`) apaga os efeitos bons da comida errada. Se o efeito é o que abre um caminho (o Terceiro
+Olho da fruta do Sonho do Demônio, sem o qual o Occultism não anda), ele tem de sobreviver: acrescente-o em
+`data/comamigos_balance/tags/mob_effect/survives_off_diet.json`. Ao adicionar um mod, procure comidas desse tipo.
