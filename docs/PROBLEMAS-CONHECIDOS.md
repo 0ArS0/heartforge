@@ -309,6 +309,17 @@ duas mexem nela ao mesmo tempo, e um erro ali derruba a conexão. Aconteceu com 
 bastou, porque ele muda de forma (`ConcurrentModificationException` em 02/12/2026, `NullPointerException` em 28/12/2026).
 `SnappySoundGuardMixin` passa o som para a linha do desenho. Proteção nova desse tipo faz o mesmo. A pilha fica em `debug/disconnect-*.txt`.
 
+## O jogo fecha ao entrar no servidor depois de um mundo solo (ou o contrário)
+
+Os números internos dos blocos mudam entre um mundo solo e o servidor. O Roxy guarda uma tabela de cores por número, feita uma vez só
+(`RoxyColorBridge.MAPPERS`), e depois da troca o terreno distante pergunta a cor ao mod errado: `Cannot get property ... does not exist in Block{...}`
+com `ModelBakerySubsystem` na pilha (21/11, 03/12 e 31/12/2026). O bloco e o mod que aparecem no erro não têm culpa. `VoxyColorIds` esvazia a tabela
+quando os números mudam. Sem ele, o contorno é fechar o jogo antes de trocar. Outro mod que guarde coisas pelo número do bloco terá o mesmo defeito.
+
+Conferido em 2026-12-31 no pack completo, com um bloco de cada tipo dos mods em volta do ponto de chegada: sem o conserto o
+jogo fechou ao entrar (`Cannot get property ... create:packager`); com ele, entrou e seguiu. Para repetir: roteiro
+`solo-para-servidor.txt` com o servidor de teste ligado.
+
 ## Criatura pintada com a imagem de outra coisa (dragão sem corpo, asas em placas douradas)
 
 O arquivo está certo e o mod pede o certo; quem está errada é a imagem guardada na placa de vídeo sob o número daquela textura. Aconteceu com o
@@ -319,3 +330,15 @@ dragão de fogo em 28/12/2026, no meio de uma sessão longa, vivo e morto, com e
 `TextureWatch` mede a textura das criaturas à vista contra o arquivo e recarrega a certa quando o tamanho não bate. Quando isso acontece, o
 `latest.log` ganha uma linha `Texture ... on the card and ... in its file`, e a imagem intrusa fica em `debug/heartforge-textura-*.png`: peça os
 dois a quem viu, porque são a pista do culpado. Ele só percebe troca por imagem de outro tamanho, e só olha a textura principal da criatura.
+
+## Comida que é chave de progresso não funciona para algumas linhagens
+
+A dieta da linhagem (`OffDiet`) já apagou os efeitos bons da comida errada, e com eles o Terceiro Olho da fruta do Sonho
+do Demônio, sem o qual o Occultism não anda. Hoje a comida errada só não alimenta e dá enjoo; os efeitos ficam. Ao mexer
+na dieta, lembre que há comidas que são chave de progresso, não alimento.
+
+## Uma abelha solta do frasco vira quatro
+
+O Realistic Bees dá companheiras a toda abelha que vê pela primeira vez e só reconhece a origem das que nascem na natureza:
+as do frasco (Buzzier Bees) e do ovo também ganhavam, e o ciclo pegar e soltar multiplicava abelhas sem fim. `LoneBees`
+marca as que não vieram da natureza. Mod novo que guarde e solte criaturas: teste pegar e soltar uma abelha e conte.

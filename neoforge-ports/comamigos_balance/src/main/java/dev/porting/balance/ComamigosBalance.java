@@ -86,6 +86,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.PlacedBlocks.register(NeoForge.EVENT_BUS);    // o que a companhia construiu sai sem custo
         dev.porting.balance.tier.CannonSkips.register(NeoForge.EVENT_BUS);     // canhão de esquemas: deixar materiais de lado
         dev.porting.balance.tier.OffDiet.register(NeoForge.EVENT_BUS);         // comida fora da dieta: desce, mas não alimenta
+        dev.porting.balance.tier.LoneBees.register(NeoForge.EVENT_BUS);        // abelha solta do frasco ou do ovo vem sozinha
         dev.porting.balance.tier.InfernalIgnition.register(NeoForge.EVENT_BUS);   // Demônio: Ignição Infernal (agachado + G)
         dev.porting.balance.tier.DousedEmber.register(NeoForge.EVENT_BUS);  // Demônio: Brasa Apagada
         dev.porting.balance.tier.HolyWeakness.register(NeoForge.EVENT_BUS); // Demônio: Profano (fraqueza sagrada)
@@ -146,6 +147,7 @@ public class ComamigosBalance {
             dev.porting.balance.client.LineageHud.register(modBus, NeoForge.EVENT_BUS);   // lembrança acompanhada, avisos e a tela da linhagem no lugar da de origens
             dev.porting.balance.client.LineageGallery.register(modBus, NeoForge.EVENT_BUS);   // /linhagem: ver em si as formas das raças, só nesta tela
             dev.porting.balance.client.TextureWatch.register(modBus, NeoForge.EVENT_BUS);  // criatura pintada com a imagem de outra coisa
+            dev.porting.balance.client.VoxyColorIds.register(NeoForge.EVENT_BUS);   // trocar de mundo sem fechar o jogo
             dev.porting.balance.client.DragonWings.register(modBus, NeoForge.EVENT_BUS);   // as asas do Dracônico, em todas as etapas
             dev.porting.balance.client.DraconicClient.register(modBus);   // Dracônico: escamas, garras, brilho da Brasa
             dev.porting.balance.client.StoneTintFix.register(modBus);   // pedras tingidas do Waystones x terreno distante

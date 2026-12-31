@@ -239,6 +239,14 @@ public final class PhotoRig {
                 }
                 case "type" -> { if (mc.screen != null) for (char c : arg.toCharArray()) mc.screen.charTyped(c, 0); wait = 3; }   // writes on the open screen
                 case "stay" -> { state = 3; LOG.info("PHOTO stay: script over, game left open"); }   // ends the script without closing the game
+                case "join" -> {     // leaves the solo world and enters a server without closing the game ("join 127.0.0.1:25599")
+                    if (mc.level != null) mc.level.disconnect();
+                    mc.disconnect(new TitleScreen());
+                    net.minecraft.client.gui.screens.ConnectScreen.startConnecting(new TitleScreen(), mc,
+                            net.minecraft.client.multiplayer.resolver.ServerAddress.parseString(arg),
+                            new net.minecraft.client.multiplayer.ServerData("teste", arg, net.minecraft.client.multiplayer.ServerData.Type.OTHER), false, null);
+                    state = 1; wait = 0; idle = 0;
+                }
                 case "quit" -> { state = 3; mc.stop(); }
                 default -> LOG.warn("PHOTO unknown step {}", line);
             }

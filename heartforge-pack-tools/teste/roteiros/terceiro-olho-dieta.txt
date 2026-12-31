@@ -1,0 +1,50 @@
+# Quem so come carne sente todos os efeitos da comida errada, mas ela nao alimenta e da enjoo.
+# mods: occultism modonomicon curios geckolib smartbrainlib
+# No registro: a fome igual antes e depois; os efeitos com third_eye (essencia) e absorption + regeneration (maca), e nausea.
+view 0
+cmd gamemode survival
+wait 150
+cmd difficulty normal
+cmd time set noon
+cmd tp @s 0.5 -60 0.5
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin set @s neoorigins:class neoorigins:class_miner
+wait 60
+cmd item replace entity @s weapon.mainhand with occultism:demons_dream_essence 8
+cmd effect give @s minecraft:hunger 20 255
+wait 200
+cmd effect clear @s
+wait 10
+cmd data get entity @s foodLevel
+cmd data get entity @s foodSaturationLevel
+hold on
+wait 45
+hold off
+wait 10
+cmd data get entity @s foodLevel
+cmd data get entity @s foodSaturationLevel
+cmd data get entity @s active_effects
+shot essencia
+cmd effect clear @s
+cmd item replace entity @s weapon.mainhand with minecraft:golden_apple 8
+wait 10
+cmd data get entity @s foodLevel
+cmd data get entity @s foodSaturationLevel
+hold on
+wait 45
+hold off
+wait 10
+cmd data get entity @s foodLevel
+cmd data get entity @s foodSaturationLevel
+cmd data get entity @s active_effects
+shot maca-dourada
+# carne entra na dieta: aqui a fome tem de subir
+cmd effect clear @s
+cmd item replace entity @s weapon.mainhand with minecraft:cooked_beef 8
+wait 10
+hold on
+wait 45
+hold off
+wait 10
+cmd data get entity @s foodLevel
+quit

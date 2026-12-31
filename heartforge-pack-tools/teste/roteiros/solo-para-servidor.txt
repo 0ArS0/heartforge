@@ -1,0 +1,11 @@
+# Sai do mundo solo e entra no servidor de teste sem fechar o jogo: com Voxy, isso derrubava o jogo.
+# So no pack completo, com o servidor de teste ligado e blocos de muitos mods em volta do ponto de chegada.
+view 0
+wait 200
+shot no-solo
+join 127.0.0.1:25599
+wait 600
+shot no-servidor
+wait 200
+shot no-servidor-depois
+quit

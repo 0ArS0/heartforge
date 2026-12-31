@@ -1,4 +1,4 @@
-Mods do SERVIDOR - 192 jars (lista conferida com o servidor real em 2026-11-29)
+Mods do SERVIDOR - 195 jars (192 conferidos com o servidor real em 2026-11-29)
 Copiar da pasta mods da instancia para a pasta mods do servidor:
 
 AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar
@@ -14,6 +14,7 @@ artifacts-neoforge-13.2.5.jar
 Asterion-1.7.1-neoforge-mc1.21.1.jar
 attributefix-neoforge-1.21.1-21.1.3.jar
 balm-neoforge-1.21.1-21.0.67.jar
+blueprint-1.21.1-8.2.5.jar
 better_mob_combat_reimagined-1.1.18.jar
 better_nether_portals-1.21.1-1.0.0.jar
 bettercombat-neoforge-2.4.0+1.21.1.jar
@@ -22,6 +23,7 @@ BiomeBlends-neoforge-1.4.1.jar
 block_factorys_bosses-2.1.2-neo-1.21.1.jar
 BOMD-NeoForge-1.21-1.3.3.jar
 bookshelf-neoforge-1.21.1-21.1.81.jar
+buzzier_bees-1.21.1-7.0.1.jar
 born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar
 bosa-1.21.1-1.0.0.jar
 Botania-Revived-1.21.1-1.0.6-NeoForge.jar
@@ -150,6 +152,7 @@ prickle-neoforge-1.21.1-21.1.11.jar
 puffish_skills-0.19.2-1.21-neoforge.jar
 puzzleslib-v21.1.66-mc1.21.1+neoforge.jar
 Quark-4.1-488.jar
+realisticbees-1.21.1-5.1.jar
 rechiseled-1.2.6-neoforge-mc1.21.jar
 rechiseledcreate-1.1.1-neoforge-mc1.21.jar
 resourcefullib-neoforge-1.21-3.0.12.jar
@@ -286,4 +289,4 @@ wakes-1.21.1-NeoForge-1.4.1.jar
 waveycapes-neoforge-1.11.3-mc1.21.1.jar
 weatherglass-0.6.2-1.21.1-neoforge.jar
 
-Configs que tambem vao no servidor: config/comamigos_balance-common.toml, config/moogs_structures.json, config/iceandfire/iaf-common.json, config/neoorigins/content.toml, config/ftbquests/ (pasta inteira: livro de missoes Heartforge), config/too_many_bows.json e config/too_many_bows/ (arcos: saque e dano, de gen_arcos.py --configs), config/simplybows/config.toml (idem)
+Configs que tambem vao no servidor: config/comamigos_balance-common.toml, config/moogs_structures.json, config/iceandfire/iaf-common.json, config/neoorigins/content.toml, config/ftbquests/ (pasta inteira: livro de missoes Heartforge), config/too_many_bows.json e config/too_many_bows/ (arcos: saque e dano, de gen_arcos.py --configs), config/simplybows/config.toml (idem), config/serilum/realisticbees.json (abelhas: quantas por colmeia e quanto mel)
