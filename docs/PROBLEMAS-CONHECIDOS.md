@@ -316,6 +316,10 @@ Os números internos dos blocos mudam entre um mundo solo e o servidor. O Roxy g
 com `ModelBakerySubsystem` na pilha (21/11, 03/12 e 31/12/2026). O bloco e o mod que aparecem no erro não têm culpa. `VoxyColorIds` esvazia a tabela
 quando os números mudam. Sem ele, o contorno é fechar o jogo antes de trocar. Outro mod que guarde coisas pelo número do bloco terá o mesmo defeito.
 
+Conferido em 2026-12-31 no pack completo, com um bloco de cada tipo dos mods em volta do ponto de chegada: sem o conserto o
+jogo fechou ao entrar (`Cannot get property ... create:packager`); com ele, entrou e seguiu. Para repetir: roteiro
+`solo-para-servidor.txt` com o servidor de teste ligado.
+
 ## Criatura pintada com a imagem de outra coisa (dragão sem corpo, asas em placas douradas)
 
 O arquivo está certo e o mod pede o certo; quem está errada é a imagem guardada na placa de vídeo sob o número daquela textura. Aconteceu com o
