@@ -1162,7 +1162,7 @@ hash = "e25ac8cbb2e98c3753b51b40bc58c67bd1df572547572da08ce729e16f81ed56"
 
 [[files]]
 file = "config/bettervillage_1.properties"
-hash = "d68a6d45e44b7debb0afc845d61b08150a1d50010d0a3b3f1ade5be01823d05f"
+hash = "a684ec852621320bc190c776ac999b5db089f2ec062612340eb10365d662ca77"
 
 [[files]]
 file = "config/biomeparticleweather/config.txt"
@@ -4306,6 +4306,11 @@ hash = "45d37a89ea8bef341325381b1dbfb15c7b6de6b81cb4771513615d003850873a"
 metafile = true
 
 [[files]]
+file = "mods/blueprint-1.21.1-8.2.5.pw.toml"
+hash = "b67cf52862f9754433f6f0296354044ff81f656700776d44f97490915b57904f"
+metafile = true
+
+[[files]]
 file = "mods/bookshelf-neoforge-1.21.1-21.1.81.pw.toml"
 hash = "6481ea5e5f07208e0487880c01b4aa1bb73e79db8f822efbed1778dc909b5d60"
 metafile = true
@@ -4322,6 +4327,11 @@ hash = "b5a6e189d12022b837dde38f8256a4f0ab8f81264bfd23609283151e1240ee6a"
 [[files]]
 file = "mods/brutalbosses-1.21.1-8.6.jar"
 hash = "b401d41cb2419f519df4ad65c069578f424b1ea797fbfe28d7b48b868708d75a"
+
+[[files]]
+file = "mods/buzzier_bees-1.21.1-7.0.1.pw.toml"
+hash = "4190a00bc69ecc2f493559f34bf1628930d426411aba43ba5cbe778a79bdf194"
+metafile = true
 
 [[files]]
 file = "mods/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.pw.toml"
@@ -4581,7 +4591,7 @@ hash = "18d586d964bd4b7bb7e37f9b0bbfae1dff34eca8cd4ae10980d57b5e51adaba2"
 
 [[files]]
 file = "mods/heartforge-neoforge-1.21.1-1.0.0.jar"
-hash = "f6caadfdc5bb1e8e379cc8308760888060840b4aa71263263f0c1a9561107c92"
+hash = "cae9f5aa66388658d0819eb03e50bf233d061526f95d3edd58df68bf6f555479"
 
 [[files]]
 file = "mods/hoofprint-1.3.0+1.21.pw.toml"
@@ -4830,6 +4840,11 @@ metafile = true
 [[files]]
 file = "mods/puzzleslib-v21.1.66-mc1.21.1+neoforge.pw.toml"
 hash = "bcdfc475199f0a0de77c1f90c203719f9b8c8e695a77d804894a04cf429402d7"
+metafile = true
+
+[[files]]
+file = "mods/realisticbees-1.21.1-5.1.pw.toml"
+hash = "a6e3278f85bac32f7f6acd58f560ca6d07564350a601c303bdc9aca20480cedd"
 metafile = true
 
 [[files]]
