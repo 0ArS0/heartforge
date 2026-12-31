@@ -343,9 +343,11 @@ O Realistic Bees dá companheiras a toda abelha que vê pela primeira vez e só 
 as do frasco (Buzzier Bees) e do ovo também ganhavam, e o ciclo pegar e soltar multiplicava abelhas sem fim. `LoneBees`
 marca as que não vieram da natureza. Mod novo que guarde e solte criaturas: teste pegar e soltar uma abelha e conte.
 
-## Informação do Jade que só aparece em mundo solo
+## Não coloque o Jade no servidor: derruba
 
-O Jade desenha no cliente, mas o que só o servidor sabe (abelhas dentro da colmeia, conteúdo de baú, progresso de
-fornalha) vem do Jade **instalado no servidor**. Ele estava na lista "só cliente"; no mundo solo tudo aparecia e no
-servidor de verdade sobrava só a linha do mel. Desde 31/12/2026 ele fica nos dois lados. Informação nova no Jade se
-confere entrando num servidor, não só no cliente leve.
+O Jade desenha no cliente, mas o que só o servidor sabe (abelhas dentro da colmeia, conteúdo de baú) viria do Jade
+instalado no servidor. Em 31/12/2026 ele foi colocado lá e o servidor caiu em 15 minutos: ao olhar para um bloco que
+guarda líquido, o ajuste do Thirst Was Taken (`jade.MixinFluidView`) falha em servidor dedicado (`Critical injection
+failure`) e para o servidor inteiro. Ele liga sem erro nenhum; só cai quando alguém olha. Por isso o Jade fica na lista
+"só cliente", e informação que depende do servidor tem de ser enviada pelo nosso mod. Confira esse tipo de coisa
+entrando num servidor de teste, não só no mundo solo.
