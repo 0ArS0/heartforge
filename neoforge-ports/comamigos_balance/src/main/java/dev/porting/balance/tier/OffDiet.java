@@ -1,17 +1,12 @@
 package dev.porting.balance.tier;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodData;
@@ -25,18 +20,16 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 /**
  * A race's diet used to refuse the bite outright, which also locked those races out of every feat that asks for a
  * given food to be eaten. Now the bite goes down (see OriginDietMixin, which turns the refusal into a mark here) and
- * the body simply gets nothing out of it: hunger and saturation return to what they were before the bite, the good
- * effects the food brought are dropped, and the stomach turns for a while. What opens a path instead of feeding (the
- * Third Eye of the Demon's Dream) stays: see the tag "survives_off_diet".
+ * the body is not fed by it: hunger and saturation return to what they were before the bite and the stomach turns for
+ * a while. The effects the food carries stay, all of them (asked by the owner on 2026-12-31: a fruit that opens a path,
+ * a golden apple or a dish works for every race); only the Saturation effect goes, because it is food by another name.
  */
 public final class OffDiet {
     private OffDiet() {}
 
     static final int NAUSEA_TICKS = 200;
-    private static final net.minecraft.tags.TagKey<MobEffect> SURVIVES = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.MOB_EFFECT,
-            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("comamigos_balance", "survives_off_diet"));
 
-    private record Bite(Item item, int food, float saturation, Set<Holder<MobEffect>> had) {}
+    private record Bite(Item item, int food, float saturation, boolean fed) {}
 
     private static final Map<UUID, Bite> BITES = new HashMap<>();
     /** Bites that just ended: other mods still add their own share of the food after us, so it is taken back once more when the tick closes. */
@@ -65,9 +58,7 @@ public final class OffDiet {
             food = Math.min(food, settling.food);
             sat = Math.min(sat, settling.saturation);
         }
-        Set<Holder<MobEffect>> had = new HashSet<>();
-        for (MobEffectInstance e : p.getActiveEffects()) had.add(e.getEffect());
-        BITES.put(p.getUUID(), new Bite(stack.getItem(), food, sat, had));
+        BITES.put(p.getUUID(), new Bite(stack.getItem(), food, sat, p.hasEffect(MobEffects.SATURATION)));
     }
 
     public static boolean isFood(ItemStack stack) {
@@ -120,9 +111,7 @@ public final class OffDiet {
             if (b == null || b.item != e.getItem().getItem()) return;
             starve(p, b);
             SETTLING.put(p.getUUID(), b);
-            for (MobEffectInstance fx : java.util.List.copyOf(p.getActiveEffects())) {
-                if (fx.getEffect().value().getCategory() == MobEffectCategory.BENEFICIAL && !fx.getEffect().is(SURVIVES) && !b.had.contains(fx.getEffect())) p.removeEffect(fx.getEffect());
-            }
+            if (!b.fed) p.removeEffect(MobEffects.SATURATION);
             p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, NAUSEA_TICKS, 0, true, false, true));
             p.displayClientMessage(Component.translatableWithFallback("comamigos_balance.off_diet",
                     "Seu corpo rejeita o que engoliu: o estômago revira e nada disso te alimenta.").withStyle(ChatFormatting.DARK_RED), true);

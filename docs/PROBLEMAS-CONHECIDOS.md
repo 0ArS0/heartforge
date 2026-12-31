@@ -329,6 +329,6 @@ dois a quem viu, porque são a pista do culpado. Ele só percebe troca por image
 
 ## Comida que é chave de progresso não funciona para algumas linhagens
 
-A dieta da linhagem (`OffDiet`) apaga os efeitos bons da comida errada. Se o efeito é o que abre um caminho (o Terceiro
-Olho da fruta do Sonho do Demônio, sem o qual o Occultism não anda), ele tem de sobreviver: acrescente-o em
-`data/comamigos_balance/tags/mob_effect/survives_off_diet.json`. Ao adicionar um mod, procure comidas desse tipo.
+A dieta da linhagem (`OffDiet`) já apagou os efeitos bons da comida errada, e com eles o Terceiro Olho da fruta do Sonho
+do Demônio, sem o qual o Occultism não anda. Hoje a comida errada só não alimenta e dá enjoo; os efeitos ficam. Ao mexer
+na dieta, lembre que há comidas que são chave de progresso, não alimento.

@@ -1,6 +1,6 @@
-# Quem so come carne perde os efeitos bons da comida errada, menos o Terceiro Olho, que abre caminho em vez de alimentar.
+# Quem so come carne sente todos os efeitos da comida errada, mas ela nao alimenta e da enjoo.
 # mods: occultism modonomicon curios geckolib smartbrainlib
-# A essencia da sempre o Terceiro Olho e a sorte: no registro, depois de comer, tem de sobrar o olho e nunca "luck".
+# No registro: a fome igual antes e depois; os efeitos com third_eye (essencia) e absorption + regeneration (maca), e nausea.
 view 0
 cmd gamemode survival
 wait 150
@@ -10,6 +10,9 @@ cmd origin set @s neoorigins:origin neoorigins:draconic
 cmd origin set @s neoorigins:class neoorigins:class_miner
 wait 60
 cmd item replace entity @s weapon.mainhand with occultism:demons_dream_essence 8
+cmd effect give @s minecraft:hunger 20 80
+wait 200
+cmd effect clear @s
 wait 10
 food
 hold on
@@ -22,10 +25,12 @@ shot essencia
 cmd effect clear @s
 cmd item replace entity @s weapon.mainhand with minecraft:golden_apple 8
 wait 10
+food
 hold on
 wait 45
 hold off
 wait 10
+food
 cmd data get entity @s active_effects
 shot maca-dourada
 quit
