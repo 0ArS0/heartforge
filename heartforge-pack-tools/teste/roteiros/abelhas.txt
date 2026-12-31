@@ -1,0 +1,65 @@
+# O que o olho aprende de uma colmeia e de uma abelha, e quantas abelhas cada uma traz ao sair pela primeira vez.
+# mods: Jade realisticbees collective buzzier_bees blueprint (os que nao estao na instancia vem por HF_MODS_EXTRA)
+# No chat, "Test passed, count" conta as que estao fora. Ninho de 3 -> 12 (3 por abelha); frasco de abelha -> 1, nunca mais.
+view 0
+cmd gamemode creative
+wait 150
+cmd difficulty normal
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd fill -8 -60 -8 8 -50 12 air
+cmd tp @s 0.5 -60 0.5 0 0
+# colmeia cheia, com 5 dentro (2 com polen, 1 filhote), sem fumaca
+cmd setblock 0 -59 3 minecraft:beehive[facing=north,honey_level=5]{bees:[{entity_data:{id:"minecraft:bee",HasNectar:1b},min_ticks_in_hive:99999,ticks_in_hive:0},{entity_data:{id:"minecraft:bee",HasNectar:1b},min_ticks_in_hive:99999,ticks_in_hive:0},{entity_data:{id:"minecraft:bee"},min_ticks_in_hive:99999,ticks_in_hive:0},{entity_data:{id:"minecraft:bee"},min_ticks_in_hive:99999,ticks_in_hive:0},{entity_data:{id:"minecraft:bee",Age:-9000},min_ticks_in_hive:99999,ticks_in_hive:0}]}
+wait 60
+shot colmeia-cheia
+sneak on
+wait 20
+shot colmeia-agachado
+sneak off
+cmd setblock 0 -60 3 minecraft:campfire
+wait 40
+shot colmeia-fumaca
+cmd setblock 0 -59 2 minecraft:glass
+cmd setblock 0 -59 2 minecraft:air
+# vazia, com a entrada tapada
+cmd setblock 0 -60 3 minecraft:air
+cmd setblock 0 -59 3 minecraft:beehive[facing=south,honey_level=2]
+cmd setblock 0 -59 4 minecraft:stone
+wait 40
+shot colmeia-tapada
+cmd setblock 0 -59 4 minecraft:air
+# abelhas: com casa e flor, sem casa, furiosa
+cmd setblock 5 -60 3 minecraft:poppy
+cmd summon minecraft:bee 0.5 -58.6 2.0 {NoAI:1b,Tags:["realisticbees.ignorebee","a"],HasNectar:1b,hive_pos:[I;0,-59,3],flower_pos:[I;5,-60,3]}
+wait 40
+shot abelha-casa
+cmd kill @e[tag=a]
+cmd summon minecraft:bee 0.5 -58.6 2.0 {NoAI:1b,Tags:["realisticbees.ignorebee","b"],AngerTime:6000}
+wait 40
+shot abelha-sem-casa
+cmd kill @e[type=bee]
+# quantas saem de um ninho de 3
+cmd setblock 0 -59 3 minecraft:bee_nest[facing=north]{bees:[{entity_data:{id:"minecraft:bee"},min_ticks_in_hive:20,ticks_in_hive:0},{entity_data:{id:"minecraft:bee"},min_ticks_in_hive:20,ticks_in_hive:0},{entity_data:{id:"minecraft:bee"},min_ticks_in_hive:20,ticks_in_hive:0}]}
+wait 200
+cmd execute if entity @e[type=bee]
+shot ninho-solto
+cmd setblock 0 -59 3 minecraft:air
+cmd kill @e[type=bee]
+wait 20
+# frasco: solta uma so
+cmd give @s buzzier_bees:bee_bottle 1
+cmd setblock 0 -60 2 minecraft:stone
+cmd tp @s 0.5 -60 0.5 0 40
+wait 20
+use
+wait 60
+cmd execute if entity @e[type=bee]
+shot frasco-solto
+cmd kill @e[type=bee]
+cmd tp @s 0.5 -60 0.5 0 0
+cmd summon buzzier_bees:moobloom 0.5 -60 5 {NoAI:1b}
+wait 40
+shot vaca-florida
+quit
