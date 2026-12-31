@@ -86,6 +86,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.PlacedBlocks.register(NeoForge.EVENT_BUS);    // o que a companhia construiu sai sem custo
         dev.porting.balance.tier.CannonSkips.register(NeoForge.EVENT_BUS);     // canhão de esquemas: deixar materiais de lado
         dev.porting.balance.tier.OffDiet.register(NeoForge.EVENT_BUS);         // comida fora da dieta: desce, mas não alimenta
+        dev.porting.balance.tier.LoneBees.register(NeoForge.EVENT_BUS);        // abelha solta do frasco ou do ovo vem sozinha
         dev.porting.balance.tier.InfernalIgnition.register(NeoForge.EVENT_BUS);   // Demônio: Ignição Infernal (agachado + G)
         dev.porting.balance.tier.DousedEmber.register(NeoForge.EVENT_BUS);  // Demônio: Brasa Apagada
         dev.porting.balance.tier.HolyWeakness.register(NeoForge.EVENT_BUS); // Demônio: Profano (fraqueza sagrada)

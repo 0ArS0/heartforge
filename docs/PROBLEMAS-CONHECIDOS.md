@@ -332,3 +332,9 @@ dois a quem viu, porque são a pista do culpado. Ele só percebe troca por image
 A dieta da linhagem (`OffDiet`) já apagou os efeitos bons da comida errada, e com eles o Terceiro Olho da fruta do Sonho
 do Demônio, sem o qual o Occultism não anda. Hoje a comida errada só não alimenta e dá enjoo; os efeitos ficam. Ao mexer
 na dieta, lembre que há comidas que são chave de progresso, não alimento.
+
+## Uma abelha solta do frasco vira quatro
+
+O Realistic Bees dá companheiras a toda abelha que vê pela primeira vez e só reconhece a origem das que nascem na natureza:
+as do frasco (Buzzier Bees) e do ovo também ganhavam, e o ciclo pegar e soltar multiplicava abelhas sem fim. `LoneBees`
+marca as que não vieram da natureza. Mod novo que guarde e solte criaturas: teste pegar e soltar uma abelha e conte.

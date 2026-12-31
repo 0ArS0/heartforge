@@ -30,13 +30,15 @@ cmd setblock 0 -59 4 minecraft:stone
 wait 40
 shot colmeia-tapada
 cmd setblock 0 -59 4 minecraft:air
-# abelhas: com casa e flor, sem casa, furiosa
+# abelhas: com casa e flor, sem casa e furiosa (a mira passa a 1.62 do chao)
+cmd setblock 3 -59 3 minecraft:beehive[honey_level=2]
+cmd setblock 0 -59 3 minecraft:air
 cmd setblock 5 -60 3 minecraft:poppy
-cmd summon minecraft:bee 0.5 -58.6 2.0 {NoAI:1b,Tags:["realisticbees.ignorebee","a"],HasNectar:1b,hive_pos:[I;0,-59,3],flower_pos:[I;5,-60,3]}
+cmd summon minecraft:bee 0.5 -58.47 2.0 {NoAI:1b,Tags:["realisticbees.ignorebee","a"],HasNectar:1b,hive_pos:[I;3,-59,3],flower_pos:[I;5,-60,3]}
 wait 40
 shot abelha-casa
 cmd kill @e[tag=a]
-cmd summon minecraft:bee 0.5 -58.6 2.0 {NoAI:1b,Tags:["realisticbees.ignorebee","b"],AngerTime:6000}
+cmd summon minecraft:bee 0.5 -58.47 2.0 {NoAI:1b,Tags:["realisticbees.ignorebee","b"],AngerTime:6000}
 wait 40
 shot abelha-sem-casa
 cmd kill @e[type=bee]
@@ -57,6 +59,16 @@ use
 wait 60
 cmd execute if entity @e[type=bee]
 shot frasco-solto
+cmd kill @e[type=bee]
+cmd tp @s 0.5 -60 0.5 0 0
+# ovo: uma so
+cmd give @s minecraft:bee_spawn_egg 1
+cmd tp @s 0.5 -60 0.5 0 40
+cmd item replace entity @s weapon.mainhand with minecraft:bee_spawn_egg
+wait 20
+use
+wait 60
+cmd execute if entity @e[type=bee]
 cmd kill @e[type=bee]
 cmd tp @s 0.5 -60 0.5 0 0
 cmd summon buzzier_bees:moobloom 0.5 -60 5 {NoAI:1b}

@@ -134,7 +134,7 @@ public final class BeesOnSight implements IWailaPlugin {
             else if (full && in + out > 0) tip.add(line("hive.guarded", ChatFormatting.RED));
             if (d.getBoolean("shut")) tip.add(line("hive.shut", ChatFormatting.RED));
             if (in + out == 0) tip.add(line("hive.empty", ChatFormatting.GRAY));
-            if (!a.showDetails()) return;
+            if (!a.showDetails() && !a.getPlayer().isShiftKeyDown()) return;      // the pack leaves Jade's own key unbound
             if (d.getInt("pollen") > 0) tip.add(Component.translatable(T + "hive.pollen", blocks(d, "pollen")));
             if (d.getInt("young") > 0) tip.add(Component.translatable(T + "hive.young", blocks(d, "young")));
             if (d.getBoolean("rest") && in > 0) tip.add(line("hive.rest", ChatFormatting.GRAY));
