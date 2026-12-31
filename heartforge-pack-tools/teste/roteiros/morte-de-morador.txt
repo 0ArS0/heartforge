@@ -1,0 +1,33 @@
+# O aviso de morte de um morador so chega a quem ele confia (75 ou mais), a quem o contratou ou anda com ele.
+# mods: villager_retaliation toucanlib owo-lib architectury
+# No chat devem aparecer SO a morte de "Amigo" e a de "Limite"; nunca "Estranho", "Quase" nem "Inimigo".
+view 0
+cmd gamemode creative
+wait 150
+cmd difficulty normal
+cmd time set noon
+cmd tp @s 0.5 -60 0.5
+cmd summon minecraft:villager 3 -60 3 {Tags:["estranho"],NoAI:1b,CustomName:'"Estranho"'}
+cmd summon minecraft:villager 1 -60 3 {Tags:["quase"],NoAI:1b,CustomName:'"Quase"'}
+cmd summon minecraft:villager -1 -60 3 {Tags:["limite"],NoAI:1b,CustomName:'"Limite"'}
+cmd summon minecraft:villager -3 -60 3 {Tags:["amigo"],NoAI:1b,CustomName:'"Amigo"'}
+cmd summon minecraft:villager 5 -60 3 {Tags:["inimigo"],NoAI:1b,CustomName:'"Inimigo"'}
+cmd summon minecraft:pillager 0 -60 9 {Tags:["pil"],NoAI:1b,PersistenceRequired:1b}
+wait 40
+cmd vr admin villager reputation set @e[tag=quase] @p 74
+cmd vr admin villager reputation set @e[tag=limite] @p 75
+cmd vr admin villager reputation set @e[tag=amigo] @p 400
+cmd vr admin villager reputation set @e[tag=inimigo] @p -500
+wait 20
+cmd damage @e[tag=estranho,limit=1] 1000 minecraft:arrow by @e[tag=pil,limit=1]
+wait 20
+cmd damage @e[tag=quase,limit=1] 1000 minecraft:arrow by @e[tag=pil,limit=1]
+wait 20
+cmd damage @e[tag=limite,limit=1] 1000 minecraft:arrow by @e[tag=pil,limit=1]
+wait 20
+cmd damage @e[tag=amigo,limit=1] 1000 minecraft:arrow by @e[tag=pil,limit=1]
+wait 20
+cmd damage @e[tag=inimigo,limit=1] 1000 minecraft:arrow by @e[tag=pil,limit=1]
+wait 40
+shot morador
+quit
