@@ -342,3 +342,10 @@ na dieta, lembre que há comidas que são chave de progresso, não alimento.
 O Realistic Bees dá companheiras a toda abelha que vê pela primeira vez e só reconhece a origem das que nascem na natureza:
 as do frasco (Buzzier Bees) e do ovo também ganhavam, e o ciclo pegar e soltar multiplicava abelhas sem fim. `LoneBees`
 marca as que não vieram da natureza. Mod novo que guarde e solte criaturas: teste pegar e soltar uma abelha e conte.
+
+## Informação do Jade que só aparece em mundo solo
+
+O Jade desenha no cliente, mas o que só o servidor sabe (abelhas dentro da colmeia, conteúdo de baú, progresso de
+fornalha) vem do Jade **instalado no servidor**. Ele estava na lista "só cliente"; no mundo solo tudo aparecia e no
+servidor de verdade sobrava só a linha do mel. Desde 31/12/2026 ele fica nos dois lados. Informação nova no Jade se
+confere entrando num servidor, não só no cliente leve.
