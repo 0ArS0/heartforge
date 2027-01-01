@@ -3,7 +3,7 @@ const Som = {
   get mesa() { return DATA.sons.mesa; }, get pico() { return DATA.sons.pico; }, last: {}, want: true, c: null, b: {}, vol: 0.45,
   async on() {
     if (!this.c) {
-      const c = this.c = new (window.AudioContext || window.webkitAudioContext)(), lim = c.createDynamicsCompressor(); this.g = c.createGain(); this.g.gain.value = 0.85; lim.threshold.value = -14; lim.ratio.value = 5; lim.attack.value = 0.002; lim.release.value = 0.18; this.g.connect(lim); this.out = c.createGain(); lim.connect(this.out); this.out.connect(c.destination); this.level(this.vol);
+      const c = this.c = new (window.AudioContext || window.webkitAudioContext)(), lim = c.createDynamicsCompressor(); this.g = c.createGain(); this.g.gain.value = 0.85; lim.threshold.value = -7; lim.ratio.value = 4; lim.knee.value = 8; lim.attack.value = 0.006; lim.release.value = 0.3; this.g.connect(lim); this.out = c.createGain(); lim.connect(this.out); this.out.connect(c.destination); this.level(this.vol);
       await Promise.all(Object.entries(DATA.sons.voz).map(async ([n, all]) => { this.b[n] = await Promise.all(all.map(s => c.decodeAudioData(Uint8Array.from(atob(s), q => q.charCodeAt(0)).buffer))); }));
     }
     if (this.c.state !== 'running') await this.c.resume(); this.show();
