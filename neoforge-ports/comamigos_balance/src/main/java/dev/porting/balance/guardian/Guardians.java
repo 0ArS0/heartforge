@@ -36,6 +36,10 @@ public final class Guardians {
             EntityType.Builder.<Guardian>of((t, l) -> new Guardian(t, l, Guardian.Kind.RINGER), MobCategory.MONSTER).sized(3.0f, 5.0f).eyeHeight(4.1f)
                     .clientTrackingRange(8).updateInterval(1).build("sineiro_afogado"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<Guardian>> CROWNED = ENTITIES.register("coroado_do_inverno", () ->
+            EntityType.Builder.<Guardian>of((t, l) -> new Guardian(t, l, Guardian.Kind.CROWNED), MobCategory.MONSTER).sized(2.8f, 4.3f).eyeHeight(3.9f)
+                    .clientTrackingRange(8).updateInterval(1).build("coroado_do_inverno"));
+
     private static BlockBehaviour.Properties hidden() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(-1, 3600000).sound(SoundType.STONE).noLootTable().isValidSpawn((s, l, p, e) -> false)
                 .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK);
@@ -43,8 +47,9 @@ public final class Guardians {
 
     public static final DeferredBlock<Seat.SeatBlock> SEAT_KNIGHT = BLOCKS.registerBlock("assento_cavaleiro", Seat.SeatBlock::new, hidden());
     public static final DeferredBlock<Seat.SeatBlock> SEAT_RINGER = BLOCKS.registerBlock("assento_sineiro", Seat.SeatBlock::new, hidden());
+    public static final DeferredBlock<Seat.SeatBlock> SEAT_CROWNED = BLOCKS.registerBlock("assento_coroado", Seat.SeatBlock::new, hidden());
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<Seat>> SEAT_TYPE = TYPES.register("assento",
-            () -> BlockEntityType.Builder.of(Seat::new, SEAT_KNIGHT.get(), SEAT_RINGER.get()).build(null));
+            () -> BlockEntityType.Builder.of(Seat::new, SEAT_KNIGHT.get(), SEAT_RINGER.get(), SEAT_CROWNED.get()).build(null));
 
     private static final DeferredRegister<StructureType<?>> STRUCTURES = DeferredRegister.create(Registries.STRUCTURE_TYPE, ComamigosBalance.MOD_ID);
     private static final DeferredRegister<StructurePieceType> PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, ComamigosBalance.MOD_ID);
@@ -81,6 +86,7 @@ public final class Guardians {
         modBus.addListener(EntityAttributeCreationEvent.class, e -> {
             e.put(KNIGHT.get(), Guardian.attributes().build());
             e.put(RINGER.get(), Guardian.attributes().build());
+            e.put(CROWNED.get(), Guardian.attributes().build());
         });
     }
 }

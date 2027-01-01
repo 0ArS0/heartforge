@@ -13,7 +13,7 @@ import net.minecraft.world.phys.Vec3;
  * make the same one from the same instant of the movement: the server asks whom it finds, the client draws it. Who is in the air when it passes feels nothing.
  */
 public final class Wave {
-    public final boolean fire;
+    public final boolean fire, cold;
     public final double x, y, z;
     public final Vec3 way;                                                        // null: all around
     public float last, r;
@@ -21,8 +21,9 @@ public final class Wave {
     final float harm;
     final Set<UUID> struck = new HashSet<>();
 
-    private Wave(boolean fire, Vec3 at, Vec3 way, float r, float speed, float far, float harm) {
+    private Wave(boolean fire, boolean cold, Vec3 at, Vec3 way, float r, float speed, float far, float harm) {
         this.fire = fire;
+        this.cold = cold;
         x = at.x;
         y = at.y;
         z = at.z;
@@ -37,14 +38,15 @@ public final class Wave {
     public static List<Wave> of(Guardian g, Motion.Event e) {
         Vec3 here = g.position();
         return switch (e.kind()) {
-            case "onda" -> List.of(new Wave(false, here, null, 0.3f, 9, 18, 0.9f));
-            case "roda" -> List.of(new Wave(true, here.add(g.turned(e.x(), 0, e.z())), null, 0.5f, 10.3f, 1.9f + 8.1f * e.force(), 0.6f));
+            case "onda" -> List.of(new Wave(false, false, here, null, 0.3f, 9, 18, 0.9f));
+            case "roda" -> List.of(new Wave(true, false, here.add(g.turned(e.x(), 0, e.z())), null, 0.5f, 10.3f, 1.9f + 8.1f * e.force(), 0.6f));
             case "brasa" -> {
                 float[] to = e.force() < 0.5f ? new float[] {-44, -22, 0, 22, 44} : new float[] {-33, -11, 11, 33};
                 List<Wave> all = new java.util.ArrayList<>();
-                for (float a : to) all.add(new Wave(true, here, g.turned((float) Math.sin(Math.toRadians(a)) * 16, 0, (float) Math.cos(Math.toRadians(a)) * 16), 3.9f, 14.4f, 19, 0.7f));
+                for (float a : to) all.add(new Wave(true, false, here, g.turned((float) Math.sin(Math.toRadians(a)) * 16, 0, (float) Math.cos(Math.toRadians(a)) * 16), 3.9f, 14.4f, 19, 0.7f));
                 yield all;
             }
+            case "nevasca" -> List.of(new Wave(false, true, here, null, 1.2f, 13, 11.5f, 0.9f));
             default -> List.of();
         };
     }

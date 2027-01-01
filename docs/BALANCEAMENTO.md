@@ -73,7 +73,7 @@ Rode no servidor de teste o comando de auditoria (`/heartforge auditgear`, só p
 equipamento e a era em que caiu. Item forte de mod novo cai, por padrão, na era I, e é aí que mora o perigo.
 Classifique cada um em `gen_tiers.py` antes de publicar.
 
-## Guardiões (Cavaleiro sem Juramento, Sineiro Afogado)
+## Guardiões (Cavaleiro sem Juramento, Sineiro Afogado, Coroado do Inverno)
 
 A força acompanha a era do mundo no momento em que o guardião acorda. Valores em `guardian/Guardian.java`.
 
@@ -128,7 +128,17 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   (era 0,9 a 1,45), emenda até 6 golpes (era 4) com 84% de chance (era 62%), cada golpe volta 40% mais cedo, recompõe-se
   até 1,6 s antes entre golpes emendados, anda 14% mais rápido. O dano de cada golpe não muda, todo aviso continua do mesmo
   tamanho e sobra sempre ao menos 1,1 s depois do último golpe da sequência. Medido em 25 s, a 45%, 20% e 5% da vida:
-  Cavaleiro 6, 9 e 9 golpes; Sineiro 4, 6 e 7.
+  Cavaleiro 6, 9 e 9 golpes; Sineiro 4, 6 e 7; Coroado 5, 9 e 9.
+- **Coroado do Inverno** (mesma vida e mesmo golpe da tabela). Nove blocos de ponta a ponta: a cabeça e a garupa também
+  recebem golpe. Parte do dano de cada golpe: dentada 0,7; patada curta 0,8; cabeçada que salta atrás de quem recua 0,85;
+  garra 1,1; galhada que ara o chão 1,4 (pesado); cauda 0,9 (todo o lado de trás); inverno (pancada 1,0 e uma fila de gelo
+  que nasce do chão, 0,8); investida 1,35 (pesado); nevasca (onda 0,9, passa por baixo de quem pula, e dois anéis de gelo).
+  Segunda fase: bote 1,4 (pesado), fúria de três golpes (0,9, 0,9 e 1,5, o último pesado) e sopro (0,35 por vez, no máximo
+  a cada meio segundo, varrendo de um lado ao outro; atrás de uma pedra não há vento).
+  Frio: cada golpe dele gela quem acerta (o mesmo congelar da neve fofa: lentidão, e meio coração a cada 2 s quando cheio).
+  Passa com o tempo ou perto do fogo, e roupa de couro protege, como sempre. Alcance medido sem zona morta de 1 a 5,5 blocos.
+  Prêmio igual ao dos outros, com gelo compacto no lugar do ferro e um chifre ou um sino.
+  Quando ele cai, a neve do Círculo derrete e o chão floresce (só no Círculo, uma vez).
 - **A janela de quem luta**: depois da sequência ele respira de 1,2 a 2 s (0,9 a 1,5 s na segunda fase). Toda onda e toda
   brasa passa por baixo de quem pula. Cada pessoa que cai devolve 8% da vida dele: mandar gente morrendo não o vence.
 - **Não desiste**: a regra que faz sumir a criatura que mata a mesma pessoa duas vezes em 4 minutos não vale para eles.

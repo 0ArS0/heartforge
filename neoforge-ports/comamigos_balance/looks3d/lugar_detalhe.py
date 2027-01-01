@@ -232,6 +232,80 @@ def capela(S, way, W=3):
     S.herbs(0.22, ('short_grass', 'fern', 'short_grass', 'dead_bush'), 9, 38)
 
 
+def circulo(S):
+    """Ribbons that hang as cloth hangs, bells of ice under the ropes, those who knelt, firs bent by the snow, the sledges that brought the gifts."""
+    r = S.rng
+    for (kx, ky, kz), (n, st) in list(S.b.items()):                                # a ribbon is a cloth tied to the rope, not a cube; only those of the pole are long
+        if n != 'red_wool': continue
+        st.pop('ribbon', None); x, z = kx - S.h, kz - S.h
+        if math.hypot(x + 13.7, z + 7.2) < 7.5 or ky < 5 and math.hypot(x, z) < 14: continue
+        S.b[kx, ky, kz] = ('air', {}); up = S.b.get((kx, ky + 1, kz), ('air',))[0]
+        if up.endswith('_fence'):
+            axis = (1, 0) if abs(x) > abs(z) else (0, 1)
+            for s in (1, -1):
+                q = (kx + axis[0] * s, ky + 1, kz + axis[1] * s)
+                if S.b.get(q, ('air',))[0] == 'air': S.b[q] = ('red_wall_banner' if r.random() < 0.8 else 'brown_wall_banner', {'facing': DIRS[axis[0] * s, 0, axis[1] * s]})
+    for (kx, ky, kz), (n, st) in list(S.b.items()):                                # names: banners tied to the ropes and the pole
+        if n.endswith('_fence') and ky > 6 and S.b.get((kx, ky - 1, kz), ('air',))[0] == 'air' and r.random() < 0.20:
+            S.b[kx, ky - 1, kz] = ('chain', {'axis': 'y', 'waterlogged': 'false'})
+            if r.random() < 0.55: S.b[kx, ky - 2, kz] = ('bell', {'attachment': 'ceiling', 'facing': 'north', 'powered': 'false'}) if r.random() < 0.3 else ('chain', {'axis': 'y', 'waterlogged': 'false'})
+    for i, (x, z) in enumerate(((-5, -8), (4, -8), (8, -5), (-4, 10), (10, 1), (-11, 3), (-8, 8), (8, 7), (5, 11), (-10, -3), (11, -3), (2, 12))): kneeler(S, x, z, i)
+    for i in range(64):
+        a, d = r.uniform(0, 6.283), r.uniform(23, 36); x, z = d * math.sin(a), d * math.cos(a)
+        if z > 8 and abs(x) < 6 + 0.25 * z: continue
+        fir(S, math.floor(x), math.floor(z), int(r.integers(8, 19)))
+    # the way they came: posts with a cold light, and two sledges that were never taken home
+    for i, z in enumerate((33, 28, 23, 18)):
+        for s in (-1, 1):
+            if (i * 2 + s) % 5: S.post(4 * s + (i % 2), z, 'spruce_fence', 2, 'soul_lantern' if (i + s) % 3 else None)
+    for x0, z0 in ((-7, 24), (9, 27)):
+        y = S.top(x0, z0, 8)
+        for k in range(4):
+            for i in (0, 1): S.put(x0 + i, y, z0 + k, 'spruce_slab', type='bottom', waterlogged=False)
+        S.put(x0, y + 1, z0 + 1, 'barrel', facing='up', open=False); S.put(x0 + 1, y + 1, z0 + 2, 'hay_block', axis='x')
+        for i in (0, 1): S.put(x0 + i, y, z0 + 4, 'spruce_fence', waterlogged=False)
+        for q in range(2):
+            for k in range(-1, 5): 
+                if S.free(x0 + q, y - 1, z0 + k): S.put(x0 + q, y - 1, z0 + k, 'snow_block')
+    for _ in range(150):                                                          # drifts
+        a, d = r.uniform(0, 6.283), r.uniform(7, 36); x, z = d * math.sin(a), d * math.cos(a); y = S.top(x, z, 9)
+        if S.get(x, y - 1, z) in ('snow_block', 'coarse_dirt', 'gravel') and S.get(x, y, z) == 'air': S.put(x, y, z, 'snow', layers=int(r.integers(1, 5)))
+
+
+def kneeler(S, x, z, i):
+    """One who waited: stone by now, bowed to the middle of the ring, snow on the back. The step is the cloak, the wall is the trunk, a skull looks down."""
+    a = math.degrees(math.atan2(-x, -z)) % 360; side = ('south', 'east', 'north', 'west')[int((a + 45) // 90) % 4]; dx, _, dz = {v: k for k, v in DIRS.items()}[side]
+    y = S.top(x, z, 7)
+    while S.get(x, y - 1, z) == 'snow': y -= 1
+    S.put(x - dx, y, z - dz, 'deepslate_tile_stairs', True, facing=side, half='bottom', shape='straight', waterlogged=False)
+    S.put(x, y, z, 'polished_deepslate', True)
+    turn = {'south': 8, 'west': 12, 'north': 0, 'east': 4}[side]
+    if i % 4 != 3: S.put(x, y + 1, z, 'skeleton_skull', True, rotation=turn, powered=False)
+    else: S.put(x, y + 1, z, 'snow', True, layers=2)
+    if i % 3 == 0: S.put(x + dx, y, z + dz, 'candle', True, candles=1 + i % 3, lit=False, waterlogged=False)
+    elif i % 3 == 1: S.put(x + dx, y, z + dz, 'red_carpet', True)
+
+
+def fir(S, x, z, h):
+    """A spruce under snow: skirts of boughs, narrow at the top, white on every ledge."""
+    y0 = S.top(x, z, 14)
+    while y0 > 0 and S.get(x, y0 - 1, z) == 'snow': y0 -= 1
+    if y0 < 1 or not S.solid(x, y0 - 1, z): return
+    for y in range(h): S.put(x, y0 + y, z, 'spruce_log', True, axis='y')
+    k = 0
+    for y in range(h, 1, -1):
+        R = min(4.2, 0.5 + 0.9 * (k % 3) + 0.28 * (k // 3) * 1.1); k += 1
+        for i in range(-5, 6):
+            for j in range(-5, 6):
+                if (i or j or y == h) and math.hypot(i, j) < R + 0.25: S.put(x + i, y0 + y, z + j, 'spruce_leaves', distance=1, persistent=True, waterlogged=False)
+    for i in range(-5, 6):
+        for j in range(-5, 6):
+            for y in range(h + 2, 1, -1):
+                if S.get(x + i, y0 + y, z + j) == 'spruce_leaves':
+                    if S.rng.random() < 0.85: S.put(x + i, y0 + y + 1, z + j, 'snow', layers=int(S.rng.integers(1, 3)))
+                    break
+
+
 def house(S, x0, z0, L, w, turned, W):
     """A house up to its eaves in the water: gable roof with holes, the beams showing, a chimney."""
     r = S.rng; at = (lambda a, c: (x0 + c, z0 + a)) if turned else (lambda a, c: (x0 + a, z0 + c)); f = (('south', 'north') if turned else ('east', 'west')); ax = 'x' if turned else 'z'

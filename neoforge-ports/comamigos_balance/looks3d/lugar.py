@@ -1,5 +1,5 @@
 """The two places (torre.py, capela.py) as structures of the game: the grid of half blocks becomes whole blocks, slabs, stairs, walls and fences.
-Writes src/main/resources/data/comamigos_balance/structure/guardian/<name>.nbt.   usage: python lugar.py [torre|capela]"""
+Writes src/main/resources/data/comamigos_balance/structure/guardian/<name>.nbt.   usage: python lugar.py [torre|capela|circulo]"""
 import gzip
 import itertools
 import os
@@ -10,6 +10,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import capela  # noqa: E402
+import circulo  # noqa: E402
 import lugar_detalhe  # noqa: E402
 import torre  # noqa: E402
 from covil_vol import MATS  # noqa: E402
@@ -147,6 +148,10 @@ def build(name):
     spot = ((half, None, half + 5) if drowned else (half + 4, None, half - 4)); cx, _, cz = spot
     cy = max(y for y in range(9) if (cx, y, cz) in blocks and blocks[cx, y, cz][0] not in lugar_detalhe.SOFT) + 1
     blocks[cx, cy, cz] = ('chest', {'facing': 'south', 'type': 'single', 'waterlogged': str(cy < water).lower()}); extra[cx, cy, cz] = {'id': M + 'chest', 'LootTable': 'comamigos_balance:chests/' + name}
+    write(name, blocks, extra, w, (int(half + np.floor(xo)), top, zs + half))
+
+
+def write(name, blocks, extra, w, seat):
     palette, index, rows = [], {}, []
     for (x, y, z), (b, st) in sorted(blocks.items(), key=lambda e: (e[0][1], e[0][0], e[0][2])):
         key = (b, tuple(sorted(st.items())))
@@ -162,8 +167,66 @@ def build(name):
     with open(f, 'wb') as o: o.write(gzip.compress(b'\x0a\0\0' + nbt(data)[1], 9, mtime=0))
     kinds = {}
     for b, _ in blocks.values(): kinds[b] = kinds.get(b, 0) + 1
-    print(name, (w, high, w), 'blocks', len(rows), 'palette', len(palette), 'KB', os.path.getsize(f) >> 10, 'seat', (int(half + np.floor(xo)), top, zs + half)); print(sorted(kinds.items(), key=lambda e: -e[1]))
+    print(name, (w, high, w), 'blocks', len(rows), 'palette', len(palette), 'KB', os.path.getsize(f) >> 10, 'seat', seat); print(sorted(kinds.items(), key=lambda e: -e[1]))
+
+
+SNOWY = {'snow': 'snow_block', 'pack': 'packed_ice', 'ice': 'blue_ice', 'stone': 'stone', 'andes': 'andesite', 'cob': 'cobblestone', 'cobm': 'mossy_cobblestone', 'tuff': 'tuff', 'deep': 'cobbled_deepslate', 'dirt': 'coarse_dirt',
+         'gravel': 'gravel', 'log': 'spruce_wood', 'dark': 'dark_oak_wood', 'plank': 'spruce_planks', 'leaf': 'spruce_leaves', 'wool': 'red_wool', 'hay': 'hay_block', 'lava': 'soul_lantern', 'bone': 'bone_block'}
+KIN = {'stone': 'stone', 'andes': 'andesite', 'cob': 'cobblestone', 'cobm': 'mossy_cobblestone', 'tuff': 'tuff', 'deep': 'cobbled_deepslate', 'plank': 'spruce'}
+
+
+def ring():
+    """The Ring of Names: stones, the pole of spring, ropes of ribbons and those who knelt. No water, no house: snow over everything."""
+    steep = circulo.land; circulo.land = lambda x, z: 1.5 + (steep(x, z) - 1.5) * (1 - np.clip((np.hypot(x, z) - 29) / 7, 0, 1))      # the rim comes down to the land around
+    circulo.use(); v = circulo.ring(live=False); w, h = v.wide, v.high; names = list(MATS); half = w // 2
+    cells = v.m.reshape(w, 2, h, 2, w, 2).transpose(0, 2, 4, 1, 3, 5).reshape(w, h, w, 8); full = cells > 0; count = full.sum(3); blocks = {}
+    xs = np.arange(w) - half + 0.5; X, Z = np.meshgrid(xs, xs, indexing='ij'); far = np.hypot(X, Z); land = circulo.land(X, Z)
+    soft = {names.index(k) for k in ('snow', 'pack', 'gravel', 'dirt')}
+    for x, y, z in zip(*np.nonzero(count)):
+        c = cells[x, y, z]; f = full[x, y, z]; k = int(count[x, y, z]); ids, n = np.unique(c[c > 0], return_counts=True); mat = names[ids[n.argmax()]]; ground = y < land[x, z]
+        if set(ids.tolist()) <= soft:
+            if ground and k >= 4: blocks[x, y, z] = (SNOWY[mat], {})
+            elif (x, y - 1, z) in blocks: blocks[x, y, z] = ('snow', {'layers': str(4 if ground else 1 + (x * 7 + z * 3) % 3)})
+            continue
+        hard = [(n[i], names[q]) for i, q in enumerate(ids) if q not in soft]; mat = max(hard)[1]; f = f & ~np.isin(c, list(soft)); k = int(f.sum())
+        if mat in ('dark', 'log'):
+            if mat == 'log' and k >= 3: blocks[x, y, z] = ('spruce_log', {'axis': 'y'})
+            elif mat == 'log' and k or k >= 1 and y > 5: blocks[x, y, z] = (('spruce' if mat == 'log' else 'dark_oak') + '_fence', {'waterlogged': 'false'})
+            elif k: blocks[x, y, z] = ('dark_oak_fence', {'waterlogged': 'false'})
+        elif mat == 'wool': blocks[x, y, z] = ('red_wool', {}) if k >= 4 else ('red_wool', {'ribbon': '1'})
+        elif mat == 'lava': blocks[x, y, z] = ('soul_lantern', {'hanging': 'false', 'waterlogged': 'false'})
+        elif mat in ('hay', 'bone'): blocks[x, y, z] = (SNOWY[mat], {'axis': 'y'})
+        elif k >= 7: blocks[x, y, z] = (SNOWY[mat], {})
+        elif k >= 2:
+            miss = (MASKS & ~f).sum(1) * 0.9 + (~MASKS & f).sum(1); best = int(miss.argmin()); _, kind, st = SHAPES[best]
+            if miss[best] > k * 0.95 and k <= 2: continue
+            blocks[x, y, z] = (SNOWY[mat], {}) if kind == 'whole' else (KIN[mat] + '_' + kind, {**st, 'waterlogged': 'false'})
+    edge = half - 2.5 + 1.6 * np.sin(np.arctan2(X, Z) * 7) * np.cos(np.arctan2(X, Z) * 4)
+    for x, z in itertools.product(range(w), range(w)):
+        if far[x, z] > edge[x, z]:
+            for y in range(h): blocks.pop((x, y, z), None)
+            continue
+        for y in range(1, int(land[x, z]) + (26 if far[x, z] < 22 else 9)): blocks.setdefault((x, y, z), ('air', {}))
+    site = lugar_detalhe.Site(blocks, half, 0, 5); lugar_detalhe.circulo(site)
+    for (x, y, z), (b, st) in list(blocks.items()):                               # snow lies only on what can hold it
+        if b == 'snow' and blocks.get((x, y - 1, z), ('air',))[0].endswith(('air', 'snow', 'ice', '_fence', '_wall', '_slab', '_stairs', 'lantern', 'chain', 'banner')): blocks[x, y, z] = ('air', {})
+    fences(blocks)
+    x, z = half, half - 1; top = max(y for y in range(8) if blocks.get((x, y, z), ('air',))[0] not in lugar_detalhe.SOFT | {'snow'}); blocks[x, top, z] = ('comamigos_balance:assento_coroado', {'facing': 'south'})
+    for dx, dy, dz in itertools.product(range(-3, 4), range(1, 8), range(-5, 6)): blocks[x + dx, top + dy, z + dz] = ('air', {})
+    extra = {(x, top, z): {'id': 'comamigos_balance:assento'}}
+    cx, cz = half, half - 15; cy = max(y for y in range(8) if blocks.get((cx, y, cz), ('air',))[0] not in lugar_detalhe.SOFT | {'snow'}) + 1   # behind the table, under the gate
+    blocks[cx, cy, cz] = ('chest', {'facing': 'south', 'type': 'single', 'waterlogged': 'false'}); extra[cx, cy, cz] = {'id': M + 'chest', 'LootTable': 'comamigos_balance:chests/circulo'}; blocks[cx, cy + 1, cz] = ('air', {})
+    write('circulo', blocks, extra, w, (x, top, z))
+
+
+def fences(blocks):
+    for (x, y, z), (b, st) in list(blocks.items()):
+        if b.endswith('_fence') or b.endswith('_wall') or b == 'iron_bars':
+            for s, (dx, dz) in SIDE.items():
+                o = blocks.get((x + dx, y, z + dz), ('air',))[0]
+                join = o.endswith('_fence') if b.endswith('_fence') and o.endswith(('_fence', '_wall')) else o.endswith('_wall') if o.endswith(('_fence', '_wall')) else not (o in lugar_detalhe.SOFT or o == 'snow' or o.endswith(('_slab', '_stairs', 'lantern', 'chain', 'banner', 'skull', 'pot', 'leaves', 'chest', 'carpet')))
+                st[s] = ('low' if join else 'none') if b.endswith('_wall') else str(bool(join)).lower()
 
 
 if __name__ == '__main__':
-    for n in sys.argv[1:] or ('torre', 'capela'): build(n)
+    for n in sys.argv[1:] or ('torre', 'capela', 'circulo'): ring() if n == 'circulo' else build(n)

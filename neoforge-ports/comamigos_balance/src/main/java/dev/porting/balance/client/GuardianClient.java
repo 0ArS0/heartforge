@@ -47,6 +47,7 @@ public final class GuardianClient {
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> {
             e.registerEntityRenderer(Guardians.KNIGHT.get(), Body::new);
             e.registerEntityRenderer(Guardians.RINGER.get(), Body::new);
+            e.registerEntityRenderer(Guardians.CROWNED.get(), Body::new);
         });
         bus.addListener(ViewportEvent.ComputeCameraAngles.class, GuardianClient::camera);
         Guardian.feel = GuardianClient::tick;
@@ -65,6 +66,7 @@ public final class GuardianClient {
         final List<dev.porting.balance.guardian.Wave> waves = new ArrayList<>();  // what he let loose and still runs over the ground
 
         final Motion of;
+        final List<Thorn> ice = new ArrayList<>();
 
         void comes(Shown old) {
             for (int i = 0; i < of.bones.length; i++) for (int k = 0; k < old.of.bones.length; k++) if (of.bones[i].equals(old.of.bones[k])) System.arraycopy(old.mix, Motion.BONES + k * 7, mix, Motion.BONES + i * 7, 7);
@@ -84,6 +86,14 @@ public final class GuardianClient {
             from = new float[m.width];
             mix = new float[m.width];
         }
+    }
+
+    /** Ice that broke out of the ground and stays there a while, whatever he does next. */
+    private record Thorn(Vec3 at, float yaw, float turn, float lean, float size, float stays, int born) {}
+
+    private static float ease(float a, float b, float t) {
+        float u = Mth.clamp((t - a) / (b - a), 0, 1);
+        return u * u * (3 - 2 * u);
     }
 
     private static Shown shown(Guardian g) {
@@ -106,7 +116,7 @@ public final class GuardianClient {
     }
 
     private static float change(Motion.Clip to) {
-        return to.name.startsWith("que") ? 0.10f : to.loop ? 0.45f : to.name.equals("desafio") || to.name.equals("juramento") || to.name.equals("cheia") ? 0.5f : 0.22f;
+        return to.name.startsWith("que") ? 0.10f : to.loop ? 0.45f : to.name.equals("desafio") || to.name.equals("juramento") || to.name.equals("cheia") || to.name.equals("eterno") ? 0.5f : 0.22f;
     }
 
     /** The pose of this frame: the movement he is in, coming out of the one he was in. */
@@ -157,6 +167,8 @@ public final class GuardianClient {
         }
         if (s.clip == c || to < 0.06f) GuardianSounds.says(g, c, Math.max(0, at), to);
         s.heard = to;
+        s.ice.removeIf(i -> (g.tickCount - i.born) / 20f > i.stays + 0.6f);
+        if (c.name.equals("sopro") && to > Guardian.BREATH[0] && to < Guardian.BREATH[1] && s.had) breath(g, s);
         s.waves.removeIf(w -> !w.step(g.level()));
         for (var w : s.waves) wave(g, w);
         if (g.second() && !g.isDeadOrDying()) burns(g, s, c, to);
@@ -175,7 +187,8 @@ public final class GuardianClient {
             yaw = Mth.clamp(Mth.wrapDegrees((float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90 - g.getYRot()), -75, 75);
             pitch = Mth.clamp((float) (-Mth.atan2(to.y, to.horizontalDistance()) * Mth.RAD_TO_DEG), -20, 40);
             boolean ringer = g.kind == Guardian.Kind.RINGER;
-            yaw = Mth.clamp(yaw, ringer ? -24 : -55, ringer ? 24 : 55) * much;
+            float most = ringer ? 24 : g.crowned() ? 30 : 55;
+            yaw = Mth.clamp(yaw, -most, most) * much;
             pitch = (ringer ? Mth.clamp(pitch * 0.4f, -6, 8) : Mth.clamp(pitch * 0.7f, -10, 22)) * much;
         }
         s.look += Mth.clamp((yaw - s.look) * 0.16f, -5, 5);
@@ -201,6 +214,28 @@ public final class GuardianClient {
         Vec3 v = p.getDeltaMovement();
         double in = v.x * nx + v.z * nz;
         if (in < out) p.setDeltaMovement(v.x + nx * (out - in), v.y, v.z + nz * (out - in));
+    }
+
+    /** The winter that comes out of his mouth. */
+    private static void breath(Guardian g, Shown s) {
+        Vec3[] m = g.mouth(s.mix);
+        var r = g.getRandom();
+        for (int i = 0; i < 26; i++) {
+            double a = r.nextGaussian() * 0.17, k = 0.55 + r.nextDouble() * 0.55, x = m[1].x * Math.cos(a) - m[1].z * Math.sin(a), z = m[1].x * Math.sin(a) + m[1].z * Math.cos(a);
+            g.level().addParticle(i % 5 == 0 ? ParticleTypes.CLOUD : ParticleTypes.SNOWFLAKE, m[0].x + x * 0.3, m[0].y, m[0].z + z * 0.3, x * k, -0.16 * k + r.nextGaussian() * 0.03, z * k);
+        }
+        if (g.tickCount % 3 == 0) shake(m[0], 0.5f, 20);
+    }
+
+    private static void vapour(Guardian g, double x, double y, double z, int n, double force) {
+        float yaw = g.getYRot() * Mth.DEG_TO_RAD;
+        var r = g.getRandom();
+        for (int i = 0; i < n; i++) g.level().addParticle(i % 3 == 0 ? ParticleTypes.SNOWFLAKE : ParticleTypes.CLOUD, x, y, z, -Mth.sin(yaw) * force * r.nextDouble() + r.nextGaussian() * 0.03, -0.02 + r.nextGaussian() * 0.03, Mth.cos(yaw) * force * r.nextDouble() + r.nextGaussian() * 0.03);
+    }
+
+    private static void snow(Guardian g, double x, double y, double z, int n, double up) {
+        var r = g.getRandom();
+        for (int i = 0; i < n; i++) g.level().addParticle(ParticleTypes.SNOWFLAKE, x + r.nextGaussian() * 0.5, y + r.nextDouble() * 0.4, z + r.nextGaussian() * 0.5, r.nextGaussian() * 0.06, up * (0.4 + r.nextDouble()), r.nextGaussian() * 0.06);
     }
 
     private static void happen(Guardian g, Motion.Clip c, Motion.Event e) {
@@ -242,9 +277,35 @@ public final class GuardianClient {
                 var r = g.getRandom();
                 for (int i = 0; i < 90; i++) g.level().addParticle(ParticleTypes.FLAME, x + r.nextGaussian() * 0.25, y + r.nextDouble() * 14, z + r.nextGaussian() * 0.25, 0, -0.25 - r.nextDouble() * 0.2, 0);
             }
+            case "pata" -> { ground(g, x, z, (int) (11 * f), 0.10f + 0.03f * f); shake(at, 0.62f * f, 30); }
+            case "galope" -> { ground(g, x, z, 18, 0.2f); snow(g, x, y, z, 8, 0.12); shake(at, 1.3f, 34); }
+            case "desaba" -> { burst(g, x, z, 64); snow(g, x, y, z, 40, 0.28); shake(at, 2.9f * f, 40); }
+            case "tomba" -> { ground(g, x, z, 30, 0.2f); snow(g, x, y, z, 24, 0.14); shake(at, 1.8f * f, 30); }
+            case "brado" -> { vapour(g, x, y, z, (int) (34 * f), 0.5); shake(at, 1.5f * f, 48); }
+            case "bufa" -> vapour(g, x, y, z, 9, 0.22);
+            case "ara" -> { ground(g, x, z, 12, 0.2f); snow(g, x, y, z, 5, 0.16); shake(at, 0.5f, 18); }
+            case "lanca" -> snow(g, x, g.getY() + 0.3, z, 50, 0.42);
+            case "gelo" -> shake(at, 1.0f * f, 24);
+            case "gelos" -> shake(at, 1.8f, 32);
+            case "espinho" -> {
+                String[] q = e.part().split(",");
+                Floor fl = floor(g, x, z);
+                shown(g).ice.add(new Thorn(new Vec3(x, fl.y, z), g.getYRot(), Float.parseFloat(q[0]), Float.parseFloat(q[1]), f, Float.parseFloat(q[2]), g.tickCount));
+                ground(g, x, z, 5, 0.14f);
+                snow(g, x, fl.y, z, 5, 0.2);
+                for (int i = 0; i < 6; i++) g.level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.PACKED_ICE.defaultBlockState()), x, fl.y + 0.6, z, g.getRandom().nextGaussian() * 2, 2.5, g.getRandom().nextGaussian() * 2);
+            }
+            case "nevasca" -> shake(at, 3.2f, 44);
             case "puxa" -> {                                                       // the water comes to fetch him
                 shake(at, 1.2f, 30);
                 var r = g.getRandom();
+                if (g.crowned()) {                                                   // the snow of the whole ring goes to his heart
+                    for (int i = 0; i < 120; i++) {
+                        double a = r.nextDouble() * Math.PI * 2, d = 3 + r.nextDouble() * 6;
+                        g.level().addParticle(ParticleTypes.SNOWFLAKE, x + Math.cos(a) * d, g.getY() + r.nextDouble() * 3, z + Math.sin(a) * d, -Math.cos(a) * d * 0.07, 0.07, -Math.sin(a) * d * 0.07);
+                    }
+                    return;
+                }
                 for (int i = 0; i < 160; i++) {
                     double a = r.nextDouble() * Math.PI * 2, d = 2.4 + r.nextDouble() * 1.4, h = r.nextDouble() * 4;
                     g.level().addParticle(i % 3 == 0 ? TEAL : ParticleTypes.SPLASH, g.getX() + Math.cos(a) * d, g.getY() + 0.3 + h, g.getZ() + Math.sin(a) * d, -Math.sin(a) * 0.3, 0.4, Math.cos(a) * 0.3);
@@ -311,6 +372,11 @@ public final class GuardianClient {
             double a = Math.PI * 2 * (i + rnd.nextFloat()) / n, x = w.x + Math.cos(a) * r, z = w.z + Math.sin(a) * r;
             Floor f = floor(g, x, z);
             if (w.fire) { g.level().addParticle(ParticleTypes.FLAME, x, f.y + 0.12, z, Math.cos(a) * 0.06, 0.07, Math.sin(a) * 0.06); continue; }
+            if (w.cold) {
+                g.level().addParticle(ParticleTypes.SNOWFLAKE, x, f.y + 0.1 + rnd.nextDouble() * 1.1, z, Math.cos(a) * 0.25, 0.05, Math.sin(a) * 0.25);
+                if (i % 3 == 0) g.level().addParticle(ParticleTypes.CLOUD, x, f.y + 0.3, z, Math.cos(a) * 0.2, 0.02, Math.sin(a) * 0.2);
+                continue;
+            }
             g.level().addParticle(f.dust, x, f.y + 0.08, z, Math.cos(a) * 1.4, f.wet ? 0.3 : 2.4, Math.sin(a) * 1.4);
             if (i % 5 == 0) g.level().addParticle(f.wet ? ParticleTypes.SPLASH : ParticleTypes.DUST_PLUME, x, f.y + 0.2, z, Math.cos(a) * 0.1, 0.02, Math.sin(a) * 0.1);
         }
@@ -329,6 +395,11 @@ public final class GuardianClient {
                 float[] p = g.motion.point(s.mix, bone, r.nextFloat() * 2 - 1, 54 + r.nextFloat() * 46, r.nextFloat() * 12 - 2);
                 Vec3 at = g.position().add(g.turned(p[0], p[1], p[2]));
                 g.level().addParticle(i == 0 ? ParticleTypes.FLAME : ParticleTypes.SMALL_FLAME, at.x, at.y, at.z, 0, 0.02, 0);
+            }
+        } else if (g.crowned()) {                                                    // the storm closes around him
+            for (int i = 0, n = 2 + Math.round(5 * g.fury()); i < n; i++) {
+                double a = r.nextDouble() * Math.PI * 2, d = 1.5 + r.nextDouble() * 3.5;
+                g.level().addParticle(ParticleTypes.SNOWFLAKE, g.getX() + Math.cos(a) * d, g.getY() + 0.5 + r.nextDouble() * 4.5, g.getZ() + Math.sin(a) * d, -Math.sin(a) * 0.16, 0.01, Math.cos(a) * 0.16);
             }
         } else if (r.nextFloat() < 0.5f + 0.5f * g.fury()) {
             double a = r.nextDouble() * Math.PI * 2, d = 1 + r.nextDouble() * 1.9;
@@ -349,13 +420,13 @@ public final class GuardianClient {
     }
 
     private static void leaving(Guardian g, Motion.Clip c, float t) {
-        float from = g.afoot() ? 4.9f : g.knight() ? 5.2f : 6.6f;
+        float from = g.crowned() ? 7.4f : g.afoot() ? 4.9f : g.knight() ? 5.2f : 6.6f;
         if (t < from || t > c.length) return;
         var r = g.getRandom();
         for (int i = 0; i < 5; i++) {
             Vec3 at = g.position().add(g.turned((r.nextFloat() - 0.5f) * 40, 6 + r.nextFloat() * 60, (r.nextFloat() - 0.5f) * 50));
-            g.level().addParticle(r.nextInt(3) == 0 ? ParticleTypes.WHITE_ASH : ParticleTypes.ASH, at.x, at.y, at.z, 0, 0.05, 0);
-            if (i == 0) g.level().addParticle(g.knight() ? ParticleTypes.SMALL_FLAME : ParticleTypes.SCULK_SOUL, at.x, at.y, at.z, 0, 0.04 + r.nextFloat() * 0.03, 0);
+            g.level().addParticle(g.crowned() ? ParticleTypes.SNOWFLAKE : r.nextInt(3) == 0 ? ParticleTypes.WHITE_ASH : ParticleTypes.ASH, at.x, at.y, at.z, 0, 0.05, 0);
+            if (i == 0) g.level().addParticle(g.crowned() ? ParticleTypes.HAPPY_VILLAGER : g.knight() ? ParticleTypes.SMALL_FLAME : ParticleTypes.SCULK_SOUL, at.x, at.y, at.z, 0, 0.04 + r.nextFloat() * 0.03, 0);
         }
     }
 
@@ -399,7 +470,7 @@ public final class GuardianClient {
     private static final Map<Guardian.Kind, GuardianMesh> MESHES = new EnumMap<>(Guardian.Kind.class);
 
     static final class Body extends EntityRenderer<Guardian> {
-        private static final ResourceLocation[] LOOK = {look("cavaleiro"), look("sineiro"), look("andante")};
+        private static final ResourceLocation[] LOOK = {look("cavaleiro"), look("sineiro"), look("coroado"), look("andante")};
         private float[] bones = new float[0];
 
         Body(EntityRendererProvider.Context c) {
@@ -428,7 +499,7 @@ public final class GuardianClient {
             Matrix4f at = stack.last().pose();
             Matrix3f turn = new Matrix3f(stack.last().normal());
             boolean falls = g.clip().name.equals("desmonta");                     // only the horse goes: he stays
-            shadowRadius = g.afoot() ? 0.9f : 1.6f;
+            shadowRadius = g.afoot() ? 0.9f : g.crowned() ? 2.4f : 1.6f;
             shadowStrength = falls ? 1 : 1 - Mth.clamp(pose[Motion.GONE] * 1.3f, 0, 1);
             boolean shadow = TakenClient.shadows(), flat = com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix().m33() != 0;
             double far = entityRenderDispatcher.camera == null ? 0 : entityRenderDispatcher.distanceToSqr(g);
@@ -440,7 +511,31 @@ public final class GuardianClient {
             shape.draw(out, at, turn, bones, eye, light, overlay, pose[Motion.EYES], pose[Motion.GONE], g.knight(), falls ? mount(m) : null);
             if (!shadow) trail(g, partial, at, buffers);
             stack.popPose();
+            if (!s.ice.isEmpty()) ice(g, s, partial, stack, buffers, light);
             super.render(g, yaw, partial, stack, buffers, light);
+        }
+
+        private static GuardianMesh thorn;
+        private static final ResourceLocation FROST = look("gelo");
+        private static final float[] STILL = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0};
+
+        private void ice(Guardian g, Shown s, float partial, PoseStack stack, MultiBufferSource buffers, int light) {
+            if (thorn == null) thorn = GuardianMesh.read("gelo");
+            if (!thorn.ready()) return;
+            Vec3 me = new Vec3(Mth.lerp(partial, g.xOld, g.getX()), Mth.lerp(partial, g.yOld, g.getY()), Mth.lerp(partial, g.zOld, g.getZ()));
+            VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(FROST));
+            for (Thorn t : s.ice) {
+                float a = (g.tickCount - t.born + partial) / 20f, up = a < 0.09f ? 1.16f * ease(-0.02f, 0.09f, a) : 1.16f - 0.16f * ease(0.09f, 0.2f, a), down = ease(t.stays, t.stays + 0.5f, a);
+                if (down >= 1) continue;
+                float k = t.size * (0.35f + 0.65f * up) * (1 - 0.3f * down) / 16;
+                stack.pushPose();
+                stack.translate(t.at.x - me.x, t.at.y - me.y - (46 * t.size * (1 - Math.min(1, up)) + 46 * t.size * down) / 16, t.at.z - me.z);
+                stack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-t.yaw + t.turn));
+                stack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(t.lean));
+                stack.scale(k, k, k);
+                thorn.near.draw(out, stack.last().pose(), new Matrix3f(stack.last().normal()), STILL, null, light, OverlayTexture.NO_OVERLAY, 1, 0, false, null);
+                stack.popPose();
+            }
         }
 
         private static boolean[] mount;
@@ -462,9 +557,11 @@ public final class GuardianClient {
             if (c.trailTo <= 0 || s.clip != c) return;
             float t = time(g, s, c, partial);
             if (t < c.trailFrom || t > c.trailTo + 0.13f) return;
-            boolean knight = g.knight();
-            int bone = g.motion.bone(knight ? "arma" : "tongue"), n = 11;
-            float y0 = knight ? 66 : 38, y1 = knight ? 99 : 21, zz = knight ? 2 : 0;
+            boolean knight = g.knight(), tail = c.name.equals("cauda"), left = c.name.equals("tapa"), crowned = g.crowned();
+            int bone = g.motion.bone(knight ? "arma" : !crowned ? "tongue" : tail ? "tail4" : left ? "paFL" : c.name.equals("garra") ? "paFR" : "head"), n = 11;
+            boolean horn = crowned && g.motion.bones[bone].equals("head");
+            float y0 = knight ? 66 : !crowned ? 38 : tail ? 33 : horn ? 95 : 14, y1 = knight ? 99 : !crowned ? 21 : tail ? 28 : horn ? 118 : 1, zz = knight ? 2 : !crowned ? 0 : tail ? -72 : horn ? 34 : 25;
+            float xx = !crowned || tail ? 0 : horn ? 32 : left ? 12.5f : -12.5f;
             VertexConsumer out = buffers.getBuffer(RenderType.lightning());
             float[] p = new float[g.motion.width], a = null, b = null;
             float end = Mth.clamp((c.trailTo + 0.13f - t) / 0.13f, 0, 1);
@@ -476,12 +573,12 @@ public final class GuardianClient {
                 g.motion.sample(c, u, p);
                 if (root == null) root = new float[] {p[0], p[1]};
                 float ox = p[0] - root[0], oz = p[1] - root[1];
-                float[] q = g.motion.point(p, bone, 0, y0, zz), r = g.motion.point(p, bone, 0, y1, zz);
+                float[] q = g.motion.point(p, bone, xx, y0, zz), r = g.motion.point(p, bone, xx, y1, zz);
                 q[0] += ox; r[0] += ox; q[2] += oz; r[2] += oz;
                 float fade = 1 - i / (float) (n - 1);
                 int alpha = (int) (74 * fade * fade * end);
                 if (a != null) {
-                    int red = knight ? 214 : 150, green = knight ? 206 : 196, blue = 190;
+                    int red = knight ? 214 : crowned ? 190 : 150, green = knight ? 206 : crowned ? 214 : 196, blue = crowned ? 232 : 190;
                     out.addVertex(at, a[0], a[1], a[2]).setColor(red, green, blue, last / 4);
                     out.addVertex(at, b[0], b[1], b[2]).setColor(red, green, blue, last);
                     out.addVertex(at, r[0], r[1], r[2]).setColor(red, green, blue, alpha);

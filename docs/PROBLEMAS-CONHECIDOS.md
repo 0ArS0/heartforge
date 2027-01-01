@@ -363,6 +363,14 @@ blocos. As moradas dos guardiões usam um tipo nosso (`guardian/Place.java`): a 
 cima ou para baixo, e o lugar é recusado se for lago ou encosta. A forma da borda está em dois lugares que têm de dizer
 a mesma coisa: `Place.java` e `looks3d/lugar.py`.
 
+## Guardião parado atrás de uma pedra
+
+No mundo plano de teste a luta ia bem; dentro da própria morada o guardião ficava preso, trocando passo por corrida a cada
+instante: cada troca recomeça o arranque, e ele nunca ganhava velocidade nem para se dar conta de que estava preso. Hoje ele
+guarda por um tempo que esbarrou e contorna (`around` em `Guardian.java`). Todo chefe novo tem de ser testado **dentro da
+construção dele** (`circulo-luta.txt`), e a construção não deve nascer em bioma que planta blocos depois dela (os espinhos
+de gelo brotavam no meio da arena).
+
 ## Teste de luta em que nada acontece
 
 Três motivos que não são defeito da criatura, todos já encontrados: o mundo do cliente leve nasce no pacífico (use

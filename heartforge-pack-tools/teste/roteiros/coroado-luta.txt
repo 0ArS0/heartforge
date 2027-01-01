@@ -1,0 +1,35 @@
+# O Coroado lutando: cada golpe escolhido, quem acertou e quanto tirou; a segunda fase; a queda. O golpe de verdade vem da mão (ataque na cabeça e na garupa).
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 1000
+cmd weather clear
+cmd difficulty normal
+cmd kill @e[type=!player]
+cmd gamemode survival
+cmd attribute @s minecraft:generic.max_health base set 1000
+cmd effect give @s minecraft:instant_health 1 20
+cmd effect give @s minecraft:saturation infinite 1 true
+cmd fill -24 -61 -24 24 -61 24 minecraft:snow_block
+cmd tp @s 0 -60 15 180 0
+walk on
+wait 25
+walk off
+view 1
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0
+burst luta 16
+wait 500
+shot luta-fim
+cmd effect give @s minecraft:instant_health 1 20
+cmd damage @e[type=comamigos_balance:coroado_do_inverno,limit=1] 300 minecraft:player_attack by @s
+wait 200
+burst fase2 16
+wait 500
+shot fase2-fim
+cmd data get entity @e[type=comamigos_balance:coroado_do_inverno,limit=1] Health
+cmd effect give @s minecraft:instant_health 1 20
+cmd damage @e[type=comamigos_balance:coroado_do_inverno,limit=1] 2000 minecraft:player_attack by @s
+wait 290
+shot morto
+cmd execute as @e[type=item] run data get entity @s Item
+quit

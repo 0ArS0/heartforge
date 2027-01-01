@@ -201,6 +201,8 @@ def build(jar, keep=None):
     beast = sum(map(len, rec))
     p = thorns()
     F, rgb, kind = painted(p, tex, 0, 2)
+    if keep is not None:
+        keep.append(('gelo0', p, F, rgb, kind))
     col = pal(rgb, np.full(len(F), 12))
     G = F.copy()
     G[:, [0, 2]] += HALF - p.m.shape[0] // 2

@@ -34,15 +34,18 @@ public final class Seat extends BlockEntity {
     static final double CALLS = 96, FORGETS = 128;
     private Guardian guardian;
     private boolean fallen;
+    private int spring;                                                           // how far the thaw has gone, in thirds of a block
     private int dims;                                                             // ticks until the lights go out
 
     public Seat(BlockPos pos, BlockState state) { super(Guardians.SEAT_TYPE.get(), pos, state); }
 
-    private boolean knight() { return !getBlockState().is(Guardians.SEAT_RINGER.get()); }
+    private boolean knight() { return getBlockState().is(Guardians.SEAT_KNIGHT.get()); }
+    private boolean crowned() { return getBlockState().is(Guardians.SEAT_CROWNED.get()); }
 
     static void tick(Level l, BlockPos pos, BlockState state, Seat seat) {
         ServerLevel level = (ServerLevel) l;
         if (seat.dims > 0 && --seat.dims == 0) seat.dim(level);
+        if (seat.spring > 0 && seat.spring < 90 && ++seat.spring % 3 == 0) seat.thaw(level, seat.spring / 3);
         if (seat.fallen || level.getGameTime() % 20 != (pos.hashCode() & 15)) return;
         Guardian g = seat.guardian;
         if (g != null && g.isRemoved()) g = seat.guardian = null;
@@ -50,7 +53,7 @@ public final class Seat extends BlockEntity {
         for (var p : level.players()) if (!p.isSpectator()) near = Math.min(near, p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5));
         if (g == null) {
             if (near > CALLS * CALLS || level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
-            g = (seat.knight() ? Guardians.KNIGHT : Guardians.RINGER).get().create(level);
+            g = (seat.knight() ? Guardians.KNIGHT : seat.crowned() ? Guardians.CROWNED : Guardians.RINGER).get().create(level);
             if (g == null) return;
             float yaw = state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot();
             g.moveTo(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, yaw, 0);
@@ -69,8 +72,32 @@ public final class Seat extends BlockEntity {
         setChanged();
     }
 
+    /** What they asked of him comes at last, from where he lies to the edge of the ring: the snow goes, the ground is green, something flowers. */
+    private void thaw(ServerLevel level, int r) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        Block[] bloom = {Blocks.SHORT_GRASS, Blocks.SHORT_GRASS, Blocks.SHORT_GRASS, Blocks.DANDELION, Blocks.AZURE_BLUET, Blocks.OXEYE_DAISY, Blocks.CORNFLOWER};
+        for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
+            double d = Math.sqrt(dx * dx + dz * dz);
+            if (d > r || d <= r - 1) continue;
+            for (int y = 14; y >= -4; y--) {
+                p.setWithOffset(worldPosition, dx, y, dz);
+                if (!level.isLoaded(p)) break;
+                BlockState s = level.getBlockState(p), over = level.getBlockState(p.above());
+                if (s.is(Blocks.SNOW)) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                else if (s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.PACKED_ICE) || s.is(Blocks.POWDER_SNOW)) {
+                    boolean open = over.isAir();
+                    level.setBlock(p, (y > 2 ? Blocks.MOSS_BLOCK : open ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState(), 2);
+                    if (open && y <= 2 && level.random.nextInt(5) == 0) level.setBlock(p.above(), bloom[level.random.nextInt(bloom.length)].defaultBlockState(), 2);
+                }
+            }
+            if (level.random.nextInt(4) == 0) level.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX() + 0.5, worldPosition.getY() + 1.6, p.getZ() + 0.5, 1, 0.3, 0.3, 0.3, 0);
+        }
+        if (r % 4 == 1) level.playSound(null, worldPosition, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 2f, 0.7f);
+    }
+
     /** The last flame: every fire of the tower, from the top to the ground. */
     private void dim(ServerLevel level) {
+        if (crowned()) spring = 1;
         if (!knight()) return;
         List<BlockPos> fires = new ArrayList<>();
         for (BlockPos p : BlockPos.betweenClosed(worldPosition.offset(-26, -4, -26), worldPosition.offset(26, 40, 26))) {

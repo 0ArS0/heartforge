@@ -1,0 +1,42 @@
+# O Coroado lutando dentro do Circulo dos Nomes: ele anda entre as pedras, nao fica preso, e quando cai a neve derrete.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 1000
+cmd weather clear
+cmd difficulty normal
+cmd kill @e[type=!player]
+cmd fill -48 -61 -48 48 -61 48 minecraft:snow_block
+cmd place template comamigos_balance:guardian/circulo -40 -60 -40
+wait 40
+cmd gamemode survival
+cmd attribute @s minecraft:generic.max_health base set 1000
+cmd effect give @s minecraft:instant_health 1 20
+cmd effect give @s minecraft:saturation infinite 1 true
+cmd tp @s 0 -58 24 180 0
+walk on
+wait 25
+walk off
+view 1
+wait 200
+shot lc-1
+cmd tp @s -14 -57 9 -130 0
+wait 220
+shot lc-2
+cmd tp @s 15 -57 -3 90 0
+wait 220
+cmd execute as @e[type=comamigos_balance:coroado_do_inverno] run data get entity @s Pos
+shot lc-3
+cmd tp @s 0 -57 -19 0 0
+wait 220
+cmd execute as @e[type=comamigos_balance:coroado_do_inverno] run data get entity @s Pos
+shot lc-4
+cmd damage @e[type=comamigos_balance:coroado_do_inverno,limit=1] 300 minecraft:player_attack by @s
+wait 200
+cmd tp @s 0 -57 22 180 0
+wait 200
+shot lc-5
+cmd tp @s 20 -57 12 90 0
+wait 240
+shot lc-6
+quit

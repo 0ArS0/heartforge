@@ -161,7 +161,7 @@ function tick(h) { // one step of 1/120 s of his time
   if (S.foe && S.foe.hit) { const f = S.foe; f.v[1] -= 560 * h; f.at[0] += f.v[0] * h; f.at[1] += f.v[2] * h; f.y += f.v[1] * h; f.r = Math.min(88, f.r + 260 * h); if (f.y < 0) { f.y = 0; if (f.v[1] < -60) { powder([f.at[0], 1, f.at[1]], 0.9); Som.play('pata', 0.4, 1.2); } f.v[1] = 0; f.v[0] *= 0.90; f.v[2] *= 0.90; } }
   S.shake *= Math.pow(0.0016, h * 1.6); S.flash[3] *= Math.pow(0.00002, h);
 }
-const FOLK = POVO.length, DEMO = ['vigilia', 'desafio', 'passo', 'garra', 'arado', 'cauda', 'inverno', 'nevasca', 'investida', 'quebra', 'eterno', 'bote', 'furia', 'sopro', 'queda'];
+const FOLK = POVO.length, DEMO = ['vigilia', 'desafio', 'passo', 'galope', 'dentada', 'tapa', 'cabecada', 'garra', 'arado', 'cauda', 'inverno', 'nevasca', 'investida', 'quebra', 'eterno', 'bote', 'furia', 'sopro', 'queda'];
 function advance(dt) {
   if (!S.play) return; let left = dt * S.speed; if (S.stop > 0) { const u = Math.min(S.stop, left); S.stop -= u; left -= u; for (const q of S.parts) q.age += u * 0.2; }
   const h = 1 / 120; S.acc = (S.acc || 0) + left; let n = 0; while (S.acc >= h && n < 14) { S.acc -= h; tick(h); n++; if (S.stop > 0) { S.acc = 0; break; } } if (n === 14) S.acc = 0;

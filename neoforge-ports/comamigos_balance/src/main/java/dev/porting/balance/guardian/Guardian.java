@@ -50,6 +50,9 @@ public final class Guardian extends Monster {
         KNIGHT("cavaleiro", "juramento", Blow.KNIGHT, Blow.KNIGHT_LATER, 1.25f, 3.2f, 6.5f, BossEvent.BossBarColor.YELLOW, 3.0f, new float[] {-1.7f, 0, 1.6f}, 0.75f,
                 Map.of("ceifada", new float[] {0.80f, 0.15f}, "esmagar", new float[] {1.10f, 0.20f}, "escudada", new float[] {0.38f, 0.14f}, "luas", new float[] {0.80f, 0.15f}, "rastro", new float[] {0.92f, 0.18f}, "salto", new float[] {1.00f, 0.16f})),
         RINGER("sineiro", "cheia", Blow.RINGER, Blow.RINGER_LATER, 1.2f, 2.4f, 4.5f, BossEvent.BossBarColor.BLUE, 3.6f, new float[] {-0.9f, 0.5f}, 1.35f, Map.of()),
+        CROWNED("coroado", "eterno", Blow.CROWNED, Blow.CROWNED_LATER, 1.6f, 3.2f, 5.5f, BossEvent.BossBarColor.WHITE, 4.3f, new float[] {-2.3f, -1.0f, 0.4f, 1.6f}, 0.95f,
+                Map.of("garra", new float[] {0.84f, 0.14f}, "arado", new float[] {1.06f, 0.10f}, "cauda", new float[] {0.66f, 0.10f}, "investida", new float[] {1.20f, 0.14f}, "inverno", new float[] {1.44f, 0.14f},
+                        "bote", new float[] {1.10f, 0.14f}, "furia", new float[] {0.84f, 0.14f})),
         /** What the knight becomes when his horse falls; nobody is born like this. */
         FOOT("andante", "juramento", Blow.FOOT, Blow.FOOT_LATER, 1.15f, 5.0f, 9.0f, BossEvent.BossBarColor.YELLOW, 2.4f, new float[] {0}, 0.45f,
                 Map.of("talho", new float[] {0.48f, 0.12f}, "reves", new float[] {0.46f, 0.12f}, "machado", new float[] {0.80f, 0.14f}, "varrida", new float[] {0.68f, 0.14f}, "rastro", new float[] {0.92f, 0.18f}));
@@ -101,7 +104,7 @@ public final class Guardian extends Monster {
 
     /** What each instant of the movement does on the side of who sees: sound, dust, the ground that shakes. Set by the client. */
     public static Consumer<Guardian> feel = g -> {};
-    private static final Set<String> LOOSE = Set.of("onda", "roda", "brasa", "marca", "jorro", "pancada");   // instants at which a movement lets something go over the ground
+    private static final Set<String> LOOSE = Set.of("onda", "roda", "brasa", "marca", "jorro", "pancada", "nevasca", "espinho");   // instants at which a movement lets something go over the ground
     private static final int ANSWERS = 2;                                         // after so many answers in a row he has to breathe whole
 
     public Object shown;                                                          // the client's own notes about him
@@ -160,8 +163,59 @@ public final class Guardian extends Monster {
         bar.setVisible(false);
         horse = new ServerBossEvent(Component.translatable("comamigos_balance.guardian.horse"), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_6);
         horse.setVisible(false);
+        if (kind == Kind.CROWNED) limbs = new Limb[] {new Limb(this, "head", new float[] {0, 70, 54}, 1.9f, 2.0f), new Limb(this, "hips", new float[] {0, 42, -34}, 1.8f, 2.6f)};
+        setId(getId());
         setPersistenceRequired();
         xpReward = 0;
+    }
+
+    // ---- what of him is out of his box: the head, far ahead, and the rump ------------------------------------------------------------------------------
+
+    private Limb[] limbs;
+    private float[] felt;
+
+    public static final class Limb extends net.neoforged.neoforge.entity.PartEntity<Guardian> {
+        private final String bone;
+        private final float[] at;
+        private final net.minecraft.world.entity.EntityDimensions size;
+
+        Limb(Guardian g, String bone, float[] at, float wide, float high) {
+            super(g);
+            this.bone = bone;
+            this.at = at;
+            size = net.minecraft.world.entity.EntityDimensions.scalable(wide, high);
+            refreshDimensions();
+        }
+
+        @Override protected void defineSynchedData(SynchedEntityData.Builder b) {}
+        @Override protected void readAdditionalSaveData(CompoundTag t) {}
+        @Override protected void addAdditionalSaveData(CompoundTag t) {}
+        @Override public boolean isPickable() { return getParent().isAlive(); }
+        @Override public boolean hurt(DamageSource s, float amount) { return !isInvulnerableTo(s) && getParent().hurt(s, amount); }
+        @Override public boolean is(Entity e) { return this == e || getParent() == e; }
+        @Override public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose p) { return size; }
+        @Override public boolean shouldBeSaved() { return false; }
+    }
+
+    @Override public boolean isMultipartEntity() { return limbs != null; }
+    @Override public net.neoforged.neoforge.entity.PartEntity<?>[] getParts() { return limbs; }
+
+    /** The numbers of the parts follow his own, on both sides. */
+    @Override public void setId(int id) {
+        super.setId(id);
+        if (limbs != null) for (int i = 0; i < limbs.length; i++) limbs[i].setId(id + i + 1);
+    }
+
+    private void limbs() {
+        if (felt == null) felt = new float[motion.width];
+        motion.sample(clip, clip.stopped(time(0), false), felt);
+        for (Limb l : limbs) {
+            Vec3 to = place(felt, l.bone, l.at);
+            l.xo = l.xOld = l.getX();
+            l.yo = l.yOld = l.getY();
+            l.zo = l.zOld = l.getZ();
+            l.setPos(to.x, to.y - l.getBbHeight() / 2, to.z);
+        }
     }
 
     static AttributeSupplier.Builder attributes() {
@@ -180,9 +234,13 @@ public final class Guardian extends Monster {
     }
 
     /** On either of his two bodies: the one that rides and the one that walks. */
-    public boolean knight() { return kind != Kind.RINGER; }
+    public boolean knight() { return kind == Kind.KNIGHT || kind == Kind.FOOT; }
+
+    public boolean crowned() { return kind == Kind.CROWNED; }
 
     public boolean afoot() { return kind == Kind.FOOT; }
+
+    private BossEvent.BossBarColor raging() { return knight() ? BossEvent.BossBarColor.RED : crowned() ? BossEvent.BossBarColor.BLUE : BossEvent.BossBarColor.GREEN; }
 
     /** Another body, with its own record of movements. */
     private void become(Kind k) {
@@ -256,6 +314,7 @@ public final class Guardian extends Monster {
     @Override public void tick() {
         super.tick();
         yBodyRot = yHeadRot = getYRot();
+        if (limbs != null) limbs();
         if (level().isClientSide) feel.accept(this);
     }
 
@@ -302,7 +361,7 @@ public final class Guardian extends Monster {
         if (turning && awake && (clip.loop || t >= clip.length - 0.25f)) {
             turning = false;
             entityData.set(SECOND, true);
-            bar.setColor(knight() ? BossEvent.BossBarColor.RED : BossEvent.BossBarColor.GREEN);
+            bar.setColor(raging());
             rested.clear();
             marks.clear();
             posture = 0;
@@ -344,6 +403,7 @@ public final class Guardian extends Monster {
         for (Blow.Part p : blow.parts()) over = Math.max(over, p.to());
         if (blow.burst() != null) over = Math.max(over, blow.burst().at());
         for (Motion.Event e : clip.events) if (LOOSE.contains(e.kind())) over = Math.max(over, e.at());
+        if (clip.name.equals("sopro")) over = BREATH[1];
         return Math.min(end, Math.max(over + (chains ? 0.35f : 0.7f), end - (chains ? 1.6f : 0.8f) * fury()));
     }
 
@@ -355,6 +415,7 @@ public final class Guardian extends Monster {
         if (!clip.loop) wish = turned(pose[0] - before[0], 0, pose[1] - before[1]).scale(stride);
         for (Motion.Event e : clip.events) if (e.at() > from && e.at() <= a) power(level, e);
         if (blow == null) return;
+        if (clip.name.equals("sopro") && a > BREATH[0] && a < BREATH[1]) breathe(level);
         for (float again : blow.again()) if (from < again && a >= again) struck.clear();
         for (Blow.Part p : blow.parts()) {
             if (a < p.from() || from > p.to()) continue;
@@ -387,6 +448,7 @@ public final class Guardian extends Monster {
                     fire(c.x + Math.cos(a) * r, c.z + Math.sin(a) * r, 90);
                 }
             }
+            case "espinho" -> thorn(level, e);
             case "marca" -> {
                 for (Player p : near(24)) {
                     BlockPos under = p.blockPosition();
@@ -410,6 +472,45 @@ public final class Guardian extends Monster {
                 }
             }
             default -> {}
+        }
+    }
+
+    /** Seconds of the breath in which the winter really comes out. */
+    public static final float[] BREATH = {1.5f, 3.35f};
+    public static final float[] MOUTH = {0, 64, 70}, NAPE = {0, 74, 42};
+
+    /** Where his mouth is, and where it points, along the ground. Of a pose of his. */
+    public Vec3[] mouth(float[] s) {
+        Vec3 from = place(s, "head", MOUTH), way = from.subtract(place(s, "head", NAPE));
+        return new Vec3[] {from, new Vec3(way.x, 0, way.z).normalize()};
+    }
+
+    /** It goes from one side to the other; behind a stone there is no wind. */
+    private void breathe(ServerLevel level) {
+        Vec3[] m = mouth(pose);
+        for (Player p : near(13)) {
+            Vec3 to = p.position().subtract(m[0].x, p.getY(), m[0].z);
+            double d = to.length();
+            if (d > 11.5 || p.getY() - getY() > 4 || d > 1.4 && to.normalize().dot(m[1]) < 0.90) continue;
+            if (level.clip(new net.minecraft.world.level.ClipContext(m[0], p.getEyePosition(), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, this)).getType() != net.minecraft.world.phys.HitResult.Type.MISS) continue;
+            chill(p, 12);
+            if (p.invulnerableTime <= 10) strike(p, 0.35f, m[1], 0.35f, 0.05f, false, false);
+        }
+    }
+
+    /** The cold of him stays in who he touches: the body grows heavy, and past a point it hurts by itself. Fire, or time, takes it away. */
+    private static void chill(Player p, int ticks) {
+        if (p.canFreeze()) p.setTicksFrozen(Math.min(p.getTicksFrozen() + ticks, p.getTicksRequiredToFreeze() + 90));
+    }
+
+    /** The ice that has just broken out of the ground here. */
+    private void thorn(ServerLevel level, Motion.Event e) {
+        Vec3 at = position().add(turned(e.x(), 0, e.z()));
+        double r = 0.55 * e.force() + 0.45;
+        for (Player p : near(20)) {
+            double dx = p.getX() - at.x, dz = p.getZ() - at.z;
+            if (dx * dx + dz * dz > r * r || Math.abs(p.getY() - at.y) > 2.4 || !struck.add(p.getUUID())) continue;
+            strike(p, 0.8f, new Vec3(dx, 0, dz), 0.35f, 0.62f, false, false);
         }
     }
 
@@ -438,6 +539,7 @@ public final class Guardian extends Monster {
                 if (!p.onGround() && (w.fire || !p.isInWater()) || !w.finds(p.position()) || !w.struck.add(p.getUUID())) continue;
                 strike(p, w.harm, w.way == null ? new Vec3(p.getX() - w.x, 0, p.getZ() - w.z) : w.way, 0.3f, 0.3f, false, false);
                 if (w.fire) p.igniteForSeconds(4);
+                else if (w.cold) chill(p, 90);
                 else p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1), this);
             }
         }
@@ -515,6 +617,7 @@ public final class Guardian extends Monster {
             push *= 0.5f;
             lift = 0;
         } else if (!hurt) return;
+        if (crowned() && hurt) chill(p, heavy ? 90 : 55);
         Vec3 flat = new Vec3(way.x, 0, way.z);
         if (flat.lengthSqr() > 1e-6) flat = flat.normalize().scale(push * (1 - p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)));
         if (down) return;                                                         // who is already rolling is not thrown about
@@ -669,8 +772,8 @@ public final class Guardian extends Monster {
             return;
         }
         if (d > kind.stop) {
-            boolean ride = knight() && Math.abs(side) < 50 && blocked < 10
-                    && (afoot() ? clip.name.equals("galope") ? d > 3.6 : d > 5.5 - fury() : clip.name.equals("galope") ? d > 4.8 : d > (second() ? 7 - 1.5f * fury() : 8));
+            boolean ride = (knight() || crowned()) && (tickCount > around ? Math.abs(side) < 50 : path != null && tickCount > bumped + 14)
+                    && (crowned() ? clip.name.equals("galope") ? d > 5.6 : d > 7.5 - 1.2f * fury() : afoot() ? clip.name.equals("galope") ? d > 3.6 : d > 5.5 - fury() : clip.name.equals("galope") ? d > 4.8 : d > (second() ? 7 - 1.5f * fury() : 8));
             walk(target.position(), ride);
         } else if (Math.abs(side) > 16) {
             face(target.position(), 0, kind.turn);
@@ -711,7 +814,7 @@ public final class Guardian extends Monster {
             for (Blow b : second() ? kind.all : kind.blows) {
                 if (!b.fits(d, side) || rested.getOrDefault(b.clip(), 0) > tickCount) continue;
                 if (b.near() > 4 && !hasLineOfSight(p)) continue;
-                if ((b.clip().equals("investida") || b.clip().equals("salto") || b.clip().equals("machado")) && !clear(p)) continue;
+                if ((b.clip().equals("investida") || b.clip().equals("salto") || b.clip().equals("machado") || b.clip().equals("bote")) && !clear(p)) continue;
                 can.add(b);
                 whom.add(p);
                 how.add(weight(b, p));
@@ -746,7 +849,7 @@ public final class Guardian extends Monster {
     private float weight(Blow b, Player p) {
         float w = b.weight();
         if (Felled.isDown(p)) w *= 0.25f;                                         // he would rather go after who still stands
-        if ((b.clip().equals("giro") || b.clip().equals("varrida")) && near(7).size() > 1) w *= 2;
+        if ((b.clip().equals("giro") || b.clip().equals("varrida") || b.clip().equals("nevasca")) && near(7).size() > 1) w *= 2;
         if (eager) w *= left ? b.chases() ? 6 : b.quick() ? 2 : 0.2f : b.quick() || b.clip().equals("escudada") ? 5 : 0.3f;
         if (b.clip().equals(lastBlow)) w *= 0.35f;
         if (mends(p)) w *= b.reaches() ? 4 : 2;
@@ -789,23 +892,36 @@ public final class Guardian extends Monster {
         setYRot(getYRot() + Mth.clamp(Mth.wrapDegrees(side(to) - side), -most, most));
     }
 
+    private int around = -1, bumped = -99, lean = 1;                                            // until when he goes around what stopped him, and to which side
+
     private void walk(Vec3 to, boolean ride) {
         Vec3 next = to;
-        if (blocked > 10 || path != null) {                                       // something in the way: he goes around as the animals of this world do
-            if (path == null || tickCount - pathAt > 30) {
+        if (blocked > 3) bumped = tickCount;
+        if (blocked > 8) {
+            if (tickCount > around + 20) lean = -lean;
+            around = tickCount + 30;
+        }
+        if (tickCount <= around || path != null) {                                       // something in the way: he goes around as the animals of this world do
+            if (tickCount - pathAt > (path == null ? 10 : 30)) {
                 path = getNavigation().createPath(BlockPos.containing(to), 1);
                 pathAt = tickCount;
+                if (TELLS) tell(path == null ? "finds no way" : "goes around, " + path.getNodeCount() + " steps, there " + path.canReach());
                 if (blocked == 0 && clearStraight(to)) path = null;
             }
             while (path != null && !path.isDone() && path.getNextEntityPos(this).subtract(position()).horizontalDistance() < 1.6) path.advance();
             if (path != null && path.isDone()) path = null;
             if (path != null) next = path.getNextEntityPos(this);
+            else if (tickCount <= around) {                                       // no way is known: along the thing, to one side and the next time to the other
+                Vec3 v = to.subtract(position());
+                double a = Math.toRadians(80 * lean);
+                next = position().add(v.x * Math.cos(a) - v.z * Math.sin(a), 0, v.x * Math.sin(a) + v.z * Math.cos(a));
+            }
         }
         face(next, 0, ride ? kind.turn * 1.5f : kind.turn);
         float off = Math.abs(side(next));
         loop(ride ? "galope" : "passo");
         float speed = clip.floor / 16 / 20 * (ride ? 0.85f : kind.pace) * (second() ? 1.12f + 0.16f * fury() : 1) * Mth.clamp(1.3f - off / 70, 0.1f, 1);
-        float ease = Math.min(1, time(0) / (ride ? 0.8f : 0.4f));
+        float ease = Mth.clamp(time(0) / (ride ? 0.8f : 0.4f), 0.2f, 1);
         wish = turned(0, 0, 16 * speed * ease);
     }
 
@@ -821,7 +937,7 @@ public final class Guardian extends Monster {
         setDeltaMovement(wish.x, fall, wish.z);
         move(MoverType.SELF, getDeltaMovement());
         double went = position().subtract(from).horizontalDistance(), meant = wish.horizontalDistance();
-        blocked = meant > 0.02 && went < meant * 0.35 ? Math.min(blocked + 1, 60) : Math.max(0, blocked - 1);
+        blocked = meant > 0.006 && went < meant * 0.35 ? Math.min(blocked + 1, 60) : Math.max(0, blocked - 1);
         setDeltaMovement(0, onGround() ? 0 : fall, 0);
     }
 
@@ -1023,7 +1139,7 @@ public final class Guardian extends Monster {
         super.readAdditionalSaveData(tag);
         if (tag.contains("Home")) settle(BlockPos.of(tag.getLong("Home")), tag.getFloat("HomeYaw"), null);
         entityData.set(SECOND, tag.getBoolean("Second"));
-        if (second()) bar.setColor(knight() ? BossEvent.BossBarColor.RED : BossEvent.BossBarColor.GREEN);
+        if (second()) bar.setColor(raging());
         if (tag.contains("Steed")) steed = Math.max(0.01f, tag.getFloat("Steed"));
         if (tag.getBoolean("Afoot") && knight()) {
             become(Kind.FOOT);
@@ -1046,12 +1162,13 @@ public final class Guardian extends Monster {
     @Override public boolean canBeLeashed() { return false; }
     @Override public boolean canChangeDimensions(Level a, Level b) { return false; }
     @Override protected boolean canRide(Entity e) { return false; }
-    @Override public boolean fireImmune() { return kind != Kind.RINGER; }
+    @Override public boolean fireImmune() { return knight(); }
+    @Override public boolean canFreeze() { return !crowned() && super.canFreeze(); }
     @Override protected void playStepSound(BlockPos pos, BlockState state) {}
     @Override protected SoundEvent getAmbientSound() { return null; }
     @Override protected SoundEvent getHurtSound(DamageSource s) { return onHorse || !knight() ? Guardians.FLESH.get() : SoundEvents.IRON_GOLEM_HURT; }
     @Override protected SoundEvent getDeathSound() { return null; }
     @Override public float getVoicePitch() { return 0.6f + random.nextFloat() * 0.1f; }
     @Override public boolean addEffect(MobEffectInstance e, Entity by) { return e.getEffect().value().isBeneficial() && super.addEffect(e, by); }
-    @Override public AABB getBoundingBoxForCulling() { return getBoundingBox().inflate(5, 3, 5); }
+    @Override public AABB getBoundingBoxForCulling() { return crowned() ? getBoundingBox().inflate(16, 4, 16) : getBoundingBox().inflate(5, 3, 5); }
 }

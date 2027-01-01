@@ -22,7 +22,7 @@ RES = os.path.join(HERE, '..', 'src', 'main', 'resources')
 GRAIN, GLOW, THIN, VOXEL, SOIL, BRICK, PLANK, BARK, TILE = range(9)
 SOILS = ('grass_block', 'dirt', 'podzol', 'mud', 'gravel', 'moss_block', 'snow', 'dirt_path')
 LAMPS = {'shroomlight': (9, 1.0), 'campfire': (8, 1.0), 'lantern': (7, .8), 'soul_lantern': (6, .8), 'candle': (4, .5)}      # reach in blocks, strength
-TINT = {'torre': (.50, .55, .30), 'capela': (.36, .44, .22)}                       # what the land does to grass and leaves
+TINT = {'torre': (.50, .55, .30), 'capela': (.36, .44, .22), 'circulo': (.38, .50, .36)}                       # what the land does to grass and leaves
 BOXES = {'chest': [((1, 0, 1), (15, 14, 15), (118, 82, 38)), ((7, 7, 15), (9, 11, 16), (150, 150, 146))], 'skeleton_skull': [((4, 0, 4), (12, 8, 12), (176, 174, 160))],
          'decorated_pot': [((1, 0, 1), (15, 16, 15), (132, 74, 54)), ((5, 16, 5), (11, 19, 11), (120, 66, 48))]}
 
@@ -134,6 +134,8 @@ class Models:
                 part = im[y0:y1, x0:x1]
                 tint = np.array(self.tint if f.get('tintindex', -1) >= 0 else (1, 1, 1)) * (1.6 if f.get('tintindex', -1) >= 0 else 1)
                 solid = part[..., 3] > 100
+                if t.endswith('_leaves'):                                          # a whole wood of cut-out leaves would be millions of faces
+                    part, solid = np.where(solid[..., None], part, part[solid].mean(0) * .6), np.ones_like(solid)
                 if not solid.any():
                     continue
                 rects = [(0, 0, 1, 1, part[solid][:, :3].mean(0))]
@@ -329,6 +331,7 @@ def from_game(name, jar):
     names = [p['Name'] for p in d['palette']]
     soft = ('air', 'water', 'grass', 'fern', 'bush', 'vine', 'vines_plant', 'lantern', 'chain', 'candle', 'campfire', 'cobweb', 'pad', 'skull', 'pot', 'banner', 'pane', 'chest', 'seagrass', 'roots')
     full = np.array([0.0 if n.endswith(soft) else .5 if n.endswith(('_slab', '_stairs')) else .25 if n.endswith(('_wall', '_fence', 'lectern')) else 1.0 for n in names] + [0.0])
+    full[[i for i, n in enumerate(names) if n == 'minecraft:snow']] = .2
     solid = full[grid]
     lamps, water, seat = [], np.zeros((W, H, W), bool), None
     group = {}
@@ -355,7 +358,7 @@ def from_game(name, jar):
             else:
                 a, b = {'north': ((1, -12, 14.5), (15, 14, 15.5)), 'south': ((1, -12, .5), (15, 14, 1.5)), 'west': ((14.5, -12, 1), (15.5, 14, 15)), 'east': ((.5, -12, 1), (1.5, 14, 15))}[f]
                 for p in base:
-                    sheet.box(p + a, p + b, (122, 30, 26), GRAIN)
+                    sheet.box(p + a, p + b, (88, 60, 40) if n.startswith('brown') else (122, 30, 26), GRAIN)
             continue
         kind = material(name_)
         i = at.astype(int)
@@ -401,40 +404,13 @@ def spots(name, sheet, solid, half, seat):
     person(sheet, (px * 16, floor(px, pz) * 16, pz * 16), 205)
 
 
-def ring(jar):
-    """The Ring of Names is still a drawing: half blocks, from the sculpture."""
-    import circulo
-    circulo.use()
-    tt, v, sheet = circulo.textures(jar), circulo.ring(), Sheet()
-    ids, flat, N = dict(covil_vol.ID), tt.reshape(len(covil_vol.MATS), -1, 3).mean(1), v.m.shape[0]
-    F = R.faces(v.m)
-    F = F[~((F[:, 1] == 0) & (F[:, 3] == 3)) & ~((F[:, 3] != 2) & (F[:, 3] != 3) & ((F[:, 0] == 0) | (F[:, 2] == 0) | (F[:, 0] == N - 1) | (F[:, 2] == N - 1)))]
-    f = v.m[tuple(F[:, :3].T)].astype(int)
-    kind = np.full(len(covil_vol.MATS), GRAIN)
-    for k in ('snow', 'dirt', 'gravel'):
-        kind[ids[k]] = SOIL
-    for k in ('log', 'dark'):
-        kind[ids[k]] = BARK
-    kind[ids['plank']], kind[ids['lava']] = PLANK, GLOW
-    c, n = cells(F, 8.0)
-    sheet.add(c - (N * 4, 0, N * 4), n, np.where((f == ids['lava'])[:, None], (170, 225, 255), flat[f]), 0)
-    sheet.kind[-1] = kind[f]
-    m = (v.m > 0)
-    full = m.reshape(N // 2, 2, -1, 2, N // 2, 2).mean((1, 3, 5))
-    lamps = [((11.8 * math.sin(math.radians(a)) + N / 4, 4.4, 11.8 * math.cos(math.radians(a)) + N / 4), 7, .8, True) for a in (35, 130, 232, 325)]
-    who = circulo.kneeling()
-    for x, z in ((-4.9, -8.0), (4.9, -8.2), (8.6, -4.6), (-6.6, 8.8), (9.9, 0.9), (-10.3, 2.6), (-9.0, 6.6), (8.9, 6.0), (6.8, 9.8)):
-        figure(sheet, who, tt, (x * 16, 32, z * 16), math.degrees(math.atan2(-x, -z)))
-    return sheet, full, N / 4, lamps, [], None
-
-
 VIEW = {'torre': dict(nome='A Torre da Última Chama', ceu='brasa', nivel=14, chao=(.16, .165, .09), cam=[(0, 'De longe', 30, 10, 1480, [0, 390, 0]), (1, 'O guardião', 32, 7, 250, [0, 125, 300]), (2, 'De cima', 30, 52, 1250, [0, 230, 0])]),
         'capela': dict(nome='A Capela Afogada', ceu='brejo', nivel=44, agua=True, chao=(.05, .075, .060), cam=[(0, 'De longe', 38, 12, 1250, [0, 190, 0]), (1, 'O guardião', 28, 7, 250, [0, 95, 350]), (2, 'De cima', 30, 55, 1100, [0, 110, 0])]),
-        'circulo': dict(nome='O Círculo dos Nomes', ceu='gelo', nivel=23, chao=(.34, .40, .52), cam=[(0, 'De longe', 12, 24, 950, [0, 60, 0]), (1, 'O guardião', 30, 7, 205, [0, 78, 0]), (2, 'De cima', 30, 62, 900, [0, 40, 0])])}
+        'circulo': dict(nome='O Círculo dos Nomes', ceu='gelo', nivel=23, chao=(.34, .40, .52), cam=[(0, 'De longe', 4, 33, 1150, [0, 60, 0]), (1, 'O guardião', 30, 7, 205, [0, 78, 0]), (2, 'De cima', 30, 62, 900, [0, 40, 0])])}
 
 
 def page(name, jar):
-    sheet, full, half, lamps, pool, seat = ring(jar) if name == 'circulo' else from_game(name, jar)
+    sheet, full, half, lamps, pool, seat = from_game(name, jar)
     spots(name, sheet, full, half, seat)
     sky, warm, cold = light(sheet, full, half, lamps)
     raw, many = pack(sheet, sky, warm, cold)

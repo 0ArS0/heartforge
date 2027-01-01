@@ -1,0 +1,116 @@
+# O Coroado do Inverno em cada movimento (nada aqui luta: "Repeat" repete um movimento).
+cmd gamemode creative
+cmd time set 13500
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd weather clear
+cmd kill @e[type=!player]
+cmd effect give @s minecraft:night_vision infinite 0 true
+cmd fill -24 -61 -24 24 -61 24 minecraft:snow_block
+cmd tp @s 9 -59 10 138 -6
+wait 60
+hud off
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"vigilia"}
+wait 80
+shot vigilia
+fps coroado-perto
+wait 90
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 -14 {Repeat:"galope"}
+wait 16
+burst galope 4
+wait 10
+cmd kill @e[type=!player]
+wait 5
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"dentada"}
+wait 6
+burst dentada 4
+wait 10
+cmd kill @e[type=!player]
+wait 5
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"tapa"}
+wait 7
+burst tapa 4
+wait 10
+cmd kill @e[type=!player]
+wait 5
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 -3 {Repeat:"cabecada"}
+wait 8
+burst cabecada 4
+wait 10
+cmd kill @e[type=!player]
+wait 5
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"garra"}
+wait 19
+burst garra 4
+wait 10
+cmd kill @e[type=!player]
+wait 5
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"arado"}
+wait 26
+burst arado 4
+wait 10
+cmd kill @e[type=!player]
+wait 5
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 -8 {Repeat:"inverno"}
+wait 34
+burst inverno 8
+wait 10
+cmd kill @e[type=!player]
+wait 5
+cmd tp @s 9 -58 -10 42 2
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"cauda"}
+wait 15
+burst cauda 4
+wait 10
+cmd kill @e[type=!player]
+wait 5
+cmd tp @s 12 -58 6 110 0
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 -16 {Repeat:"investida"}
+wait 34
+burst investida 6
+wait 10
+cmd kill @e[type=!player]
+wait 5
+cmd tp @s 15 -56 15 135 8
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"nevasca"}
+wait 46
+burst nevasca 8
+wait 10
+cmd kill @e[type=!player]
+wait 5
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 -10 {Repeat:"bote"}
+wait 26
+burst bote 8
+wait 10
+cmd kill @e[type=!player]
+wait 5
+cmd tp @s 9 -59 10 138 -6
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"furia"}
+wait 74
+burst furia 6
+wait 10
+cmd kill @e[type=!player]
+wait 5
+cmd tp @s 11 -58 12 138 0
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"sopro"}
+wait 34
+burst sopro 10
+wait 10
+cmd kill @e[type=!player]
+wait 5
+cmd tp @s 14 -57 14 135 4
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"eterno"}
+wait 46
+burst eterno 8
+wait 10
+cmd kill @e[type=!player]
+wait 5
+cmd tp @s 9 -58 10 138 4
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"queda"}
+wait 140
+burst queda 12
+wait 60
+cmd kill @e[type=!player]
+wait 5
+quit

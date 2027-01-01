@@ -51,6 +51,7 @@ public final class BossTrial {
             "asterion:minotaur", new Rule(24, true, true, 0f, 0),
             "comamigos_balance:cavaleiro_sem_juramento", new Rule(24, true, true, 0f, 0),
             "comamigos_balance:sineiro_afogado", new Rule(18, true, true, 0f, 0),
+            "comamigos_balance:coroado_do_inverno", new Rule(24, true, true, 0f, 0),
             "cataclysm:scylla", new Rule(32, false, true, 0f, 0),
             "minecraft:ender_dragon", new Rule(0, false, false, 0f, 0));
 

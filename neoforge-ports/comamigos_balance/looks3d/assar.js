@@ -1,16 +1,16 @@
 // Records the approved movements, cloth, chain and bell already settled, for the game to play back: nothing is simulated there.
-// usage: node assar.js cavaleiro|andante|sineiro <page.html with the data> <out file>
+// usage: node assar.js cavaleiro|andante|sineiro|coroado <page.html with the data> <out file>
 const fs = require('fs'), vm = require('vm'), path = require('path'), zlib = require('zlib');
-const [, , who, page, out] = process.argv, ringer = who === 'sineiro', walks = who === 'andante', read = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+const [, , who, page, out] = process.argv, ringer = who === 'sineiro', beast = who === 'coroado', walks = who === 'andante', read = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 const data = JSON.parse(fs.readFileSync(page, 'utf8').match(/id="dados">(.*?)<\/script>/s)[1]);
-vm.runInThisContext((ringer ? ['motor.js', 'sineiro_anim.js'] : ['cavaleiro_anim.js', 'andante_anim.js']).map(read).join(`\n${walks ? 'Rig.pe = true;' : ''}\n`) + `\nObject.assign(globalThis, { V, M, clamp, ease, Rig, CLIPS, pose, Body: ${ringer ? 'Hang' : 'Cloth'}, Nets: ${ringer ? 'Nets' : 'Cloth'} });`);
-Rig.load(data); if (ringer) Nets.load(data, Rig.names); else Nets.build();
+vm.runInThisContext((ringer ? ['motor.js', 'sineiro_anim.js'] : beast ? ['motor.js', 'coroado_anim.js'] : ['cavaleiro_anim.js', 'andante_anim.js']).map(read).join(`\n${walks ? 'Rig.pe = true;' : ''}\n`) + `\nObject.assign(globalThis, { V, M, clamp, ease, Rig, CLIPS, pose, Body: ${ringer || beast ? 'Hang' : 'Cloth'}, Nets: ${ringer || beast ? 'Nets' : 'Cloth'} });`);
+Rig.load(data); if (ringer || beast) Nets.load(data, Rig.names); else Nets.build();
 const H = 1 / 120, FPS = 30, EVERY = 4, names = Rig.names, W = (V0 => V0)(0);
-const keep = names.map((n, i) => [n, i]).filter(([n]) => n !== 'alvo' && n !== 'root');
-const foot = ringer ? null : walks ? ['pL', 'pR'] : ['FL', 'FR', 'HL', 'HR'], sola = (B, q) => q[0] === 'p' ? M.at(B['ft' + q[1]], [Rig.piv['ft' + q[1]][0], 14.5, Rig.piv['ft' + q[1]][2] + 4]) : M.at(B['f' + q], [Rig.piv['f' + q][0], 0, Rig.piv['f' + q][2] + 1]);
+const keep = names.map((n, i) => [n, i]).filter(([n]) => n !== 'alvo' && n !== 'root' && !/^(gelo|povo)/.test(n));
+const foot = ringer || beast ? null : walks ? ['pL', 'pR'] : ['FL', 'FR', 'HL', 'HR'], sola = (B, q) => q[0] === 'p' ? M.at(B['ft' + q[1]], [Rig.piv['ft' + q[1]][0], 14.5, Rig.piv['ft' + q[1]][2] + 4]) : M.at(B['f' + q], [Rig.piv['f' + q][0], 0, Rig.piv['f' + q][2] + 1]);
 const buf = []; const u8 = v => buf.push(Buffer.from([v])), i16 = v => { const b = Buffer.alloc(2); b.writeInt16BE(v); buf.push(b); }, f32 = v => { const b = Buffer.alloc(4); b.writeFloatBE(v); buf.push(b); }, str = s => { const b = Buffer.from(s, 'utf8'); i16(b.length); buf.push(b); };
 const quat = r => { const t = r[0] + r[4] + r[8]; let q; if (t > 0) { const s = Math.sqrt(t + 1) * 2; q = [(r[7] - r[5]) / s, (r[2] - r[6]) / s, (r[3] - r[1]) / s, s / 4]; } else if (r[0] > r[4] && r[0] > r[8]) { const s = Math.sqrt(1 + r[0] - r[4] - r[8]) * 2; q = [s / 4, (r[1] + r[3]) / s, (r[2] + r[6]) / s, (r[7] - r[5]) / s]; } else if (r[4] > r[8]) { const s = Math.sqrt(1 + r[4] - r[0] - r[8]) * 2; q = [(r[1] + r[3]) / s, s / 4, (r[5] + r[7]) / s, (r[2] - r[6]) / s]; } else { const s = Math.sqrt(1 + r[8] - r[0] - r[4]) * 2; q = [(r[2] + r[6]) / s, (r[5] + r[7]) / s, s / 4, (r[3] - r[1]) / s]; } const l = Math.hypot(...q); return q.map(v => v / l); };
-function step(c, P, B, v) { if (ringer) return Body.step(B, P, H, [14, 0, -20 - 1.5 * v]); Body.step(B, H, [24, 0, -46 - 1.75 * v]); return 0; }
+function step(c, P, B, v) { if (beast) { Body.step(B, P, H, [16, 0, -26 - 2 * v]); return 0; } if (ringer) return Body.step(B, P, H, [14, 0, -20 - 1.5 * v]); Body.step(B, H, [24, 0, -46 - 1.75 * v]); return 0; }
 function frame(P, B) { // everything at this instant, measured from under his feet
   const scratch = new Float32Array(Rig.count * 12); if (ringer) Body.bones(B, P, scratch); else Body.bones(B, scratch);
   const x = P.x || 0, z = P.z || 0, o = [x * 16, z * 16, (P.eye === undefined ? 1 : Math.max(0, P.eye)) * 256, (P.some || 0) * 1024];
@@ -20,6 +20,16 @@ function frame(P, B) { // everything at this instant, measured from under his fe
 }
 function where(kind, arg, B, c) { // where it happens, for dust, water and sound
   const at = (b, p) => M.at(B[b], p);
+  if (beast) {
+    const paw = l => M.at(B['pa' + l], V.mix(Rig.foot[l].toe, Rig.foot[l].heel, 0.4));
+    if (kind === 'pata' || kind === 'raspa') return paw(arg);
+    if (kind === 'freia' || kind === 'desaba') return V.mix(paw('FL'), paw('FR'), 0.5);
+    if (kind === 'gelo' || kind === 'espinho') return M.at(B.root, [arg[0], 0, arg[1]]);
+    if (kind === 'tomba') return [B.chest.t[0] * 0, 0, M.at(B.chest, [0, 45, 8])[2]];
+    if (['galope', 'gelos', 'nevasca'].includes(kind)) return [B.root.t[0], 0, B.root.t[2]];
+    if (['golpe', 'puxa', 'apaga', 'coracao'].includes(kind)) return B.heart;
+    return M.at(B.head, [0, 64, 68]);                                             // what comes out of his mouth, what the antlers do
+  }
   if (ringer) {
     if (kind === 'pe') return at('ft' + arg, [Rig.piv['ft' + arg][0], 0, Rig.piv['ft' + arg][2] + 5]);
     if (kind === 'joelho') return at('sh' + arg, [Rig.piv['sh' + arg][0], 20, Rig.piv['sh' + arg][2]]);
@@ -39,12 +49,18 @@ const list = Object.keys(CLIPS); u8(list.length);
 for (const name of list) {
   const c = CLIPS[name], v = c.chao || 0, F = Math.round(c.dur * FPS), ev = [], rec = []; let B, P = pose(name, 0), was = {};
   B = Rig.solve(P); Body.reset(B, P);
+  const Q = c.ev.slice(), rung = {}; let beat = 0;
+  if (beast && c.gelo) for (const [t0, x, z, size, turn, lean, stay] of c.gelo) Q.push([t0, 'espinho', [x, z], size, `${turn.toFixed(1)},${(lean || 0).toFixed(1)},${stay || 1.5}`]);
   const roll = c.loop ? 2 * F * EVERY : 120, tail = c.loop ? 10 : 0, t = i => c.loop ? ((i * H) % c.dur + c.dur) % c.dur : clamp(i * H, 0, c.dur);
   for (let i = -roll; i <= (F + tail) * EVERY; i++) {
     const at = t(i); P = pose(name, at); B = Rig.solve(P); const rang = step(c, P, B, v), live = i >= 0 && i < F * EVERY || (!c.loop && i === F * EVERY);
     if (live) {
       if (ringer && !c.loop && i >= 0) for (const e of Body.heard(at, c.ev)) ev.push([at, e[1], '', e[2] || 1, 0, where(e[1], '', B, c)]);
-      for (const e of c.ev) if (e[0] > at - H / 2 && e[0] <= at + H / 2) { const a = typeof e[2] === 'string' ? e[2] : '', s = typeof e[2] === 'number' ? e[2] : e[3] || 1, stop = typeof e[2] === 'number' ? e[3] || 0 : 0; if (e[1] === 'dobre') Body.va += 130 * s; ev.push([at, e[1], a, s, stop, where(e[1], e[2], B, c)]); }
+      for (const e of Q) if (e[0] > at - H / 2 && e[0] <= at + H / 2) { const a = typeof e[2] === 'string' ? e[2] : e[1] === 'espinho' ? e[4] : '', s = typeof e[2] === 'number' ? e[2] : e[3] || 1, stop = typeof e[2] === 'number' ? e[3] || 0 : 0; if (e[1] === 'dobre') Body.va += 130 * s; ev.push([at, e[1], a, s, stop, where(e[1], e[2], B, c)]); }
+      if (beast) {                                                                // the little bells on his antlers, and the heart
+        for (const q of ['name1', 'name9', 'name3', 'name6']) { const n = Nets.nets.find(n => n.s.name === q), e = n.p[n.n - 1], top = n.p[0], a = Math.hypot(e[0] - top[0], e[2] - top[2]), r = rung[q] || (rung[q] = { sw: a, at: -1 }), d = (a - r.sw) / H; if (r.up && d < -6 && a > 4.5 && at - r.at > 0.28) { r.at = at; ev.push([at, 'sineta', '', Math.min(1.3, a / 9), 0, e.slice()]); } r.up = d > 0; r.sw = a; }
+        const hb = P.cor === undefined ? 1 : P.cor, was = beat; beat += H * (0.55 + 0.35 * Math.min(hb, 3)); if (Math.floor(beat) > Math.floor(was) && hb > 0.2) ev.push([at, 'coracao', '', Math.min(1.4, 0.3 + 0.35 * hb), 0, B.heart]);
+      }
       if (rang > 0 && !(P.solta > 0.3)) ev.push([at, 'tine', '', rang, 0, where('tine', 0, B, c)]);
     }
     if (foot) for (const k of foot) { const p = sola(B, k), up = p[1] > 1.2; if (live && was[k] && !up && (v > 0 || walks || name === 'investida')) ev.push([at, walks ? 'bota' : 'casco', k, v > (walks ? 60 : 100) || name === 'investida' ? 1.3 : 1, 0, p]); was[k] = up; }
