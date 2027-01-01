@@ -1,13 +1,14 @@
 // Plays in the stage page the very files of the game, by the same table (sons.json) the game reads.
 const Som = {
-  get mesa() { return DATA.sons.mesa; }, get pico() { return DATA.sons.pico; }, last: {}, want: true, c: null, b: {},
+  get mesa() { return DATA.sons.mesa; }, get pico() { return DATA.sons.pico; }, last: {}, want: true, c: null, b: {}, vol: 0.45,
   async on() {
     if (!this.c) {
-      const c = this.c = new (window.AudioContext || window.webkitAudioContext)(), lim = c.createDynamicsCompressor(); this.g = c.createGain(); this.g.gain.value = 0.85; lim.threshold.value = -14; lim.ratio.value = 5; lim.attack.value = 0.002; lim.release.value = 0.18; this.g.connect(lim); lim.connect(c.destination);
+      const c = this.c = new (window.AudioContext || window.webkitAudioContext)(), lim = c.createDynamicsCompressor(); this.g = c.createGain(); this.g.gain.value = 0.85; lim.threshold.value = -14; lim.ratio.value = 5; lim.attack.value = 0.002; lim.release.value = 0.18; this.g.connect(lim); this.out = c.createGain(); lim.connect(this.out); this.out.connect(c.destination); this.level(this.vol);
       await Promise.all(Object.entries(DATA.sons.voz).map(async ([n, all]) => { this.b[n] = await Promise.all(all.map(s => c.decodeAudioData(Uint8Array.from(atob(s), q => q.charCodeAt(0)).buffer))); }));
     }
     if (this.c.state !== 'running') await this.c.resume(); this.show();
   },
+  level(v) { this.vol = v; if (this.out) this.out.gain.setTargetAtTime(v * v, this.c.currentTime, 0.02); },   // squared: even steps to the ear
   show() { const b = document.getElementById('som'), live = this.want && this.c && this.c.state === 'running'; b.setAttribute('aria-pressed', String(!!live)); b.textContent = live ? 'Som ligado' : this.want ? 'Ouvir' : 'Som desligado'; },
   play(n, loud, pitch, wait) {
     if (!this.want || !this.c || this.c.state !== 'running' || this.mute || !this.b[n]) return; const L = this.b[n]; let i = Math.floor(Math.random() * L.length); if (L.length > 1 && i === this.last[n]) i = (i + 1) % L.length; this.last[n] = i;
@@ -20,6 +21,10 @@ const Som = {
 };
 document.getElementById('som').onclick = () => { if (Som.want && Som.c && Som.c.state === 'running') { Som.want = false; Som.c.suspend().then(() => Som.show()); } else { Som.want = true; Som.on(); } };
 for (const g of ['pointerdown', 'keydown']) addEventListener(g, e => { if (Som.want && !Som.c && !(e.target && e.target.id === 'som')) Som.on(); }, { passive: true });
+// The volume, remembered from one boss to the next.
+{ const v = document.createElement('input'), keep = f => { try { return f(); } catch (e) { return null; } }, was = parseFloat(keep(() => localStorage.getItem('guardioes-volume')));
+  Object.assign(v, { id: 'volume', type: 'range', min: 0, max: 100, step: 1, title: 'Volume' }); v.setAttribute('aria-label', 'Volume'); v.style.cssText = 'flex:0 0 90px;min-width:90px;align-self:center'; if (was >= 0 && was <= 1) Som.vol = was; v.value = Som.vol * 100;
+  v.oninput = () => { Som.level(v.value / 100); keep(() => localStorage.setItem('guardioes-volume', Som.vol)); if (!Som.want) document.getElementById('som').click(); }; document.getElementById('som').after(v); }
 Som.show();
 // Inside the gallery sound is already allowed; the stage's own script, which brings the voices, comes after this one.
 addEventListener('load', () => { try { const c = new (window.AudioContext || window.webkitAudioContext)(); if (c.state === 'running' && !Som.c) Som.on(); c.close(); } catch (e) { /* no sound here */ } });
