@@ -85,7 +85,7 @@ const Nets = {
         if (r > 1) link(id(r - 2, c), id(r, c), 0.10);
       }
       if (s.ring) for (let r = s.held; r < s.rows; r++) net.links.push([id(r, 0), id(r, s.cols - 1), 0, 1, true]);      // sewn shut
-      net.br = s.rest.map((_, i) => M.rt(this.frame(s, s.rest, i, [1, 0, 0])));
+      net.pin = i => s.own ? i : i % s.cols; net.br = s.rest.map((_, i) => M.rt(this.frame(s, s.rest, i, [1, 0, 0])));
       return net;
     });
   },
@@ -95,16 +95,16 @@ const Nets = {
     return M.basis(V.sub(a, b), s.cols > 1 ? V.sub(p[r * s.cols + Math.min(s.cols - 1, e)], p[r * s.cols + Math.max(0, l)]) : side);
   },
   blend(pin, B) { const r = new Array(9).fill(0), t = [0, 0, 0]; for (let k = 0; k < 4; k++) { const w = pin[1][k]; if (!w) continue; const m = B[this.names[pin[0][k]]]; for (let i = 0; i < 9; i++) r[i] += m.r[i] * w; for (let i = 0; i < 3; i++) t[i] += m.t[i] * w; } return { r, t }; },
-  reset(B) { for (const n of this.nets) { n.p = n.rest.map((v, i) => M.at(this.blend(n.s.pins[i % n.s.cols], B), v)); n.q = n.p.map(v => v.slice()); } },
+  reset(B) { for (const n of this.nets) { n.solto = false; n.p = n.rest.map((v, i) => M.at(this.blend(n.s.pins[n.pin(i)], B), v)); n.q = n.p.map(v => v.slice()); } },
   step(B, dt, wind) {
     this.time += dt; const T = this.time, solid = {}; for (const [b, p, q, r] of this.solid) (solid[b] = solid[b] || []).push([M.at(B[b], p), M.at(B[b], q), r]); this.now = solid;
     for (const n of this.nets) {
-      const s = n.s, C = s.cols, held = s.held * C, pin = []; for (let c = 0; c < held; c++) pin.push(this.blend(s.pins[c], B));
+      const s = n.s, C = s.cols, held = n.solto ? 0 : s.held * C, pin = []; for (let c = 0; c < s.pins.length; c++) pin.push(this.blend(s.pins[c], B));
       for (let i = 0; i < held; i++) { n.q[i] = n.p[i]; n.p[i] = M.at(pin[i], n.rest[i]); }
       for (let i = held; i < n.n; i++) {
         const p = n.p[i], q = n.q[i], row = Math.floor(i / C), gust = (0.6 + 0.4 * Math.sin(T * 1.7 + p[2] * 0.05)) * (1 + 0.5 * Math.sin(T * 5.3 + i * 0.9 + p[1] * 0.12)) * s.wind;
         const a = [wind[0] * gust + 26 * s.wind * Math.sin(T * 3.1 + i * 1.3), -(s.peso || 520) + wind[1] * gust, wind[2] * gust + 20 * s.wind * Math.sin(T * 2.3 + row * 0.8)];
-        const o = [0, 1, 2].map(k => p[k] + (p[k] - q[k]) * s.drag + a[k] * dt * dt), to = M.at(pin[i % C], n.rest[i]), m = s.memory * (1 + 2.5 * (1 - row / (s.rows - 1)));
+        const o = [0, 1, 2].map(k => p[k] + (p[k] - q[k]) * s.drag + a[k] * dt * dt), to = M.at(pin[n.pin(i)], n.rest[i]), m = n.solto ? 0 : s.memory * (1 + 2.5 * (1 - row / (s.rows - 1)));
         n.q[i] = p; n.p[i] = V.mix(o, to, m);
       }
       for (let it = 0; it < 5; it++) {
@@ -113,7 +113,7 @@ const Nets = {
           const c = (e - l) / e * (e > l ? k : k * 0.35) / (fa + fb); if (fa) n.p[a] = V.add(n.p[a], V.mul(d, c)); if (fb) n.p[b] = V.sub(n.p[b], V.mul(d, c));
         }
         if (it % 2 === 0) for (let i = held; i < n.n; i++) {
-          for (const k of s.on) for (const [a, b, r] of solid[k] || []) {
+          if (!n.solto) for (const k of s.on) for (const [a, b, r] of solid[k] || []) {
             const ab = V.sub(b, a), t = clamp(V.dot(V.sub(n.p[i], a), ab) / (V.dot(ab, ab) || 1), 0, 1), d = V.sub(n.p[i], V.add(a, V.mul(ab, t))), l = V.len(d), R = r + s.pad;
             if (l < R) { n.p[i] = V.add(n.p[i], V.mul(d, R / (l || 1) - 1)); n.q[i] = V.mix(n.q[i], n.p[i], 0.25); }
           }

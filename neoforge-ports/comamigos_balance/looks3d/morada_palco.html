@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morada</title>
+<style>
+:root { --painel: rgba(13, 16, 26, .82); --linha: rgba(214, 183, 108, .26); --texto: #e7e2d6; --ouro: #e0bd6c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0b0e17; color: var(--texto); font: 15px/1.45 "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+#tela { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#tela:active { cursor: grabbing; }
+h1 { position: fixed; top: 16px; left: 24px; margin: 0; font: 600 28px/1.15 Georgia, serif; pointer-events: none; text-shadow: 0 1px 6px #000; }
+footer { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: var(--painel); border-top: 1px solid var(--linha); display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+button { font: inherit; font-size: 14px; color: var(--texto); background: transparent; border: 1px solid var(--linha); border-radius: 3px; padding: 6px 11px; cursor: pointer; }
+button:hover { border-color: var(--ouro); }
+button[aria-pressed="true"] { background: var(--ouro); border-color: var(--ouro); color: #17130a; }
+button:focus-visible, input:focus-visible { outline: 2px solid #ff9c2a; outline-offset: 2px; }
+label { display: flex; gap: 8px; align-items: center; flex: 1 1 220px; font-size: 14px; }
+input[type=range] { flex: 1; min-width: 90px; accent-color: var(--ouro); }
+.sep { width: 1px; height: 22px; background: var(--linha); margin: 0 4px; }
+</style>
+</head>
+<body>
+<canvas id="tela" aria-label="A morada em três dimensões. Arraste para girar."></canvas>
+<h1 id="nome"></h1>
+<footer><span id="vistas"></span><span class="sep"></span><button id="hora" aria-pressed="false">Dia claro</button><button id="gira" aria-pressed="true">Girar</button><span class="sep"></span>
+<label>Tirar o teto <input id="corte" type="range" min="0" max="1" step="0.005" value="1" aria-label="Altura até onde a construção aparece"></label></footer>
+<script type="application/json" id="dados">/*DADOS*/</script>
+<script type="module">
+const D = JSON.parse(document.getElementById('dados').textContent), $ = i => document.getElementById(i), cv = $('tela'), gl = cv.getContext('webgl2', { antialias: true }), rad = Math.PI / 180;
+$('nome').textContent = document.title = D.nome;
+const program = (vs, fs) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const o = gl.createShader(t); gl.shaderSource(o, `#version 300 es\nprecision highp float; precision highp int; precision highp sampler2DShadow;\n` + s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
+const LOOK = `uniform vec3 uEye, uSun, uSunC, uSky, uFog; uniform float uFar, uTime, uNight; uniform sampler2DShadow uSh; uniform mat4 uSM;
+float h3(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); } float h2(vec2 p){ return h3(vec3(p,7.)); }
+float shade(vec3 p, vec3 n){ vec4 q=uSM*vec4(p+n*3.,1); vec3 c=q.xyz*.5+.5; if(any(lessThan(c,vec3(0)))||any(greaterThan(c,vec3(1)))) return 1.; float s=0.; for(int i=-1;i<2;i++) for(int j=-1;j<2;j++) s+=texture(uSh,vec3(c.xy+vec2(i,j)*.8/4096.,c.z-.0012)); return s/9.; }
+vec3 finish(vec3 c, vec3 p){ float d=length(p-uEye), w=1.-exp(-pow(d/uFar,1.6)); c=mix(c,uFog,w*(.45+.55*exp(-max(p.y,0.)/500.))); c*=1.45; c=c*(1.+c/5.)/(1.+c); return pow(clamp(c,0.,1.),vec3(1./2.2)); }`;
+const pQ = program(`layout(location=0) in vec3 a; layout(location=1) in vec3 b; layout(location=2) in vec3 c; layout(location=3) in vec3 d; layout(location=4) in vec4 k; layout(location=5) in vec4 s; layout(location=6) in vec4 w; layout(location=7) in vec4 f;
+uniform mat4 uVP; out vec3 vP; flat out vec4 vC; flat out vec3 vN; out vec3 vL; void main(){ int i=gl_VertexID; vec3 p=(i==0?a:i==1?b:i==2?c:d)/8.; vP=p; vC=vec4(pow(k.rgb/255.,vec3(2.2)),k.a); vN=normalize(cross(b-a,c-a)); vL=vec3(s[i],w[i],f[i])/255.; gl_Position=uVP*vec4(p,1); }`, `in vec3 vP; flat in vec4 vC; flat in vec3 vN; in vec3 vL; out vec4 o; uniform float uCut; ${LOOK}
+void main(){ int k=int(vC.a+.5); if(k!=3&&vP.y>uCut) discard; vec3 n=vN, v=normalize(uEye-vP); if(dot(n,v)<0.) n=-n; vec3 b=vC.rgb, a=abs(n), q=vP-n*.05; vec2 t=a.y>.7?q.xz:a.x>.7?q.zy:q.xy; vec3 px=floor(q); float near=1.-smoothstep(500.,1500.,length(vP-uEye)), g=h3(px);
+ if(k==1){ o=vec4(finish(b*(1.2+2.6*uNight)*(.9+.1*sin(uTime*5.+h3(floor(q/16.))*40.)),vP),1); return; }
+ if(k==5){ vec2 r=vec2(t.x+8.*mod(floor(t.y/8.),2.),t.y); vec2 e=mod(floor(r),vec2(16.,8.)); float m=(e.x<1.||e.y<1.)?.66:(e.y>6.)?1.16:1.; b*=mix(1.,m*(.86+.28*h2(floor(r/vec2(16.,8.)))),near)*(.90+.20*g*near); }
+ else if(k==8){ vec2 e=mod(floor(t),8.); b*=mix(1.,((e.x<1.||e.y<1.)?.66:(e.y>6.)?1.14:1.)*(.84+.32*h2(floor(t/8.)+3.)),near)*(.92+.16*g*near); }
+ else if(k==6){ float e=mod(floor(t.y),4.); b*=mix(1.,(e<1.?.72:1.)*(.88+.24*h2(vec2(floor(t.y/4.),floor(t.x/16.)))),near)*(.92+.16*h2(vec2(floor(t.x/4.),floor(t.y)))*near); }
+ else if(k==7){ b*=.78+.44*mix(.5,h2(vec2(floor(t.x),floor(t.y/5.))),near); }
+ else if(k==4){ b*=.80+.40*mix(.5,.6*g+.4*h3(floor(q/4.)),near); }
+ else if(k==0){ b*=.80+.40*mix(.5,.55*g+.45*h3(floor(q/3.)),near); }
+ float lit=max(dot(n,uSun),0.); if(k==2) lit=.35+.3*lit; float s=k==3?1.:shade(vP,n); if(k==3) s=.45+.55*shade(vP,n);
+ vec3 l=uSky*vL.x*(.72+.34*n.y)*(k==3?1.25:1.)+uSunC*lit*s*(.35+.65*vL.x)+vec3(1.,.50,.17)*vL.y*(.25+1.9*uNight)*(.96+.04*sin(uTime*7.))+vec3(.25,.75,1.)*vL.z*(.2+1.5*uNight); if(k==3) l+=uSunC*max(dot(n,normalize(vec3(-uSun.x,.3,-uSun.z))),0.)*.28; o=vec4(finish(b*l,vP),1); }`);
+const pShadow = program(`layout(location=0) in vec3 a; layout(location=1) in vec3 b; layout(location=2) in vec3 c; layout(location=3) in vec3 d; uniform mat4 uSM; void main(){ int i=gl_VertexID; gl_Position=uSM*vec4((i==0?a:i==1?b:i==2?c:d)/8.,1); }`, `void main(){}`);
+const pFlat = program(`layout(location=0) in vec2 a; layout(location=1) in vec3 o; uniform mat4 uVP; uniform vec2 uSize; uniform float uY; out vec3 vP; void main(){ vP=vec3(a.x,0,a.y)*uSize.x+o+vec3(0,uY,0); gl_Position=uVP*vec4(vP,1); }`, `in vec3 vP; out vec4 o; uniform vec3 uCol; uniform float uWet, uHole, uCut; ${LOOK}
+float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
+void main(){ if(vP.y>uCut) discard; if(uHole>0.&&length(vP.xz)<uHole) discard; vec2 p=floor(vP.xz); float d=length(vP-uEye); vec3 v=normalize(uEye-vP);
+ if(uWet>.5){ float w=ns(p*.05+uTime*.25)+.5*ns(p*.13-uTime*.35); vec3 n=normalize(vec3(.10*(w-.7),1.,.10*(ns(p*.07-uTime*.2)-.5))); float f=pow(1.-max(dot(v,n),0.),4.); vec3 c=mix(uCol*(uSky+uSunC*.3),uFog*1.25+uSky*.10,.12+.75*f); vec3 h=normalize(v+uSun); c+=uSunC*pow(max(dot(n,h),0.),220.)*1.4; c*=.94+.12*step(.62,fract(w*3.)); o=vec4(finish(c,vP),uHole>0.?1.:.66+.3*f); return; }
+ vec3 c=uCol*(.84+.32*mix(h2(p),.5,smoothstep(300.,1200.,d)))*(.85+.3*ns(p*.011)); o=vec4(finish(c*(uSky*.95+uSunC*uSun.y*shade(vP,vec3(0,1,0))),vP),1); }`);
+const pSky = program(`layout(location=0) in vec2 a; out vec2 v; void main(){ v=a; gl_Position=vec4(a,1,1); }`, `in vec2 v; out vec4 o; uniform mat4 uInv; uniform vec3 uTop; ${LOOK} void main(){ vec4 a=uInv*vec4(v,1,1), b=uInv*vec4(v,-1,1); vec3 d=normalize(a.xyz/a.w-b.xyz/b.w); float u=max(d.y,0.); vec3 c=mix(uTop,uFog*1.15,exp(-u*4.)); float m=dot(d,uSun); c+=uSunC*(.10*pow(max(m,0.),18.)+1.6*smoothstep(.9990,.9994,m)); vec3 q=floor(d*190.); c+=uNight*step(.9975,h3(q))*.35*smoothstep(.06,.3,u); c*=1.45; c=c*(1.+c/5.)/(1.+c); o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1); }`);
+// ---- meshes
+const col = new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(D.malha), q => q.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), COUNT = col.length / 40, raw = new Uint8Array(col.length);
+for (let b = 0, n = 0; b < 40; b++) for (let i = 0; i < COUNT; i++) raw[i * 40 + b] = col[n++];
+{ const p = new Int16Array(raw.buffer); for (let i = 0; i < COUNT; i++) { const o = i * 20; if (i) for (let k = 0; k < 3; k++) p[o + k] += p[o - 20 + k]; for (let k = 3; k < 12; k++) p[o + k] += p[o + k % 3]; } }
+const vao = gl.createVertexArray(), buf = gl.createBuffer(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, raw, gl.STATIC_DRAW);
+for (let i = 0; i < 8; i++) { gl.enableVertexAttribArray(i); if (i < 4) gl.vertexAttribPointer(i, 3, gl.SHORT, false, 40, i * 6); else gl.vertexAttribPointer(i, 4, gl.UNSIGNED_BYTE, false, 40, 24 + (i - 4) * 4); gl.vertexAttribDivisor(i, 1); }
+const flat = (size, at) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); const q = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, q); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); const o = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, o); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(at), gl.STATIC_DRAW); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(1, 1); return { v, n: at.length / 3, size }; };
+const land = flat(16000, [-8000, 0, -8000]), pool = D.poca.length ? flat(16, D.poca) : null, screen = gl.createVertexArray(); gl.bindVertexArray(screen); { const q = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, q); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); }
+const texSh = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, texSh); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, 4096, 4096, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null); for (const [k, v] of [[gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+const fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, texSh, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+// ---- 4x4, column major
+const sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
+const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
+const persp = (f, a, n, z) => { const t = 1 / Math.tan(f * rad / 2), o = new Float32Array(16); o[0] = t / a; o[5] = t; o[10] = (z + n) / (n - z); o[11] = -1; o[14] = 2 * z * n / (n - z); return o; }, ortho = (r, n, z) => { const o = new Float32Array(16); o[0] = o[5] = 1 / r; o[10] = -2 / (z - n); o[14] = -(z + n) / (z - n); o[15] = 1; return o; };
+const view = (e, c) => { const f = unit(sub(c, e)), s = unit(cross(f, [0, 1, 0])), u = cross(s, f); return new Float32Array([s[0], u[0], -f[0], 0, s[1], u[1], -f[1], 0, s[2], u[2], -f[2], 0, -dot(s, e), -dot(u, e), dot(f, e), 1]); };
+const inv = m => { const a = Array.from(m), e = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; for (let i = 0; i < 4; i++) { let p = i; for (let j = i + 1; j < 4; j++) if (Math.abs(a[j * 4 + i]) > Math.abs(a[p * 4 + i])) p = j; for (let c = 0; c < 4; c++) { [a[i * 4 + c], a[p * 4 + c]] = [a[p * 4 + c], a[i * 4 + c]]; [e[i * 4 + c], e[p * 4 + c]] = [e[p * 4 + c], e[i * 4 + c]]; } const k = a[i * 4 + i]; for (let c = 0; c < 4; c++) { a[i * 4 + c] /= k; e[i * 4 + c] /= k; } for (let j = 0; j < 4; j++) if (j !== i) { const q = a[j * 4 + i]; for (let c = 0; c < 4; c++) { a[j * 4 + c] -= q * a[i * 4 + c]; e[j * 4 + c] -= q * e[i * 4 + c]; } } } return new Float32Array(e); };
+// ---- the hour
+const HORA = { brasa: { sun: [-.50, .42, .62], sunC: [.92, .56, .32], sky: [.20, .22, .32], fog: [.155, .105, .100], top: [.026, .036, .080], far: 4200, night: .8 }, brejo: { sun: [.45, .62, .55], sunC: [.34, .46, .50], sky: [.17, .235, .24], fog: [.050, .080, .078], top: [.010, .020, .030], far: 3400, night: 1 }, gelo: { sun: [-.45, .66, .55], sunC: [.52, .62, .88], sky: [.17, .21, .33], fog: [.060, .084, .135], top: [.010, .015, .034], far: 3600, night: 1 } };
+const DIA = { sun: [-.46, .72, .52], sunC: [1.45, 1.32, 1.08], sky: [.50, .58, .72], fog: [.50, .60, .74], top: [.13, .27, .56], far: 8000, night: 0 };
+let L = HORA[D.ceu], SM;
+function hour(l) { L = l; const s = unit(l.sun), mid = [0, D.alto * .35, 0], r = D.lado * 1.45; SM = mul(ortho(r, 10, 4000), view(mid.map((v, i) => v + s[i] * 1800), mid)); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, 4096, 4096); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(pShadow.p); gl.uniformMatrix4fv(pShadow.u.uSM, false, SM); gl.bindVertexArray(vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, COUNT); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
+const S = { yaw: 0, pitch: 0, dist: 1, at: [0, 0, 0], go: null, cut: 1, clock: 0, spin: true };
+function draw() {
+  const k = Math.min(2, devicePixelRatio || 1), W = Math.round(cv.clientWidth * k), H = Math.round(cv.clientHeight * k); if (!W || !H) return; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const ya = S.yaw * rad, pi = S.pitch * rad, far = S.dist * Math.max(1, 1.3 * H / W), eye = [S.at[0] + Math.sin(ya) * Math.cos(pi) * far, Math.max(40, S.at[1] + Math.sin(pi) * far), S.at[2] + Math.cos(ya) * Math.cos(pi) * far], VP = mul(persp(44, W / H, 8, 16000), view(eye, S.at)), s = unit(L.sun), cut = S.cut >= 1 ? 1e5 : 24 + S.cut * D.alto;
+  const use = p => { gl.useProgram(p.p); const u = p.u, f3 = (n, v) => u[n] && gl.uniform3fv(u[n], v), f1 = (n, v) => u[n] && gl.uniform1f(u[n], v); u.uVP && gl.uniformMatrix4fv(u.uVP, false, VP); u.uSM && gl.uniformMatrix4fv(u.uSM, false, SM); f3('uEye', eye); f3('uSun', s); f3('uSunC', L.sunC); f3('uSky', L.sky); f3('uFog', L.fog); f1('uFar', L.far); f1('uTime', S.clock); f1('uNight', L.night); f1('uCut', cut); u.uSh && gl.uniform1i(u.uSh, 0); return u; };
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texSh); gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.depthMask(false); let u = use(pSky); gl.uniformMatrix4fv(u.uInv, false, inv(VP)); gl.uniform3fv(u.uTop, L.top); gl.bindVertexArray(screen); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.depthMask(true);
+  use(pQ); gl.bindVertexArray(vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, COUNT);
+  const sheet = (m, y, col, wet, hole) => { const u = use(pFlat); gl.uniform2f(u.uSize, m.size, m.size); gl.uniform1f(u.uY, y); gl.uniform3fv(u.uCol, col); gl.uniform1f(u.uWet, wet); gl.uniform1f(u.uHole, hole); gl.bindVertexArray(m.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, m.n); };
+  sheet(land, D.nivel, D.chao, D.agua ? 1 : 0, D.agua ? D.lado - 78 : 0); if (pool) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); sheet(pool, 0, [.05, .075, .060], 1, 0); gl.disable(gl.BLEND); }
+}
+function go(c, now) { S.go = { yaw: c[2], pitch: c[3], dist: c[4], at: c[5] }; for (const b of $('vistas').children) b.setAttribute('aria-pressed', b.dataset.i === String(c[0])); if (now) { Object.assign(S, S.go, { at: [...c[5]] }); S.go = null; } }
+for (const c of D.cam) { const b = document.createElement('button'); b.textContent = c[1]; b.dataset.i = c[0]; b.style.marginRight = '6px'; b.onclick = () => go(c); $('vistas').append(b); }
+$('hora').onclick = () => { const day = L !== DIA; hour(day ? DIA : HORA[D.ceu]); $('hora').setAttribute('aria-pressed', day); };
+const spin = v => { S.spin = v; $('gira').setAttribute('aria-pressed', v); }; $('gira').onclick = () => spin(!S.spin); $('corte').oninput = e => S.cut = +e.target.value;
+const held = new Map(); let gap = 0;
+cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); held.set(e.pointerId, [e.clientX, e.clientY]); gap = 0; spin(false); S.go = null; };
+cv.onpointerup = cv.onpointercancel = e => held.delete(e.pointerId);
+cv.onpointermove = e => { const q = held.get(e.pointerId); if (!q) return; const dx = e.clientX - q[0], dy = e.clientY - q[1]; held.set(e.pointerId, [e.clientX, e.clientY]); if (held.size > 1) { const [a, b] = [...held.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) S.dist = Math.min(2400, Math.max(90, S.dist * gap / g)); gap = g; return; }
+  if (e.shiftKey || e.buttons & 2) { const k = S.dist / cv.clientHeight * .8, y = S.yaw * rad; S.at = [S.at[0] - Math.cos(y) * dx * k - Math.sin(y) * dy * k, S.at[1], S.at[2] + Math.sin(y) * dx * k - Math.cos(y) * dy * k]; } else { S.yaw -= dx * .3; S.pitch = Math.min(88, Math.max(-6, S.pitch + dy * .25)); } };
+cv.oncontextmenu = e => e.preventDefault(); cv.onwheel = e => { e.preventDefault(); S.go = null; S.dist = Math.min(2400, Math.max(90, S.dist * Math.exp(e.deltaY * .001))); };
+gl.depthFunc(gl.LEQUAL); go(D.cam[0], true); hour(HORA[D.ceu]); let last = 0;
+function frame(now) { const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; S.clock += dt; if (S.go) { const f = 1 - Math.exp(-dt * 4), g = S.go; S.yaw += (((g.yaw - S.yaw + 540) % 360 + 360) % 360 - 180) * f; S.pitch += (g.pitch - S.pitch) * f; S.dist += (g.dist - S.dist) * f; S.at = S.at.map((v, i) => v + (g.at[i] - v) * f); if (Math.abs(g.dist - S.dist) < 1) S.go = null; } else if (S.spin) S.yaw += dt * 3.5; draw(); requestAnimationFrame(frame); }
+window.morada = { S, go, hour, DIA, HORA, draw, foto(i, day, cut) { go(D.cam[i], true); S.spin = false; S.cut = cut || 1; hour(day ? DIA : HORA[D.ceu]); $('corte').value = S.cut; draw(); gl.finish(); } };
+if (location.hash !== '#foto') requestAnimationFrame(frame);
+</script>
+</body>
+</html>
