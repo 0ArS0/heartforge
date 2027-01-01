@@ -74,6 +74,7 @@ const Limb = {
 
 // ------------------------------------------------------------------------------------------------ what hangs
 const Nets = {
+  floor: 0.8,                                                                   // what hangs lies on the ground, unless he himself goes under it
   load(d, names) { // d.softs: nets of nodes; d.solid: what they may not go through
     this.names = names; this.solid = d.solid; this.time = 0;
     this.nets = d.softs.map(s => {
@@ -117,7 +118,7 @@ const Nets = {
             const ab = V.sub(b, a), t = clamp(V.dot(V.sub(n.p[i], a), ab) / (V.dot(ab, ab) || 1), 0, 1), d = V.sub(n.p[i], V.add(a, V.mul(ab, t))), l = V.len(d), R = r + s.pad;
             if (l < R) { n.p[i] = V.add(n.p[i], V.mul(d, R / (l || 1) - 1)); n.q[i] = V.mix(n.q[i], n.p[i], 0.25); }
           }
-          if (n.p[i][1] < 0.8) { n.p[i][1] = 0.8; n.q[i] = V.mix(n.q[i], n.p[i], 0.5); }
+          if (n.p[i][1] < this.floor) { n.p[i][1] = this.floor; n.q[i] = V.mix(n.q[i], n.p[i], 0.5); }
         }
       }
     }
