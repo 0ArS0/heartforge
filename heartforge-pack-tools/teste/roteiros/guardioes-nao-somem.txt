@@ -7,16 +7,20 @@ cmd time set 18000
 cmd difficulty normal
 cmd kill @e[type=!player]
 cmd gamemode survival
+# quem acabou de entrar nao leva dano ate andar
+walk on
+wait 25
+walk off
 cmd summon comamigos_balance:cavaleiro_sem_juramento ~ ~ ~10
-wait 30
+wait 90
 cmd damage @s 100000 minecraft:mob_attack by @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
-wait 50
+wait 80
 cmd execute if entity @e[type=comamigos_balance:cavaleiro_sem_juramento] run say GUARDIAO FICOU
 cmd damage @s 100000 minecraft:mob_attack by @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
-wait 50
+wait 80
 cmd execute if entity @e[type=comamigos_balance:cavaleiro_sem_juramento] run say GUARDIAO FICOU
 cmd damage @s 100000 minecraft:mob_attack by @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
-wait 50
+wait 80
 cmd execute if entity @e[type=comamigos_balance:cavaleiro_sem_juramento] run say GUARDIAO FICOU
 cmd execute unless entity @e[type=comamigos_balance:cavaleiro_sem_juramento] run say ERRO o guardiao sumiu
 cmd kill @e[type=!player]
@@ -24,9 +28,9 @@ wait 20
 cmd summon minecraft:zombie ~ ~ ~10 {NoAI:1b,PersistenceRequired:1b}
 wait 20
 cmd damage @s 100000 minecraft:mob_attack by @e[type=minecraft:zombie,limit=1]
-wait 50
+wait 80
 cmd damage @s 100000 minecraft:mob_attack by @e[type=minecraft:zombie,limit=1]
-wait 50
+wait 80
 cmd execute unless entity @e[type=minecraft:zombie] run say ZUMBI SUMIU
 cmd execute if entity @e[type=minecraft:zombie] run say ERRO o zumbi ficou
 quit

@@ -1,0 +1,27 @@
+# /heartforge companhia 5: o guardiao que nasce depois dele tem a vida e o golpe de quem enfrenta cinco. Com 0 volta ao normal.
+# No registro: a primeira leitura de vida e de golpe e a de uma pessoa, a segunda a de cinco (+80% e +40%), a terceira igual a primeira.
+# Precisa do mod de dificuldade do pack (e da configuracao dele): cliente-leve.sh ... dungeon_difficulty cloth-config architectury
+cmd gamerule doMobSpawning false
+cmd difficulty normal
+cmd gamemode survival
+cmd effect give @s minecraft:resistance infinite 4 true
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:cavaleiro_sem_juramento ~ ~ ~12
+wait 60
+cmd attribute @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] minecraft:generic.max_health get
+cmd attribute @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] minecraft:generic.attack_damage get
+cmd kill @e[type=!player]
+wait 20
+cmd heartforge companhia 5
+cmd summon comamigos_balance:cavaleiro_sem_juramento ~ ~ ~12
+wait 60
+cmd attribute @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] minecraft:generic.max_health get
+cmd attribute @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] minecraft:generic.attack_damage get
+cmd kill @e[type=!player]
+wait 20
+cmd heartforge companhia 0
+cmd summon comamigos_balance:cavaleiro_sem_juramento ~ ~ ~12
+wait 60
+cmd attribute @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] minecraft:generic.max_health get
+cmd attribute @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] minecraft:generic.attack_damage get
+quit

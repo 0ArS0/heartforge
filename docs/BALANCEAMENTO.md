@@ -86,7 +86,8 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
 
 - Por cima vem o reforço da companhia, que já existia para toda criatura: +20% de vida e +10% de golpe por companheiro
   presente (ausente pesa 75% e 50% disso). Na era 1, numa companhia de cinco, quem vai sozinho enfrenta 768 de vida e golpe
-  18; os cinco juntos, 864 e 21. Contas, não medição.
+  18 (conta); os cinco juntos, 864 e 21 (medido). Para experimentar sozinho a força de uma companhia:
+  `/heartforge companhia 5` (só quem administra; vale para o que nascer depois; 0 volta à conta real).
 - Ele é para a companhia. Na era 1, de armadura de ferro, dois golpes cheios derrubam. Sozinho só quem aprende os avisos.
 - **Segunda fase**, na metade da vida: ele se transforma (enquanto isso recebe 20% do dano) e ganha três golpes, anda 12% mais
   rápido e descansa menos. Cavaleiro: Salto do Farol (cai onde você vai estar, anel de fogo), Foice de Brasa (leque de
@@ -101,6 +102,23 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
 - **O que ele percebe**: quem come ou bebe (interrompe o descanso e prefere o que chega longe); quem se esconde atrás do escudo
   (prefere o que quebra escudo); quem atira de longe (salta, investe ou manda fogo); quem está quase caído; o golpe que
   já funcionou com aquela pessoa. Mira onde a pessoa vai estar e emenda até 3 golpes (4 na segunda fase).
+- **Cavaleiro, primeira fase mais dura**: ficar na frente batendo e recuar um passo não custava nada. Duas causas: golpe
+  só com aviso longo e uma zona morta (a ceifada era escolhida a partir de 1,4 bloco e só acertava a partir de 3,5).
+  Entraram golpes de aviso curto (0,32 a 0,44 s): mordida (0,5 do golpe), patada de quem cola no peito (0,8), ombrada de
+  quem cola à direita (0,75), estocada que vai atrás de quem recua (0,8) e Os Dois Juntos (mordida 0,45 e lâmina 0,9). Na
+  escudada o cavalo inteiro salta para cima de quem está à esquerda. O cabo da lança fere de perto (0,6). Nenhum dos novos
+  derruba. Descanso: de 1,2 a 1,95 s para 1,0 a 1,65 s.
+- **Ele interrompe o descanso** de quem o aproveita demais: depois de 2 ou 3 acertos seguidos, ou ao ver quem bateu dar as
+  costas, responde com um golpe curto. No máximo duas vezes seguidas; depois vem sempre um descanso inteiro.
+- **O mesmo golpe não cai sempre no mesmo instante**: em 38% das vezes ele segura a arma no alto por 0,2 a 0,5 s a mais, em
+  17% solta 0,1 s antes (Cavaleiro; na segunda fase, metade disso).
+- Medido no cliente de teste, era 1, 40 s da mesma luta parada, em golpes cheios recebidos: colado batendo, 1,4 antes e 13,0
+  agora; batendo e recuando, 7,2 e 8,7. Uma rodada de cada, sem ninguém desviando: serve para comparar, não é a luta real.
+- **Fúria** (todos os guardiões, segunda fase): da metade da vida até o fim, sem degrau. No fim: descanso de 0,45 a 0,7 s
+  (era 0,9 a 1,45), emenda até 6 golpes (era 4) com 84% de chance (era 62%), cada golpe volta 40% mais cedo, recompõe-se
+  até 1,6 s antes entre golpes emendados, anda 14% mais rápido. O dano de cada golpe não muda, todo aviso continua do mesmo
+  tamanho e sobra sempre ao menos 1,1 s depois do último golpe da sequência. Medido em 25 s, a 45%, 20% e 5% da vida:
+  Cavaleiro 6, 9 e 9 golpes; Sineiro 4, 6 e 7.
 - **A janela de quem luta**: depois da sequência ele respira de 1,2 a 2 s (0,9 a 1,5 s na segunda fase). Toda onda e toda
   brasa passa por baixo de quem pula. Cada pessoa que cai devolve 8% da vida dele: mandar gente morrendo não o vence.
 - **Não desiste**: a regra que faz sumir a criatura que mata a mesma pessoa duas vezes em 4 minutos não vale para eles.

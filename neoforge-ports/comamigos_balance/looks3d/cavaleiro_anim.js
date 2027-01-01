@@ -353,7 +353,8 @@ const CLIPS = {
 const Investida = { // turns of the gallop, from the speed of the ground
   phase(t) { if (!this.tab) { this.tab = [0]; const z = CLIPS.investida.c.z; for (let i = 1; i <= 500; i++) { const a = (i - 1) / 100, v = (curve(z, a + 0.01) - curve(z, a)) * 100; this.tab.push(this.tab[i - 1] + clamp(v / 122, 1.1, 2.0) * 0.01); } } const q = clamp(t * 100, 0, 499), i = Math.floor(q); return this.tab[i] + (this.tab[i + 1] - this.tab[i]) * (q - i); }
 };
-function pose(name, t) { const c = CLIPS[name], P = { eye: 1, yaw: -45, pit: 20, spin: 45 }; for (const q in c.c) P[q] = curve(c.c[q], t); if (c.f) c.f(t, P); return P; }
+const PARTES = {};                                                              // stretches that only exist inside a longer movement
+function pose(name, t) { const c = CLIPS[name] || PARTES[name], P = { eye: 1, yaw: -45, pit: 20, spin: 45 }; for (const q in c.c) P[q] = curve(c.c[q], t); if (c.f) c.f(t, P); return P; }
 function crossfade(a, b, w) { if (w <= 0) return a; if (w >= 1) return b; const o = {}, d = { eye: 1, yaw: -45, pit: 20, spin: 45 }; for (const q of new Set([...Object.keys(a), ...Object.keys(b)])) { const x = a[q] === undefined ? d[q] || 0 : a[q], y = b[q] === undefined ? d[q] || 0 : b[q]; o[q] = x + (y - x) * w; } return o; }
 
 // ------------------------------------------------------------------------------------------------ the second half of the fight
@@ -362,7 +363,7 @@ function crossfade(a, b, w) { if (w <= 0) return a; if (w >= 1) return b; const 
 function pisa(A, Q, w) { const o = crossfade(A, Q, w), v = (P, q) => P[q] || 0; if (w > 0 && w < 1) for (const l of ['FL', 'FR', 'HL', 'HR']) { const d = Math.hypot(v(A, l + 'x') - v(Q, l + 'x'), v(A, l + 'z') - v(Q, l + 'z')), s = 4 * w * (1 - w) * clamp(d / 5, 0, 1); if (d > 0.4) { o[l + 'y'] = v(o, l + 'y') + 5 * s; o[l + 'p'] = v(o, l + 'p') + 16 * s; } } return o; }
 function emenda(t, L) {
   let A = null;
-  for (let i = 0; i < L.length && (!i || t >= L[i][0]); i++) { const [at, nome, de, passo, troca] = L[i], ate = i + 1 < L.length ? L[i + 1][0] + (L[i + 1][4] || 0.2) : 1e9; let Q = pose(nome, clamp(de + (Math.min(t, ate) - at) * passo, 0, CLIPS[nome].dur)); A = A ? pisa(A, Q, ease(0, troca || 0.2, t - at)) : Q; }
+  for (let i = 0; i < L.length && (!i || t >= L[i][0]); i++) { const [at, nome, de, passo, troca] = L[i], ate = i + 1 < L.length ? L[i + 1][0] + (L[i + 1][4] || 0.2) : 1e9; let Q = pose(nome, clamp(de + (Math.min(t, ate) - at) * passo, 0, (CLIPS[nome] || PARTES[nome]).dur)); A = A ? pisa(A, Q, ease(0, troca || 0.2, t - at)) : Q; }
   return A;
 }
 const salta = (t, a, b) => t <= a || t >= b ? 0 : 4 * (t - a) * (b - t) / ((b - a) * (b - a));                                 // 0..1..0, as things fall
@@ -370,7 +371,7 @@ const salta = (t, a, b) => t <= a || t >= b ? 0 : 4 * (t - a) * (b - t) / ((b - 
 const JURA = [[0, 'queda', 0.95, 0.8], [1.0, 'queda', 1.75, 0.22], [2.1, 'desafio', 0.35, 1, 0.5]];
 const SALTO = [[0, 'esmagar', 0, 0.5], [0.84, 'esmagar', 0.42, 0.05], [1.08, 'esmagar', 0.43, 1]];
 const RASTRO = [[0, 'ceifada', 0, 0.85], [1.15, 'ceifada', 0.98, 1], [1.67, 'ceifada', 1.5, 0.3], [2.0, 'ceifada', 1.6, -1.5], [2.41, 'ceifada', 0.98, 0], [2.58, 'ceifada', 1.85, 0.7, 0.55]];
-const LUAS = [[0, 'ceifada', 0, 1], [1.5, 'escudada', 0.22, 1, 0.25], [2.28, 'esmagar', 0.1, 1, 0.3], [3.48, 'esmagar', 1.3, 0.05], [3.92, 'esmagar', 1.322, 1]];
+const LUAS = [[0, 'ceifada', 0, 1], [1.5, 'escudada0', 0.22, 1, 0.25], [2.28, 'esmagar', 0.1, 1, 0.3], [3.48, 'esmagar', 1.3, 0.05], [3.92, 'esmagar', 1.322, 1]];
 Object.assign(CLIPS, {
   juramento: {
     nome: 'A chama volta', texto: 'Metade dele já se foi. Ele finca a arma, e a chama da torre desce por ela.', dur: 6.5, cam: [34, 5, 185], fase: 1, c: {},
@@ -393,6 +394,72 @@ Object.assign(CLIPS, {
     ev: [[0.99, 'corte'], [1.1, 'casco', 'FR'], [1.96, 'corte'], [2.04, 'casco', 'FL'], [4.0, 'corte'], [4.12, 'tremor', 'FL', 1], [4.14, 'golpe', 1.35, 0.12], [4.145, 'lamina', 1.3], [4.16, 'roda', 0.5], [4.9, 'solta']], rastro: [0.96, 1.46]
   }
 });
+
+// ------------------------------------------------------------------------------------------------ the short ones
+// He goes somewhere during the blow: X, Z = where his middle is; each hoof stays where it stood until it is lifted, and lands at the other end.
+function anda(P, t, X, Z, pes, alto) {
+  const x = curve(X, t), z = curve(Z, t), fx = X[X.length - 1][1], fz = Z[Z.length - 1][1]; P.x = (P.x || 0) + x; P.z = (P.z || 0) + z;
+  for (const [l, a, b] of pes) { const u = ease(a, b, t), up = 4 * u * (1 - u); P[l + 'x'] = (P[l + 'x'] || 0) + fx * u - x; P[l + 'z'] = (P[l + 'z'] || 0) + fz * u - z; P[l + 'y'] = Math.max(P[l + 'y'] || 0, (alto || 6) * up); P[l + 'p'] = (P[l + 'p'] || 0) * (1 - up) + 26 * up; }
+}
+PARTES.escudada0 = { ...CLIPS.escudada, c: { ...CLIPS.escudada.c } };
+const MORDE = ['n1x', 'n2x', 'n1y', 'hdx', 'hdz', 'jaw', 'bz'];
+Object.assign(CLIPS, {
+  mordida: {
+    nome: 'Mordida', texto: 'Quase sem aviso. Quem para na frente conhece os dentes do cavalo.', dur: 1.25, aviso: 0.32, lugar: 'frente', cam: [66, 6, 150], alvo: [0, 42, 0],
+    c: {
+      n1x: k([0, 0], [0.15, -13], [0.25, -8], [0.36, 35], [0.45, 38], [0.62, 27], [1.1, 0]), n2x: k([0, 0], [0.15, -10], [0.26, 0], [0.36, 19], [0.46, 20], [0.65, 10], [1.1, 0]), hdx: k([0, 0], [0.15, 10], [0.24, -6], [0.36, -55], [0.46, -50], [0.66, -18], [1.1, 0]),
+      jaw: k([0, 0], [0.12, 8], [0.28, 32], [0.33, 30], [0.38, 0], [0.5, 2], [1.25, 0]), n1y: k([0, 0], [0.34, 3], [0.43, -7], [0.52, 7], [0.62, -4], [0.75, 0], [1.25, 0]), hdz: k([0, 0], [0.38, 0], [0.45, 13], [0.54, -13], [0.64, 6], [0.78, 0], [1.25, 0]),
+      bz: k([0, 0], [0.15, -4], [0.36, 8], [0.55, 7], [1.05, 0]), by: k([0, 0], [0.15, -1.2], [0.36, -3.6], [0.6, -2.4], [1.1, 0]), brx: k([0, 0], [0.15, -3], [0.36, 5.5], [0.6, 3], [1.1, 0]), rrx: k([0, 0], [0.16, -5], [0.4, 3], [1.0, 0]),
+      FLy: k([0, 0], [0.16, 0], [0.25, 5], [0.35, 0], [0.8, 0], [0.9, 3], [1.0, 0]), FLz: k([0, 0], [0.16, 0], [0.35, 9], [0.8, 9], [1.0, 0]), FLp: k([0, 0], [0.16, 0], [0.24, 34], [0.35, 0], [0.8, 0], [0.9, 26], [1.0, 0]),
+      tx: k([0, 0], [0.16, -4], [0.38, 8], [0.7, 2], [1.1, 0]), cx: k([0, 0], [0.16, -3], [0.4, 6], [0.8, 0]), hx: k([0, 0], [0.38, -5], [0.9, 0]), sy: k([0, 0], [0.3, 0.6], [0.4, -0.5], [0.8, 0]), ly: k([0, 0], [0.2, 2], [0.4, -2], [0.9, 0]), lz: k([0, 0], [0.38, 3], [0.9, 0]), wy: k([0, 0], [0.38, -1.5], [0.9, 0]), pit: k([0, 20], [0.38, 14], [1.0, 20]), eye: k([0, 1], [0.3, 1.5], [1.2, 1])
+    }, ev: [[0.35, 'casco', 'FL', 0.8], [0.37, 'morde'], [0.38, 'golpe', 0.7, 0.04]]
+  },
+  patada: {
+    nome: 'Patada', texto: 'Para quem cola no peito do cavalo. As duas mãos dele sobem e descem em cima.', dur: 1.5, aviso: 0.40, lugar: 'colado', cam: [74, 6, 165], alvo: [0, 24, 0],
+    c: {
+      by: k([0, 0], [0.12, -3.4], [0.32, 1.2], [0.47, -5.0], [0.66, -2.2], [1.3, 0]), rear: k([0, 0], [0.1, 0], [0.24, 15], [0.34, 20], [0.40, 13], [0.46, 0], [1.5, 0]), rrx: k([0, 0], [0.1, -5], [0.3, 7], [0.48, -7], [0.8, 0]),
+      FLb: k([0, 0], [0.09, 0], [0.18, 1], [0.38, 1], [0.45, 0]), FRb: k([0, 0], [0.11, 0], [0.20, 1], [0.41, 1], [0.48, 0]),
+      FLy: k([0, 0], [0.09, 0], [0.24, 13], [0.33, 14], [0.45, 0], [0.95, 0], [1.05, 2.5], [1.15, 0]), FLz: k([0, 0], [0.09, 0], [0.24, 5], [0.35, 9], [0.45, 2], [0.95, 2], [1.15, 0]), FLp: k([0, 0], [0.09, 0], [0.22, 58], [0.34, 20], [0.45, 0]),
+      FRy: k([0, 0], [0.11, 0], [0.26, 11], [0.35, 13], [0.48, 0], [1.0, 0], [1.1, 2.5], [1.2, 0]), FRz: k([0, 0], [0.11, 0], [0.26, 4], [0.37, 10], [0.48, 3], [1.0, 3], [1.2, 0]), FRp: k([0, 0], [0.11, 0], [0.24, 52], [0.36, 16], [0.48, 0]),
+      n1x: k([0, 0], [0.12, 10], [0.30, -8], [0.47, 21], [0.7, 8], [1.2, 0]), n2x: k([0, 0], [0.30, -5], [0.48, 9], [1.1, 0]), hdx: k([0, 0], [0.3, 12], [0.48, -14], [0.75, -3], [1.2, 0]), jaw: k([0, 0], [0.2, 0], [0.34, 22], [0.5, 6], [1.0, 0], [1.5, 0]),
+      tx: k([0, 0], [0.12, 4], [0.32, 12], [0.48, 1], [0.58, 13], [1.2, 0]), cx: k([0, 0], [0.32, -2], [0.52, 11], [0.75, 3], [1.2, 0]), hx: k([0, 0], [0.3, 6], [0.5, 14], [0.9, 4], [1.3, 0]), sy: k([0, 0], [0.32, 1.6], [0.48, -0.9], [0.8, 0]), wy: k([0, 0], [0.32, 4], [0.5, -2], [1.0, 0]), pit: k([0, 20], [0.3, 28], [0.5, 12], [1.1, 20]), ly: k([0, 0], [0.3, 3], [0.5, -2], [1.0, 0]), eye: k([0, 1], [0.34, 1.6], [1.3, 1])
+    }, f: (t, P) => anda(P, t, [[0, 0], [1, 0]], [[0, 0], [0.11, 0], [0.24, 2], [0.445, 17], [1.5, 17]], [['HL', 0.50, 0.74], ['HR', 0.58, 0.84]], 5),
+    ev: [[0.45, 'casco', 'FL', 1.3], [0.46, 'tremor', 'FL', 0.55], [0.46, 'golpe', 0.8, 0.05], [0.48, 'casco', 'FR', 1.3], [0.74, 'casco', 'HL', 0.8], [0.84, 'casco', 'HR', 0.8]]
+  },
+  ombrada: {
+    nome: 'Ombrada', texto: 'Para quem cola do lado da arma. O cavalo se joga inteiro em cima.', dur: 1.7, aviso: 0.44, lugar: 'direita', cam: [-38, 10, 175], alvo: [-34, 6, 62],
+    c: {
+      bx: k([0, 0], [0.34, 3.6], [0.42, 3.8], [0.58, -5.5], [0.70, -6], [1.05, -2], [1.5, 0]), brz: k([0, 0], [0.34, -5], [0.42, -5.5], [0.60, 8.5], [0.82, 3.5], [1.15, -1.2], [1.5, 0]), by: k([0, 0], [0.34, -3.2], [0.5, -0.6], [0.64, -4.2], [1.0, -1], [1.5, 0]), bry: k([0, 0], [0.34, 5], [0.60, -7], [1.4, 0]),
+      n1y: k([0, 0], [0.3, -16], [0.46, -24], [0.66, -14], [1.1, -5], [1.5, 0]), hdy: k([0, 0], [0.3, -14], [0.6, -16], [1.4, 0]), n1x: k([0, 0], [0.34, 9], [0.62, -5], [1.4, 0]), jaw: k([0, 0], [0.4, 0], [0.56, 18], [0.95, 0], [1.7, 0]),
+      tz: k([0, 0], [0.36, -7], [0.60, 12], [0.9, 7], [1.3, -1], [1.6, 0]), cz: k([0, 0], [0.36, -5], [0.62, 10], [1.0, 4], [1.5, 0]), tx: k([0, 0], [0.36, 4], [0.62, 7], [1.5, 0]), hy: k([0, 0], [0.24, -28], [0.6, -24], [1.1, -6], [1.5, 0]), cy: k([0, 0], [0.36, 8], [0.62, -10], [1.5, 0]),
+      wy: k([0, 0], [0.34, 3], [0.60, 8], [1.0, 4], [1.5, 0]), wx: k([0, 0], [0.34, 2], [0.60, -4], [1.5, 0]), pit: k([0, 20], [0.34, 14], [0.62, 30], [1.1, 24], [1.5, 20]), ly: k([0, 0], [0.36, 2], [0.62, 3], [1.4, 0]), eye: k([0, 1], [0.36, 1.7], [1.5, 1])
+    }, f: (t, P) => { anda(P, t, [[0, 0], [0.34, 2.5], [0.44, 0], [0.62, -20], [0.74, -24], [1.7, -24]], [[0, 0], [0.4, 0], [0.64, 5], [1.7, 5]], [['HL', 0.37, 0.66], ['FL', 0.39, 0.70], ['FR', 0.35, 0.62], ['HR', 0.37, 0.66]], 7); P.by = (P.by || 0) + 3 * salta(t, 0.41, 0.64); },
+    ev: [[0.60, 'golpe', 0.9, 0.06], [0.62, 'tremor', 'FR', 0.6], [0.66, 'casco', 'HR', 1.2], [0.70, 'casco', 'FL', 1.1]]
+  },
+  estocada: {
+    nome: 'Estocada', texto: 'Para quem bate e recua. A ponta vai atrás, e o cavalo vai junto.', dur: 1.75, aviso: 0.44, lugar: 'frente', cam: [-62, 8, 190], alvo: [-10, 92, 0],
+    c: {
+      wx: k([0, 0], [0.28, -2], [0.5, 0], [0.8, 0], [1.5, 0]), wy: k([0, 0], [0.2, 5], [0.36, 4], [0.5, -2], [0.8, -1], [1.5, 0]), wz: k([0, 0], [0.28, -13], [0.42, -13], [0.5, 8], [0.64, 9], [0.9, 4], [1.5, 0]), elR: k([0, 0], [0.3, 26], [0.5, 0], [1.75, 0]),
+      yaw: k([0, -45], [0.26, -13], [0.42, -4], [0.64, -3], [0.9, -14], [1.5, -45]), pit: k([0, 20], [0.16, 46], [0.31, 92], [0.42, 100], [0.5, 102], [0.7, 98], [0.95, 66], [1.5, 20]), spin: k([0, 45], [0.35, 0], [0.8, 0], [1.5, 45]),
+      cy: k([0, 0], [0.3, -22], [0.42, -25], [0.5, 18], [0.66, 17], [1.3, 0]), ty: k([0, 0], [0.3, -7], [0.5, 7], [1.3, 0]), tx: k([0, 0], [0.28, -6], [0.5, 17], [0.7, 13], [1.4, 0]), cx: k([0, 0], [0.3, -4], [0.5, 8], [0.75, 4], [1.4, 0]), hx: k([0, 0], [0.5, -16], [0.8, -8], [1.4, 0]), hy: k([0, 0], [0.3, 18], [0.5, -14], [1.3, 0]),
+      by: k([0, 0], [0.2, -3.4], [0.4, 0.8], [0.56, -4.4], [0.85, -1.4], [1.5, 0]), brx: k([0, 0], [0.2, 3], [0.38, -7], [0.55, 5], [0.9, 0], [1.75, 0]), rrx: k([0, 0], [0.22, -9], [0.44, 7], [0.66, -4], [1.1, 0]), brz: k([0, 0], [0.5, 3], [1.0, 0]),
+      n1x: k([0, 0], [0.22, 12], [0.42, -5], [0.56, 9], [1.0, 0]), n1y: k([0, 0], [0.3, 8], [0.5, 15], [0.8, 10], [1.4, 0]), hdx: k([0, 0], [0.25, 8], [0.5, -8], [1.0, 0]), jaw: k([0, 0], [0.35, 0], [0.52, 16], [0.9, 0], [1.75, 0]), lx: k([0, 0], [0.5, 4], [1.2, 0]), lz: k([0, 0], [0.5, -5], [1.2, 0]), eye: k([0, 1], [0.4, 1.9], [0.9, 1.5], [1.7, 1])
+    }, f: (t, P) => anda(P, t, [[0, 0], [1, 0]], [[0, 0], [0.22, -3], [0.34, 2], [0.5, 25], [0.64, 30], [1.75, 30]], [['FR', 0.27, 0.49], ['FL', 0.30, 0.53], ['HR', 0.37, 0.62], ['HL', 0.39, 0.66]], 7),
+    ev: [[0.43, 'corte'], [0.49, 'casco', 'FR', 1.2], [0.5, 'golpe', 1, 0.05], [0.53, 'casco', 'FL', 1.2], [0.62, 'casco', 'HR'], [0.68, 'casco', 'HL']], rastro: [0.40, 0.62]
+  },
+  parelha: {
+    nome: 'Os Dois Juntos', texto: 'O cavalo morde enquanto a arma recua. Quem escapa dos dentes ainda tem a lâmina.', dur: 2.3, aviso: 0.32, lugar: 'frente', cam: [-50, 10, 175], alvo: [-12, 46, 0], c: {},
+    f: (t, P) => { Object.assign(P, emenda(t, [[0, 'ceifada', 0, 1.18], [0.82, 'ceifada', 0.968, 1], [1.45, 'ceifada', 1.6, 1.06]])); const Q = pose('mordida', t); for (const q of MORDE) P[q] = (P[q] || 0) * (q === 'bz' ? 1 : ease(0.6, 0.9, t)) + (Q[q] || 0); },
+    ev: [[0.37, 'morde'], [0.38, 'golpe', 0.7, 0.04], [0.85, 'corte'], [0.95, 'casco', 'FR'], [0.96, 'golpe', 1, 0.07], [1.39, 'casco', 'HR']], rastro: [0.81, 1.31]
+  }
+});
+{ // the shield goes to whoever it is for: the whole horse jumps to that side
+  const c = CLIPS.escudada, X = [[0, 0], [0.44, -3], [0.56, 0], [0.76, 22], [0.9, 26], [2.1, 26]], Z = [[0, 0], [0.5, 0], [0.78, 9], [2.1, 9]];
+  c.texto = 'Para quem está à esquerda. Encolhe o escudo, e o cavalo inteiro salta para cima de quem está ali.'; c.alvo = [58, 14, -70];
+  for (const q of ['FLx', 'FLy', 'FLp', 'HLx', 'HLy']) delete c.c[q];
+  c.f = (t, P) => { anda(P, t, X, Z, [['HR', 0.50, 0.80], ['FR', 0.52, 0.84], ['FL', 0.48, 0.76], ['HL', 0.50, 0.80]], 7); P.by = (P.by || 0) + 3.2 * salta(t, 0.54, 0.78); };
+  c.ev = [[0.74, 'golpe', 0.9, 0.065], [0.76, 'tremor', 'FL', 0.6], [0.8, 'casco', 'HL', 1.2], [0.84, 'casco', 'FR', 1.1]];
+}
 
 // the heavy ones: seen coming, and whoever they catch goes down and rolls
 for (const n of ['esmagar', 'coice', 'investida', 'salto', 'luas']) CLIPS[n].pesado = 1;

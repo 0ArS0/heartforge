@@ -7,7 +7,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 
-/** /tier (everyone) and /heartforge tier get|set <n> (op; /comamigos is an alias). */
+/** /tier (everyone), /heartforge tier get|set <n> and /heartforge companhia <n> (op; /comamigos is an alias). */
 public final class TierCommand {
     private TierCommand() {}
 
@@ -19,6 +19,14 @@ public final class TierCommand {
             return t;
         }));
         for (String root : new String[]{"heartforge", "comamigos"}) d.register(Commands.literal(root)      // the root stays open: players use /heartforge morte, impulso...
+                .then(Commands.literal("companhia").requires(s -> s.hasPermission(2))                   // creatures born from now on are as strong as for n present
+                        .then(Commands.argument("n", IntegerArgumentType.integer(0, 10)).executes(c -> {
+                            int n = IntegerArgumentType.getInteger(c, "n");
+                            Company.pretend(c.getSource().getServer(), n);
+                            c.getSource().sendSuccess(() -> Component.literal(n == 0 ? "O mundo volta a contar quem está aqui de verdade"
+                                    : "As criaturas que nascerem agora enfrentam uma companhia de " + n), true);
+                            return n;
+                        })))
                 .then(Commands.literal("tier").requires(s -> s.hasPermission(2))
                         .then(Commands.literal("get").executes(c -> {
                             TierData data = TierData.get(c.getSource().getServer());

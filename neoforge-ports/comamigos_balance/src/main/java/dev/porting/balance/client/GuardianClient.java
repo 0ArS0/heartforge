@@ -102,7 +102,7 @@ public final class GuardianClient {
             if (s.had) {
                 System.arraycopy(s.mix, 0, s.from, 0, s.from.length);
                 s.since = age;
-                s.blend = change(c);
+                s.blend = c.loop ? change(c) : Math.max(change(c), 0.22f + 0.14f * g.fury());   // in his fury he comes straight out of one blow into the other
             }
             if (walking(c) && (s.clip == null || !walking(s.clip))) s.walked = s.walkedO = s.heard = 0;
             s.clip = c;
@@ -132,7 +132,7 @@ public final class GuardianClient {
             if (went < 4) s.walked += (float) Math.min((went * 16 + turn * 13) / c.floor, 0.12);
         }
         gaze(g, s);
-        float to = walking(c) ? s.walked : g.time(0), at = walking(c) ? s.heard : to - 0.05f;
+        float to = walking(c) ? s.walked : g.time(0), at = walking(c) ? s.heard : g.time(-1);
         if (s.clip == c || to < 0.06f) for (Motion.Event e : c.events) {
             if (c.loop) {
                 float turns = Mth.floor((to - e.at()) / c.length) * c.length + e.at();
@@ -307,12 +307,12 @@ public final class GuardianClient {
         if (g.kind == Guardian.Kind.KNIGHT) {
             if (c.name.equals("juramento") && t < 1.3f || !s.had) return;
             int bone = g.motion.bone("arma");
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0, n = 4 + Math.round(7 * g.fury()); i < n; i++) {        // the less is left of him, the higher it burns
                 float[] p = g.motion.point(s.mix, bone, r.nextFloat() * 2 - 1, 54 + r.nextFloat() * 46, r.nextFloat() * 12 - 2);
                 Vec3 at = g.position().add(g.turned(p[0], p[1], p[2]));
                 g.level().addParticle(i == 0 ? ParticleTypes.FLAME : ParticleTypes.SMALL_FLAME, at.x, at.y, at.z, 0, 0.02, 0);
             }
-        } else if (r.nextInt(2) == 0) {
+        } else if (r.nextFloat() < 0.5f + 0.5f * g.fury()) {
             double a = r.nextDouble() * Math.PI * 2, d = 1 + r.nextDouble() * 1.9;
             g.level().addParticle(r.nextInt(3) == 0 ? ParticleTypes.SCULK_SOUL : TEAL, g.getX() + Math.cos(a) * d, g.getY() + r.nextDouble() * 4, g.getZ() + Math.sin(a) * d, 0, 0.05, 0);
             g.level().addParticle(ParticleTypes.FALLING_WATER, g.getX() + Math.cos(a) * 1.2, g.getY() + 2 + r.nextDouble() * 2.5, g.getZ() + Math.sin(a) * 1.2, 0, 0, 0);
