@@ -92,6 +92,12 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   rápido e descansa menos. Cavaleiro: Salto do Farol (cai onde você vai estar, anel de fogo), Foice de Brasa (leque de
   brasa que corre pelo chão), Três Luas (o terceiro golpe espera). Sineiro: Carrilhão (três ondas fora de ritmo), Arrasto
   (o badalo puxa até o punho), Os que ficaram (a água borbulha sob cada um 0,8 s antes de subir).
+- **Golpes pesados**: quem é pego em cheio cai de corpo mole (a mesma queda que o Minotauro do Asterion dá). Cavaleiro:
+  o golpe de cima, o coice, a investida, o Salto do Farol e o fim das Três Luas. Sineiro: o martelo, o sino nas costas e
+  o punho do fim do Arrasto. Todos os outros só ferem e empurram. O dano não mudou. O preço é o tempo no chão: 4,3 s no
+  máximo, menos para quem se debate. Em troca: quem está caído recebe metade do dano e não é arremessado, ele prefere
+  quem está de pé (peso 0,25), ninguém cai de novo antes de 4 s de pé, a queda em si não fere, e o escudo erguido
+  segura a queda. Sem o Asterion, o golpe só empurra, como antes.
 - **O que ele percebe**: quem come ou bebe (interrompe o descanso e prefere o que chega longe); quem se esconde atrás do escudo
   (prefere o que quebra escudo); quem atira de longe (salta, investe ou manda fogo); quem está quase caído; o golpe que
   já funcionou com aquela pessoa. Mira onde a pessoa vai estar e emenda até 3 golpes (4 na segunda fase).

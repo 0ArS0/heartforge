@@ -1,0 +1,31 @@
+# Golpe pesado derruba: precisa do Asterion junto (pedacos: Asterion amnetic geckolib). O registro traz GUARDIAN ... fells <golpe>,
+# e depois a pessoa volta a ficar de pe. Nao pode haver dois "fells" a menos de 8 s um do outro para a mesma pessoa.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 1000
+cmd weather clear
+cmd difficulty normal
+cmd kill @e[type=!player]
+cmd gamemode survival
+cmd attribute @s minecraft:generic.max_health base set 1000
+cmd effect give @s minecraft:instant_health 1 20
+cmd effect give @s minecraft:saturation infinite 1 true
+# chao alto: o Asterion nao derruba ninguem a menos de 12 blocos do fundo do mundo
+cmd fill -45 0 -45 45 0 45 minecraft:grass_block
+cmd fill -45 1 -45 45 3 45 minecraft:stone_bricks hollow
+cmd fill -44 1 -44 44 3 44 minecraft:air
+cmd tp @s 0 1 16 180 0
+view 1
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 1 0
+burst cav-derruba 30
+wait 700
+shot cav-depois
+cmd kill @e[type=!player]
+cmd tp @s 0 1 12 180 0
+cmd effect give @s minecraft:instant_health 1 20
+cmd summon comamigos_balance:sineiro_afogado 0 1 0
+burst sin-derruba 30
+wait 700
+shot sin-depois
+quit

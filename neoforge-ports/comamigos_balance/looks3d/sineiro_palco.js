@@ -190,7 +190,7 @@ function draw(dt) {
 
 // ------------------------------------------------------------------------------------------------ the page
 const $ = i => document.getElementById(i), fmt = v => v.toFixed(1).replace('.', ',');
-function label() { const c = CLIPS[S.nome]; $('nome').textContent = c.nome; $('texto').textContent = c.texto; $('aviso').textContent = c.aviso ? 'Aviso antes do golpe: ' + fmt(c.aviso) + ' s' : c.aberto ? 'Cabeça ao alcance por ' + fmt(c.aberto[1] - c.aberto[0]) + ' s' : ''; for (const b of document.querySelectorAll('[data-g]')) b.setAttribute('aria-pressed', String(b.dataset.g === S.nome)); $('demo').setAttribute('aria-pressed', String(S.demo !== null)); $('tempo').max = c.dur; }
+function label() { const c = CLIPS[S.nome]; $('nome').textContent = c.nome; $('texto').textContent = c.texto; $('aviso').textContent = (c.pesado ? 'Golpe pesado, derruba. ' : '') + (c.aviso ? 'Aviso antes do golpe: ' + fmt(c.aviso) + ' s' : c.aberto ? 'Cabeça ao alcance por ' + fmt(c.aberto[1] - c.aberto[0]) + ' s' : ''); for (const b of document.querySelectorAll('[data-g]')) b.setAttribute('aria-pressed', String(b.dataset.g === S.nome)); $('demo').setAttribute('aria-pressed', String(S.demo !== null)); $('tempo').max = c.dur; }
 for (const g in CLIPS) { const b = document.createElement('button'); b.dataset.g = g; b.textContent = CLIPS[g].nome; b.onclick = () => { S.demo = null; S.play = true; pausa(); start(g); }; $('golpes').append(b); }
 function pausa() { $('pausa').textContent = S.play ? 'Pausar' : 'Continuar'; }
 $('pausa').onclick = () => { S.play = !S.play; pausa(); };

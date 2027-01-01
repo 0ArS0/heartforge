@@ -215,7 +215,10 @@ public final class Guardian extends Monster {
         powers(level);
         float t = time(0);
         if (held != null) {
-            if (!clip.name.equals(held) || !clip.loop && t > clip.length + 0.4f) play(held);
+            if (!clip.name.equals(held) || !clip.loop && t > clip.length + 0.4f) {
+                play(held);
+                if (TELLS) for (Blow b : kind.all) if (b.clip().equals(held)) blow = b;       // under the test rig it also lands
+            }
             advance(level, t);
             if (clip.loop && clip.floor > 0) wish = turned(0, 0, clip.floor / 20 * (clip.name.equals("passo") ? kind.pace : 0.85f));
             return;
@@ -279,7 +282,7 @@ public final class Guardian extends Monster {
             for (Player p : near(8)) {
                 double dx = p.getX() - at.x, dz = p.getZ() - at.z, d = Math.sqrt(dx * dx + dz * dz);
                 if (d > b.round() + p.getBbWidth() / 2 || p.getY() - getY() > 1.2 || getY() - p.getY() > 2.5 || !struck.add(p.getUUID())) continue;
-                strike(p, b.harm(), new Vec3(dx, 0, dz), b.push(), 0.35f, false);
+                strike(p, b.harm(), new Vec3(dx, 0, dz), b.push(), 0.35f, false, blow.heavy() && d < b.round() * 0.6);      // under a heavy blow, the middle of it fells as well
             }
         }
     }
@@ -332,7 +335,7 @@ public final class Guardian extends Monster {
         for (Player p : near(28)) {
             double dx = p.getX() - m.x, dz = p.getZ() - m.z;
             if (dx * dx + dz * dz > 1.9 * 1.9 || p.getY() - m.y > 3.5 || p.getY() - m.y < -1.5) continue;
-            strike(p, 1.0f, new Vec3(dx, 0, dz), 0.25f, 0.95f, false);
+            strike(p, 1.0f, new Vec3(dx, 0, dz), 0.25f, 0.95f, false, false);
         }
     }
 
@@ -347,7 +350,7 @@ public final class Guardian extends Monster {
             if (!w.step(level)) { it.remove(); continue; }
             for (Player p : near(22)) {
                 if (!p.onGround() && (w.fire || !p.isInWater()) || !w.finds(p.position()) || !w.struck.add(p.getUUID())) continue;
-                strike(p, w.harm, w.way == null ? new Vec3(p.getX() - w.x, 0, p.getZ() - w.z) : w.way, 0.3f, 0.3f, false);
+                strike(p, w.harm, w.way == null ? new Vec3(p.getX() - w.x, 0, p.getZ() - w.z) : w.way, 0.3f, 0.3f, false, false);
                 if (w.fire) p.igniteForSeconds(4);
                 else p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1), this);
             }
@@ -408,14 +411,15 @@ public final class Guardian extends Monster {
                 struck.add(p.getUUID());
                 Vec3 out = p.position().subtract(position());
                 Vec3 along = last == null ? out : mid.subtract(last);
-                strike(p, part.harm(), out.normalize().scale(0.6).add(along.lengthSqr() > 1e-5 ? along.normalize().scale(0.4) : Vec3.ZERO), part.push(), part.lift(), part.breaks());
+                strike(p, part.harm(), out.normalize().scale(0.6).add(along.lengthSqr() > 1e-5 ? along.normalize().scale(0.4) : Vec3.ZERO), part.push(), part.lift(), part.breaks(), part.heavy());
             }
             last = mid;
         }
     }
 
-    private void strike(Player p, float harm, Vec3 way, float push, float lift, boolean breaks) {
-        boolean guard = p.isBlocking();
+    private void strike(Player p, float harm, Vec3 way, float push, float lift, boolean breaks, boolean heavy) {
+        boolean guard = p.isBlocking(), down = Felled.isDown(p);
+        if (down) harm *= Felled.MERCY;
         float had = p.getHealth();
         boolean hurt = p.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * harm);
         if (TELLS) tell("hits " + clip.name + " share " + harm + " life " + had + " -> " + p.getHealth() + (guard ? " guarded" : ""));
@@ -427,6 +431,11 @@ public final class Guardian extends Monster {
         } else if (!hurt) return;
         Vec3 flat = new Vec3(way.x, 0, way.z);
         if (flat.lengthSqr() > 1e-6) flat = flat.normalize().scale(push * (1 - p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)));
+        if (down) return;                                                         // who is already rolling is not thrown about
+        if (heavy && hurt && Felled.fell(p, position().add(0, 1, 0), new Vec3(flat.x * 0.8, 0.48, flat.z * 0.8), harm > 1.3f ? 1.55f : 1.3f)) {
+            if (TELLS) tell("fells " + clip.name);
+            return;
+        }
         p.setDeltaMovement(p.getDeltaMovement().scale(0.3).add(flat.x, p.onGround() ? lift : lift * 0.4, flat.z));
         p.hurtMarked = true;
     }
@@ -599,6 +608,7 @@ public final class Guardian extends Monster {
     /** What he knows of each of them: who mends, who hides behind a shield, who shoots from far, and what has already worked. */
     private float weight(Blow b, Player p) {
         float w = b.weight();
+        if (Felled.isDown(p)) w *= 0.25f;                                         // he would rather go after who still stands
         if (b.clip().equals("giro") && near(7).size() > 1) w *= 2;
         if (b.clip().equals(lastBlow)) w *= 0.35f;
         if (mends(p)) w *= b.reaches() ? 4 : 2;

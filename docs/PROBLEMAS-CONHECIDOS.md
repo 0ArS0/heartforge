@@ -369,3 +369,11 @@ Três motivos que não são defeito da criatura, todos já encontrados: o mundo 
 `cmd difficulty normal` no roteiro); quem ainda não escolheu origem é intocável (`[skip_initial_selection] enabled =
 true` em `_cliente/game/config/neoorigins/gameplay.toml`); e o teste de servidor mostra "has no attributes" para as
 criaturas de todos os mods, porque a checagem roda antes do registro (as nossas são provadas invocando cada uma).
+
+## Queda de corpo mole (golpe pesado) que não acontece
+
+O corpo mole é do Asterion, e ele só o aceita dentro do próprio labirinto: fora de lá o servidor marca a queda e o
+cliente a ignora, sem erro nenhum. `mixin/AsterionFallMixin` abre a exceção só enquanto uma queda pedida pelo servidor
+está começando. Ele também solta o corpo de quem está a menos de 12 blocos do fundo do mundo: no mundo plano de teste
+(chão em -60) nada acontece, então os roteiros `guardioes-derruba*` constroem um chão alto. Sem o nosso limite
+(`Felled.DOWN`, 86 batidas), quem não aperta nada ficaria caído para sempre.

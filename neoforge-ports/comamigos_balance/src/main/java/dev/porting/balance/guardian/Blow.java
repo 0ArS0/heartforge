@@ -15,8 +15,11 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
         this(clip, near, far, side, wide, face, weight, rest, aims, parts, burst, new float[0], null);
     }
 
-    /** from..to = seconds in which it cuts; a on bone, b on other = the ends of the stretch as sculpted (px); thick = blocks around it; harm = share of his blow. */
-    record Part(String bone, float[] a, String other, float[] b, float from, float to, float thick, float harm, float push, float lift, boolean breaks) {}
+    /** from..to = seconds in which it cuts; a on bone, b on other = the ends of the stretch as sculpted (px); thick = blocks around it; harm = share of his blow;
+     *  heavy = whoever it catches without a shield goes down. */
+    record Part(String bone, float[] a, String other, float[] b, float from, float to, float thick, float harm, float push, float lift, boolean breaks, boolean heavy) {
+        Part heavy(boolean is) { return new Part(bone, a, other, b, from, to, thick, harm, push, lift, breaks, is); }
+    }
 
     /** The ground that bursts where a blow falls: a circle around a point, at one instant. */
     record Burst(float at, String bone, float[] p, float round, float harm, float push) {}
@@ -24,7 +27,7 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
     private static float[] p(float x, float y, float z) { return new float[] {x, y, z}; }
 
     private static Part part(String bone, float[] a, float[] b, float from, float to, float thick, float harm, float push, float lift, boolean breaks) {
-        return new Part(bone, a, bone, b, from, to, thick, harm, push, lift, breaks);
+        return new Part(bone, a, bone, b, from, to, thick, harm, push, lift, breaks, breaks);
     }
 
     boolean fits(double dist, float at) {
@@ -37,6 +40,12 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
         return false;
     }
 
+    /** The ones that are seen coming and put who they catch on the ground. */
+    boolean heavy() {
+        for (Part p : parts) if (p.heavy()) return true;
+        return false;
+    }
+
     /** It goes after who is far. */
     boolean reaches() { return far > 12; }
 
@@ -46,16 +55,16 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
                     part("body", p(4, 28, -10), p(4, 28, 14), 0.62f, 0.90f, 0.75f, 0.75f, 1.5f, 0.35f, false)), null),
             new Blow("esmagar", 1.8f, 5.4f, 17, 45, 17, 9, 90, 1.25f, List.of(part("arma", p(0, 62, 2), p(0, 98, 2), 1.38f, 1.58f, 0.6f, 1.4f, 0.5f, 0.3f, true)),
                     new Burst(1.54f, "arma", p(0, 86, 2), 2.8f, 0.5f, 0.7f)),
-            new Blow("coice", 0, 4.2f, 180, 50, 180, 14, 40, 0.25f, List.of(new Part("fHL", p(6, 4, -20), "fHR", p(-6, 4, -20), 0.48f, 0.76f, 0.9f, 1.0f, 2.0f, 0.5f, false)), null),
+            new Blow("coice", 0, 4.2f, 180, 50, 180, 14, 40, 0.25f, List.of(new Part("fHL", p(6, 4, -20), "fHR", p(-6, 4, -20), 0.48f, 0.76f, 0.9f, 1.0f, 2.0f, 0.5f, false, true)), null),
             new Blow("investida", 8.5f, 20f, 0, 40, 4, 16, 160, 1.15f, List.of(part("arma", p(0, 56, 0), p(0, 99, 0), 1.50f, 2.45f, 0.6f, 1.35f, 1.6f, 0.5f, true),
-                    part("body", p(0, 26, -8), p(0, 26, 24), 1.25f, 2.60f, 0.9f, 0.8f, 1.6f, 0.45f, false)), null));
+                    part("body", p(0, 26, -8), p(0, 26, 24), 1.25f, 2.60f, 0.9f, 0.8f, 1.6f, 0.45f, false).heavy(true)), null));
 
     static final List<Blow> RINGER = List.of(
             new Blow("martelo", 3.0f, 7.6f, -19, 45, -19, 12, 70, 1.30f, List.of(part("tongue", p(0, 32, 0), p(0, 24, 0), 1.34f, 1.62f, 0.8f, 1.4f, 0.5f, 0.3f, true)),
                     new Burst(1.57f, "tongue", p(0, 26, 0), 3.2f, 0.5f, 0.4f)),
             new Blow("giro", 1.5f, 7.6f, 0, 180, 0, 7, 120, 1.0f, List.of(part("tongue", p(0, 40, 0), p(0, 22, 0), 1.48f, 2.62f, 0.75f, 1.1f, 0.9f, 0.35f, false),
-                    new Part("elo0", p(0, 60, 0), "elo4", p(0, 36, 0), 1.48f, 2.62f, 0.35f, 0.6f, 0.8f, 0.2f, false),
-                    new Part("elo4", p(0, 38, 0), "elo8", p(0, 13, 0), 1.48f, 2.62f, 0.35f, 0.6f, 0.8f, 0.2f, false)), null),
+                    new Part("elo0", p(0, 60, 0), "elo4", p(0, 36, 0), 1.48f, 2.62f, 0.35f, 0.6f, 0.8f, 0.2f, false, false),
+                    new Part("elo4", p(0, 38, 0), "elo8", p(0, 13, 0), 1.48f, 2.62f, 0.35f, 0.6f, 0.8f, 0.2f, false, false)), null),
             new Blow("punho", 0, 4.8f, -40, 65, -38, 11, 50, 0.80f, List.of(part("haL", p(27, 24, 20), p(27, 14, 22), 0.88f, 1.06f, 0.95f, 1.0f, 0.5f, 0.35f, false)),
                     new Burst(1.01f, "haL", p(27, 18, 21), 2.6f, 0.45f, 0.7f)),
             new Blow("sentada", 0, 5.6f, 180, 62, 180, 15, 80, 0.60f, List.of(part("bell", p(0, 82, -14), p(0, 62, -14), 1.02f, 1.28f, 1.7f, 1.5f, 1.0f, 0.4f, true)),
@@ -75,7 +84,7 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
 
     static final List<Blow> RINGER_LATER = List.of(
             new Blow("carrilhao", 3.5f, 17f, 0, 180, 0, 12, 260, 1.60f, List.of(), null),
-            new Blow("arrasto", 3.0f, 8.6f, -19, 50, -19, 16, 110, 1.30f, List.of(part("tongue", p(0, 34, 0), p(0, 22, 0), 1.34f, 1.62f, 1.0f, 0.8f, 0, 0, true),
+            new Blow("arrasto", 3.0f, 8.6f, -19, 50, -19, 16, 110, 1.30f, List.of(part("tongue", p(0, 34, 0), p(0, 22, 0), 1.34f, 1.62f, 1.0f, 0.8f, 0, 0, true).heavy(false),
                     part("haL", p(27, 24, 20), p(27, 14, 22), 2.63f, 2.82f, 1.0f, 1.2f, 0.5f, 0.35f, true)), new Burst(2.76f, "haL", p(27, 18, 21), 2.9f, 0.6f, 0.7f), new float[] {1.9f}, new float[] {1.75f, 2.5f, -38}),
             new Blow("afogados", 2f, 20f, 0, 180, -38, 13, 240, 0.80f, List.of(part("haL", p(27, 24, 20), p(27, 14, 22), 0.88f, 1.06f, 0.95f, 0.9f, 0.5f, 0.35f, false)), null));
 }

@@ -393,3 +393,6 @@ Object.assign(CLIPS, {
     ev: [[0.99, 'corte'], [1.1, 'casco', 'FR'], [1.96, 'corte'], [2.04, 'casco', 'FL'], [4.0, 'corte'], [4.12, 'tremor', 'FL', 1], [4.14, 'golpe', 1.35, 0.12], [4.145, 'lamina', 1.3], [4.16, 'roda', 0.5], [4.9, 'solta']], rastro: [0.96, 1.46]
   }
 });
+
+// the heavy ones: seen coming, and whoever they catch goes down and rolls
+for (const n of ['esmagar', 'coice', 'investida', 'salto', 'luas']) CLIPS[n].pesado = 1;

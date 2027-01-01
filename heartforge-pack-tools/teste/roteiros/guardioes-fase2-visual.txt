@@ -64,9 +64,9 @@ cmd tp @s 9 -57 14 147 6
 cmd summon comamigos_balance:sineiro_afogado 0 -60 0 {Repeat:"carrilhao",Second:1b}
 wait 42
 burst f2-carrilhao0 2
-wait 20
+wait 28
 burst f2-carrilhao1 2
-wait 26
+wait 40
 burst f2-carrilhao2 2
 wait 10
 cmd kill @e[type=!player]
