@@ -354,3 +354,18 @@ entrando num servidor de teste, não só no mundo solo.
 
 Colmeia e abelha já funcionam assim: `tier/BeeSight` pergunta ao servidor e `client/BeesOnSight` só desenha a resposta.
 O roteiro `abelhas-servidor.txt` entra num servidor de teste e fotografa as duas, mais blocos com líquido.
+
+## Construção grande com parede reta perto de lago
+
+O preenchimento de terreno do próprio jogo (`terrain_adaptation`, nas construções do tipo `jigsaw`) trabalha na caixa
+quadrada da construção. Numa construção de 70 blocos à beira de um lago, o resultado é uma parede reta de dezenas de
+blocos. As moradas dos guardiões usam um tipo nosso (`guardian/Place.java`): a terra sai da borda redonda em rampa, para
+cima ou para baixo, e o lugar é recusado se for lago ou encosta. A forma da borda está em dois lugares que têm de dizer
+a mesma coisa: `Place.java` e `looks3d/lugar.py`.
+
+## Teste de luta em que nada acontece
+
+Três motivos que não são defeito da criatura, todos já encontrados: o mundo do cliente leve nasce no pacífico (use
+`cmd difficulty normal` no roteiro); quem ainda não escolheu origem é intocável (`[skip_initial_selection] enabled =
+true` em `_cliente/game/config/neoorigins/gameplay.toml`); e o teste de servidor mostra "has no attributes" para as
+criaturas de todos os mods, porque a checagem roda antes do registro (as nossas são provadas invocando cada uma).

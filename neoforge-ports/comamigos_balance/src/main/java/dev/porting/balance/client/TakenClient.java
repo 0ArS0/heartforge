@@ -170,7 +170,7 @@ public final class TakenClient {
     }
 
     /** While a shader draws what throws shadow: the heart is inside a body that already throws one. */
-    private static boolean shadows() {
+    static boolean shadows() {
         return IRIS && Iris.shadows();
     }
 

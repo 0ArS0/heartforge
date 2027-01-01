@@ -57,6 +57,7 @@ public final class StructureSpacing {
     }
 
     static int priorityClass(String id) {
+        if (id.startsWith("comamigos_balance:")) return 1;                         // our own places came later: they give way, and never take another from the map
         for (String rule : BalanceConfig.priorityRules()) {
             int eq = rule.lastIndexOf('=');
             if (eq <= 0) continue;

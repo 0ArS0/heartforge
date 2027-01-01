@@ -1,0 +1,50 @@
+package dev.porting.balance.guardian;
+
+import java.util.List;
+import net.minecraft.util.Mth;
+
+/**
+ * What a guardian can do to whoever stands near. The places are measured on the recorded movement: each part is a stretch of the body (or of the
+ * weapon), and it hurts only while and where it really passes. Sides in degrees: 0 before him, positive to his right, 180 behind.
+ * near..far = blocks from his middle to theirs; side and wide = where somebody has to be for him to choose it; face = the side on which the blow falls
+ * (he turns until the target stands there, up to {@code aims} seconds); weight = how much he likes it; rest = ticks before he repeats it.
+ */
+record Blow(String clip, float near, float far, float side, float wide, float face, int weight, int rest, float aims, List<Part> parts, Burst burst) {
+    /** from..to = seconds in which it cuts; a on bone, b on other = the ends of the stretch as sculpted (px); thick = blocks around it; harm = share of his blow. */
+    record Part(String bone, float[] a, String other, float[] b, float from, float to, float thick, float harm, float push, float lift, boolean breaks) {}
+
+    /** The ground that bursts where a blow falls: a circle around a point, at one instant. */
+    record Burst(float at, String bone, float[] p, float round, float harm, float push) {}
+
+    private static float[] p(float x, float y, float z) { return new float[] {x, y, z}; }
+
+    private static Part part(String bone, float[] a, float[] b, float from, float to, float thick, float harm, float push, float lift, boolean breaks) {
+        return new Part(bone, a, bone, b, from, to, thick, harm, push, lift, breaks);
+    }
+
+    boolean fits(double dist, float at) {
+        return dist >= near && dist <= far && Math.abs(Mth.wrapDegrees(at - side)) <= wide;
+    }
+
+    static final List<Blow> KNIGHT = List.of(
+            new Blow("ceifada", 1.4f, 5.4f, 35, 75, 35, 10, 50, 0.72f, List.of(part("arma", p(0, 62, 2), p(0, 98, 2), 0.99f, 1.38f, 0.55f, 1.0f, 0.9f, 0.25f, false)), null),
+            new Blow("escudada", 0, 3.6f, -85, 62, -85, 10, 60, 0.45f, List.of(part("foL", p(17, 26, 2), p(17, 52, 2), 0.60f, 0.92f, 0.75f, 0.75f, 1.5f, 0.35f, false),
+                    part("body", p(4, 28, -10), p(4, 28, 14), 0.62f, 0.90f, 0.75f, 0.75f, 1.5f, 0.35f, false)), null),
+            new Blow("esmagar", 1.8f, 5.4f, 17, 45, 17, 9, 90, 1.25f, List.of(part("arma", p(0, 62, 2), p(0, 98, 2), 1.38f, 1.58f, 0.6f, 1.4f, 0.5f, 0.3f, true)),
+                    new Burst(1.54f, "arma", p(0, 86, 2), 2.8f, 0.5f, 0.7f)),
+            new Blow("coice", 0, 4.2f, 180, 50, 180, 14, 40, 0.25f, List.of(new Part("fHL", p(6, 4, -20), "fHR", p(-6, 4, -20), 0.48f, 0.76f, 0.9f, 1.0f, 2.0f, 0.5f, false)), null),
+            new Blow("investida", 8.5f, 20f, 0, 40, 4, 16, 160, 1.15f, List.of(part("arma", p(0, 56, 0), p(0, 99, 0), 1.50f, 2.45f, 0.6f, 1.35f, 1.6f, 0.5f, true),
+                    part("body", p(0, 26, -8), p(0, 26, 24), 1.25f, 2.60f, 0.9f, 0.8f, 1.6f, 0.45f, false)), null));
+
+    static final List<Blow> RINGER = List.of(
+            new Blow("martelo", 3.0f, 7.6f, -19, 45, -19, 12, 70, 1.30f, List.of(part("tongue", p(0, 32, 0), p(0, 24, 0), 1.34f, 1.62f, 0.8f, 1.4f, 0.5f, 0.3f, true)),
+                    new Burst(1.57f, "tongue", p(0, 26, 0), 3.2f, 0.5f, 0.4f)),
+            new Blow("giro", 1.5f, 6.8f, 0, 180, 0, 7, 120, 1.0f, List.of(part("tongue", p(0, 40, 0), p(0, 22, 0), 1.48f, 2.62f, 0.75f, 1.1f, 0.9f, 0.35f, false),
+                    new Part("elo0", p(0, 60, 0), "elo4", p(0, 36, 0), 1.48f, 2.62f, 0.35f, 0.6f, 0.8f, 0.2f, false),
+                    new Part("elo4", p(0, 38, 0), "elo8", p(0, 13, 0), 1.48f, 2.62f, 0.35f, 0.6f, 0.8f, 0.2f, false)), null),
+            new Blow("punho", 0, 4.8f, -40, 65, -38, 11, 50, 0.80f, List.of(part("haL", p(27, 24, 20), p(27, 14, 22), 0.88f, 1.06f, 0.95f, 1.0f, 0.5f, 0.35f, false)),
+                    new Burst(1.01f, "haL", p(27, 18, 21), 2.6f, 0.45f, 0.7f)),
+            new Blow("sentada", 0, 5.6f, 180, 62, 180, 15, 80, 0.60f, List.of(part("bell", p(0, 82, -14), p(0, 62, -14), 1.02f, 1.28f, 1.7f, 1.5f, 1.0f, 0.4f, true)),
+                    new Burst(1.20f, "bell", p(0, 60, -14), 4.2f, 0.5f, 1.0f)),
+            new Blow("dobre", 5.0f, 17f, 0, 180, 0, 9, 170, 1.60f, List.of(), null));
+}

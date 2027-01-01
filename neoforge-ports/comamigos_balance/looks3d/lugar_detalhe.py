@@ -1,0 +1,255 @@
+"""What the half-block sculpture cannot say, said with the blocks of the game: dead trees, the camp of the company that never came back, lanterns,
+sunken houses, pews, graves. Called by lugar.py. Coordinates: x, z from the middle of the place, y from its lowest layer."""
+import math
+
+import numpy as np
+
+DIRS = {(0, 0, -1): 'north', (0, 0, 1): 'south', (-1, 0, 0): 'west', (1, 0, 0): 'east'}
+BACK = {'north': 'south', 'south': 'north', 'west': 'east', 'east': 'west'}
+SOFT = {'air', 'water', 'short_grass', 'dead_bush', 'fern', 'seagrass', 'lily_pad', 'candle', 'cobweb', 'moss_carpet', 'campfire'}
+
+
+class Site:
+    def __init__(self, blocks, half, water, seed):
+        self.b, self.h, self.water, self.rng = blocks, half, water, np.random.default_rng(seed)
+
+    def key(self, x, y, z): return int(math.floor(x)) + self.h, int(math.floor(y)), int(math.floor(z)) + self.h
+    def get(self, x, y, z): return self.b.get(self.key(x, y, z), ('air', {}))[0]
+    def free(self, x, y, z): return self.get(x, y, z) in SOFT
+    def solid(self, x, y, z): n = self.get(x, y, z); return n not in SOFT and not n.endswith(('_slab', '_stairs', '_wall', '_fence', 'vines', 'vines_plant', 'lantern', 'banner', 'chain', 'bars', 'pane', 'rod', 'chest'))
+
+    def put(self, x, y, z, name, over=False, **st):
+        if not over and not self.free(x, y, z): return False
+        if 'waterlogged' in st: st['waterlogged'] = 'true' if y < self.water else 'false'
+        self.b[self.key(x, y, z)] = (name, {k: str(v).lower() for k, v in st.items()}); return True
+
+    def top(self, x, z, most=14):
+        """The layer above the ground here."""
+        for y in range(most, -1, -1):
+            if not self.free(x, y, z): return y + 1
+        return 0
+
+    def path(self, a, b):
+        """Cells from a to b, each touching the next by a face."""
+        a, b = np.array(a, float), np.array(b, float); n = int(np.abs(b - a).sum() * 3) + 2; last, out = None, []
+        for i in range(n):
+            c = tuple(int(v) for v in np.floor(a + (b - a) * i / (n - 1)))
+            if c == last: continue
+            if last is not None:
+                d = [c[k] - last[k] for k in range(3)]; p = list(last)
+                for k in (1, 0, 2):
+                    if sum(map(abs, d)) > 1 and d[k]: p[k] += d[k]; d[k] = 0; out.append(tuple(p))
+            out.append(c); last = c
+        return out
+
+    def line(self, a, b):
+        """Cells from a to b, each touching the next by a face, an edge or a corner: a slender bough."""
+        a, b = np.array(a, float), np.array(b, float); n = max(1, int(math.ceil(np.abs(b - a).max()))); out = []
+        for i in range(n + 1):
+            c = tuple(int(v) for v in np.floor(a + (b - a) * i / n))
+            if not out or c != out[-1]: out.append(c)
+        return out
+
+    def tree(self, x, z, h, beard=False, roots=4):
+        """A dead tree: a tall slender trunk that bends, boughs one block thick that reach out and then climb, twigs at the tips."""
+        r = self.rng; h = int(h * 1.5); y0 = self.top(x, z) - 1; a0 = r.uniform(0, 6.28); bend = r.uniform(1.6, 3.2); p = np.array((x + 0.5, y0, z + 0.5))
+        at = lambda t: p + (math.cos(a0) * bend * math.sin(t * 3.4) * t, t * h, math.sin(a0) * bend * math.sin(t * 3.4) * t)
+        for y in range(h):
+            q = at(y / h)
+            for c in self.path(q, at((y + 1) / h)): self.put(*c, 'dark_oak_wood', axis='y')
+            if h > 15 and y < h * 0.24: self.put(q[0] + 1, q[1], q[2], 'dark_oak_wood', axis='y'); self.put(q[0], q[1], q[2] + 1, 'dark_oak_wood', axis='y')
+        for i in range(roots):                                                    # roots that hold the ground
+            a = a0 + i * 6.28 / roots + r.uniform(-0.3, 0.3); L = r.uniform(1.6, 2.8)
+            for c in self.path((p[0] + math.cos(a) * 0.9, y0 + 2, p[2] + math.sin(a) * 0.9), (p[0] + math.cos(a) * L, y0 + 0.6, p[2] + math.sin(a) * L)):
+                if beard: self.put(*c, 'mangrove_roots', waterlogged=True)
+                else: self.put(*c, 'dark_oak_wood', axis='y')
+        n, hung = 3 + h // 4, []
+        for i in range(n):
+            t = 0.42 + 0.55 * i / (n - 1); q = at(t); a = a0 + 0.7 + i * 2.4; L = (1.12 - t) * h * 0.52 + 1.2
+            m = q + (math.cos(a) * L * 0.60, L * 0.22, math.sin(a) * L * 0.60); e = m + (math.cos(a + 0.5) * L * 0.34, L * 0.52, math.sin(a + 0.5) * L * 0.34)
+            hung += self.bough(q, m, False); self.bough(m, e)
+            if L > 4: self.bough(q + (m - q) * 0.6, q + (m - q) * 0.6 + (math.cos(a - 0.9) * L * 0.42, L * 0.30, math.sin(a - 0.9) * L * 0.42))
+        if beard:
+            for c in hung:
+                if r.random() < 0.75 and self.free(c[0], c[1] - 1, c[2]):
+                    for k in range(1, int(r.integers(2, 8))):
+                        if self.free(c[0], c[1] - k, c[2]) and c[1] - k > self.water: self.put(c[0], c[1] - k, c[2], 'cave_vines_plant', berries=False)
+                        else: break
+
+    def bough(self, a, b, twig=True):
+        cells = self.line(a, b)
+        for c in cells: self.put(*c, 'dark_oak_wood', axis='y')
+        if twig:
+            c = cells[-1]
+            for k in range(1, 2 + int(self.rng.integers(0, 2))):
+                if self.free(c[0], c[1] + k, c[2]): self.put(c[0], c[1] + k, c[2], 'dark_oak_fence', waterlogged=False)
+        return cells[1:]
+
+    def post(self, x, z, kind='cobblestone_wall', high=2, lamp='lantern'):
+        y = self.top(x, z)
+        for i in range(high): self.put(x, y + i, z, kind, waterlogged=False, **({'up': True} if kind.endswith('wall') else {}))
+        if lamp: self.put(x, y + high, z, lamp, hanging=False, waterlogged=False)
+
+    def flag(self, x, z, h, side, color='red'):
+        """A pole with a torn banner."""
+        y = self.top(x, z)
+        for i in range(h): self.put(x, y + i, z, 'dark_oak_fence', waterlogged=False)
+        d = {v: k for k, v in DIRS.items()}[side]; self.put(x + d[0], y + h - 1, z + d[2], color + '_wall_banner', facing=side)
+
+    def hang(self, x, y, z, n, lamp='lantern'):
+        """A lamp on a chain under a ceiling: y is the first free block below it."""
+        for i in range(n): self.put(x, y - i, z, 'chain', axis='y', waterlogged=False)
+        self.put(x, y - n, z, lamp, hanging=True, waterlogged=False)
+
+    def herbs(self, share, what, near, far):
+        r = self.rng
+        for x in range(-self.h, self.h):
+            for z in range(-self.h, self.h):
+                d = math.hypot(x, z)
+                if not near < d < far or r.random() > share: continue
+                y = self.top(x, z, 9); under = self.get(x, y - 1, z)
+                if y > self.water and under in ('grass_block', 'podzol', 'coarse_dirt', 'dirt', 'mud', 'moss_block') and self.get(x, y, z) == 'air':
+                    n = what[int(r.integers(len(what)))]
+                    if n == 'dead_bush' or under in ('grass_block', 'podzol', 'dirt', 'moss_block'): self.put(x, y, z, n)
+
+
+def torre(S, road, H0=5.5):
+    r, F = S.rng, 6
+    for x, z, h in ((-25, 6, 12), (-27, -9, 14), (25, 2, 12), (-9, 33, 9), (27, 22, 10), (19, -19, 13), (-12, -25, 12), (4, -28, 9)): S.tree(x, z, h)
+    # nothing grows green near the flame: ash, burnt earth, a little gravel, the grass only coming back at the rim
+    for (kx, ky, kz), (n, _) in list(S.b.items()):
+        x, z = kx - S.h + 0.5, kz - S.h + 0.5; d = math.hypot(x, z)
+        if n in ('grass_block', 'dirt') and ky < 8 and d > 6.9:
+            k = 0.5 + 0.28 * math.sin(kx * 0.61 + kz * 0.23) + 0.22 * math.sin(kz * 0.53 - kx * 0.37) + r.uniform(-0.18, 0.18)
+            if k + (26 - d) / 22 > 0.72: S.b[kx, ky, kz] = (('coarse_dirt', 'coarse_dirt', 'rooted_dirt', 'gravel', 'tuff', 'podzol')[int(r.integers(6))], {})
+            if S.b[kx, ky, kz][0] == 'podzol': S.b[kx, ky, kz] = ('podzol', {'snowy': 'false'})
+    # the road, lit by somebody who still does it every night
+    for i, z in enumerate((33, 29, 21, 16)):
+        x = float(road(np.array(float(z))))
+        for s in (-1, 1):
+            if (i + (s > 0)) % 4 != 3: S.post(x + 3.4 * s, z, ('cobblestone_wall', 'mossy_cobblestone_wall')[i % 2], 2, 'lantern' if (i + s) % 3 else None)
+    # the company that never came back: banners, tents, a cold fire, graves with the helmets on
+    for x, z, h, d in ((-8, 21, 6, 'east'), (-12, 15, 5, 'east'), (-9, 28, 6, 'east'), (12, 25, 6, 'west'), (-14, 23, 5, 'east'), (9, 31, 5, 'west')): S.flag(x, z, h, d)
+    for x0, z0, color in ((-18, 19, 'brown'), (-21, 25, 'gray')):
+        y = max(S.top(x0 + i, z0 + k, 6) for i in (-2, 2) for k in (0, 4))
+        for k in range(5):
+            for i, j in ((-2, 0), (-1, 1), (0, 2), (1, 1), (2, 0)):
+                if r.random() > 0.16 or i == 0: S.put(x0 + i, y + j, z0 + k, color + '_wool')
+                if abs(i) == 2:
+                    for q in range(1, 3): S.put(x0 + i, y - q, z0 + k, 'coarse_dirt')
+        for k in (0, 4):
+            for j in range(2): S.put(x0, y + j, z0 + k, 'dark_oak_fence', waterlogged=False)
+        S.put(x0 - 1, y, z0 + 2, 'hay_block', axis='z'); S.put(x0 + 1, y, z0 + 3, 'barrel', facing='up', open=False)
+    y = S.top(-15, 24); S.put(-15, y, 24, 'campfire', facing='north', lit=False, signal_fire=False, waterlogged=False)
+    for dx, dz, f in ((-2, 0, 'x'), (0, 2, 'z')): S.put(-15 + dx, S.top(-15 + dx, 24 + dz), 24 + dz, 'dark_oak_wood', axis='z' if f == 'x' else 'x')
+    for i, (x, z) in enumerate(((16, -8), (19, -6), (17, -4), (21, -9), (20, -3), (23, -6))):
+        y = S.top(x, z); S.put(x, y, z, ('cobblestone', 'mossy_cobblestone')[i % 2]); S.put(x, y + 1, z, 'skeleton_skull' if i % 3 == 0 else 'cobblestone_wall', **({'rotation': int(r.integers(16)), 'powered': False} if i % 3 == 0 else {'up': True, 'waterlogged': False}))
+        S.put(x, S.top(x, z + 1), z + 1, 'coarse_dirt'); S.put(x, S.top(x, z + 2), z + 2, 'podzol', snowy=False)
+    # inside: a hall with light enough to see what it was, the stair lit turn after turn
+    for a in range(0, 360, 60):
+        x, z = 5.4 * math.sin(math.radians(a + 30)), 5.4 * math.cos(math.radians(a + 30)); y = F
+        if a in (60, 240): S.put(x, y, z, 'candle', candles=3, lit=True, waterlogged=False)
+        elif a in (120, 300): S.put(x, y, z, 'decorated_pot', facing='north', cracked=False, waterlogged=False)
+        else: S.put(x, y, z, 'barrel', facing='up', open=False)
+    for turn in range(4):
+        for a in (40 + 90 * turn, 220 + 90 * turn):
+            x, z = 5.0 * math.sin(math.radians(a)), 5.0 * math.cos(math.radians(a))
+            for y in range(F + 5 + 9 * turn, F + 14 + 9 * turn):
+                if S.free(x, y, z) and not S.free(x, y + 1, z): S.hang(x, y, z, int(r.integers(1, 3))); break
+    for a in (20, 110, 200, 290):                                                 # the hall: four lamps close to the wall, so that nobody walks in blind
+        x, z = 5.9 * math.sin(math.radians(a)), 5.9 * math.cos(math.radians(a))
+        if S.free(x, F, z) and S.put(x, F, z, 'deepslate_brick_wall', waterlogged=False, up=True): S.put(x, F + 1, z, 'lantern', hanging=False, waterlogged=False)
+    for (kx, ky, kz), (n, _) in list(S.b.items()):                                # webs in the corners high above
+        x, y, z = kx - S.h, ky, kz - S.h
+        if y > 12 and math.hypot(x, z) < 6.5 and S.solid(x, y, z) and S.get(x, y - 1, z) == 'air' and r.random() < 0.16: S.put(x, y - 1, z, 'cobweb')
+    # chains that hang from the crown, outside
+    for a in (20, 75, 150, 200, 260, 320):
+        x, z = 9.6 * math.sin(math.radians(a)), 9.6 * math.cos(math.radians(a))
+        for y in range(48, 20, -1):
+            if not S.free(x, y, z):
+                for i in range(1, int(r.integers(4, 10))):
+                    if not S.put(x, y - i, z, 'chain', axis='y', waterlogged=False): break
+                break
+    for s in (-1, 1): S.post(3.5 * s, 12, 'polished_blackstone_wall', 1, None); S.put(3.5 * s, S.top(3.5 * s, 12), 12, 'campfire', facing='south', lit=True, signal_fire=False, waterlogged=False)
+    S.herbs(0.13, ('dead_bush', 'short_grass', 'short_grass', 'fern'), 11, 33)
+
+
+def capela(S, way, W=3):
+    r = S.rng
+    for x, z, h in ((-16, 4, 11), (27, 12, 13), (-33, 5, 14), (31, 3, 12), (-13, 33, 10), (14, -21, 13), (-22, -27, 14), (33, -19, 12), (17, 33, 9)): S.tree(x, z, h, True)
+    for x0, z0, L, w, yaw in ((-23, 15, 4, 3, 0), (22, -6, 5, 4, 1), (-27, -13, 4, 3, 1), (25, 21, 4, 3, 0), (-30, 27, 3, 3, 0), (20, -30, 4, 3, 1)): house(S, x0, z0, L, w, yaw, W)
+    # the causeway: posts with the cold light of who rings for them
+    for i, z in enumerate((35, 30, 25, 18, 14)):
+        x = float(way(np.array(float(z))))
+        for s in (-1, 1):
+            if (i * 2 + s) % 5: S.post(x + 3.0 * s, z, 'mossy_cobblestone_wall', 2 if i % 2 else 1, 'soul_lantern' if (i + s) % 2 else None)
+    for i, (x, z) in enumerate(((-6, 17), (-8, 19), (-6, 21), (-9, 23), (-7, 25), (7, 19), (9, 21), (7, 24), (10, 26), (8, 28))):
+        y = max(S.top(x, z), W - 1)
+        for q in range(S.top(x, z), y): S.put(x, q, z, 'mud')
+        S.put(x, y, z, ('mossy_stone_bricks', 'stone_bricks', 'cracked_stone_bricks')[i % 3]); S.put(x, y + 1, z, ('mossy_stone_brick_wall', 'stone_brick_slab', 'mossy_stone_brick_slab')[i % 3], waterlogged=False, **({'up': True} if i % 3 == 0 else {'type': 'bottom'}))
+        if i % 4 == 1: S.put(x, y, z + 1, 'candle', candles=2, lit=True, waterlogged=False)
+    # the nave: pews in two rows, some gone; the altar; lamps from the ribs; what is left of the glass
+    for z in range(-12, 1, 2):
+        for s in (-1, 1):
+            if r.random() < 0.22: continue
+            for x in (2, 3, 4):
+                X = x if s > 0 else -x - 1; y = S.top(X, z, 7)
+                if 2 <= y <= 5 and r.random() > 0.15: S.put(X, y, z, 'dark_oak_stairs', facing='south', half='bottom', shape='straight', waterlogged=False)
+    for x in (-4, -3, -2, 1, 2, 3, 0, -1):
+        y = S.top(x, -17, 7); S.put(x, y, -17, 'candle', candles=int(r.integers(1, 5)), lit=bool(r.random() > 0.25), waterlogged=False)
+    y = S.top(2, -14, 7); S.put(2, y, -14, 'lectern', facing='south', has_book=False, powered=False)
+    for z in (-17, -12, -7):
+        for x in (-4, 3):
+            for y in range(17, 7, -1):
+                if S.free(x, y, z) and not S.free(x, y + 1, z): S.hang(x, y, z, 2, 'soul_lantern' if z == -12 else 'lantern'); break
+    for z0 in (-15, -10, -5):
+        for x in (-6, 5):
+            for z in range(z0 - 1, z0 + 2):
+                for y in range(5, 11):
+                    if r.random() < 0.34 and S.get(x, y, z) == 'air' and (not S.free(x, y - 1, z) or not S.free(x, y + 1, z)): S.put(x, y, z, ('cyan_stained_glass_pane', 'light_gray_stained_glass_pane', 'green_stained_glass_pane')[int(r.integers(3))], north=True, south=True, east=False, west=False, waterlogged=False)
+    # the belfry: cut chains where the bell was, webs, ivy outside
+    for x, z in ((-1, 6), (0, 7), (-2, 8)):
+        for y in range(26, 16, -1):
+            if S.free(x, y, z) and not S.free(x, y + 1, z):
+                for i in range(int(r.integers(2, 6))): S.put(x, y - i, z, 'chain', axis='y', waterlogged=False)
+                break
+    for (kx, ky, kz), (n, _) in list(S.b.items()):
+        x, y, z = kx - S.h, ky, kz - S.h
+        if y > 5 and abs(x) < 9 and -21 < z < 13 and S.solid(x, y, z):
+            for (dx, dy, dz), side in DIRS.items():
+                if abs(x + dx) >= 5 and r.random() < 0.10:
+                    for i in range(int(r.integers(2, 8))):
+                        if y - i < W or not S.solid(x, y - i, z) or S.get(x + dx, y - i, z + dz) != 'air': break
+                        S.put(x + dx, y - i, z + dz, 'vine', **{BACK[side]: True, 'up': False, side: False, **{q: False for q in ('north', 'south', 'east', 'west') if q not in (side, BACK[side])}})
+            if abs(x) < 5 and y > 9 and S.get(x, y - 1, z) == 'air' and r.random() < 0.10: S.put(x, y - 1, z, 'cobweb')
+    # the water: lilies, weeds, reeds at the banks
+    for x in range(-S.h, S.h):
+        for z in range(-S.h, S.h):
+            if S.get(x, W - 1, z) != 'water' or math.hypot(x, z) > S.h - 3: continue
+            q = r.random(); y = S.top(x, z, W)
+            if q < 0.035 and S.get(x, W, z) == 'air' and math.sin(x * 0.5) + math.cos(z * 0.4) > 0.5: S.put(x, W, z, 'lily_pad')
+            elif q < 0.22 and y < W and S.get(x, y - 1, z) in ('mud', 'dirt', 'grass_block', 'moss_block'): S.put(x, y, z, 'seagrass')
+    S.herbs(0.22, ('short_grass', 'fern', 'short_grass', 'dead_bush'), 9, 38)
+
+
+def house(S, x0, z0, L, w, turned, W):
+    """A house up to its eaves in the water: gable roof with holes, the beams showing, a chimney."""
+    r = S.rng; at = (lambda a, c: (x0 + c, z0 + a)) if turned else (lambda a, c: (x0 + a, z0 + c)); f = (('south', 'north') if turned else ('east', 'west')); ax = 'x' if turned else 'z'
+    for c in range(-L, L + 1):
+        for a in range(-w, w + 1):
+            x, z = at(a, c)
+            for y in range(0, W + 1):                                             # the walls under the eaves, and rooms full of water
+                edge = abs(a) == w - 1 and abs(c) < L or abs(c) == L - 1 and abs(a) < w
+                if edge and not (abs(a) < 1 and y > 0): S.put(x, y, z, 'dark_oak_log' if abs(a) == w - 1 and abs(c) == L - 1 else 'spruce_planks' if y > 1 else 'mossy_cobblestone', True, **({'axis': 'y'} if abs(a) == w - 1 and abs(c) == L - 1 else {}))
+        for a in range(-w - 1, w + 2):
+            x, z = at(a, c); y = W + (w + 1 - abs(a)); gone = math.sin(c * 1.3 + x0) + math.cos(a * 1.1 + z0 * 0.7) + r.uniform(-0.5, 0.5) > (1.05 if a > 0 else 1.45)
+            if a == 0: S.put(x, y, z, 'dark_oak_slab' if r.random() > 0.2 else 'mossy_cobblestone_slab', type='bottom', waterlogged=False); S.put(x, y - 1, z, 'dark_oak_log', axis=ax)
+            elif gone:
+                if c % 2 == 0: S.put(x, y - 1, z, 'dark_oak_fence', waterlogged=False)
+            else: S.put(x, y, z, 'spruce_stairs' if r.random() > 0.22 else 'dark_oak_stairs', True, facing=f[1] if a > 0 else f[0], half='bottom', shape='straight', waterlogged=False)
+            if abs(c) == L - 1 and not gone:                                      # the gable under the roof, with its window
+                for q in range(W + 1, y):
+                    if not (a == 0 and q == W + 2): S.put(x, q, z, 'spruce_planks' if r.random() > 0.15 else 'mud_bricks')
+    x, z = at(w - 1, L - 2)
+    for y in range(0, W + w + 3): S.put(x, y, z, ('bricks', 'mud_bricks', 'bricks')[y % 3], True)
+    S.put(x, W + w + 3, z, 'brick_wall', up=True, waterlogged=False)

@@ -1,0 +1,75 @@
+# As duas construcoes, postas a mao no mundo plano, com quem mora nelas.
+cmd gamemode creative
+cmd difficulty normal
+cmd time set 1000
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule randomTickSpeed 0
+cmd weather clear
+hud off
+cmd tp @s 8 -50 90 180 0
+fly on
+wait 60
+cmd place template comamigos_balance:guardian/torre -36 -61 -36
+wait 120
+cmd tp @s 6 -54 52 172 -8
+wait 60
+shot torre-longe
+cmd tp @s 34 -40 34 135 8
+wait 30
+shot torre-lado
+cmd tp @s 9 -56 29 125 -6
+wait 30
+shot torre-cavaleiro
+fps torre
+wait 110
+cmd tp @s 0 -54 9 180 4
+wait 30
+shot torre-porta
+cmd tp @s 2 -54 3 150 8
+wait 30
+shot torre-dentro
+cmd tp @s 16 -8 12 127 15
+wait 30
+shot torre-topo
+cmd tp @s -24 -55 33 -140 6
+wait 30
+shot torre-acampamento
+cmd tp @s 1 -44 1 200 40
+wait 30
+shot torre-escada
+cmd time set 13400
+cmd tp @s 6 -54 52 172 -8
+wait 40
+shot torre-noite
+cmd time set 1000
+cmd kill @e[type=!player]
+cmd tp @s 300 -45 90 180 5
+wait 60
+cmd place template comamigos_balance:guardian/capela 260 -61 -40
+wait 120
+cmd tp @s 300 -54 52 178 -4
+wait 60
+shot capela-longe
+cmd tp @s 336 -40 34 130 15
+wait 30
+shot capela-lado
+cmd tp @s 295 -56 30 -140 -4
+wait 30
+shot capela-sineiro
+fps capela
+wait 110
+cmd tp @s 300 -56 2 180 0
+wait 30
+shot capela-nave
+cmd tp @s 288 -54 24 65 6
+wait 30
+shot capela-casas
+cmd tp @s 309 -56 30 120 5
+wait 30
+shot capela-tumulos
+cmd time set 13400
+cmd tp @s 298 -55 46 178 -6
+wait 40
+shot capela-noite
+quit

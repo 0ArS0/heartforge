@@ -25,6 +25,9 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
  *   cmd <command without slash>   wait <ticks>   shot <name>   hud on|off   use   break   quit
  */
 public final class PhotoRig {
+    /** -Dheartforge.photo.land=true: a real world, with its structures, instead of the flat one. */
+    private static final boolean LAND = Boolean.getBoolean("heartforge.photo.land");
+
     private PhotoRig() {}
 
     private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
@@ -66,8 +69,8 @@ public final class PhotoRig {
                     LOG.info("PHOTO making the world");
                     LevelSettings settings = new LevelSettings("hf_photo", GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
                             new GameRules(), WorldDataConfiguration.DEFAULT);
-                    mc.createWorldOpenFlows().createFreshLevel("hf_photo", settings, new WorldOptions(1234L, false, false),
-                            ra -> ra.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
+                    mc.createWorldOpenFlows().createFreshLevel("hf_photo", settings, new WorldOptions(Long.getLong("heartforge.photo.seed", 1234L), LAND, false),
+                            ra -> ra.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(LAND ? WorldPresets.NORMAL : WorldPresets.FLAT).value().createWorldDimensions(),
                             mc.screen);
                 } else if (mc.screen != null && !(mc.screen instanceof TitleScreen) && mc.getOverlay() == null && ++idle > 200) {
                     LOG.info("PHOTO closing a screen in the way: {}", mc.screen.getClass().getName());

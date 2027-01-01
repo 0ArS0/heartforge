@@ -72,3 +72,20 @@ Se o número veio de conta e não de medição em jogo, diga isso.
 Rode no servidor de teste o comando de auditoria (`/heartforge auditgear`, só para operador). Ele lista todo
 equipamento e a era em que caiu. Item forte de mod novo cai, por padrão, na era I, e é aí que mora o perigo.
 Classifique cada um em `gen_tiers.py` antes de publicar.
+
+## Guardiões (Cavaleiro sem Juramento, Sineiro Afogado)
+
+A força acompanha a era do mundo no momento em que o guardião acorda. Valores em `guardian/Guardian.java`.
+
+| Era | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Vida | 220 | 300 | 400 | 520 | 660 | 820 | 1000 | 1200 |
+| Golpe (x a parte de cada golpe, de 0,5 a 1,4) | 10 | 12 | 14 | 17 | 20 | 24 | 28 | 33 |
+
+- Comparado com: Yeti 250 de vida e 18 de golpe, Helvar 280 e 13, Verme de Areia 200 e 10, Kraken 500 e 10, Wither 300.
+- O que paga: 4 a 8 esmeraldas, uma maçã dourada, um livro encantado (força de mesa, 15 a 25), um punhado de ferro ou
+  cobre. Nada da era seguinte.
+- O que impede abuso: cada guardião morre uma vez e a morada fica vazia; a mais de 44 blocos ele volta para casa e se
+  cura; quem ataca de onde ele não alcança não é perseguido para sempre.
+- Como se vence: todo golpe é avisado pelo corpo antes de sair. Tirar 20% da vida dele quebra a guarda, e por um tempo
+  ele recebe 1,3 vez o dano. No Sineiro, o sino nas costas segura quase tudo (um quarto do dano): é preciso ir de frente.

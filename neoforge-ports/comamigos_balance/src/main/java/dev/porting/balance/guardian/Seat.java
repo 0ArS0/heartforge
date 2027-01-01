@@ -1,0 +1,123 @@
+package dev.porting.balance.guardian;
+
+import com.mojang.serialization.MapCodec;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * Where a guardian stands when nobody is there. Unseen, buried in the floor of his place: it brings him when somebody comes near, forgets him when
+ * everybody leaves, and remembers forever that he fell. When he falls the place answers: the flame of the tower goes out.
+ */
+public final class Seat extends BlockEntity {
+    static final double CALLS = 96, FORGETS = 128;
+    private Guardian guardian;
+    private boolean fallen;
+    private int dims;                                                             // ticks until the lights go out
+
+    public Seat(BlockPos pos, BlockState state) { super(Guardians.SEAT_TYPE.get(), pos, state); }
+
+    private boolean knight() { return !getBlockState().is(Guardians.SEAT_RINGER.get()); }
+
+    static void tick(Level l, BlockPos pos, BlockState state, Seat seat) {
+        ServerLevel level = (ServerLevel) l;
+        if (seat.dims > 0 && --seat.dims == 0) seat.dim(level);
+        if (seat.fallen || level.getGameTime() % 20 != (pos.hashCode() & 15)) return;
+        Guardian g = seat.guardian;
+        if (g != null && g.isRemoved()) g = seat.guardian = null;
+        double near = Double.MAX_VALUE;
+        for (var p : level.players()) if (!p.isSpectator()) near = Math.min(near, p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5));
+        if (g == null) {
+            if (near > CALLS * CALLS || level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
+            g = (seat.knight() ? Guardians.KNIGHT : Guardians.RINGER).get().create(level);
+            if (g == null) return;
+            float yaw = state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot();
+            g.moveTo(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, yaw, 0);
+            g.settle(pos.above(), yaw, seat);
+            if (level.addFreshEntity(g)) seat.guardian = g;
+        } else if (near > FORGETS * FORGETS && g.idle()) {
+            g.discard();
+            seat.guardian = null;
+        }
+    }
+
+    void fallen(Guardian who) {
+        fallen = true;
+        guardian = null;
+        dims = 150;
+        setChanged();
+    }
+
+    /** The last flame: every fire of the tower, from the top to the ground. */
+    private void dim(ServerLevel level) {
+        if (!knight()) return;
+        List<BlockPos> fires = new ArrayList<>();
+        for (BlockPos p : BlockPos.betweenClosed(worldPosition.offset(-26, -4, -26), worldPosition.offset(26, 40, 26))) {
+            if (!level.isLoaded(p)) continue;
+            BlockState s = level.getBlockState(p);
+            if (s.is(Blocks.FIRE) || s.is(Blocks.SHROOMLIGHT) || s.hasProperty(BlockStateProperties.LIT) && s.getValue(BlockStateProperties.LIT) && s.is(net.minecraft.tags.BlockTags.CAMPFIRES)) fires.add(p.immutable());
+        }
+        for (BlockPos p : fires) {
+            BlockState s = level.getBlockState(p);
+            level.setBlock(p, s.is(Blocks.FIRE) ? Blocks.AIR.defaultBlockState() : s.is(Blocks.SHROOMLIGHT) ? Blocks.BASALT.defaultBlockState() : s.setValue(BlockStateProperties.LIT, false), 3);
+            level.sendParticles(ParticleTypes.LARGE_SMOKE, p.getX() + 0.5, p.getY() + 0.6, p.getZ() + 0.5, 6, 0.3, 0.3, 0.3, 0.01);
+        }
+        if (!fires.isEmpty()) level.playSound(null, fires.get(fires.size() / 2), SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 4f, 0.5f);
+    }
+
+    @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
+        super.saveAdditional(tag, r);
+        if (fallen) tag.putBoolean("Fallen", true);
+    }
+
+    @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
+        super.loadAdditional(tag, r);
+        fallen = tag.getBoolean("Fallen");
+    }
+
+    @Override public void setRemoved() {
+        super.setRemoved();
+        if (guardian != null && !guardian.isRemoved() && level != null && !level.isClientSide && guardian.idle()) guardian.discard();
+    }
+
+    public static final class SeatBlock extends BaseEntityBlock {
+        private static final MapCodec<SeatBlock> CODEC = simpleCodec(SeatBlock::new);
+
+        public SeatBlock(Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.HORIZONTAL_FACING, net.minecraft.core.Direction.SOUTH));
+        }
+
+        @Override protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(BlockStateProperties.HORIZONTAL_FACING); }
+        @Override protected BlockState rotate(BlockState s, net.minecraft.world.level.block.Rotation r) { return s.setValue(BlockStateProperties.HORIZONTAL_FACING, r.rotate(s.getValue(BlockStateProperties.HORIZONTAL_FACING))); }
+        @Override protected BlockState mirror(BlockState s, net.minecraft.world.level.block.Mirror m) { return s.rotate(m.getRotation(s.getValue(BlockStateProperties.HORIZONTAL_FACING))); }
+        @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new Seat(pos, state); }
+        @Override protected RenderShape getRenderShape(BlockState s) { return RenderShape.MODEL; }
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return Shapes.block(); }
+        @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l, BlockState s, BlockEntityType<T> t) {
+            return l.isClientSide ? null : createTickerHelper(t, Guardians.SEAT_TYPE.get(), Seat::tick);
+        }
+    }
+}

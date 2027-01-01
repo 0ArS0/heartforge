@@ -1,0 +1,77 @@
+package dev.porting.balance.guardian;
+
+import dev.porting.balance.ComamigosBalance;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** The guardians of the dead places: what exists of them in the game. */
+public final class Guardians {
+    private Guardians() {}
+
+    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, ComamigosBalance.MOD_ID);
+    private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ComamigosBalance.MOD_ID);
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ComamigosBalance.MOD_ID);
+    private static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ComamigosBalance.MOD_ID);
+    private static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> HEARD = new LinkedHashMap<>();
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Guardian>> KNIGHT = ENTITIES.register("cavaleiro_sem_juramento", () ->
+            EntityType.Builder.<Guardian>of((t, l) -> new Guardian(t, l, Guardian.Kind.KNIGHT), MobCategory.MONSTER).sized(2.3f, 3.9f).eyeHeight(3.5f).fireImmune()
+                    .clientTrackingRange(8).updateInterval(1).build("cavaleiro_sem_juramento"));
+    public static final DeferredHolder<EntityType<?>, EntityType<Guardian>> RINGER = ENTITIES.register("sineiro_afogado", () ->
+            EntityType.Builder.<Guardian>of((t, l) -> new Guardian(t, l, Guardian.Kind.RINGER), MobCategory.MONSTER).sized(3.0f, 5.0f).eyeHeight(4.1f)
+                    .clientTrackingRange(8).updateInterval(1).build("sineiro_afogado"));
+
+    private static BlockBehaviour.Properties hidden() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(-1, 3600000).sound(SoundType.STONE).noLootTable().isValidSpawn((s, l, p, e) -> false)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK);
+    }
+
+    public static final DeferredBlock<Seat.SeatBlock> SEAT_KNIGHT = BLOCKS.registerBlock("assento_cavaleiro", Seat.SeatBlock::new, hidden());
+    public static final DeferredBlock<Seat.SeatBlock> SEAT_RINGER = BLOCKS.registerBlock("assento_sineiro", Seat.SeatBlock::new, hidden());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<Seat>> SEAT_TYPE = TYPES.register("assento",
+            () -> BlockEntityType.Builder.of(Seat::new, SEAT_KNIGHT.get(), SEAT_RINGER.get()).build(null));
+
+    private static final DeferredRegister<StructureType<?>> STRUCTURES = DeferredRegister.create(Registries.STRUCTURE_TYPE, ComamigosBalance.MOD_ID);
+    private static final DeferredRegister<StructurePieceType> PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, ComamigosBalance.MOD_ID);
+    public static final DeferredHolder<StructureType<?>, StructureType<Place>> PLACE = STRUCTURES.register("morada", () -> () -> Place.CODEC);
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> PLACE_PIECE = PIECES.register("morada", () -> Place.Piece::new);
+
+    private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {
+        DeferredHolder<SoundEvent, SoundEvent> s = SOUNDS.register("guardian." + name, id -> SoundEvent.createVariableRangeEvent(id));
+        HEARD.put(name, s);
+        return s;
+    }
+
+    /** far = what is heard (and almost only felt) from a distance; the others are heard close. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> HOOF = sound("casco"), STEP = sound("passo"), FAR = sound("longe"), WATER = sound("agua"), CUT = sound("corte"),
+            CRASH = sound("baque"), CHAIN = sound("corrente"), BELL = sound("sino"), BELL_DULL = sound("sino_surdo"), IRON = sound("ferro"), FLESH = sound("carne"),
+            EMBERS = sound("brasas"), HORN = sound("trompa"), CALL = sound("desafio");
+
+    public static void register(IEventBus modBus) {
+        ENTITIES.register(modBus);
+        SOUNDS.register(modBus);
+        BLOCKS.register(modBus);
+        TYPES.register(modBus);
+        STRUCTURES.register(modBus);
+        PIECES.register(modBus);
+        modBus.addListener(EntityAttributeCreationEvent.class, e -> {
+            e.put(KNIGHT.get(), Guardian.attributes().build());
+            e.put(RINGER.get(), Guardian.attributes().build());
+        });
+    }
+}

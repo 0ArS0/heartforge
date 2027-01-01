@@ -35,7 +35,7 @@ def flat(args):
         elif allowed(a.get('rules')):
             v = a['value']; r += [fill(x) for x in ([v] if isinstance(v, str) else v)]
     return r
-jvm = ['-Xmx' + os.environ.get('HF_XMX', '8G'), '-Xms' + os.environ.get('HF_XMS', '2G'), '-Dheartforge.photo=' + script] + (['-Dheartforge.photo.world=' + os.environ['HF_WORLD']] if os.environ.get('HF_WORLD') else []) + [x for x in open(extra, encoding='utf8').read().split() if not x.startswith('-Xm')] + flat(d['arguments']['jvm'])
+jvm = ['-Xmx' + os.environ.get('HF_XMX', '8G'), '-Xms' + os.environ.get('HF_XMS', '2G'), '-Dheartforge.photo=' + script] + (['-Dheartforge.photo.world=' + os.environ['HF_WORLD']] if os.environ.get('HF_WORLD') else []) + (['-Dheartforge.photo.land=true', '-Dheartforge.photo.seed=' + os.environ['HF_TERRENO']] if os.environ.get('HF_TERRENO') else []) + [x for x in open(extra, encoding='utf8').read().split() if not x.startswith('-Xm')] + flat(d['arguments']['jvm'])
 args = jvm + [d['mainClass']] + flat(d['arguments']['game']) + ['--width', '1280', '--height', '720']
 with open(out, 'w', encoding='utf8', newline='\n') as f:
     for a in args: f.write('"' + a.replace(chr(92), '/') + '"' + chr(10))

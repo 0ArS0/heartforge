@@ -181,6 +181,8 @@ if ($done) {
   if ($conn) {
     $checks = @(
       @{ Cmd = "list";                    Expect = 'There are \d+ of a max';         What = "servidor responde" },
+      @{ Cmd = "summon comamigos_balance:cavaleiro_sem_juramento 0 100 0"; Expect = 'Summoned|Invocou'; What = "o Cavaleiro sem Juramento pode ser invocado" },
+      @{ Cmd = "summon comamigos_balance:sineiro_afogado 0 100 0"; Expect = 'Summoned|Invocou'; What = "o Sineiro Afogado pode ser invocado" },
       @{ Cmd = "datapack list enabled";   Expect = 'comamigos_balance|Heartforge';   What = "datapack interno do Heartforge ativo" },
       @{ Cmd = "heartforge tier get";     Expect = '^Tier \d';                       What = "comandos do mod registrados" },
       @{ Cmd = "neoforge tps";            Expect = 'TPS';                            What = "tick do servidor" }
@@ -254,6 +256,8 @@ foreach ($k in $patterns.Keys) {
   if ($k -eq "crash" -and $hits.Count) { $hits | Select-Object -First 3 | ForEach-Object { Bad "crash: $_" } }
   foreach ($h in ($own | Select-Object -First 10)) { Bad "$k ligado ao Heartforge: $h" }
 }
+# "has no attributes" sai para as criaturas de todos os mods: a checagem roda antes do registro. As nossas sao provadas invocando cada uma (acima)
+$all = @($all | Where-Object { $_ -notmatch 'Entity comamigos_balance:\w+ has no attributes' })
 $errLines = @($all | Where-Object { $_ -match '/(ERROR|FATAL)\]' })
 # stack traces que passam pelo codigo do mod
 $ownTrace = @($all | Where-Object { $_ -match '^\s+at dev\.porting\.balance\.' })

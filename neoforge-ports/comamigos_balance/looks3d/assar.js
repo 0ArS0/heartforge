@@ -1,0 +1,59 @@
+// Records the approved movements, cloth, chain and bell already settled, for the game to play back: nothing is simulated there.
+// usage: node assar.js cavaleiro|sineiro <page.html with the data> <out file>
+const fs = require('fs'), vm = require('vm'), path = require('path'), zlib = require('zlib');
+const [, , who, page, out] = process.argv, ringer = who === 'sineiro', read = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+const data = JSON.parse(fs.readFileSync(page, 'utf8').match(/id="dados">(.*?)<\/script>/s)[1]);
+vm.runInThisContext((ringer ? ['motor.js', 'sineiro_anim.js'] : ['cavaleiro_anim.js']).map(read).join('\n') + `\nObject.assign(globalThis, { V, M, clamp, ease, Rig, CLIPS, pose, Body: ${ringer ? 'Hang' : 'Cloth'}, Nets: ${ringer ? 'Nets' : 'Cloth'} });`);
+Rig.load(data); if (ringer) Nets.load(data, Rig.names); else Nets.build();
+const H = 1 / 120, FPS = 30, EVERY = 4, names = Rig.names, W = (V0 => V0)(0);
+const keep = names.map((n, i) => [n, i]).filter(([n]) => n !== 'alvo' && n !== 'root');
+const foot = ringer ? null : ['FL', 'FR', 'HL', 'HR'];
+const buf = []; const u8 = v => buf.push(Buffer.from([v])), i16 = v => { const b = Buffer.alloc(2); b.writeInt16BE(v); buf.push(b); }, f32 = v => { const b = Buffer.alloc(4); b.writeFloatBE(v); buf.push(b); }, str = s => { const b = Buffer.from(s, 'utf8'); i16(b.length); buf.push(b); };
+const quat = r => { const t = r[0] + r[4] + r[8]; let q; if (t > 0) { const s = Math.sqrt(t + 1) * 2; q = [(r[7] - r[5]) / s, (r[2] - r[6]) / s, (r[3] - r[1]) / s, s / 4]; } else if (r[0] > r[4] && r[0] > r[8]) { const s = Math.sqrt(1 + r[0] - r[4] - r[8]) * 2; q = [s / 4, (r[1] + r[3]) / s, (r[2] + r[6]) / s, (r[7] - r[5]) / s]; } else if (r[4] > r[8]) { const s = Math.sqrt(1 + r[4] - r[0] - r[8]) * 2; q = [(r[1] + r[3]) / s, s / 4, (r[5] + r[7]) / s, (r[2] - r[6]) / s]; } else { const s = Math.sqrt(1 + r[8] - r[0] - r[4]) * 2; q = [(r[2] + r[6]) / s, (r[5] + r[7]) / s, s / 4, (r[3] - r[1]) / s]; } const l = Math.hypot(...q); return q.map(v => v / l); };
+function step(c, P, B, v) { if (ringer) return Body.step(B, P, H, [14, 0, -20 - 1.5 * v]); Body.step(B, H, [24, 0, -46 - 1.75 * v]); return 0; }
+function frame(P, B) { // everything at this instant, measured from under his feet
+  const scratch = new Float32Array(Rig.count * 12); if (ringer) Body.bones(B, P, scratch); else Body.bones(B, scratch);
+  const x = P.x || 0, z = P.z || 0, o = [x * 16, z * 16, (P.eye === undefined ? 1 : Math.max(0, P.eye)) * 256, (P.some || 0) * 1024];
+  for (const [n] of keep) { const p = M.at(B[n], Rig.piv[n]), q = quat(B[n].r); o.push((p[0] - x) * 32, p[1] * 32, (p[2] - z) * 32, ...q.map(v => v * 32000)); }
+  for (const n of Nets.nets) for (const p of n.p) o.push((p[0] - x) * 32, p[1] * 32, (p[2] - z) * 32);
+  return o;
+}
+function where(kind, arg, B, c) { // where it happens, for dust, water and sound
+  const at = (b, p) => M.at(B[b], p);
+  if (ringer) {
+    if (kind === 'pe') return at('ft' + arg, [Rig.piv['ft' + arg][0], 0, Rig.piv['ft' + arg][2] + 5]);
+    if (kind === 'joelho') return at('sh' + arg, [Rig.piv['sh' + arg][0], 20, Rig.piv['sh' + arg][2]]);
+    if (kind === 'mao' || kind === 'punho') return at('ha' + (arg === 'R' ? 'R' : 'L'), Rig.piv['ha' + (arg === 'R' ? 'R' : 'L')]);
+    if (['baque', 'sino', 'dobre2', 'tine'].includes(kind)) return M.at(B.bell, Rig.sino.lip);
+    return B.ball;
+  }
+  if (typeof arg === 'string') return at('f' + arg, [Rig.piv['f' + arg][0], 0, Rig.piv['f' + arg][2] + 1]);
+  return at('arma', [0, 46 + 38, 8]);
+}
+const rows = {};
+buf.push(Buffer.from('HFG2')); i16(FPS); u8(keep.length); for (const [n] of keep) { str(n); Rig.piv[n].forEach(f32); }
+u8(Nets.nets.length); for (const n of Nets.nets) { u8(n.s.rows); u8(n.s.cols); u8(n.s.ring ? 1 : 0); u8(keep.findIndex(([, i]) => i === n.s.pins[0][0][0])); n.rest.forEach(p => p.forEach(f32)); }
+const list = Object.keys(CLIPS); u8(list.length);
+for (const name of list) {
+  const c = CLIPS[name], v = c.chao || 0, F = Math.round(c.dur * FPS), ev = [], rec = []; let B, P = pose(name, 0), was = {};
+  B = Rig.solve(P); Body.reset(B, P);
+  const roll = c.loop ? 2 * F * EVERY : 120, tail = c.loop ? 10 : 0, t = i => c.loop ? ((i * H) % c.dur + c.dur) % c.dur : clamp(i * H, 0, c.dur);
+  for (let i = -roll; i <= (F + tail) * EVERY; i++) {
+    const at = t(i); P = pose(name, at); B = Rig.solve(P); const rang = step(c, P, B, v), live = i >= 0 && i < F * EVERY || (!c.loop && i === F * EVERY);
+    if (live) {
+      for (const e of c.ev) if (e[0] > at - H / 2 && e[0] <= at + H / 2) { const a = typeof e[2] === 'string' ? e[2] : '', s = typeof e[2] === 'number' ? e[2] : e[3] || 1, stop = typeof e[2] === 'number' ? e[3] || 0 : 0; if (e[1] === 'dobre') Body.va += 130 * s; ev.push([at, e[1], a, s, stop, where(e[1], e[2], B, c)]); }
+      if (rang > 0 && !(P.solta > 0.3)) ev.push([at, 'tine', '', rang, 0, where('tine', 0, B, c)]);
+    }
+    if (foot) for (const k of foot) { const p = M.at(B['f' + k], [Rig.piv['f' + k][0], 0, Rig.piv['f' + k][2] + 1]), up = p[1] > 1.2; if (live && was[k] && !up && (v > 0 || name === 'investida')) ev.push([at, 'casco', k, v > 100 || name === 'investida' ? 1.3 : 1, 0, p]); was[k] = up; }
+    if (i >= 0 && i % EVERY === 0) rec.push(frame(P, B));
+  }
+  if (c.loop) { for (let i = 0; i < tail; i++) { const w = i / tail, a = rec[i], b = rec[F + i]; for (let k = 0; k < a.length; k++) a[k] = b[k] + (a[k] - b[k]) * w; } rec.length = F; }
+  for (let i = 1; i < rec.length; i++) for (let b = 0; b < keep.length; b++) { const o = 4 + b * 7 + 3; let d = 0; for (let k = 0; k < 4; k++) d += rec[i][o + k] * rec[i - 1][o + k]; if (d < 0) for (let k = 0; k < 4; k++) rec[i][o + k] *= -1; }
+  str(name); i16(rec.length); u8(c.loop ? 1 : 0); f32(c.dur); f32(c.aviso || 0); f32(v); (c.aberto || [0, 0]).forEach(f32); (c.rastro || [0, 0]).forEach(f32);
+  ev.sort((a, b) => a[0] - b[0]); i16(ev.length); for (const [at, kind, a, s, stop, p] of ev) { f32(at); str(kind); str(a); f32(s); f32(stop); f32(p[0] - (P0 => P0)(pose(name, at).x || 0)); f32(p[1]); f32(p[2] - (pose(name, at).z || 0)); }
+  const n = rec[0].length, hi = Buffer.alloc(n * rec.length), lo = Buffer.alloc(n * rec.length); let o = 0, big = 0;
+  for (let k = 0; k < n; k++) { let last = 0, step = 0; for (let i = 0; i < rec.length; i++) { const q = Math.round(rec[i][k]); big = Math.max(big, Math.abs(q)); const guess = (last + (i > 1 ? step : 0)), d = ((q - guess) << 16) >> 16, zz = ((d << 1) ^ (d >> 31)) & 0xffff; hi[o] = zz >> 8; lo[o++] = zz & 255; step = i ? q - last : 0; last = q; } }
+  buf.push(hi, lo); if (big > 32767) throw new Error(name + ' does not fit ' + big);
+  rows[name] = rec.length; console.log(name.padEnd(10), rec.length, 'quadros', ev.length, 'acontecimentos', ev.filter(e => e[1] === 'tine').length, 'toques do sino');
+}
+const raw = Buffer.concat(buf); fs.writeFileSync(out, zlib.gzipSync(raw, { level: 9 })); console.log('KB', raw.length >> 10, '->', fs.statSync(out).size >> 10);

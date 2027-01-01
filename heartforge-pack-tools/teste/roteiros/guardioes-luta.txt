@@ -1,0 +1,47 @@
+# Os guardioes lutando de verdade: o registro traz GUARDIAN com cada golpe escolhido, quem acertou e quanto tirou.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 1000
+cmd weather clear
+cmd difficulty normal
+cmd kill @e[type=!player]
+cmd gamemode survival
+cmd attribute @s minecraft:generic.max_health base set 1000
+cmd effect give @s minecraft:instant_health 1 20
+cmd effect give @s minecraft:saturation infinite 1 true
+cmd tp @s 0 -60 22 180 0
+view 1
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 -60 0
+burst cav-luta 24
+wait 700
+shot cav-luta-fim
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 200
+shot cav-perto
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 40 minecraft:player_attack by @s
+wait 15
+shot cav-quebra
+wait 20
+shot cav-quebra-2
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1000 minecraft:player_attack by @s
+wait 210
+shot cav-morto
+cmd execute as @e[type=item] run data get entity @s Item
+cmd kill @e[type=!player]
+cmd tp @s 0 -60 22 180 0
+cmd effect give @s minecraft:instant_health 1 20
+cmd summon comamigos_balance:sineiro_afogado 0 -60 0
+burst sin-luta 24
+wait 700
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 10 minecraft:player_attack by @s
+wait 200
+shot sin-luta-fim
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 40 minecraft:player_attack by @s
+wait 40
+shot sin-quebra
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1000 minecraft:player_attack by @s
+wait 240
+shot sin-morto
+cmd execute as @e[type=item] run data get entity @s Item
+quit

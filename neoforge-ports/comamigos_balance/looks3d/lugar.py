@@ -1,0 +1,169 @@
+"""The two places (torre.py, capela.py) as structures of the game: the grid of half blocks becomes whole blocks, slabs, stairs, walls and fences.
+Writes src/main/resources/data/comamigos_balance/structure/guardian/<name>.nbt.   usage: python lugar.py [torre|capela]"""
+import gzip
+import itertools
+import os
+import struct
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import capela  # noqa: E402
+import lugar_detalhe  # noqa: E402
+import torre  # noqa: E402
+from covil_vol import MATS  # noqa: E402
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'data', 'comamigos_balance', 'structure', 'guardian')
+M = 'minecraft:'
+# material: whole block, family of its stairs and slab, thin piece (post), and whether it is ground (no half pieces)
+WHOLE = {'dbrick': 'deepslate_bricks', 'dtile': 'deepslate_tiles', 'dcrack': 'cracked_deepslate_bricks', 'dcob': 'cobbled_deepslate', 'sbrick': 'stone_bricks', 'scrack': 'cracked_stone_bricks', 'smoss': 'mossy_stone_bricks',
+         'cob': 'cobblestone', 'cobm': 'mossy_cobblestone', 'tuff': 'tuff_bricks', 'black': 'polished_blackstone', 'grass': 'grass_block', 'dirt': 'coarse_dirt', 'earth': 'dirt', 'path': 'dirt_path', 'gravel': 'gravel',
+         'log': 'dark_oak_wood', 'plank': 'dark_oak_planks', 'iron': 'polished_blackstone_bricks', 'coal': 'blackstone', 'wool': 'red_terracotta', 'lava': 'shroomlight', 'copper': 'waxed_oxidized_cut_copper', 'podzol': 'podzol',
+         'mud': 'mud', 'mudb': 'mud_bricks', 'moss': 'moss_block', 'spruce': 'spruce_planks', 'leaf': 'mangrove_roots'}
+FAMILY = {'dbrick': 'deepslate_brick', 'dtile': 'deepslate_tile', 'dcrack': 'deepslate_brick', 'dcob': 'cobbled_deepslate', 'sbrick': 'stone_brick', 'scrack': 'stone_brick', 'smoss': 'mossy_stone_brick', 'cob': 'cobblestone',
+          'cobm': 'mossy_cobblestone', 'tuff': 'tuff_brick', 'black': 'polished_blackstone', 'plank': 'dark_oak', 'iron': 'polished_blackstone_brick', 'coal': 'blackstone', 'copper': 'waxed_oxidized_cut_copper', 'mudb': 'mud_brick', 'spruce': 'spruce'}
+TOLD = {'campfire': 'campfire', 'barrel': 'barrel', 'decorated_pot': 'decorated_pot', 'skeleton_skull': 'skull', 'lectern': 'lectern'}
+GROUND = {'grass', 'dirt', 'earth', 'path', 'gravel', 'podzol', 'mud', 'moss'}
+WALLS = {'plank': 'dark_oak_fence', 'spruce': 'spruce_fence', 'copper': None}
+
+# shapes of half blocks: octants [x][y][z]
+SHAPES = []
+def shape(f, kind, **state): SHAPES.append((np.array([[[bool(f(x, y, z)) for z in (0, 1)] for y in (0, 1)] for x in (0, 1)]).reshape(8), kind, state))
+shape(lambda x, y, z: True, 'whole'); shape(lambda x, y, z: y == 0, 'slab', type='bottom'); shape(lambda x, y, z: y == 1, 'slab', type='top')
+SIDE = {'north': (0, -1), 'south': (0, 1), 'west': (-1, 0), 'east': (1, 0)}; LEFT = {'north': 'west', 'west': 'south', 'south': 'east', 'east': 'north'}; RIGHT = {v: k for k, v in LEFT.items()}
+def on(side, x, z): dx, dz = SIDE[side]; return (x * 2 - 1) * dx + (z * 2 - 1) * dz > 0
+for half, low in (('bottom', 0), ('top', 1)):
+    for f in SIDE:
+        shape(lambda x, y, z: y == low or on(f, x, z), 'stairs', facing=f, half=half, shape='straight')
+        shape(lambda x, y, z: y == low or (on(f, x, z) and on(LEFT[f], x, z)), 'stairs', facing=f, half=half, shape='outer_left')
+        shape(lambda x, y, z: y == low or (on(f, x, z) or on(LEFT[f], x, z)), 'stairs', facing=f, half=half, shape='inner_left')
+MASKS = np.array([s[0] for s in SHAPES])
+
+
+def nbt(v):
+    """(kind, bytes) of a value: dict, list, str, int, float."""
+    if isinstance(v, dict): return 10, b''.join((lambda k, b: bytes([k]) + text(n) + b)(*nbt(x)) for n, x in v.items()) + b'\0'
+    if isinstance(v, list):
+        items = [nbt(x) for x in v]; return 9, bytes([items[0][0] if items else 0]) + struct.pack('>i', len(items)) + b''.join(b for _, b in items)
+    if isinstance(v, str): return 8, text(v)
+    if isinstance(v, bool): return 1, bytes([v])
+    return 3, struct.pack('>i', v)
+def text(s): b = s.encode('utf8'); return struct.pack('>H', len(b)) + b
+
+
+def build(name):
+    mod = capela if name == 'capela' else torre
+    mod.use(); drowned = name == 'capela'
+    v = mod.chapel(live=False) if drowned else mod.tower(live=False)
+    m = v.m; w, h = v.wide, v.high; names = list(MATS)
+    cells = m.reshape(w, 2, h, 2, w, 2).transpose(0, 2, 4, 1, 3, 5).reshape(w, h, w, 8)
+    full = cells > 0; half = w // 2; blocks = {}
+    water = int(np.ceil(capela.WATER)) if drowned else 0                          # layers under water
+    xs = np.arange(w) - half + 0.5; X, Z = np.meshgrid(xs, xs, indexing='ij'); far = np.hypot(X, Z)
+    count = full.sum(3); hang = []; rng = np.random.default_rng(11)
+    for x, y, z in zip(*np.nonzero(count)):
+        c = cells[x, y, z]; ids, n = np.unique(c[c > 0], return_counts=True); mat = names[ids[n.argmax()]]; k = count[x, y, z]; f = full[x, y, z]; wet = y < water
+        above = y + 1 < h and count[x, y + 1, z] > 0
+        if mat == 'moss' and drowned and y > 7 and not any(names[q] in ('dtile', 'dbrick', 'spruce', 'plank') for q in np.unique(cells[max(0, x - 1):x + 2, y - 1:y + 2, max(0, z - 1):z + 2])):
+            hang.append((x, y, z)); continue
+        if mat in GROUND:
+            if k < 4 and y > 0: continue
+            if y > 0 and y < 9 and (drowned and abs(X[x, z]) < 4.6 and -19 < Z[x, z] < 11 or not drowned and far[x, z] < 6.9):   # indoors somebody laid a floor
+                blocks[x, y, z] = ((('stone_bricks', 'mossy_stone_bricks', 'mossy_cobblestone', 'cracked_stone_bricks', 'mud') if drowned else ('deepslate_tiles', 'cobbled_deepslate', 'cracked_deepslate_bricks', 'deepslate_tiles', 'coarse_dirt'))[int(rng.integers(5))], {}); continue
+            b = WHOLE[mat]; st = {}
+            if b in ('grass_block', 'podzol', 'dirt_path') and (above and count[x, y + 1, z] >= 4 or wet and not drowned): b = 'dirt'
+            if b in ('grass_block', 'podzol'): st = {'snowy': 'false'}
+            if b == 'grass_block' and y + 1 < water: b, st = 'mud', {}
+            blocks[x, y, z] = (b, st); continue
+        if mat == 'log':
+            if k >= 3: blocks[x, y, z] = (WHOLE[mat], {'axis': 'y'})
+            elif k == 2: blocks[x, y, z] = ('dark_oak_fence', {'waterlogged': str(bool(wet)).lower()})
+            continue
+        if mat == 'leaf': blocks[x, y, z] = ('mangrove_roots', {'waterlogged': str(bool(wet)).lower()}); continue
+        if mat == 'wool':
+            if k >= 2: blocks[x, y, z] = ('red_terracotta', {})
+            continue
+        if mat == 'lava':
+            if drowned: blocks[x, y, z] = ('candle', {'candles': str(1 + (x + z) % 3), 'lit': 'true', 'waterlogged': 'false'})
+            elif k >= 3: blocks[x, y, z] = ('shroomlight', {})
+            continue
+        if k >= 7: blocks[x, y, z] = (WHOLE[mat], {}); continue
+        miss = (MASKS & ~f).sum(1) * 0.9 + (~MASKS & f).sum(1); best = int(miss.argmin())
+        if miss[best] > k * 0.95 and k <= 2 or k == 1:                             # a crumb: a post, if it stands on something
+            fam = FAMILY[mat]
+            if y > 0 and count[x, y - 1, z] >= 4 and fam not in ('dark_oak', 'spruce', 'waxed_oxidized_cut_copper') and k >= 2: blocks[x, y, z] = (fam + '_wall', {'up': 'true', 'waterlogged': str(bool(wet)).lower()})
+            continue
+        _, kind, st = SHAPES[best]
+        if kind == 'whole': blocks[x, y, z] = (WHOLE[mat], {})
+        else: blocks[x, y, z] = (FAMILY[mat] + '_' + kind, {**st, 'waterlogged': str(bool(wet and not (kind == 'slab' and False))).lower()})
+    for (x, y, z) in sorted(hang, key=lambda p: -p[1]):                           # old man's beard, from the wood down
+        up = blocks.get((x, y + 1, z), ('',))[0]
+        if (x, y, z) not in blocks and up in ('dark_oak_wood', 'cave_vines_plant'): blocks[x, y, z] = ('cave_vines_plant', {'berries': 'false'})
+    for (x, y, z), (b, _) in list(blocks.items()):
+        if b == 'cave_vines_plant' and (x, y - 1, z) not in blocks: blocks[x, y, z] = ('cave_vines', {'age': '25', 'berries': 'false'})
+        if b == 'dark_oak_fence' and not any((x + i, y + j, z + k) in blocks for i, j, k in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))): del blocks[x, y, z]
+    if drowned:                                                                  # where he fights the water reaches the knee, no more
+        for x, z in zip(*np.nonzero(((X / 16) ** 2 + ((Z - 23) / 13) ** 2 < 1) & (Z > 11.5))):
+            for y in (0, 1):
+                if blocks.get((x, y, z), ('water',))[0] == 'water': blocks[x, y, z] = ('mud', {})
+    else:                                                                        # the last flame smokes: it is seen from far
+        tops = {}
+        for (x, y, z), (b, _) in blocks.items():
+            if b == 'shroomlight': tops[x, z] = max(y, tops.get((x, z), 0))
+        for (x, z), y in tops.items():
+            if (x, y + 1, z) not in blocks: blocks[x, y + 1, z] = ('campfire', {'facing': 'north', 'lit': 'true', 'signal_fire': 'true', 'waterlogged': 'false'}) if y == max(tops.values()) or (x + z) % 3 == 0 else ('air', {})
+    # what is taken from the land: the air over the ground he fights on, the water of the marsh, and nothing beyond the edge
+    land = mod.land(np.floor(X) + 0.5, np.floor(Z) + 0.5); edge = half - 2.5 + 1.6 * np.sin(np.arctan2(X, Z) * 7) * np.cos(np.arctan2(X, Z) * 4)
+    for x, z in itertools.product(range(w), range(w)):
+        out = far[x, z] > edge[x, z]; g = max([y for y in range(h) if (x, y, z) in blocks and y < 8], default=0)
+        if out:
+            for y in range(h):
+                b = blocks.get((x, y, z))
+                if b and (b[0] in {WHOLE[k] for k in GROUND} or b[0] == 'dirt'): del blocks[x, y, z]
+            continue
+        for y in range(0, water): blocks.setdefault((x, y, z), ('water', {'level': '0'}))
+        for y in range(max(water, 1), max(water, int(land[x, z])) + 9): blocks.setdefault((x, y, z), ('air', {}))
+        if far[x, z] < 9 and not drowned:
+            for y in range(6, h): blocks.setdefault((x, y, z), ('air', {}))
+    site = lugar_detalhe.Site(blocks, half, water, 5)
+    (lugar_detalhe.capela if drowned else lugar_detalhe.torre)(site, mod.way if drowned else mod.road)
+    solid = set(blocks)
+    for (x, y, z), (b, st) in list(blocks.items()):                               # candles need a floor; fences hold hands
+        if b == 'candle' and (x, y - 1, z) not in solid: del blocks[x, y, z]
+        if b == 'dark_oak_fence' or b.endswith('_wall'):
+            for s, (dx, dz) in SIDE.items():
+                o = blocks.get((x + dx, y, z + dz)); join = o is not None and not (o[0] in lugar_detalhe.SOFT or o[0].endswith(('_slab', '_stairs', 'roots', 'lantern', 'chain', 'banner', 'skull', 'pot', 'vine', 'vines', 'vines_plant', 'lectern', 'rod')) or b == 'dark_oak_fence' and o[0].endswith('_wall') or b.endswith('_wall') and o[0].endswith('_fence'))
+                st[s] = ('low' if join else 'none') if b.endswith('_wall') else str(join).lower()
+    # where he waits
+    zs = 18 if not drowned else 21; xo = float(mod.road(np.array(float(zs))) if not drowned else mod.way(np.array(float(zs)))); x = int(np.floor(xo)) + half; z = zs + half
+    top = max(y for y in range(8) if (x, y, z) in blocks and blocks[x, y, z][0] not in lugar_detalhe.SOFT)
+    seat = 'comamigos_balance:assento_' + ('sineiro' if drowned else 'cavaleiro'); blocks[x, top, z] = (seat, {'facing': 'south'})
+    for dx, dy, dz in itertools.product(range(-2, 3), range(1, 6), range(-3, 4)):
+        q = (x + dx, top + dy, z + dz)
+        if blocks.get(q, ('',))[0] not in ('air', 'water', ''): blocks[q] = ('water', {'level': '0'}) if top + dy < water else ('air', {})
+    extra = {(x, top, z): {'id': 'comamigos_balance:assento'}}
+    # what those who climb (or dive) find
+    spot = ((half, None, half + 5) if drowned else (half + 4, None, half - 4)); cx, _, cz = spot
+    cy = max(y for y in range(9) if (cx, y, cz) in blocks and blocks[cx, y, cz][0] not in lugar_detalhe.SOFT) + 1
+    blocks[cx, cy, cz] = ('chest', {'facing': 'south', 'type': 'single', 'waterlogged': str(cy < water).lower()}); extra[cx, cy, cz] = {'id': M + 'chest', 'LootTable': 'comamigos_balance:chests/' + name}
+    palette, index, rows = [], {}, []
+    for (x, y, z), (b, st) in sorted(blocks.items(), key=lambda e: (e[0][1], e[0][0], e[0][2])):
+        key = (b, tuple(sorted(st.items())))
+        if key not in index: index[key] = len(palette); palette.append({'Name': b if ':' in b else M + b, **({'Properties': st} if st else {})})
+        row = {'pos': [int(x), int(y), int(z)], 'state': index[key]}
+        if (x, y, z) in extra: row['nbt'] = extra[x, y, z]
+        elif b in TOLD: row['nbt'] = {'id': M + TOLD[b]}
+        elif b.endswith('_banner'): row['nbt'] = {'id': M + 'banner'}
+        rows.append(row)
+    high = 1 + max(p[1] for p in blocks)
+    data = {'DataVersion': 3955, 'size': [w, high, w], 'palette': palette, 'blocks': rows, 'entities': []}
+    os.makedirs(OUT, exist_ok=True); f = os.path.join(OUT, name + '.nbt')
+    with open(f, 'wb') as o: o.write(gzip.compress(b'\x0a\0\0' + nbt(data)[1], 9, mtime=0))
+    kinds = {}
+    for b, _ in blocks.values(): kinds[b] = kinds.get(b, 0) + 1
+    print(name, (w, high, w), 'blocks', len(rows), 'palette', len(palette), 'KB', os.path.getsize(f) >> 10, 'seat', (int(half + np.floor(xo)), top, zs + half)); print(sorted(kinds.items(), key=lambda e: -e[1]))
+
+
+if __name__ == '__main__':
+    for n in sys.argv[1:] or ('torre', 'capela'): build(n)
