@@ -103,6 +103,8 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   já funcionou com aquela pessoa. Mira onde a pessoa vai estar e emenda até 3 golpes (4 na segunda fase).
 - **A janela de quem luta**: depois da sequência ele respira de 1,2 a 2 s (0,9 a 1,5 s na segunda fase). Toda onda e toda
   brasa passa por baixo de quem pula. Cada pessoa que cai devolve 8% da vida dele: mandar gente morrendo não o vence.
+- **Não desiste**: a regra que faz sumir a criatura que mata a mesma pessoa duas vezes em 4 minutos não vale para eles.
+  Perder e voltar faz parte da luta; quem tira o guardião de cima de alguém é a distância (44 blocos da morada).
 - Comparado com: Yeti 250 de vida e 18 de golpe, Helvar 280 e 13, Verme de Areia 200 e 10, Kraken 500 e 10, Wither 300.
 - O que paga: 4 a 8 esmeraldas, uma maçã dourada, um livro encantado (força de mesa, 15 a 25), um punhado de ferro ou
   cobre. Nada da era seguinte.

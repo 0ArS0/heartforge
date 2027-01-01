@@ -19,7 +19,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 /**
  * A creature that keeps killing the same person where they come back to life leaves nobody able to play. The second
  * time the same creature kills the same player within a few minutes it is sated and vanishes (no drops, no reward).
- * The key bosses of the progression are never removed this way: those fights are meant to be lost and retried.
+ * The key bosses of the progression and the guardians of the dead places are never removed this way: those fights are
+ * meant to be lost and retried, and a guardian already goes back home on his own when nobody is left near.
  */
 public final class SpawnCamp {
     private SpawnCamp() {}
@@ -35,6 +36,7 @@ public final class SpawnCamp {
         bus.addListener(EventPriority.LOWEST, LivingDeathEvent.class, e -> {
             if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer sp)) return;
             if (!(e.getSource().getEntity() instanceof Mob mob) || !mob.isAlive()) return;
+            if (mob instanceof dev.porting.balance.guardian.Guardian) return;
             if (BossProximity.KEY_BOSSES.contains(EntityType.getKey(mob.getType()).toString())) return;
             long now = sp.server.overworld().getGameTime();
             Last l = LAST.get(sp.getUUID());
