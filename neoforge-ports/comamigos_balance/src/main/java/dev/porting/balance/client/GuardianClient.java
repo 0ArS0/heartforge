@@ -652,6 +652,11 @@ public final class GuardianClient {
             if (bones.length < count * 12) bones = new float[count * 12];
             GuardianMesh.bones(m, pose, Mth.lerp(partial, s.lookO, s.look), Mth.lerp(partial, s.tiltO, s.tilt), bones);
             stack.pushPose();
+            float up = g.risen(partial);
+            if (up < 1) {                                                         // called back: he comes up out of the ground, in three pulls
+                float k = (Mth.floor(up * 3) + ease(0.15f, 0.85f, Mth.frac(up * 3))) / 3, shake = (1 - up) * 0.06f;
+                stack.translate(shake * Mth.sin(g.tickCount * 2.3f), -(g.getBbHeight() + 1.5f) * (1 - k), shake * Mth.cos(g.tickCount * 2.9f));
+            }
             stack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-Mth.rotLerp(partial, g.yRotO, g.getYRot())));
             stack.scale(1 / 16f, 1 / 16f, 1 / 16f);
             Matrix4f at = stack.last().pose();
@@ -748,11 +753,11 @@ public final class GuardianClient {
             if (c.trailTo <= 0 || s.clip != c) return;
             float t = time(g, s, c, partial);
             if (t < c.trailFrom || t > c.trailTo + 0.13f) return;
-            boolean knight = g.knight(), tail = c.name.equals("cauda"), left = c.name.equals("tapa"), crowned = g.crowned();
-            int bone = g.motion.bone(knight ? "arma" : !crowned ? "tongue" : tail ? "tail4" : left ? "paFL" : c.name.equals("garra") ? "paFR" : "head"), n = 11;
-            boolean horn = crowned && g.motion.bones[bone].equals("head");
+            boolean knight = g.knight(), tail = c.name.equals("cauda"), crowned = g.crowned();
+            int bone = g.motion.bone(knight ? "arma" : !crowned ? "tongue" : tail ? "tail4" : "head"), n = 11;
+            boolean horn = crowned && !tail;
             float y0 = knight ? 66 : !crowned ? 38 : tail ? 33 : horn ? 95 : 14, y1 = knight ? 99 : !crowned ? 21 : tail ? 28 : horn ? 118 : 1, zz = knight ? 2 : !crowned ? 0 : tail ? -72 : horn ? 34 : 25;
-            float xx = !crowned || tail ? 0 : horn ? 32 : left ? 12.5f : -12.5f;
+            float xx = !crowned || tail ? 0 : 32;
             VertexConsumer out = buffers.getBuffer(RenderType.lightning());
             float[] p = new float[g.motion.width], a = null, b = null;
             float end = Mth.clamp((c.trailTo + 0.13f - t) / 0.13f, 0, 1);

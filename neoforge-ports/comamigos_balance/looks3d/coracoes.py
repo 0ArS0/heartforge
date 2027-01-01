@@ -1256,10 +1256,182 @@ def coroado():
     return v
 
 
+def espantalho():
+    """The Watcher of the Field: a bundle of straw tied in the shape of a heart inside a sack that was mended too many times; what was sown in it took root."""
+    v = muscle(fresh(73), 'sand', 0.0, pipes=None)
+    sack = lambda x, y, z: (y < 20.4) & (v.noise(x + 9, y, z, 5.0) < 0.94)
+    weave = lambda x, y, z: 0.5 * np.sign(np.sin(x * 3.1 + 0.3 * y)) * np.sign(np.sin(y * 3.1)) - 0.5 + 1.8 * (v.noise(x, y, z, 4.0) - 0.5)
+    v.where((-15, 1, -11), (15, 27, 11), lambda x, y, z: v.m[v._box((-15, 1, -11), (15, 27, 11))[0]] > 0, 'pelt', weave)
+    paint(v, *ALL, lambda x, y, z: v.noise(x + 31, y, z, 4.2) > 0.63, 'stone', lambda x, y, z: weave(x, y, z) - 0.2)          # patches of another cloth
+    tear = [(2.6, 19.4), (0.4, 16.6), (2.2, 13.4), (-0.8, 10.4), (0.8, 7.2), (0.2, 4.6)]
+    for w in (2.1, 1.6, 1.2):
+        v.m[_skin(v) & way(tear, w, 0.5)(*grid(v))] = 0
+    paint(v, *ALL, way(tear, 2.3, 0.5), 'pit', -1.5)
+    rune(v, [tear], 'lava', 0.75, 0.9)
+    for k in range(60):                                                  # straw that comes out of the tear
+        t = v.rng.uniform(0.02, 0.98)
+        i = min(int(t * 5), 4)
+        x = tear[i][0] + (tear[i + 1][0] - tear[i][0]) * (t * 5 - i)
+        y = tear[i][1] + (tear[i + 1][1] - tear[i][1]) * (t * 5 - i)
+        s = 1 if k % 2 else -1
+        z = (front(v, x + 2.4 * s, y) or 4)
+        q = v.rng.uniform(1.6, 4.2)
+        cord(v, [(x + 1.7 * s, y, z - 1.4), (x + 2.2 * s, y - 0.2, z + 0.4), (x + (1.9 + q) * s, y - q * v.rng.uniform(0.2, 1.1), z + v.rng.uniform(0.6, 1.9))], (0.36, 0.28), 'sun' if k % 3 else 'sand', lambda t, a, b, c: -0.8 + 1.8 * t)
+    for k in range(6):                                                   # the stitches that gave way, and those that hold
+        y = 18.0 - 2.5 * k
+        x = float(np.interp(y, [q[1] for q in tear[::-1]], [q[0] for q in tear[::-1]]))
+        za, zb = front(v, x - 3.1, y + 0.4) or 5, front(v, x + 3.1, y - 0.5) or 5
+        if k in (1, 3, 4):
+            halo(v, lambda: cord(v, [(x - 3.2, y + 0.5, za - 0.3), (x - 1.4, y + 0.3, za + 1.1), (x + 1.4, y - 0.2, zb + 1.1), (x + 3.2, y - 0.5, zb - 0.3)], (0.48, 0.48), 'bone', lambda t, a, b, c: -0.4 + b), 1.4)
+        else:
+            halo(v, lambda: cord(v, [(x - 3.2, y + 0.5, za - 0.3), (x - 2.2, y - 0.2, za + 1.2), (x - 2.6, y - 1.9, za + 1.4)], (0.46, 0.3), 'bone', -0.4), 1.2)
+    for y, r, back in ((21.6, 0.62, 0), (20.6, 0.62, 0), (21.6, 0.62, 1), (20.6, 0.62, 1)):                # the rope around its neck
+        halo(v, lambda: cling(v, [(-10.4, y - 1.2), (-5, y + 0.5), (0.4, y - 1.6), (5.4, y + 0.2), (10.6, y - 1.6)], r, r, 'wood', (0.0, 1.4), bool(back), rings=16), 1.5)
+    for k in range(90):                                                  # the sheaf above it
+        a, q = v.rng.uniform(0, 2 * pi), v.rng.uniform(0, 1) ** 0.5
+        x, z = 4.6 * q * cos(a) + 0.4, 3.4 * q * sin(a)
+        h = v.rng.uniform(3.0, 6.6) * (1.1 - 0.35 * q)
+        ear = k % 4 == 0
+        P = [(x * 0.8, 20, z * 0.8), (x * 1.15, 20 + h * 0.5, z * 1.2), (x * 1.9 + v.rng.uniform(-0.6, 0.6), 20.6 + h, z * 1.7)]
+        cord(v, P, (0.42, 0.30), 'sand' if k % 3 else 'sun', lambda t, a_, b, c: -1.6 + 2.6 * t)
+        if ear:
+            e = np.array(P[-1])
+            cord(v, [e - (0, 0.6, 0), e + (0.25 * x / 3, 2.2, 0.1)], (0.72, 0.34), 'sun', lambda t, a_, b, c: 0.2 + 1.2 * np.sin(t * 20))
+    up = np.array((0.36, 1.0, 0.02))                                     # the stake it was nailed to, from below to above, and its arm
+    halo(v, lambda: cord(v, [(-11.6, 3.0, -4.6), (-2, 14, -7.4), (9.6, 29.6, -4.6)], (1.25, 1.1), 'wood', lambda t, x, y, z: -0.6 + 0.9 * np.sin(5 * np.arctan2(z, x)) + 0.4 * np.sin(t * 40)), 1.0)
+    halo(v, lambda: cord(v, [(-14.2, 20.4, -2.4), (-8, 18.4, -5.0), (6, 13.4, -7.0), (14.4, 11.4, -2.6)], (1.0, 0.85), 'wood', lambda t, x, y, z: -0.3 + 0.9 * np.sin(5 * np.arctan2(z, x)) + 0.4 * np.sin(t * 40)), 1.0)
+    out = lambda x, y: np.hypot(x - 1.0, y - 15.2)                       # the sickle that hugs it: one circle less another
+    inn = lambda x, y: np.hypot(x + 1.3, y - 17.6)
+    deep = lambda x, y: 8.3 - 0.030 * (x - 2) ** 2 - 0.016 * (y - 13) ** 2
+    blade = lambda x, y, z: (out(x, y) < 13.0) & (inn(x, y) > 12.4) & (y < 21.5) & (np.abs(z - deep(x, y)) < 0.75)
+    halo(v, lambda: v.where((-14, 1, -2), (16, 23, 12), blade, 'steel', lambda x, y, z: 0.2 + 2.6 * (inn(x, y) < 13.1) - 1.2 * (out(x, y) > 12.4) + 1.2 * (v.noise(x, y, z, 2.2) - 0.5)), 1.8)
+    paint(v, *ALL, lambda x, y, z: (v.m[v._box(*ALL)[0]] == ID['steel']) & (inn(x, y) > 13.3) & (v.noise(x, y, z, 2.0) > 0.62), 'rust', 0.8)
+    halo(v, lambda: cord(v, [(13.0, 19.8, 4.6), (13.2, 23.4, 4.4), (12.0, 27.6, 3.8)], (1.0, 1.15), 'wood', lambda t, x, y, z: 0.4 + 1.0 * np.sin(t * 26)), 1.4)
+    for p in ([(-5.0, 9.4), (-7.0, 7.0), (-7.8, 3.6), (-10.4, 1.2)], [(-1.4, 5.0), (-2.6, 2.6), (-2.2, 0.4)], [(2.0, 4.0), (3.8, 1.8), (6.6, 0.6)], [(6.2, 8.8), (8.6, 5.4), (9.6, 1.6)]):       # roots
+        z = (front(v, *p[0]) or 3)
+        halo(v, lambda: cord(v, [(x, y, z * (1 - 0.14 * i) + 0.4) for i, (x, y) in enumerate(p)], lambda t: 0.95 * (1 - 0.72 * t), 'horn', lambda t, a, b, c: 0.2 + 1.2 * b), 1.2)
+    for x, y, L, s in ((-9.4, 21.4, 7.4, -1), (-7.8, 20.0, 6.0, -1), (-10.2, 19.0, 5.2, -1)):       # what the crows left
+        halo(v, lambda: leaf(v, (x, y, 3.0), (x + 2.6 * s, y - L, 4.8), (1, 0.1, 0.5), 1.35, 'black', 0.9, 0.5, 0.42, 2.6, notch=0.12), 1.2)
+    x, y = -6.2, 12.4                                                    # a tin that rattles
+    z = (front(v, x, y) or 5) + 1.4
+    halo(v, lambda: v.where((x - 3, y - 3, z - 3), (x + 3, y + 3, z + 3), lambda a, b, c: (np.hypot(a - x, c - z) < 1.75) & (np.abs(b - y) < 2.3), 'silver', lambda a, b, c: -0.6 + 1.0 * (np.sin(b * 4.4) > 0.3) - 1.4 * (v.noise(a, b, c, 1.4) > 0.62)), 1.6)
+    v.where((x - 3, y + 1.6, z - 3), (x + 3, y + 3, z + 3), lambda a, b, c: np.hypot(a - x, c - z) < 1.1, 'pit', -2)
+    cord(v, [(x, y + 2.2, z), (x + 0.6, y + 4.6, z - 0.4), (x + 1.6, 19.4, 5.2)], (0.32, 0.32), 'bone', -0.8)
+    return v
+
+
+def rei():
+    """The King Who Was Never Set Down: embalmed while it still beat, sealed with gold, and dry. In the crack there is the one drop nobody gave him."""
+    v = muscle(fresh(74), 'bonew', 0.9, pipes='bonew', veins='')
+    crack = [[(1.6, 20.4), (-0.6, 17.4), (1.0, 14.6), (-1.0, 11.2), (0.6, 8.0), (0.4, 4.6)], [(-0.6, 17.4), (-3.6, 16.2), (-5.4, 17.6)], [(1.0, 14.6), (4.4, 15.6), (6.6, 14.4), (8.4, 15.4)], [(-1.0, 11.2), (-4.0, 10.4), (-5.6, 7.8)], [(0.6, 8.0), (3.2, 7.4), (4.6, 5.2)], [(4.4, 15.6), (5.0, 18.4)], [(-4.0, 10.4), (-6.8, 11.8)]]
+    for w in (1.0, 0.72):                                                # earth that had no rain
+        v.m[_skin(v) & np.any([way(c, w, 0.6)(*grid(v)) for c in crack], 0)] = 0
+    for c in crack:
+        paint(v, *ALL, way(c, 0.95, 0.4), 'pit', -1.4)
+    strips = ((0.30, 15.6, 2.3), (-0.42, 12.0, 2.2), (0.16, 9.2, 2.1), (-0.20, 6.0, 1.9), (0.62, 12.6, 2.0), (-0.75, 16.4, 1.9), (0.10, 18.9, 1.7), (0.34, 3.6, 1.6))
+    for k, (slope, y0, w) in enumerate(strips):                          # linen, strip over strip, each lying on the others
+        f = v.m > 0
+        air = np.any([np.roll(f, q, a) for a in range(3) for q in (1, -1)], 0)
+        x, y, z = grid(v)
+        d = y - y0 - slope * x * np.where(z > 0, 1, -1) - 0.5 * np.sin(x * 0.7 + k) + 0.03 * x * x
+        on = (np.abs(d) < w * 0.5) & (air | bare(v)) & (np.abs(x) < 11.5) & (y < 20.6) & (v.noise(x + 7 * k, y, z, 3.2) < 0.80)
+        v.m[on] = ID['bone']
+        v.l[on] = (-0.5 + 1.1 * (d > w * 0.24) - 1.7 * (d < -w * 0.34) + 0.5 * np.sin(x * 2.2 + z) * 0.6 + 0.9 * (v.noise(x, y, z, 2.0) - 0.5))[on]
+    paint(v, *ALL, lambda x, y, z: (v.m[v._box(*ALL)[0]] == ID['bone']) & (v.noise(x + 4, y, z, 2.6) > 0.66), 'sand', -0.6)
+    hole = lambda k: lambda x, y, z: ((x - 0.4) / (2.5 * k)) ** 2 + ((y - 13.2) / (3.6 * k)) ** 2 < 1 + 0.4 * (v.noise(x, y, z, 1.6) - 0.5)
+    for _ in range(7):
+        v.m[_skin(v) & hole(1.0)(*grid(v)) & (grid(v)[2] > 0.5)] = 0
+    paint(v, *ALL, lambda x, y, z: hole(1.12)(x, y, z) & (z > 0), 'pit', -1.5)
+    z = (front(v, 0.4, 13.2) or 1) + 1.0                                 # the drop
+    halo(v, lambda: v.where((-3, 9, z - 3), (4, 18, z + 3), lambda x, y, c: np.hypot(x - 0.4, c - z) < np.where(y < 12.2, np.sqrt(np.clip(2.3 - (y - 12.2) ** 2, 0, 9)), 1.52 * np.clip((15.6 - y) / 3.4, 0, 1) ** 1.3), 'aqua', lambda x, y, c: -1.0 + 2.2 * (x < 0.1) * (y > 12.2) * (y < 13.4) - 0.8 * (y < 11.4)), 1.4)
+    for s, y in ((1, 16.8), (1, 10.2), (-1, 16.6), (-1, 9.8)):           # claws of gold that hold the wound open
+        x = 0.4 + 3.6 * s
+        za = front(v, x, y) or 5
+        halo(v, lambda: cord(v, [(x + 2.6 * s, y + 0.5, za - 0.4), (x + 0.6 * s, y + 0.2, za + 1.3), (x - 1.8 * s, y - 0.1 + (13.4 - y) * 0.28, za + 0.7)], (0.95, 0.4), 'gold', lambda t, a, b, c: -0.2 + 1.2 * b), 1.4)
+    halo(v, lambda: crown(v, 20.6, 8.8, 'gold', points=9, h=4.6, x=-0.2, gem='amber', zk=0.80), 1.6)
+    v.m[(grid(v)[0] > 3.6) & (grid(v)[0] < 7.6) & (v.m == ID['gold']) & (grid(v)[1] > 23.4) & (grid(v)[2] > 0)] = 0        # the crown lost a point
+    paint(v, *ALL, lambda x, y, z: (v.m[v._box(*ALL)[0]] == ID['gold']) & (v.noise(x, y + 9, z, 1.8) > 0.66), 'bronze', 0.3)
+    for s in (1, -1):                                                    # the poles he is carried on
+        halo(v, lambda: cord(v, [(12.6 * s, 7.2, 8.0), (12.9 * s, 9.0, 0), (12.6 * s, 10.8, -8.4)], (1.15, 1.15), 'wood', lambda t, x, y, z: -0.2 + 0.9 * np.sin(5 * np.arctan2(y, x)) + 0.3 * np.sin(t * 40)), 1.2)
+        for z0, y0 in ((7.8, 7.3), (-8.2, 10.8)):
+            v.ball((12.6 * s, y0, z0), (1.6, 1.6, 0.9), 'gold', 0.6)
+        for z0, y0, y1, x1 in ((3.6, 8.1, 12.8, 8.0), (-3.0, 9.7, 13.0, 8.2)):
+            halo(v, lambda: cord(v, [(13.0 * s, y0 - 1.2, z0), (14.0 * s, y0, z0), (12.4 * s, y0 + 1.6, z0), (x1 * s, y1, z0 * 0.8)], (0.7, 0.6), 'pelt', lambda t, a, b, c: 0.5 + 0.9 * np.sin(t * 44)), 1.1)
+    for x, y, L in ((-3.4, 4.6, 3.8), (0.4, 2.4, 2.2), (4.8, 6.6, 5.4)):        # sand runs out of it where there should be blood
+        zq = (front(v, x, y) or 2)
+        halo(v, lambda: cord(v, [(x, y, zq + 0.2), (x + 0.15, y - L * 0.5, zq + 0.7), (x, max(0.3, y - L), zq + 0.6)], lambda t: 0.42 + 0.3 * t, 'sand', lambda t, a, b, c: 0.6 + 1.4 * (v.rng.random(np.shape(a)) - 0.3)), 0.9)
+    for x, y, L, k in ((-9.0, 13.2, 6.6, -1), (9.2, 12.0, 5.2, 1)):       # ends of linen that came loose
+        zq = front(v, x, y) or 2
+        halo(v, lambda: leaf(v, (x, y, zq), (x + 2.2 * k, y - L, zq + 1.4), (1, 0.05, 0.3), 1.1, 'bone', -0.4, 0.7, 0.42, 2.2, lambda t: 0.95 - 0.5 * (t > 0.92), notch=0.1), 1.1)
+    return v
+
+
+def _candeia(full):
+    """The Lamp of the Unburied: ribs closed over a phial, black iron, and around the foot one token of each of the five who were never laid to rest."""
+    v = fresh(80)
+    R = lambda x, z: np.hypot(x, z)
+    iron = lambda x, y, z: -0.1 + 1.4 * (v.noise(x, y, z, 1.8) - 0.5)
+    v.where((-10, 0, -10), (10, 5, 10), lambda x, y, z: (y > 0.4) & (R(x, z) < np.interp(y, [0.4, 1.4, 1.9, 2.4, 3.6, 4.6], [8.8, 8.8, 7.6, 7.2, 5.4, 5.6])), 'steel', lambda x, y, z: iron(x, y, z) + 1.0 * (np.abs(y - 1.2) < 0.3))
+    v.where((-10, 0, -10), (10, 5, 10), lambda x, y, z: (np.abs(y - 2.0) < 0.3) & (R(x, z) < 7.9), 'gold', lambda x, y, z: -0.4 + 1.2 * np.sin(np.arctan2(z, x) * 30))
+    glass = lambda y: np.interp(y, [4.4, 6.0, 9.0, 12.5, 16.0, 18.0, 19.0], [2.4, 4.4, 5.6, 5.4, 3.6, 2.2, 2.2])
+    if full:                                                             # the oil, and the flame that beats in it
+        v.where((-8, 4, -8), (8, 20, 8), lambda x, y, z: (y > 4.4) & (y < 13.6) & (R(x, z) < glass(y) - 0.2), 'gash', lambda x, y, z: -2.2 + 2.0 * (y / 13) + 1.8 * (y > 12.6) + 1.2 * (v.noise(x, y, z, 2.6) - 0.5))
+        v.where((-8, 4, -8), (8, 20, 8), lambda x, y, z: (y > 4.4) & (y < 13.2) & (R(x, z) < glass(y)) & (v.noise(x, y * 0.6, z, 2.0) + 0.012 * y > 0.74), 'lava', lambda x, y, z: -1.2 + 1.6 * v.noise(x, y, z, 2))
+        flame(v, 0, 13.2, 6.6, 'lava', 1.9, 0.5, 0, 2, 0.6)
+    else:
+        v.where((-8, 4, -8), (8, 20, 8), lambda x, y, z: (y > 4.4) & (y < 5.6) & (R(x, z) < glass(y) - 0.2), 'blood', -1.2)
+        cord(v, [(0, 5, 0), (0.3, 9, 0.2), (0, 13.0, 0)], (0.6, 0.5), 'coal', -0.5)
+        v.ball((0, 13.4, 0), 0.8, 'ember', 0.6)
+    for k in range(4):                                                   # what is left of the phial: its edges
+        a = pi / 4 + k * pi / 2
+        cord(v, [(glass(y) * cos(a) * 1.02, y, glass(y) * sin(a) * 1.02) for y in (4.6, 6, 9, 12.5, 16, 18.4)], (0.34, 0.34), 'pale', 0.9)
+    spine = [(0, 4.0, -6.0), (0, 9, -7.6), (0, 15, -6.8), (0, 19.6, -3.6), (0, 21.4, 0)]
+    halo(v, lambda: cord(v, spine, lambda t: 1.15 + 0.35 * np.abs(np.sin(t * 24)), 'bone', lambda t, x, y, z: -0.4 + 1.3 * np.abs(np.sin(t * 24))), 1.2)
+    for s in (1, -1):                                                    # the ribs, closed like hands
+        for k, (y, w) in enumerate(((17.4, 5.2), (14.4, 6.9), (11.2, 7.5), (8.0, 7.2))):
+            P = [(0.6 * s, y + 0.9, -7.0), (w * 0.72 * s, y + 1.3, -5.0), (w * s, y + 0.5, 0), (w * 0.74 * s, y - 0.7, 4.9), ((1.5 + 0.3 * k) * s, y - 1.7 + (0.7 if s > 0 else 0), 6.6)]
+            halo(v, lambda: cord(v, P, lambda t: 0.92 - 0.36 * t, 'bone', lambda t, x, yy, z: -1.1 + 1.0 * t + 1.3 * yy), 1.2)
+    v.where((-7, 19, -7), (7, 24, 7), lambda x, y, z: (y > 19.4) & (y < 23.4) & (R(x, z) < np.interp(y, [19.4, 20.2, 20.6, 23.4], [5.6, 5.8, 4.6, 1.5])), 'steel', lambda x, y, z: iron(x, y, z) + 1.0 * (np.abs(y - 19.9) < 0.4) - 1.6 * (np.sin(np.arctan2(z, x) * 8) > 0.86) * (y > 20.6))
+    v.where((-7, 19, -7), (7, 21, 7), lambda x, y, z: (np.abs(y - 20.6) < 0.3) & (R(x, z) < 5.3), 'gold', lambda x, y, z: -0.2 + 1.2 * np.sin(np.arctan2(z, x) * 24))
+    ring(v, (0, 25.6, 0), (0, 0, 1), 2.6, 0.72, 'steel', 1.0)
+    chain(v, [(2.0, 27.0, 0.4), (5.4, 26.2, 2.0), (8.0, 22.8, 3.0), (8.6, 18.6, 3.6)], 'steel', 0.82)
+    f = lambda a, r=8.2: np.array((r * sin(math.radians(a)), 2.6, r * cos(math.radians(a))))
+    for k in range(8):                                                   # crown: the king, around the lid
+        q = k * pi / 4 + pi / 8
+        c = np.array((5.2 * cos(q), 20.6, 5.2 * sin(q)))
+        halo(v, lambda: cord(v, [c, c + (0.5 * cos(q), 1.6, 0.5 * sin(q)), c + (0.7 * cos(q), 3.0 if k % 2 else 3.8, 0.7 * sin(q))], (0.8, 0.3), 'gold', lambda t, x, y, z: 0.2 + 1.4 * t), 1.2)
+        v.ball(c + (0.4 * cos(q), 0.4, 0.4 * sin(q)), 0.6, 'gash', 1.0)
+    a = f(62)                                                            # sword: the knight
+    halo(v, lambda: leaf(v, a + (0, 5.0, 0.9), a + (0.3, -1.2, 1.3), (1, 0, -0.5), 0.75, 'silver', 1.0, 0, 0.45, 0.01, lambda t: 0.95 - 0.8 * np.clip(t - 0.8, 0, 1) * 5), 1.2)
+    cord(v, [a + (-1.4, 5.0, 1.7), a + (1.4, 5.0, 0.3)], (0.45, 0.45), 'gold', 0.6)
+    cord(v, [a + (0, 5.2, 0.9), a + (0, 7.0, 0.8)], (0.45, 0.45), 'black', 1.0)
+    a = f(-62)                                                           # bell: the ringer
+    halo(v, lambda: v.where(a - (3, 2, 3), a + (3, 5, 3), lambda x, y, z: (np.hypot(x - a[0], z - a[2]) < 1.1 + 0.42 * np.clip(a[1] + 2.6 - y, 0, 9) ** 0.9) & (y > a[1] - 0.6) & (y < a[1] + 3.2), 'bronze', lambda x, y, z: 0.4 + 1.2 * (y < a[1] + 0.3)), 1.4)
+    paint(v, a - (3, 2, 3), a + (3, 5, 3), lambda x, y, z: (v.m[v._box(a - (3, 2, 3), a + (3, 5, 3))[0]] == ID['bronze']) & (v.noise(x, y, z, 1.3) > 0.58), 'scale', 1.0)
+    a = f(132)                                                           # antler: the crowned
+    for P in ([(0, -0.4, 0), (0.8, 2.6, 0.4), (0.2, 5.4, 0.2)], [(0.6, 2.0, 0.3), (2.0, 3.6, 0.2), (2.2, 5.0, 0)], [(0.3, 3.6, 0.3), (-1.2, 5.2, 0.2)]):
+        halo(v, lambda: cord(v, [a + q for q in np.array(P)], (0.62, 0.3), 'wood', lambda t, x, y, z: 0.4 + 1.6 * t), 1.0)
+    a = f(-132)                                                          # wheat: the watcher
+    for dx, h in ((-0.9, 4.6), (0.1, 5.8), (1.0, 4.9)):
+        cord(v, [a + (0, -0.4, 0), a + (dx * 0.6, h * 0.5, 0), a + (dx * 1.5, h, 0.2)], (0.36, 0.3), 'sand', 0.2)
+        cord(v, [a + (dx * 1.4, h - 0.6, 0.2), a + (dx * 1.9, h + 1.8, 0.3)], (0.72, 0.34), 'sun', lambda t, x, y, z: 0.6 + 1.0 * np.sin(t * 20))
+    return v
+
+
+def candeia():
+    return _candeia(False)
+
+
+def candeia_acesa():
+    return _candeia(True)
+
+
 NAMES = ('vampire_baron wither ignis kraken cogwork gaia abaddon alpha_werewolf amarok ancient_remnant ashlord black_charro bonescaller cornelia cyclops dead_king doppelganger dread_lich dread_queen dwarf_king '
          'ender_dragon ender_guardian frostmaw gauntlet harbinger helvar krampus leviathan lord_pumpkinhead maledictus maze_mother minotaur monstrosity night_lich '
-         'obsidilith orchid_queen sandworm scorched_sentinel sculptor scylla sea_serpent tyros umvuthi void_blossom warborn_aegis warden wroughtnaut yeti cavaleiro sineiro coroado').split()
+         'obsidilith orchid_queen sandworm scorched_sentinel sculptor scylla sea_serpent tyros umvuthi void_blossom warborn_aegis warden wroughtnaut yeti cavaleiro sineiro coroado espantalho rei').split()
 HEARTS = {n: globals()[n] for n in NAMES if n in globals()}
+THINGS = {'candeia': candeia, 'candeia_acesa': candeia_acesa}                # not hearts, but made and held like them
+
 
 
 # ------------------------------------------------------------------------------------------------ out

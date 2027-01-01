@@ -25,7 +25,7 @@ BONES = [  # name, parent, pivot
     ('seat', 'body', (0, 36, -3)), ('torso', 'seat', (0, 40, -3)), ('chest', 'torso', (0, 46, -3)), ('head', 'chest', (0, 58, -3)),
     ('pauL', None, (9, 54, -3)), ('pauR', None, (-9, 54, -3)),
     ('upR', None, (-10.6, 52, -3)), ('foR', None, (-15.4, 43.5, -0.5)), ('haR', None, (-13.6, 42.8, 9.6)),
-    ('upL', None, (10.6, 52, -3)), ('foL', None, (14.6, 43, 0)), ('haL', None, (5.4, 43, 9.4)),
+    ('upL', None, (10.6, 52, -3)), ('foL', None, (14.6, 43, 0)), ('haL', None, (5.4, 43, 9.4)), ('esc', None, (14.6, 43, 0)),
     ('thL', None, (5.4, 38, -2)), ('shL', None, (11.3, 33, 9.2)), ('thR', None, (-5.4, 38, -2)), ('shR', None, (-11.3, 33, 9.2)),
     ('ftL', None, (11.6, 21, 6.4)), ('ftR', None, (-11.6, 21, 6.4)),
     ('arma', None, GRIP), ('lantern', None, (-8.0, 35.5, -9.6)), ('redea', None, (5.4, 43, 9.4)), ('alvo', None, (0, 0, 0)),

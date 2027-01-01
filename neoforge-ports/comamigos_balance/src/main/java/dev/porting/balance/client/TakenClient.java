@@ -131,7 +131,8 @@ public final class TakenClient {
             public BlockEntityWithoutLevelRenderer getCustomRenderer() {
                 return renderer == null ? renderer = new InHand() : renderer;
             }
-        }, TakenKinds.ALL.keySet().stream().map(h -> BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(MOD, h + "_heart"))).toArray(Item[]::new)));
+        }, java.util.stream.Stream.concat(java.util.stream.Stream.of(dev.porting.balance.guardian.Wake.LAMP.get()),
+                TakenKinds.ALL.keySet().stream().map(h -> BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(MOD, h + "_heart")))).toArray(Item[]::new)));
     }
 
     // ---------------------------------------------------------------- shapes
@@ -167,6 +168,12 @@ public final class TakenClient {
             }
         }
         return s.ready() ? s : null;
+    }
+
+    /** One of the sculptures, standing in the block whose corner the pose is at. */
+    static void sculpture(String name, PoseStack pose, MultiBufferSource buffers, int light, float glow) {
+        Shape s = shape(-1, List.of(name));
+        if (s != null) draw(s, pose.last().pose(), pose.last().normal(), buffers, light, OverlayTexture.NO_OVERLAY, glow);
     }
 
     /** While a shader draws what throws shadow: the heart is inside a body that already throws one. */
@@ -297,11 +304,12 @@ public final class TakenClient {
 
         @Override
         public void renderByItem(ItemStack stack, ItemDisplayContext ctx, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-            if (!(stack.getItem() instanceof BossHeartItem)) return;
-            String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath(), heart = path.substring(0, path.length() - "_heart".length());
+            boolean lamp = stack.getItem() instanceof dev.porting.balance.guardian.WakeLamp;
+            if (!(stack.getItem() instanceof BossHeartItem) && !lamp) return;
+            String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath(), heart = lamp ? dev.porting.balance.guardian.Wake.full(stack) ? "candeia_acesa" : "candeia" : path.substring(0, path.length() - "_heart".length());
             Shape s = shape(-1, List.of(heart));
             if (s == null) return;
-            float beat = beat(List.of(heart), (Util.getMillis() % 3600000) / 50f), k = BIGGER * (1 + 0.04f * beat);
+            float beat = beat(List.of(heart), (Util.getMillis() % 3600000) / 50f), k = lamp ? BIGGER : BIGGER * (1 + 0.04f * beat);
             pose.pushPose();
             pose.translate(0.5f, 0.45f, 0.5f);
             if (PALM && mine(ctx, pose.last().pose())) stand(pose.last(), ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND ? -14 : 14);

@@ -408,3 +408,15 @@ Trigo e outras plantas perguntam quanta luz há antes de aceitar o lugar. Na ger
 calculada, e o encaixe do modelo no terreno faz cada bloco se conferir: o que está longe do centro é arrancado. No
 mundo plano, posto por comando, tudo aparece. Saída: `setKnownShape(true)` ao pôr o modelo (ver `guardian/Place.java`),
 com os encaixes de cerca e escada já certos no arquivo. Confira sempre a construção no terreno gerado (`HF_TERRENO`).
+
+## Escolher a raça de novo apaga o que a evolução dava ao corpo
+
+Ao escolher de novo a mesma raça, o NeoOrigins (`ActiveOriginService.applyOriginPowers`) devolve só os poderes da raça, não os
+dos estágios: a pessoa continua no estágio, sem a vida e a força dele. Visto num arquivo de jogador do servidor depois de
+duas mortes seguidas de nova escolha; quem morreu e não escolheu de novo não perdeu nada. Sair e entrar conserta.
+`tier/LineageBody.java` confere a cada 2 s e devolve o que faltar.
+
+## Golpe de criatura que não olha a altura
+
+Escolher golpe só pela distância no plano deixa qualquer pessoa em cima de três blocos a salvo. Todo golpe novo de guardião
+tem de responder a `Reach.finds`, e o salto a `Blow.air`.

@@ -989,6 +989,11 @@
     "slowness:0"
    ],
    "key": true
-  }
+  },
+{"id": "cavaleiro_heart", "entity": "comamigos_balance:cavaleiro_sem_juramento", "tier": 3, "pt": "Coração do Cavaleiro sem Juramento", "en": "Heart of the Oathless Knight", "boss_pt": "Cavaleiro sem Juramento", "color": [150, 40, 30], "buffs": ["strength:0", "resistance:0"], "debuffs": ["slowness:0"]},
+{"id": "sineiro_heart", "entity": "comamigos_balance:sineiro_afogado", "tier": 3, "pt": "Coração do Sineiro Afogado", "en": "Heart of the Drowned Ringer", "boss_pt": "Sineiro Afogado", "color": [60, 140, 130], "buffs": ["water_breathing:0", "resistance:0"], "debuffs": ["mining_fatigue:0"]},
+{"id": "coroado_heart", "entity": "comamigos_balance:coroado_do_inverno", "tier": 4, "pt": "Coração do Coroado do Inverno", "en": "Heart of the Crowned of Winter", "boss_pt": "Coroado do Inverno", "color": [150, 200, 230], "buffs": ["strength:1", "absorption:1"], "debuffs": ["slowness:0", "hunger:0"]},
+{"id": "espantalho_heart", "entity": "comamigos_balance:guarda_da_seara", "tier": 4, "pt": "Coração do Guarda da Seara", "en": "Heart of the Watcher of the Field", "boss_pt": "Guarda da Seara", "color": [200, 160, 60], "buffs": ["speed:0", "regeneration:0"], "debuffs": ["weakness:0"]},
+{"id": "rei_heart", "entity": "comamigos_balance:rei_nao_posto", "tier": 5, "pt": "Coração do Rei Que Não Foi Posto no Chão", "en": "Heart of the King Who Was Never Laid Down", "boss_pt": "Rei Que Não Foi Posto no Chão", "color": [190, 160, 110], "buffs": ["health_boost:2", "resistance:1"], "debuffs": ["hunger:1", "slowness:0"]}
  ]
 }

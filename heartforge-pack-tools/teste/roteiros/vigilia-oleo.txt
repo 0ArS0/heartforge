@@ -1,0 +1,44 @@
+# o oleo: coracao na bacia sob a prensa, bomba ate o bico, candeia no apoio. Precisa do Create.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 14000
+cmd weather clear
+cmd difficulty normal
+cmd gamemode creative
+cmd tp @s 200.5 -58 205.5 180 15
+fly on
+wait 60
+cmd setblock 200 -60 200 create:basin
+cmd setblock 200 -58 200 create:mechanical_press[facing=north]
+cmd setblock 199 -58 200 create:creative_motor[facing=east]
+cmd setblock 201 -60 200 create:fluid_pipe
+cmd setblock 202 -60 200 create:mechanical_pump[facing=east]
+cmd setblock 203 -60 200 create:fluid_pipe
+cmd setblock 203 -59 200 create:fluid_pipe
+cmd setblock 203 -58 200 create:fluid_pipe
+cmd setblock 204 -58 200 create:fluid_pipe
+cmd setblock 205 -58 200 create:spout
+cmd setblock 205 -60 200 create:depot
+wait 20
+cmd data merge block 200 -60 200 {InputItems:{Items:[{Slot:0,id:"comamigos_balance:rei_heart",count:1}],Size:9}}
+wait 10
+cmd data get block 200 -60 200
+shot oleo-1
+wait 160
+cmd data get block 200 -60 200
+shot oleo-2
+cmd data merge block 205 -58 200 {Tanks:[{TankContent:{Fluid:{id:"comamigos_balance:oleo_de_coracao",amount:1000}},Level:{Speed:0.25f,Target:1f,Value:1f}}]}
+wait 10
+shot oleo-3
+cmd item replace entity @s weapon.mainhand with comamigos_balance:candeia
+cmd tp @s 205.5 -60 202.5 facing 205.5 -59.4 200.5
+wait 10
+use
+wait 20
+shot oleo-4
+wait 80
+cmd data get block 205 -60 200
+cmd data get block 205 -58 200
+shot oleo-5
+quit

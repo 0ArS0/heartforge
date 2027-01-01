@@ -1,4 +1,4 @@
-"""Corações tomados (Coração Caído): one table for the 48 hearts. What is written here is what the item says, what the document says, and
+"""Corações tomados (Coração Caído): one table for the 53 hearts. What is written here is what the item says, what the document says, and
 which nature the code gives to each heart. The effects themselves live in tier/TakenGifts.java (same numbers as the texts below).
 Writes: tier/TakenKinds.java, taken_lang.json, only these keys of both language files, and the tables of docs/CORACOES-TOMADOS.md.
 usage: python gen_taken.py [--check]     (--check: writes nothing, fails if something is out of step)
@@ -12,7 +12,7 @@ DOC = os.path.join(HERE, '..', '..', 'docs', 'CORACOES-TOMADOS.md')
 # nature: (name, thirst, blood)
 NATURES = {'BLOOD': ('Sangue', True, True), 'SEA': ('Mar', True, True), 'FIRE': ('Fogo', False, False), 'DEATH': ('Morte', False, False),
            'STONE': ('Pedra e metal', False, False), 'SAP': ('Seiva', True, False), 'VOID': ('Vazio', False, False)}
-EXCEPT = {'cornelia': (True, False), 'ashlord': (False, True), 'ender_dragon': (False, True)}      # those who are not like their nature
+EXCEPT = {'cornelia': (True, False), 'ashlord': (False, True), 'ender_dragon': (False, True), 'sineiro': (True, False)}      # those who are not like their nature
 
 T = {
  'BLOOD': {
@@ -24,6 +24,7 @@ T = {
   'frostmaw': ('A cada 4 s, um golpe firme solta uma rajada de gelo que fere e atrasa quem está em volta do alvo.', 'O sono não te descansa: você acorda fraco por 2 min.'),
   'krampus': ('Um em cada cinco inimigos que você mata larga algo a mais.', 'Ele cobra o presente: a cada amanhecer, 3 de fome a menos.'),
   'amarok': ('Você corre 10% mais, e outros 10% à noite.', 'Ferido, você uiva sem querer e chama os inimigos a até 24 blocos.'),
+  'coroado': ('Abaixo de 40% da vida, o inverno sai do seu peito: quem está a até 5 blocos congela por 2 s. Repousa 90 s.', 'O que passou pelo fogo já não te serve: carne e peixe assados alimentam 30% menos.'),
   'umvuthi': ('Sob o sol aberto, meio coração volta a cada 6 s.', 'No escuro total, a luz do peito te entrega: os inimigos a até 24 blocos te enxergam.'),
   'sandworm': ('Você cava terra e areia duas vezes e meia mais rápido.', 'Seu passo é pesado: agachar não esconde mais você.')},
  'SEA': {
@@ -32,14 +33,16 @@ T = {
   'scylla': ('Na água ou na chuva, a cada 3 s um golpe solta uma descarga que salta para outro inimigo.', 'Na tempestade, os raios procuram por você. Nunca tiram seus 2 últimos corações.'),
   'leviathan': ('Na água, você resiste a 15% do dano.', 'Fora dela, a sede chega duas vezes mais rápido.'),
   'kraken': ('Agache e chame o Vazio mirando um inimigo a até 8 blocos: um tentáculo o arrasta até você. Repousa 30 s.', 'Barco nenhum te aguenta: em 5 s ele te larga na água.'),
-  'sea_serpent': ('Você nada 30% mais rápido.', 'Fogo te fere 25% mais.')},
+  'sea_serpent': ('Você nada 30% mais rápido.', 'Fogo te fere 25% mais.'),
+  'sineiro': ('O inimigo que você derruba dobra o sino: você e os companheiros a até 12 blocos recuperam 1 coração. Repousa 20 s.', 'Depois da badalada os braços pesam: por 4 s, seus golpes ferem 20% menos.')},
  'FIRE': {
   'ignis': ('Seus golpes põem fogo no alvo por 3 s.', 'Mergulhar apaga você: meio coração por segundo, até restarem 2.'),
   'monstrosity': ('Nada te empurra.', 'Você anda 10% mais devagar, e 20% na chuva.'),
   'scorched_sentinel': ('Fogo e lava ferem só metade.', 'Seus passos deixam cinza, e os inimigos te percebem de 30% mais longe.'),
   'ashlord': ('Fogo não te fere, e a lava fere só metade. Ali corre sangue: você pode ser mordido.', 'Carne e peixe crus queimam na sua mão: só desce o que passou pelo fogo.'),
   'tyros': ('Com menos de metade da vida, você fere 15% mais.', 'Cada golpe dado nesse estado também gasta a sua fome.'),
-  'abaddon': ('Você fere 12% mais, sempre.', 'Toda cura chega 20% menor.')},
+  'abaddon': ('Você fere 12% mais, sempre.', 'Toda cura chega 20% menor.'),
+  'cavaleiro': ('Com um companheiro a até 12 blocos, tudo te fere 12% menos.', 'Sem ninguém por perto, tudo te fere 10% mais.')},
  'DEATH': {
   'dwarf_king': ('Debaixo da terra, você minera 15% mais rápido.', 'Cobiça: ao trocar o que tem na mão, seus dedos demoram 1 s para largar, e os golpes saem fracos.'),
   'bonescaller': ('A cada 60 s, um inimigo que você mata se ergue como esqueleto e luta por você durante 30 s.', 'Lobos sem dono te atacam assim que sentem o cheiro.'),
@@ -51,7 +54,8 @@ T = {
   'maledictus': ('Agache e chame o Vazio com um inimigo na mira, a até 6 blocos: você o atravessa num passo. Repousa 20 s.', 'O espelho cobra: um em cada dez golpes seus volta com um quarto da força.'),
   'dread_lich': ('Mortos-vivos comuns te ignoram até você ferir um deles.', 'Nenhum fogo te aquece: em lugar gelado, o frio pesa nas pernas e embaça a vista.'),
   'dread_queen': ('Quem te fere de perto fica lento por 2 s.', 'O calor do Nether e do deserto tira 2 corações enquanto durar.'),
-  'ancient_remnant': ('Areia nenhuma te atrasa, e você ganha 2 de armadura.', 'Seu corpo só se refaz sozinho quando você está parado.')},
+  'ancient_remnant': ('Areia nenhuma te atrasa, e você ganha 2 de armadura.', 'Seu corpo só se refaz sozinho quando você está parado.'),
+  'rei': ('Abaixo de 30% da vida, quem te fere de perto afunda na areia e não sai do lugar por 2 s. Repousa 15 s.', 'Sua garganta é pó: tudo o que você bebe demora o dobro para descer.')},
  'STONE': {
   'warborn_aegis': ('Machado nenhum derruba o seu escudo.', 'Depois de aparar um golpe, 2 s de passo pesado.'),
   'wroughtnaut': ('O que vem pela frente fere 10% menos.', 'O que vem pelas costas fere 20% mais.'),
@@ -63,7 +67,8 @@ T = {
   'lord_pumpkinhead': ('À noite, criaturas fracas fogem de você.', 'Machado te fere 30% mais.'),
   'gaia': ('De pé sobre a grama e sem lutar, meio coração volta a cada 6 s.', 'Longe do verde, no Nether, no Fim ou debaixo da terra, seu corpo não se refaz sozinho.'),
   'void_blossom': ('Espinhos: quem te fere de perto leva 15% de volta.', 'Você desabrocha: ao cair abaixo de metade da vida, o próprio veneno te toma por 4 s.'),
-  'orchid_queen': ('Você salta mais alto, e as abelhas por perto te defendem.', 'Na neve e no frio, seus golpes perdem 15% da força.')},
+  'orchid_queen': ('Você salta mais alto, e as abelhas por perto te defendem.', 'Na neve e no frio, seus golpes perdem 15% da força.'),
+  'espantalho': ('Parado por 3 s, você é só palha: as criaturas te notam de um terço da distância.', 'Palha queima: o fogo te fere 30% mais.')},
  'VOID': {
   'ender_dragon': ('Você ganha 2 corações. Ali corre sangue: você pode ser mordido.', 'Cristais que explodem e flechas de luz ferem 50% mais.'),
   'ender_guardian': ('Projéteis ferem 20% menos.', 'Cada salto de pérola custa 2 corações, sem tirar os 2 últimos.'),

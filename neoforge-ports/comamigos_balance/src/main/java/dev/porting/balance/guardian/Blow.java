@@ -44,8 +44,9 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
         return new Part(bone, a, bone, b, from, to, thick, harm, push, lift, breaks, breaks);
     }
 
-    boolean fits(double dist, float at) {
-        return dist >= near && dist <= far && Math.abs(Mth.wrapDegrees(at - side)) <= wide;
+    /** more = degrees he still has time to turn while the blow is being drawn. */
+    boolean fits(double dist, float at, float more) {
+        return dist >= near && dist <= far && Math.abs(Mth.wrapDegrees(at - side)) <= wide + more;
     }
 
     /** A raised shield does not hold it. */
@@ -66,6 +67,21 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
     /** It gets to who has just stepped back. */
     boolean chases() { return clip.equals("estocada") || clip.equals("investida") || clip.equals("rastro") || clip.equals("salto") || clip.equals("pontada") || clip.equals("machado") || clip.equals("cabecada") || clip.equals("bote") || clip.equals("redemoinho") || clip.equals("some"); }
 
+    /** Seconds in which he is off the ground, in the blows that are a leap: in them he also goes up to where they stand. */
+    static float[] air(String look, String clip) {
+        return switch (look + "/" + clip) {
+            case "cavaleiro/salto" -> new float[] {1.24f, 2.16f};
+            case "andante/salto" -> new float[] {0.98f, 1.84f};
+            case "coroado/bote" -> new float[] {1.36f, 2.18f};
+            case "espantalho/salto" -> new float[] {0.80f, 1.42f};
+            case "rei/bote" -> new float[] {0.78f, 1.30f};
+            default -> null;
+        };
+    }
+
+    /** Only for who climbed: it goes high, comes down tearing, and brings them along. */
+    boolean tears() { return clip.equals("arranca"); }
+
     /** It goes after who is far. */
     boolean reaches() { return far > 12; }
 
@@ -83,6 +99,7 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
             new Blow("esmagar", 1.8f, 5.4f, 17, 45, 17, 9, 90, 1.25f, List.of(part("arma", p(0, 62, 2), p(0, 98, 2), 1.38f, 1.58f, 0.6f, 1.4f, 0.5f, 0.3f, true)),
                     new Burst(1.54f, "arma", p(0, 86, 2), 2.8f, 0.5f, 0.7f)),
             new Blow("coice", 0, 4.2f, 180, 50, 180, 14, 40, 0.25f, List.of(new Part("fHL", p(6, 4, -20), "fHR", p(-6, 4, -20), 0.48f, 0.76f, 0.9f, 1.0f, 2.0f, 0.5f, false, true)), null),
+            new Blow("arranca", 0, 7.5f, 0, 60, 0, 16, 50, 0.80f, List.of(part("arma", p(0, 58, 2), p(0, 98, 2), 0.89f, 1.21f, 0.6f, 1.0f, -1.0f, 0.3f, false), part("arma", p(0, 20, 0), p(0, 58, 0), 0.89f, 1.21f, 0.55f, 0.7f, -1.0f, 0.3f, false)), null),
             new Blow("investida", 8.5f, 20f, 0, 40, 4, 16, 160, 1.15f, List.of(part("arma", p(0, 56, 0), p(0, 99, 0), 1.50f, 2.45f, 0.6f, 1.35f, 1.6f, 0.5f, true),
                     part("body", p(0, 26, -8), p(0, 26, 24), 1.25f, 2.60f, 0.9f, 0.8f, 1.6f, 0.45f, false).heavy(true)), null));
 
@@ -119,9 +136,10 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
             new Blow("reves", 0, 5.4f, 10, 60, 8, 11, 60, 0.50f, List.of(blade(0.60f, 0.90f, 0.9f, 0.3f, false), shaft(0.60f, 0.90f), blade(1.18f, 1.46f, 0.9f, 0.9f, false), shaft(1.18f, 1.46f)), null,
                     new float[] {1.08f}, new float[] {0.9f, 1.12f, 0}),
             new Blow("pontada", 2.2f, 7.5f, 0, 32, 2, 12, 60, 0.36f, List.of(blade(0.42f, 0.60f, 0.8f, 1.0f, false)), null).step(0.36f, 0.25f, 5.0f, 2.375f, 0.05f, 1.35f),
-            new Blow("escudo", 0, 4.6f, -5, 55, -4, 13, 60, 0.42f, List.of(part("foL", p(17, 26, 2), p(17, 52, 2), 0.48f, 0.70f, 0.75f, 0.75f, 1.5f, 0.3f, false),
+            new Blow("escudo", 0, 4.6f, -5, 55, -4, 13, 60, 0.42f, List.of(part("esc", p(17, 26, 2), p(17, 52, 2), 0.48f, 0.70f, 0.75f, 0.75f, 1.5f, 0.3f, false),
                     part("chest", p(0, 40, 0), p(0, 56, 0), 0.48f, 0.70f, 0.7f, 0.75f, 1.5f, 0.3f, false)), null).step(0.42f, 0.2f, 0.7f, 2.3f, 0.1f, 1.5f),
             new Blow("machado", 2.6f, 8.0f, 0, 40, 4, 10, 110, 0.98f, List.of(blade(1.20f, 1.34f, 1.4f, 0.5f, true)), new Burst(1.31f, "arma", p(0, 86, 2), 2.8f, 0.5f, 0.7f)).step(0.92f, 0.5f, 3.6f, 3.5f, 0, 1.3f),
+            new Blow("arranca", 0, 7.5f, 0, 60, 0, 16, 50, 0.80f, List.of(part("arma", p(0, 58, 2), p(0, 98, 2), 0.89f, 1.21f, 0.6f, 1.0f, -1.0f, 0.3f, false), part("arma", p(0, 20, 0), p(0, 58, 0), 0.89f, 1.21f, 0.55f, 0.7f, -1.0f, 0.3f, false)), null),
             new Blow("varrida", 0, 5.2f, 0, 180, 0, 9, 100, 0.70f, List.of(blade(0.92f, 1.46f, 1.1f, 1.0f, true), part("arma", p(0, 20, 0), p(0, 58, 0), 0.92f, 1.46f, 0.5f, 0.7f, 1.0f, 0.3f, false)), null));
 
     static final List<Blow> FOOT_LATER = List.of(
@@ -135,13 +153,13 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
 
     private static Part horns(float from, float to, float harm, float push, boolean breaks) { return part("head", p(-34, 102, 32), p(34, 102, 32), from, to, 0.85f, harm, push, 0.5f, breaks); }
     private static Part skull(float from, float to, float harm, float push, boolean heavy) { return part("head", p(0, 78, 46), p(0, 62, 68), from, to, 0.75f, harm, push, 0.4f, false).heavy(heavy); }
-    private static Part claw(String side, float from, float to, float harm) { float x = side.equals("L") ? 12.5f : -12.5f; return new Part("lo" + "F" + side, p(x, 26, 14), "paF" + side, p(x, 3, 25), from, to, 0.85f, harm, 1.1f, 0.3f, false, false); }
 
     static final List<Blow> CROWNED = List.of(
             new Blow("dentada", 2.9f, 5.6f, 0, 34, 0, 13, 34, 0.24f, List.of(skull(0.32f, 0.47f, 0.7f, 0.5f, false)), null),
-            new Blow("tapa", 0, 4.3f, -20, 62, -14, 13, 40, 0.30f, List.of(claw("L", 0.38f, 0.66f, 0.8f)), null),
+            new Blow("mordida", 0, 5.0f, -34, 48, -30, 9, 40, 0.30f, List.of(skull(0.38f, 0.56f, 0.8f, 0.6f, false)), null).step(0.11f, 0, 3.4f, -2.375f, 0, 1),
+            new Blow("mordida_d", 0, 5.0f, 34, 48, 30, 9, 40, 0.30f, List.of(skull(0.38f, 0.56f, 0.8f, 0.6f, false)), null).step(0.11f, 0, 3.4f, -2.375f, 0, 1),
             new Blow("cabecada", 4.0f, 8.6f, 0, 30, 0, 12, 70, 0.38f, List.of(skull(0.44f, 0.78f, 0.85f, 1.2f, false), horns(0.44f, 0.78f, 0.85f, 1.2f, false)), null).step(0.38f, 0.25f, 4.6f, 3.375f, 0.05f, 1.35f),
-            new Blow("garra", 0, 4.4f, 20, 65, 10, 11, 50, 0.96f, List.of(claw("R", 1.00f, 1.28f, 1.1f)), null),
+            new Blow("bocada", 0, 5.6f, 0, 60, 0, 11, 50, 0.96f, List.of(skull(1.00f, 1.24f, 1.1f, 0.5f, false)), null).step(0.24f, 0, 3.6f, -2.375f, 0, 1),
             new Blow("arado", 2.2f, 6.4f, 0, 40, 0, 10, 90, 1.18f, List.of(horns(1.34f, 1.68f, 1.4f, 0.9f, true), skull(1.34f, 1.60f, 1.2f, 0.9f, true)), null),
             new Blow("cauda", 0, 5.5f, 180, 92, 180, 15, 46, 0.60f, List.of(new Part("tail0", p(0, 50, -40), "tail2", p(0, 45, -56), 0.82f, 1.18f, 0.8f, 0.9f, 1.3f, 0.35f, false, false),
                     new Part("tail2", p(0, 45, -56), "tail4", p(0, 28, -74), 0.82f, 1.18f, 0.7f, 0.9f, 1.3f, 0.35f, false, false)), null),
@@ -152,8 +170,8 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
     static final List<Blow> CROWNED_LATER = List.of(
             new Blow("bote", 7.5f, 21f, 0, 46, 0, 16, 170, 1.28f, List.of(part("chest", p(0, 30, -6), p(0, 30, 24), 2.04f, 2.26f, 1.3f, 1.4f, 0.8f, 0.4f, true)), new Burst(2.22f, "chest", p(0, 30, 22), 3.8f, 0.9f, 0.9f),
                     new float[] {2.25f}, null).step(1.28f, 0.7f, 3.2f, 14.1f, 0.15f, 1.3f),
-            new Blow("furia", 0, 6.2f, 8, 62, 10, 15, 130, 0.96f, List.of(claw("R", 1.00f, 1.28f, 0.9f), claw("L", 2.00f, 2.28f, 0.9f), horns(3.84f, 4.18f, 1.5f, 0.9f, true), skull(3.84f, 4.10f, 1.3f, 0.9f, true)), null,
-                    new float[] {1.7f, 3.0f}, new float[] {2.5f, 3.7f, 0}),
+            new Blow("furia", 0, 6.2f, 8, 62, 10, 15, 130, 0.96f, List.of(skull(1.00f, 1.24f, 0.9f, 0.1f, false), skull(1.92f, 2.14f, 0.9f, 0.1f, false), horns(3.84f, 4.18f, 1.5f, 0.9f, true), skull(3.84f, 4.10f, 1.3f, 0.9f, true)), null,
+                    new float[] {1.7f, 3.0f}, new float[] {2.5f, 3.7f, 0}).step(0.24f, 0, 3.6f, -2.375f, 0, 1),
             new Blow("sopro", 2.0f, 11f, 0, 60, 0, 13, 190, 1.40f, List.of(), null));
 
     static final List<Blow> RINGER_LATER = List.of(

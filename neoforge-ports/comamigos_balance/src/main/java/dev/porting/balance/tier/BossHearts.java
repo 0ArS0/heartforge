@@ -70,6 +70,7 @@ public final class BossHearts extends SimpleJsonResourceReloadListener {
         ItemStack drop = DROPS.get(type);
         boolean obsidilith = type.toString().equals("bosses_of_mass_destruction:obsidilith");
         if (drop == null && !obsidilith) return;
+        if (boss instanceof dev.porting.balance.guardian.Guardian g && !g.gone()) return;      // he is still falling: what he leaves is there when he is gone
         if (DONE.putIfAbsent(boss.getUUID(), Boolean.TRUE) != null) return;
 
         if (obsidilith) {

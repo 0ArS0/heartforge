@@ -1,0 +1,129 @@
+# a vigilia: recusas, falha (ninguem junto das chamas), vigilia cumprida por um so, e o rei de pe no fim.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 14000
+cmd weather clear
+cmd difficulty normal
+cmd tp @s 200.5 -60 206.5 180 20
+wait 60
+cmd gamemode survival
+cmd effect give @s minecraft:saturation infinite 1 true
+cmd effect give @s minecraft:resistance infinite 4 true
+cmd item replace entity @s weapon.mainhand with comamigos_balance:candeia
+cmd item replace entity @s weapon.offhand with comamigos_balance:rei_heart
+cmd tp @s 200.5 -60 202.5 180 50
+wait 10
+tip
+use
+wait 10
+cmd item replace entity @s weapon.mainhand with comamigos_balance:candeia[comamigos_balance:candeia_oleo={id:"comamigos_balance:oleo_de_coracao",amount:1000}]
+cmd time set 6000
+wait 10
+tip
+use
+wait 10
+cmd time set 14000
+wait 10
+view 1
+use
+wait 15
+shot rito-abre
+wait 60
+shot rito-acesas
+wait 200
+shot rito-apagando
+wait 200
+shot rito-falhou
+cmd data get entity @s Inventory
+cmd execute as @e[type=item,limit=1] run data get entity @s Item
+wait 60
+tip
+view 0
+cmd kill @e[type=item]
+cmd clear @s
+cmd item replace entity @s weapon.mainhand with comamigos_balance:candeia[comamigos_balance:candeia_oleo={id:"comamigos_balance:oleo_de_coracao",amount:1000}]
+cmd item replace entity @s weapon.offhand with comamigos_balance:rei_heart
+cmd tp @s 200.5 -60 202.5 180 50
+wait 10
+use
+wait 30
+view 1
+cmd tp @s 200.50 -60 205.90 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 205.64 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 203.67 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 197.33 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 195.36 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 200.50 -60 205.90 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 205.64 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 203.67 -60 196.13 facing 200.5 -59 200.5
+wait 16
+shot rito-vela-1
+cmd tp @s 197.33 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 195.36 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 200.50 -60 205.90 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 205.64 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 203.67 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 197.33 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 195.36 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 200.50 -60 205.90 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 205.64 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 203.67 -60 196.13 facing 200.5 -59 200.5
+wait 16
+shot rito-vela-3
+cmd tp @s 197.33 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 195.36 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 200.50 -60 205.90 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 205.64 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 203.67 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 197.33 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 195.36 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 200.50 -60 205.90 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 205.64 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 203.67 -60 196.13 facing 200.5 -59 200.5
+wait 16
+shot rito-vela-5
+cmd tp @s 197.33 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 195.36 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 200.5 -60 211 180 5
+wait 60
+shot rito-bate
+wait 30
+shot rito-escuro
+wait 20
+shot rito-levanta
+wait 20
+shot rito-de-pe
+wait 80
+shot rito-chama
+cmd execute as @e[type=comamigos_balance:rei_nao_posto] run data get entity @s Home
+cmd data get entity @s SelectedItem
+tip
+quit

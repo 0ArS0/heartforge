@@ -101,7 +101,25 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   segura a queda. Sem o Asterion, o golpe só empurra, como antes.
 - **O que ele percebe**: quem come ou bebe (interrompe o descanso e prefere o que chega longe); quem se esconde atrás do escudo
   (prefere o que quebra escudo); quem atira de longe (salta, investe ou manda fogo); quem está quase caído; o golpe que
-  já funcionou com aquela pessoa. Mira onde a pessoa vai estar e emenda até 3 golpes (4 na segunda fase).
+  já funcionou com aquela pessoa. Nunca a vida real de ninguém: só o que ele sentiu e viu. Mira onde a pessoa vai estar e emenda até 3 golpes (4 na segunda fase).
+- **Quem ele escolhe** (`guardian/Focus.java`; vale para os cinco, só quando há mais de uma pessoa a até 21 blocos). Primeiro a
+  pessoa, depois o golpe. Pesa: a parte do dano recente que vem dela (0,7 a 2,8 vezes; esquece metade em 6 s); quanto ele
+  acredita já ter tirado dela (até 2,6 vezes; esquece metade em 35 s, e bem mais depressa se a vê comer ou beber); comer ou
+  beber agora (1,6); estar caída (0,25); estar no alto ou atrás de algo (0,6); golpes seguidos que não a feriram (até 0,58);
+  a distância além do braço dele. Do terceiro golpe seguido na mesma pessoa em diante o interesse cai. Se quem importa está
+  nas costas, ele gira (até 0,7 s) ou começa um golpe de aviso longo girando: o aviso continua inteiro. Antes: só a distância,
+  com pouco peso para quem feria, e na hora do golpe escolhia ao acaso entre quem já estava na frente. Conta com cinco em
+  volta (400 lutas no papel): todos iguais, 19 a 20% dos golpes em cada um; um parado na frente e outro batendo por trás, 4%
+  e 69%; quem nunca se fere, 13%; quem leva o dobro do dano, 32%, e 22% se ele se cura. Sozinho, nada muda.
+- **Raiva** (0 a 1, `Guardian.anger`): sobe com a vida que perde (40% da vida = raiva cheia), com cada golpe que acerta (+0,03)
+  e com o tempo de perto; desce devagar longe e sem alvo; na segunda fase nunca abaixo de 0,35. É só a distância da morada
+  até onde ele persegue: 44 blocos calmo, 84 furioso (antes: 44 sempre). Quem está ao alcance dos golpes de perto nunca é
+  largado. Quem ele não alcança é largado depois de 8 a 20 s (antes: 8).
+- **Quem sobe em blocos**: cada golpe só é escolhido se chega àquela altura (medido no movimento, `Reach.java`). O salto
+  sobe até 8 blocos e, contra quem subiu, vale já na primeira fase e volta 60% mais cedo. Sem golpe possível, ele toma
+  distância ou um lugar mais alto e salta; folhas naturais não seguram o salto (obedece à regra de estragar blocos). Cavaleiro:
+  golpe novo, Arranca (lâmina 1,0, haste 0,7), só contra quem está acima: alcança até 9 blocos e puxa para baixo. O
+  Sineiro quase não alcança acima de 6 blocos.
 - **Cavaleiro, primeira fase mais dura**: ficar na frente batendo e recuar um passo não custava nada. Duas causas: golpe
   só com aviso longo e uma zona morta (a ceifada era escolhida a partir de 1,4 bloco e só acertava a partir de 3,5).
   Entraram golpes de aviso curto (0,32 a 0,44 s): mordida (0,5 do golpe), patada de quem cola no peito (0,8), ombrada de
@@ -130,11 +148,13 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   tamanho e sobra sempre ao menos 1,1 s depois do último golpe da sequência. Medido em 25 s, a 45%, 20% e 5% da vida:
   Cavaleiro 6, 9 e 9 golpes; Sineiro 4, 6 e 7; Coroado 5, 9 e 9.
 - **Coroado do Inverno** (mesma vida e mesmo golpe da tabela). Nove blocos de ponta a ponta: a cabeça e a garupa também
-  recebem golpe. Parte do dano de cada golpe: dentada 0,7; patada curta 0,8; cabeçada que salta atrás de quem recua 0,85;
-  garra 1,1; galhada que ara o chão 1,4 (pesado); cauda 0,9 (todo o lado de trás); inverno (pancada 1,0 e uma fila de gelo
+  recebem golpe. Parte do dano de cada golpe: dentada 0,7; mordida para cada lado 0,8; cabeçada que salta atrás de quem recua 0,85;
+  bocada 1,1 (fecha e sacode); galhada que ara o chão 1,4 (pesado); cauda 0,9 (todo o lado de trás); inverno (pancada 1,0 e uma fila de gelo
   que nasce do chão, 0,8); investida 1,35 (pesado); nevasca (onda 0,9, passa por baixo de quem pula, e dois anéis de gelo).
-  Segunda fase: bote 1,4 (pesado), fúria de três golpes (0,9, 0,9 e 1,5, o último pesado) e sopro (0,35 por vez, no máximo
+  Segunda fase: bote 1,4 (pesado), fúria de três golpes (duas mordidas de 0,9 e a galhada de 1,5, pesada) e sopro (0,35 por vez, no máximo
   a cada meio segundo, varrendo de um lado ao outro; atrás de uma pedra não há vento).
+  As mordidas tomaram o lugar das patadas com o mesmo dano e os mesmos avisos (0,38 e 1,0 s); contra quem está colado no peito ele
+  salta até 2,4 blocos para trás antes de morder. A mordida curta agora existe para os dois lados (a patada, só à esquerda).
   Frio: cada golpe dele gela quem acerta (o mesmo congelar da neve fofa: lentidão, e meio coração a cada 2 s quando cheio).
   Passa com o tempo ou perto do fogo, e roupa de couro protege, como sempre. Alcance medido sem zona morta de 1 a 5,5 blocos.
   Prêmio igual ao dos outros, com gelo compacto no lugar do ferro e um chifre ou um sino.
@@ -156,11 +176,11 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
 - **A janela de quem luta**: depois da sequência ele respira de 1,2 a 2 s (0,9 a 1,5 s na segunda fase). Toda onda e toda
   brasa passa por baixo de quem pula. Cada pessoa que cai devolve 8% da vida dele: mandar gente morrendo não o vence.
 - **Não desiste**: a regra que faz sumir a criatura que mata a mesma pessoa duas vezes em 4 minutos não vale para eles.
-  Perder e voltar faz parte da luta; quem tira o guardião de cima de alguém é a distância (44 blocos da morada).
+  Perder e voltar faz parte da luta; quem tira o guardião de cima de alguém é a distância (44 a 84 blocos da morada, conforme a raiva).
 - Comparado com: Yeti 250 de vida e 18 de golpe, Helvar 280 e 13, Verme de Areia 200 e 10, Kraken 500 e 10, Wither 300.
 - O que paga: 4 a 8 esmeraldas, uma maçã dourada, um livro encantado (força de mesa, 15 a 25), um punhado de ferro ou
   cobre. Nada da era seguinte.
-- O que impede abuso: cada guardião morre uma vez e a morada fica vazia; a mais de 44 blocos ele volta para casa e se
+- O que impede abuso: cada guardião morre uma vez e a morada fica vazia; além de 44 a 84 blocos, conforme a raiva, ele volta para casa e se
   cura; quem ataca de onde ele não alcança não é perseguido para sempre.
 - Como se vence: todo golpe é avisado pelo corpo antes de sair. Tirar 20% da vida dele quebra a guarda, e por um tempo
   ele recebe 1,3 vez o dano. No Sineiro, o sino nas costas segura quase tudo (um quarto do dano): é preciso ir de frente.

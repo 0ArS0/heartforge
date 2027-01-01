@@ -107,6 +107,18 @@ const Rig = {
   shieldOut(B) { // how far the shield is inside the horse or the rider's leg
     let most = 0, by = null; for (const [b, p, q, k] of this.BODY) { if (b === 'thR' || b === 'shR' || b === 'uHR' || b === 'chest' || b === 'head' || b === 'thL') continue; const a = M.at(B[b], p), e = M.at(B[b], q); for (const y of [25, 31, 37, 43, 49, 53]) for (const z of [-6, 0, 6, 10]) { const c = M.at(B.foL, [17.0, y, z]), [, t] = this.near(c, V.add(c, [0, 0.01, 0]), a, e), d = V.sub(c, V.add(a, V.mul(V.sub(e, a), t))), l = V.len(d), deep = k + 0.8 - l; if (deep > 0) { const e = M.rv(B.body.r, [1, 0, 0]), sd = V.dot(d, e), need = Math.sqrt(Math.max(0, (k + 0.8) ** 2 - Math.max(0, l * l - sd * sd))) - sd; if (need > most) { most = need; by = V.mul(e, need); } } } } return by;
   },
+  // on his own feet the shield is before him: it lies on the forearm, as upright as the arm lets it, and its foot swings out where the leg comes forward
+  LEGS: [['chest', [0, 47, -3], [0, 53, -3], 7.4], ['torso', [0, 38, -3], [0, 42, -3], 6.8], ['seat', [0, 32, -3], [0, 40, -3], 6.8], ['thL', [5.4, 38, -2], [11.2, 33.4, 9], 3.9], ['shL', [11.3, 32, 9], [11.8, 20, 6.4], 3.3], ['thR', [-5.4, 38, -2], [-11.2, 33.4, 9], 3.9], ['head', [0, 62, -2], [0, 67, -2], 5.4]],
+  held(B, ape, roll, out) {
+    const pv = this.piv, E = M.at(B.foL, pv.foL), W = M.at(B.foL, pv.haL), f = V.norm(V.sub(W, E)), up = V.norm(V.add([0, 1, 0], M.rv(B.chest.r, [0, 1, 0])));
+    let u = V.sub(up, V.mul(f, V.dot(up, f))); const l = V.len(u), own = M.rv(B.foL.r, [0, 1, 0]), o = V.norm(V.sub(own, V.mul(f, V.dot(own, f)))); u = V.norm(V.mix(o, l > 1e-4 ? V.mul(u, 1 / l) : o, ease(0.2, 0.55, l)));
+    const q = clamp(Math.atan2(V.dot(up, f), Math.max(0.05, V.dot(up, u))), -0.5, 0.5), c = Math.cos(q), s = Math.sin(q), y0 = V.add(V.mul(u, c), V.mul(f, s)), z0 = V.sub(V.mul(f, c), V.mul(u, s)), x0 = V.cross(y0, z0);
+    const caps = this.LEGS.map(([b, p, e, k]) => [M.at(B[b], p), M.at(B[b], e), k + 1.2]), mid = V.mix(E, W, 0.5), HOLD = [17.6, 41, 2];
+    const at = (a, far) => { const C = Math.cos(a), S = Math.sin(a), x = V.add(V.mul(x0, C), V.mul(y0, S)), y = V.sub(V.mul(y0, C), V.mul(x0, S)), r = [x[0], y[0], z0[0], x[1], y[1], z0[1], x[2], y[2], z0[2]]; return { r, t: V.sub(V.add(mid, V.add(V.mul(x, 3.5 + far), V.mul(y, -2))), M.rv(r, HOLD)) }; };
+    const into = m => { let low = 0, high = 0; for (const y of [24, 29, 34, 39, 44, 49, 53]) for (const z of [-5.5, -2, 2, 6, 9.5]) { const p = M.at(m, [17.3 - 0.045 * (z - 2) ** 2, y, z]); for (const [a, b, k] of caps) { const [, t] = this.near(p, V.add(p, [0, 0.01, 0]), a, b), d = k - V.len(V.sub(p, V.mix(a, b, t))); if (d > 0) { if (y < 40) low = Math.max(low, d); else high = Math.max(high, d); } } } return [low, high]; };
+    let a = roll / rad, far = out, m = at(a, far); for (let i = 0; i < 14; i++) { const [low, high] = into(m); if (low < 0.05 && high < 0.05) break; a += low * 0.06; far += high * 0.7; if (a > 0.75) { far += low * 0.5; a = 0.75; } m = at(a, far); }
+    if (ape >= 1) return m; const r = M.mix(B.foL.r, m.r, ape), h = V.mix(M.at(B.foL, HOLD), M.at(m, HOLD), ape); return { r, t: V.sub(h, M.rv(r, HOLD)) };
+  },
   solve(P) {
     const B = {}, g = k => P[k] || 0, pv = this.piv, L = this.limb, joint = (up, name, x, y, z) => M.mul(up, M.about(pv[name], M.rot(x, y, z)));
     const root = B.root = { r: M.ry(g('ry')), t: [g('x'), g('y'), g('z')] };
@@ -150,6 +162,7 @@ const Rig = {
     let hl = V.mix(M.at(chest, V.add(pv.haL, lo)), hang, lw), poleL = V.mix(pL, M.rv(root.r, L.aL.pole), lw), HL = this.bend(B, L.aL, sl, hl, poleL, 2.5);
     for (let i = 0; i < 5; i++) { const by = this.shieldOut(B); if (!by) break; hl = V.add(HL, V.mul(by, 1.1)); HL = this.bend(B, L.aL, V.add(sl, V.mul(by, 0.25)), hl, V.add(poleL, V.mul(by, 0.06)), 2.5); }
     B.haL = { r: B.foL.r, t: V.sub(HL, M.rv(B.foL.r, pv.haL)) };
+    B.esc = ape > 0 ? this.held(B, ape, g('er'), g('ef')) : B.foL;
     if (!this.pe) { const w = ease(0.02, 0.3, ape), h = pv.haL, r = M.mix(B.haL.r, B.body.r, w), a = V.mix(M.at(B.haL, h), M.at(B.body, [0, 38, 6]), w); B.redea = { r, t: V.sub(a, M.rv(r, h)) }; }
     for (const k of ['R', 'L']) { const r = M.mix(chest.r, B['up' + k].r, 0.42), p = pv['pau' + k]; B['pau' + k] = { r, t: V.sub(M.at(chest, p), M.rv(r, p)) }; }
     return B;
@@ -464,6 +477,18 @@ Object.assign(CLIPS, {
     nome: 'Os Dois Juntos', texto: 'O cavalo morde enquanto a arma recua. Quem escapa dos dentes ainda tem a lâmina.', dur: 2.3, aviso: 0.32, lugar: 'frente', cam: [-50, 10, 175], alvo: [-12, 46, 0], c: {},
     f: (t, P) => { Object.assign(P, emenda(t, [[0, 'ceifada', 0, 1.18], [0.82, 'ceifada', 0.968, 1], [1.45, 'ceifada', 1.6, 1.06]])); const Q = pose('mordida', t); for (const q of MORDE) P[q] = (P[q] || 0) * (q === 'bz' ? 1 : ease(0.6, 0.9, t)) + (Q[q] || 0); },
     ev: [[0.37, 'morde'], [0.38, 'golpe', 0.7, 0.04], [0.85, 'corte'], [0.95, 'casco', 'FR'], [0.96, 'golpe', 1, 0.07], [1.39, 'casco', 'HR']], rastro: [0.81, 1.31]
+  },
+  arranca: {
+    nome: 'Arranca', texto: 'Para quem subiu onde ele não chega. O cavalo empina, a arma vai lá em cima e desce rasgando, e traz junto quem estiver no alto.', dur: 2.7, aviso: 0.88, lugar: 'no alto', cam: [-58, 8, 205], alvo: [0, 62, 0],
+    c: {
+      by: k([0, 0], [0.40, -4.6], [0.72, -1.5], [1.02, -1], [1.26, -6.4], [1.5, -3.6], [2.5, 0]), bz: k([0, 0], [0.40, -4], [0.9, 1], [1.26, 4], [2.3, 0]), rear: k([0, 0], [0.40, 0], [0.62, 15], [0.84, 29], [1.0, 32], [1.1, 23], [1.22, 0], [2.7, 0]), rrx: k([0, 0], [0.40, -8], [0.9, 7], [1.24, -5], [1.7, 0]), brx: k([0, 0], [1.1, 0], [1.28, 6], [1.9, 2], [2.5, 0]),
+      FLb: k([0, 0], [0.40, 0], [0.60, 1], [1.1, 1], [1.2, 0], [2.7, 0]), FRb: k([0, 0], [0.38, 0], [0.58, 1], [1.12, 1], [1.22, 0], [2.7, 0]), FLy: k([0, 0], [0.40, 0], [0.72, 12], [0.98, 13], [1.12, 7], [1.21, 0], [2.0, 0], [2.1, 3], [2.2, 0]), FRy: k([0, 0], [0.38, 0], [0.68, 11], [0.98, 11], [1.13, 6], [1.23, 0], [2.15, 0], [2.25, 3], [2.35, 0]), FLz: k([0, 0], [0.40, 0], [0.72, 2], [0.98, 5], [1.12, 9], [1.21, 7], [2.0, 7], [2.2, 0]), FRz: k([0, 0], [0.38, 0], [0.68, 2], [0.98, 6], [1.13, 8], [1.23, 4], [2.15, 4], [2.35, 0]), FLp: k([0, 0], [0.45, 10], [0.72, 70], [0.98, 74], [1.12, 20], [1.21, 0], [2.0, 0], [2.1, 28], [2.2, 0]), FRp: k([0, 0], [0.43, 10], [0.68, 72], [0.98, 62], [1.13, 16], [1.23, 0], [2.15, 0], [2.25, 28], [2.35, 0]),
+      n1x: k([0, 0], [0.40, 17], [0.8, 2], [1.0, 8], [1.26, 22], [1.6, 8], [2.3, 0]), n2x: k([0, 0], [0.40, 9], [0.95, 12], [1.3, 6], [2.2, 0]), hdx: k([0, 0], [0.40, 10], [0.95, 16], [1.28, -6], [1.7, 0]), n1y: k([0, 0], [0.8, 12], [1.25, 18], [1.8, 10], [2.5, 0]), jaw: k([0, 0], [0.6, 0], [0.9, 22], [1.2, 10], [1.5, 0], [2.7, 0]),
+      tx: k([0, 0], [0.40, 12], [0.82, 22], [0.98, 24], [1.16, 20], [1.5, 14], [2.4, 0]), cx: k([0, 0], [0.40, 10], [0.82, -14], [0.92, -16], [1.10, 10], [1.24, 24], [1.5, 16], [2.3, 0]), cy: k([0, 0], [0.40, -14], [0.84, -16], [1.10, 12], [1.5, 13], [2.3, 0]), hx: k([0, 0], [0.40, 4], [0.84, -18], [1.1, -14], [1.4, -12], [2.2, 0]), sy: k([0, 0], [0.40, -0.5], [0.84, 3.4], [1.0, 3.6], [1.24, -0.6], [1.7, 0]),
+      slide: k([0, 0], [0.40, -4], [0.84, -24], [1.24, -25], [1.9, -8], [2.5, 0]), wx: k([0, 0], [0.40, -1], [0.84, 3], [1.0, 3], [1.24, -3], [1.8, -2], [2.5, 0]), wy: k([0, 0], [0.40, -5], [0.64, 9], [0.86, 20], [1.0, 20], [1.12, 9], [1.24, 2], [1.5, 2], [2.5, 0]), wz: k([0, 0], [0.40, -7], [0.84, -5], [0.96, 4], [1.10, 9], [1.24, 7], [1.6, 3], [2.5, 0]), elR: k([0, 0], [0.84, 30], [1.1, 4], [2.7, 0]),
+      yaw: k([0, -45], [0.40, -48], [0.84, -3], [1.5, 0], [2.0, -22], [2.6, -45]), pit: k([0, 20], [0.40, 50], [0.64, 26], [0.84, 0], [0.90, -2], [0.98, 24], [1.06, 56], [1.14, 84], [1.24, 97], [1.45, 94], [1.9, 50], [2.6, 20]), spin: k([0, 45], [0.8, 0], [1.6, 0], [2.5, 45]), lx: k([0, 0], [0.84, 7], [1.24, 2], [2.3, 0]), ly: k([0, 0], [0.84, 6], [1.24, -1], [2.3, 0]), eye: k([0, 1], [0.8, 2.2], [1.3, 1.8], [2.5, 1])
+    }, f: (t, P) => { const a = ease(0.74, 0.82, t) * (1 - ease(0.88, 0.92, t)); P.pit += a * 0.8 * Math.sin(t * 60); },
+    ev: [[0.90, 'corte'], [1.10, 'golpe', 1, 0.06], [1.22, 'tremor', 'FL', 0.8], [1.24, 'casco', 'FR', 1.2]], rastro: [0.88, 1.22]
   }
 });
 { // the shield goes to whoever it is for: the whole horse jumps to that side

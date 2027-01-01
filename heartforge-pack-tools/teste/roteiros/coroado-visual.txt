@@ -28,9 +28,9 @@ burst dentada 4
 wait 10
 cmd kill @e[type=!player]
 wait 5
-cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"tapa"}
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"mordida"}
 wait 7
-burst tapa 4
+burst mordida 4
 wait 10
 cmd kill @e[type=!player]
 wait 5
@@ -40,9 +40,9 @@ burst cabecada 4
 wait 10
 cmd kill @e[type=!player]
 wait 5
-cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"garra"}
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"bocada"}
 wait 19
-burst garra 4
+burst bocada 4
 wait 10
 cmd kill @e[type=!player]
 wait 5

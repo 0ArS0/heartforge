@@ -125,17 +125,18 @@ const CLIPS = {
     }, f: (t, P) => { const a = ease(2.05, 2.25, t) * (1 - ease(3.0, 3.25, t)) + 0.5 * ease(4.3, 4.5, t) * (1 - ease(5.0, 5.3, t)); add(P, 'hdx', a * 1.7 * Math.sin(t * 43)); add(P, 'n1y', a * 1.5 * Math.sin(t * 37)); add(P, 'jaw', a * 2.5 * Math.sin(t * 51)); tail(P, (i, l) => 9 * ease(0.9, 1.9, t - l) * (1 - ease(3.1, 3.5, t - l)) - 11 * ease(3.45, 3.6, t - l) * (1 - ease(3.8, 4.8, t - l)), (i, l) => 9 * Math.sin(3.2 * (t - l)) * ease(0.4, 1.4, t) * (1 - ease(5.2, 6.4, t)), 0.07); breath(P, t, ease(5.4, 6.2, t)); },
     ev: [[0.6, 'pata', 'HL', 0.9], [2.15, 'brado', 1], [3.5, 'desaba', 1, 0.09], [4.36, 'brado', 0.45], [4.95, 'pata', 'HL', 0.7], [5.4, 'pata', 'FR', 0.9], [5.9, 'pata', 'FL', 0.9]]
   },
-  garra: {
-    nome: 'Garra', texto: 'Para quem está na frente. Recolhe a pata, segura um instante e varre.', dur: 3.1, aviso: 1.0, lugar: 'frente', cam: [-38, 7, 220], alvo: [-10, 76, 70], empurra: [0.72, 0, 0.55],
+  bocada: {
+    nome: 'Bocada', texto: 'Para quem está na frente. Recolhe o pescoço, abre a boca, segura um instante e fecha. Depois sacode.', dur: 2.8, aviso: 1.0, lugar: 'frente', cam: [-62, 6, 235], alvo: [0, 70, 50], empurra: [0.25, 0, 0.5],
     c: {
-      bx: k([0, 0], [0.5, 4.5], [0.98, 5.5], [1.12, -2], [1.35, -3.5], [2.1, -2], [3.1, 0]), by: k([0, 0], [0.5, -2], [0.98, -3], [1.12, -5], [1.3, -7.5], [1.7, -5], [3.1, 0]), bz: k([0, 0], [0.9, -6], [1.0, -6], [1.16, 9], [1.4, 11], [2.1, 7], [3.1, 0]),
-      brz: k([0, 0], [0.9, -5], [1.0, -5], [1.16, 4], [1.5, 2], [3.1, 0]), brx: k([0, 0], [0.9, -5], [1.0, -5], [1.18, 7], [1.6, 3], [3.1, 0]), cy: k([0, 0], [0.55, -12], [0.98, -18], [1.12, 10], [1.25, 20], [1.7, 14], [2.9, 0]), cz: k([0, 0], [0.98, 7], [1.15, -9], [1.6, -4], [2.9, 0]), cx: k([0, 0], [0.9, -6], [1.18, 9], [1.6, 3], [2.9, 0]), hiy: k([0, 0], [0.9, 7], [1.2, -9], [2.0, -5], [3.0, 0]),
-      n1y: k([0, 0], [0.5, 8], [0.98, 13], [1.14, -4], [1.4, -12], [2.2, -5], [3.0, 0]), n2y: k([0, 0], [0.98, 8], [1.2, -3], [1.5, -8], [3.0, 0]), n1x: k([0, 4], [0.9, -5], [1.15, 6], [1.6, 5], [3.0, 4]), hdx: k([0, 0], [0.9, 3], [1.2, -14], [1.7, -6], [3.0, 0]), hdz: k([0, 0], [0.9, -9], [1.2, 9], [1.8, 3], [3.0, 0]), jaw: k([0, 0], [0.8, 3], [1.05, 20], [1.4, 14], [2.0, 2], [3.1, 0]),
-      FRb: k([0, 0], [0.26, 0], [0.55, 0.9], [1.0, 0.9], [1.2, 0.35], [1.32, 0], [3.1, 0]), FRx: k([0, 0], [0.26, 0], [0.6, -13], [0.98, -19], [1.06, -12], [1.14, 6], [1.22, 17], [1.34, 17], [2.0, 17], [2.3, 8], [2.55, 0]), FRy: k([0, 0], [0.26, 0], [0.45, 13], [0.7, 29], [0.98, 34], [1.06, 25], [1.14, 15], [1.22, 9], [1.34, 0], [2.0, 0], [2.3, 7], [2.55, 0]), FRz: k([0, 0], [0.26, 0], [0.6, -2], [0.98, -5], [1.06, 14], [1.14, 25], [1.22, 24], [1.34, 17], [2.0, 17], [2.3, 7], [2.55, 0]),
-      FRp: k([0, 0], [0.26, 6], [0.55, 46], [0.98, 20], [1.06, -28], [1.14, -18], [1.24, 8], [1.34, 0], [2.0, 0], [2.25, 36], [2.55, 0]), FRw: k([0, 0], [0.9, 25], [1.0, 25], [1.14, -30], [1.3, -38], [2.0, -38], [2.5, 0]), FRe: k([0, 0], [0.6, 30], [0.98, 42], [1.2, 10], [1.5, 0]),
-      FLx: k([0, 0], [1.5, 0], [3.1, 0]), HRz: k([0, 0], [0.5, 0], [0.78, -6], [2.3, -6], [2.6, 0]), HRy: k([0, 0], [0.5, 0], [0.64, 4], [0.78, 0], [2.3, 0], [2.45, 4], [2.6, 0]), eye: k([0, 1], [0.8, 2.2], [1.3, 1.8], [2.6, 1]), cor: k([0, 1], [0.95, 1.8], [2.4, 1])
-    }, f: (t, P) => { const a = ease(0.72, 0.84, t) * (1 - ease(0.97, 1.0, t)); add(P, 'FRy', a * 0.5 * Math.sin(t * 70)); tail(P, () => 0, (i, l) => 13 * ease(0.3, 0.9, t - l) * (1 - ease(1.0, 1.3, t - l)) - 15 * ease(1.05, 1.35, t - l) * (1 - ease(1.5, 2.7, t - l)), 0.05); },
-    ev: [[0.78, 'pata', 'HR', 0.6], [1.0, 'corte'], [1.12, 'golpe', 1.1, 0.085], [1.34, 'pata', 'FR', 1.7], [2.55, 'pata', 'FR', 0.9], [2.6, 'pata', 'HR', 0.6]], rastro: [1.0, 1.3]
+      bz: k([0, 0], [0.5, -8], [0.98, -12], [1.13, 10], [1.35, 12], [2.0, 6], [2.8, 0]), by: k([0, 0], [0.5, -2], [0.98, -3], [1.13, -8], [1.3, -10], [1.9, -5], [2.8, 0]), bx: k([0, 0], [0.5, 2.5], [0.98, 3], [1.14, -1.5], [2.0, -1], [2.8, 0]),
+      brx: k([0, 0], [0.5, -3], [0.98, -6], [1.14, 7], [1.5, 5], [2.0, 2], [2.8, 0]), brz: k([0, 0], [0.98, -3], [1.16, 2.5], [1.9, 0], [2.8, 0]), hix: k([0, 0], [0.98, 6], [1.14, -6], [1.9, -2], [2.8, 0]), cx: k([0, 0], [0.5, -6], [0.98, -11], [1.13, 12], [1.35, 13], [2.0, 5], [2.8, 0]), cy: k([0, 0], [0.5, 7], [0.98, 11], [1.13, -3], [1.3, -5], [2.0, -2], [2.8, 0]),
+      n1x: k([0, 4], [0.5, -9], [0.98, -19], [1.13, 24], [1.28, 28], [1.9, 18], [2.8, 4]), n2x: k([0, 2], [0.5, -6], [0.98, -13], [1.13, 17], [1.3, 19], [1.9, 9], [2.8, 2]), hdx: k([0, 0], [0.5, 5], [0.98, 12], [1.08, -16], [1.15, -6], [1.3, 2], [1.9, 2], [2.8, 0]),
+      n1y: k([0, 0], [0.5, 10], [0.98, 15], [1.13, -4], [1.3, -7], [2.0, -3], [2.8, 0]), n2y: k([0, 0], [0.98, 9], [1.13, -3], [2.0, 0], [2.8, 0]), hdz: k([0, 0], [0.5, -8], [0.98, -16], [1.13, 9], [1.9, 0], [2.8, 0]),
+      jaw: k([0, 0], [0.45, 5], [0.85, 32], [1.06, 38], [1.14, 2], [1.86, 2], [2.0, 16], [2.3, 4], [2.8, 0]),
+      FLz: k([0, 0], [0.92, 0], [1.13, 13], [2.05, 13], [2.38, 0], [2.8, 0]), FLy: k([0, 0], [0.92, 0], [1.03, 7], [1.13, 0], [2.05, 0], [2.22, 6], [2.38, 0], [2.8, 0]), FLx: k([0, 0], [0.92, 0], [1.13, 4], [2.05, 4], [2.38, 0]), FLp: k([0, 0], [0.92, 0], [1.02, 26], [1.13, 0], [2.05, 0], [2.18, 34], [2.38, 0]), FLe: k([0, 0], [1.1, 0], [1.3, 22], [2.0, 12], [2.4, 0]), FRe: k([0, 0], [1.1, 0], [1.3, 26], [2.0, 12], [2.5, 0]),
+      HRz: k([0, 0], [0.26, 0], [0.58, -6], [2.3, -6], [2.58, 0]), HRy: k([0, 0], [2.3, 0], [2.44, 4], [2.58, 0]), eye: k([0, 1], [0.8, 2.4], [1.3, 2.0], [2.6, 1]), cor: k([0, 1], [0.95, 1.9], [2.4, 1])
+    }, f: (t, P) => { recua(P, t, 0.24, 0.62, 38); const w = ease(0.7, 0.85, t) * (1 - ease(0.97, 1.02, t)), a = ease(1.22, 1.3, t) * (1 - ease(1.66, 1.9, t)), s = d => Math.sin(2 * Math.PI * (t - d - 1.22) / 0.34); add(P, 'jaw', w * 1.5 * Math.sin(t * 61)); add(P, 'cy', 3 * a * s(0)); add(P, 'brz', 1.6 * a * s(0)); add(P, 'n1y', 9 * a * s(0.02)); add(P, 'n2y', 8 * a * s(0.045)); add(P, 'hdy', 7 * a * s(0.07)); add(P, 'hdz', 13 * a * s(0.07)); tail(P, (i, l) => 7 * ease(0.5, 0.95, t - l) * (1 - ease(1.05, 1.4, t - l)), (i, l) => -9 * a * s(0.1 + l), 0.05); },
+    ev: [[0.63, 'pata', 'HL', 1.0], [0.64, 'pata', 'FR', 1.2], [0.9, 'bufa', 0.9], [1.06, 'corte'], [1.14, 'golpe', 1.15, 0.09], [1.16, 'pata', 'FL', 1.6], [2.38, 'pata', 'FL', 0.8], [2.58, 'pata', 'HR', 0.6]], rastro: [1.0, 1.2], boca: true
   },
   arado: {
     nome: 'Arado', texto: 'Baixa a galhada até o chão, ara a neve e joga para o alto o que estiver na frente.', dur: 4.0, aviso: 1.25, lugar: 'frente', cam: [-62, 5, 245], alvo: [4, 88, 60], empurra: [0.05, 0, 0.55], alto: 1.75,
@@ -239,7 +240,7 @@ const LADOS = ['bx', 'bry', 'brz', 'hiy', 'hiz', 'cy', 'cz', 'n1y', 'n1z', 'n2y'
 function espelho(Q) { const o = {}; for (const q in Q) { const m = /^([FH])([LR])(.)$/.exec(q); if (m) o[m[1] + (m[2] === 'L' ? 'R' : 'L') + m[3]] = m[3] === 'x' || m[3] === 'w' ? -Q[q] : Q[q]; else o[q] = LADOS.includes(q) ? -Q[q] : Q[q]; } return o; }
 const ETERNO = [[0, 'nevasca', 0.4, 0.85], [2.42, 'nevasca', 2.46, 0.8], [3.95, 'desafio', 0.55, 1.1, 0.6], [5.1, 'desafio', 2.72, 1, 0.3]];
 const BOTE = [[0, 'inverno', 0, 0.7], [0.79, 'inverno', 0.55, 0.06], [1.08, 'inverno', 0.57, 1], [2.75, 'inverno', 2.25, 1.35]];
-const FURIA = [[0, 'garra', 0, 1], [1.45, 'garra', 0.42, 1.05, 0.34, 1], [2.52, 'arado', 0.32, 1, 0.4], [3.4, 'arado', 1.2, 0.06], [3.72, 'arado', 1.22, 1]];
+const FURIA = [[0, 'bocada', 0, 1], [1.46, 'mordida', 0, 0.84, 0.34], [2.52, 'arado', 0.32, 1, 0.4], [3.4, 'arado', 1.2, 0.06], [3.72, 'arado', 1.22, 1]];
 const circulo = (t0, n, r, k) => Array.from({ length: n }, (_, i) => { const a = i * 360 / n + (i % 2 ? 9 : -6), q = r * (i % 2 ? 1.28 : 1); return [t0 + (i % 2 ? 0.09 : 0.02) + 0.015 * (i * 5 % 4), q * Math.sin(a * rad), q * Math.cos(a * rad) + 8, k * (i % 2 ? 1.15 : 0.8), a, 24, 0.9 + 0.07 * (i * 3 % 5)]; });
 const frio = P => { add(P, 'by', 3); P.eye = Math.max(1.9, P.eye); P.cor = Math.max(2.3, P.cor); };                               // what he carries no longer fits in him
 Object.assign(CLIPS, {
@@ -255,9 +256,9 @@ Object.assign(CLIPS, {
     ev: [[1.34, 'galope'], [2.22, 'desaba', 1.35, 0.12], [2.27, 'gelos', 62], [2.28, 'golpe', 1.3, 0.04], [2.36, 'gelos', 80], [2.5, 'brado', 0.6], [3.72, 'pata', 'FL', 0.8], [3.9, 'pata', 'FR', 0.9]]
   },
   furia: {
-    nome: 'Fúria', texto: 'Uma pata, a outra, e a galhada, que espera um instante a mais do que você gostaria.', dur: 6.4, aviso: 1.0, lugar: 'frente', cam: [-44, 7, 245], alvo: [4, 92, 60], empurra: [0.05, 0, 0.55], alto: 1.75, fase: 2, c: {},
-    f: (t, P) => { Object.assign(P, emenda(t, FURIA)); frio(P); const a = ease(3.42, 3.5, t) * (1 - ease(3.66, 3.72, t)); add(P, 'hdx', a * 0.9 * Math.sin(t * 62)); tail(P, () => 2, (i, l) => 12 * Math.sin(2.6 * (t - l)) * (1 - ease(3.9, 5.2, t)), 0.08); },
-    ev: [[0.78, 'pata', 'HR', 0.6], [1.0, 'corte'], [1.34, 'pata', 'FR', 1.7], [2.0, 'corte'], [2.33, 'pata', 'FL', 1.7], [2.78, 'pata', 'FL', 1.1], [3.68, 'ara'], [3.74, 'ara'], [3.8, 'ara'], [3.84, 'pata', 'FR', 1.5], [3.92, 'corte'], [3.96, 'golpe', 1.3, 0.11], [4.0, 'lanca'], [5.1, 'pata', 'FL', 0.8], [5.45, 'pata', 'FR', 0.9]], rastro: [3.8, 4.16], chifre: true
+    nome: 'Fúria', texto: 'A boca na frente, a boca do lado, e a galhada, que espera um instante a mais do que você gostaria.', dur: 6.4, aviso: 1.0, lugar: 'frente', cam: [-44, 7, 245], alvo: [4, 92, 60], empurra: [0.05, 0, 0.55], alto: 1.75, fase: 2, c: {},
+    f: (t, P) => { Object.assign(P, emenda(t, FURIA)); P.z = -38 * ease(0, 1, clamp((t - 0.24) / 0.38, 0, 1)); frio(P); const a = ease(3.42, 3.5, t) * (1 - ease(3.66, 3.72, t)); add(P, 'hdx', a * 0.9 * Math.sin(t * 62)); tail(P, () => 2, (i, l) => 12 * Math.sin(2.6 * (t - l)) * (1 - ease(3.9, 5.2, t)), 0.08); },
+    ev: [[0.63, 'pata', 'HL', 1.0], [1.06, 'corte'], [1.14, 'golpe', 1.0, 0.05], [1.16, 'pata', 'FL', 1.6], [1.95, 'corte'], [2.02, 'golpe', 0.95, 0.04], [2.04, 'pata', 'FR', 1.2], [2.78, 'pata', 'FL', 1.1], [3.68, 'ara'], [3.74, 'ara'], [3.8, 'ara'], [3.84, 'pata', 'FR', 1.5], [3.92, 'corte'], [3.96, 'golpe', 1.3, 0.11], [4.0, 'lanca'], [5.1, 'pata', 'FL', 0.8], [5.45, 'pata', 'FR', 0.9]], rastro: [3.8, 4.16], chifre: true
   },
   sopro: {
     nome: 'Sopro', texto: 'Puxa o ar até o peito acender e devolve o inverno, de um lado ao outro. Corra para trás dele.', dur: 5.2, aviso: 1.4, lugar: 'frente', cam: [-34, 9, 275], alvo: [0, 128, 120], empurra: [0, 0, 1], alto: 0.5, chega: 0.9, fase: 2, sopra: [1.5, 3.35],
@@ -274,13 +275,14 @@ Object.assign(CLIPS, {
 
 // ------------------------------------------------------------------------------------------------ what comes with hardly any warning
 const CORRIDA = { T: 0.80, duty: 0.36, ph: { HL: 0, HR: 0.12, FL: 0.48, FR: 0.61 }, L: 40, hF: 12, hH: 9 };
-// a blow of his made quick: the same path, the wait cut short; and with the other paw, seen in a mirror
+// a blow of his made quick: the same path, the wait cut short; and to the other side, seen in a mirror
 const SWAP = { FL: 'FR', FR: 'FL', HL: 'HR', HR: 'HL' }, SIDE = /^(bx|bry|brz|cy|cz|hiy|hiz|n1y|n1z|n2y|n2z|hdy|hdz|x|ry)$/;
 function quick(c, when, much, mirror) {
   const out = {}; for (const q in c) { const leg = SWAP[q.slice(0, 2)], name = mirror && leg ? leg + q.slice(2) : q, flip = mirror && (SIDE.test(q) || leg && /[xw]$/.test(q.slice(2))) ? -1 : 1, free = !leg && !/eye|cor/.test(q) ? much : 1; out[name] = c[q].map(([t, v]) => [when(t), v * flip * free]); } return out;
 }
-const tapaT = t => t < 0.98 ? t * 0.36 / 0.98 : t < 1.5 ? 0.36 + (t - 0.98) : 0.88 + (t - 1.5) * 0.56;
 const LEAP = [0.38, 0.68];
+// a hop backwards, all four off the ground at once: whoever is glued to his chest is brought before his mouth
+function recua(P, t, a, b, far) { const u = clamp((t - a) / (b - a), 0, 1); P.z = -far * ease(0, 1, u); for (const [l, o, h] of [['FL', 0.02, 5], ['FR', 0, 6], ['HL', 0, 4], ['HR', 0.02, 5]]) { const s = Math.sin(Math.PI * u); if (s <= 0) continue; add(P, l + 'y', 0.5 + h * s); add(P, l + 'p', 20 * s); add(P, l + 'z', (l[0] === 'F' ? 4 : -4) * s); } add(P, 'by', 2.5 * Math.sin(Math.PI * u)); }
 Object.assign(CLIPS, {
   galope: {
     nome: 'Corrida', texto: 'Quando você se afasta, ele vem. O chão chega antes dele.', dur: CORRIDA.T * 4, loop: true, chao: CORRIDA.L / (CORRIDA.duty * CORRIDA.T), cam: [58, 6, 240], c: {},
@@ -298,10 +300,16 @@ Object.assign(CLIPS, {
       hdz: k([0, 0], [0.24, -7], [0.40, 12], [0.56, -14], [0.72, 9], [1.0, 0], [1.5, 0]), n1y: k([0, 0], [0.40, 0], [0.54, -7], [0.70, 6], [1.0, 0], [1.5, 0]), eye: k([0, 1], [0.24, 2.4], [0.8, 1.6], [1.5, 1]), cor: k([0, 1], [0.3, 1.8], [1.5, 1])
     }, f: (t, P) => tail(P, () => 0, (i, l) => 8 * ease(0.1, 0.3, t - l) * (1 - ease(0.5, 1.2, t - l)), 0.05), ev: [[0.36, 'corte'], [0.41, 'golpe', 0.9, 0.06]], rastro: [0.3, 0.44], boca: true
   },
-  tapa: {
-    nome: 'Tapa', texto: 'A outra pata, sem segurar. Vem de baixo para cima e leva quem está do lado.', dur: 1.78, aviso: 0.38, lugar: 'frente', cam: [-40, 7, 220], alvo: [12, 74, 70], empurra: [-0.72, 0, 0.5],
-    c: quick(CLIPS.garra.c, tapaT, 0.85, true), f: (t, P) => tail(P, () => 0, (i, l) => -11 * ease(0.1, 0.35, t - l) * (1 - ease(0.5, 1.4, t - l)), 0.05),
-    ev: [[0.29, 'pata', 'HL', 0.5], [0.40, 'corte'], [0.50, 'golpe', 1.0, 0.07], [0.72, 'pata', 'FL', 1.4], [1.47, 'pata', 'FL', 0.8]], rastro: [0.38, 0.68]
+  mordida: {
+    nome: 'Mordida', texto: 'O pescoço dobra e a boca chega ao lado dele. Quem procura o flanco encontra os dentes.', dur: 1.6, aviso: 0.38, lugar: 'frente', cam: [-30, 9, 225], alvo: [34, 66, 60], empurra: [0.5, 0, 0.35],
+    c: {
+      bx: k([0, 0], [0.28, -4], [0.46, 5], [0.7, 4], [1.6, 0]), bz: k([0, 0], [0.28, -6], [0.46, 3], [0.7, 3], [1.6, 0]), by: k([0, 0], [0.28, -2], [0.47, -7], [0.7, -6], [1.6, 0]), brz: k([0, 0], [0.28, 3], [0.47, -4], [0.8, -2], [1.6, 0]), brx: k([0, 0], [0.28, -3], [0.47, 5], [0.8, 2], [1.6, 0]), hiy: k([0, 0], [0.28, 5], [0.48, -7], [1.6, 0]),
+      cy: k([0, 0], [0.28, -8], [0.46, 13], [0.7, 12], [1.1, 5], [1.6, 0]), cx: k([0, 0], [0.28, -6], [0.46, 9], [0.7, 7], [1.6, 0]), n1y: k([0, 0], [0.28, -14], [0.46, 24], [0.58, 27], [1.0, 12], [1.6, 0]), n2y: k([0, 0], [0.28, -9], [0.46, 17], [0.60, 21], [1.0, 9], [1.6, 0]), hdy: k([0, 0], [0.28, -4], [0.45, 12], [0.62, 15], [1.0, 5], [1.6, 0]),
+      n1x: k([0, 4], [0.28, -8], [0.46, 24], [0.60, 22], [1.0, 10], [1.6, 4]), n2x: k([0, 2], [0.28, -7], [0.46, 16], [0.62, 13], [1.0, 5], [1.6, 2]), hdx: k([0, 0], [0.28, 6], [0.43, -14], [0.54, -2], [1.0, -2], [1.6, 0]), hdz: k([0, 0], [0.28, 9], [0.45, -14], [0.58, 10], [0.74, -7], [0.95, 0], [1.6, 0]),
+      jaw: k([0, 0], [0.24, 26], [0.40, 35], [0.47, 1], [0.85, 1], [0.98, 9], [1.2, 0], [1.6, 0]), FLe: k([0, 0], [0.3, 0], [0.5, 20], [0.9, 10], [1.4, 0]), FRe: k([0, 0], [0.3, 0], [0.5, 14], [1.2, 0]),
+      FRz: k([0, 0], [0.30, 0], [0.46, 8], [1.0, 8], [1.25, 0], [1.6, 0]), FRy: k([0, 0], [0.30, 0], [0.38, 5], [0.46, 0], [1.0, 0], [1.12, 5], [1.25, 0], [1.6, 0]), eye: k([0, 1], [0.28, 2.4], [0.8, 1.6], [1.6, 1]), cor: k([0, 1], [0.34, 1.8], [1.6, 1])
+    }, f: (t, P) => { recua(P, t, 0.10, 0.33, 38); tail(P, () => 0, (i, l) => -11 * ease(0.1, 0.35, t - l) * (1 - ease(0.5, 1.4, t - l)), 0.05); },
+    ev: [[0.33, 'pata', 'HL', 0.8], [0.41, 'corte'], [0.47, 'golpe', 0.95, 0.06], [0.48, 'pata', 'FR', 1.2], [1.25, 'pata', 'FR', 0.7]], rastro: [0.34, 0.52], boca: true
   },
   cabecada: {
     nome: 'Cabeçada', texto: 'Recuar não basta: ele salta atrás, com a galhada na frente.', dur: 1.9, aviso: 0.42, lugar: 'frente', cam: [-64, 6, 240], alvo: [2, 124, 30], empurra: [0.1, 0, 0.9],
@@ -316,6 +324,9 @@ Object.assign(CLIPS, {
     }, ev: [[0.38, 'galope'], [0.58, 'corte'], [0.64, 'golpe', 1.1, 0.08], [0.69, 'pata', 'FL', 1.6], [0.70, 'pata', 'FR', 1.6], [0.72, 'pata', 'HL', 1]], rastro: [0.50, 0.78], chifre: true
   }
 });
+
+Object.assign(CLIPS, { mordida_d: { ...CLIPS.mordida, nome: 'Mordida, do outro lado', texto: 'A mesma, para o lado de lá. Não há flanco seguro.', alvo: [-34, 66, 60], empurra: [-0.5, 0, 0.35], c: quick(CLIPS.mordida.c, t => t, 1, true),
+  f: (t, P) => { recua(P, t, 0.10, 0.33, 38); tail(P, () => 0, (i, l) => 11 * ease(0.1, 0.35, t - l) * (1 - ease(0.5, 1.4, t - l)), 0.05); }, ev: CLIPS.mordida.ev.map(e => e.map(q => q === 'FR' ? 'FL' : q)) } });
 
 // the heavy ones: seen coming, and whoever they catch goes down and rolls
 for (const n of ['arado', 'investida', 'bote', 'furia']) CLIPS[n].pesado = 1;

@@ -51,7 +51,7 @@ public final class Guardian extends Monster {
                 Map.of("ceifada", new float[] {0.80f, 0.15f}, "esmagar", new float[] {1.10f, 0.20f}, "escudada", new float[] {0.38f, 0.14f}, "luas", new float[] {0.80f, 0.15f}, "rastro", new float[] {0.92f, 0.18f}, "salto", new float[] {1.00f, 0.16f})),
         RINGER("sineiro", "cheia", Blow.RINGER, Blow.RINGER_LATER, 1.2f, 2.4f, 4.5f, BossEvent.BossBarColor.BLUE, 3.6f, new float[] {-0.9f, 0.5f}, 1.35f, Map.of()),
         CROWNED("coroado", "eterno", Blow.CROWNED, Blow.CROWNED_LATER, 1.6f, 3.2f, 5.5f, BossEvent.BossBarColor.WHITE, 4.3f, new float[] {-2.3f, -1.0f, 0.4f, 1.6f}, 0.95f,
-                Map.of("garra", new float[] {0.84f, 0.14f}, "arado", new float[] {1.06f, 0.10f}, "cauda", new float[] {0.66f, 0.10f}, "investida", new float[] {1.20f, 0.14f}, "inverno", new float[] {1.44f, 0.14f},
+                Map.of("bocada", new float[] {0.84f, 0.14f}, "arado", new float[] {1.06f, 0.10f}, "cauda", new float[] {0.66f, 0.10f}, "investida", new float[] {1.20f, 0.14f}, "inverno", new float[] {1.44f, 0.14f},
                         "bote", new float[] {1.10f, 0.14f}, "furia", new float[] {0.84f, 0.14f})),
         STRAW("espantalho", "arde", Blow.STRAW, Blow.STRAW_LATER, 1.25f, 3.6f, 7.5f, BossEvent.BossBarColor.YELLOW, 4.2f, new float[] {0}, 0.75f,
                 Map.of("ceifa", new float[] {0.64f, 0.12f}, "reves", new float[] {0.50f, 0.10f}, "debulha", new float[] {0.98f, 0.12f}, "roda", new float[] {0.90f, 0.14f}, "lanca", new float[] {0.86f, 0.07f}, "redemoinho", new float[] {0.80f, 0.14f}, "salto", new float[] {0.60f, 0.12f})),
@@ -103,7 +103,7 @@ public final class Guardian extends Monster {
 
     /** By era of the world when he wakes, 1 to 8: his life and the blow that every part multiplies. The company's reinforcement comes on top, from the pack. */
     static final float[] LIFE = {480, 660, 880, 1150, 1450, 1800, 2200, 2640}, HIT = {15, 18, 21, 25, 30, 36, 42, 50};
-    static final double SEES = 28, LEASH = 44, KNOWS = 52;
+    static final double SEES = 28, LEASH = 44, FURTHEST = 84, KNOWS = 52;      // from his place: how far he follows when calm, and when nothing holds him back
     static final float OPEN = 1.3f, BELL = 0.25f;                                 // harm he takes with the guard broken; harm that the bell on his back lets through
     static final float POSTURE = 0.20f, POSTURE_GROWS = 1.2f;                     // share of his life, in blows without a pause, that breaks his guard
     private static final boolean TELLS = System.getProperty("heartforge.photo") != null;   // the test rig wants to know what each blow did
@@ -115,6 +115,7 @@ public final class Guardian extends Monster {
 
     private static final EntityDataAccessor<Integer> LAG = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);    // ticks this blow is held back (below 0: hurried)
     private static final EntityDataAccessor<Boolean> SECOND = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> RISES = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);  // game time at which he is whole out of the ground
     private static final EntityDataAccessor<Boolean> AFOOT = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.BOOLEAN);   // the horse has fallen
 
     /** What each instant of the movement does on the side of who sees: sound, dust, the ground that shakes. Set by the client. */
@@ -129,13 +130,13 @@ public final class Guardian extends Monster {
     private Motion.Clip clip;
     private int since;                                                            // tickCount at the start of the movement
     private float[] pose, before;
-    private final ServerBossEvent bar, horse;                                     // his life; what is left of the horse, while somebody is hitting it
+    private final ServerBossEvent bar;                                            // his life; the horse has no bar: it is seen in the fight (owner, 2027-01-01)
     private float steed = 1;                                                      // of the horse, 1 to 0
-    private int horseHit = -999;
     private boolean falls, onHorse, whole;                                        // the horse will fall as soon as it can; this harm is the horse's; nothing holds his life back
     private final Map<String, Integer> rested = new HashMap<>();
     private final Set<UUID> struck = new HashSet<>();
-    private final Map<UUID, Float> grudge = new HashMap<>();
+    private final Focus focus = new Focus();
+    private int turnsTo;                                                          // ticks spent turning to who matters instead of hitting who is at hand
     private Blow blow;
     private boolean burst;
     private Player target;
@@ -176,8 +177,6 @@ public final class Guardian extends Monster {
         clip = motion.clip("vigilia");
         bar = new ServerBossEvent(getDisplayName(), kind.color, BossEvent.BossBarOverlay.PROGRESS);
         bar.setVisible(false);
-        horse = new ServerBossEvent(Component.translatable("comamigos_balance.guardian.horse"), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_6);
-        horse.setVisible(false);
         if (kind == Kind.CROWNED) limbs = new Limb[] {new Limb(this, "head", new float[] {0, 70, 54}, 1.9f, 2.0f), new Limb(this, "hips", new float[] {0, 42, -34}, 1.8f, 2.6f)};
         if (kind == Kind.KING) limbs = new Limb[] {new Limb(this, "litter", new float[] {0, 30, 46}, 2.8f, 3.6f), new Limb(this, "litter", new float[] {0, 30, -46}, 2.8f, 3.6f)};
         setId(getId());
@@ -247,6 +246,7 @@ public final class Guardian extends Monster {
         b.define(SECOND, false);
         b.define(LAG, 0);
         b.define(AFOOT, false);
+        b.define(RISES, 0);
     }
 
     /** On either of his two bodies: the one that rides and the one that walks. */
@@ -323,6 +323,7 @@ public final class Guardian extends Monster {
         burst = false;
         chains = false;
         stride = 1;
+        leaps = false;
         struck.clear();
         motion.sample(clip, 0, pose);
     }
@@ -345,15 +346,40 @@ public final class Guardian extends Monster {
         if (level().isClientSide) feel.accept(this);
     }
 
+    static final int RISING = 64;
+
+    /** Called back by a wake: he comes up out of the ground where his heart was, and until he is whole he neither sees nor can be hurt. */
+    void rises() { entityData.set(RISES, (int) level().getGameTime() + RISING); }
+
+    /** How much of him is out of the ground, 0 to 1. */
+    public float risen(float partial) {
+        int until = entityData.get(RISES);
+        return until == 0 ? 1 : Mth.clamp(1 - (until - (int) level().getGameTime() - partial) / RISING, 0, 1);
+    }
+
+    private boolean comes(ServerLevel level) {
+        if (entityData.get(RISES) == 0) return false;
+        float up = risen(0);
+        if (up >= 1) { entityData.set(RISES, 0); return false; }
+        BlockState under = level.getBlockState(blockPosition().below());
+        double wide = getBbWidth() * 0.5;
+        if (!under.isAir()) level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, under), getX(), getY() + 0.15, getZ(), 40, wide, 0.1, wide, 0.2);
+        level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, getX(), getY() + 0.1, getZ(), 2, wide, 0.05, wide, 0.01);
+        if (tickCount % 9 == 1) {
+            level.playSound(null, getX(), getY(), getZ(), under.getSoundType().getBreakSound(), net.minecraft.sounds.SoundSource.HOSTILE, 2.5f, 0.5f);
+            level.playSound(null, getX(), getY(), getZ(), Guardians.FAR.get(), net.minecraft.sounds.SoundSource.HOSTILE, 1.5f, 0.7f + 0.3f * up);
+        }
+        return true;
+    }
+
     @Override protected void registerGoals() {}
 
     @Override protected void customServerAiStep() {
         ServerLevel level = (ServerLevel) level();
         wish = Vec3.ZERO;
         if (home == null) settle(blockPosition(), getYRot(), null);
+        if (comes(level)) { loop(kind.still()); return; }
         bar.setProgress(getHealth() / getMaxHealth());
-        horse.setProgress(Mth.clamp(steed, 0, 1));
-        horse.setVisible(awake && kind == Kind.KNIGHT && tickCount - horseHit < 200);
         powers(level);
         float t = time(0);
         if (held != null) {
@@ -477,6 +503,7 @@ public final class Guardian extends Monster {
         int turn = Math.round(e.force());
         switch (e.kind()) {
             case "roda" -> {
+                if (!second() && !clip.name.equals(kind.change)) return;          // the fire only comes with the second half
                 Vec3 c = position().add(turned(e.x(), 0, e.z()));
                 for (int i = 0; i < 6; i++) {
                     double a = random.nextDouble() * Math.PI * 2, r = (0.6 + random.nextDouble() * 3.4) * e.force();
@@ -606,7 +633,7 @@ public final class Guardian extends Monster {
             tries: for (int i = 0; i < 14; i++) {
                 float a = (back + (i % 2 == 0 ? 1 : -1) * (i / 2) * 27 + random.nextInt(16) - 8) * Mth.DEG_TO_RAD;
                 double d = 4.1 - (i > 9 ? 1 : 0), x = target.getX() - Mth.sin(a) * d, z = target.getZ() + Mth.cos(a) * d;
-                if (Vec3.atCenterOf(home).distanceToSqr(x, home.getY(), z) > LEASH * LEASH) continue;
+                if (Vec3.atCenterOf(home).distanceToSqr(x, home.getY(), z) > leash() * leash()) continue;
                 for (int y = target.getBlockY() + 2; y > target.getBlockY() - 4; y--) {
                     var shape = level.getBlockState(b.set(Mth.floor(x), y - 1, Mth.floor(z))).getCollisionShape(level, b);
                     if (shape.isEmpty()) continue;
@@ -689,6 +716,7 @@ public final class Guardian extends Monster {
 
     @Override public boolean killedEntity(ServerLevel level, LivingEntity who) {
         if (who instanceof Player && awake) heal(getMaxHealth() * FEEDS);          // each one who falls is one more reason not to fall himself
+        focus.falls(who.getUUID());
         return super.killedEntity(level, who);
     }
 
@@ -722,7 +750,11 @@ public final class Guardian extends Monster {
         float had = p.getHealth();
         boolean hurt = p.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * harm);
         if (TELLS) tell("hits " + clip.name + " share " + harm + " life " + had + " -> " + p.getHealth() + (guard ? " guarded" : ""));
-        if (hurt) landed.merge(p.getUUID() + clip.name, 1, Integer::sum);
+        if (hurt) {
+            landed.merge(p.getUUID() + clip.name, 1, Integer::sum);
+            focus.hurts(p.getUUID(), Math.max(0, had - p.getHealth()) / p.getMaxHealth());
+            anger = Math.min(1, anger + 0.03f);
+        }
         if (guard && !hurt) {
             if (breaks) p.disableShield();
             push *= 0.5f;
@@ -777,24 +809,49 @@ public final class Guardian extends Monster {
 
     // ---- whom, where, when ------------------------------------------------------------------------------------------------------------------------
 
+    /** 0 calm, 1 beside himself: what was taken from him, the blows that landed, the time spent close to him. Away from them it goes down, slowly; past the half of his life never all the way. */
+    private float anger;
+    private static final float ANGERS = 2.5f;                                     // 40% of his life taken leaves him beside himself
+
+    /** How far from his place he goes after somebody. */
+    private double leash() { return Mth.lerp(anger, LEASH, FURTHEST); }
+
+    /** He lets go of who is too far from his place, but never of who is still within reach of his iron (what goes far does not count). */
+    private boolean followed(Player p) {
+        if (awake && Math.hypot(p.getX() - getX(), p.getZ() - getZ()) <= arm() && Math.abs(p.getY() - getY()) < 9) return true;
+        double far = awake ? leash() : LEASH;
+        return p.distanceToSqr(Vec3.atCenterOf(home)) <= far * far;
+    }
+
+    private double arm() {
+        float most = 0;
+        for (Blow b : kind.blows) if (!b.reaches() && !b.parts().isEmpty()) most = Math.max(most, b.far());
+        return most + 1;
+    }
+
     private void look(ServerLevel level) {
-        if (target != null && (!foe(target) || target.distanceToSqr(Vec3.atCenterOf(home)) > LEASH * LEASH && target.distanceToSqr(this) > 12 * 12)) target = null;
+        if (target != null && (!foe(target) || !followed(target))) target = null;
         if (tickCount % 10 == 0 || target == null && tickCount % 4 == 0) {
             Player best = null;
             double least = Double.MAX_VALUE;
             for (Player p : level.players()) {
-                if (!foe(p) || p.distanceToSqr(Vec3.atCenterOf(home)) > LEASH * LEASH) continue;
+                if (!foe(p) || !followed(p)) continue;
                 double d = p.distanceTo(this);
                 if (!awake && (d > SEES || Math.abs(p.getY() - getY()) > 12 || d > 8 && !hasLineOfSight(p))) continue;
                 if (awake && d > KNOWS) continue;
-                d -= Math.min(8, grudge.getOrDefault(p.getUUID(), 0f) / getMaxHealth() * 40) + (p == target ? 3 : 0) + (awake && mends(p) ? 7 : 0) + (awake && p.getHealth() < p.getMaxHealth() * 0.35f ? 3 : 0) + Math.min(5, archers.getOrDefault(p.getUUID(), 0f));
+                if (awake) d = -wants(p) * (p == target ? 1.25f : 1);              // he does not change his mind for little
                 if (d < least) { least = d; best = p; }
             }
-            target = best;
-            grudge.replaceAll((k, v) -> v * 0.97f);
+            if (TELLS && best != target && best != null && target != null) tell(String.format(java.util.Locale.ROOT, "turns to %s (%.2f) from %s (%.2f)", best.getScoreboardName(), wants(best), target.getScoreboardName(), wants(target)));
+            if (blow == null || target == null) target = best;                     // a blow already drawn goes to whom it was meant for
+            if (tickCount % 10 == 0) {
+                for (Player p : level.players()) if (!p.isAlive()) focus.falls(p.getUUID()); else if (mends(p) && p.distanceToSqr(this) < KNOWS * KNOWS) focus.mends(p.getUUID());
+                focus.fades();
+            }
             archers.replaceAll((k, v) -> v * 0.93f);
         }
         alone = target == null ? alone + 1 : 0;
+        anger = Mth.clamp(anger + (target == null ? -0.002f : target.distanceToSqr(this) < 12 * 12 ? 0.0003f : -0.0005f), second() ? 0.35f + 0.35f * fury() : 0, 1);
         int id = target == null ? 0 : target.getId();
         if (entityData.get(GAZE) != id) entityData.set(GAZE, id);
         if (awake && tickCount % 20 == 0) {
@@ -803,6 +860,12 @@ public final class Guardian extends Monster {
                 else hides(p);
             }
         }
+    }
+
+    private float wants(Player p) {
+        double d = Math.hypot(p.getX() - getX(), p.getZ() - getZ());
+        boolean hard = p.getY() - getY() > LEVEL || p == target && unseen > 40 || d > 4 && !hasLineOfSight(p);
+        return focus.wants(p.getUUID(), d - arm(), mends(p), Felled.isDown(p), hard);
     }
 
     private void wake(ServerLevel level) {
@@ -819,6 +882,7 @@ public final class Guardian extends Monster {
         rested.clear();
         landed.clear();
         archers.clear();
+        focus.clear();
         chained = 0;
         bar.setVisible(true);
         for (ServerPlayer p : level.players()) if (p.distanceToSqr(this) < KNOWS * KNOWS) shows(p);
@@ -827,20 +891,18 @@ public final class Guardian extends Monster {
 
     private void shows(ServerPlayer p) {
         bar.addPlayer(p);
-        if (kind == Kind.KNIGHT) horse.addPlayer(p);
     }
 
     private void hides(ServerPlayer p) {
         bar.removePlayer(p);
-        horse.removePlayer(p);
     }
 
     private void sleep() {
         awake = false;
         bar.setVisible(false);
         bar.removeAllPlayers();
-        horse.removeAllPlayers();
-        grudge.clear();
+        anger = 0;
+        focus.clear();
     }
 
     private void goHome(ServerLevel level) {
@@ -898,9 +960,10 @@ public final class Guardian extends Monster {
         }
         if (pause == 1 && !eager) answers = 0;                                    // a rest nobody cut short: he starts counting again
         if (pause == 0 && choose()) return;
+        if (perched(level, d)) return;
         float side = side(target.position());
         unseen = d > kind.stop + 1 && blocked > 30 ? unseen + 1 : Math.max(0, unseen - 2);
-        if (unseen > 160) {                                                       // nobody he can reach: he does not stay there to be shot at
+        if (unseen > 160 + 240 * anger) {                                                       // nobody he can reach: he does not stay there to be shot at
             unseen = 0;
             target = null;
             alone = 100;
@@ -937,28 +1000,55 @@ public final class Guardian extends Monster {
 
     private void loop(String name) { if (!clip.name.equals(name)) play(name); }
 
-    /** Any of them may be the reason: whoever goes behind his back finds the blow that is for there. */
+    /** First whom, then with what: who is opening him up, who he believes is about to fall, who mends; and whoever goes behind his back finds the blow that is for there. */
     private boolean choose() {
         List<Blow> can = new ArrayList<>();
         List<Player> whom = new ArrayList<>();
         List<Float> how = new ArrayList<>();
-        float sum = 0;
-        for (Player p : near(21)) {
-            if (Math.abs(p.getY() - getY()) > 4.5) continue;
+        List<Player> there = near(21);
+        boolean many = there.size() > 1;
+        for (Player p : there) {
+            double up = p.getY() - getY();
+            if (Math.abs(up) > 9) continue;
+            boolean off = Math.abs(up) > LEVEL;                                   // not on his own ground: only what really gets there
             double d = Math.hypot(p.getX() - getX(), p.getZ() - getZ());
             float side = side(p.position());
-            for (Blow b : second() ? kind.all : kind.blows) {
-                if (!b.fits(d, side) || rested.getOrDefault(b.clip(), 0) > tickCount) continue;
+            for (Blow b : second() || up > LEVEL ? kind.all : kind.blows) {
+                boolean leap = Blow.air(kind.look, b.clip()) != null;
+                if (!second() && !leap && !kind.blows.contains(b)) continue;      // in the first half he only leaps, and only after who climbed
+                if (!b.fits(d, side, many && p == target ? Math.min(100, b.aims() * 10 * kind.turnBlow) : 0) || !ready(b, up)) continue;
+                if (b.tears() && up <= LEVEL) continue;
+                if (off && (leap ? up > HIGHEST || up < -4 : !Reach.finds(kind.look, motion, b, d, up))) continue;
                 if (b.near() > 4 && !hasLineOfSight(p)) continue;
                 if (b.clip().equals("corvos") && second()) continue;              // they fled the fire
-                if ((b.clip().equals("investida") || b.clip().equals("salto") || b.clip().equals("machado") || b.clip().equals("bote") || b.clip().equals("redemoinho")) && !clear(p)) continue;
+                if ((b.clip().equals("investida") || b.clip().equals("salto") || b.clip().equals("machado") || b.clip().equals("bote") || b.clip().equals("redemoinho")) && !(off && leap ? over(position(), p, b) : clear(p))) continue;
                 can.add(b);
                 whom.add(p);
                 how.add(weight(b, p));
-                sum += how.getLast();
             }
         }
-        if (sum == 0) { eager = false; return false; }
+        if (can.isEmpty()) { eager = false; return false; }
+        Player one = whom.getFirst();
+        if (many) {
+            Map<Player, Float> want = new java.util.LinkedHashMap<>();
+            for (Player p : whom) want.computeIfAbsent(p, q -> { float w = wants(q); return w * w; });
+            if (target != null && !want.containsKey(target) && turnsTo < 14 && Math.abs(side(target.position())) > 30 && Math.hypot(target.getX() - getX(), target.getZ() - getZ()) < arm()) {
+                float w = wants(target), most = 0;
+                for (float v : want.values()) most = Math.max(most, v);
+                if (w * w > 2.2f * most) { turnsTo++; return false; }              // the one who matters is behind him: he turns instead of hitting whoever is at hand
+            }
+            float all = 0;
+            for (float v : want.values()) all += v;
+            all *= random.nextFloat();
+            for (var e : want.entrySet()) { one = e.getKey(); if ((all -= e.getValue()) < 0) break; }
+        }
+        float sum = 0;
+        for (int i = can.size() - 1; i >= 0; i--) {
+            if (whom.get(i) == one) { sum += how.get(i); continue; }
+            can.remove(i);
+            whom.remove(i);
+            how.remove(i);
+        }
         float at = random.nextFloat() * sum;
         for (int i = 0; i < can.size(); i++) {
             Blow b = can.get(i);
@@ -966,7 +1056,11 @@ public final class Guardian extends Monster {
             target = whom.get(i);
             play(b.clip(), !kind.holds.containsKey(b.clip()) || eager || second() && random.nextBoolean() ? 0 : timing());
             eager = left = false;
+            vantage = null;
+            lastTry = tickCount;
             blow = b;
+            turnsTo = 0;
+            focus.strikes(target.getUUID());
             rested.put(b.clip(), tickCount + (int) (clip.length * 20) + Math.round(b.rest() * (1 - 0.4f * fury())));
             lastBlow = b.clip();
             chained++;
@@ -974,6 +1068,12 @@ public final class Guardian extends Monster {
             return true;
         }
         return false;
+    }
+
+    /** Rested enough to be repeated. Whoever climbs to be safe is leapt at twice as often. */
+    private boolean ready(Blow b, double up) {
+        int until = rested.getOrDefault(b.clip(), 0);
+        return until <= tickCount || up > LEVEL && Blow.air(kind.look, b.clip()) != null && until - b.rest() * 0.6f <= tickCount;
     }
 
     /** The same blow does not always fall at the same instant: whoever moves by heart is caught. In ticks. */
@@ -985,17 +1085,137 @@ public final class Guardian extends Monster {
     /** What he knows of each of them: who mends, who hides behind a shield, who shoots from far, and what has already worked. */
     private float weight(Blow b, Player p) {
         float w = b.weight();
-        if (Felled.isDown(p)) w *= 0.25f;                                         // he would rather go after who still stands
         if ((b.clip().equals("giro") || b.clip().equals("varrida") || b.clip().equals("nevasca") || b.clip().equals("roda") || b.clip().equals("sorve")) && near(7).size() > 1) w *= 2;
         if (eager) w *= left ? b.chases() ? 6 : b.quick() ? 2 : 0.2f : b.quick() || b.clip().equals("escudada") ? 5 : 0.3f;
         if (b.clip().equals(lastBlow)) w *= 0.35f;
         if (mends(p)) w *= b.reaches() ? 4 : 2;
         if (p.isBlocking()) w *= b.breaks() ? 3.5f : 0.4f;
         if (b.reaches() && archers.getOrDefault(p.getUUID(), 0f) > 1) w *= 2.5f;
-        if (p.getHealth() < p.getMaxHealth() * 0.35f) w *= 1.5f;
         if (second() && !kind.blows.contains(b)) w *= 1.4f;
         return w * (1 + 0.25f * Math.min(4, landed.getOrDefault(p.getUUID() + b.clip(), 0)));
     }
+
+    // ---- who climbed -------------------------------------------------------------------------------------------------------------------------------
+
+    static final double LEVEL = 1.2, HIGHEST = 8;                                 // up to here they stand on his own ground; the highest he leaps, in blocks
+    private int perched, lastTry, vantageAt = -99;                                // ticks they have been up there; the last blow; when he last looked for a place
+    private Vec3 vantage;                                                         // from where he is going to leap
+    private boolean leaps;
+    private double leapFrom, leapUp;
+
+    /** They stand where the iron does not get to: he takes distance, to higher ground if there is any, and from there he leaps. */
+    private boolean perched(ServerLevel level, double d) {
+        double up = target.getY() - getY();
+        perched = up > LEVEL ? Math.min(perched + 1, 400) : Math.max(0, perched - 4);
+        if (perched == 0) { vantage = null; lastTry = tickCount; return false; }
+        if (perched < 12) return false;
+        if (perched > 200 && tickCount - lastTry > 240 + 160 * anger) {                         // nothing of his gets there: he does not stay to be shot at
+            perched = 0;
+            vantage = null;
+            target = null;
+            alone = 100;
+            return true;
+        }
+        Blow leap = null;
+        for (Blow b : kind.all) if (Blow.air(kind.look, b.clip()) != null) leap = b;
+        if (leap == null || rested.getOrDefault(leap.clip(), 0) - leap.rest() * 0.6f > tickCount + 50) return false;     // until then, what he has at hand
+        if (tickCount - vantageAt > 50) {
+            vantageAt = tickCount;
+            vantage = vantage(level, target, leap);
+            if (TELLS) tell(vantage == null ? "finds no place to leap from" : String.format(java.util.Locale.ROOT, "leaps from %.1f away, %.1f up", vantage.subtract(target.position()).horizontalDistance(), vantage.y - getY()));
+        }
+        if (vantage == null) return false;
+        if (vantage.subtract(position()).horizontalDistance() > 1.7) walk(vantage, true);
+        else {
+            face(target.position(), 0, kind.turn * 1.5f);
+            loop(Math.abs(side(target.position())) > 16 ? kind.walks() : kind.still());
+        }
+        return true;
+    }
+
+    /** A place around them with room to stand and air to leap through: near him, and the higher the better. */
+    private Vec3 vantage(ServerLevel level, Player p, Blow leap) {
+        record Spot(Vec3 at, double cost) {}
+        List<Spot> found = new ArrayList<>();
+        double own = Mth.atan2(getZ() - p.getZ(), getX() - p.getX());
+        BlockPos.MutableBlockPos b = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < 16; i++) for (float r = leap.near() + 1.2f; r < Math.min(leap.far() - 1, 15); r += 2.6f) {
+            double a = own + (i % 2 == 0 ? 1 : -1) * ((i + 1) / 2) * Math.PI / 8, x = p.getX() + Math.cos(a) * r, z = p.getZ() + Math.sin(a) * r;
+            if (Vec3.atCenterOf(home).distanceToSqr(x, home.getY(), z) > (leash() - 3) * (leash() - 3)) continue;
+            int top = Mth.floor(Math.max(p.getY(), getY())) + 3, low = Mth.floor(getY()) - 4;
+            for (int y = top; y > low; y--) {
+                BlockState st = level.getBlockState(b.set(Mth.floor(x), y - 1, Mth.floor(z)));
+                var shape = st.getCollisionShape(level, b);
+                if (shape.isEmpty() || loose(st)) continue;
+                Vec3 at = new Vec3(x, y - 1 + shape.max(net.minecraft.core.Direction.Axis.Y), z);
+                if (p.getY() - at.y <= HIGHEST && room(at.add(0, 0.1, 0), 1.4, 3) && over(at, p, leap))
+                    found.add(new Spot(at, at.subtract(position()).horizontalDistance() - 1.3 * Math.max(0, at.y - getY())));
+                break;
+            }
+        }
+        found.sort(java.util.Comparator.comparingDouble(Spot::cost));
+        for (int i = 0; i < Math.min(4, found.size()); i++) {
+            Vec3 at = found.get(i).at;
+            if (at.subtract(position()).horizontalDistance() < 2) return at;
+            var way = getNavigation().createPath(BlockPos.containing(at), 1);
+            if (way != null && way.canReach()) return at;
+        }
+        return null;
+    }
+
+    /** Through the air, from there to them: nothing of stone on the way. */
+    private boolean over(Vec3 from, Player p, Blow leap) {
+        Vec3 to = p.position().subtract(from);
+        double d = to.horizontalDistance(), land = Math.max(0, d - leap.step().reach());
+        for (int i = 1; i <= 7; i++) {
+            double u = i / 7.0, k = d < 0.1 ? 0 : land * u / d;
+            if (!room(new Vec3(from.x + to.x * k, from.y + to.y * climbs(u) + 0.25, from.z + to.z * k), 1.3, 2.7 + 2.5 * 4 * u * (1 - u))) return false;
+        }
+        return true;
+    }
+
+    /** How much of the height he already has at this share of the leap: early, so that he clears the edge. */
+    private static double climbs(double u) { return Mth.smoothstep(Mth.clamp(u / 0.6, 0, 1)); }
+
+    private boolean room(Vec3 at, double wide, double tall) {
+        for (BlockPos b : BlockPos.betweenClosed(BlockPos.containing(at.x - wide / 2, at.y, at.z - wide / 2), BlockPos.containing(at.x + wide / 2, at.y + tall, at.z + wide / 2))) {
+            BlockState st = level().getBlockState(b);
+            if (!st.getCollisionShape(level(), b).isEmpty() && !loose(st)) return false;
+        }
+        return true;
+    }
+
+    /** Leaves that grew by themselves do not stop him, as they do not stop a ravager. The ones somebody placed stay. */
+    private static boolean loose(BlockState st) {
+        return st.is(net.minecraft.tags.BlockTags.LEAVES) && !(st.hasProperty(net.minecraft.world.level.block.LeavesBlock.PERSISTENT) && st.getValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT));
+    }
+
+    private void breaksLeaves() {
+        if (!awake || !leaps && blocked < 3 || !net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this)) return;
+        AABB box = getBoundingBox().inflate(0.5, 0, 0.5);
+        for (BlockPos b : BlockPos.betweenClosed(BlockPos.containing(box.minX, box.minY + 0.1, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ)))
+            if (loose(level().getBlockState(b))) level().destroyBlock(b.immutable(), true, this);
+    }
+
+    /** In the air he goes up (or down) to where they are, and stays there until the iron has fallen. NaN: the ground holds him, as always. */
+    private double lifts() {
+        float[] air = blow == null ? null : Blow.air(kind.look, blow.clip());
+        float t = time(0);
+        if (air == null || t < air[0]) return Double.NaN;
+        if (!leaps) {
+            leaps = true;
+            leapFrom = getY();
+            double up = target == null ? 0 : target.getY() - getY();
+            leapUp = Math.abs(up) > LEVEL ? Mth.clamp(up, -4, HIGHEST) : 0;
+            if (TELLS && leapUp != 0) tell(String.format(java.util.Locale.ROOT, "leaps %.1f up", leapUp));
+        }
+        float end = air[1];
+        for (Blow.Part p : blow.parts()) end = Math.max(end, p.to() + 0.05f);
+        if (leapUp == 0 || t > end) return Double.NaN;
+        return Mth.clamp(leapFrom + leapUp * climbs((t - air[0]) / (air[1] - air[0])) - getY(), -1.5, 1.5);
+    }
+
+    @Override public boolean causeFallDamage(float far, float by, DamageSource source) { return false; }
 
     /** A charge needs ground ahead: no wall and no pit between him and them. */
     private boolean clear(Player p) {
@@ -1069,13 +1289,14 @@ public final class Guardian extends Monster {
 
     @Override public void travel(Vec3 ignored) {
         if (level().isClientSide) return;
-        double fall = onGround() ? -0.08 : Math.max(-2, getDeltaMovement().y - 0.08);
+        double up = lifts(), fall = !Double.isNaN(up) ? up : onGround() ? -0.08 : Math.max(-2, getDeltaMovement().y - 0.08);
+        breaksLeaves();
         Vec3 from = position();
         setDeltaMovement(wish.x, fall, wish.z);
         move(MoverType.SELF, getDeltaMovement());
         double went = position().subtract(from).horizontalDistance(), meant = wish.horizontalDistance();
         blocked = meant > 0.006 && went < meant * 0.35 ? Math.min(blocked + 1, 60) : Math.max(0, blocked - 1);
-        setDeltaMovement(0, onGround() ? 0 : fall, 0);
+        setDeltaMovement(0, onGround() || !Double.isNaN(up) ? 0 : fall, 0);
     }
 
     // ---- what reaches him --------------------------------------------------------------------------------------------------------------------------
@@ -1095,7 +1316,7 @@ public final class Guardian extends Monster {
         }
         if (source.is(DamageTypeTags.IS_FALL) || source.is(DamageTypeTags.IS_DROWNING) || source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL)
                 || source.is(net.minecraft.world.damagesource.DamageTypes.CACTUS) || source.is(net.minecraft.world.damagesource.DamageTypes.SWEET_BERRY_BUSH)) return false;
-        if (buried()) return false;
+        if (buried() || entityData.get(RISES) != 0 && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         boolean rings = false;
         if (clip.name.equals(kind.change)) amount *= CHANGING;
         if (open()) amount *= OPEN;
@@ -1107,9 +1328,9 @@ public final class Guardian extends Monster {
         onHorse = kind == Kind.KNIGHT && !falls && !dismounts() && finds(source);
         if (!super.hurt(source, amount)) { onHorse = false; return false; }
         float took = had - getHealth();
+        if (source.getEntity() instanceof Player) anger = Math.min(1, anger + took / getMaxHealth() * ANGERS);
         if (onHorse) {
             steed -= took / (getMaxHealth() * STEED);
-            horseHit = tickCount;
             if (steed <= 0 && !isDeadOrDying()) falls = true;
             if (TELLS) tell(String.format(java.util.Locale.ROOT, "horse %.2f", steed));
             onHorse = false;
@@ -1118,11 +1339,11 @@ public final class Guardian extends Monster {
         lastHurt = tickCount;
         if (rings) playSound(Guardians.BELL_DULL.get(), 1.4f, 0.95f + random.nextFloat() * 0.1f);
         if (source.getEntity() instanceof Player p && foe(p)) {
-            grudge.merge(p.getUUID(), took, Float::sum);
+            focus.takes(p.getUUID(), took);
             if (!source.isDirect()) archers.merge(p.getUUID(), 1f, Float::sum);
             alone = 0;
             if (source.isDirect() && pause > 2 && chained == 0 && clip.loop && quick() && --patience <= 0) answer(false);
-            if (target == null && p.distanceToSqr(Vec3.atCenterOf(home)) < LEASH * LEASH) target = p;
+            if (target == null && followed(p)) target = p;
         }
         if (isDeadOrDying() || held != null) return true;
         if (!second() && getHealth() <= getMaxHealth() * 0.5f) turning = true;
@@ -1226,6 +1447,10 @@ public final class Guardian extends Monster {
     /** What he leaves is only there when he is gone. */
     @Override protected void dropAllDeathLoot(ServerLevel level, DamageSource source) {}
 
+    private boolean gone;
+    /** He has finished falling. */
+    public boolean gone() { return gone; }
+
     @Override protected void tickDeath() {
         deathTime++;
         if (!(level() instanceof ServerLevel level) || isRemoved()) return;
@@ -1235,6 +1460,8 @@ public final class Guardian extends Monster {
             int era = Mth.clamp(dev.porting.balance.tier.Tiers.current(level.getServer()), 1, 8);
             xpReward = 120 + 60 * era;
             super.dropAllDeathLoot(level, killer);
+            gone = true;
+            dev.porting.balance.tier.BossHearts.onBossDeath(this, killer.getEntity());
         }
         remove(RemovalReason.KILLED);
     }
@@ -1254,7 +1481,6 @@ public final class Guardian extends Monster {
 
     @Override public void remove(RemovalReason reason) {
         bar.removeAllPlayers();
-        horse.removeAllPlayers();
         super.remove(reason);
     }
 

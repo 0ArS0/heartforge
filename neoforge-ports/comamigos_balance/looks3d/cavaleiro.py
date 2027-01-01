@@ -306,14 +306,14 @@ def cape(v):
 
 
 def shield(v):
-    """A long shield on the left arm: the flame that was painted on it has been scratched away, and a corner is gone."""
-    v.to('foL')
+    """A long shield on the left arm: the flame that was painted on it has been scratched away, and its edge is notched."""
+    v.to('esc')
     o = np.array((17.6, 41.0, 2.0))
 
     def f(x, y, z):
         a, h = z - o[2], y - o[1]
         w = np.where(h > 2, 8.6 - 0.03 * (h - 2) ** 2, 8.6 * np.sqrt(np.clip(1 - (np.clip(2 - h, 0, None) / 19.5) ** 1.7, 0, 1)))
-        broke = (h > 7 - (a + 9) * 0.9 + 1.6 * np.sin(a * 2.3)) & (a < -1)
+        broke = np.any([np.hypot(a - p, h - q) < r for p, q, r in ((-8.6, 3.0, 1.5), (8.7, -3.5, 1.2), (4.0, 12.6, 1.3))], 0)      # blows the edge took
         return a, h, w, (abs(a) < w) & (h < 12.5 - 0.02 * a * a) & (h > -18) & ~broke, x - o[0] + 0.045 * a * a + 0.008 * h * h
     lo, hi = o - (5, 20, 11), o + (3, 14, 11)
     v.where(lo, hi, lambda x, y, z: f(x, y, z)[3] & (abs(f(x, y, z)[4]) < 1.1), 'steeld', lambda x, y, z: 0.4 - 1.2 * (abs(f(x, y, z)[0]) < 0.6))

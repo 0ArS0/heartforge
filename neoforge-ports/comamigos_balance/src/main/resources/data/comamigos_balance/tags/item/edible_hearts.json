@@ -211,6 +211,26 @@
   {
    "id": "comamigos_balance:yeti_heart",
    "required": false
+  },
+  {
+   "id": "comamigos_balance:cavaleiro_heart",
+   "required": false
+  },
+  {
+   "id": "comamigos_balance:sineiro_heart",
+   "required": false
+  },
+  {
+   "id": "comamigos_balance:coroado_heart",
+   "required": false
+  },
+  {
+   "id": "comamigos_balance:espantalho_heart",
+   "required": false
+  },
+  {
+   "id": "comamigos_balance:rei_heart",
+   "required": false
   }
  ]
 }
