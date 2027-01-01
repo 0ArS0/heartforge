@@ -542,7 +542,7 @@ hash = "0724139777a7a499a111d11ae1cc0cdd2928da7324083e49cea8ee11ca62fb3c"
 
 [[files]]
 file = "config/asyncparticles/asyncparticles-mixin.properties"
-hash = "166a736667e9d658bae8f348842c1104332ebeba1928dc42d90cea927e9734cc"
+hash = "15f7691870a3ee4f9086c4c997bffc1a2401844ef81aac18a39dee91be53da1f"
 
 [[files]]
 file = "config/asyncparticles/asyncparticles.json"
@@ -1194,7 +1194,7 @@ hash = "e25ac8cbb2e98c3753b51b40bc58c67bd1df572547572da08ce729e16f81ed56"
 
 [[files]]
 file = "config/bettervillage_1.properties"
-hash = "a684ec852621320bc190c776ac999b5db089f2ec062612340eb10365d662ca77"
+hash = "78182f3ce25ed81f943b00eed35eaa60b08d0c985afbbe6b88b2270eeb31dcbd"
 
 [[files]]
 file = "config/biomeblends-common.toml"
@@ -1218,7 +1218,7 @@ hash = "0b05a8814f09fead55b1901b7efab7d3ab87227ea3fc6b5e65a6197261832710"
 
 [[files]]
 file = "config/biomeswevegone/world_generation.json"
-hash = "4e644f8324221022aed71d39b3d56a6cd189d5bd3f67c4aa72b889fb208421da"
+hash = "6fb6ff3e2cb4d1c47431b2e9fb48090fd985e0b43777949ec0c346cda85e532d"
 
 [[files]]
 file = "config/block_factorys_bosses-client.toml"
@@ -1227,6 +1227,14 @@ hash = "1ff86fe2d701ae9ee1cd775c077b9f6edb6184144c3505ffc6312f3d71e9658c"
 [[files]]
 file = "config/block_factorys_bosses-server.toml"
 hash = "2e6624ed2974729727702aa11e9064c2b72a12e3e65488e09e2f44191354b403"
+
+[[files]]
+file = "config/blueprint-client.toml"
+hash = "c38f431ac9b57b3d716dafa6131103a4f785dcb8db80ba699325367f2572ea29"
+
+[[files]]
+file = "config/blueprint-common.toml"
+hash = "251f732f07620eab2bb5e56eb068e39e6d651d26aaa7094f59d090d9ce82ede7"
 
 [[files]]
 file = "config/bosses_of_mass_destruction.json5"
@@ -1251,6 +1259,10 @@ hash = "0cd86ab83e27045a2d41b7c799a9351224cd359bc89be684214482cee6929f06"
 [[files]]
 file = "config/brutalbosses.json"
 hash = "6cbc695c02d16f9c61f0b4c8352657ce9a32fc39558087137913a010f8683be8"
+
+[[files]]
+file = "config/buzzier_bees-common.toml"
+hash = "4bae7b08380558f4e00f45f9862e6cbfee07a199b5fc2123c112e965fbb65274"
 
 [[files]]
 file = "config/c2me.toml"
@@ -1294,7 +1306,7 @@ hash = "0b07be339a15a820659401d2eee37b557fc64154d9e489c09c50a97bb4344cfb"
 
 [[files]]
 file = "config/cinematic_respawn.properties"
-hash = "29ec343d68e7619375806e52ec6210aa1c09d07e25db85b8e69f867702f8ff2c"
+hash = "6bb3d3005b743d396e7f176cb4896e583074d5a27883646734379fbc463460d3"
 
 [[files]]
 file = "config/cistj.json"
@@ -1682,7 +1694,7 @@ hash = "a4e7d2d6bac537024dda0a613d6edfbb114cb4971e692e010cf5a43cb743e675"
 
 [[files]]
 file = "config/fabric/indigo-renderer.properties"
-hash = "37432b90f51a6f7fbff3a40218e90ac6d05ed7298b134dd851490fae72b66c1b"
+hash = "00f6bfb880543c4cf8c9a254d80e8d1099a158b8e9485e5c1348fe9e851dc7e5"
 
 [[files]]
 file = "config/fancytoasts/general.json"
@@ -2030,7 +2042,7 @@ hash = "f62fed23a4b423a3747e60fbd79b110d2ca34e473dfcabc147f95f1a03523966"
 
 [[files]]
 file = "config/handson_delight.properties"
-hash = "d905e0968823a2931146d71b30874313a4c6ae86febc2a4a9161ed3e1382dd91"
+hash = "18d45fd0bfdc0b2684a928aaaeb487f27b82bed5cbd33d360c50c01da69e1357"
 
 [[files]]
 file = "config/heartforge/bornal_mao.txt"
@@ -2167,7 +2179,7 @@ hash = "5754114a0a663b321793a61f741bafa70c2a6dd649657260cdc096600763ad94"
 
 [[files]]
 file = "config/jade/plugins.json"
-hash = "c89cc8c39aa078786d64f582fe1bf9dac43f483eeb2c52f30d5742bef9269413"
+hash = "146350a4ae19320836ab90ef6e13360af7d02adc14c247eac3684b656f082a74"
 
 [[files]]
 file = "config/jade/profiles/1/jade.json"
@@ -2187,7 +2199,7 @@ hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 
 [[files]]
 file = "config/jade/sort-order.json"
-hash = "e27fff97c966806a8d15c080140463f42e4e47c5cd0f84a6293909bdf3f6d579"
+hash = "1c1076a8bee4950986c99fccd7444da3d10508132087d93afa199a8cad4f192d"
 
 [[files]]
 file = "config/jei/blacklist.json"
@@ -2348,6 +2360,10 @@ hash = "adcadb841e38244e0121845e5c11366cb7fca48d1e6518db75eb8369eb9cc582"
 [[files]]
 file = "config/litematica/litematica_sp-15.raze.host_25604.json"
 hash = "12174fd2e7b7105aa4aa98a486df7baa470fd770ff30a731cf314c4fd571701a"
+
+[[files]]
+file = "config/litematica/litematica_sp-15.raze.host_25604_dim_asterion_labyrinth.json"
+hash = "68ce1876e1a45b71fc9e5b05f93ca0b51b3349bac3162f58394d0f36e3f191f1"
 
 [[files]]
 file = "config/litematica/litematica_sp-15.raze.host_25604_dim_minecraft_overworld.json"
@@ -3011,7 +3027,7 @@ hash = "f41ad25ed0e7d6959ca361b5b837140f8ab178c39b65e6d32cd9359c1d663c5f"
 
 [[files]]
 file = "config/serilum/realisticbees.json"
-hash = "fc93c1263d877015b3b7022569023a9a7bcdb696402ffa2bb7ea2de7d335085c"
+hash = "b39bd91b9a979fd8b82f74f5916ca63d4ebc843b1717b1e76a60d0d76a22cb76"
 
 [[files]]
 file = "config/seriousplayeranimations/client.json5"
@@ -4651,7 +4667,7 @@ hash = "18d586d964bd4b7bb7e37f9b0bbfae1dff34eca8cd4ae10980d57b5e51adaba2"
 
 [[files]]
 file = "mods/heartforge-neoforge-1.21.1-1.0.0.jar"
-hash = "cae9f5aa66388658d0819eb03e50bf233d061526f95d3edd58df68bf6f555479"
+hash = "55e514aff9147dc21953d85b31261ef21dae11572ac481cf42a436a5f58906fe"
 
 [[files]]
 file = "mods/hoofprint-1.3.0+1.21.pw.toml"

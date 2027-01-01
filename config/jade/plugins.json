@@ -128,6 +128,10 @@
     "functional_flower": true,
     "mana_bar_color": "#0095FF"
   },
+  "comamigos_balance": {
+    "bee_on_sight": true,
+    "hive_on_sight": true
+  },
   "exposure": {
     "lightroom": true,
     "photograph_frame": true
