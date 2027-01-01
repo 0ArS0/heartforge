@@ -9,5 +9,8 @@
   "mixins": [
     "CannonKeepSchematicMixin",
     "CannonSkipMixin"
+  ],
+  "client": [
+    "ToolboxPickMixin"
   ]
 }

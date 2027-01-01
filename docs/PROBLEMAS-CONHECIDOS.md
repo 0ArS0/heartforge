@@ -377,3 +377,19 @@ cliente a ignora, sem erro nenhum. `mixin/AsterionFallMixin` abre a exceção s�
 está começando. Ele também solta o corpo de quem está a menos de 12 blocos do fundo do mundo: no mundo plano de teste
 (chão em -60) nada acontece, então os roteiros `guardioes-derruba*` constroem um chão alto. Sem o nosso limite
 (`Felled.DOWN`, 86 batidas), quem não aperta nada ficaria caído para sempre.
+
+## Equipamento comum sumia ao se gastar
+
+O `ItemStack.hurtAndBreak` tem duas versões no NeoForge: a que recebe `ServerPlayer` só repassa para a que recebe
+`LivingEntity`, e ataque, mineração e armadura chamam esta direto. A regra "nada quebra de vez" estava na primeira, e espada
+de madeira, pedra, ferro ou ouro sumia no deployer. Ajuste em método com várias versões: confira no código qual delas o
+jogo chama, e teste gastando o item até o fim. O que não tem conserto (lixa, supercola) fica na lista
+`gasta_ate_o_fim`; sem isso, uma lixa num deployer nunca acabaria.
+
+Confira também se há uma cópia antiga do nosso jar com outro nome em `test-server/mods`: o teste pode carregar a errada.
+
+## Botão do meio do mouse fechava o jogo perto de uma caixa de ferramentas do Create
+
+Mirando em pessoa ou criatura que não tem item correspondente, o `ToolboxHandlerClient.onPickItem` do Create 6.0.10 recebe
+`null` e usa mesmo assim. O nosso `ToolboxPickMixin` troca por pilha vazia. Roteiro de teste: `caixa-de-ferramentas.txt`.
+Se o Create for atualizado, rode o roteiro sem o ajuste antes de removê-lo.

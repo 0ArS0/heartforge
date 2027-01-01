@@ -1,13 +1,17 @@
 package dev.porting.balance.tier;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
@@ -27,14 +31,17 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 public final class Durability {
     private Durability() {}
 
+    /** Supplies, not gear: nothing mends them, so they are used up to the last (sand paper, glue). */
+    private static final TagKey<Item> USED_UP = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("comamigos_balance", "gasta_ate_o_fim"));
+
     /** Damageable and down to its last point. */
     public static boolean isBroken(ItemStack s) {
-        return !s.isEmpty() && s.isDamageableItem() && s.getMaxDamage() > 1 && s.getDamageValue() >= s.getMaxDamage() - 1;
+        return !s.isEmpty() && s.isDamageableItem() && s.getMaxDamage() > 1 && s.getDamageValue() >= s.getMaxDamage() - 1 && !s.is(USED_UP);
     }
 
     /** Caps a durability hit so the item stops at 1 left instead of breaking. */
     public static int cap(ItemStack s, int amount) {
-        if (amount <= 0 || !s.isDamageableItem() || s.getMaxDamage() <= 1) return amount;
+        if (amount <= 0 || !s.isDamageableItem() || s.getMaxDamage() <= 1 || s.is(USED_UP)) return amount;
         return Math.max(0, Math.min(amount, s.getMaxDamage() - 1 - s.getDamageValue()));
     }
 
