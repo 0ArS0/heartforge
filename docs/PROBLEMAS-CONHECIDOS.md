@@ -354,3 +354,13 @@ entrando num servidor de teste, não só no mundo solo.
 
 Colmeia e abelha já funcionam assim: `tier/BeeSight` pergunta ao servidor e `client/BeesOnSight` só desenha a resposta.
 O roteiro `abelhas-servidor.txt` entra num servidor de teste e fotografa as duas, mais blocos com líquido.
+
+## Equipamento comum sumia ao se gastar
+
+O `ItemStack.hurtAndBreak` tem duas versões no NeoForge: a que recebe `ServerPlayer` só repassa para a que recebe
+`LivingEntity`, e ataque, mineração e armadura chamam esta direto. A regra "nada quebra de vez" estava na primeira, e espada
+de madeira, pedra, ferro ou ouro sumia no deployer. Ajuste em método com várias versões: confira no código qual delas o
+jogo chama, e teste gastando o item até o fim. O que não tem conserto (lixa, supercola) fica na lista
+`gasta_ate_o_fim`; sem isso, uma lixa num deployer nunca acabaria.
+
+Confira também se há uma cópia antiga do nosso jar com outro nome em `test-server/mods`: o teste pode carregar a errada.
