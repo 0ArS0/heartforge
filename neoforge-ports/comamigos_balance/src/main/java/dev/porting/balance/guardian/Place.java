@@ -118,6 +118,7 @@ public class Place extends Structure {
             BlockPos mid = new BlockPos(half, 0, half);
             int dx = turn == Rotation.CLOCKWISE_90 || turn == Rotation.CLOCKWISE_180 ? -1 : 0, dz = turn == Rotation.COUNTERCLOCKWISE_90 || turn == Rotation.CLOCKWISE_180 ? -1 : 0;
             StructurePlaceSettings s = new StructurePlaceSettings().setRotation(turn).setMirror(Mirror.NONE).setRotationPivot(mid).setBoundingBox(chunk).setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
+            s.setKnownShape(name.getPath().endsWith("seara"));                     // the light is not there yet, and wheat asked about it would come loose
             BlockPos origin = centre.offset(dx - half, 0, dz - half);
             template.placeInWorld(level, origin, origin, s, random, Block.UPDATE_CLIENTS);
         }
@@ -135,15 +136,15 @@ public class Place extends Structure {
                 high = Mth.floor(base + 0.5 + d * 0.38 + d * d * 0.060 + w);
             }
             BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, land, z);
-            BlockState top = level.getBlockState(p), wet = marsh ? Blocks.MUD.defaultBlockState() : Blocks.DIRT.defaultBlockState();
+            BlockState top = level.getBlockState(p), soil = name.getPath().endsWith("poco") ? Blocks.SANDSTONE.defaultBlockState() : Blocks.DIRT.defaultBlockState(), wet = marsh ? Blocks.MUD.defaultBlockState() : Blocks.DIRT.defaultBlockState();
             if (land > high) {                                                     // a bank: the land is cut back
                 for (int y = high + 1; y <= land; y++) level.setBlock(p.setY(y), marsh && y < sea ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
                 level.setBlock(p.setY(high), high < sea - 1 ? wet : top, Block.UPDATE_CLIENTS);
             } else if (land < low) {                                               // a slope: earth under the edge
                 boolean dry = low >= sea - 1;
-                BlockState skin = !dry ? wet : land >= sea - 1 && !top.isAir() && top.getFluidState().isEmpty() ? top : Blocks.GRASS_BLOCK.defaultBlockState();
-                for (int y = low; y > land; y--) level.setBlock(p.setY(y), y == low ? skin : low - y < 4 ? Blocks.DIRT.defaultBlockState() : Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
-                if (land >= sea - 1) level.setBlock(p.setY(land), Blocks.DIRT.defaultBlockState(), Block.UPDATE_CLIENTS);
+                BlockState skin = !dry ? wet : land >= sea - 1 && !top.isAir() && top.getFluidState().isEmpty() ? top : name.getPath().endsWith("poco") ? Blocks.SAND.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState();
+                for (int y = low; y > land; y--) level.setBlock(p.setY(y), y == low ? skin : low - y < 4 ? soil : Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+                if (land >= sea - 1) level.setBlock(p.setY(land), soil, Block.UPDATE_CLIENTS);
             }
         }
     }

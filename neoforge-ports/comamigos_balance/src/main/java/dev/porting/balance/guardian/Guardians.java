@@ -40,6 +40,13 @@ public final class Guardians {
             EntityType.Builder.<Guardian>of((t, l) -> new Guardian(t, l, Guardian.Kind.CROWNED), MobCategory.MONSTER).sized(2.8f, 4.3f).eyeHeight(3.9f)
                     .clientTrackingRange(8).updateInterval(1).build("coroado_do_inverno"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<Guardian>> STRAW = ENTITIES.register("guarda_da_seara", () ->
+            EntityType.Builder.<Guardian>of((t, l) -> new Guardian(t, l, Guardian.Kind.STRAW), MobCategory.MONSTER).sized(2.0f, 6.6f).eyeHeight(6.0f)
+                    .clientTrackingRange(8).updateInterval(1).build("guarda_da_seara"));
+    public static final DeferredHolder<EntityType<?>, EntityType<Guardian>> KING = ENTITIES.register("rei_nao_posto", () ->
+            EntityType.Builder.<Guardian>of((t, l) -> new Guardian(t, l, Guardian.Kind.KING), MobCategory.MONSTER).sized(3.4f, 7.0f).eyeHeight(6.4f)
+                    .clientTrackingRange(8).updateInterval(1).build("rei_nao_posto"));
+
     private static BlockBehaviour.Properties hidden() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(-1, 3600000).sound(SoundType.STONE).noLootTable().isValidSpawn((s, l, p, e) -> false)
                 .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK);
@@ -48,8 +55,10 @@ public final class Guardians {
     public static final DeferredBlock<Seat.SeatBlock> SEAT_KNIGHT = BLOCKS.registerBlock("assento_cavaleiro", Seat.SeatBlock::new, hidden());
     public static final DeferredBlock<Seat.SeatBlock> SEAT_RINGER = BLOCKS.registerBlock("assento_sineiro", Seat.SeatBlock::new, hidden());
     public static final DeferredBlock<Seat.SeatBlock> SEAT_CROWNED = BLOCKS.registerBlock("assento_coroado", Seat.SeatBlock::new, hidden());
+    public static final DeferredBlock<Seat.SeatBlock> SEAT_STRAW = BLOCKS.registerBlock("assento_seara", Seat.SeatBlock::new, hidden());
+    public static final DeferredBlock<Seat.SeatBlock> SEAT_KING = BLOCKS.registerBlock("assento_rei", Seat.SeatBlock::new, hidden());
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<Seat>> SEAT_TYPE = TYPES.register("assento",
-            () -> BlockEntityType.Builder.of(Seat::new, SEAT_KNIGHT.get(), SEAT_RINGER.get(), SEAT_CROWNED.get()).build(null));
+            () -> BlockEntityType.Builder.of(Seat::new, SEAT_KNIGHT.get(), SEAT_RINGER.get(), SEAT_CROWNED.get(), SEAT_STRAW.get(), SEAT_KING.get()).build(null));
 
     private static final DeferredRegister<StructureType<?>> STRUCTURES = DeferredRegister.create(Registries.STRUCTURE_TYPE, ComamigosBalance.MOD_ID);
     private static final DeferredRegister<StructurePieceType> PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, ComamigosBalance.MOD_ID);
@@ -68,7 +77,8 @@ public final class Guardians {
             EMBERS = sound("brasas"), HORN = sound("trompa"), CALL = sound("desafio");
     static {                                                                      // called by name, from the table of the client (GuardianSounds)
         for (String s : ("relincho bufo esforco brado espada risco fogo roda chama gemido zunido arrasto mergulho borbulha jorro cheia onda "
-                + "bramido bramido_curto ronco patada bufada pata cava gelo gelos nevasca sopro puxa_ar galhada sineta coracao degelo").split(" ")) sound(s);
+                + "bramido bramido_curto ronco patada bufada pata cava gelo gelos nevasca sopro puxa_ar galhada sineta coracao degelo "
+                + "estaca raiz palha range parte latas grasno bando asas foice gira uivo uivo_curto rosno lamento lamento_curto suspiro marcha viga jarro caco areia engole seca taca").split(" ")) sound(s);
     }
 
     public static SoundEvent heard(String name) {
@@ -87,6 +97,8 @@ public final class Guardians {
             e.put(KNIGHT.get(), Guardian.attributes().build());
             e.put(RINGER.get(), Guardian.attributes().build());
             e.put(CROWNED.get(), Guardian.attributes().build());
+            e.put(STRAW.get(), Guardian.attributes().build());
+            e.put(KING.get(), Guardian.attributes().build());
         });
     }
 }

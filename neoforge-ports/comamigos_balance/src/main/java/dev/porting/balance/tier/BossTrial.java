@@ -43,17 +43,19 @@ public final class BossTrial {
     /** reach 0 = any distance; walks = the "from above" rule applies; mends = heals when everyone flees. */
     record Rule(double reach, boolean walks, boolean mends, float feed, double furySpeed) {}
 
-    static final Map<String, Rule> RULES = Map.of(
-            "mowziesmobs:ferrous_wroughtnaut", new Rule(24, true, true, 0f, 0.25),
-            "aquamirae:captain_cornelia", new Rule(24, true, true, 0f, 0),
-            "irons_spellbooks:dead_king", new Rule(24, true, true, 0.10f, 0),
-            "minecraft:wither", new Rule(32, false, true, 0.10f, 0),
-            "asterion:minotaur", new Rule(24, true, true, 0f, 0),
-            "comamigos_balance:cavaleiro_sem_juramento", new Rule(24, true, true, 0f, 0),
-            "comamigos_balance:sineiro_afogado", new Rule(18, true, true, 0f, 0),
-            "comamigos_balance:coroado_do_inverno", new Rule(24, true, true, 0f, 0),
-            "cataclysm:scylla", new Rule(32, false, true, 0f, 0),
-            "minecraft:ender_dragon", new Rule(0, false, false, 0f, 0));
+    static final Map<String, Rule> RULES = Map.ofEntries(
+            Map.entry("mowziesmobs:ferrous_wroughtnaut", new Rule(24, true, true, 0f, 0.25)),
+            Map.entry("aquamirae:captain_cornelia", new Rule(24, true, true, 0f, 0)),
+            Map.entry("irons_spellbooks:dead_king", new Rule(24, true, true, 0.10f, 0)),
+            Map.entry("minecraft:wither", new Rule(32, false, true, 0.10f, 0)),
+            Map.entry("asterion:minotaur", new Rule(24, true, true, 0f, 0)),
+            Map.entry("comamigos_balance:cavaleiro_sem_juramento", new Rule(24, true, true, 0f, 0)),
+            Map.entry("comamigos_balance:sineiro_afogado", new Rule(18, true, true, 0f, 0)),
+            Map.entry("comamigos_balance:coroado_do_inverno", new Rule(24, true, true, 0f, 0)),
+            Map.entry("comamigos_balance:guarda_da_seara", new Rule(24, true, true, 0f, 0)),
+            Map.entry("comamigos_balance:rei_nao_posto", new Rule(24, true, true, 0f, 0)),
+            Map.entry("cataclysm:scylla", new Rule(32, false, true, 0f, 0)),
+            Map.entry("minecraft:ender_dragon", new Rule(0, false, false, 0f, 0)));
 
     static final double HIGH = 8, NEAR = 48;
     static final int FLEE_TICKS = 400;          // 20 s with nobody near before it starts to mend

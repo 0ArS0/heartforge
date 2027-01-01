@@ -47,6 +47,8 @@ public final class Wave {
                 yield all;
             }
             case "nevasca" -> List.of(new Wave(false, true, here, null, 1.2f, 13, 11.5f, 0.9f));
+            case "desaba" -> g.king() ? List.of(new Wave(false, false, here.add(g.turned(0, 0, 44)), null, 1.6f, 11, 9.5f, 0.55f)) : List.of();    // the litter falls on its front: the sand runs
+            case "estoura" -> List.of(new Wave(false, false, here, null, 5.5f, 12, 13, 0.6f));
             default -> List.of();
         };
     }

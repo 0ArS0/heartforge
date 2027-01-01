@@ -1,5 +1,5 @@
 """The two places (torre.py, capela.py) as structures of the game: the grid of half blocks becomes whole blocks, slabs, stairs, walls and fences.
-Writes src/main/resources/data/comamigos_balance/structure/guardian/<name>.nbt.   usage: python lugar.py [torre|capela|circulo]"""
+Writes src/main/resources/data/comamigos_balance/structure/guardian/<name>.nbt.   usage: python lugar.py [torre|capela|circulo|seara|poco]"""
 import gzip
 import itertools
 import os
@@ -12,6 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import capela  # noqa: E402
 import circulo  # noqa: E402
 import lugar_detalhe  # noqa: E402
+import poco  # noqa: E402
+import seara  # noqa: E402
 import torre  # noqa: E402
 from covil_vol import MATS  # noqa: E402
 
@@ -219,6 +221,128 @@ def ring():
     write('circulo', blocks, extra, w, (x, top, z))
 
 
+def halves(v):
+    """The sculpture by whole blocks: what each of its eight halves is made of, and which are there."""
+    w, h = v.wide, v.high; cells = v.m.reshape(w, 2, h, 2, w, 2).transpose(0, 2, 4, 1, 3, 5).reshape(w, h, w, 8); xs = np.arange(w) - w // 2 + 0.5
+    return cells, cells > 0, *np.meshgrid(xs, xs, indexing='ij')
+
+
+def piece(f, k, whole, kin, only_slab=False):
+    """The block of the game nearest to these halves, or nothing."""
+    if k >= 7: return whole, {}
+    if k < 2 or kin is None: return (whole, {}) if k >= 4 else None
+    some = np.arange(3) if only_slab else np.arange(len(SHAPES)); miss = (MASKS[some] & ~f).sum(1) * 0.9 + (~MASKS[some] & f).sum(1); best = int(miss.argmin())
+    if miss[best] > k * 0.95 and k <= 2: return None
+    _, kind, st = SHAPES[best]
+    return (whole, {}) if kind == 'whole' else (kin + '_' + kind, {**st, 'waterlogged': 'false'})
+
+
+def settle(blocks, half, land, air):
+    """Nothing beyond the round edge; the air over the ground is taken from the land."""
+    w = half * 2; xs = np.arange(w) - half + 0.5; X, Z = np.meshgrid(xs, xs, indexing='ij'); far = np.hypot(X, Z); edge = half - 2.5 + 1.6 * np.sin(np.arctan2(X, Z) * 7) * np.cos(np.arctan2(X, Z) * 4)
+    for x, z in itertools.product(range(w), range(w)):
+        if far[x, z] > edge[x, z]:
+            for y in range(64): blocks.pop((x, y, z), None)
+            continue
+        for y in range(1, int(land[x, z]) + (air if far[x, z] < half - 12 else 9)): blocks.setdefault((x, y, z), ('air', {}))
+
+
+def ends(name, blocks, half, seat, clear, chest):
+    """Where he waits, and what is found behind him."""
+    x, z = half, half - 1; top = 1; blocks[x, top, z] = ('comamigos_balance:assento_' + seat, {'facing': 'south'})
+    for dx, dy, dz in itertools.product(range(-clear[0], clear[0] + 1), range(1, clear[1]), range(-clear[2], clear[2] + 1)): blocks[x + dx, top + dy, z + dz] = ('air', {})
+    cx, cz = half + chest[0], half + chest[1]; cy = max(y for y in range(9) if blocks.get((cx, y, cz), ('air',))[0] not in lugar_detalhe.SOFT | {'wheat'}) + 1
+    blocks[cx, cy, cz] = ('chest', {'facing': 'south', 'type': 'single', 'waterlogged': 'false'}); blocks[cx, cy + 1, cz] = ('air', {})
+    extra = {(x, top, z): {'id': 'comamigos_balance:assento'}, (cx, cy, cz): {'id': M + 'chest', 'LootTable': 'comamigos_balance:chests/' + name}}
+    return extra, (x, top, z)
+
+
+FIELD = {'grass': 'grass_block', 'dirt': 'coarse_dirt', 'farm': 'farmland', 'path': 'dirt_path', 'podzol': 'podzol', 'hay': 'hay_block', 'cob': 'cobblestone', 'cobm': 'mossy_cobblestone', 'stone': 'stone_bricks', 'scrack': 'cracked_stone_bricks',
+         'plank': 'spruce_planks', 'dark': 'dark_oak_planks', 'roof': 'dark_oak_planks', 'log': 'stripped_oak_log', 'bark': 'oak_log', 'pumpkin': 'carved_pumpkin', 'bone': 'bone_block'}
+FIELD_KIN = {'cob': 'cobblestone', 'cobm': 'mossy_cobblestone', 'stone': 'stone_brick', 'scrack': 'stone_brick', 'plank': 'spruce', 'dark': 'dark_oak', 'roof': 'dark_oak'}
+
+
+def harvest():
+    """The Harvest Nobody Reaped: wheat that stands, the circle he walked, the mill, the table."""
+    steep = seara.land; seara.land = lambda x, z: 1.5 + (steep(x, z) - 1.5) * (1 - np.clip((np.hypot(x, z) - 25) / 7, 0, 1))
+    seara.use(); v = seara.place(); w, half, names = v.wide, v.wide // 2, list(MATS); cells, full, X, Z = halves(v); land = seara.half(seara.land(X, Z)); blocks = {}; rng = np.random.default_rng(17)
+    earth = {'grass', 'dirt', 'farm', 'path', 'podzol'}
+    for x, y, z in zip(*np.nonzero(full.sum(3))):
+        c = cells[x, y, z]; f = full[x, y, z]; ids, n = np.unique(c[f], return_counts=True); mat = names[ids[n.argmax()]]; k = int(f.sum())
+        if mat in earth:
+            if y >= land[x, z] or k < 4: continue
+            blocks[x, y, z] = ('dirt' if y + 1 < land[x, z] else 'grass_block' if mat == 'farm' and np.hypot(X[x, z], Z[x, z]) > 30.5 else FIELD[mat], {}); continue
+        if y < land[x, z]: blocks[x, y, z] = ('coarse_dirt', {}); continue                          # feet of walls and posts, under the ground
+        if any(abs(X[x, z] - a) < 2.6 and abs(Z[x, z] - b) < 2.1 for a, b in lugar_detalhe.CROSSES) or abs(X[x, z] - 12.5) < 3.6 and abs(Z[x, z] + 6.5) < 7.6: continue      # the crosses and the supper are laid by hand
+        hard = [(n[i], names[q]) for i, q in enumerate(ids) if names[q] not in earth]; mat = max(hard)[1]; f = f & np.isin(c, [names.index(m) for _, m in hard]); k = int(f.sum())
+        sail = Z[x, z] > seara.MILL[1] + 4 and y > 6 and abs(X[x, z] - seara.MILL[0]) < 16 and Z[x, z] < -8
+        if sail and any(m == 'cloth' and q > 1 for q, m in hard): blocks[x, y, z] = ('spruce_trapdoor', {'facing': 'south', 'half': 'bottom', 'open': 'true', 'powered': 'false', 'waterlogged': 'false'})
+        elif mat in ('cloth', 'wool'): continue
+        elif mat == 'lava': blocks[x, y, z] = ('jack_o_lantern', {'facing': 'south'}) if y > 6 else ('air', {})
+        elif mat == 'iron': blocks[x, y, z] = ('iron_bars', {'waterlogged': 'false'})
+        elif mat == 'pumpkin': blocks[x, y, z] = ('carved_pumpkin', {'facing': ('south', 'east', 'west')[int(rng.integers(3))]})
+        elif mat in ('log', 'bark') or mat == 'dark' and k <= 4 and abs(X[x, z] - 12.5) > 4:
+            if k >= 6: blocks[x, y, z] = (FIELD[mat], {} if mat == 'dark' else {'axis': 'y'})
+            elif k >= 1: blocks[x, y, z] = ('dark_oak_fence' if mat == 'dark' else 'oak_fence', {'waterlogged': 'false'})
+        elif mat in ('hay', 'bone'):
+            if k >= 3: blocks[x, y, z] = (FIELD[mat], {'axis': 'y'})
+        else:
+            b = piece(f, k, FIELD[mat], FIELD_KIN.get(mat))
+            if b: blocks[x, y, z] = b
+    settle(blocks, half, land, 22)
+    S = lugar_detalhe.Site(blocks, half, 0, 5); lugar_detalhe.seara(S, seara)
+    extra, seat = ends('seara', blocks, half, 'seara', (2, 9, 2), (-13, -19))
+    for (x, y, z), (b, st) in list(blocks.items()):                               # tilled earth and trodden paths do not lie under things
+        over = blocks.get((x, y + 1, z), ('air',))[0]
+        if b in ('farmland', 'dirt_path', 'grass_block', 'podzol') and over not in lugar_detalhe.SOFT | {'wheat', 'chest'} and not over.endswith(('_fence', 'lantern', 'skull', 'pot', '_wall')): blocks[x, y, z] = ('dirt', {})
+        elif b == 'farmland': blocks[x, y, z] = (b, {'moisture': '0'})
+        elif b in ('grass_block', 'podzol'): blocks[x, y, z] = (b, {'snowy': 'false'})
+        if b == 'wheat' and blocks.get((x, y - 1, z), ('',))[0] != 'farmland': blocks[x, y, z] = ('air', {})
+    fences(blocks); write('seara', blocks, extra, w, seat)
+
+
+WELL = {'sand': 'sand', 'sandst': 'smooth_sandstone', 'giant': 'smooth_sandstone', 'cut': 'cut_sandstone', 'stone': 'sandstone', 'chis': 'chiseled_sandstone', 'base': 'sandstone', 'mud': 'packed_mud', 'mudb': 'mud_bricks', 'crack': 'brown_terracotta',
+        'salt': 'bone_block', 'blued': 'blue_terracotta', 'gold': 'waxed_cut_copper', 'wood': 'stripped_dark_oak_log', 'dark': 'black_terracotta', 'jar': 'terracotta', 'blue': 'blue_wool'}
+WELL_KIN = {'sandst': 'smooth_sandstone', 'giant': 'smooth_sandstone', 'cut': 'sandstone', 'stone': 'sandstone', 'chis': 'sandstone', 'base': 'sandstone', 'mudb': 'mud_brick', 'gold': 'waxed_cut_copper'}
+
+
+def well():
+    """The Well at the End of the Road: a dry bed with steps, the giant, the channel, the jars."""
+    steep = poco.land; poco.land = lambda x, z: 1.5 + (steep(x, z) - 1.5) * (1 - np.clip((np.hypot(x, z) - 31) / 8, 0, 1))
+    poco.use(); v = poco.place(); posts = [(-6, 17, 7), (5, 17, 6), (-8, 25, 7), (4, 26, 3), (-10, 32, 6), (1, 33, 7)]; w, half, names = v.wide, v.wide // 2, list(MATS); cells, full, X, Z = halves(v); land = poco.half(poco.land(X, Z)); far = np.hypot(X, Z); blocks = {}
+    ground = {'sand', 'mud', 'mudb', 'crack', 'salt'}
+    for x, y, z in zip(*np.nonzero(full.sum(3))):
+        c = cells[x, y, z]; f = full[x, y, z]; ids, n = np.unique(c[f], return_counts=True); mat = names[ids[n.argmax()]]; k = int(f.sum())
+        if y < land[x, z] and mat in ground | {'cut', 'stone', 'sandst'} and not (y >= 2 and far[x, z] < 21.5 and mat != 'sand'):
+            if k >= 4: blocks[x, y, z] = (('sandstone' if y == 0 else 'sand') if mat == 'sand' else WELL[mat], {'axis': 'y'} if mat == 'salt' else {})
+            continue
+        if mat == 'sand':
+            if k >= 4: blocks[x, y, z] = ('sand', {})
+        elif mat in ('blue', 'wood') or y >= land[x, z] and any(abs(X[x, z] - a - .5) < 2.1 and abs(Z[x, z] - b - .5) < 2.1 for a, b, _ in posts): continue       # the posts are set by hand
+        elif mat in ('jar', 'blued', 'gold') and y > 7 and Z[x, z] > -21: continue                     # the jar is turned below, block by block
+        else:
+            b = piece(f, k, WELL[mat], WELL_KIN.get(mat))
+            if b: blocks[x, y, z] = b
+    a, b = np.array((.5, 16.5, -18.5)), np.array((-.5, 11.0, -11.0)); ax = (b - a) / np.linalg.norm(b - a); L = np.linalg.norm(b - a)
+    for x, y, z in itertools.product(range(-6, 7), range(6, 23), range(-25, -6)):
+        q = np.array((x + .5, y + .5, z + .5)) - a; s = float(q @ ax); d = float(np.sqrt(max(0, q @ q - s * s)))
+        R = 3.6 * np.sqrt(max(0, 1 - ((s - 2.4) / 4.3) ** 2)) if s < 5.6 else 0
+        if 4.6 < s < L: R = max(R, 1.75)
+        if L - 1.1 < s < L + .3: R = 2.5
+        if d >= R or s < -1.8: continue
+        blocks[x + half, y, z + half] = ('black_terracotta' if s > L - 1.2 and d < 1.25 else 'blue_terracotta' if 1.9 < s < 2.9 else 'waxed_cut_copper' if 3.6 < s < 4.3 else 'terracotta', {})
+    settle(blocks, half, land, 30)
+    for (x, y, z), (b, st) in list(blocks.items()):                               # sand lies only on what holds it
+        if b == 'sand' and y and blocks.get((x, y - 1, z), ('air',))[0] in ('air', ''): blocks[x, y, z] = ('sandstone', {})
+    for x, z in zip(*np.nonzero((far > 14.9) & (far < 18.6))):                     # a kerb all round, so that the water that comes back stays
+        if blocks.get((x, 2, z), ('air',))[0] == 'air' and np.hypot(x - half, z - half + 1) > 15.2: blocks[x, 2, z] = ('cut_sandstone_slab', {'type': 'bottom', 'waterlogged': 'false'})
+    S = lugar_detalhe.Site(blocks, half, 0, 5); pots = lugar_detalhe.poco(S, posts)
+    extra, seat = ends('poco', blocks, half, 'rei', (4, 10, 5), (0, -14))
+    for i, q in enumerate(pots):
+        if blocks.get(q, ('',))[0] == 'decorated_pot' and i % 9 == 4: extra[q] = {'id': M + 'decorated_pot', 'LootTable': 'comamigos_balance:chests/jarros'}
+    fences(blocks); write('poco', blocks, extra, w, seat)
+
+
 def fences(blocks):
     for (x, y, z), (b, st) in list(blocks.items()):
         if b.endswith('_fence') or b.endswith('_wall') or b == 'iron_bars':
@@ -229,4 +353,4 @@ def fences(blocks):
 
 
 if __name__ == '__main__':
-    for n in sys.argv[1:] or ('torre', 'capela', 'circulo'): ring() if n == 'circulo' else build(n)
+    for n in sys.argv[1:] or ('torre', 'capela', 'circulo', 'seara', 'poco'): {'circulo': ring, 'seara': harvest, 'poco': well}[n]() if n in ('circulo', 'seara', 'poco') else build(n)

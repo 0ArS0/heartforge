@@ -160,11 +160,20 @@ public final class Motion {
         out[GONE] = mix(d[a + 3], d[b + 3], w) / 1024;
         int o = BONES;
         for (int q = 0; q < bones.length; q++, o += 7) {
+            boolean here = d[a + o + 1] > NOWHERE * 32, there = d[b + o + 1] > NOWHERE * 32;
+            if (here != there) {
+                int of = (w < 0.5f ? a : b) + o;
+                for (int k = 0; k < 7; k++) out[o + k] = d[of + k] / (k < 3 ? 32f : 32000f);
+                continue;
+            }
             for (int k = 0; k < 3; k++) out[o + k] = mix(d[a + o + k], d[b + o + k], w) / 32;
             float s = d[a + o + 3] * (float) d[b + o + 3] + d[a + o + 4] * (float) d[b + o + 4] + d[a + o + 5] * (float) d[b + o + 5] + d[a + o + 6] * (float) d[b + o + 6] < 0 ? -1 : 1;
             turn(out, o + 3, d[a + o + 3], d[a + o + 4], d[a + o + 5], d[a + o + 6], s * d[b + o + 3], s * d[b + o + 4], s * d[b + o + 5], s * d[b + o + 6], w);
         }
-        for (int e = width; o < e; o++) out[o] = mix(d[a + o], d[b + o], w) / 32;
+        for (int e = width; o < e; o += 3) {
+            float u = d[a + o + 1] > NOWHERE * 32 == d[b + o + 1] > NOWHERE * 32 ? w : w < 0.5f ? 0 : 1;
+            for (int k = 0; k < 3; k++) out[o + k] = mix(d[a + o + k], d[b + o + k], u) / 32;
+        }
     }
 
     /** from = from + (to - from) * w; the root keeps the one of {@code to}. */
@@ -174,12 +183,19 @@ public final class Motion {
         for (int k = 2; k < BONES; k++) out[k] = mix(from[k], to[k], w);
         int o = BONES;
         for (int q = 0; q < bones.length; q++, o += 7) {
+            if (from[o + 1] > NOWHERE != to[o + 1] > NOWHERE) { System.arraycopy(to, o, out, o, 7); continue; }
             for (int k = 0; k < 3; k++) out[o + k] = mix(from[o + k], to[o + k], w);
             float s = from[o + 3] * to[o + 3] + from[o + 4] * to[o + 4] + from[o + 5] * to[o + 5] + from[o + 6] * to[o + 6] < 0 ? -1 : 1;
             turn(out, o + 3, from[o + 3], from[o + 4], from[o + 5], from[o + 6], s * to[o + 3], s * to[o + 4], s * to[o + 5], s * to[o + 6], w);
         }
-        for (; o < width; o++) out[o] = mix(from[o], to[o], w);
+        for (; o < width; o += 3) {
+            float u = from[o + 1] > NOWHERE == to[o + 1] > NOWHERE ? w : 1;
+            for (int k = 0; k < 3; k++) out[o + k] = mix(from[o + k], to[o + k], u);
+        }
     }
+
+    /** A bone (or a thread) is written this far under him while it is not there: the crows that flew, the litter left behind. It is not drawn, and nothing goes there little by little. */
+    public static final float NOWHERE = -800;
 
     private static float mix(float a, float b, float w) { return a + (b - a) * w; }
 

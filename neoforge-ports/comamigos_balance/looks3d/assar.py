@@ -1,6 +1,6 @@
 """Turns the sculpture of a guardian into what the game draws: faces joined into rectangles, one painted sheet, and the bones each corner follows.
 Near: every voxel. Far and for the shadows: the same body at half the detail. The movements come from assar.js.
-usage: python assar.py cavaleiro|andante|sineiro|coroado|gelo <game jar> <out dir>"""
+usage: python assar.py cavaleiro|andante|sineiro|coroado|gelo|espantalho|rei <game jar> <out dir>"""
 import gzip
 import os
 import struct
@@ -87,14 +87,14 @@ def bury(pieces):
     g = np.zeros(hi - lo, bool)
     at = lambda p: tuple(slice(int(o - q), int(o - q) + n) for o, q, n in zip(p.o, lo, p.m.shape))
     for name, p, *_ in pieces:
-        if not name.startswith(('elo', 'tongue', 'arma', 'strip', 'bell', 'name', 'pennon', 'mane', 'gelo')):
+        if not name.startswith(('elo', 'tongue', 'arma', 'strip', 'bell', 'name', 'pennon', 'mane', 'gelo', 'scythe', 'tin', 'sword', 'dra', 'cortina', 'veu')):
             g[at(p)] |= p.m > 0
     for ax in range(3):                                                             # two cells of flesh on every side
         g = np.logical_and.reduce([np.roll(g, k, ax) for k in (-2, -1, 0, 1, 2)])
     out, was, now = [], 0, 0
     for name, p, F, col, kind in pieces:
         c = F[:, :3] + np.array(((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)))[F[:, 3]] + p.o.astype(int) - lo
-        ok = ~g[tuple(c.T)] | name.startswith(('elo', 'tongue', 'arma', 'strip', 'bell', 'name', 'pennon', 'mane', 'gelo'))
+        ok = ~g[tuple(c.T)] | name.startswith(('elo', 'tongue', 'arma', 'strip', 'bell', 'name', 'pennon', 'mane', 'gelo', 'scythe', 'tin', 'sword', 'dra', 'cortina', 'veu'))
         was, now = was + len(F), now + int(ok.sum())
         out.append((name, p, F[ok], col[ok], kind[ok]))
     print('faces', was, '->', now)
@@ -177,10 +177,19 @@ if __name__ == '__main__':
         Q.build(jar, pieces)
         bind = Q.binding
         pieces = [(n, p, F, col, np.where(k & 16, 3, np.array((0, 1, 2, 2, 0))[k & 7])) for n, p, F, col, k in pieces if (n == 'gelo0') == (who == 'gelo')]
+    elif who in ('espantalho', 'rei'):
+        Q = __import__(who + '_rig')
+        Q.build(jar, pieces)
+        bind = Q.binding
+        pieces = [(n, p, F, col, np.where(k & 16, 3, k & 7)) for n, p, F, col, k in pieces]
     else:
         R.build(jar, pieces)
         bind = R.binding
-    pieces = bury(pieces) if who != 'gelo' else pieces
+    if who in ('espantalho', 'rei'):                                               # what one day is not there hides nothing: each of them by itself
+        whole = lambda n: n if n.startswith(('crow', 'voo', 'asa', 'jar')) or n == 'litter' else n[-2:] if n.startswith(('car', 'cab', 'leg')) and n != 'legs' else ''
+        pieces = [q for g in sorted({whole(n) for n, *_ in pieces}) for q in bury([t for t in pieces if whole(t[0]) == g])]
+    elif who != 'gelo':
+        pieces = bury(pieces)
     names = [b[0] for b in R.BONES]
     kept = [i for i, n in enumerate(names) if (n == 'gelo0' if who == 'gelo' else n not in ('root', 'alvo') and not n.startswith(('gelo', 'povo')))]
     nodes = 0 if who == 'gelo' else sum(s.rows * s.cols for s in R.Soft.all)

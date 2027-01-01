@@ -16,11 +16,14 @@ NBT = '../src/main/resources/data/comamigos_balance/structure/guardian/%s.nbt'
 PLACE = ['moradas.py', 'morada_palco.html', 'cavaleiro_rig.py', 'covil_vol.py', 'torre.py']
 MADE = {  # page: (how to make it, what it is made of)
     **{b: ([b + '_rig.py', '{jar}', '{out}'], [b + '.py', b + '_rig.py', b + '_anim.js', b + '_palco.js', b + '_palco.html', p + '.py', 'cavaleiro_rig.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py'])
-       for b, p in (('cavaleiro', 'torre'), ('sineiro', 'capela'), ('coroado', 'circulo'))},
+       for b, p in (('cavaleiro', 'torre'), ('sineiro', 'capela'), ('coroado', 'circulo'), ('espantalho', 'seara'))},
+    'rei': (['rei_rig.py', '{jar}', '{out}'], ['andor.py', 'rei_rig.py', 'rei_anim.js', 'rei_palco.js', 'rei_palco.html', 'poco.py', 'cavaleiro_rig.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py']),
     'andante': (['cavaleiro_rig.py', '{jar}', '{out}', 'andante'], ['cavaleiro.py', 'cavaleiro_rig.py', 'cavaleiro_anim.js', 'andante_anim.js', 'cavaleiro_palco.js', 'cavaleiro_palco.html', 'torre.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py']),
     'torre': (['moradas.py', '{jar}', '{out}', 'torre'], PLACE + [NBT % 'torre', 'cavaleiro.py']),
     'capela': (['moradas.py', '{jar}', '{out}', 'capela'], PLACE + [NBT % 'capela', 'sineiro.py']),
-    'circulo': (['moradas.py', '{jar}', '{out}', 'circulo'], PLACE + [NBT % 'circulo', 'coroado.py'])}
+    'circulo': (['moradas.py', '{jar}', '{out}', 'circulo'], PLACE + [NBT % 'circulo', 'coroado.py']),
+    'seara': (['moradas.py', '{jar}', '{out}', 'seara'], PLACE + [NBT % 'seara', 'espantalho.py']),
+    'poco': (['moradas.py', '{jar}', '{out}', 'poco'], PLACE + [NBT % 'poco', 'andor.py'])}
 GAME, DRAWN = 'Pronto no jogo de teste, ainda não publicado', 'Só desenho e animação, ainda não está no jogo'
 TEXT = {  # name, where it stands, what it is, facts, the other half
     'cavaleiro': ('O Cavaleiro sem Juramento', GAME, 'Jurou guardar a torre até que alguém viesse rendê-lo. Ninguém veio, e a chama ainda queima. Ele e o cavalo já são uma coisa só.',
@@ -31,12 +34,20 @@ TEXT = {  # name, where it stands, what it is, facts, the other half
                 [('Onde vive', 'Capela Afogada'), ('Arma', 'O badalo na corrente, e o próprio sino'), ('Na metade da vida', 'A água sobe para buscá-lo')], 'capela'),
     'coroado': ('O Coroado do Inverno', GAME, 'Uma vila sem primavera coroou uma fera e pediu que ela levasse o inverno embora. Ela levou: está no peito dela.',
                 [('Onde vive', 'Círculo dos Nomes'), ('Arma', 'Garras, galhada, e o gelo que nasce do chão'), ('Na metade da vida', 'O peito se abre e não fecha'), ('Quando cai', 'A neve derrete e a primavera chega ao Círculo')], 'circulo'),
+    'espantalho': ('O Guarda da Seara', GAME, 'Foi posto no campo para que nada tocasse no trigo. A vila morreu de fome olhando a seara madura, e ele continua cumprindo.',
+                   [('Onde vive', 'Seara que Ninguém Colheu'), ('Arma', 'A foice grande, as foices da mão e os corvos'), ('Na metade da vida', 'O trigo das costas dele pega fogo'), ('Quando cai', 'O campo inteiro amadurece e pode, enfim, ser colhido')], 'seara'),
+    'rei': ('O Rei Que Não Foi Posto no Chão', GAME, 'Morreu de sede a caminho do poço. Prometeram não o baixar antes de chegar à água, e nove mortos ainda o carregam.',
+            [('Onde vive', 'Poço do Fim da Estrada'), ('Arma', 'A espada que sai do andor, os jarros e a sede'), ('Na metade da vida', 'O andor cai, e ele vem rastejando'), ('Quando cai', 'A água volta ao poço')], 'poco'),
     'torre': ('A Torre da Última Chama', GAME, 'O último farol aceso da estrada velha. A fogueira no topo se vê de muito longe; quem chega perto vê também quem a guarda.',
               [('Onde nasce', 'Campos, estepes e colinas de vento'), ('Tamanho', '72 × 72 blocos, 62 de altura'), ('Quem guarda', 'O Cavaleiro sem Juramento')], 'cavaleiro'),
     'capela': ('A Capela Afogada', GAME, 'O chão cedeu e o brejo entrou pela porta. As velas do altar continuam acesas, e o sino já não está na torre.',
                [('Onde nasce', 'Pântanos e manguezais'), ('Tamanho', '80 × 80 blocos, 40 de altura'), ('Quem guarda', 'O Sineiro Afogado')], 'sineiro'),
     'circulo': ('O Círculo dos Nomes', GAME, 'Cada pedra segura uma corda, cada corda os nomes de uma família. Os que se ajoelharam para esperar ainda estão lá, debaixo da neve.',
-                [('Onde nasce', 'Planícies, taigas e encostas de neve'), ('Tamanho', '80 × 80 blocos, 31 de altura'), ('Quem guarda', 'O Coroado do Inverno')], 'coroado')}
+                [('Onde nasce', 'Planícies, taigas e encostas de neve'), ('Tamanho', '80 × 80 blocos, 31 de altura'), ('Quem guarda', 'O Coroado do Inverno')], 'coroado'),
+    'seara': ('A Seara que Ninguém Colheu', GAME, 'O trigo ainda está de pé, e a mesa da ceia ainda está posta. Ao longo do caminho, uma cruz para cada um que tentou colher.',
+              [('Onde nasce', 'Campos e estepes'), ('Tamanho', '72 × 72 blocos, 34 de altura'), ('Quem guarda', 'O Guarda da Seara')], 'espantalho'),
+    'poco': ('O Poço do Fim da Estrada', GAME, 'Um gigante de pedra despeja um jarro de onde não cai nada. Em volta, os jarros de todos que chegaram e não puderam voltar.',
+             [('Onde nasce', 'Desertos'), ('Tamanho', '84 × 84 blocos, 35 de altura'), ('Quem guarda', 'O Rei Que Não Foi Posto no Chão')], 'rei')}
 
 
 def find_jar():

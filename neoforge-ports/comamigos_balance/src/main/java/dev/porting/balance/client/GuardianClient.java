@@ -48,6 +48,8 @@ public final class GuardianClient {
             e.registerEntityRenderer(Guardians.KNIGHT.get(), Body::new);
             e.registerEntityRenderer(Guardians.RINGER.get(), Body::new);
             e.registerEntityRenderer(Guardians.CROWNED.get(), Body::new);
+            e.registerEntityRenderer(Guardians.STRAW.get(), Body::new);
+            e.registerEntityRenderer(Guardians.KING.get(), Body::new);
         });
         bus.addListener(ViewportEvent.ComputeCameraAngles.class, GuardianClient::camera);
         Guardian.feel = GuardianClient::tick;
@@ -116,7 +118,7 @@ public final class GuardianClient {
     }
 
     private static float change(Motion.Clip to) {
-        return to.name.startsWith("que") ? 0.10f : to.loop ? 0.45f : to.name.equals("desafio") || to.name.equals("juramento") || to.name.equals("cheia") || to.name.equals("eterno") ? 0.5f : 0.22f;
+        return to.name.startsWith("que") ? 0.10f : to.loop ? 0.45f : to.name.equals("desafio") || to.name.equals("juramento") || to.name.equals("cheia") || to.name.equals("eterno") || to.name.equals("arde") || to.name.equals("desce") ? 0.5f : 0.22f;
     }
 
     /** The pose of this frame: the movement he is in, coming out of the one he was in. */
@@ -135,11 +137,20 @@ public final class GuardianClient {
             s.start = g.startedAt();
         }
         g.motion.sample(c, time(g, s, c, partial), s.now);
+        if (g.straw() && g.second() && !c.name.equals("arde") && !c.name.equals("queda"))      // the crows fled the fire, whatever he does from then on
+            for (int i = 0; i < of(g).length; i++) s.now[Motion.BONES + of(g)[i] * 7 + 1] = Motion.NOWHERE - 100;
         float w = s.blend <= 0 ? 1 : Mth.clamp((age - s.since) / s.blend, 0, 1);
         if (w < 1 && s.had) g.motion.blend(s.from, s.now, w * w * (3 - 2 * w), s.mix);
         else System.arraycopy(s.now, 0, s.mix, 0, s.now.length);
         s.had = true;
         return s.mix;
+    }
+
+    private static int[] crows;
+
+    private static int[] of(Guardian g) {
+        if (crows == null) crows = java.util.stream.IntStream.range(0, g.motion.bones.length).filter(i -> g.motion.bones[i].matches("(crow|voo|asa[LR])\\d")).toArray();
+        return crows;
     }
 
     // ---- the weight ---------------------------------------------------------------------------------------------------------------------------------
@@ -187,7 +198,7 @@ public final class GuardianClient {
             yaw = Mth.clamp(Mth.wrapDegrees((float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90 - g.getYRot()), -75, 75);
             pitch = Mth.clamp((float) (-Mth.atan2(to.y, to.horizontalDistance()) * Mth.RAD_TO_DEG), -20, 40);
             boolean ringer = g.kind == Guardian.Kind.RINGER;
-            float most = ringer ? 24 : g.crowned() ? 30 : 55;
+            float most = ringer ? 24 : g.crowned() ? 30 : g.straw() ? 40 : g.king() ? 42 : 55;
             yaw = Mth.clamp(yaw, -most, most) * much;
             pitch = (ringer ? Mth.clamp(pitch * 0.4f, -6, 8) : Mth.clamp(pitch * 0.7f, -10, 22)) * much;
         }
@@ -245,6 +256,8 @@ public final class GuardianClient {
         boolean knight = g.knight();
         shown(g).waves.addAll(dev.porting.balance.guardian.Wave.of(g, e));
         GuardianSounds.event(g, c, e.kind(), f, new Vec3(x, y, z));
+        if (g.straw()) { harvest(g, c, e.kind(), x, y, z, f); return; }
+        if (g.king()) { thirst(g, c, e.kind(), x, y, z, f); return; }
         switch (e.kind()) {
             case "casco" -> {
                 boolean run = f > 1.1f;
@@ -312,6 +325,125 @@ public final class GuardianClient {
                 }
             }
             case "pancada" -> { burst(g, x, z, 26); shake(at, 1.8f, 28); }
+            default -> {}
+        }
+    }
+
+    private static ParticleOptions crumb(net.minecraft.world.level.block.Block b) { return new BlockParticleOption(ParticleTypes.BLOCK, b.defaultBlockState()); }
+    private static final ParticleOptions STRAW = crumb(net.minecraft.world.level.block.Blocks.HAY_BLOCK), FEATHER = crumb(net.minecraft.world.level.block.Blocks.BLACK_WOOL), SPLINTER = crumb(net.minecraft.world.level.block.Blocks.DARK_OAK_PLANKS),
+            SAND = crumb(net.minecraft.world.level.block.Blocks.SAND), SHARD = crumb(net.minecraft.world.level.block.Blocks.TERRACOTTA), WRAP = crumb(net.minecraft.world.level.block.Blocks.BONE_BLOCK);
+
+    private static void throwsUp(Guardian g, ParticleOptions what, double x, double y, double z, int n, double wide, double force) {
+        var r = g.getRandom();
+        for (int i = 0; i < n; i++) g.level().addParticle(what, x + r.nextGaussian() * wide, y + r.nextDouble() * wide, z + r.nextGaussian() * wide, r.nextGaussian() * force, force * (0.5 + r.nextDouble()), r.nextGaussian() * force);
+    }
+
+    /** The warden of the harvest: dry earth, straw, old wood, feathers, and then fire. */
+    private static void harvest(Guardian g, Motion.Clip c, String kind, double x, double y, double z, float f) {
+        Vec3 at = new Vec3(x, y, z);
+        var r = g.getRandom();
+        switch (kind) {
+            case "estaca" -> { ground(g, x, z, (int) (10 * f), 0.13f * f); shake(at, 0.75f * f, 26); }
+            case "raiz" -> { ground(g, x, z, (int) (9 * f), 0.10f); shake(at, 0.3f * f, 18); }
+            case "estala" -> { throwsUp(g, STRAW, x, y, z, (int) (8 * f), 0.5, 1); throwsUp(g, SPLINTER, x, y + 0.6, z, (int) (4 * f), 0.3, 1.5); }
+            case "parte" -> { throwsUp(g, STRAW, x, y, z, 40, 0.6, 3); throwsUp(g, SPLINTER, x, y, z, 16, 0.4, 3.5); shake(at, 1.4f, 24); }
+            case "brado" -> { throwsUp(g, STRAW, x, y, z, 14, 0.5, 2); shake(at, 1.5f * f, 46); }
+            case "revoada" -> { throwsUp(g, FEATHER, x, y, z, (int) (30 * f), 1.3, 2); shake(at, 0.4f, 20); }
+            case "asas", "grasna" -> throwsUp(g, FEATHER, x, y, z, 6, 1, 1);
+            case "ara" -> ground(g, x, z, 10, 0.16f);
+            case "crava", "roda" -> { burst(g, x, z, (int) (34 * f)); throwsUp(g, STRAW, x, y + 0.2, z, 12, 0.5, 2); shake(at, 2.2f * f, 32); }
+            case "lamina" -> { ground(g, x, z, 16, 0.2f); shake(at, 0.9f * f, 22); }
+            case "enterra" -> { burst(g, x, z, 54); throwsUp(g, STRAW, x, y + 0.2, z, 26, 0.9, 3); shake(at, 2.8f * f, 38); }
+            case "arranca" -> { ground(g, x, z, 24, 0.26f); shake(at, 0.9f * f, 22); }
+            case "ceifa" -> {
+                for (int i = 0; i < 22; i++) {
+                    double a = (r.nextDouble() - 0.5) * 2.4, d = 50 + r.nextDouble() * 80;
+                    Vec3 p = g.position().add(g.turned((float) (Math.sin(a) * d), 4, (float) (Math.cos(a) * d)));
+                    throwsUp(g, STRAW, p.x, p.y, p.z, 1, 0.1, 2);
+                }
+            }
+            case "labareda" -> {
+                boolean round = c.name.equals("redemoinho");
+                for (int i = 0; i < 46; i++) {
+                    double a = (r.nextDouble() * 2 - 1) * (round ? Math.PI : 1.2), d = 84 + r.nextDouble() * 46;
+                    Vec3 p = g.position().add(g.turned((float) (Math.sin(a) * d), 2, (float) (Math.cos(a) * d)));
+                    g.level().addParticle(i % 6 == 0 ? ParticleTypes.LAVA : ParticleTypes.FLAME, p.x, p.y, p.z, 0, 0.08 + r.nextDouble() * 0.14, 0);
+                }
+                shake(at, 0.8f, 22);
+            }
+            case "acende" -> {
+                for (int i = 0; i < 110 * f; i++) g.level().addParticle(i % 9 == 0 ? ParticleTypes.LAVA : ParticleTypes.FLAME, x + r.nextGaussian() * 1.1, y + r.nextDouble() * 1.6, z + r.nextGaussian() * 1.1, r.nextGaussian() * 0.07, 0.06 + r.nextDouble() * 0.2, r.nextGaussian() * 0.07);
+                shake(at, 2.4f * f, 42);
+            }
+            case "corvo" -> { throwsUp(g, FEATHER, x, y + 0.3, z, 10, 0.4, 1.6); ground(g, x, z, 7, 0.14f); shake(at, 0.5f, 14); }
+            case "cava", "brota" -> {
+                boolean out = kind.equals("brota");
+                burst(g, x, z, out ? 80 : 26);
+                throwsUp(g, STRAW, x, g.getY() + 0.3, z, out ? 40 : 14, 0.9, out ? 4 : 2);
+                shake(at, out ? 2.6f : 1.1f * f, 30);
+            }
+            case "tomba" -> { ground(g, x, z, 26, 0.2f); throwsUp(g, STRAW, x, y, z, 24, 0.8, 2); shake(at, 1.6f * f, 28); }
+            case "pega", "solta" -> shake(at, 0.6f, 18);
+            case "pousa" -> throwsUp(g, STRAW, x, y, z, 8, 0.3, 1);
+            case "golpe" -> { if (c.name.startsWith("que")) shake(at, 1.2f, 22); }
+            default -> {}
+        }
+    }
+
+    /** The king and the nine: sand under eighteen feet, a litter that gives way, jars, and the water that is not there. */
+    private static void thirst(Guardian g, Motion.Clip c, String kind, double x, double y, double z, float f) {
+        Vec3 at = new Vec3(x, y, z);
+        var r = g.getRandom();
+        switch (kind) {
+            case "marcha", "batida" -> {
+                boolean all = kind.equals("batida");
+                for (int i = 0; i < (all ? 10 : 5); i++) {
+                    Vec3 p = g.position().add(g.turned((r.nextBoolean() ? 26 : -26) + r.nextFloat() * 6 - 3, 0, r.nextFloat() * 104 - 52));
+                    ground(g, p.x, p.z, all ? 5 : 2, all ? 0.16f : 0.09f);
+                }
+                shake(at, all ? 1.3f * f : 0.34f * f, all ? 40 : 24);
+            }
+            case "madeira" -> throwsUp(g, SPLINTER, x, y, z, (int) (4 * f), 0.9, 1);
+            case "estala" -> { throwsUp(g, SPLINTER, x, y, z, (int) (22 * f), 1, 3); throwsUp(g, WRAP, x, y + 1.4, z, 10, 0.5, 2); shake(at, 1.1f * f, 24); }
+            case "brado", "uiva" -> { throwsUp(g, WRAP, x, y, z, 8, 0.3, 1.5); shake(at, (kind.equals("brado") ? 1.6f : 1f) * f, 48); }
+            case "risca" -> { ground(g, x, z, 14, 0.18f); shake(at, 0.7f * f, 20); }
+            case "enterra" -> { burst(g, x, z, 58); shake(at, 2.8f * f, 38); }
+            case "crava", "arranca" -> { ground(g, x, z, 26, 0.24f); shake(at, 0.9f * f, 24); }
+            case "desaba" -> {
+                burst(g, x, z, 70);
+                for (int i = -2; i <= 2; i++) for (int s = -1; s <= 1; s += 2) {
+                    Vec3 p = g.position().add(g.turned(30 * s, 0, 24 * i));
+                    ground(g, p.x, p.z, 12, 0.26f);
+                }
+                throwsUp(g, SPLINTER, x, y + 1.5, z, 24, 1.2, 3);
+                shake(at, 3.2f * f, 44);
+            }
+            case "freia" -> { for (int i = 0; i < 6; i++) { Vec3 p = g.position().add(g.turned(r.nextFloat() * 60 - 30, 0, 10 + r.nextFloat() * 50)); ground(g, p.x, p.z, 7, 0.2f); } shake(at, 1.2f * f, 28); }
+            case "tomba" -> { ground(g, x, z, 34, 0.24f); shake(at, 2f * f, 32); }
+            case "palma", "punho" -> { ground(g, x, z, (int) (12 * f), 0.16f); shake(at, 0.8f * f, 26); }
+            case "arrasta" -> { for (int i = 0; i < 3; i++) { Vec3 p = g.position().add(g.turned(r.nextFloat() * 28 - 14, 0, r.nextFloat() * 22 - 16)); ground(g, p.x, p.z, 4, 0.1f); } }
+            case "areia" -> { for (int i = 0; i < 26 * f; i++) g.level().addParticle(new BlockParticleOption(ParticleTypes.FALLING_DUST, net.minecraft.world.level.block.Blocks.SAND.defaultBlockState()), x + r.nextGaussian() * 0.3, y + r.nextGaussian() * 0.2, z + r.nextGaussian() * 0.3, 0, 0, 0); }
+            case "engole" -> {
+                for (int i = 0; i < 14; i++) { double a = r.nextDouble() * Math.PI * 2, d = 1 + r.nextDouble() * 3; ground(g, x + Math.cos(a) * d * 0.6, z + Math.sin(a) * d, 4, 0.2f); }
+                shake(at, 1.2f * f, 30);
+            }
+            case "caco" -> { throwsUp(g, SHARD, x, y + 0.3, z, 34, 0.3, 4); ground(g, x, z, 14, 0.2f); shake(at, 0.9f, 20); }
+            case "seca", "suga" -> {
+                Vec3 to = g.position().add(0, 2.2, 0);
+                for (int i = 0; i < 60; i++) {                                     // everything that is water in the air goes to him
+                    double a = r.nextDouble() * Math.PI * 2, d = 5 + r.nextDouble() * 9, px = g.getX() + Math.cos(a) * d, pz = g.getZ() + Math.sin(a) * d, py = g.getY() + 0.2 + r.nextDouble() * 1.6;
+                    g.level().addParticle(i % 3 == 0 ? ParticleTypes.POOF : i % 3 == 1 ? TEAL : ParticleTypes.DUST_PLUME, px, py, pz, (to.x - px) * 0.07, (to.y - py) * 0.05, (to.z - pz) * 0.07);
+                }
+                shake(at, 0.7f * f, 30);
+            }
+            case "estoura" -> {
+                burst(g, x, z, 90);
+                for (int i = 0; i < 90; i++) { double a = r.nextDouble() * Math.PI * 2, v = 0.2 + r.nextDouble() * 0.5; g.level().addParticle(i % 2 == 0 ? ParticleTypes.SPLASH : TEAL, g.getX(), g.getY() + 1.6, g.getZ(), Math.cos(a) * v, 0.2 + r.nextDouble() * 0.3, Math.sin(a) * v); }
+                shake(at, 3.4f * f, 46);
+            }
+            case "agua" -> { for (int i = 0; i < 20; i++) g.level().addParticle(ParticleTypes.FALLING_WATER, x + r.nextGaussian() * 0.12, y + r.nextGaussian() * 0.1, z + r.nextGaussian() * 0.12, 0, 0, 0); }
+            case "pousa" -> ground(g, x, z, 8, 0.1f);
+            case "golpe" -> { if (c.name.startsWith("que")) { shake(at, 1.2f, 22); throwsUp(g, WRAP, x, y, z, 16, 0.5, 2); } }
             default -> {}
         }
     }
@@ -401,6 +533,23 @@ public final class GuardianClient {
                 double a = r.nextDouble() * Math.PI * 2, d = 1.5 + r.nextDouble() * 3.5;
                 g.level().addParticle(ParticleTypes.SNOWFLAKE, g.getX() + Math.cos(a) * d, g.getY() + 0.5 + r.nextDouble() * 4.5, g.getZ() + Math.sin(a) * d, -Math.sin(a) * 0.16, 0.01, Math.cos(a) * 0.16);
             }
+        } else if (g.straw()) {                                                      // what grew on his back, and the blade that has passed through it
+            if (c.name.equals("arde") && t < 2.45f || !s.had) return;
+            int crop = g.motion.bone("crop"), blade = g.motion.bone("scythe");
+            if (s.mix[Motion.BONES + crop * 7 + 1] < 20) return;                     // under the ground nothing burns
+            for (int i = 0, n = 3 + Math.round(4 * g.fury()); i < n; i++) {
+                boolean b = i % 3 == 2;
+                float u = r.nextFloat() * 42 - 21;
+                float[] p = b ? g.motion.point(s.mix, blade, -44 + r.nextFloat() * 36, 112 + r.nextFloat() * 24, 4) : g.motion.point(s.mix, crop, u, 103 + r.nextFloat() * 9, -4 - r.nextFloat() * 12);
+                Vec3 at = g.position().add(g.turned(p[0], p[1], p[2]));
+                g.level().addParticle(b ? ParticleTypes.SMALL_FLAME : ParticleTypes.FLAME, at.x, at.y, at.z, 0, 0.03 + r.nextFloat() * 0.03, 0);
+                if (i == 0 && g.tickCount % 3 == 0) g.level().addParticle(ParticleTypes.LARGE_SMOKE, at.x, at.y + 0.4, at.z, 0, 0.04, 0);
+            }
+        } else if (g.king()) {                                                       // he is coming undone, a handful at a time
+            if (g.tickCount % 2 == 0) {
+                Vec3 at = g.position().add(g.turned((r.nextFloat() - 0.5f) * 40, 20 + r.nextFloat() * 34, (r.nextFloat() - 0.5f) * 30));
+                g.level().addParticle(new BlockParticleOption(ParticleTypes.FALLING_DUST, net.minecraft.world.level.block.Blocks.SAND.defaultBlockState()), at.x, at.y, at.z, 0, 0, 0);
+            }
         } else if (r.nextFloat() < 0.5f + 0.5f * g.fury()) {
             double a = r.nextDouble() * Math.PI * 2, d = 1 + r.nextDouble() * 1.9;
             g.level().addParticle(r.nextInt(3) == 0 ? ParticleTypes.SCULK_SOUL : TEAL, g.getX() + Math.cos(a) * d, g.getY() + r.nextDouble() * 4, g.getZ() + Math.sin(a) * d, 0, 0.05, 0);
@@ -420,9 +569,17 @@ public final class GuardianClient {
     }
 
     private static void leaving(Guardian g, Motion.Clip c, float t) {
-        float from = g.crowned() ? 7.4f : g.afoot() ? 4.9f : g.knight() ? 5.2f : 6.6f;
+        float from = g.straw() ? 8f : g.king() ? 12f : g.crowned() ? 7.4f : g.afoot() ? 4.9f : g.knight() ? 5.2f : 6.6f;
         if (t < from || t > c.length) return;
         var r = g.getRandom();
+        if (g.straw() || g.king()) {
+            for (int i = 0; i < 7; i++) {
+                Vec3 at = g.position().add(g.turned((r.nextFloat() - 0.5f) * (g.king() ? 66 : 44), g.king() ? r.nextFloat() * 20 : 8 + r.nextFloat() * 90, (r.nextFloat() - 0.5f) * (g.king() ? 60 : 24)));
+                if (g.king()) g.level().addParticle(SAND, at.x, at.y, at.z, 0.4, 0.6, 0);
+                else g.level().addParticle(i % 3 == 0 ? ParticleTypes.FLAME : i % 3 == 1 ? ParticleTypes.ASH : ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 0, 0.05, 0);
+            }
+            return;
+        }
         for (int i = 0; i < 5; i++) {
             Vec3 at = g.position().add(g.turned((r.nextFloat() - 0.5f) * 40, 6 + r.nextFloat() * 60, (r.nextFloat() - 0.5f) * 50));
             g.level().addParticle(g.crowned() ? ParticleTypes.SNOWFLAKE : r.nextInt(3) == 0 ? ParticleTypes.WHITE_ASH : ParticleTypes.ASH, at.x, at.y, at.z, 0, 0.05, 0);
@@ -468,9 +625,10 @@ public final class GuardianClient {
     // ---- the body -------------------------------------------------------------------------------------------------------------------------------------
 
     private static final Map<Guardian.Kind, GuardianMesh> MESHES = new EnumMap<>(Guardian.Kind.class);
+    private static final Map<String, GuardianMesh> BODIES = new java.util.HashMap<>();   // two of them may share one
 
     static final class Body extends EntityRenderer<Guardian> {
-        private static final ResourceLocation[] LOOK = {look("cavaleiro"), look("sineiro"), look("coroado"), look("andante")};
+        private static final ResourceLocation[] LOOK = java.util.Arrays.stream(Guardian.Kind.values()).map(k -> look(k.look)).toArray(ResourceLocation[]::new);
         private float[] bones = new float[0];
 
         Body(EntityRendererProvider.Context c) {
@@ -485,7 +643,7 @@ public final class GuardianClient {
         @Override protected boolean shouldShowName(Guardian g) { return false; }
 
         @Override public void render(Guardian g, float yaw, float partial, PoseStack stack, MultiBufferSource buffers, int light) {
-            GuardianMesh mesh = MESHES.computeIfAbsent(g.kind, k -> GuardianMesh.read(k.look));
+            GuardianMesh mesh = MESHES.computeIfAbsent(g.kind, k -> BODIES.computeIfAbsent(k.look, GuardianMesh::read));
             if (!mesh.ready()) return;
             Motion m = g.motion;
             float[] pose = pose(g, partial);
@@ -499,7 +657,7 @@ public final class GuardianClient {
             Matrix4f at = stack.last().pose();
             Matrix3f turn = new Matrix3f(stack.last().normal());
             boolean falls = g.clip().name.equals("desmonta");                     // only the horse goes: he stays
-            shadowRadius = g.afoot() ? 0.9f : g.crowned() ? 2.4f : 1.6f;
+            shadowRadius = g.afoot() ? 0.9f : g.crowned() ? 2.4f : g.straw() ? 1.3f : g.crawls() ? 2.2f : g.king() ? 2.9f : 1.6f;
             shadowStrength = falls ? 1 : 1 - Mth.clamp(pose[Motion.GONE] * 1.3f, 0, 1);
             boolean shadow = TakenClient.shadows(), flat = com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix().m33() != 0;
             double far = entityRenderDispatcher.camera == null ? 0 : entityRenderDispatcher.distanceToSqr(g);
@@ -550,10 +708,43 @@ public final class GuardianClient {
             return mount = is;
         }
 
+        /** The same, told by what cuts: a scythe, a stake, a hand, a sword. */
+        private void swing(Guardian g, Shown s, Motion.Clip c, float partial, Matrix4f at, MultiBufferSource buffers) {
+            if (s.clip != c || c.loop) return;
+            float t = time(g, s, c, partial);
+            Guardian.Swing w = g.swing(t);
+            if (w == null) return;
+            boolean fire = g.straw() && g.second();
+            int red = fire ? 255 : g.straw() ? 214 : 226, green = fire ? 150 : g.straw() ? 206 : 212, blue = fire ? 70 : g.straw() ? 176 : 180, bone = g.motion.bone(w.bone()), n = 11, last = 0;
+            VertexConsumer out = buffers.getBuffer(RenderType.lightning());
+            float[] p = new float[g.motion.width], a = null, b = null, root = null, x = w.a(), y = w.b();
+            float end = Mth.clamp((w.to() + 0.13f - t) / 0.13f, 0, 1);
+            for (int i = 0; i < n; i++) {
+                float u = t - i * 0.013f;
+                if (u < w.from()) break;
+                g.motion.sample(c, u, p);
+                if (root == null) root = new float[] {p[0], p[1]};
+                float ox = p[0] - root[0], oz = p[1] - root[1], fade = 1 - i / (float) (n - 1);
+                float[] q = g.motion.point(p, bone, x[0], x[1], x[2]), r = g.motion.point(p, bone, y[0], y[1], y[2]);
+                q[0] += ox; r[0] += ox; q[2] += oz; r[2] += oz;
+                int alpha = (int) ((fire ? 96 : 74) * fade * fade * end);
+                if (a != null) {
+                    out.addVertex(at, a[0], a[1], a[2]).setColor(red, green, blue, last / 3);
+                    out.addVertex(at, b[0], b[1], b[2]).setColor(red, green, blue, last);
+                    out.addVertex(at, r[0], r[1], r[2]).setColor(red, green, blue, alpha);
+                    out.addVertex(at, q[0], q[1], q[2]).setColor(red, green, blue, alpha / 3);
+                }
+                a = q;
+                b = r;
+                last = alpha;
+            }
+        }
+
         /** The air the weapon opens, while it is fast. */
         private void trail(Guardian g, float partial, Matrix4f at, MultiBufferSource buffers) {
             Motion.Clip c = g.clip();
             Shown s = shown(g);
+            if (g.straw() || g.king()) { swing(g, s, c, partial, at, buffers); return; }
             if (c.trailTo <= 0 || s.clip != c) return;
             float t = time(g, s, c, partial);
             if (t < c.trailFrom || t > c.trailTo + 0.13f) return;

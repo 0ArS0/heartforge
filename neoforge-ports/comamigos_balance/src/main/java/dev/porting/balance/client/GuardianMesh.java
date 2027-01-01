@@ -121,6 +121,7 @@ final class GuardianMesh {
                 float cut = only == null || only[g.bone] ? all : -1;
                 float r00 = bones[b], r01 = bones[b + 1], r02 = bones[b + 2], tx = bones[b + 3], r10 = bones[b + 4], r11 = bones[b + 5], r12 = bones[b + 6], ty = bones[b + 7],
                         r20 = bones[b + 8], r21 = bones[b + 9], r22 = bones[b + 10], tz = bones[b + 11];
+                if (r00 == 0 && r11 == 0 && r22 == 0 && r01 == 0 && r02 == 0 && r12 == 0) continue;      // it is not there
                 int axis = g.dir >> 1;
                 float sign = (g.dir & 1) == 0 ? 1 : -1, see = 0;
                 if (eye != null) {                                                // the eye seen from the bone, along the side these faces look to
@@ -185,13 +186,22 @@ final class GuardianMesh {
     // ---- from the recorded pose to the bones of the drawing ---------------------------------------------------------------------------------------------
 
     static void bones(Motion m, float[] s, float look, float tilt, float[] out) {
-        int head = m.bone("head"), o = Motion.BONES + head * 7;
+        int head = m.bone("head"), jaw = -1, o = Motion.BONES + head * 7;
         float hx = s[o], hy = s[o + 1], hz = s[o + 2], ly = -look * Mth.DEG_TO_RAD, lx = tilt * Mth.DEG_TO_RAD;
         float[] t = turn(ly, lx);
+        for (int b = 0; b < m.bones.length; b++) if (m.bones[b].equals("jaw") && java.util.Arrays.asList(m.bones).contains("litter")) jaw = b;
         for (int b = 0; b < m.bones.length; b++) {
             int i = Motion.BONES + b * 7, k = b * 12;
+            if (s[i + 1] < Motion.NOWHERE) { java.util.Arrays.fill(out, k, k + 12, 0); continue; }
             matrix(s[i + 3], s[i + 4], s[i + 5], s[i + 6], out, k);
             if (b == head) multiply(t, out, k);
+            if (b == jaw) {                                                       // goes with the head it hangs from
+                multiply(t, out, k);
+                float x = s[i] - hx, y = s[i + 1] - hy, z = s[i + 2] - hz;
+                float[] q = m.pivots[b], at = {hx + t[0] * x + t[1] * y + t[2] * z, hy + t[3] * x + t[4] * y + t[5] * z, hz + t[6] * x + t[7] * y + t[8] * z};
+                for (int r = 0; r < 3; r++) out[k + r * 4 + 3] = at[r] - (out[k + r * 4] * q[0] + out[k + r * 4 + 1] * q[1] + out[k + r * 4 + 2] * q[2]);
+                continue;
+            }
             float[] p = m.pivots[b];
             for (int r = 0; r < 3; r++) out[k + r * 4 + 3] = s[i + r] - (out[k + r * 4] * p[0] + out[k + r * 4 + 1] * p[1] + out[k + r * 4 + 2] * p[2]);
         }
@@ -208,6 +218,7 @@ final class GuardianMesh {
                 p[a + 2] += w * (t[6] * x + t[7] * y + t[8] * z - z);
             }
             int pin = n.pin() * 12;
+            if (p[n.first() * 3 + 1] < Motion.NOWHERE) { java.util.Arrays.fill(out, (m.bones.length + n.first()) * 12, (m.bones.length + n.first() + n.rows() * n.cols()) * 12, 0); continue; }
             for (int i = 0; i < n.rows() * n.cols(); i++) {
                 frame(n, p, n.first() * 3, i, out[pin], out[pin + 4], out[pin + 8], f);
                 frame(n, n.rest(), 0, i, 1, 0, 0, g);

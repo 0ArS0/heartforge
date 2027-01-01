@@ -64,7 +64,7 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
     boolean quick() { return aims <= 0.45f; }
 
     /** It gets to who has just stepped back. */
-    boolean chases() { return clip.equals("estocada") || clip.equals("investida") || clip.equals("rastro") || clip.equals("salto") || clip.equals("pontada") || clip.equals("machado") || clip.equals("cabecada") || clip.equals("bote"); }
+    boolean chases() { return clip.equals("estocada") || clip.equals("investida") || clip.equals("rastro") || clip.equals("salto") || clip.equals("pontada") || clip.equals("machado") || clip.equals("cabecada") || clip.equals("bote") || clip.equals("redemoinho") || clip.equals("some"); }
 
     /** It goes after who is far. */
     boolean reaches() { return far > 12; }
@@ -161,4 +161,67 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
             new Blow("arrasto", 3.0f, 8.6f, -19, 50, -19, 16, 110, 1.30f, List.of(part("tongue", p(0, 34, 0), p(0, 22, 0), 1.34f, 1.62f, 1.0f, 0.8f, 0, 0, true).heavy(false),
                     part("haL", p(27, 24, 20), p(27, 14, 22), 2.63f, 2.82f, 1.0f, 1.2f, 0.5f, 0.35f, true)), new Burst(2.76f, "haL", p(27, 18, 21), 2.9f, 0.6f, 0.7f), new float[] {1.9f}, new float[] {1.75f, 2.5f, -38}),
             new Blow("afogados", 2f, 20f, 0, 180, -38, 13, 240, 0.80f, List.of(part("haL", p(27, 24, 20), p(27, 14, 22), 0.88f, 1.06f, 0.95f, 0.9f, 0.5f, 0.35f, false)), null));
+
+    // ---- the warden of the harvest: he keeps them at the length of a scythe, and where he is not he comes out of the ground ----
+
+    private static Part fio(float from, float to, float harm, float push, boolean breaks) { return new Part("scythe", p(-44, 109, 5.5f), "scythe", p(-8, 138, 1), from, to, 0.6f, harm, push, 0.3f, breaks, breaks); }
+    private static Part cabo(float from, float to, float harm, float push) { return part("scythe", p(0, 30, 0), p(0, 132, 0), from, to, 0.5f, harm, push, 0.25f, false); }
+    private static Part sickles(float from, float to, float harm, float push, boolean breaks) { return part("haL", p(40, 40, 9), p(39, 11, 21), from, to, 0.95f, harm, push, 0.25f, breaks); }
+    private static Part stake(float from, float to, float harm, float push, boolean breaks) { return part("shR", p(-10.5f, 1, -1), p(-9.8f, 24, 4), from, to, 0.7f, harm, push, 0.25f, breaks); }
+    private static Part crow(int i) { float d = 1.5f + 0.30f * i; return part("voo" + i, p(0, 10, -6), p(0, 14, 8), d - 0.26f, d + 0.24f, 0.75f, 0.4f, 0.3f, 0.1f, false); }
+
+    static final List<Blow> STRAW = List.of(
+            new Blow("rastelo", 1.7f, 6.2f, -4, 55, -3, 13, 34, 0.30f, List.of(sickles(0.36f, 0.60f, 0.7f, 0.6f, false)), null),
+            new Blow("estocada", 0, 4.1f, 10, 42, 9, 13, 40, 0.32f, List.of(stake(0.37f, 0.50f, 0.75f, 0.9f, false)), null),
+            new Blow("cabo", 3.4f, 7.0f, 6, 32, 6, 12, 50, 0.28f, List.of(part("scythe", p(0, 9, 0), p(0, 62, 0), 0.33f, 0.47f, 0.55f, 0.7f, 1.0f, 0.2f, false)), null),
+            new Blow("ceifa", 3.7f, 8.4f, 2, 62, 2, 12, 60, 0.70f, List.of(fio(0.79f, 1.16f, 1.05f, 0.9f, false), cabo(0.79f, 1.16f, 0.6f, 0.9f)), null),
+            new Blow("reves", 3.7f, 8.4f, -3, 58, -3, 11, 80, 0.56f, List.of(fio(0.67f, 1.0f, 0.9f, 0.3f, false), cabo(0.67f, 1.0f, 0.55f, 0.3f), fio(1.56f, 1.90f, 1.0f, 0.9f, false), cabo(1.56f, 1.90f, 0.6f, 0.9f)), null,
+                    new float[] {1.3f}, new float[] {1.05f, 1.5f, -3}),
+            new Blow("debulha", 4.7f, 9.4f, 16, 34, 16, 10, 110, 1.04f, List.of(fio(1.12f, 1.33f, 1.45f, 0.2f, true), part("scythe", p(0, 70, 0), p(0, 132, 0), 1.16f, 1.33f, 0.55f, 1.2f, 0.2f, 0.2f, true)),
+                    new Burst(1.28f, "scythe", p(-20, 130, 3), 2.7f, 0.5f, 0.3f)),
+            new Blow("roda", 2.3f, 7.8f, 0, 180, 0, 8, 130, 1.05f, List.of(fio(1.24f, 2.34f, 1.25f, 1.1f, true), cabo(1.24f, 2.34f, 0.7f, 1.1f)), null),
+            new Blow("lanca", 7.0f, 13.5f, 0, 36, -2, 13, 120, 0.92f, List.of(part("scythe", p(-30, 120, 4), p(-4, 138, 1), 1.02f, 2.26f, 0.9f, 0.95f, 0.8f, 0.25f, false), part("scythe", p(0, 20, 0), p(0, 130, 0), 1.02f, 2.26f, 0.7f, 0.7f, 0.8f, 0.25f, false)), null,
+                    new float[] {1.62f}, null),
+            new Blow("corvos", 6.6f, 12.5f, 0, 44, 0, 11, 200, 1.30f, List.of(crow(0), crow(1), crow(2), crow(3), crow(4)), null, new float[] {1.76f, 2.06f, 2.36f, 2.66f}, new float[] {1.35f, 2.70f, 0}),
+            new Blow("some", 6.5f, 28f, 0, 180, 0, 11, 190, 0.30f, List.of(), null));
+
+    /** What he does when he comes back out of the ground, beside them. Never chosen by itself. */
+    static final Blow SPROUT = new Blow("brota", 0, 6.5f, 0, 180, -2, 1, 0, 0.50f, List.of(sickles(0.54f, 0.80f, 1.3f, 0.9f, true)), null);
+
+    static final List<Blow> STRAW_LATER = List.of(
+            new Blow("redemoinho", 3.5f, 15f, 0, 44, -4, 14, 150, 0.98f, List.of(fio(1.0f, 2.95f, 1.1f, 1.2f, true), cabo(1.0f, 2.95f, 0.6f, 1.2f)), null, new float[] {1.75f, 2.4f}, null).step(1.0f, 0.5f, 4.5f, 10.5f, 0.1f, 1.15f),
+            new Blow("salto", 6.0f, 19f, 0, 48, 2, 15, 170, 0.84f, List.of(stake(1.24f, 1.46f, 1.5f, 0.3f, true)), new Burst(1.42f, "shR", p(-10.5f, 1, -1), 3.1f, 0.9f, 0.9f)).step(0.86f, 0.7f, 1.3f, 11.9f, 0.3f, 1.35f),
+            new Blow("furia", 0, 6.6f, 6, 60, 0, 15, 150, 0.30f, List.of(sickles(0.36f, 0.58f, 0.65f, 0.3f, false), stake(0.96f, 1.12f, 0.7f, 0.2f, false), fio(1.62f, 1.95f, 0.95f, 0.3f, false), cabo(1.62f, 1.95f, 0.55f, 0.3f), fio(2.68f, 2.90f, 1.45f, 0.3f, true)),
+                    new Burst(2.85f, "scythe", p(-20, 130, 3), 2.7f, 0.5f, 0.3f), new float[] {0.8f, 1.35f, 2.3f}, new float[] {0.7f, 2.55f, 6}));
+
+    // ---- the king who is carried: a house that walks, and his sword out of its window ----
+
+    private static Part sword(float from, float to, float harm, float push, boolean breaks) { return new Part("sword", p(0, 50, 0), "sword", p(0, 98, 0), from, to, 0.6f, harm, push, 0.3f, breaks, breaks); }
+    private static Part guard(float from, float to, float harm, float push) { return part("sword", p(0, 18, 0), p(0, 52, 0), from, to, 0.55f, harm, push, 0.25f, false); }
+    private static Part palm(float from, float to, float harm, float push, boolean breaks) { return part("haL", p(18, 54, 42), p(18, 40, 46), from, to, 1.0f, harm, push, 0.3f, breaks); }
+    private static Part prow(float from, float to, float harm, float push) { return new Part("litter", p(-24, 26, 60), "litter", p(24, 26, 60), from, to, 1.1f, harm, push, 0.5f, true, true); }
+
+    static final List<Blow> KING = List.of(
+            new Blow("tapa", 0, 6.4f, -3, 62, -3, 14, 36, 0.32f, List.of(palm(0.37f, 0.62f, 0.75f, 1.1f, false)), null),
+            new Blow("estocada", 6.4f, 9.2f, 11, 34, 11, 13, 50, 0.34f, List.of(sword(0.38f, 0.58f, 0.85f, 1.0f, false)), null),
+            new Blow("ceifa", 4.7f, 8.8f, 0, 64, 1, 12, 60, 0.68f, List.of(sword(0.76f, 1.10f, 1.05f, 1.0f, false), guard(0.76f, 1.10f, 0.7f, 1.0f)), null),
+            new Blow("reves", 4.7f, 8.8f, -3, 60, -3, 11, 80, 0.50f, List.of(sword(0.56f, 0.90f, 0.9f, 0.3f, false), guard(0.56f, 0.90f, 0.6f, 0.3f), sword(1.53f, 1.88f, 1.05f, 1.0f, false), guard(1.53f, 1.88f, 0.7f, 1.0f)), null,
+                    new float[] {1.2f}, new float[] {0.95f, 1.48f, -3}),
+            new Blow("machado", 4.7f, 9.2f, 12, 32, 12, 10, 100, 1.04f, List.of(sword(1.12f, 1.34f, 1.5f, 0.4f, true)), new Burst(1.30f, "sword", p(0, 84, 0), 2.9f, 0.5f, 0.6f)),
+            new Blow("pisao", 0, 7.0f, 0, 60, 0, 12, 110, 1.10f, List.of(prow(1.24f, 1.42f, 1.5f, 1.0f)), new Burst(1.36f, "litter", p(0, 20, 50), 3.8f, 0.8f, 1.0f)),
+            new Blow("giro", 0, 7.8f, 0, 180, 0, 9, 130, 1.10f, List.of(sword(1.22f, 2.12f, 1.25f, 1.2f, true), guard(1.22f, 2.12f, 0.8f, 1.2f), prow(1.28f, 2.10f, 0.9f, 1.4f).heavy(false), new Part("litter", p(-24, 26, -60), "litter", p(24, 26, -60), 1.28f, 2.10f, 1.1f, 0.9f, 1.4f, 0.4f, false, false)), null),
+            new Blow("investida", 9.5f, 26f, 0, 36, 0, 15, 170, 0.94f, List.of(prow(1.06f, 2.20f, 1.35f, 1.6f), sword(1.06f, 2.12f, 1.1f, 1.0f, true)), null).step(0.96f, 0.5f, 5.0f, 14.1f, 0.35f, 1.3f),
+            new Blow("jarros", 6.4f, 12.5f, 0, 44, 0, 11, 150, 1.0f, List.of(), null, new float[0], new float[] {1.0f, 1.7f, 0}),
+            new Blow("sede", 7.0f, 16f, 0, 60, 0, 12, 190, 2.6f, List.of(), null));
+
+    // ---- and the king who touched the ground: no legs, and faster than anybody thought ----
+
+    static final List<Blow> CRAWL = List.of(
+            new Blow("garra", 1.3f, 5.2f, -12, 58, -11, 14, 30, 0.28f, List.of(palm(0.33f, 0.50f, 0.75f, 0.6f, false)), null),
+            new Blow("corte", 0, 7.2f, 2, 62, 2, 12, 56, 0.34f, List.of(sword(0.40f, 0.70f, 0.85f, 0.3f, false), guard(0.40f, 0.70f, 0.6f, 0.3f), sword(1.02f, 1.34f, 0.95f, 0.9f, false), guard(1.02f, 1.34f, 0.65f, 0.9f)), null, new float[] {0.88f}, new float[] {0.72f, 1.0f, 2}),
+            new Blow("martelo", 4.2f, 8.2f, 4, 36, 4, 11, 90, 0.62f, List.of(sword(0.68f, 0.88f, 1.5f, 0.4f, true)), new Burst(0.84f, "sword", p(0, 80, 0), 2.9f, 0.5f, 0.6f)),
+            new Blow("bote", 6.0f, 19f, 0, 46, 4, 15, 140, 0.84f, List.of(sword(1.12f, 1.34f, 1.4f, 0.5f, true), part("chest", p(0, 70, 6), p(0, 92, 6), 1.16f, 1.36f, 1.2f, 1.1f, 0.8f, 0.4f, true)), new Burst(1.30f, "chest", p(0, 80, 20), 3.2f, 0.7f, 0.9f)).step(0.84f, 0.7f, 3.4f, 9.25f, 0.2f, 1.45f),
+            new Blow("sorve", 2.0f, 15f, 0, 180, 0, 10, 240, 0.60f, List.of(part("hips", p(0, 60, -9), p(0, 70, -9), 2.84f, 2.96f, 2.2f, 1.7f, 1.2f, 0.6f, true)), new Burst(2.84f, "hips", p(0, 60, -9), 6.2f, 1.3f, 1.3f)),
+            new Blow("furia", 0, 6.8f, -6, 60, -4, 14, 140, 0.28f, List.of(palm(0.33f, 0.50f, 0.65f, 0.2f, false), sword(0.84f, 1.14f, 0.8f, 0.2f, false), guard(0.84f, 1.14f, 0.55f, 0.2f), sword(1.40f, 1.70f, 0.8f, 0.2f, false), guard(1.40f, 1.70f, 0.55f, 0.2f),
+                    palm(1.97f, 2.16f, 0.65f, 0.2f, false), sword(2.82f, 3.04f, 1.5f, 0.4f, true)), new Burst(2.98f, "sword", p(0, 80, 0), 2.9f, 0.5f, 0.6f), new float[] {0.7f, 1.25f, 1.85f, 2.5f}, new float[] {0.6f, 2.72f, 2}));
 }

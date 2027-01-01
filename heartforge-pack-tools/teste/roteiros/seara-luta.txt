@@ -1,0 +1,66 @@
+# guarda_da_seara lutando no lugar dele: cada golpe escolhido, quem acertou e quanto tirou; a segunda fase inteira; a queda.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 12300
+cmd weather clear
+cmd difficulty normal
+cmd kill @e[type=!player]
+cmd fill -40 -61 -40 0 -61 0 minecraft:grass_block
+cmd fill -40 -61 0 0 -61 40 minecraft:grass_block
+cmd fill 0 -61 -40 40 -61 0 minecraft:grass_block
+cmd fill 0 -61 0 40 -61 40 minecraft:grass_block
+cmd place template comamigos_balance:guardian/seara -36 -60 -36
+wait 40
+cmd gamemode survival
+cmd attribute @s minecraft:generic.max_health base set 1000
+cmd effect give @s minecraft:instant_health 1 20
+cmd effect give @s minecraft:saturation infinite 1 true
+cmd tp @s 0 -58 15 180 0
+walk on
+wait 25
+walk off
+view 1
+wait 120
+burst luta 16
+wait 260
+shot luta-1
+cmd tp @s -9 -57 7 -130 0
+wait 220
+shot luta-2
+cmd tp @s 10 -57 -3 90 0
+wait 220
+shot luta-3
+cmd tp @s 0 -57 12 180 0
+wait 220
+shot luta-4
+cmd execute as @e[type=comamigos_balance:guarda_da_seara,limit=1] run data get entity @s Pos
+cmd effect give @s minecraft:instant_health 1 20
+cmd damage @e[type=comamigos_balance:guarda_da_seara,limit=1] 260 minecraft:player_attack by @s
+wait 60
+burst passagem 12
+wait 160
+burst fase2 16
+wait 260
+shot fase2-1
+cmd tp @s -9 -57 7 -130 0
+cmd effect give @s minecraft:instant_health 1 20
+wait 220
+shot fase2-2
+cmd tp @s 10 -57 -3 90 0
+cmd effect give @s minecraft:instant_health 1 20
+wait 220
+shot fase2-3
+cmd tp @s 0 -57 12 180 0
+cmd effect give @s minecraft:instant_health 1 20
+wait 220
+shot fase2-4
+cmd execute as @e[type=comamigos_balance:guarda_da_seara,limit=1] run data get entity @s Pos
+cmd data get entity @e[type=comamigos_balance:guarda_da_seara,limit=1] Health
+cmd damage @e[type=comamigos_balance:guarda_da_seara,limit=1] 2000 minecraft:player_attack by @s
+wait 40
+burst queda 10
+wait 330
+shot morto
+cmd execute as @e[type=item] run data get entity @s Item
+quit

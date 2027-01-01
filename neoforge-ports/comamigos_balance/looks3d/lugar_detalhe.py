@@ -306,6 +306,84 @@ def fir(S, x, z, h):
                     break
 
 
+CROSSES = ((-6.6, 12.5), (7.6, 13.0), (-8.5, 18), (10.6, 19.5), (-12.5, 8.5), (13.5, 4.5), (-13.5, -4.5), (4.5, -14.5), (-10.5, 25))
+
+
+def seara(S, place):
+    """The wheat itself, the rags on the rope, what was served and never eaten, and the grass that took the edge of the field."""
+    r = S.rng
+    for (kx, ky, kz), (n, _) in list(S.b.items()):
+        if n == 'farmland' and S.b.get((kx, ky + 1, kz), ('air',))[0] == 'air':
+            x, z = kx - S.h + .5, kz - S.h + .5
+            if math.hypot(x, z) < 31 and not bool(place.bare(np.array(x), np.array(z))) and r.random() < .97: S.b[kx, ky + 1, kz] = ('wheat', {'age': str(int(r.choice((6, 6, 6, 6, 6, 5))))})
+    for i, (cx, cz) in enumerate(CROSSES):                                        # one for each who tried to reap: two sticks, a rag, something for a head
+        x, z = math.floor(cx), math.floor(cz); g = S.top(x, z, 5) if S.get(x, S.top(x, z, 5) - 1, z) != 'wheat' else S.top(x, z, 5) - 1
+        S.put(x, g - 1, z, 'coarse_dirt', True); face = 'south' if abs(cz) > abs(cx) * .6 and cz > 0 else 'east' if cx < 0 else 'west'; d = {v: k for k, v in DIRS.items()}[face]; side = (1, 0) if d[2] else (0, 1)
+        for y in range(3): S.put(x, g + y, z, 'dark_oak_fence', True, waterlogged=False)
+        for s in (1, -1):
+            if (i + s) % 7: S.put(x + side[0] * s, g + 2, z + side[1] * s, 'dark_oak_fence', True, waterlogged=False)
+        S.put(x + d[0], g + 2, z + d[2], ('brown', 'red', 'black')[i % 3] + '_wall_banner', True, facing=face)
+        if i % 3 == 1: S.put(x, g + 3, z, 'carved_pumpkin', True, facing=face)
+        elif i % 3 == 0: S.put(x, g + 3, z, 'hay_block', True, axis='y')
+        else: S.put(x, g + 3, z, 'skeleton_skull', True, rotation={'south': 8, 'west': 12, 'north': 0, 'east': 4}[face], powered=False)
+    x0, z0 = 12, -7; g = max(S.top(x, z, 3) for x in (x0, x0 + 1) for z in range(z0 - 5, z0 + 6) if S.get(x, S.top(x, z, 3) - 1, z) != 'wheat')     # the supper: one long table, benches, and nobody
+    for z in range(z0 - 6, z0 + 7):
+        for x in range(x0 - 3, x0 + 5):
+            for y in range(g, g + 7): S.put(x, y, z, 'air', True)
+            for y in range(1, g):
+                if S.free(x, y, z) or S.get(x, y, z) in ('wheat', 'farmland'): S.put(x, y, z, 'coarse_dirt', True)
+    for z in range(z0 - 5, z0 + 6):
+        for x in (x0, x0 + 1): S.put(x, g, z, 'spruce_slab', True, type='top', waterlogged=False)
+        if abs(z - z0) in (1, 5):
+            for x in (x0, x0 + 1): S.put(x, g, z, 'spruce_planks', True)
+        for x, f in ((x0 - 2, 'west'), (x0 + 3, 'east')):
+            if (z * 3 + x) % 8: S.put(x, g, z, 'dark_oak_slab', True, type='bottom', waterlogged=False)
+    lit = lambda n: ('candle', dict(candles=n, lit=True, waterlogged=False))
+    for x, z, (n, st) in ((0, -5, ('carved_pumpkin', dict(facing='west'))), (1, -4, lit(3)), (0, -3, ('decorated_pot', dict(facing='west', cracked=False, waterlogged=False))), (1, -2, ('skeleton_skull', dict(rotation=4, powered=False))), (0, -1, lit(4)), (1, 0, ('cake', dict(bites=0))),
+                          (0, 1, ('jack_o_lantern', dict(facing='west'))), (1, 2, lit(2)), (0, 3, ('hay_block', dict(axis='x'))), (1, 4, ('skeleton_skull', dict(rotation=12, powered=False))), (0, 5, lit(1))): S.put(x0 + x, g + 1, z0 + z, n, True, **st)
+    for z in (z0 - 6, z0 + 6):
+        for y in range(5): S.put(x0, g + y, z, 'dark_oak_fence', True, waterlogged=False)
+    for z in range(z0 - 5, z0 + 6):                                               # the rope that sags over it, and its rags
+        y = g + 4 - (abs(z - z0) < 5) + (abs(z - z0) == 5) * 0
+        S.put(x0, y, z, 'chain', True, axis='z', waterlogged=False)
+    for i in range(70):                                                           # dead trees far off, grass at the rim
+        a, d = r.uniform(0, 6.283), r.uniform(29, 34); x, z = d * math.sin(a), d * math.cos(a); y = S.top(x, z, 6)
+        if S.get(x, y - 1, z) in ('grass_block', 'podzol', 'coarse_dirt') and S.get(x, y, z) == 'air': S.put(x, y, z, 'dead_bush' if i % 3 == 0 and S.get(x, y - 1, z) != 'grass_block' else 'short_grass' if S.get(x, y - 1, z) == 'grass_block' else 'dead_bush')
+    for x, z, h in ((-27, 8, 9), (24, -20, 11), (26, 15, 8), (-4, -30, 10)):
+        if S.get(x, S.top(x, z, 6) - 1, z) not in ('air', 'wheat'): S.tree(x, z, h)
+    for s in (-1, 1):                                                             # two lights where the road comes in
+        S.post(float(place.road(np.array(29.))) + 3.2 * s, 29, 'oak_fence', 2, 'lantern')
+
+
+def poco(S, posts):
+    """The jars of everyone who walked here, the blue of his house on the posts, and the camp of those who carried him."""
+    r, pots = S.rng, []
+    for x, z, h in posts:
+        g = S.top(x, z, 7); S.put(x, g - 1, z, 'sandstone', True)
+        S.put(x, g, z, 'chiseled_sandstone', True)
+        for d, f in (((1, 0), 'west'), ((-1, 0), 'east'), ((0, 1), 'north'), ((0, -1), 'south')): S.put(x + d[0], g, z + d[1], 'sandstone_stairs', True, facing=f, half='bottom', shape='straight', waterlogged=False)
+        for y in range(1, h): S.put(x, g + y, z, 'cut_sandstone' if y % 3 else 'sandstone', True)
+        if h > 5:
+            S.put(x, g + h, z, 'waxed_cut_copper_slab', True, type='bottom', waterlogged=False)
+            for y in (h - 1, h - 3): S.put(x, g + y, z + 1, 'blue_wall_banner', True, facing='south')
+        else: S.put(x, g + h, z, 'sandstone_slab', True, type='bottom', waterlogged=False); S.put(x + 2, S.top(x + 2, z + 1, 7), z + 1, 'cut_sandstone', True)
+    for _ in range(4000):
+        if len(pots) > 130: break
+        a = r.uniform(-math.pi, math.pi); d = 17.6 + r.normal(0, 1.9); x, z = math.floor(d * math.sin(a)), math.floor(d * math.cos(a))
+        if d < 15.8 or z > 8 and abs(x) < 4.5 or z < -11 and abs(x) < 10.5 or abs(math.sin(a * 2.5 + .7)) < .28: continue
+        y = S.top(x, z, 6); k = S.key(x, y, z)
+        if k in pots or not S.solid(x, y - 1, z) or S.get(x, y - 1, z) == 'decorated_pot' or S.get(x, y, z) != 'air': continue
+        S.b[k] = ('decorated_pot', {'facing': ('north', 'south', 'east', 'west')[int(r.integers(4))], 'cracked': 'false', 'waterlogged': 'false'}); pots.append(k)
+    x, z = -17, 16; y = S.top(x, z, 6)                                             # they meant to go on in the morning
+    for dx, dz, n, st in ((3, -3, 'campfire', dict(facing='north', lit=False, signal_fire=False, waterlogged=False)), (1, -5, 'skeleton_skull', dict(rotation=6, powered=False)), (5, -2, 'skeleton_skull', dict(rotation=3, powered=False)), (4, -5, 'blue_carpet', {}), (5, -5, 'blue_carpet', {})):
+        q = S.top(x + dx, z + dz, 6)
+        if S.solid(x + dx, q - 1, z + dz): S.put(x + dx, q, z + dz, n, **st)
+    for i in range(60):
+        a, d = r.uniform(0, 6.283), r.uniform(22, 38); x, z = d * math.sin(a), d * math.cos(a); y = S.top(x, z, 8)
+        if S.get(x, y - 1, z) == 'sand' and S.get(x, y, z) == 'air': S.put(x, y, z, 'dead_bush')
+    return pots
+
+
 def house(S, x0, z0, L, w, turned, W):
     """A house up to its eaves in the water: gable roof with holes, the beams showing, a chimney."""
     r = S.rng; at = (lambda a, c: (x0 + c, z0 + a)) if turned else (lambda a, c: (x0 + a, z0 + c)); f = (('south', 'north') if turned else ('east', 'west')); ax = 'x' if turned else 'z'

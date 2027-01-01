@@ -73,7 +73,7 @@ Rode no servidor de teste o comando de auditoria (`/heartforge auditgear`, só p
 equipamento e a era em que caiu. Item forte de mod novo cai, por padrão, na era I, e é aí que mora o perigo.
 Classifique cada um em `gen_tiers.py` antes de publicar.
 
-## Guardiões (Cavaleiro sem Juramento, Sineiro Afogado, Coroado do Inverno)
+## Guardiões (Cavaleiro sem Juramento, Sineiro Afogado, Coroado do Inverno, Guarda da Seara, Rei Que Não Foi Posto no Chão)
 
 A força acompanha a era do mundo no momento em que o guardião acorda. Valores em `guardian/Guardian.java`.
 
@@ -139,6 +139,20 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   Passa com o tempo ou perto do fogo, e roupa de couro protege, como sempre. Alcance medido sem zona morta de 1 a 5,5 blocos.
   Prêmio igual ao dos outros, com gelo compacto no lugar do ferro e um chifre ou um sino.
   Quando ele cai, a neve do Círculo derrete e o chão floresce (só no Círculo, uma vez).
+- **Guarda da Seara** (mesma vida e mesmo golpe da tabela). Mantém todos no comprimento da foice, e onde ele não está, sai do
+  chão. Parte do dano: foices da mão 0,7; estaca 0,75 (quem cola nele); cabo 0,7; ceifada 1,05; ceifa e revés 0,9 e 1,0;
+  debulha 1,45 (pesado, e a foice puxa quem ficou por perto); roda 1,25 (pesado); lança 0,7 a 0,9, na ida e na volta; cinco
+  corvos 0,4 cada (cegam por instantes); some na terra e brota ao lado de alguém, 1,3 (pesado), com o chão mexendo antes.
+  Segunda fase: o trigo das costas pega fogo e os golpes largos queimam; redemoinho 1,1, salto da estaca 1,5 e fúria de
+  quatro golpes. Os corvos fogem do fogo: nessa fase não há mais corvos. Quando ele cai, o trigo da Seara amadurece: cerca
+  de 1.700 pés, uma vez só. É comida que qualquer horta daria, não é item de era seguinte.
+- **Rei Que Não Foi Posto no Chão** (mesma vida e mesmo golpe). Carregado por nove: lento e de alcance enorme. Mão 0,75;
+  estocada 0,85; ceifada 1,05; ceifada e recurso 0,9 e 1,05; espada de cima 1,5 (pesado); o andor que bate no chão 1,5 (pesado, e a
+  onda passa por baixo de quem pula); volta do cortejo 1,25 (pesado); investida 1,35 (pesado); jarros 0,75; Sede: puxa todos,
+  dá lentidão e fome. Enquanto é carregado ele não morre: o andor precisa cair primeiro. Segunda fase: sem pernas, rastejando, mais rápido:
+  garra 0,75, dois cortes 0,85 e 0,95, martelo 1,5, bote 1,4, Sorve (puxa 2 s e estoura, 1,3 a 2,2, só perto dele) e fúria de cinco golpes.
+  Quando ele cai, um palmo de água volta ao poço.
+- Os dois pagam como os outros: 4 a 8 esmeraldas, uma maçã dourada, um livro (15 a 25), fardos de feno ou 3 a 6 barras de ouro, e uma lembrança.
 - **A janela de quem luta**: depois da sequência ele respira de 1,2 a 2 s (0,9 a 1,5 s na segunda fase). Toda onda e toda
   brasa passa por baixo de quem pula. Cada pessoa que cai devolve 8% da vida dele: mandar gente morrendo não o vence.
 - **Não desiste**: a regra que faz sumir a criatura que mata a mesma pessoa duas vezes em 4 minutos não vale para eles.

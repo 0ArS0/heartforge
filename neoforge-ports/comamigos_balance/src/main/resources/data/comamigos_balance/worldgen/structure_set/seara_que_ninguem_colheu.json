@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "comamigos_balance:seara_que_ninguem_colheu",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 16,
+    "salt": 418203920,
+    "exclusion_zone": {
+      "other_set": "comamigos_balance:torre_ultima_chama",
+      "chunk_count": 8
+    }
+  }
+}

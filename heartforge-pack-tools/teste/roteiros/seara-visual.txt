@@ -1,0 +1,75 @@
+# seara posto inteiro no chao, visto de perto, de longe e de cima; quem mora ali desperta, cai, e o trigo amadurece.
+cmd gamemode creative
+cmd difficulty normal
+fly on
+cmd time set 1000
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd weather clear
+cmd kill @e[type=!player]
+cmd fill -40 -61 -40 0 -61 0 minecraft:grass_block
+cmd fill -40 -61 0 0 -61 40 minecraft:grass_block
+cmd fill 0 -61 -40 40 -61 0 minecraft:grass_block
+cmd fill 0 -61 0 40 -61 40 minecraft:grass_block
+cmd place template comamigos_balance:guardian/seara -36 -60 -36
+wait 60
+hud off
+cmd tp @s 0 -56.5 29 180 0
+fly on
+wait 45
+shot seara-entrada
+cmd tp @s 8 -57 9 140 0
+fly on
+wait 45
+shot seara-dentro
+cmd tp @s -3 -56 -6 145 -14
+fly on
+wait 45
+shot seara-moinho
+cmd tp @s 17 -55 0 142 14
+fly on
+wait 45
+shot seara-mesa
+cmd tp @s 32 -32 32 135 40
+fly on
+wait 45
+shot seara-cima
+cmd tp @s -16 -57 12 -120 4
+fly on
+wait 45
+shot seara-trigo
+cmd time set 14000
+cmd tp @s 0 -56.5 29 180 0
+fly on
+wait 45
+shot seara-noite
+cmd time set 1000
+cmd tp @s 0 -58 15 180 0
+wait 20
+cmd gamemode survival
+cmd effect give @s minecraft:resistance infinite 4 true
+walk on
+wait 25
+walk off
+wait 90
+view 1
+wait 30
+shot seara-desperta
+view 0
+cmd gamemode creative
+fly on
+cmd tp @s 9 -54 11 142 10
+fly on
+cmd damage @e[type=comamigos_balance:guarda_da_seara,limit=1] 3000 minecraft:player_attack by @s
+wait 40
+burst seara-meio 6
+wait 200
+cmd damage @e[type=comamigos_balance:guarda_da_seara,limit=1] 3000 minecraft:player_attack by @s
+burst seara-queda 16
+wait 520
+shot seara-depois
+cmd tp @s 32 -32 32 135 40
+fly on
+wait 60
+shot seara-depois-cima
+quit

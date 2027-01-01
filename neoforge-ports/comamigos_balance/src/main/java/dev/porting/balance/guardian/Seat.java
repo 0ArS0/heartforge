@@ -40,12 +40,18 @@ public final class Seat extends BlockEntity {
     public Seat(BlockPos pos, BlockState state) { super(Guardians.SEAT_TYPE.get(), pos, state); }
 
     private boolean knight() { return getBlockState().is(Guardians.SEAT_KNIGHT.get()); }
+    private boolean straw() { return getBlockState().is(Guardians.SEAT_STRAW.get()); }
+    private boolean king() { return getBlockState().is(Guardians.SEAT_KING.get()); }
     private boolean crowned() { return getBlockState().is(Guardians.SEAT_CROWNED.get()); }
 
     static void tick(Level l, BlockPos pos, BlockState state, Seat seat) {
         ServerLevel level = (ServerLevel) l;
         if (seat.dims > 0 && --seat.dims == 0) seat.dim(level);
-        if (seat.spring > 0 && seat.spring < 90 && ++seat.spring % 3 == 0) seat.thaw(level, seat.spring / 3);
+        if (seat.spring > 0 && seat.spring < 90 && ++seat.spring % 3 == 0) {
+            if (seat.king()) seat.fills(level, seat.spring / 3);
+            else if (seat.straw()) seat.reaps(level, seat.spring / 3);
+            else seat.thaw(level, seat.spring / 3);
+        }
         if (seat.fallen || level.getGameTime() % 20 != (pos.hashCode() & 15)) return;
         Guardian g = seat.guardian;
         if (g != null && g.isRemoved()) g = seat.guardian = null;
@@ -53,7 +59,7 @@ public final class Seat extends BlockEntity {
         for (var p : level.players()) if (!p.isSpectator()) near = Math.min(near, p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5));
         if (g == null) {
             if (near > CALLS * CALLS || level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
-            g = (seat.knight() ? Guardians.KNIGHT : seat.crowned() ? Guardians.CROWNED : Guardians.RINGER).get().create(level);
+            g = (seat.knight() ? Guardians.KNIGHT : seat.crowned() ? Guardians.CROWNED : seat.straw() ? Guardians.STRAW : seat.king() ? Guardians.KING : Guardians.RINGER).get().create(level);
             if (g == null) return;
             float yaw = state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot();
             g.moveTo(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, yaw, 0);
@@ -95,9 +101,49 @@ public final class Seat extends BlockEntity {
         if (r % 4 == 1) level.playSound(null, worldPosition, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 2f, 0.7f);
     }
 
+    /** He watched it for somebody, and now it can be had: what was left standing dry turns to ripe wheat, from where he stood to the fence. */
+    private void reaps(ServerLevel level, int r) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
+            double d = Math.sqrt(dx * dx + dz * dz);
+            if (d > r || d <= r - 1) continue;
+            for (int y = 5; y >= -3; y--) {
+                p.setWithOffset(worldPosition, dx, y, dz);
+                if (!level.isLoaded(p)) break;
+                BlockState s = level.getBlockState(p);
+                if (!s.is(Blocks.WHEAT)) continue;
+                level.setBlock(p, s.setValue(net.minecraft.world.level.block.CropBlock.AGE, 7), 2);
+                if (level.random.nextInt(6) == 0) level.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX() + 0.5, p.getY() + 0.8, p.getZ() + 0.5, 1, 0.3, 0.2, 0.3, 0);
+                break;
+            }
+        }
+        if (r % 4 == 1) level.playSound(null, worldPosition, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 2f, 0.6f);
+    }
+
+    /** What they carried him so far to find: the water comes back to the well, a hand deep, and no further than the first step. */
+    private void fills(ServerLevel level, int r) {
+        if (r > 16) return;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
+            double d = Math.sqrt(dx * dx + dz * dz);
+            if (d > r || d <= r - 1 || d > 15.2) continue;
+            p.setWithOffset(worldPosition, dx, 1, dz);
+            if (!level.isLoaded(p) || !level.getBlockState(p).isAir() || !level.getBlockState(p.below()).isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP)) continue;
+            boolean kept = true;                                                  // never where it would run away
+            for (var side : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                BlockPos q = p.relative(side);
+                if (Math.hypot(q.getX() - worldPosition.getX(), q.getZ() - worldPosition.getZ()) > 15.2 && level.getBlockState(q).getCollisionShape(level, q).isEmpty() && !level.getBlockState(q).is(Blocks.WATER)) kept = false;
+            }
+            if (!kept) continue;
+            level.setBlock(p, Blocks.WATER.defaultBlockState(), 2);
+            if (level.random.nextInt(4) == 0) level.sendParticles(ParticleTypes.SPLASH, p.getX() + 0.5, p.getY() + 1, p.getZ() + 0.5, 4, 0.3, 0.1, 0.3, 0.05);
+        }
+        if (r % 4 == 1) level.playSound(null, worldPosition, SoundEvents.WATER_AMBIENT, SoundSource.BLOCKS, 3f, 0.8f);
+    }
+
     /** The last flame: every fire of the tower, from the top to the ground. */
     private void dim(ServerLevel level) {
-        if (crowned()) spring = 1;
+        if (crowned() || straw() || king()) spring = 1;
         if (!knight()) return;
         List<BlockPos> fires = new ArrayList<>();
         for (BlockPos p : BlockPos.betweenClosed(worldPosition.offset(-26, -4, -26), worldPosition.offset(26, 40, 26))) {

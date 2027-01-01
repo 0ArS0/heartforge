@@ -401,3 +401,10 @@ Confira também se há uma cópia antiga do nosso jar com outro nome em `test-se
 Mirando em pessoa ou criatura que não tem item correspondente, o `ToolboxHandlerClient.onPickItem` do Create 6.0.10 recebe
 `null` e usa mesmo assim. O nosso `ToolboxPickMixin` troca por pilha vazia. Roteiro de teste: `caixa-de-ferramentas.txt`.
 Se o Create for atualizado, rode o roteiro sem o ajuste antes de removê-lo.
+
+## Plantação de construção gerada some em parte do terreno
+
+Trigo e outras plantas perguntam quanta luz há antes de aceitar o lugar. Na geração do mundo a luz ainda não foi
+calculada, e o encaixe do modelo no terreno faz cada bloco se conferir: o que está longe do centro é arrancado. No
+mundo plano, posto por comando, tudo aparece. Saída: `setKnownShape(true)` ao pôr o modelo (ver `guardian/Place.java`),
+com os encaixes de cerca e escada já certos no arquivo. Confira sempre a construção no terreno gerado (`HF_TERRENO`).
