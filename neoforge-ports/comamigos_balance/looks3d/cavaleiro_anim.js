@@ -57,16 +57,17 @@ function curve(k, t) {
 const Rig = {
   load(d) {
     this.names = d.bones.map(b => b[0]); this.ix = {}; this.par = {}; this.piv = {};
-    d.bones.forEach((b, i) => { this.ix[b[0]] = i; this.par[b[0]] = b[1]; this.piv[b[0]] = b[2]; });
+    this.pe = !!d.pe; d.bones.forEach((b, i) => { this.ix[b[0]] = i; this.par[b[0]] = b[1]; this.piv[b[0]] = b[2]; });
     this.softs = d.softs; this.count = d.bones.length + d.softs.reduce((a, s) => a + s.rows * s.cols, 0);
     const limb = (h, k, f, turn) => { // a limb of two bones at rest
       const P = this.piv, H = P[h], K = P[k], F = Array.isArray(f) ? f : P[f], dir = V.norm(V.sub(F, H)), off = V.sub(V.sub(K, H), V.mul(dir, V.dot(V.sub(K, H), dir)));
       const pole = turn || V.norm(off), n = V.cross(dir, V.norm(V.sub(pole, V.mul(dir, V.dot(pole, dir)))));
       return { h, k, H, K, F, a: V.len(V.sub(K, H)), b: V.len(V.sub(F, K)), pole, Bu: M.rt(M.basis(V.sub(K, H), n)), Bl: M.rt(M.basis(V.sub(F, K), n)) };
     };
-    this.limb = {
+    const A = { aL: limb('upL', 'foL', 'haL'), tL: limb('thL', 'shL', [11.8, 19, 6.4]), tR: limb('thR', 'shR', [-11.8, 19, 6.4]), eL: limb('thL', 'shL', 'ftL'), eR: limb('thR', 'shR', 'ftR'), aR: limb('upR', 'foR', 'haR') };
+    if (this.pe) { const pe = ['chest', 'head', 'thR']; this.BODY = [['seat', [0, 32, -3], [0, 42, -3], 7.6], ...this.BODY.filter(b => pe.includes(b[0])), ['shR', [-11.5, 31, 8.6], [-11.6, 22, 6.4], 3.0], ['thL', [6, 38, -1], [11, 33.5, 8.5], 3.6]]; this.limb = A; return; }
+    this.limb = { ...A,
       FL: limb('uFL', 'lFL', 'fFL', [0, 0, 1]), FR: limb('uFR', 'lFR', 'fFR', [0, 0, 1]), HL: limb('uHL', 'lHL', 'fHL', [0, 0, -1]), HR: limb('uHR', 'lHR', 'fHR', [0, 0, -1]),
-      aR: limb('upR', 'foR', 'haR'), aL: limb('upL', 'foL', 'haL'), tL: limb('thL', 'shL', [11.8, 19, 6.4]), tR: limb('thR', 'shR', [-11.8, 19, 6.4])
     };
   },
   bend(B, L, H, F, pole, slip) { // two bones from H that reach for F; slip = how far the shoulder gives
@@ -104,7 +105,7 @@ const Rig = {
     return [G, r, grip];
   },
   shieldOut(B) { // how far the shield is inside the horse or the rider's leg
-    let most = 0, by = null; for (const [b, p, q, k] of this.BODY) { if (b === 'thR' || b === 'shR' || b === 'uHR' || b === 'chest' || b === 'head') continue; const a = M.at(B[b], p), e = M.at(B[b], q); for (const y of [25, 31, 37, 43, 49, 53]) for (const z of [-6, 0, 6, 10]) { const c = M.at(B.foL, [17.0, y, z]), [, t] = this.near(c, V.add(c, [0, 0.01, 0]), a, e), d = V.sub(c, V.add(a, V.mul(V.sub(e, a), t))), l = V.len(d), deep = k + 0.8 - l; if (deep > 0) { const e = M.rv(B.body.r, [1, 0, 0]), sd = V.dot(d, e), need = Math.sqrt(Math.max(0, (k + 0.8) ** 2 - Math.max(0, l * l - sd * sd))) - sd; if (need > most) { most = need; by = V.mul(e, need); } } } } return by;
+    let most = 0, by = null; for (const [b, p, q, k] of this.BODY) { if (b === 'thR' || b === 'shR' || b === 'uHR' || b === 'chest' || b === 'head' || b === 'thL') continue; const a = M.at(B[b], p), e = M.at(B[b], q); for (const y of [25, 31, 37, 43, 49, 53]) for (const z of [-6, 0, 6, 10]) { const c = M.at(B.foL, [17.0, y, z]), [, t] = this.near(c, V.add(c, [0, 0.01, 0]), a, e), d = V.sub(c, V.add(a, V.mul(V.sub(e, a), t))), l = V.len(d), deep = k + 0.8 - l; if (deep > 0) { const e = M.rv(B.body.r, [1, 0, 0]), sd = V.dot(d, e), need = Math.sqrt(Math.max(0, (k + 0.8) ** 2 - Math.max(0, l * l - sd * sd))) - sd; if (need > most) { most = need; by = V.mul(e, need); } } } } return by;
   },
   solve(P) {
     const B = {}, g = k => P[k] || 0, pv = this.piv, L = this.limb, joint = (up, name, x, y, z) => M.mul(up, M.about(pv[name], M.rot(x, y, z)));
@@ -112,6 +113,7 @@ const Rig = {
     let b = M.mul(root, M.move([g('bx'), g('by'), g('bz')]));
     if (g('rear')) b = M.mul(b, M.about([0, 22, -17], M.rx(-g('rear'))));
     if (g('buck')) b = M.mul(b, M.about([0, 23, 14], M.rx(g('buck'))));
+    let seat; if (this.pe) { seat = B.body = null; } else {
     const body = B.body = joint(b, 'body', g('brx'), g('bry'), g('brz')), rump = B.rump = joint(body, 'rump', g('rrx'), g('rry'), g('rrz'));
     B.neck1 = joint(body, 'neck1', g('n1x'), g('n1y'), g('n1z')); B.neck2 = joint(B.neck1, 'neck2', g('n2x'), g('n2y'), g('n2z'));
     B.hhead = joint(B.neck2, 'hhead', g('hdx'), g('hdy'), g('hdz')); B.jaw = joint(B.hhead, 'jaw', g('jaw'), 0, 0);
@@ -121,10 +123,19 @@ const Rig = {
       const r = M.rmul(M.mix(root.r, body.r, w), M.rx(g(k + 'p'))), F = this.bend(B, l, M.at(up, l.H), V.add(s, M.rv(r, [0, 6, -1])), M.rv(body.r, l.pole), 5.5);
       B['f' + k] = { r, t: V.sub(F, M.rv(r, heel)) };
     }
-    const seat = B.seat = M.mul(body, M.mul(M.move([g('sx'), g('sy'), g('sz')]), M.about(pv.seat, M.rot(g('srx'), g('sry'), g('srz')))));
+    }
+    const P_Y = g('y'), own = M.mul(M.move([g('sx'), g('sy'), g('sz')]), M.about(pv.seat, M.rot(g('srx'), g('sry'), g('srz')))), ape = this.pe ? 1 : clamp(g('ape'), 0, 1);      // ape = how much he stands on his own feet
+    if (ape > 0) { const on = M.mul(M.mul(root, M.mul(M.move([g('qx') + (this.pe ? g('bx') * 0.5 : 0), g('qy') - 7.4, g('qz') + 3]), M.about(pv.seat, M.rot(g('qrx'), g('qry') + (this.pe ? g('bry') : 0), g('qrz') + (this.pe ? g('brz') * 0.4 : 0))))), own); if (this.pe) seat = B.body = on; else { const m = M.mul(B.body, own), r = M.mix(m.r, on.r, ape), at = V.mix(M.at(m, pv.seat), M.at(on, pv.seat), ape); seat = { r, t: V.sub(at, M.rv(r, pv.seat)) }; } } else seat = M.mul(B.body, own);
+    B.seat = seat; const body = B.body;
     const torso = B.torso = joint(seat, 'torso', g('tx'), g('ty'), g('tz')), chest = B.chest = joint(torso, 'chest', g('cx'), g('cy'), g('cz'));
     B.head = joint(chest, 'head', g('hx'), g('hy'), g('hz'));
-    for (const k of ['tL', 'tR']) this.bend(B, L[k], M.at(seat, L[k].H), M.at(body, L[k].F), M.rv(seat.r, L[k].pole), 2);
+    for (const k of ['L', 'R']) {
+      const s = k === 'L' ? 1 : -1, h = pv['ft' + k]; if (!ape) { const l = L['t' + k]; this.bend(B, l, M.at(seat, l.H), M.at(body, l.F), M.rv(seat.r, l.pole), 2); B['ft' + k] = B['sh' + k]; continue; }
+      const q = 'p' + k, l = L['e' + k], ball = [h[0], 15, h[2] + 5], on0 = M.at(root, [s * 7.2 + g(q + 'x'), g(q + 'y'), 3 + g(q + 'z')]), hip = M.at(seat, l.H); let r0, a0, tip = g(q + 'p'); // a leg that does not reach lifts the heel
+      for (let i = 0; i < 12; i++) { r0 = M.rmul(root.r, M.rmul(M.ry(s * 14 + g(q + 'o')), M.rx(tip))); a0 = V.add(on0, M.rv(r0, V.sub(h, ball))); if (V.len(V.sub(a0, hip)) < l.a + l.b - 0.1 || tip >= 66 || on0[1] > P_Y + 3) break; tip += 6; }
+      const r = ape < 1 ? M.mix(body.r, r0, ape) : r0, a = ape < 1 ? V.mix(M.at(body, h), a0, ape) : a0, pole = V.norm(V.add(V.mul(M.rv(M.rmul(root.r, M.ry(s * (16 + g(q + 'k')) + g(q + 'o') * 0.6)), [0, 0, 1]), ape), V.mul(M.rv(seat.r, l.pole), 1 - ape + 0.001)));
+      const F = this.bend(B, l, M.at(seat, l.H), a, pole, 2.5); B['ft' + k] = { r, t: V.sub(F, M.rv(r, h)) };
+    }
     // the weapon leads, the arm follows: yaw, pit and spin are where the shaft points, whatever the horse does under it
     const c = k => P[k] === undefined ? { yaw: -45, pit: 20, spin: 45 }[k] : P[k], wr = M.rmul(M.rmul(root.r, M.ry(g('bry'))), M.rmul(M.ry(c('yaw')), M.rmul(M.rx(c('pit')), M.ry(c('spin')))));
     const sh = M.at(chest, L.aR.H), rest = [-13.6, 42.8, 9.6]; let wrr = wr, G = M.at(chest, V.add(rest, [g('wx'), g('wy'), g('wz')]));
@@ -139,6 +150,7 @@ const Rig = {
     let hl = V.mix(M.at(chest, V.add(pv.haL, lo)), hang, lw), poleL = V.mix(pL, M.rv(root.r, L.aL.pole), lw), HL = this.bend(B, L.aL, sl, hl, poleL, 2.5);
     for (let i = 0; i < 5; i++) { const by = this.shieldOut(B); if (!by) break; hl = V.add(HL, V.mul(by, 1.1)); HL = this.bend(B, L.aL, V.add(sl, V.mul(by, 0.25)), hl, V.add(poleL, V.mul(by, 0.06)), 2.5); }
     B.haL = { r: B.foL.r, t: V.sub(HL, M.rv(B.foL.r, pv.haL)) };
+    if (!this.pe) { const w = ease(0.02, 0.3, ape), h = pv.haL, r = M.mix(B.haL.r, B.body.r, w), a = V.mix(M.at(B.haL, h), M.at(B.body, [0, 38, 6]), w); B.redea = { r, t: V.sub(a, M.rv(r, h)) }; }
     for (const k of ['R', 'L']) { const r = M.mix(chest.r, B['up' + k].r, 0.42), p = pv['pau' + k]; B['pau' + k] = { r, t: V.sub(M.at(chest, p), M.rv(r, p)) }; }
     return B;
   }
@@ -147,6 +159,7 @@ const Rig = {
 // ------------------------------------------------------------------------------------------------ cloth, hair, lantern
 const Cloth = {
   SOLID: [['rump', [0, 29.5, -19], [0, 28.5, -8], 9.6], ['body', [0, 28.5, -6], [0, 28, 15], 9.0], ['torso', [0, 38, -3], [0, 42, -3], 6.8], ['chest', [0, 47, -3], [0, 53, -3], 7.4], ['upL', [10.6, 52, -3], [14.6, 43, 0], 3.2], ['upR', [-10.6, 52, -3], [-15.4, 43.5, -0.5], 3.2],
+  ['seat', [0, 32, -3], [0, 40, -3], 7.4], ['shL', [11.4, 32, 8.6], [11.7, 18, 6.4], 3.2], ['shR', [-11.4, 32, 8.6], [-11.7, 18, 6.4], 3.2],
   ['thL', [6, 38, -1], [11.2, 33.4, 9], 3.6], ['thR', [-6, 38, -1], [-11.2, 33.4, 9], 3.6], ['neck1', [0, 34, 16], [0, 42, 21], 5.2], ['neck2', [0, 42, 21], [0, 50, 25], 4.4], ['uHL', [5.6, 25, -17], [6.2, 14.5, -22], 4.0], ['uHR', [-5.6, 25, -17], [-6.2, 14.5, -22], 4.0]],
   build() {
     this.nets = Rig.softs.map(s => {
@@ -159,7 +172,7 @@ const Cloth = {
         if (r > 1) link(id(r - 2, c), id(r, c), 0.10);
       }
       net.br = s.rest.map((_, i) => M.rt(this.frame(s, s.rest, i, [1, 0, 0])));
-      net.on = s.name === 'cape' ? ['rump', 'body', 'torso', 'chest', 'upL', 'upR', 'thL', 'thR'] : s.name === 'tail' ? ['rump', 'uHL', 'uHR'] : s.name.startsWith('hangH') ? ['rump', 'uHL', 'uHR'] : s.name.startsWith('hangF') ? ['body'] : s.name.startsWith('mane') ? ['neck1', 'neck2', 'body'] : s.name === 'plume' ? ['chest'] : [];
+      net.on = s.name === 'cape' ? ['rump', 'body', 'torso', 'chest', 'upL', 'upR', 'thL', 'thR', ...(Rig.pe ? ['seat', 'shL', 'shR'] : [])] : s.name === 'tail' ? ['rump', 'uHL', 'uHR'] : s.name.startsWith('hangH') ? ['rump', 'uHL', 'uHR'] : s.name.startsWith('hangF') ? ['body'] : s.name.startsWith('mane') ? ['neck1', 'neck2', 'body'] : s.name === 'plume' ? ['chest'] : [];
       net.pad = s.name === 'cape' ? 2.2 : s.name.startsWith('hang') ? 0.2 : 0.6;
       return net;
     });
@@ -173,7 +186,7 @@ const Cloth = {
   blend(pin, B) { const r = new Array(9).fill(0), t = [0, 0, 0]; for (let k = 0; k < 4; k++) { const w = pin[1][k]; if (!w) continue; const m = B[Rig.names[pin[0][k]]]; for (let i = 0; i < 9; i++) r[i] += m.r[i] * w; for (let i = 0; i < 3; i++) t[i] += m.t[i] * w; } return { r, t }; },
   reset(B) { for (const n of this.nets) { n.p = n.rest.map((v, i) => M.at(this.blend(n.s.pins[i % n.s.cols], B), v)); n.q = n.p.map(v => v.slice()); } this.lamp.last = null; Object.assign(this.lamp, { a: 0, b: 0, va: 0, vb: 0, v: null }); },
   step(B, dt, wind) {
-    this.time += dt; const T = this.time, solid = {}; for (const [b, p, q, r] of this.SOLID) (solid[b] = solid[b] || []).push([M.at(B[b], p), M.at(B[b], q), r]);
+    this.time += dt; const T = this.time, solid = {}; for (const [b, p, q, r] of this.SOLID) if (Rig.ix[b] !== undefined) (solid[b] = solid[b] || []).push([M.at(B[b], p), M.at(B[b], q), r]);
     for (const n of this.nets) {
       const s = n.s, C = s.cols, held = s.held * C, pin = []; for (let c = 0; c < held; c++) pin.push(this.blend(s.pins[c], B));
       for (let i = 0; i < held; i++) { n.q[i] = n.p[i]; n.p[i] = M.at(pin[i], n.rest[i]); }
@@ -189,7 +202,7 @@ const Cloth = {
           const c = (e - l) / e * (e > l ? k : k * 0.35) / (fa + fb); if (fa) n.p[a] = V.add(n.p[a], V.mul(d, c)); if (fb) n.p[b] = V.sub(n.p[b], V.mul(d, c));
         }
         if (it % 2 === 0) for (let i = held; i < n.n; i++) {
-          for (const k of n.on) for (const [a, b, r] of solid[k]) {
+          for (const k of n.on) for (const [a, b, r] of solid[k] || []) {
             const ab = V.sub(b, a), t = clamp(V.dot(V.sub(n.p[i], a), ab) / V.dot(ab, ab), 0, 1), c = V.add(a, V.mul(ab, t)), d = V.sub(n.p[i], c), l = V.len(d), R = r + n.pad;
             if (l < R) { n.p[i] = V.add(c, V.mul(d, R / (l || 1))); n.q[i] = V.mix(n.q[i], n.p[i], 0.25); }
           }
@@ -197,11 +210,11 @@ const Cloth = {
         }
       }
     }
-    const L = this.lamp, h = M.at(B.body, Rig.piv.lantern); if (L.last) { const v = V.mul(V.sub(h, L.last), 1 / dt), a = L.v ? V.mul(V.sub(v, L.v), 1 / dt) : [0, 0, 0]; L.v = v; L.va += (-58 * L.a - 1.6 * L.va + clamp(a[2], -900, 900) * 0.055) * dt; L.vb += (-58 * L.b - 1.6 * L.vb - clamp(a[0], -900, 900) * 0.055) * dt; L.a = clamp(L.a + L.va * dt, -1.1, 1.1); L.b = clamp(L.b + L.vb * dt, -0.5, 0.25); } L.last = h;
+    if (Rig.pe) return; const L = this.lamp, h = M.at(B.body, Rig.piv.lantern); if (L.last) { const v = V.mul(V.sub(h, L.last), 1 / dt), a = L.v ? V.mul(V.sub(v, L.v), 1 / dt) : [0, 0, 0]; L.v = v; L.va += (-58 * L.a - 1.6 * L.va + clamp(a[2], -900, 900) * 0.055) * dt; L.vb += (-58 * L.b - 1.6 * L.vb - clamp(a[0], -900, 900) * 0.055) * dt; L.a = clamp(L.a + L.va * dt, -1.1, 1.1); L.b = clamp(L.b + L.vb * dt, -0.5, 0.25); } L.last = h;
   },
   bones(B, out) { // matrices of every bone and node, three rows each
     const put = (i, m) => { const o = i * 12; for (let r = 0; r < 3; r++) { out[o + r * 4] = m.r[r * 3]; out[o + r * 4 + 1] = m.r[r * 3 + 1]; out[o + r * 4 + 2] = m.r[r * 3 + 2]; out[o + r * 4 + 3] = m.t[r]; } };
-    const h = Rig.piv.lantern; B.lantern = { r: M.rmul(B.root.r, M.rot(this.lamp.a / rad, 0, this.lamp.b / rad)), t: null }; B.lantern.t = V.sub(M.at(B.body, h), M.rv(B.lantern.r, h));
+    if (!Rig.pe) { const h = Rig.piv.lantern; B.lantern = { r: M.rmul(B.root.r, M.rot(this.lamp.a / rad, 0, this.lamp.b / rad)), t: null }; B.lantern.t = V.sub(M.at(B.body, h), M.rv(B.lantern.r, h)); }
     Rig.names.forEach((n, i) => B[n] && put(i, B[n]));
     for (const n of this.nets) { const side = M.rv(this.blend(n.s.pins[0], B).r, [1, 0, 0]); for (let i = 0; i < n.n; i++) { const r = M.rmul(this.frame(n.s, n.p, i, side), n.br[i]); put(n.s.first + i, { r, t: V.sub(n.p[i], M.rv(r, n.rest[i])) }); } }
   }

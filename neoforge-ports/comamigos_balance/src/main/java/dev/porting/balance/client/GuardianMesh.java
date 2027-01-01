@@ -106,10 +106,10 @@ final class GuardianMesh {
 
         /**
          * bones: 12 numbers for each (turn by rows, with its place at the end of each row), in his own space. eye: where who looks is in that space, or null
-         * to draw every side. eyes: light of what shines in him; gone: how much of him is no more.
+         * to draw every side. eyes: light of what shines in him; gone: how much of him is no more; only: the bones that go, when not all of him does.
          */
-        void draw(VertexConsumer out, Matrix4f at, Matrix3f turn, float[] bones, Vector3f eye, int light, int overlay, float eyes, float gone, boolean fire) {
-            float cut = gone <= 0.001f ? -1 : gone * 1.35f;
+        void draw(VertexConsumer out, Matrix4f at, Matrix3f turn, float[] bones, Vector3f eye, int light, int overlay, float eyes, float gone, boolean fire, boolean[] only) {
+            float all = gone <= 0.001f ? -1 : gone * 1.35f;
             float e = Mth.clamp(eyes, 0, 1.25f);
             int glow = 0xFF000000 | (int) (255 * Math.min(1, 0.22f + 0.78f * e)) * 0x010101;
             int hot = fire ? 0xFFFFD9A0 : 0xFFB8FFF0;
@@ -118,6 +118,7 @@ final class GuardianMesh {
             Vector3f n = new Vector3f();
             for (Group g : groups) {
                 int b = g.bone * 12;
+                float cut = only == null || only[g.bone] ? all : -1;
                 float r00 = bones[b], r01 = bones[b + 1], r02 = bones[b + 2], tx = bones[b + 3], r10 = bones[b + 4], r11 = bones[b + 5], r12 = bones[b + 6], ty = bones[b + 7],
                         r20 = bones[b + 8], r21 = bones[b + 9], r22 = bones[b + 10], tz = bones[b + 11];
                 int axis = g.dir >> 1;
@@ -148,6 +149,7 @@ final class GuardianMesh {
             float[] q = new float[12];
             for (int i = 0; i < soft; i++) {
                 int k = kind[i], colour = k == 2 ? glow : 0xFFFFFFFF, lit = k == 2 ? LightTexture.FULL_BRIGHT : light;
+                float cut = only == null || only[bone[i * 16] & 255] ? all : -1;
                 if (cut > 0 && k != 3) {
                     float left = stay[i] - cut;
                     if (left < 0) continue;

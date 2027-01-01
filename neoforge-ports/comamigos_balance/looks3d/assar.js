@@ -1,13 +1,13 @@
 // Records the approved movements, cloth, chain and bell already settled, for the game to play back: nothing is simulated there.
-// usage: node assar.js cavaleiro|sineiro <page.html with the data> <out file>
+// usage: node assar.js cavaleiro|andante|sineiro <page.html with the data> <out file>
 const fs = require('fs'), vm = require('vm'), path = require('path'), zlib = require('zlib');
-const [, , who, page, out] = process.argv, ringer = who === 'sineiro', read = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+const [, , who, page, out] = process.argv, ringer = who === 'sineiro', walks = who === 'andante', read = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 const data = JSON.parse(fs.readFileSync(page, 'utf8').match(/id="dados">(.*?)<\/script>/s)[1]);
-vm.runInThisContext((ringer ? ['motor.js', 'sineiro_anim.js'] : ['cavaleiro_anim.js']).map(read).join('\n') + `\nObject.assign(globalThis, { V, M, clamp, ease, Rig, CLIPS, pose, Body: ${ringer ? 'Hang' : 'Cloth'}, Nets: ${ringer ? 'Nets' : 'Cloth'} });`);
+vm.runInThisContext((ringer ? ['motor.js', 'sineiro_anim.js'] : ['cavaleiro_anim.js', 'andante_anim.js']).map(read).join(`\n${walks ? 'Rig.pe = true;' : ''}\n`) + `\nObject.assign(globalThis, { V, M, clamp, ease, Rig, CLIPS, pose, Body: ${ringer ? 'Hang' : 'Cloth'}, Nets: ${ringer ? 'Nets' : 'Cloth'} });`);
 Rig.load(data); if (ringer) Nets.load(data, Rig.names); else Nets.build();
 const H = 1 / 120, FPS = 30, EVERY = 4, names = Rig.names, W = (V0 => V0)(0);
 const keep = names.map((n, i) => [n, i]).filter(([n]) => n !== 'alvo' && n !== 'root');
-const foot = ringer ? null : ['FL', 'FR', 'HL', 'HR'];
+const foot = ringer ? null : walks ? ['pL', 'pR'] : ['FL', 'FR', 'HL', 'HR'], sola = (B, q) => q[0] === 'p' ? M.at(B['ft' + q[1]], [Rig.piv['ft' + q[1]][0], 14.5, Rig.piv['ft' + q[1]][2] + 4]) : M.at(B['f' + q], [Rig.piv['f' + q][0], 0, Rig.piv['f' + q][2] + 1]);
 const buf = []; const u8 = v => buf.push(Buffer.from([v])), i16 = v => { const b = Buffer.alloc(2); b.writeInt16BE(v); buf.push(b); }, f32 = v => { const b = Buffer.alloc(4); b.writeFloatBE(v); buf.push(b); }, str = s => { const b = Buffer.from(s, 'utf8'); i16(b.length); buf.push(b); };
 const quat = r => { const t = r[0] + r[4] + r[8]; let q; if (t > 0) { const s = Math.sqrt(t + 1) * 2; q = [(r[7] - r[5]) / s, (r[2] - r[6]) / s, (r[3] - r[1]) / s, s / 4]; } else if (r[0] > r[4] && r[0] > r[8]) { const s = Math.sqrt(1 + r[0] - r[4] - r[8]) * 2; q = [s / 4, (r[1] + r[3]) / s, (r[2] + r[6]) / s, (r[7] - r[5]) / s]; } else if (r[4] > r[8]) { const s = Math.sqrt(1 + r[4] - r[0] - r[8]) * 2; q = [(r[1] + r[3]) / s, s / 4, (r[5] + r[7]) / s, (r[2] - r[6]) / s]; } else { const s = Math.sqrt(1 + r[8] - r[0] - r[4]) * 2; q = [(r[2] + r[6]) / s, (r[5] + r[7]) / s, s / 4, (r[3] - r[1]) / s]; } const l = Math.hypot(...q); return q.map(v => v / l); };
 function step(c, P, B, v) { if (ringer) return Body.step(B, P, H, [14, 0, -20 - 1.5 * v]); Body.step(B, H, [24, 0, -46 - 1.75 * v]); return 0; }
@@ -29,7 +29,7 @@ function where(kind, arg, B, c) { // where it happens, for dust, water and sound
     return B.ball;
   }
   if (kind === 'brasa' || kind === 'roda' && c.fase === 1) return [B.root.t[0], 0, B.root.t[2] + 18];
-  if (typeof arg === 'string') return at('f' + arg, [Rig.piv['f' + arg][0], 0, Rig.piv['f' + arg][2] + 1]);
+  if (typeof arg === 'string') return sola(B, arg);
   return at('arma', [0, 46 + 38, 8]);
 }
 const rows = {};
@@ -47,7 +47,7 @@ for (const name of list) {
       for (const e of c.ev) if (e[0] > at - H / 2 && e[0] <= at + H / 2) { const a = typeof e[2] === 'string' ? e[2] : '', s = typeof e[2] === 'number' ? e[2] : e[3] || 1, stop = typeof e[2] === 'number' ? e[3] || 0 : 0; if (e[1] === 'dobre') Body.va += 130 * s; ev.push([at, e[1], a, s, stop, where(e[1], e[2], B, c)]); }
       if (rang > 0 && !(P.solta > 0.3)) ev.push([at, 'tine', '', rang, 0, where('tine', 0, B, c)]);
     }
-    if (foot) for (const k of foot) { const p = M.at(B['f' + k], [Rig.piv['f' + k][0], 0, Rig.piv['f' + k][2] + 1]), up = p[1] > 1.2; if (live && was[k] && !up && (v > 0 || name === 'investida')) ev.push([at, 'casco', k, v > 100 || name === 'investida' ? 1.3 : 1, 0, p]); was[k] = up; }
+    if (foot) for (const k of foot) { const p = sola(B, k), up = p[1] > 1.2; if (live && was[k] && !up && (v > 0 || walks || name === 'investida')) ev.push([at, walks ? 'bota' : 'casco', k, v > (walks ? 60 : 100) || name === 'investida' ? 1.3 : 1, 0, p]); was[k] = up; }
     if (i >= 0 && i % EVERY === 0) rec.push(frame(P, B));
   }
   if (c.loop) { for (let i = 0; i < tail; i++) { const w = i / tail, a = rec[i], b = rec[F + i]; for (let k = 0; k < a.length; k++) a[k] = b[k] + (a[k] - b[k]) * w; } rec.length = F; }

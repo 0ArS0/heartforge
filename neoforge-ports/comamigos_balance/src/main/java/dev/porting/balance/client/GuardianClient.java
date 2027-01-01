@@ -64,7 +64,22 @@ public final class GuardianClient {
         float yaw, look, lookO, tilt, tiltO;
         final List<dev.porting.balance.guardian.Wave> waves = new ArrayList<>();  // what he let loose and still runs over the ground
 
+        final Motion of;
+
+        void comes(Shown old) {
+            for (int i = 0; i < of.bones.length; i++) for (int k = 0; k < old.of.bones.length; k++) if (of.bones[i].equals(old.of.bones[k])) System.arraycopy(old.mix, Motion.BONES + k * 7, mix, Motion.BONES + i * 7, 7);
+            int a = Motion.BONES + of.bones.length * 7, b = Motion.BONES + old.of.bones.length * 7;
+            for (Motion.Net n : of.nets) for (Motion.Net o : old.of.nets)
+                if (java.util.Arrays.equals(n.rest(), o.rest())) System.arraycopy(old.mix, b + o.first() * 3, mix, a + n.first() * 3, n.rest().length);
+            System.arraycopy(mix, 0, now, 0, mix.length);
+            mix[Motion.EYES] = old.mix[Motion.EYES];
+            look = lookO = old.look;
+            tilt = tiltO = old.tilt;
+            had = true;
+        }
+
         Shown(Motion m) {
+            of = m;
             now = new float[m.width];
             from = new float[m.width];
             mix = new float[m.width];
@@ -72,8 +87,9 @@ public final class GuardianClient {
     }
 
     private static Shown shown(Guardian g) {
-        if (g.shown instanceof Shown s) return s;
+        if (g.shown instanceof Shown s && s.of == g.motion) return s;
         Shown s = new Shown(g.motion);
+        if (g.shown instanceof Shown old && old.had) s.comes(old);                // he has changed bodies: the new one comes out of where the old one was
         s.x = g.getX();
         s.z = g.getZ();
         s.yaw = g.getYRot();
@@ -145,6 +161,7 @@ public final class GuardianClient {
         for (var w : s.waves) wave(g, w);
         if (g.second() && !g.isDeadOrDying()) burns(g, s, c, to);
         if (c.name.startsWith("queda")) leaving(g, c, to);
+        if (c.name.equals("desmonta") && to > 2.5f) ashes(g, s);
         keepOut(g);
     }
 
@@ -190,7 +207,7 @@ public final class GuardianClient {
         Vec3 at = g.position().add(g.turned(e.x(), e.y(), e.z()));
         double x = at.x, y = Math.max(at.y, g.getY()), z = at.z;
         float f = e.force();
-        boolean knight = g.kind == Guardian.Kind.KNIGHT;
+        boolean knight = g.knight();
         shown(g).waves.addAll(dev.porting.balance.guardian.Wave.of(g, e));
         GuardianSounds.event(g, c, e.kind(), f, new Vec3(x, y, z));
         switch (e.kind()) {
@@ -199,6 +216,7 @@ public final class GuardianClient {
                 ground(g, x, z, run ? 9 : 6, run ? 0.16f : 0.09f);
                 shake(at, run ? 0.42f : 0.55f, 26);
             }
+            case "bota" -> { ground(g, x, z, f > 1.1f ? 6 : 4, 0.07f); shake(at, 0.22f, 14); }
             case "raspa" -> ground(g, x, z, 5, 0.12f);
             case "freia" -> { ground(g, x, z, 14, 0.2f); shake(at, 0.3f, 18); }
             case "pe" -> {
@@ -304,7 +322,7 @@ public final class GuardianClient {
     /** In the second half the iron burns, and the water does not leave the other one. */
     private static void burns(Guardian g, Shown s, Motion.Clip c, float t) {
         var r = g.getRandom();
-        if (g.kind == Guardian.Kind.KNIGHT) {
+        if (g.knight()) {
             if (c.name.equals("juramento") && t < 1.3f || !s.had) return;
             int bone = g.motion.bone("arma");
             for (int i = 0, n = 4 + Math.round(7 * g.fury()); i < n; i++) {        // the less is left of him, the higher it burns
@@ -319,14 +337,25 @@ public final class GuardianClient {
         }
     }
 
+    /** What is left of the horse goes up, from where it lies. */
+    private static void ashes(Guardian g, Shown s) {
+        var r = g.getRandom();
+        int a = g.motion.bone("rump"), b = g.motion.bone("neck1");
+        for (int i = 0; i < 6; i++) {
+            float[] p = g.motion.point(s.mix, r.nextBoolean() ? a : b, (r.nextFloat() - 0.5f) * 22, 20 + r.nextFloat() * 18, (r.nextFloat() - 0.5f) * 34);
+            Vec3 at = g.position().add(g.turned(p[0], p[1], p[2]));
+            g.level().addParticle(i == 0 ? ParticleTypes.SMALL_FLAME : i % 2 == 0 ? ParticleTypes.WHITE_ASH : ParticleTypes.ASH, at.x, at.y, at.z, 0, 0.05, 0);
+        }
+    }
+
     private static void leaving(Guardian g, Motion.Clip c, float t) {
-        float from = g.kind == Guardian.Kind.KNIGHT ? 5.2f : 6.6f;
+        float from = g.afoot() ? 4.9f : g.knight() ? 5.2f : 6.6f;
         if (t < from || t > c.length) return;
         var r = g.getRandom();
         for (int i = 0; i < 5; i++) {
             Vec3 at = g.position().add(g.turned((r.nextFloat() - 0.5f) * 40, 6 + r.nextFloat() * 60, (r.nextFloat() - 0.5f) * 50));
             g.level().addParticle(r.nextInt(3) == 0 ? ParticleTypes.WHITE_ASH : ParticleTypes.ASH, at.x, at.y, at.z, 0, 0.05, 0);
-            if (i == 0) g.level().addParticle(g.kind == Guardian.Kind.KNIGHT ? ParticleTypes.SMALL_FLAME : ParticleTypes.SCULK_SOUL, at.x, at.y, at.z, 0, 0.04 + r.nextFloat() * 0.03, 0);
+            if (i == 0) g.level().addParticle(g.knight() ? ParticleTypes.SMALL_FLAME : ParticleTypes.SCULK_SOUL, at.x, at.y, at.z, 0, 0.04 + r.nextFloat() * 0.03, 0);
         }
     }
 
@@ -370,7 +399,7 @@ public final class GuardianClient {
     private static final Map<Guardian.Kind, GuardianMesh> MESHES = new EnumMap<>(Guardian.Kind.class);
 
     static final class Body extends EntityRenderer<Guardian> {
-        private static final ResourceLocation[] LOOK = {look("cavaleiro"), look("sineiro")};
+        private static final ResourceLocation[] LOOK = {look("cavaleiro"), look("sineiro"), look("andante")};
         private float[] bones = new float[0];
 
         Body(EntityRendererProvider.Context c) {
@@ -398,7 +427,9 @@ public final class GuardianClient {
             stack.scale(1 / 16f, 1 / 16f, 1 / 16f);
             Matrix4f at = stack.last().pose();
             Matrix3f turn = new Matrix3f(stack.last().normal());
-            shadowStrength = 1 - Mth.clamp(pose[Motion.GONE] * 1.3f, 0, 1);
+            boolean falls = g.clip().name.equals("desmonta");                     // only the horse goes: he stays
+            shadowRadius = g.afoot() ? 0.9f : 1.6f;
+            shadowStrength = falls ? 1 : 1 - Mth.clamp(pose[Motion.GONE] * 1.3f, 0, 1);
             boolean shadow = TakenClient.shadows(), flat = com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix().m33() != 0;
             double far = entityRenderDispatcher.camera == null ? 0 : entityRenderDispatcher.distanceToSqr(g);
             GuardianMesh.Shape shape = shadow || !flat && far > 28 * 28 ? mesh.far : mesh.near;
@@ -406,10 +437,22 @@ public final class GuardianClient {
             if (!shadow && !flat) eye = new Matrix4f(at).invert().transformPosition(new Vector3f());   // the eye, as he sees it: what is turned away is not drawn
             int overlay = OverlayTexture.pack(OverlayTexture.u(0), OverlayTexture.v(g.hurtTime > 6 && !g.isDeadOrDying()));
             VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(g)));
-            shape.draw(out, at, turn, bones, eye, light, overlay, pose[Motion.EYES], pose[Motion.GONE], g.kind == Guardian.Kind.KNIGHT);
+            shape.draw(out, at, turn, bones, eye, light, overlay, pose[Motion.EYES], pose[Motion.GONE], g.knight(), falls ? mount(m) : null);
             if (!shadow) trail(g, partial, at, buffers);
             stack.popPose();
             super.render(g, yaw, partial, stack, buffers, light);
+        }
+
+        private static boolean[] mount;
+
+        /** The bones (and the cloth) of the horse. */
+        private static boolean[] mount(Motion m) {
+            if (mount != null) return mount;
+            java.util.Set<String> his = java.util.Set.of("body", "rump", "neck1", "neck2", "hhead", "jaw", "lantern", "redea");
+            boolean[] is = new boolean[m.bones.length + m.nodes];
+            for (int i = 0; i < m.bones.length; i++) is[i] = his.contains(m.bones[i]) || m.bones[i].matches("[ulf][FH][LR]");
+            for (Motion.Net n : m.nets) for (int i = 0; i < n.rows() * n.cols(); i++) is[m.bones.length + n.first() + i] = is[n.pin()];
+            return mount = is;
         }
 
         /** The air the weapon opens, while it is fast. */
@@ -419,7 +462,7 @@ public final class GuardianClient {
             if (c.trailTo <= 0 || s.clip != c) return;
             float t = time(g, s, c, partial);
             if (t < c.trailFrom || t > c.trailTo + 0.13f) return;
-            boolean knight = g.kind == Guardian.Kind.KNIGHT;
+            boolean knight = g.knight();
             int bone = g.motion.bone(knight ? "arma" : "tongue"), n = 11;
             float y0 = knight ? 66 : 38, y1 = knight ? 99 : 21, zz = knight ? 2 : 0;
             VertexConsumer out = buffers.getBuffer(RenderType.lightning());

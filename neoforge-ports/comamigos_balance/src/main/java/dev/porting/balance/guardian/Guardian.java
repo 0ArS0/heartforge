@@ -47,19 +47,25 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class Guardian extends Monster {
     public enum Kind {
-        KNIGHT("cavaleiro", "juramento", Blow.KNIGHT, Blow.KNIGHT_LATER, 1.25f, 3.2f, 6.5f, 1.15f, BossEvent.BossBarColor.YELLOW, 3.0f, new float[] {-1.7f, 0, 1.6f}, 0.75f),
-        RINGER("sineiro", "cheia", Blow.RINGER, Blow.RINGER_LATER, 1.2f, 2.4f, 4.5f, 1.0f, BossEvent.BossBarColor.BLUE, 3.6f, new float[] {-0.9f, 0.5f}, 1.35f);
+        KNIGHT("cavaleiro", "juramento", Blow.KNIGHT, Blow.KNIGHT_LATER, 1.25f, 3.2f, 6.5f, BossEvent.BossBarColor.YELLOW, 3.0f, new float[] {-1.7f, 0, 1.6f}, 0.75f,
+                Map.of("ceifada", new float[] {0.80f, 0.15f}, "esmagar", new float[] {1.10f, 0.20f}, "escudada", new float[] {0.38f, 0.14f}, "luas", new float[] {0.80f, 0.15f}, "rastro", new float[] {0.92f, 0.18f}, "salto", new float[] {1.00f, 0.16f})),
+        RINGER("sineiro", "cheia", Blow.RINGER, Blow.RINGER_LATER, 1.2f, 2.4f, 4.5f, BossEvent.BossBarColor.BLUE, 3.6f, new float[] {-0.9f, 0.5f}, 1.35f, Map.of()),
+        /** What the knight becomes when his horse falls; nobody is born like this. */
+        FOOT("andante", "juramento", Blow.FOOT, Blow.FOOT_LATER, 1.15f, 5.0f, 9.0f, BossEvent.BossBarColor.YELLOW, 2.4f, new float[] {0}, 0.45f,
+                Map.of("talho", new float[] {0.48f, 0.12f}, "reves", new float[] {0.46f, 0.12f}, "machado", new float[] {0.80f, 0.14f}, "varrida", new float[] {0.68f, 0.14f}, "rastro", new float[] {0.92f, 0.18f}));
 
         public final String look;
         public final String change;                                               // the movement in which he becomes what he is in the second half
         final List<Blow> blows, all;
-        final float pace, turn, turnBlow, haste;
+        final float pace, turn, turnBlow;
         final BossEvent.BossBarColor color;
         final float stop;                                                         // blocks from the target at which he no longer comes closer
         public final float[] trunk;                                               // circles of his body, along where he looks: nobody stands inside them
         public final float girth;
+        /** Blows he may hold back, or let go early: the instant at which the arm is already up, and how long that moment is in the record. Both sides play it the same. */
+        final Map<String, float[]> holds;
 
-        Kind(String look, String change, List<Blow> blows, List<Blow> later, float pace, float turn, float turnBlow, float haste, BossEvent.BossBarColor color, float stop, float[] trunk, float girth) {
+        Kind(String look, String change, List<Blow> blows, List<Blow> later, float pace, float turn, float turnBlow, BossEvent.BossBarColor color, float stop, float[] trunk, float girth, Map<String, float[]> holds) {
             this.look = look;
             this.change = change;
             this.blows = blows;
@@ -69,11 +75,11 @@ public final class Guardian extends Monster {
             this.pace = pace;
             this.turn = turn;
             this.turnBlow = turnBlow;
-            this.haste = haste;
             this.color = color;
             this.stop = stop;
             this.trunk = trunk;
             this.girth = girth;
+            this.holds = holds;
         }
     }
 
@@ -91,23 +97,24 @@ public final class Guardian extends Monster {
 
     private static final EntityDataAccessor<Integer> LAG = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);    // ticks this blow is held back (below 0: hurried)
     private static final EntityDataAccessor<Boolean> SECOND = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> AFOOT = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.BOOLEAN);   // the horse has fallen
 
     /** What each instant of the movement does on the side of who sees: sound, dust, the ground that shakes. Set by the client. */
     public static Consumer<Guardian> feel = g -> {};
-    /** Blows he may hold back, or let go early: the instant at which the arm is already up, and how long that moment is in the record. Both sides play it the same. */
-    private static final Map<String, float[]> HOLDS = Map.of("ceifada", new float[] {0.80f, 0.15f}, "esmagar", new float[] {1.10f, 0.20f}, "escudada", new float[] {0.38f, 0.14f},
-            "luas", new float[] {0.80f, 0.15f}, "rastro", new float[] {0.92f, 0.18f}, "salto", new float[] {1.00f, 0.16f});
     private static final Set<String> LOOSE = Set.of("onda", "roda", "brasa", "marca", "jorro", "pancada");   // instants at which a movement lets something go over the ground
     private static final int ANSWERS = 2;                                         // after so many answers in a row he has to breathe whole
 
     public Object shown;                                                          // the client's own notes about him
 
-    public final Kind kind;
-    public final Motion motion;
+    public Kind kind;                                                             // changes once: the knight, when his horse falls
+    public Motion motion;
     private Motion.Clip clip;
     private int since;                                                            // tickCount at the start of the movement
-    private final float[] pose, before;
-    private final ServerBossEvent bar;
+    private float[] pose, before;
+    private final ServerBossEvent bar, horse;                                     // his life; what is left of the horse, while somebody is hitting it
+    private float steed = 1;                                                      // of the horse, 1 to 0
+    private int horseHit = -999;
+    private boolean falls, onHorse, whole;                                        // the horse will fall as soon as it can; this harm is the horse's; nothing holds his life back
     private final Map<String, Integer> rested = new HashMap<>();
     private final Set<UUID> struck = new HashSet<>();
     private final Map<UUID, Float> grudge = new HashMap<>();
@@ -151,6 +158,8 @@ public final class Guardian extends Monster {
         clip = motion.clip("vigilia");
         bar = new ServerBossEvent(getDisplayName(), kind.color, BossEvent.BossBarOverlay.PROGRESS);
         bar.setVisible(false);
+        horse = new ServerBossEvent(Component.translatable("comamigos_balance.guardian.horse"), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_6);
+        horse.setVisible(false);
         setPersistenceRequired();
         xpReward = 0;
     }
@@ -167,6 +176,27 @@ public final class Guardian extends Monster {
         b.define(GAZE, 0);
         b.define(SECOND, false);
         b.define(LAG, 0);
+        b.define(AFOOT, false);
+    }
+
+    /** On either of his two bodies: the one that rides and the one that walks. */
+    public boolean knight() { return kind != Kind.RINGER; }
+
+    public boolean afoot() { return kind == Kind.FOOT; }
+
+    /** Another body, with its own record of movements. */
+    private void become(Kind k) {
+        if (kind == k) return;
+        kind = k;
+        motion = Motion.of(k.look);
+        pose = new float[motion.width];
+        before = new float[motion.width];
+        clip = motion.clip("vigilia");
+        refreshDimensions();
+    }
+
+    @Override protected net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose p) {
+        return kind == Kind.FOOT ? net.minecraft.world.entity.EntityDimensions.scalable(1.4f, 3.7f).withEyeHeight(3.2f) : super.getDefaultDimensions(p);
     }
 
     // ---- the movement he is in --------------------------------------------------------------------------------------------------------------------
@@ -177,7 +207,7 @@ public final class Guardian extends Monster {
     public float time(float partial) {
         float t = (tickCount - since + partial) / 20f;
         int lag = entityData.get(LAG);
-        float[] hold = lag == 0 ? null : HOLDS.get(clip.name);
+        float[] hold = lag == 0 ? null : kind.holds.get(clip.name);
         if (hold == null || t <= hold[0]) return t;
         float takes = hold[1] + lag / 20f;
         return t < hold[0] + takes ? hold[0] + (t - hold[0]) * hold[1] / takes : t - lag / 20f;
@@ -214,7 +244,8 @@ public final class Guardian extends Monster {
 
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
-        if (!level().isClientSide || !CLIP.equals(key) && !SINCE.equals(key) || motion == null) return;
+        if (!level().isClientSide || !CLIP.equals(key) && !SINCE.equals(key) && !AFOOT.equals(key) || motion == null) return;
+        if (knight()) become(entityData.get(AFOOT) ? Kind.FOOT : Kind.KNIGHT);
         clip = motion.clips[Math.min(entityData.get(CLIP) & 63, motion.clips.length - 1)];
         int late = entityData.get(SINCE) == Integer.MIN_VALUE ? 0 : (int) level().getGameTime() - entityData.get(SINCE);
         since = tickCount - (late > 12 ? late : 0);                               // the clocks differ by a few ticks; only who arrives midway has to catch up
@@ -235,6 +266,8 @@ public final class Guardian extends Monster {
         wish = Vec3.ZERO;
         if (home == null) settle(blockPosition(), getYRot(), null);
         bar.setProgress(getHealth() / getMaxHealth());
+        horse.setProgress(Mth.clamp(steed, 0, 1));
+        horse.setVisible(awake && kind == Kind.KNIGHT && tickCount - horseHit < 200);
         powers(level);
         float t = time(0);
         if (held != null) {
@@ -248,10 +281,28 @@ public final class Guardian extends Monster {
         }
         if (tickCount - lastHurt > 60) posture = Math.max(0, posture - getMaxHealth() * 0.002f);
         look(level);
+        if (falls && !dismounts() && !clip.name.equals(kind.change) && !clip.name.equals("desafio") && !(clip.name.equals("salto") && t > 0.9f && t < 2.3f)) {
+            falls = false;
+            chained = 0;
+            posture = 0;
+            play("desmonta");
+            return;
+        }
+        if (dismounts()) {                                                        // from one body to the other: he does nothing else until he has both feet on the ground
+            advance(level);
+            if (t < clip.length - 0.1f) return;
+            become(Kind.FOOT);
+            entityData.set(AFOOT, true);
+            rested.clear();
+            landed.clear();
+            play("vigilia");
+            pause = 8;
+            return;
+        }
         if (turning && awake && (clip.loop || t >= clip.length - 0.25f)) {
             turning = false;
             entityData.set(SECOND, true);
-            bar.setColor(kind == Kind.KNIGHT ? BossEvent.BossBarColor.RED : BossEvent.BossBarColor.GREEN);
+            bar.setColor(knight() ? BossEvent.BossBarColor.RED : BossEvent.BossBarColor.GREEN);
             rested.clear();
             marks.clear();
             posture = 0;
@@ -268,9 +319,7 @@ public final class Guardian extends Monster {
             if (blow != null && target != null) {
                 if (t < blow.aims()) face(ahead(target, blow.aims() - t), blow.face(), kind.turnBlow);
                 else if (blow.later() != null && t > blow.later()[0] && t < blow.later()[1]) face(ahead(target, 0.2f), blow.later()[2], kind.turnBlow);
-                if (blow.clip().equals("estocada") && t < 0.36f) stride = Mth.clamp((float) (ahead(target, 0.3f).subtract(position()).horizontalDistance() - 4.4) / 1.9f, 0.1f, 1.35f);
-                if (blow.clip().equals("escudada") && t < 0.50f) stride = Mth.clamp((float) (ahead(target, 0.2f).subtract(position()).horizontalDistance() - 2.1) / 1.7f, 0.1f, 1.5f);
-                if (blow.clip().equals("salto") && t < 1.22f) stride = Mth.clamp((float) (ahead(target, 0.8f).subtract(position()).horizontalDistance() - 3.0) / 12.75f, 0.25f, 1.3f);
+                if (blow.step() != null && t < blow.step().until()) stride = blow.step().of(ahead(target, blow.step().ahead()).subtract(position()).horizontalDistance());
                 if (blow.clip().equals("investida") && second() && t > 1.3f && t < 2.5f && tickCount % 3 == 0) fire(getX(), getZ(), 70);
             }
             advance(level);
@@ -521,8 +570,8 @@ public final class Guardian extends Monster {
         if (entityData.get(GAZE) != id) entityData.set(GAZE, id);
         if (awake && tickCount % 20 == 0) {
             for (ServerPlayer p : level.players()) {
-                if (p.distanceToSqr(this) < KNOWS * KNOWS) bar.addPlayer(p);
-                else bar.removePlayer(p);
+                if (p.distanceToSqr(this) < KNOWS * KNOWS) shows(p);
+                else hides(p);
             }
         }
     }
@@ -543,14 +592,25 @@ public final class Guardian extends Monster {
         archers.clear();
         chained = 0;
         bar.setVisible(true);
-        for (ServerPlayer p : level.players()) if (p.distanceToSqr(this) < KNOWS * KNOWS) bar.addPlayer(p);
+        for (ServerPlayer p : level.players()) if (p.distanceToSqr(this) < KNOWS * KNOWS) shows(p);
         play("desafio");
+    }
+
+    private void shows(ServerPlayer p) {
+        bar.addPlayer(p);
+        if (kind == Kind.KNIGHT) horse.addPlayer(p);
+    }
+
+    private void hides(ServerPlayer p) {
+        bar.removePlayer(p);
+        horse.removePlayer(p);
     }
 
     private void sleep() {
         awake = false;
         bar.setVisible(false);
         bar.removeAllPlayers();
+        horse.removeAllPlayers();
         grudge.clear();
     }
 
@@ -558,7 +618,18 @@ public final class Guardian extends Monster {
         Vec3 to = Vec3.atBottomCenterOf(home);
         double d = Math.hypot(to.x - getX(), to.z - getZ());
         if (alone > 200 && awake) sleep();
-        if (alone > 100) heal(getMaxHealth() * 0.002f);
+        if (alone > 100) {
+            heal(getMaxHealth() * 0.002f);
+            if (!falls && !afoot()) steed = Math.min(1, steed + 0.002f);
+        }
+        if (!awake && afoot() && getHealth() >= getMaxHealth()) {                  // he waits again, and what carries him waits with him
+            level.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 1.4, getZ(), 90, 0.9, 0.9, 0.9, 0.02);
+            steed = 1;
+            become(Kind.KNIGHT);
+            entityData.set(AFOOT, false);
+            play("vigilia");
+            return;
+        }
         if (!awake && getHealth() >= getMaxHealth() && second()) {
             entityData.set(SECOND, false);
             bar.setColor(kind.color);
@@ -598,7 +669,8 @@ public final class Guardian extends Monster {
             return;
         }
         if (d > kind.stop) {
-            boolean ride = kind == Kind.KNIGHT && Math.abs(side) < 50 && blocked < 10 && (clip.name.equals("galope") ? d > 4.8 : d > (second() ? 7 - 1.5f * fury() : 8));
+            boolean ride = knight() && Math.abs(side) < 50 && blocked < 10
+                    && (afoot() ? clip.name.equals("galope") ? d > 3.6 : d > 5.5 - fury() : clip.name.equals("galope") ? d > 4.8 : d > (second() ? 7 - 1.5f * fury() : 8));
             walk(target.position(), ride);
         } else if (Math.abs(side) > 16) {
             face(target.position(), 0, kind.turn);
@@ -639,7 +711,7 @@ public final class Guardian extends Monster {
             for (Blow b : second() ? kind.all : kind.blows) {
                 if (!b.fits(d, side) || rested.getOrDefault(b.clip(), 0) > tickCount) continue;
                 if (b.near() > 4 && !hasLineOfSight(p)) continue;
-                if ((b.clip().equals("investida") || b.clip().equals("salto")) && !clear(p)) continue;
+                if ((b.clip().equals("investida") || b.clip().equals("salto") || b.clip().equals("machado")) && !clear(p)) continue;
                 can.add(b);
                 whom.add(p);
                 how.add(weight(b, p));
@@ -652,7 +724,7 @@ public final class Guardian extends Monster {
             Blow b = can.get(i);
             if ((at -= how.get(i)) >= 0 && i < can.size() - 1) continue;
             target = whom.get(i);
-            play(b.clip(), !HOLDS.containsKey(b.clip()) || kind != Kind.KNIGHT || eager || second() && random.nextBoolean() ? 0 : timing());
+            play(b.clip(), !kind.holds.containsKey(b.clip()) || eager || second() && random.nextBoolean() ? 0 : timing());
             eager = left = false;
             blow = b;
             rested.put(b.clip(), tickCount + (int) (clip.length * 20) + Math.round(b.rest() * (1 - 0.4f * fury())));
@@ -674,7 +746,7 @@ public final class Guardian extends Monster {
     private float weight(Blow b, Player p) {
         float w = b.weight();
         if (Felled.isDown(p)) w *= 0.25f;                                         // he would rather go after who still stands
-        if (b.clip().equals("giro") && near(7).size() > 1) w *= 2;
+        if ((b.clip().equals("giro") || b.clip().equals("varrida")) && near(7).size() > 1) w *= 2;
         if (eager) w *= left ? b.chases() ? 6 : b.quick() ? 2 : 0.2f : b.quick() || b.clip().equals("escudada") ? 5 : 0.3f;
         if (b.clip().equals(lastBlow)) w *= 0.35f;
         if (mends(p)) w *= b.reaches() ? 4 : 2;
@@ -755,12 +827,19 @@ public final class Guardian extends Monster {
 
     // ---- what reaches him --------------------------------------------------------------------------------------------------------------------------
 
-    /** The guard is down: kneeling, open to every blow. */
-    private boolean open() { return clip.name.equals("quebra") && time(0) >= clip.openFrom && time(0) <= clip.openTo; }
+    private boolean dismounts() { return clip.name.equals("desmonta"); }
+
+    /** The guard is down: kneeling, open to every blow; or just fallen from the saddle. */
+    private boolean open() { return (clip.name.equals("quebra") || dismounts()) && time(0) >= clip.openFrom && time(0) <= clip.openTo; }
 
     @Override public boolean hurt(DamageSource source, float amount) {
         if (level().isClientSide || isDeadOrDying()) return false;
-        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurt(source, amount);
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            whole = true;
+            boolean done = super.hurt(source, amount);
+            whole = false;
+            return done;
+        }
         if (source.is(DamageTypeTags.IS_FALL) || source.is(DamageTypeTags.IS_DROWNING) || source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL)
                 || source.is(net.minecraft.world.damagesource.DamageTypes.CACTUS) || source.is(net.minecraft.world.damagesource.DamageTypes.SWEET_BERRY_BUSH)) return false;
         boolean rings = false;
@@ -771,8 +850,16 @@ public final class Guardian extends Monster {
             rings = true;
         }
         float had = getHealth();
-        if (!super.hurt(source, amount)) return false;
+        onHorse = kind == Kind.KNIGHT && !falls && !dismounts() && finds(source);
+        if (!super.hurt(source, amount)) { onHorse = false; return false; }
         float took = had - getHealth();
+        if (onHorse) {
+            steed -= took / (getMaxHealth() * STEED);
+            horseHit = tickCount;
+            if (steed <= 0 && !isDeadOrDying()) falls = true;
+            if (TELLS) tell(String.format(java.util.Locale.ROOT, "horse %.2f", steed));
+            onHorse = false;
+        }
         if (TELLS) tell("takes " + took + (rings ? " on the bell" : "") + (open() ? " open" : "") + " left " + getHealth());
         lastHurt = tickCount;
         if (rings) playSound(Guardians.BELL_DULL.get(), 1.4f, 0.95f + random.nextFloat() * 0.1f);
@@ -785,7 +872,7 @@ public final class Guardian extends Monster {
         }
         if (isDeadOrDying() || held != null) return true;
         if (!second() && getHealth() <= getMaxHealth() * 0.5f) turning = true;
-        if (!clip.name.equals("quebra") && !clip.name.equals("desafio") && !clip.name.equals(kind.change)) {
+        if (!falls && !dismounts() && !clip.name.equals("quebra") && !clip.name.equals("desafio") && !clip.name.equals(kind.change)) {
             posture += took;
             if (posture >= getMaxHealth() * POSTURE * breaks) {
                 posture = 0;
@@ -794,6 +881,73 @@ public final class Guardian extends Monster {
             }
         }
         return true;
+    }
+
+    /** While the horse falls he does not: that is the only moment in which his life stops at the last drop. */
+    @Override public void setHealth(float h) { super.setHealth(clip != null && dismounts() && !whole && !level().isClientSide && h < 1 ? 1 : h); }
+
+    // ---- the horse -----------------------------------------------------------------------------------------------------------------------------------------
+
+    static final float STEED = 0.30f;                                             // how much of his whole life has to be taken out of the horse for it to fall
+
+    /** From joint to joint, and how thick (px); the last ones are the rider's. */
+    private record Flesh(String a, String b, float thick, boolean horse, boolean aimed) {
+        Flesh(String a, String b, float thick, boolean horse) { this(a, b, thick, horse, false); }
+    }
+    private static final List<Flesh> BODY = List.of(new Flesh("rump", "neck1", 10, true), new Flesh("uHL", "uHR", 9, true), new Flesh("neck1", "neck2", 6, true), new Flesh("neck2", "hhead", 5.5f, true),
+            new Flesh("hhead", "jaw", 7, true), new Flesh("uFL", "lFL", 4.5f, true), new Flesh("lFL", "fFL", 4, true), new Flesh("uFR", "lFR", 4.5f, true), new Flesh("lFR", "fFR", 4, true),
+            new Flesh("uHL", "lHL", 5, true), new Flesh("lHL", "fHL", 4, true), new Flesh("uHR", "lHR", 5, true), new Flesh("lHR", "fHR", 4, true),
+            new Flesh("seat", "torso", 7, false), new Flesh("torso", "chest", 7, false, true), new Flesh("chest", "head", 8, false, true), new Flesh("head", "head", 8, false, true), new Flesh("upL", "foL", 5, false), new Flesh("upR", "foR", 5, false),
+            new Flesh("foL", "haL", 6, false), new Flesh("foR", "haR", 4.5f, false), new Flesh("thL", "shL", 4.5f, false), new Flesh("thR", "shR", 4.5f, false), new Flesh("shL", "ftL", 4, false), new Flesh("shR", "ftR", 4, false));
+
+    /** Whether this blow lands on the horse: where the eye of who strikes points, where the arrow comes in, or what is nearest to where it came from. */
+    private boolean finds(DamageSource source) {
+        Entity by = source.getDirectEntity();
+        Vec3 from, way;
+        if (by instanceof LivingEntity who) {
+            from = who.getEyePosition();
+            way = who.getViewVector(1);
+        } else if (by != null && by.getDeltaMovement().lengthSqr() > 0.01) {
+            way = by.getDeltaMovement().normalize();
+            from = by.position().add(0, by.getBbHeight() / 2, 0).subtract(way.scale(2));
+        } else if (source.getSourcePosition() != null) {
+            from = source.getSourcePosition();
+            way = Vec3.ZERO;
+        } else return false;
+        float[] s = new float[motion.width];
+        motion.sample(clip, clip.stopped(time(0), false), s);
+        int n = BODY.size();
+        Vec3[] a = new Vec3[n], b = new Vec3[n];
+        for (int i = 0; i < n; i++) {
+            a[i] = joint(s, BODY.get(i).a);
+            b[i] = joint(s, BODY.get(i).b);
+        }
+        boolean horse = false, head = false;
+        double least = Double.MAX_VALUE, far = way == Vec3.ZERO ? 0 : from.distanceTo(position()) + 3;
+        for (double at = 0; at <= far; at += 0.12) {                              // the first thing it meets; if it meets nothing, what it passes nearest to
+            Vec3 p = from.add(way.scale(at));
+            for (int i = 0; i < n; i++) {
+                Flesh f = BODY.get(i);
+                double gap = apart(p, a[i], b[i]) - f.thick / 16;
+                if (gap <= 0 && f.aimed && !head && way != Vec3.ZERO) return false;         // who points at the rider finds the rider, over the neck of the horse
+                if (least <= 0 || gap >= least) continue;
+                least = gap;
+                horse = f.horse;
+                head = gap <= 0 && f.a.equals("hhead");                       // its head is before him: who points there means it
+            }
+        }
+        return horse;
+    }
+
+    private Vec3 joint(float[] s, String bone) {
+        int o = Motion.BONES + motion.bone(bone) * 7;
+        return position().add(turned(s[o], s[o + 1], s[o + 2]));
+    }
+
+    private static double apart(Vec3 p, Vec3 a, Vec3 b) {
+        Vec3 ab = b.subtract(a), ap = p.subtract(a);
+        double l = ab.lengthSqr();
+        return ap.subtract(ab.scale(l < 1e-6 ? 0 : Mth.clamp(ap.dot(ab) / l, 0, 1))).length();
     }
 
     @Override public void die(DamageSource source) {
@@ -839,12 +993,13 @@ public final class Guardian extends Monster {
 
     @Override public void remove(RemovalReason reason) {
         bar.removeAllPlayers();
+        horse.removeAllPlayers();
         super.remove(reason);
     }
 
     @Override public void stopSeenByPlayer(ServerPlayer p) {
         super.stopSeenByPlayer(p);
-        bar.removePlayer(p);
+        hides(p);
     }
 
     @Override public void setCustomName(Component name) {
@@ -860,13 +1015,20 @@ public final class Guardian extends Monster {
         }
         if (held != null) tag.putString("Repeat", held);
         if (second()) tag.putBoolean("Second", true);
+        if (afoot() || dismounts()) tag.putBoolean("Afoot", true);                // who leaves in the middle of the fall finds him already standing
+        else if (kind == Kind.KNIGHT) tag.putFloat("Steed", steed);
     }
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("Home")) settle(BlockPos.of(tag.getLong("Home")), tag.getFloat("HomeYaw"), null);
         entityData.set(SECOND, tag.getBoolean("Second"));
-        if (second()) bar.setColor(kind == Kind.KNIGHT ? BossEvent.BossBarColor.RED : BossEvent.BossBarColor.GREEN);
+        if (second()) bar.setColor(knight() ? BossEvent.BossBarColor.RED : BossEvent.BossBarColor.GREEN);
+        if (tag.contains("Steed")) steed = Math.max(0.01f, tag.getFloat("Steed"));
+        if (tag.getBoolean("Afoot") && knight()) {
+            become(Kind.FOOT);
+            entityData.set(AFOOT, true);
+        }
         String want = tag.getString("Repeat");
         held = null;
         for (Motion.Clip c : motion.clips) if (c.name.equals(want)) held = want;
@@ -884,10 +1046,10 @@ public final class Guardian extends Monster {
     @Override public boolean canBeLeashed() { return false; }
     @Override public boolean canChangeDimensions(Level a, Level b) { return false; }
     @Override protected boolean canRide(Entity e) { return false; }
-    @Override public boolean fireImmune() { return kind == Kind.KNIGHT; }
+    @Override public boolean fireImmune() { return kind != Kind.RINGER; }
     @Override protected void playStepSound(BlockPos pos, BlockState state) {}
     @Override protected SoundEvent getAmbientSound() { return null; }
-    @Override protected SoundEvent getHurtSound(DamageSource s) { return kind == Kind.KNIGHT ? SoundEvents.IRON_GOLEM_HURT : Guardians.FLESH.get(); }
+    @Override protected SoundEvent getHurtSound(DamageSource s) { return onHorse || !knight() ? Guardians.FLESH.get() : SoundEvents.IRON_GOLEM_HURT; }
     @Override protected SoundEvent getDeathSound() { return null; }
     @Override public float getVoicePitch() { return 0.6f + random.nextFloat() * 0.1f; }
     @Override public boolean addEffect(MobEffectInstance e, Entity by) { return e.getEffect().value().isBeneficial() && super.addEffect(e, by); }

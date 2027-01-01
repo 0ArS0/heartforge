@@ -1,7 +1,8 @@
 """The skeleton of the Knight without an Oath, and the page where his movements are seen and judged before they go to the game.
 Rigid pieces follow one bone; flesh at the joints blends two; cape, caparison, mane, tail, plume and banner hang from nodes that the
 page moves by physics (the same will run in the game).
-usage: python cavaleiro_rig.py <game jar> <out.html>"""
+Twice: mounted, and on foot after the horse is gone (the same man, without what belonged to the horse).
+usage: python cavaleiro_rig.py <game jar> <out.html> [andante]"""
 import base64
 import json
 import os
@@ -26,9 +27,26 @@ BONES = [  # name, parent, pivot
     ('upR', None, (-10.6, 52, -3)), ('foR', None, (-15.4, 43.5, -0.5)), ('haR', None, (-13.6, 42.8, 9.6)),
     ('upL', None, (10.6, 52, -3)), ('foL', None, (14.6, 43, 0)), ('haL', None, (5.4, 43, 9.4)),
     ('thL', None, (5.4, 38, -2)), ('shL', None, (11.3, 33, 9.2)), ('thR', None, (-5.4, 38, -2)), ('shR', None, (-11.3, 33, 9.2)),
-    ('arma', None, GRIP), ('lantern', None, (-8.0, 35.5, -9.6)), ('alvo', None, (0, 0, 0)),
+    ('ftL', None, (11.6, 21, 6.4)), ('ftR', None, (-11.6, 21, 6.4)),
+    ('arma', None, GRIP), ('lantern', None, (-8.0, 35.5, -9.6)), ('redea', None, (5.4, 43, 9.4)), ('alvo', None, (0, 0, 0)),
 ]
 IDX = {b[0]: i for i, b in enumerate(BONES)}
+HORSE = {'body', 'rump', 'neck1', 'neck2', 'hhead', 'jaw', 'lantern', 'redea', *(a + b + c for a in 'ulf' for b in 'FH' for c in 'LR')}
+ON_FOOT = False
+
+
+def andante():
+    """From here on, everything is of the man who lost his horse."""
+    global ON_FOOT, IDX
+    ON_FOOT = True
+    BONES[:] = [(n, 'root' if n == 'seat' else p, q) for n, p, q in BONES if n not in HORSE]
+    IDX = {b[0]: i for i, b in enumerate(BONES)}
+
+
+def of_the_horse(piece):
+    return piece in ('barrel', 'neck', 'mane', 'tail', 'peytral', 'crinet', 'saddle', 'lantern', 'hhead', 'jaw') or piece.startswith(('leg', 'hang', 'rein'))
+
+
 S01 = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 
 
@@ -96,15 +114,16 @@ def softs():
     rows, cols = 8, 6
     g = np.array([[at(A, c / (cols - 1)) * (1 - r / (rows - 1)) + at(B, c / (cols - 1)) * r / (rows - 1) for c in range(cols)] for r in range(rows)])
     Soft('cape', g, [['chest', 1]], 1, memory=0.0030, drag=0.978, wind=1.0, peso=820, teto=2)
-    for side, s in (('L', 1), ('R', -1)):
+    for side, s in (('L', 1), ('R', -1)) if not ON_FOOT else ():
         for q, z0, z1, top, out, hold in (('H', -25, -7, 38.5, 9.4, 'rump'), ('F', 8, 19, 35, 9.0, 'body')):
             ys, n = (31, 26, 21, 16, 10), 5 if q == 'H' else 3
             Soft('hang' + q + side, [[((out + (top - y) * 0.13) * s, y, z0 + (z1 - z0) * c / (n - 1)) for c in range(n)] for y in ys], [[hold, 1]], 1, memory=0.010, drag=0.975, wind=0.35)
     C, T = spline([(0, 36, 11), (0, 44, 16), (0, 53, 20), (0, 56, 25)], 0.5)
-    for side, s in (('L', 1), ('R', -1)):
+    for side, s in (('L', 1), ('R', -1)) if not ON_FOOT else ():
         top = [C[int((len(C) - 1) * c / 5)] for c in range(6)]
         Soft('mane' + side, [[p + np.array(d) * (s, 1, 1) for p in top] for d in ((1.2, 0.4, -1.0), (4.2, -4.0, -3.0), (5.0, -12.5, -3.0))], [['neck', 1]], 1, memory=0.016, drag=0.975, wind=0.6)
-    Soft('tail', [[p] for p in ((0, 34, -24), (0, 32.5, -29), (0, 26.5, -31.3), (0, 20, -32), (0, 14, -31.6), (0, 8, -31))], [['rump', 1]], 2, memory=0.006, drag=0.985, wind=0.6)
+    if not ON_FOOT:
+        Soft('tail', [[p] for p in ((0, 34, -24), (0, 32.5, -29), (0, 26.5, -31.3), (0, 20, -32), (0, 14, -31.6), (0, 8, -31))], [['rump', 1]], 2, memory=0.006, drag=0.985, wind=0.6)
     Soft('plume', [[p] for p in ((0, 71.5, -4.5), (0, 73, -9), (0, 69, -14), (0, 62, -16), (0, 54, -15.5))], [['head', 1]], 2, memory=0.016, drag=0.98, wind=0.8)
     Soft('strip', [[p] for p in ((0, 71, -1), (0, 67, -6), (0, 59, -7.5), (0, 50, -10))], [['arma', 1]], 1, memory=0.003, drag=0.985, wind=1.4)
 
@@ -133,7 +152,10 @@ def binding(name, P):
         return leg(name[3:])(P)
     if name.startswith('rein'):
         t = np.clip((36 - P[:, 2]) / 27, 0, 1)
-        return blend(P, ('jaw', 1 - t), ('haL', t))
+        return blend(P, ('jaw', 1 - t), ('redea', t))                                   # the hand, as long as he rides
+    if name in ('shL', 'shR'):                                                       # the boot turns at the ankle
+        a = S01(19.4, 22.2, P[:, 1])
+        return blend(P, (name, a), ('ft' + name[2], 1 - a))
     return one({'peytral': 'body', 'saddle': 'body'}.get(name, name))
 
 
@@ -205,6 +227,9 @@ def build(jar, keep=None):
     w.to('r')
     w.tube([(-3.2, 41.6, 36), (-6.6, 43, 27), (-4.4, 47.5, 17), (4.4, 44, 10)], 0.55, 0.55, 'leather', (1, 1))
     v.parts['reinR'] = w.parts['r']
+    if ON_FOOT:
+        for n in [n for n in v.parts if of_the_horse(n)]:
+            del v.parts[n]
     whole = blur(np.pad((v.whole().m > 0).astype(np.float32), 3), 3)[3:-3, 3:-3, 3:-3]
     softs()
     pal, rec, count = Palette(), [], {}
@@ -259,7 +284,7 @@ def build(jar, keep=None):
     soft = sum(count[k] for k in count if k in ('cape', 'mane', 'tail', 'plume', 'strip') or k.startswith('hang'))
     print('faces de pano e pelo', soft)
     b64 = lambda a: base64.b64encode(a.tobytes()).decode()
-    return {'bones': [[n, p, list(map(float, q))] for n, p, q in BONES],
+    return {'pe': ON_FOOT, 'bones': [[n, p, list(map(float, q))] for n, p, q in BONES],
             'softs': [dict(name=s.name, rows=s.rows, cols=s.cols, first=s.first, held=s.held, pins=pins(s), rest=np.round(s.rest, 3).reshape(-1, 3).tolist(), **s.k) for s in Soft.all],
             'palette': b64(np.array(pal.rows, np.uint8)), 'hero': b64(hero), 'tower': b64(tower), 'towerN': [int(q) for q in n]}
 
@@ -267,9 +292,11 @@ def build(jar, keep=None):
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
     import sons
-    data = json.dumps({**build(sys.argv[1]), 'sons': sons.pagina('cavaleiro')}, separators=(',', ':'))
+    if sys.argv[3:] == ['andante']:
+        andante()
+    data = json.dumps({**build(sys.argv[1]), 'sons': sons.pagina('andante' if ON_FOOT else 'cavaleiro')}, separators=(',', ':'))
     page = open(os.path.join(here, 'cavaleiro_palco.html'), encoding='utf8').read()
-    for f in ('cavaleiro_anim.js', 'cavaleiro_palco.js', 'som_palco.js'):
+    for f in ('cavaleiro_anim.js', 'andante_anim.js', 'cavaleiro_palco.js', 'som_palco.js'):
         page = page.replace('/*' + f + '*/', open(os.path.join(here, f), encoding='utf8').read())
     page = page.replace('/*DADOS*/', data)
     with open(sys.argv[2], 'w', encoding='utf8', newline='\n') as f:

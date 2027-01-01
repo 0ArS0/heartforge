@@ -1,6 +1,6 @@
 """Turns the sculpture of a guardian into what the game draws: faces joined into rectangles, one painted sheet, and the bones each corner follows.
 Near: every voxel. Far and for the shadows: the same body at half the detail. The movements come from assar.js.
-usage: python assar.py cavaleiro|sineiro <game jar> <out dir>"""
+usage: python assar.py cavaleiro|andante|sineiro <game jar> <out dir>"""
 import gzip
 import os
 import struct
@@ -166,6 +166,8 @@ if __name__ == '__main__':
     who, jar, out = sys.argv[1:4]
     os.makedirs(out, exist_ok=True)
     pieces = []
+    if who == 'andante':
+        R.andante()
     if who == 'sineiro':
         import sineiro_rig as Q
         Q.build(jar, pieces)

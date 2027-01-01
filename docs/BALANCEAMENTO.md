@@ -114,6 +114,16 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   17% solta 0,1 s antes (Cavaleiro; na segunda fase, metade disso).
 - Medido no cliente de teste, era 1, 40 s da mesma luta parada, em golpes cheios recebidos: colado batendo, 1,4 antes e 13,0
   agora; batendo e recuando, 7,2 e 8,7. Uma rodada de cada, sem ninguém desviando: serve para comparar, não é a luta real.
+- **Cavaleiro, o cavalo cai antes**: o golpe mirado no cavalo (ou a flecha que entra nele) tira da vida do Cavaleiro como
+  antes e também de uma reserva só do cavalo, de 30% da vida total (era 1: 144 de 480). Não há vida a mais nem a menos:
+  a luta inteira custa o mesmo, só muda em que corpo ele a termina. Zerada a reserva, o cavalo desaba (5 s; entre 1,3 e
+  3,2 s ele está aberto, dano 1,3x; nessa cena a vida dele não passa do último ponto) e ele luta a pé até o fim.
+  A pé: mais baixo e estreito (1,4 x 3,7 blocos; montado 2,3 x 3,9), vira mais rápido (9 graus por instante no golpe,
+  contra 6,5), corre a 7,6 blocos/s, para a 2,4 blocos. Golpes (parte do dano dele): Talho 1,0; Talho e revés 0,9 + 0,9;
+  Pontada 0,8; Escudo 0,75; Salto da Lua 1,4 (pesado); Roda do Chão 1,1 em volta (pesado); cabo da arma 0,6. Depois da
+  metade: Foice de Brasa, Queda do Farol 1,5 (pesado) e uma sequência de quatro golpes, o último pesado.
+  Sem mirar, quem fica de frente e olha para o Cavaleiro acerta o Cavaleiro, mesmo com o pescoço do cavalo no caminho.
+  Se ele volta para a morada e se recupera, o cavalo volta com ele.
 - **Fúria** (todos os guardiões, segunda fase): da metade da vida até o fim, sem degrau. No fim: descanso de 0,45 a 0,7 s
   (era 0,9 a 1,45), emenda até 6 golpes (era 4) com 84% de chance (era 62%), cada golpe volta 40% mais cedo, recompõe-se
   até 1,6 s antes entre golpes emendados, anda 14% mais rápido. O dano de cada golpe não muda, todo aviso continua do mesmo
