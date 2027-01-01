@@ -161,6 +161,12 @@ function tick(h) { // one step of 1/120 s of his time
   } for (const L of S.trails) { for (const q of L) q.age += h; while (L.length && L[0].age > 0.18) L.shift(); }
   for (const q of S.rings) { q.age += h; q.r += q.speed * h; q.z -= v * h; } S.rings = S.rings.filter(q => q.age < q.life);
   if (S.onda) { const o = S.onda; o.age += h; o.r += 210 * h; if (o.age > 0.75) S.onda = null; else for (let i = 0; i < 5; i++) { const a = rnd(0, 6.28); put({ p: [o.at[0] + Math.cos(a) * o.r, rnd(1, 8), o.at[2] + Math.sin(a) * o.r], v: [Math.cos(a) * 120, rnd(20, 120), Math.sin(a) * 120], s: rnd(1, 3), life: rnd(0.4, 0.9) }); if (i < 2) put({ p: [o.at[0] + Math.cos(a) * o.r, rnd(4, 26), o.at[2] + Math.sin(a) * o.r], v: [Math.cos(a) * 120, rnd(6, 26), Math.sin(a) * 120], g: 0, d: 0.97, s: rnd(12, 22), life: rnd(0.6, 1.3), a: 0.09, soft: true }); } }
+  if (c.sopra && S.t > c.sopra[0] && S.t < c.sopra[1]) { // the winter itself, out of his mouth and along the ground
+    const m = M.at(B.head, [0, 63, 72]), q = M.rv(B.head.r, [0, -0.25, 1]), f = V.norm([q[0], Math.min(-0.16, q[1] * 0.5), q[2]]), side = [f[2], 0, -f[0]];
+    for (let i = 0; i < 4; i++) { const u = rnd(-1, 1), v = V.add(V.mul(f, rnd(150, 250)), V.add(V.mul(side, u * 96), [0, rnd(-20, 34), 0])); put({ p: V.add(m, V.mul(f, rnd(0, 8))), v, g: -4, d: 0.985, s: rnd(7, 15), life: rnd(0.5, 1.0), a: 0.17, soft: true, c: [0.50, 0.74, 1.0] }); }
+    for (let i = 0; i < 4; i++) { const u = rnd(-1, 1); put({ p: m.slice(), v: V.add(V.mul(f, rnd(190, 300)), V.add(V.mul(side, u * 110), [0, rnd(-34, 60), 0])), g: 90, d: 0.99, s: rnd(0.7, 2.0), life: rnd(0.4, 0.9), a: 1, c: [0.8, 1.15, 1.5] }); }
+    if (Math.random() < 0.16) { const d = rnd(70, 190), u = rnd(-0.3, 0.3); powder([m[0] + (f[0] + side[0] * u) * d, 0, m[2] + (f[2] + side[2] * u) * d], 0.28, [f[0] * 90, 0, f[2] * 90]); } S.shake = Math.max(S.shake, 0.9); if (Math.random() < 0.03) Som.snow(1.3);
+  }
   if (S.puxa > 0) for (let i = 0; i < 2; i++) { const a = rnd(0, 6.28), r = rnd(60, 120), p = [B.heart[0] + Math.cos(a) * r, rnd(4, 90), B.heart[2] + Math.sin(a) * r], d = V.mul(V.norm(V.sub(B.heart, p)), rnd(90, 150)); put({ p, v: d, g: 0, d: 1.004, s: rnd(0.8, 1.8), life: rnd(0.45, 0.7), a: 0.9, c: [0.6, 0.95, 1.35] }); }   // the winter goes back into him first
   if (Math.random() < 0.05 && P.cor > 0.3) put({ p: V.add(B.heart, [rnd(2, 6), rnd(-6, 6), rnd(-7, 7)]), v: V.add(M.rv(B.chest.r, [rnd(6, 16), rnd(-4, 4), rnd(-5, 5)]), [0, -2, 0]), g: 8, d: 0.985, s: rnd(0.5, 1.1), life: rnd(0.7, 1.6), a: 1, c: [0.5, 0.95, 1.4] });
   const breathing = c.loop || S.nome === 'quebra'; if (breathing && Math.random() < 0.05) vapour(B, 1, 26);
@@ -170,7 +176,7 @@ function tick(h) { // one step of 1/120 s of his time
   if (S.foe && S.foe.hit) { const f = S.foe; f.v[1] -= 560 * h; f.at[0] += f.v[0] * h; f.at[1] += f.v[2] * h; f.y += f.v[1] * h; f.r = Math.min(88, f.r + 260 * h); if (f.y < 0) { f.y = 0; if (f.v[1] < -60) { powder([f.at[0], 1, f.at[1]], 0.9); Som.thud(0.3); } f.v[1] = 0; f.v[0] *= 0.90; f.v[2] *= 0.90; } }
   S.shake *= Math.pow(0.0016, h * 1.6); S.flash[3] *= Math.pow(0.00002, h);
 }
-const FOLK = POVO.length, DEMO = ['vigilia', 'desafio', 'passo', 'garra', 'arado', 'cauda', 'inverno', 'nevasca', 'investida', 'quebra', 'queda'];
+const FOLK = POVO.length, DEMO = ['vigilia', 'desafio', 'passo', 'garra', 'arado', 'cauda', 'inverno', 'nevasca', 'investida', 'quebra', 'eterno', 'bote', 'furia', 'sopro', 'queda'];
 function advance(dt) {
   if (!S.play) return; let left = dt * S.speed; if (S.stop > 0) { const u = Math.min(S.stop, left); S.stop -= u; left -= u; for (const q of S.parts) q.age += u * 0.2; }
   const h = 1 / 120; S.acc = (S.acc || 0) + left; let n = 0; while (S.acc >= h && n < 14) { S.acc -= h; tick(h); n++; if (S.stop > 0) { S.acc = 0; break; } } if (n === 14) S.acc = 0;

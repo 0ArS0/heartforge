@@ -79,9 +79,24 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
 
 | Era | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
-| Vida | 220 | 300 | 400 | 520 | 660 | 820 | 1000 | 1200 |
-| Golpe (x a parte de cada golpe, de 0,5 a 1,4) | 10 | 12 | 14 | 17 | 20 | 24 | 28 | 33 |
+| Vida | 480 | 660 | 880 | 1150 | 1450 | 1800 | 2200 | 2640 |
+| Golpe (x a parte de cada golpe, de 0,6 a 1,5) | 15 | 18 | 21 | 25 | 30 | 36 | 42 | 50 |
+| Antes da segunda fase: vida | 220 | 300 | 400 | 520 | 660 | 820 | 1000 | 1200 |
+| Antes da segunda fase: golpe | 10 | 12 | 14 | 17 | 20 | 24 | 28 | 33 |
 
+- Por cima vem o reforço da companhia, que já existia para toda criatura: +20% de vida e +10% de golpe por companheiro
+  presente (ausente pesa 75% e 50% disso). Na era 1, numa companhia de cinco, quem vai sozinho enfrenta 768 de vida e golpe
+  18; os cinco juntos, 864 e 21. Contas, não medição.
+- Ele é para a companhia. Na era 1, de armadura de ferro, dois golpes cheios derrubam. Sozinho só quem aprende os avisos.
+- **Segunda fase**, na metade da vida: ele se transforma (enquanto isso recebe 20% do dano) e ganha três golpes, anda 12% mais
+  rápido e descansa menos. Cavaleiro: Salto do Farol (cai onde você vai estar, anel de fogo), Foice de Brasa (leque de
+  brasa que corre pelo chão), Três Luas (o terceiro golpe espera). Sineiro: Carrilhão (três ondas fora de ritmo), Arrasto
+  (o badalo puxa até o punho), Os que ficaram (a água borbulha sob cada um 0,8 s antes de subir).
+- **O que ele percebe**: quem come ou bebe (interrompe o descanso e prefere o que chega longe); quem se esconde atrás do escudo
+  (prefere o que quebra escudo); quem atira de longe (salta, investe ou manda fogo); quem está quase caído; o golpe que
+  já funcionou com aquela pessoa. Mira onde a pessoa vai estar e emenda até 3 golpes (4 na segunda fase).
+- **A janela de quem luta**: depois da sequência ele respira de 1,2 a 2 s (0,9 a 1,5 s na segunda fase). Toda onda e toda
+  brasa passa por baixo de quem pula. Cada pessoa que cai devolve 8% da vida dele: mandar gente morrendo não o vence.
 - Comparado com: Yeti 250 de vida e 18 de golpe, Helvar 280 e 13, Verme de Areia 200 e 10, Kraken 500 e 10, Wither 300.
 - O que paga: 4 a 8 esmeraldas, uma maçã dourada, um livro encantado (força de mesa, 15 a 25), um punhado de ferro ou
   cobre. Nada da era seguinte.

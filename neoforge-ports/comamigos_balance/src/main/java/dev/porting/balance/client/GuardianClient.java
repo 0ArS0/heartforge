@@ -65,6 +65,7 @@ public final class GuardianClient {
         float walked, walkedO, heard;                                             // seconds of the movement of his feet
         double x, z;
         float yaw, look, lookO, tilt, tiltO;
+        final List<dev.porting.balance.guardian.Wave> waves = new ArrayList<>();  // what he let loose and still runs over the ground
 
         Shown(Motion m) {
             now = new float[m.width];
@@ -92,7 +93,7 @@ public final class GuardianClient {
     }
 
     private static float change(Motion.Clip to) {
-        return to.name.startsWith("que") ? 0.10f : to.loop ? 0.45f : to.name.equals("desafio") ? 0.5f : 0.22f;
+        return to.name.startsWith("que") ? 0.10f : to.loop ? 0.45f : to.name.equals("desafio") || to.name.equals("juramento") || to.name.equals("cheia") ? 0.5f : 0.22f;
     }
 
     /** The pose of this frame: the movement he is in, coming out of the one he was in. */
@@ -143,7 +144,9 @@ public final class GuardianClient {
         }
         if (to < 0.06f && at <= 0.001f && !c.loop) begins(g, c);
         s.heard = to;
-        if (c.name.equals("dobre")) wave(g, to);
+        s.waves.removeIf(w -> !w.step(g.level()));
+        for (var w : s.waves) wave(g, w);
+        if (g.second() && !g.isDeadOrDying()) burns(g, s, c, to);
         if (c.name.startsWith("queda")) leaving(g, c, to);
         keepOut(g);
     }
@@ -195,6 +198,7 @@ public final class GuardianClient {
         double x = at.x, y = Math.max(at.y, g.getY()), z = at.z;
         float f = e.force();
         boolean knight = g.kind == Guardian.Kind.KNIGHT;
+        shown(g).waves.addAll(dev.porting.balance.guardian.Wave.of(g, e));
         switch (e.kind()) {
             case "casco" -> {
                 boolean run = f > 1.1f;
@@ -234,14 +238,37 @@ public final class GuardianClient {
             case "sino" -> { sound(g, x, y, z, Guardians.BELL.get(), 6f, 0.62f); sound(g, x, y, z, Guardians.CRASH.get(), 3, 0.8f); burst(g, x, z, 50); shake(at, 3, 36); }
             case "dobre2" -> sound(g, x, y, z, Guardians.BELL.get(), 1.5f + f * 3, 0.62f);
             case "brasas", "some" -> sound(g, x, y, z, Guardians.EMBERS.get(), 3f, 1);
+            case "acende" -> {                                                     // the fire of the tower comes down to the iron
+                sound(g, x, y, z, Guardians.EMBERS.get(), 4f, 0.7f);
+                sound(g, x, y, z, Guardians.HORN.get(), 5f, 0.8f);
+                sound(g, x, y, z, SoundEvents.FIRECHARGE_USE, 2.5f, 0.6f);
+                shake(at, 1.6f, 34);
+                var r = g.getRandom();
+                for (int i = 0; i < 90; i++) g.level().addParticle(ParticleTypes.FLAME, x + r.nextGaussian() * 0.25, y + r.nextDouble() * 14, z + r.nextGaussian() * 0.25, 0, -0.25 - r.nextDouble() * 0.2, 0);
+            }
+            case "roda", "brasa" -> { sound(g, x, y, z, SoundEvents.FIRECHARGE_USE, 2.2f, 0.7f); sound(g, x, y, z, Guardians.EMBERS.get(), 2f, 1.2f); }
+            case "puxa" -> {                                                       // the water comes to fetch him
+                sound(g, x, y, z, Guardians.WATER.get(), 4f, 0.6f);
+                shake(at, 1.2f, 30);
+                var r = g.getRandom();
+                for (int i = 0; i < 160; i++) {
+                    double a = r.nextDouble() * Math.PI * 2, d = 2.4 + r.nextDouble() * 1.4, h = r.nextDouble() * 4;
+                    g.level().addParticle(i % 3 == 0 ? TEAL : ParticleTypes.SPLASH, g.getX() + Math.cos(a) * d, g.getY() + 0.3 + h, g.getZ() + Math.sin(a) * d, -Math.sin(a) * 0.3, 0.4, Math.cos(a) * 0.3);
+                }
+            }
+            case "pancada" -> { sound(g, x, y, z, Guardians.CRASH.get(), 2.4f, 1.1f); sound(g, x, y, z, Guardians.CHAIN.get(), 3f, 0.7f); burst(g, x, z, 26); shake(at, 1.8f, 28); }
             default -> {}
         }
     }
 
+    private static final net.minecraft.core.particles.DustParticleOptions TEAL = new net.minecraft.core.particles.DustParticleOptions(new Vector3f(0.36f, 0.80f, 0.76f), 1.6f);
+
     private static void begins(Guardian g, Motion.Clip c) {
-        if (!c.name.equals("desafio")) return;
+        boolean change = c.name.equals(g.kind.change);
+        if (!c.name.equals("desafio") && !change) return;
         Vec3 e = g.getEyePosition();
-        if (g.kind == Guardian.Kind.KNIGHT) {
+        if (change && g.kind == Guardian.Kind.KNIGHT) sound(g, e.x, e.y, e.z, SoundEvents.HORSE_DEATH, 2.5f, 0.5f);
+        else if (g.kind == Guardian.Kind.KNIGHT) {
             sound(g, e.x, e.y, e.z, SoundEvents.HORSE_ANGRY, 2.5f, 0.55f);
             sound(g, e.x, e.y, e.z, Guardians.HORN.get(), 6f, 1);
         } else sound(g, e.x, e.y, e.z, Guardians.CALL.get(), 5f, 1);
@@ -285,20 +312,46 @@ public final class GuardianClient {
         }
     }
 
-    /** The toll that runs over the ground. */
-    private static void wave(Guardian g, float t) {
-        float r = (t - 2.02f) * 9, last = r - 0.45f;
-        if (r < 0.3f || r > 18) return;
+    /** What runs over the ground this instant: the toll of the bell, or fire. */
+    private static void wave(Guardian g, dev.porting.balance.guardian.Wave w) {
+        var rnd = g.getRandom();
+        if (w.way != null) {
+            for (int i = 0; i < 7; i++) {
+                double u = rnd.nextDouble() * 2 - 1, r = w.last + (w.r - w.last) * rnd.nextDouble() - 0.5 * u * u, x = w.x + w.way.x * r + w.way.z * u * 0.9, z = w.z + w.way.z * r - w.way.x * u * 0.9;
+                g.level().addParticle(i == 0 ? ParticleTypes.LAVA : ParticleTypes.FLAME, x, floor(g, x, z).y + 0.1, z, 0, 0.05 + 0.09 * (1 - u * u), 0);
+            }
+            return;
+        }
+        float r = w.r;
         int n = (int) (14 + r * 5);
         for (int i = 0; i < n; i++) {
-            double a = Math.PI * 2 * (i + g.getRandom().nextFloat()) / n, x = g.getX() + Math.cos(a) * r, z = g.getZ() + Math.sin(a) * r;
+            double a = Math.PI * 2 * (i + rnd.nextFloat()) / n, x = w.x + Math.cos(a) * r, z = w.z + Math.sin(a) * r;
             Floor f = floor(g, x, z);
+            if (w.fire) { g.level().addParticle(ParticleTypes.FLAME, x, f.y + 0.12, z, Math.cos(a) * 0.06, 0.07, Math.sin(a) * 0.06); continue; }
             g.level().addParticle(f.dust, x, f.y + 0.08, z, Math.cos(a) * 1.4, f.wet ? 0.3 : 2.4, Math.sin(a) * 1.4);
             if (i % 5 == 0) g.level().addParticle(f.wet ? ParticleTypes.SPLASH : ParticleTypes.DUST_PLUME, x, f.y + 0.2, z, Math.cos(a) * 0.1, 0.02, Math.sin(a) * 0.1);
         }
         LocalPlayer p = Minecraft.getInstance().player;
-        double d = p == null ? 99 : Math.hypot(p.getX() - g.getX(), p.getZ() - g.getZ());
-        if (d <= r && d > last) shake(p.position(), 1.4f, 10);
+        double d = p == null ? 99 : Math.hypot(p.getX() - w.x, p.getZ() - w.z);
+        if (d <= r && d > w.last) shake(p.position(), w.fire ? 0.8f : 1.4f, 10);
+    }
+
+    /** In the second half the iron burns, and the water does not leave the other one. */
+    private static void burns(Guardian g, Shown s, Motion.Clip c, float t) {
+        var r = g.getRandom();
+        if (g.kind == Guardian.Kind.KNIGHT) {
+            if (c.name.equals("juramento") && t < 1.3f || !s.had) return;
+            int bone = g.motion.bone("arma");
+            for (int i = 0; i < 4; i++) {
+                float[] p = g.motion.point(s.mix, bone, r.nextFloat() * 2 - 1, 54 + r.nextFloat() * 46, r.nextFloat() * 12 - 2);
+                Vec3 at = g.position().add(g.turned(p[0], p[1], p[2]));
+                g.level().addParticle(i == 0 ? ParticleTypes.FLAME : ParticleTypes.SMALL_FLAME, at.x, at.y, at.z, 0, 0.02, 0);
+            }
+        } else if (r.nextInt(2) == 0) {
+            double a = r.nextDouble() * Math.PI * 2, d = 1 + r.nextDouble() * 1.9;
+            g.level().addParticle(r.nextInt(3) == 0 ? ParticleTypes.SCULK_SOUL : TEAL, g.getX() + Math.cos(a) * d, g.getY() + r.nextDouble() * 4, g.getZ() + Math.sin(a) * d, 0, 0.05, 0);
+            g.level().addParticle(ParticleTypes.FALLING_WATER, g.getX() + Math.cos(a) * 1.2, g.getY() + 2 + r.nextDouble() * 2.5, g.getZ() + Math.sin(a) * 1.2, 0, 0, 0);
+        }
     }
 
     private static void leaving(Guardian g, Motion.Clip c, float t) {

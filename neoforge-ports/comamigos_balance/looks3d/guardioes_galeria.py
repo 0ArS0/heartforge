@@ -23,11 +23,11 @@ MADE = {  # page: (how to make it, what it is made of)
 GAME, DRAWN = 'Pronto no jogo de teste, ainda não publicado', 'Só desenho e animação, ainda não está no jogo'
 TEXT = {  # name, where it stands, what it is, facts, the other half
     'cavaleiro': ('O Cavaleiro sem Juramento', GAME, 'Jurou guardar a torre até que alguém viesse rendê-lo. Ninguém veio, e a chama ainda queima. Ele e o cavalo já são uma coisa só.',
-                  [('Onde vive', 'Torre da Última Chama'), ('Arma', 'Alabarda, e o peso do cavalo')], 'torre'),
+                  [('Onde vive', 'Torre da Última Chama'), ('Arma', 'Alabarda, e o peso do cavalo'), ('Na metade da vida', 'A chama da torre desce pela arma')], 'torre'),
     'sineiro': ('O Sineiro Afogado', GAME, 'Carrega nas costas o sino que tocava para chamar os vivos. O brejo subiu, a vila se foi, e ele continua tocando.',
-                [('Onde vive', 'Capela Afogada'), ('Arma', 'O badalo na corrente, e o próprio sino')], 'capela'),
+                [('Onde vive', 'Capela Afogada'), ('Arma', 'O badalo na corrente, e o próprio sino'), ('Na metade da vida', 'A água sobe para buscá-lo')], 'capela'),
     'coroado': ('O Coroado do Inverno', DRAWN, 'Uma vila sem primavera coroou uma fera e pediu que ela levasse o inverno embora. Ela levou: está no peito dela.',
-                [('Onde vive', 'Círculo dos Nomes'), ('Arma', 'Garras, galhada, e o gelo que nasce do chão')], 'circulo'),
+                [('Onde vive', 'Círculo dos Nomes'), ('Arma', 'Garras, galhada, e o gelo que nasce do chão'), ('Na metade da vida', 'O peito se abre e não fecha')], 'circulo'),
     'torre': ('A Torre da Última Chama', GAME, 'O último farol aceso da estrada velha. A fogueira no topo se vê de muito longe; quem chega perto vê também quem a guarda.',
               [('Onde nasce', 'Campos, estepes e colinas de vento'), ('Tamanho', '72 × 72 blocos, 62 de altura'), ('Quem guarda', 'O Cavaleiro sem Juramento')], 'cavaleiro'),
     'capela': ('A Capela Afogada', GAME, 'O chão cedeu e o brejo entrou pela porta. As velas do altar continuam acesas, e o sino já não está na torre.',

@@ -355,3 +355,41 @@ const Investida = { // turns of the gallop, from the speed of the ground
 };
 function pose(name, t) { const c = CLIPS[name], P = { eye: 1, yaw: -45, pit: 20, spin: 45 }; for (const q in c.c) P[q] = curve(c.c[q], t); if (c.f) c.f(t, P); return P; }
 function crossfade(a, b, w) { if (w <= 0) return a; if (w >= 1) return b; const o = {}, d = { eye: 1, yaw: -45, pit: 20, spin: 45 }; for (const q of new Set([...Object.keys(a), ...Object.keys(b)])) { const x = a[q] === undefined ? d[q] || 0 : a[q], y = b[q] === undefined ? d[q] || 0 : b[q]; o[q] = x + (y - x) * w; } return o; }
+
+// ------------------------------------------------------------------------------------------------ the second half of the fight
+// A longer movement made of stretches of the ones he already has: [when it begins, movement, from which instant, pace, seconds of passage].
+// Between two stretches a foot that has to change place is lifted, it does not slide.
+function pisa(A, Q, w) { const o = crossfade(A, Q, w), v = (P, q) => P[q] || 0; if (w > 0 && w < 1) for (const l of ['FL', 'FR', 'HL', 'HR']) { const d = Math.hypot(v(A, l + 'x') - v(Q, l + 'x'), v(A, l + 'z') - v(Q, l + 'z')), s = 4 * w * (1 - w) * clamp(d / 5, 0, 1); if (d > 0.4) { o[l + 'y'] = v(o, l + 'y') + 5 * s; o[l + 'p'] = v(o, l + 'p') + 16 * s; } } return o; }
+function emenda(t, L) {
+  let A = null;
+  for (let i = 0; i < L.length && (!i || t >= L[i][0]); i++) { const [at, nome, de, passo, troca] = L[i], ate = i + 1 < L.length ? L[i + 1][0] + (L[i + 1][4] || 0.2) : 1e9; let Q = pose(nome, clamp(de + (Math.min(t, ate) - at) * passo, 0, CLIPS[nome].dur)); A = A ? pisa(A, Q, ease(0, troca || 0.2, t - at)) : Q; }
+  return A;
+}
+const salta = (t, a, b) => t <= a || t >= b ? 0 : 4 * (t - a) * (b - t) / ((b - a) * (b - a));                                 // 0..1..0, as things fall
+
+const JURA = [[0, 'queda', 0.95, 0.8], [1.0, 'queda', 1.75, 0.22], [2.1, 'desafio', 0.35, 1, 0.5]];
+const SALTO = [[0, 'esmagar', 0, 0.5], [0.84, 'esmagar', 0.42, 0.05], [1.08, 'esmagar', 0.43, 1]];
+const RASTRO = [[0, 'ceifada', 0, 0.85], [1.15, 'ceifada', 0.98, 1], [1.67, 'ceifada', 1.5, 0.3], [2.0, 'ceifada', 1.6, -1.5], [2.41, 'ceifada', 0.98, 0], [2.58, 'ceifada', 1.85, 0.7, 0.55]];
+const LUAS = [[0, 'ceifada', 0, 1], [1.5, 'escudada', 0.22, 1, 0.25], [2.28, 'esmagar', 0.1, 1, 0.3], [3.48, 'esmagar', 1.3, 0.05], [3.92, 'esmagar', 1.322, 1]];
+Object.assign(CLIPS, {
+  juramento: {
+    nome: 'A chama volta', texto: 'Metade dele já se foi. Ele finca a arma, e a chama da torre desce por ela.', dur: 6.5, cam: [34, 5, 185], fase: 1, c: {},
+    f: (t, P) => { Object.assign(P, emenda(t, JURA)); const a = ease(0.9, 1.2, t) * (1 - ease(1.95, 2.15, t)); P.wx = (P.wx || 0) + a * 0.5 * Math.sin(t * 57); P.cz = (P.cz || 0) + a * 0.9 * Math.sin(t * 46); P.eye = Math.max(P.eye || 0, 2.4 * ease(1.1, 1.7, t) * (1 - 0.5 * ease(5.6, 6.4, t))); },
+    ev: [[0.35, 'tremor', 'FL', 0.5], [1.0, 'finca'], [1.3, 'acende'], [4.39, 'casco', 'FR'], [4.44, 'tremor', 'FL', 1], [4.46, 'roda', 1]]
+  },
+  salto: {
+    nome: 'Salto do Farol', texto: 'De longe. O cavalo se encolhe, some do chão, e a lâmina em brasa cai onde você estava.', dur: 4.35, aviso: 1.2, lugar: 'longe', cam: [-64, 8, 240], alvo: [-20, 262, 0], fase: 2,
+    c: { }, f: (t, P) => { Object.assign(P, emenda(t, SALTO)); const s = salta(t, 1.24, 2.16), a = ease(1.2, 1.34, t) * (1 - ease(2.0, 2.155, t)); P.y = 62 * s; const u = clamp((t - 1.22) / 0.90, 0, 1); P.z = 204 * (0.55 * u + 0.45 * ease(0, 1, u)); P.HLb = P.HRb = a; P.HLz = (P.HLz || 0) - 9 * a * Math.cos(Math.PI * clamp((t - 1.24) / 0.92, 0, 1)); P.HRz = (P.HRz || 0) - 7 * a * Math.cos(Math.PI * clamp((t - 1.30) / 0.92, 0, 1)); P.HLp = 46 * a; P.HRp = 40 * a; P.eye = Math.max(1.8, P.eye); },
+    ev: [[1.24, 'tremor', 'HL', 0.6], [2.04, 'corte'], [2.16, 'tremor', 'FL', 1], [2.19, 'golpe', 1.35, 0.12], [2.195, 'lamina', 1.3], [2.2, 'roda', 0.7], [2.95, 'solta']], rastro: [1.9, 2.21]
+  },
+  rastro: {
+    nome: 'Foice de Brasa', texto: 'Varre, e a brasa sai da lâmina e corre pelo chão em leque. Depois volta com a mesma arma.', dur: 3.65, aviso: 1.12, lugar: 'longe', cam: [-46, 13, 235], alvo: [-34, 84, 65], fase: 2,
+    c: { }, f: (t, P) => { Object.assign(P, emenda(t, RASTRO)); const a = ease(0.9, 1.0, t) * (1 - ease(1.1, 1.16, t)); P.pit += a * 0.8 * Math.sin(t * 60); P.eye = Math.max(1.8, P.eye); },
+    ev: [[1.16, 'corte'], [1.27, 'golpe', 1, 0.05], [1.3, 'brasa', 0], [2.06, 'corte'], [2.24, 'brasa', 1]], rastro: [1.12, 2.42]
+  },
+  luas: {
+    nome: 'Três Luas', texto: 'Três golpes emendados. O último fica parado no ar: quem se mexe cedo demais apanha.', dur: 6.25, aviso: 0.98, lugar: 'frente', cam: [-54, 10, 205], alvo: [-20, 66, 0], fase: 2,
+    c: { }, f: (t, P) => { Object.assign(P, emenda(t, LUAS)); const a = ease(3.5, 3.6, t) * (1 - ease(3.84, 3.92, t)); P.pit += a * 0.9 * Math.sin(t * 64); P.eye = Math.max(1.8, P.eye); },
+    ev: [[0.99, 'corte'], [1.1, 'casco', 'FR'], [1.96, 'corte'], [2.04, 'casco', 'FL'], [4.0, 'corte'], [4.12, 'tremor', 'FL', 1], [4.14, 'golpe', 1.35, 0.12], [4.145, 'lamina', 1.3], [4.16, 'roda', 0.5], [4.9, 'solta']], rastro: [0.96, 1.46]
+  }
+});

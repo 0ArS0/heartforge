@@ -23,10 +23,12 @@ function where(kind, arg, B, c) { // where it happens, for dust, water and sound
   if (ringer) {
     if (kind === 'pe') return at('ft' + arg, [Rig.piv['ft' + arg][0], 0, Rig.piv['ft' + arg][2] + 5]);
     if (kind === 'joelho') return at('sh' + arg, [Rig.piv['sh' + arg][0], 20, Rig.piv['sh' + arg][2]]);
+    if (kind === 'puxa') return [B.root.t[0], 0, B.root.t[2] + 10];
     if (kind === 'mao' || kind === 'punho') return at('ha' + (arg === 'R' ? 'R' : 'L'), Rig.piv['ha' + (arg === 'R' ? 'R' : 'L')]);
     if (['baque', 'sino', 'dobre2', 'tine'].includes(kind)) return M.at(B.bell, Rig.sino.lip);
     return B.ball;
   }
+  if (kind === 'brasa' || kind === 'roda' && c.fase === 1) return [B.root.t[0], 0, B.root.t[2] + 18];
   if (typeof arg === 'string') return at('f' + arg, [Rig.piv['f' + arg][0], 0, Rig.piv['f' + arg][2] + 1]);
   return at('arma', [0, 46 + 38, 8]);
 }

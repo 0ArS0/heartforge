@@ -1,0 +1,90 @@
+# Os movimentos da segunda fase vistos de fora (nada aqui luta: "Repeat" repete um movimento).
+cmd gamemode creative
+cmd time set 14000
+cmd effect give @s minecraft:night_vision infinite 1 true
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd weather clear
+cmd kill @e[type=!player]
+hud off
+cmd kill @e[type=!player]
+cmd tp @s 8 -59 9 138 -2
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 -60 0 {Repeat:"juramento",Second:1b}
+wait 24
+burst f2-juramento0 3
+wait 62
+burst f2-juramento1 3
+wait 90
+burst f2-juramento2 3
+wait 10
+cmd kill @e[type=!player]
+cmd tp @s 16 -58 8 105 2
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 -60 0 {Repeat:"salto",Second:1b}
+wait 24
+burst f2-salto0 2
+wait 8
+burst f2-salto1 2
+wait 8
+burst f2-salto2 2
+wait 8
+burst f2-salto3 2
+wait 10
+cmd kill @e[type=!player]
+cmd tp @s 9 -58 12 145 6
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 -60 0 {Repeat:"rastro",Second:1b}
+wait 26
+burst f2-rastro0 3
+wait 10
+burst f2-rastro1 3
+wait 10
+burst f2-rastro2 3
+wait 10
+cmd kill @e[type=!player]
+cmd tp @s 8 -58.5 9 138 4
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 -60 0 {Repeat:"luas",Second:1b}
+wait 22
+burst f2-luas0 3
+wait 18
+burst f2-luas1 3
+wait 38
+burst f2-luas2 3
+wait 10
+cmd kill @e[type=!player]
+cmd tp @s 7 -59 11 147 -4
+cmd summon comamigos_balance:sineiro_afogado 0 -60 0 {Repeat:"cheia",Second:1b}
+wait 28
+burst f2-cheia0 2
+wait 20
+burst f2-cheia1 2
+wait 32
+burst f2-cheia2 2
+wait 10
+cmd kill @e[type=!player]
+cmd tp @s 9 -57 14 147 6
+cmd summon comamigos_balance:sineiro_afogado 0 -60 0 {Repeat:"carrilhao",Second:1b}
+wait 42
+burst f2-carrilhao0 2
+wait 20
+burst f2-carrilhao1 2
+wait 26
+burst f2-carrilhao2 2
+wait 10
+cmd kill @e[type=!player]
+cmd tp @s 9 -58.5 11 141 2
+cmd summon comamigos_balance:sineiro_afogado 0 -60 0 {Repeat:"arrasto",Second:1b}
+wait 28
+burst f2-arrasto0 3
+wait 20
+burst f2-arrasto1 3
+wait 10
+cmd kill @e[type=!player]
+cmd tp @s 9 -58 12 143 4
+cmd summon comamigos_balance:sineiro_afogado 0 -60 0 {Repeat:"afogados",Second:1b}
+wait 24
+burst f2-afogados0 3
+wait 16
+burst f2-afogados1 3
+wait 20
+burst f2-afogados2 3
+wait 10
+quit

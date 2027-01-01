@@ -85,7 +85,11 @@ const rnd = (a, b) => a + (b - a) * Math.random();
 function dust(p, n, v, up, size, col) { for (let i = 0; i < n && S.parts.length < 900; i++) { const a = rnd(0, 6.28), s = rnd(0.25, 1) * v; S.parts.push({ p: [p[0] + rnd(-2, 2), Math.max(0.6, p[1]), p[2] + rnd(-2, 2)], v: [Math.cos(a) * s, rnd(0.2, 1) * up, Math.sin(a) * s], g: 150, d: 0.955, s: size * rnd(0.6, 1.3), life: rnd(0.35, 0.95), age: 0, c: col || [0.30, 0.25, 0.20], a: 0.5 }); } }
 function sparks(p, n, v, dir) { for (let i = 0; i < n && S.parts.length < 1100; i++) { const a = rnd(0, 6.28), s = rnd(0.3, 1) * v; S.parts.push({ p: p.slice(), v: [Math.cos(a) * s + (dir ? dir[0] * v : 0), rnd(0.1, 1.1) * v, Math.sin(a) * s + (dir ? dir[2] * v : 0)], g: 560, d: 0.99, s: rnd(0.5, 1.2), life: rnd(0.2, 0.6), age: 0, c: [2.4, rnd(0.8, 1.4), 0.3], a: 1, hot: true }); } }
 const blade = (B, h, a) => M.at(B.arma, [0, 46 + h, a]);
+function flame(p, n, wide, up) { for (let i = 0; i < n && S.parts.length < 1500; i++) S.parts.push({ p: [p[0] + rnd(-wide, wide), Math.max(0.6, p[1] + rnd(-1, 2)), p[2] + rnd(-wide, wide)], v: [rnd(-8, 8), rnd(0.4, 1) * up, rnd(-14, 2)], g: -20, d: 0.975, s: rnd(0.9, 2.6), life: rnd(0.25, 0.7), age: 0, c: [2.3, rnd(0.55, 1.15), 0.18], a: 1, hot: true }); }
 function happen(e, B) {
+  if (e[1] === 'acende') { for (let i = 0; i < 150; i++) { const p = blade(B, rnd(-30, 56), 4); S.parts.push({ p: [p[0] + rnd(-5, 5), p[1] + rnd(60, 330), p[2] + rnd(-5, 5)], v: [0, -rnd(240, 420), 0], g: 0, d: 1, s: rnd(1, 2.8), life: rnd(0.3, 1.0), age: 0, c: [2.4, rnd(0.6, 1.2), 0.2], a: 1, hot: true }); } const q = blade(B, 30, 4); S.flash = [q[0], q[1], q[2], 2.6]; S.shake = 3.2; S.stop = 0.06; return; }   // the fire of the tower comes down to the iron
+  if (e[1] === 'roda') { const p = CLIPS[S.nome].fase === 1 ? [B.root.t[0], 0, B.root.t[2] + 18] : blade(B, 31, 12); S.rodas.push({ x: p[0], z: p[2], r: 8, v: 165, far: 130 * e[2] + 30 }); for (let i = 0; i < 7; i++) { const a = rnd(0, 6.28), r = rnd(10, 60) * e[2]; S.fogo.push({ x: p[0] + Math.cos(a) * r, z: p[2] + Math.sin(a) * r, age: -0.1 - r / 165, life: rnd(1.2, 2.4) }); } return; }
+  if (e[1] === 'brasa') { const o = [B.root.t[0], B.root.t[2]]; for (const g of e[2] ? [-30, -10, 10, 30] : [-44, -22, 0, 22, 44]) S.rodas.push({ x: o[0], z: o[1], r: 62, v: 230, far: 330, dir: (g - 6) * rad }); S.shake = Math.max(S.shake, 1.6); return; }
   const [, kind, arg, stop] = e, at = k => M.at(B['f' + k], [Rig.piv['f' + k][0], 0, Rig.piv['f' + k][2] + 1]);
   if (kind === 'casco') { dust(at(arg), 7, 34, 20, 2.0); S.shake = Math.max(S.shake, 0.5); }
   if (kind === 'raspa') dust(at(arg), 6, 26, 26, 1.7);
@@ -102,7 +106,7 @@ function happen(e, B) {
 }
 function start(nome, soft) {
   const c = CLIPS[nome]; if (soft && S.P) { S.was = { ...S.P }; S.w = 0; const z = S.P.z || 0; S.origin = [S.origin[0], S.origin[1] + z]; S.was.z = 0; } else { S.was = null; S.w = 1; S.origin = [0, 0]; S.scroll = 0; S.at = [0, 34, 0]; }
-  S.nome = nome; S.t = 0; S.trail = []; S.stop = 0; S.fresh = !soft; S.foe = c.alvo ? { at: [S.origin[0] + c.alvo[0], S.origin[1] + c.alvo[1]], y: 0, v: [0, 0, 0], r: 0, hit: false } : null;
+  S.nome = nome; S.t = 0; S.trail = []; S.rodas = []; S.fogo = []; S.stop = 0; S.fresh = !soft; S.foe = c.alvo ? { at: [S.origin[0] + c.alvo[0], S.origin[1] + c.alvo[1]], y: 0, v: [0, 0, 0], r: 0, hit: false } : null;
   if (S.auto !== false) { S.goal = c.cam; if (!soft) { [S.yaw, S.pitch, S.dist] = c.cam; S.drag = [0, 0, 1]; } } label();
 }
 function posed(t) { let P = pose(S.nome, t); if (S.was && S.w < 1) P = crossfade(S.was, P, ease(0, 1, S.w)); P.x = (P.x || 0) + S.origin[0]; P.z = (P.z || 0) + S.origin[1]; return P; }
@@ -116,12 +120,15 @@ function tick(h) { // one step of 1/120 s of his time
   for (const k of ['FL', 'FR', 'HL', 'HR']) { const p = M.at(B['f' + k], [Rig.piv['f' + k][0], 0, Rig.piv['f' + k][2] + 1]), up = p[1] > 1.2; if (S.foot[k] && !up && (v > 50 || S.nome === 'investida')) { dust(p, 6, 30, 42, 2.1); S.shake = Math.max(S.shake, 0.7); } S.foot[k] = up; }
   const tip = blade(B, 41, 11), inn = blade(B, 20, 3); if (c.risca && Math.random() < 0.30) { const q = blade(B, 52, 0); if (q[1] < 7) sparks([q[0], 1, q[2]], 2, 60, [0, 0, -1.6]); }
   const on = c.rastro && S.t > c.rastro[0] && S.t < c.rastro[1]; if (on) S.trail.push({ a: inn, b: tip, age: 0 }); for (const q of S.trail) q.age += h; while (S.trail.length && S.trail[0].age > 0.17) S.trail.shift();
+  if (c.fase && (c.fase === 2 || S.t > 1.3) && S.nome) for (let i = 0; i < 2; i++) flame(blade(B, rnd(4, 56), rnd(-3, 12)), 1, 1.0, 40);
+  for (const w of S.rodas) { w.r += w.v * h; for (let i = 0; i < (w.dir === undefined ? 6 : 2); i++) { if (w.dir === undefined) { const a = rnd(0, 6.28); flame([w.x + Math.cos(a) * w.r, 1, w.z + Math.sin(a) * w.r], 1, 2, 80); } else { const u = rnd(-1, 1), r = w.r - 9 * u * u, s = Math.sin(w.dir), k = Math.cos(w.dir); flame([w.x + s * r + k * u * 12, 2, w.z + k * r - s * u * 12], 1, 0.8, 120 * (1.15 - u * u)); } } } S.rodas = S.rodas.filter(w => w.r < w.far);
+  for (const q of S.fogo) { q.age += h; if (q.age > 0 && Math.random() < 0.2) flame([q.x, 1, q.z], 1, 4, 40); } S.fogo = S.fogo.filter(q => q.age < q.life);
   for (const q of S.parts) { q.age += h; q.v[1] -= q.g * h; const d = Math.pow(q.d, h * 120); for (let i = 0; i < 3; i++) { q.v[i] *= d; q.p[i] += q.v[i] * h; } q.p[2] -= v * h; if (q.p[1] < 0.5) { q.p[1] = 0.5; q.v[1] *= -0.3; } } S.parts = S.parts.filter(q => q.age < q.life);
   if (c.c.some && P.some > 0.01 && P.some < 0.97 && S.parts.length < 1000) for (let i = 0; i < 2; i++) { const y = P.some * 78 + rnd(-8, 8); S.parts.push({ p: [S.origin[0] + rnd(-11, 11), y * 0.72, S.origin[1] + rnd(-26, 30)], v: [rnd(-8, 16), rnd(14, 46), rnd(-26, 4)], g: -14, d: 0.992, s: rnd(0.5, 1.3), life: rnd(0.8, 2.2), age: 0, c: [2.2, rnd(0.6, 1.1), 0.2], a: 1, hot: true }); }
   if (S.foe && S.foe.hit) { const f = S.foe; f.v[1] -= 560 * h; f.at[0] += f.v[0] * h; f.at[1] += f.v[2] * h; f.y += f.v[1] * h; f.r = Math.min(88, f.r + 260 * h); if (f.y < 0) { f.y = 0; if (f.v[1] < -60) dust([f.at[0], 1, f.at[1]], 10, 40, 24, 2.2); f.v[1] = 0; f.v[0] *= 0.93; f.v[2] *= 0.93; } }
   S.shake *= Math.pow(0.0016, h * 1.6); S.flash[3] *= Math.pow(0.00002, h);
 }
-const DEMO = ['vigilia', 'desafio', 'investida', 'ceifada', 'escudada', 'esmagar', 'coice', 'quebra', 'queda'];
+const DEMO = ['vigilia', 'desafio', 'investida', 'ceifada', 'escudada', 'esmagar', 'coice', 'quebra', 'juramento', 'salto', 'rastro', 'luas', 'queda'];
 function advance(dt) {
   if (!S.play) return; let left = dt * S.speed; if (S.stop > 0) { const u = Math.min(S.stop, left); S.stop -= u; left -= u; for (const q of S.parts) q.age += u * 0.2; }
   const h = 1 / 120; S.acc = (S.acc || 0) + left; let n = 0; while (S.acc >= h && n < 14) { S.acc -= h; tick(h); n++; if (S.stop > 0) { S.acc = 0; break; } } if (n === 14) S.acc = 0;
@@ -135,7 +142,7 @@ function draw(dt) {
   if (!S.B) tick(1 / 120); const B = S.B, P = S.P; B.alvo = S.foe && S.boneco ? { r: M.rmul(M.ry(Math.atan2(-S.foe.at[0] + B.root.t[0], -S.foe.at[1] + (S.nome === 'investida' ? -900 : B.root.t[2])) / rad), M.rx(-S.foe.r)), t: [S.foe.at[0], S.foe.y + Math.sin(S.foe.r * rad) * 2, S.foe.at[1]] } : { r: [0, 0, 0, 0, 0, 0, 0, 0, 0], t: [0, -50, 0] };
   Cloth.bones(B, bones); gl.bindTexture(gl.TEXTURE_2D, texBones); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 3, Rig.count, gl.RGBA, gl.FLOAT, bones);
   const f = 1 - Math.exp(-dt * 5), go = S.goal; if (go) { S.yaw += (((go[0] - S.yaw + 540) % 360) - 180) * f * 0.6; S.pitch += (go[1] - S.pitch) * f * 0.6; S.dist += (go[2] - S.dist) * f * 0.6; }
-  const want = [B.root.t[0], 33 + 8 * ease(0, 40, P.rear || 0) - 5 * ease(0, 14, -(P.by || 0)), B.root.t[2] + 2]; S.at = V.mix(S.at, want, S.snap ? 1 : 1 - Math.exp(-dt * 7));
+  const want = [B.root.t[0], 33 + 0.35 * (P.y || 0) + 8 * ease(0, 40, P.rear || 0) - 5 * ease(0, 14, -(P.by || 0)), B.root.t[2] + 2]; S.at = V.mix(S.at, want, S.snap ? 1 : 1 - Math.exp(-dt * 7));
   const narrow = Math.max(1, 1.25 * cv.height / cv.width), ya = (S.yaw + S.drag[0]) * rad, pi = clamp(S.pitch + S.drag[1], -2, 80) * rad, D = S.dist * S.drag[2] * narrow, sk = S.shake, T = S.clock * 60; const at = V.add(S.at, [sk * 0.34 * Math.sin(T * 1.9), sk * 0.42 * Math.sin(T * 2.7 + 1), sk * 0.2 * Math.sin(T * 2.2)]);
   const eye = V.add(at, [Math.sin(ya) * Math.cos(pi) * D, Math.sin(pi) * D, Math.cos(ya) * Math.cos(pi) * D]); eye[1] = Math.max(2.5, eye[1]);
   const VP = X.mul(X.persp(44, cv.width / cv.height, 4, 7000), X.look(eye, at)), SM = X.mul(X.ortho(150, 10, 900), X.look(V.add(S.at, V.mul(LIGHT, 420)), S.at));
@@ -151,6 +158,7 @@ function draw(dt) {
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); const put = (list, round) => { let n = 0; for (const q of list) { if (n >= 1600) break; dots.a.set([...q.p, q.s, ...q.c, q.a], n++ * 8); } if (!n) return; const v = bind(pDot); gl.uniform1f(v.uH, cv.height / Math.tan(22 * rad) / 2); gl.uniform1f(v.uRound, round); gl.bindVertexArray(dots.vao); gl.bindBuffer(gl.ARRAY_BUFFER, dots.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, dots.a.subarray(0, n * 8)); gl.drawArrays(gl.POINTS, 0, n); };
   put(S.parts.map(q => ({ p: q.p, s: q.s * (q.hot ? 1 : 1 + q.age), c: q.hot ? q.c : V.mul(q.c, 0.8), a: q.a * (1 - q.age / q.life) })), 0);
   const e = Math.max(0, P.eye === undefined ? 1 : P.eye), eyes = [[B.hhead, [3.9, 47.8, 32]], [B.hhead, [-3.9, 47.8, 32]], [B.head, [1.9, 65.9, 3]], [B.head, [-1.9, 65.9, 3]]].map(([m, q], i) => ({ p: M.at(m, q), s: (i < 2 ? 9 : 7.5) * (0.7 + 0.3 * e), c: [1, 0.40, 0.09], a: 0.42 * e * (1 - ease(0, 0.5, P.some || 0)) }));
+  const CF = CLIPS[S.nome]; if (CF.fase && (CF.fase === 2 || S.t > 1.3)) for (const [h, s, a] of [[20, 34, 0.30], [36, 52, 0.42], [50, 30, 0.34]]) eyes.push({ p: blade(B, h, 5), s: s * (1 + 0.07 * Math.sin(S.clock * 21 + h)), c: [1, 0.42, 0.10], a });
   const fl = [tw[0] + 36 * 16, tw[1] + 53 * 16, tw[2] + 36 * 16], q = 1 + 0.05 * Math.sin(S.clock * 9) + 0.04 * Math.sin(S.clock * 23); eyes.push({ p: fl, s: 950 * q, c: [1, 0.42, 0.12], a: 0.20 }, { p: fl, s: 330 * q, c: [1, 0.55, 0.20], a: 0.5 }); if (S.flash[3] > 0.05) eyes.push({ p: S.flash.slice(0, 3), s: 62, c: [1, 0.66, 0.34], a: Math.min(0.8, S.flash[3] * 0.4) }); put(eyes, 1);
   if (S.trail.length > 1) { let n = 0; for (const r of S.trail) { const a = 1 - r.age / 0.17; strip.a.set([...r.a, a, 0.05, ...r.b, a, 1], n); n += 10; if (n >= 1990) break; } bind(pTrail); gl.disable(gl.CULL_FACE); gl.bindVertexArray(strip.vao); gl.bindBuffer(gl.ARRAY_BUFFER, strip.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, strip.a.subarray(0, n)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, n / 5); }
   gl.depthMask(true); gl.disable(gl.BLEND); gl.bindVertexArray(null);

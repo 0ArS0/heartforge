@@ -254,3 +254,41 @@ function crossfade(a, b, w) { // turns go the short way round
   for (const q of new Set([...Object.keys(a), ...Object.keys(b)])) { let x = a[q] === undefined ? REST[q] || 0 : a[q]; const y = b[q] === undefined ? REST[q] || 0 : b[q]; if (TURNS.includes(q)) x = y + ((x - y + 540) % 360 + 360) % 360 - 180; o[q] = x + (y - x) * w; }
   return o;
 }
+
+// ------------------------------------------------------------------------------------------------ the second half of the fight
+// A longer movement made of stretches of the ones he already has: [when it begins, movement, from which instant, pace, seconds of passage].
+// Between two stretches a foot that has to change place is lifted, it does not slide.
+function pisa(A, Q, w) { const o = crossfade(A, Q, w), v = (P, q) => P[q] || 0; if (w > 0 && w < 1) for (const l of ['L', 'R']) { const d = Math.hypot(v(A, l + 'x') - v(Q, l + 'x'), v(A, l + 'z') - v(Q, l + 'z')), s = 4 * w * (1 - w) * clamp(d / 5, 0, 1); if (d > 0.4) { o[l + 'y'] = v(o, l + 'y') + 5 * s; o[l + 'p'] = v(o, l + 'p') + 16 * s; } } return o; }
+function emenda(t, L) {
+  let A = null;
+  for (let i = 0; i < L.length && (!i || t >= L[i][0]); i++) { const [at, nome, de, passo, troca] = L[i], ate = i + 1 < L.length ? L[i + 1][0] + (L[i + 1][4] || 0.2) : 1e9; let Q = pose(nome, clamp(de + (Math.min(t, ate) - at) * passo, 0, CLIPS[nome].dur)); A = A ? pisa(A, Q, ease(0, troca || 0.2, t - at)) : Q; }
+  return A;
+}
+const salta = (t, a, b) => t <= a || t >= b ? 0 : 4 * (t - a) * (b - t) / ((b - a) * (b - a));                                 // 0..1..0, as things fall
+
+const CHEIA = [[0, 'quebra', 0.45, 1], [0.95, 'quebra', 1.4, 0.3], [2.2, 'desafio', 0.55, 1, 0.7]];
+const CARRILHAO = [[0, 'dobre', 0, 1], [2.25, 'dobre', 1.3, 1, 0.3], [3.10, 'dobre', 0.93, 0.915, 0.52], [4.5, 'dobre', 2.25, 1, 0.25]];
+const ARRASTO = [[0, 'martelo', 0, 1], [1.72, 'martelo', 1.72, 0.45], [2.05, 'punho', 0.3, 1, 0.45]];
+const AFOGADOS = [[0, 'punho', 0, 1], [1.06, 'punho', 1.06, 0.06], [3.35, 'punho', 1.22, 1]];
+Object.assign(CLIPS, {
+  cheia: {
+    nome: 'A cheia', texto: 'Ele cai de joelhos, e a água sobe para buscá-lo. Quando levanta, ela vem junto.', dur: 7.25, cam: [-26, 6, 225], fase: 1, c: {},
+    f: (t, P) => { Object.assign(P, emenda(t, CHEIA)); const a = ease(1.0, 1.3, t) * (1 - ease(2.0, 2.3, t)), b = ease(4.15, 4.35, t) * (1 - ease(4.9, 5.2, t)); P.cx = (P.cx || 0) + a * 1.2 * Math.sin(t * 47); P.by = (P.by || 0) + a * 0.4 * Math.sin(t * 41); P.hx = (P.hx || 0) + b * 2 * Math.sin(t * 41); P.eye = Math.max(P.eye || 0, 2.2 * ease(1.6, 2.4, t)); },
+    ev: [[0.6, 'joelho', 'L', 1], [0.8, 'joelho', 'R', 1.5], [0.86, 'mao', 'L'], [1.5, 'puxa'], [2.6, 'sai'], [3.05, 'pe', 'L', 1], [3.77, 'dobre', 1.4], [3.79, 'onda'], [5.27, 'cai', 0.9], [5.9, 'pe', 'L', 0.6]]
+  },
+  carrilhao: {
+    nome: 'Carrilhão', texto: 'Três toques, e nenhum no tempo do outro. Três ondas para pular.', dur: 7.0, aviso: 2.0, lugar: 'longe', cam: [-20, 13, 280], alvo: [34, 96, 150], chega: 0.62, fase: 2, c: {},
+    f: (t, P) => { Object.assign(P, emenda(t, CARRILHAO)); P.eye = Math.max(1.8, P.eye || 0); },
+    ev: [[0.55, 'sai'], [0.9, 'pe', 'L', 1], [1.05, 'corte'], [1.45, 'corte'], [2.0, 'dobre', 1.3], [2.02, 'onda'], [2.62, 'golpe', 1.0, 0.04], [2.5, 'corte'], [2.95, 'dobre', 1.2], [2.97, 'onda'], [3.7, 'corte'], [4.27, 'dobre', 1.5], [4.29, 'onda'], [5.7, 'cai', 0.6], [5.9, 'pe', 'L', 0.6]], rastro: [0.8, 4.2]
+  },
+  arrasto: {
+    nome: 'Arrasto', texto: 'O badalo prende quem acerta e volta para ele. A outra mão já está no alto.', dur: 4.6, aviso: 1.5, lugar: 'frente', cam: [-38, 9, 235], alvo: [34, 50, 120], fase: 2, c: {},
+    f: (t, P) => { Object.assign(P, emenda(t, ARRASTO)); P.eye = Math.max(1.8, P.eye || 0); },
+    ev: [[0.45, 'sai'], [1.28, 'corte'], [1.5, 'pe', 'L', 1.5], [1.56, 'pancada', 1], [1.8, 'sai'], [2.71, 'pe', 'L', 1.2], [2.75, 'punho', 1.25, 0.1], [4.1, 'pe', 'L', 0.6]], rastro: [1.16, 1.60]
+  },
+  afogados: {
+    nome: 'Os que ficaram', texto: 'A mão entra na água e chama. Onde você pisa, a água borbulha antes de subir. Não pare.', dur: 5.0, aviso: 1.0, lugar: 'em volta', cam: [-64, 20, 300], alvo: [60, 104, 150], chega: 0.5, olha: 62, fase: 2, c: {},
+    f: (t, P) => { Object.assign(P, emenda(t, AFOGADOS)); const a = ease(1.1, 1.4, t) * (1 - ease(3.1, 3.35, t)); P.cx = (P.cx || 0) + a * (0.9 * Math.sin(t * 44) + 2.5 * Math.sin(t * 5.7)); P.hx = (P.hx || 0) + a * 1.4 * Math.sin(t * 38); P.eye = Math.max(1.8 + a, P.eye || 0); },
+    ev: [[0.96, 'pe', 'L', 1.2], [1.0, 'punho', 0, 0.08], [1.1, 'marca', 0], [1.65, 'marca', 1], [1.9, 'jorro', 0], [2.2, 'marca', 2], [2.45, 'jorro', 1], [2.75, 'marca', 3], [3.0, 'jorro', 2], [3.02, 'golpe', 1, 0.05], [3.55, 'jorro', 3], [4.45, 'pe', 'L', 0.6]]
+  }
+});

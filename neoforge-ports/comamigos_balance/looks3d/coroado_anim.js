@@ -223,3 +223,51 @@ const Investida = { // turns of the gallop, from the speed of the ground
 const REST = { eye: 1, cor: 1, n1x: 4, n2x: 2 };
 function pose(name, t) { const c = CLIPS[name], P = { ...REST }; for (const q in c.c) P[q] = curve(c.c[q], t); if (c.f) c.f(t, P); add(P, 'by', -3); return P; }
 function crossfade(a, b, w) { if (w <= 0) return a; if (w >= 1) return b; const o = {}; for (const q of new Set([...Object.keys(a), ...Object.keys(b)])) { const d = REST[q] || 0, x = a[q] === undefined ? d : a[q], y = b[q] === undefined ? d : b[q]; o[q] = x + (y - x) * w; } return o; }
+
+// ------------------------------------------------------------------------------------------------ the second half of the fight
+// A longer movement made of stretches of the ones he already has: [when it begins, movement, from which instant, pace, seconds of passage, 1 = the other side of the body].
+// Between two stretches a foot that has to change place is lifted, it does not slide.
+function pisa(A, Q, w) { const o = crossfade(A, Q, w), v = (P, q) => P[q] || 0; if (w > 0 && w < 1) for (const l of ['FL', 'FR', 'HL', 'HR']) { const d = Math.hypot(v(A, l + 'x') - v(Q, l + 'x'), v(A, l + 'z') - v(Q, l + 'z')), s = 4 * w * (1 - w) * clamp(d / 5, 0, 1); if (d > 0.4) { o[l + 'y'] = v(o, l + 'y') + 5 * s; o[l + 'p'] = v(o, l + 'p') + 16 * s; } } return o; }
+function emenda(t, L) {
+  let A = null;
+  for (let i = 0; i < L.length && (!i || t >= L[i][0]); i++) { const [at, nome, de, passo, troca, outro] = L[i], ate = i + 1 < L.length ? L[i + 1][0] + (L[i + 1][4] || 0.2) : 1e9; let Q = pose(nome, clamp(de + (Math.min(t, ate) - at) * passo, 0, CLIPS[nome].dur)); if (outro) Q = espelho(Q); A = A ? pisa(A, Q, ease(0, troca || 0.2, t - at)) : Q; }
+  return A;
+}
+const salta = (t, a, b) => t <= a || t >= b ? 0 : 4 * (t - a) * (b - t) / ((b - a) * (b - a));                                 // 0..1..0, as things fall
+
+const LADOS = ['bx', 'bry', 'brz', 'hiy', 'hiz', 'cy', 'cz', 'n1y', 'n1z', 'n2y', 'n2z', 'hdy', 'hdz', 'ty0', 'ty1', 'ty2', 'ty3', 'ty4'];
+function espelho(Q) { const o = {}; for (const q in Q) { const m = /^([FH])([LR])(.)$/.exec(q); if (m) o[m[1] + (m[2] === 'L' ? 'R' : 'L') + m[3]] = m[3] === 'x' || m[3] === 'w' ? -Q[q] : Q[q]; else o[q] = LADOS.includes(q) ? -Q[q] : Q[q]; } return o; }
+const ETERNO = [[0, 'nevasca', 0.4, 0.85], [2.42, 'nevasca', 2.46, 0.8], [3.95, 'desafio', 0.55, 1.1, 0.6], [5.1, 'desafio', 2.72, 1, 0.3]];
+const BOTE = [[0, 'inverno', 0, 0.7], [0.79, 'inverno', 0.55, 0.06], [1.08, 'inverno', 0.57, 1], [2.75, 'inverno', 2.25, 1.35]];
+const FURIA = [[0, 'garra', 0, 1], [1.45, 'garra', 0.42, 1.05, 0.34, 1], [2.52, 'arado', 0.32, 1, 0.4], [3.4, 'arado', 1.2, 0.06], [3.72, 'arado', 1.22, 1]];
+const circulo = (t0, n, r, k) => Array.from({ length: n }, (_, i) => { const a = i * 360 / n + (i % 2 ? 9 : -6), q = r * (i % 2 ? 1.28 : 1); return [t0 + (i % 2 ? 0.09 : 0.02) + 0.015 * (i * 5 % 4), q * Math.sin(a * rad), q * Math.cos(a * rad) + 8, k * (i % 2 ? 1.15 : 0.8), a, 24, 0.9 + 0.07 * (i * 3 % 5)]; });
+const frio = P => { add(P, 'by', 3); P.eye = Math.max(1.9, P.eye); P.cor = Math.max(2.3, P.cor); };                               // what he carries no longer fits in him
+Object.assign(CLIPS, {
+  eterno: {
+    nome: 'O inverno inteiro', texto: 'Metade dele já se foi, e o que estava preso não cabe mais. O peito se abre e não fecha.', dur: 8.2, cam: [58, 8, 300], fase: 1, c: {},
+    f: (t, P) => { Object.assign(P, emenda(t, ETERNO)); add(P, 'by', 3); const w = ease(1.6, 2.4, t); P.cor = Math.max(P.cor, 3.2 * w); P.eye = Math.max(P.eye, 2.2 * w); const a = ease(2.5, 2.6, t) * (1 - ease(3.6, 3.9, t)) + ease(4.9, 5.2, t) * (1 - ease(5.5, 5.7, t)); add(P, 'hdx', a * 1.5 * Math.sin(t * 42)); add(P, 'jaw', a * 2 * Math.sin(t * 50)); },
+    ev: [[0.45, 'pata', 'FL', 1.0], [1.0, 'pata', 'FR', 1.1], [1.2, 'puxa'], [2.42, 'nevasca', 1, 0.06], [2.48, 'brado', 1.1], [4.9, 'brado', 0.9], [5.88, 'desaba', 1.25, 0.11], [6.0, 'nevasca', 1, 0.04], [6.9, 'pata', 'HL', 0.7], [7.4, 'pata', 'FR', 0.9]]
+  },
+  bote: {
+    nome: 'Bote', texto: 'De longe. Ele se encolhe, e a lua some atrás dele. Onde cai, o gelo abre em roda.', dur: 4.7, aviso: 1.3, lugar: 'longe', cam: [-62, 8, 320], alvo: [4, 300, 0], empurra: [0.1, 0, 1], alto: 1.4, fase: 2, c: {},
+    f: (t, P) => { Object.assign(P, emenda(t, BOTE)); frio(P); const s = salta(t, 1.36, 2.18), a = ease(1.30, 1.46, t) * (1 - ease(2.06, 2.19, t)), u = clamp((t - 1.34) / 0.78, 0, 1); P.y = 66 * s; P.z = 226 * (0.55 * u + 0.45 * ease(0, 1, u)); for (const [l, o] of [['HL', 0], ['HR', 0.05]]) { P[l + 'b'] = a; add(P, l + 'z', -13 * a * Math.cos(Math.PI * clamp(u - o, 0, 1))); add(P, l + 'y', 5 * a); add(P, l + 'p', 34 * a); } tail(P, i => 10 * a, (i, l) => 4 * Math.sin(5 * (t - l)), 0.05); },
+    gelo: circulo(2.24, 14, 62, 0.95),
+    ev: [[1.34, 'galope'], [2.22, 'desaba', 1.35, 0.12], [2.27, 'gelos', 62], [2.28, 'golpe', 1.3, 0.04], [2.36, 'gelos', 80], [2.5, 'brado', 0.6], [3.72, 'pata', 'FL', 0.8], [3.9, 'pata', 'FR', 0.9]]
+  },
+  furia: {
+    nome: 'Fúria', texto: 'Uma pata, a outra, e a galhada, que espera um instante a mais do que você gostaria.', dur: 6.4, aviso: 1.0, lugar: 'frente', cam: [-44, 7, 245], alvo: [4, 92, 60], empurra: [0.05, 0, 0.55], alto: 1.75, fase: 2, c: {},
+    f: (t, P) => { Object.assign(P, emenda(t, FURIA)); frio(P); const a = ease(3.42, 3.5, t) * (1 - ease(3.66, 3.72, t)); add(P, 'hdx', a * 0.9 * Math.sin(t * 62)); tail(P, () => 2, (i, l) => 12 * Math.sin(2.6 * (t - l)) * (1 - ease(3.9, 5.2, t)), 0.08); },
+    ev: [[0.78, 'pata', 'HR', 0.6], [1.0, 'corte'], [1.34, 'pata', 'FR', 1.7], [2.0, 'corte'], [2.33, 'pata', 'FL', 1.7], [2.78, 'pata', 'FL', 1.1], [3.68, 'ara'], [3.74, 'ara'], [3.8, 'ara'], [3.84, 'pata', 'FR', 1.5], [3.92, 'corte'], [3.96, 'golpe', 1.3, 0.11], [4.0, 'lanca'], [5.1, 'pata', 'FL', 0.8], [5.45, 'pata', 'FR', 0.9]], rastro: [3.8, 4.16], chifre: true
+  },
+  sopro: {
+    nome: 'Sopro', texto: 'Puxa o ar até o peito acender e devolve o inverno, de um lado ao outro. Corra para trás dele.', dur: 5.2, aviso: 1.4, lugar: 'frente', cam: [-34, 9, 275], alvo: [0, 128, 120], empurra: [0, 0, 1], alto: 0.5, chega: 0.9, fase: 2, sopra: [1.5, 3.35],
+    c: {
+      by: k([0, 0], [0.6, -3], [1.3, -2], [1.5, -7], [3.3, -8], [4.0, -4], [5.2, 0]), bz: k([0, 0], [0.6, -3], [1.3, -5], [1.62, 3], [3.3, 3], [5.2, 0]), brx: k([0, 0], [1.3, -3], [1.55, 5], [3.3, 5], [5.2, 0]), cx: k([0, 0], [0.6, -5], [1.3, -13], [1.55, 7], [3.3, 7], [4.2, 2], [5.2, 0]), hix: k([0, 0], [1.3, 6], [1.55, -6], [3.3, -6], [4.6, 0]),
+      n1x: k([0, 4], [0.6, -2], [1.3, -20], [1.55, 20], [3.3, 20], [4.1, 10], [5.2, 4]), n2x: k([0, 2], [1.3, -8], [1.55, 8], [3.3, 8], [5.2, 2]), hdx: k([0, 0], [0.7, 14], [1.3, 24], [1.55, -24], [3.3, -23], [4.1, -4], [5.2, 0]), jaw: k([0, 0], [0.5, 10], [1.25, 14], [1.38, 2], [1.55, 32], [3.3, 30], [3.6, 6], [5.2, 0]),
+      cy: k([0, 0], [1.3, -7], [1.6, -11], [3.2, 11], [4.2, 4], [5.2, 0]), n1y: k([0, 0], [1.3, -12], [1.6, -22], [2.4, 0], [3.2, 22], [4.2, 8], [5.2, 0]), n2y: k([0, 0], [1.3, -8], [1.6, -16], [2.4, 0], [3.2, 16], [4.2, 5], [5.2, 0]), hdy: k([0, 0], [1.6, -8], [2.4, 2], [3.2, 9], [4.4, 0]), bry: k([0, 0], [1.6, -4], [3.2, 4], [5.0, 0]), brz: k([0, 0], [1.6, 3], [3.2, -3], [4.6, 0]),
+      FLx: k([0, 0], [0.4, 0], [0.75, 7], [4.1, 7], [4.45, 0]), FLy: k([0, 0], [0.4, 0], [0.58, 6], [0.75, 0], [4.1, 0], [4.28, 5], [4.45, 0]), FLz: k([0, 0], [0.4, 0], [0.75, 2], [4.1, 2], [4.45, 0]), FRx: k([0, 0], [0.85, 0], [1.15, -7], [4.45, -7], [4.8, 0]), FRy: k([0, 0], [0.85, 0], [1.0, 6], [1.15, 0], [4.45, 0], [4.62, 5], [4.8, 0]), FRz: k([0, 0], [0.85, 0], [1.15, 1], [4.45, 1], [4.8, 0]), FLe: k([0, 0], [1.55, 24], [3.3, 24], [4.4, 0]), FRe: k([0, 0], [1.55, 24], [3.3, 24], [4.4, 0]),
+      eye: k([0, 1], [1.3, 2.4], [3.3, 2.8], [5.0, 1]), cor: k([0, 1], [0.6, 2], [1.35, 5.5], [1.6, 4.4], [3.3, 3.2], [4.6, 1])
+    }, f: (t, P) => { const a = ease(1.5, 1.6, t) * (1 - ease(3.2, 3.4, t)); add(P, 'hdx', a * 1.1 * Math.sin(t * 48)); add(P, 'jaw', a * 1.8 * Math.sin(t * 57)); add(P, 'by', a * 0.3 * Math.sin(t * 52)); frio(P); add(P, 'by', -3); tail(P, () => 9 * a, (i, l) => 6 * Math.sin(3 * (t - l)), 0.06); },
+    ev: [[0.75, 'pata', 'FL', 1.0], [0.8, 'puxa'], [1.15, 'pata', 'FR', 1.1], [1.5, 'brado', 0.9], [2.5, 'golpe', 0.7, 0.02], [4.45, 'pata', 'FL', 0.8], [4.8, 'pata', 'FR', 0.8]]
+  }
+});

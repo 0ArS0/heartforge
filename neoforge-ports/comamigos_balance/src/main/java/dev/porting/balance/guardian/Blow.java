@@ -8,8 +8,13 @@ import net.minecraft.util.Mth;
  * weapon), and it hurts only while and where it really passes. Sides in degrees: 0 before him, positive to his right, 180 behind.
  * near..far = blocks from his middle to theirs; side and wide = where somebody has to be for him to choose it; face = the side on which the blow falls
  * (he turns until the target stands there, up to {@code aims} seconds); weight = how much he likes it; rest = ticks before he repeats it.
+ * again = instants from which whoever was already hit can be hit once more; later = a second aim: from, to, side.
  */
-record Blow(String clip, float near, float far, float side, float wide, float face, int weight, int rest, float aims, List<Part> parts, Burst burst) {
+record Blow(String clip, float near, float far, float side, float wide, float face, int weight, int rest, float aims, List<Part> parts, Burst burst, float[] again, float[] later) {
+    private Blow(String clip, float near, float far, float side, float wide, float face, int weight, int rest, float aims, List<Part> parts, Burst burst) {
+        this(clip, near, far, side, wide, face, weight, rest, aims, parts, burst, new float[0], null);
+    }
+
     /** from..to = seconds in which it cuts; a on bone, b on other = the ends of the stretch as sculpted (px); thick = blocks around it; harm = share of his blow. */
     record Part(String bone, float[] a, String other, float[] b, float from, float to, float thick, float harm, float push, float lift, boolean breaks) {}
 
@@ -25,6 +30,15 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
     boolean fits(double dist, float at) {
         return dist >= near && dist <= far && Math.abs(Mth.wrapDegrees(at - side)) <= wide;
     }
+
+    /** A raised shield does not hold it. */
+    boolean breaks() {
+        for (Part p : parts) if (p.breaks()) return true;
+        return false;
+    }
+
+    /** It goes after who is far. */
+    boolean reaches() { return far > 12; }
 
     static final List<Blow> KNIGHT = List.of(
             new Blow("ceifada", 1.4f, 5.4f, 35, 75, 35, 10, 50, 0.72f, List.of(part("arma", p(0, 62, 2), p(0, 98, 2), 0.99f, 1.38f, 0.55f, 1.0f, 0.9f, 0.25f, false)), null),
@@ -47,4 +61,21 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
             new Blow("sentada", 0, 5.6f, 180, 62, 180, 15, 80, 0.60f, List.of(part("bell", p(0, 82, -14), p(0, 62, -14), 1.02f, 1.28f, 1.7f, 1.5f, 1.0f, 0.4f, true)),
                     new Burst(1.20f, "bell", p(0, 60, -14), 4.2f, 0.5f, 1.0f)),
             new Blow("dobre", 5.0f, 17f, 0, 180, 0, 9, 170, 1.60f, List.of(), null));
+
+    // ---- only after the half of his life ----
+
+    static final List<Blow> KNIGHT_LATER = List.of(
+            new Blow("salto", 7.5f, 19f, 0, 50, 2, 16, 170, 1.18f, List.of(part("arma", p(0, 56, 2), p(0, 98, 2), 2.02f, 2.24f, 0.7f, 1.5f, 0.6f, 0.4f, true)),
+                    new Burst(2.19f, "arma", p(0, 86, 2), 3.2f, 0.7f, 0.8f)),
+            new Blow("rastro", 2f, 16f, 20, 50, 12, 13, 130, 0.90f, List.of(part("arma", p(0, 62, 2), p(0, 98, 2), 1.16f, 1.55f, 0.55f, 0.9f, 0.8f, 0.25f, false),
+                    part("arma", p(0, 62, 2), p(0, 98, 2), 2.14f, 2.41f, 0.55f, 0.9f, 0.8f, 0.25f, false)), null, new float[] {1.8f}, new float[] {1.55f, 2.05f, 12}),
+            new Blow("luas", 1.4f, 5.6f, 25, 80, 35, 15, 130, 0.72f, List.of(part("arma", p(0, 62, 2), p(0, 98, 2), 0.99f, 1.38f, 0.55f, 0.9f, 0.5f, 0.2f, false),
+                    part("foL", p(17, 26, 2), p(17, 52, 2), 1.88f, 2.20f, 0.75f, 0.75f, 1.0f, 0.3f, false), part("body", p(4, 28, -10), p(4, 28, 14), 1.90f, 2.18f, 0.75f, 0.75f, 1.0f, 0.3f, false),
+                    part("arma", p(0, 62, 2), p(0, 98, 2), 3.97f, 4.20f, 0.6f, 1.5f, 0.5f, 0.3f, true)), new Burst(4.14f, "arma", p(0, 86, 2), 2.9f, 0.6f, 0.7f), new float[] {1.6f, 3.0f}, new float[] {2.3f, 3.92f, 17}));
+
+    static final List<Blow> RINGER_LATER = List.of(
+            new Blow("carrilhao", 3.5f, 17f, 0, 180, 0, 12, 260, 1.60f, List.of(), null),
+            new Blow("arrasto", 3.0f, 8.6f, -19, 50, -19, 16, 110, 1.30f, List.of(part("tongue", p(0, 34, 0), p(0, 22, 0), 1.34f, 1.62f, 1.0f, 0.8f, 0, 0, true),
+                    part("haL", p(27, 24, 20), p(27, 14, 22), 2.63f, 2.82f, 1.0f, 1.2f, 0.5f, 0.35f, true)), new Burst(2.76f, "haL", p(27, 18, 21), 2.9f, 0.6f, 0.7f), new float[] {1.9f}, new float[] {1.75f, 2.5f, -38}),
+            new Blow("afogados", 2f, 20f, 0, 180, -38, 13, 240, 0.80f, List.of(part("haL", p(27, 24, 20), p(27, 14, 22), 0.88f, 1.06f, 0.95f, 0.9f, 0.5f, 0.35f, false)), null));
 }
