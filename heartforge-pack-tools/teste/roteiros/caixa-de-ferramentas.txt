@@ -1,0 +1,13 @@
+# Botao do meio mirando quem nao tem item, com uma caixa de ferramentas do Create por perto: o jogo caia. Precisa do Create.
+# Passa se as duas fotos existirem e nao houver relatorio de crash.
+cmd gamemode survival
+cmd kill @e[type=!player]
+cmd tp @s 0 -60 0 180 0
+cmd setblock 2 -60 0 create:brown_toolbox
+cmd summon interaction 0 -60 -2 {width:1.5f,height:2.5f}
+wait 20
+shot caixa-antes
+key key.pickItem
+wait 20
+shot caixa-depois
+quit
