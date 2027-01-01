@@ -119,6 +119,7 @@ def bearer(v, i, s, z):
             rag(v, rng, hip + o * 3.9 + (0, 2, 0), hip + o2 * 3.9 + (0, 2, 0), rng.uniform(8, 16), 'linend' if k % 3 else 'clothd', wide=0.12, out=o * 2.2, lvl=0.3)
         bands(v, [hip + (0, 2, 0), chest, neck], (3.9, 4.6), 9, seed=i, w=0.9, miss=0.3)
         h = neck + (1.4 * s, 4.6, 3.4)                                           # bowed, and no face under the veil
+        v.to('cab' + name)
         v.ball(h, (4.0, 4.6, 4.4), 'linen', 0.1)
         v.tube([neck, h], 3.0, 2.8, 'linend')
         bands(v, [h + (0, -3.6, 1.0), h + (0, 0.5, 0.2), h + (0, 4.0, -1)], (3.6, 3.4), 5, seed=i + 40, tilt=0.35, w=0.9, miss=0.0)
@@ -126,6 +127,7 @@ def bearer(v, i, s, z):
             v.sheet([h + (-4.4, 3.2, 1), h + (-4.6, -3, 3.6), h + (-3.4, -10 - 3 * rng.random(), 4.4)], [h + (4.4, 3.2, 1), h + (4.6, -3, 3.6), h + (3.2, -8 - 4 * rng.random(), 4.6)], 1.2, 'cloth' if i % 4 else 'clothd', 0.5, billow=-2.4, creases=3, over=True)
             v.ball(h + (0, 2.6, -0.6), (4.7, 2.8, 4.7), 'cloth' if i % 4 else 'clothd', 0.5)
         v.tube([h + (-3.9, 1.6, 1.4), h + (0, 2.0, 4.6), h + (3.9, 1.6, 1.4)], 0.8, 0.8, 'goldd' if i % 3 else 'gold', (1, 1))
+        v.to('car' + name)
     for k, (e, w) in enumerate(((P(x + 5.6 * s, 37.5, z + 8 + turn), hold[0]), (P(x + 4.6 * s, 39.0, z - 7), hold[1]))):
         sh = neck + (2.6 * s * (1 - 2 * k) * 0.2 + 3.6 * s, -1.5, 1 - 4 * k) if i != GONE else None
         if i != GONE:

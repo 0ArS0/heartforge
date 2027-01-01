@@ -935,5 +935,180 @@
         "attenuation_distance": 40
       }
     ]
+  },
+  "guardian.lamento": {
+    "subtitle": "comamigos_balance.subtitle.guardian.lamento",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/lamento_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/lamento_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.lamento_curto": {
+    "subtitle": "comamigos_balance.subtitle.guardian.lamento_curto",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/lamento_curto_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/lamento_curto_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/lamento_curto_3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.suspiro": {
+    "subtitle": "comamigos_balance.subtitle.guardian.suspiro",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/suspiro_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/suspiro_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/suspiro_3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.marcha": {
+    "subtitle": "comamigos_balance.subtitle.guardian.marcha",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/marcha_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/marcha_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/marcha_3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.viga": {
+    "subtitle": "comamigos_balance.subtitle.guardian.viga",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/viga_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/viga_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/viga_3",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/viga_4",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.jarro": {
+    "subtitle": "comamigos_balance.subtitle.guardian.jarro",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/jarro_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/jarro_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/jarro_3",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/jarro_4",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.caco": {
+    "subtitle": "comamigos_balance.subtitle.guardian.caco",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/caco_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/caco_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/caco_3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.areia": {
+    "subtitle": "comamigos_balance.subtitle.guardian.areia",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/areia_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/areia_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.engole": {
+    "subtitle": "comamigos_balance.subtitle.guardian.engole",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/engole_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/engole_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.seca": {
+    "subtitle": "comamigos_balance.subtitle.guardian.seca",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/seca_1",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.taca": {
+    "subtitle": "comamigos_balance.subtitle.guardian.taca",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/taca_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/taca_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/taca_3",
+        "attenuation_distance": 40
+      }
+    ]
   }
 }
