@@ -116,8 +116,9 @@ function tick(h) { // one step of 1/120 s of his time
   const P = posed(S.t), B = Rig.solve(P), v = c.chao || 0; S.scroll += v * h;
   if (S.fresh || !S.B) { Cloth.reset(B); S.fresh = false; }
   Cloth.step(B, h, [24, 0, -46 - 1.75 * v]); S.P = { ...P, x: P.x - S.origin[0], z: P.z - S.origin[1] }; S.B = B;
-  for (const e of c.ev) if ((e[0] > t0 && e[0] <= S.t) || (wrapped && e[0] > t0)) happen(e, B);
-  for (const k of ['FL', 'FR', 'HL', 'HR']) { const p = M.at(B['f' + k], [Rig.piv['f' + k][0], 0, Rig.piv['f' + k][2] + 1]), up = p[1] > 1.2; if (S.foot[k] && !up && (v > 50 || S.nome === 'investida')) { dust(p, 6, 30, 42, 2.1); S.shake = Math.max(S.shake, 0.7); } S.foot[k] = up; }
+  Som.falas(c, S.nome, t0, S.t, wrapped);
+  for (const e of c.ev) if ((e[0] > t0 && e[0] <= S.t) || (wrapped && e[0] > t0)) { Som.ev(e, S.nome); happen(e, B); }
+  for (const k of ['FL', 'FR', 'HL', 'HR']) { const p = M.at(B['f' + k], [Rig.piv['f' + k][0], 0, Rig.piv['f' + k][2] + 1]), up = p[1] > 1.2; if (S.foot[k] && !up && (v > 0 || S.nome === 'investida')) Som.ev([0, 'casco', k, v > 100 || S.nome === 'investida' ? 1.3 : 1], S.nome); if (S.foot[k] && !up && (v > 50 || S.nome === 'investida')) { dust(p, 6, 30, 42, 2.1); S.shake = Math.max(S.shake, 0.7); } S.foot[k] = up; }
   const tip = blade(B, 41, 11), inn = blade(B, 20, 3); if (c.risca && Math.random() < 0.30) { const q = blade(B, 52, 0); if (q[1] < 7) sparks([q[0], 1, q[2]], 2, 60, [0, 0, -1.6]); }
   const on = c.rastro && S.t > c.rastro[0] && S.t < c.rastro[1]; if (on) S.trail.push({ a: inn, b: tip, age: 0 }); for (const q of S.trail) q.age += h; while (S.trail.length && S.trail[0].age > 0.17) S.trail.shift();
   if (c.fase && (c.fase === 2 || S.t > 1.3) && S.nome) for (let i = 0; i < 2; i++) flame(blade(B, rnd(4, 56), rnd(-3, 12)), 1, 1.0, 40);
@@ -173,7 +174,7 @@ $('pausa').onclick = () => { S.play = !S.play; pausa(); };
 $('demo').onclick = () => { S.demo = 0; S.play = true; pausa(); start(DEMO[0]); };
 $('boneco').onclick = e => { S.boneco = !S.boneco; e.currentTarget.setAttribute('aria-pressed', String(S.boneco)); };
 for (const b of document.querySelectorAll('[data-v]')) b.onclick = () => { S.speed = +b.dataset.v; for (const q of document.querySelectorAll('[data-v]')) q.setAttribute('aria-pressed', String(q === b)); };
-function seek(t) { const n = S.nome, d = S.demo; start(n); S.demo = d; S.parts = []; S.shake = 0; const m = Math.max(1, Math.round(t * 120)); for (let i = 0; i < m; i++) tick(1 / 120); S.stop = 0; }
+function seek(t) { const n = S.nome, d = S.demo; start(n); S.demo = d; S.parts = []; S.shake = 0; const m = Math.max(1, Math.round(t * 120)); Som.mute = true; for (let i = 0; i < m; i++) tick(1 / 120); Som.mute = false; S.stop = 0; }
 $('tempo').oninput = e => { S.play = false; S.demo = null; pausa(); const d = S.drag.slice(); seek(+e.target.value); S.drag = d; label(); };
 const ptr = new Map(); let pinch = 0;
 cv.addEventListener('pointerdown', e => { ptr.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId); });

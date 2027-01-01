@@ -53,7 +53,7 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
     static final List<Blow> RINGER = List.of(
             new Blow("martelo", 3.0f, 7.6f, -19, 45, -19, 12, 70, 1.30f, List.of(part("tongue", p(0, 32, 0), p(0, 24, 0), 1.34f, 1.62f, 0.8f, 1.4f, 0.5f, 0.3f, true)),
                     new Burst(1.57f, "tongue", p(0, 26, 0), 3.2f, 0.5f, 0.4f)),
-            new Blow("giro", 1.5f, 6.8f, 0, 180, 0, 7, 120, 1.0f, List.of(part("tongue", p(0, 40, 0), p(0, 22, 0), 1.48f, 2.62f, 0.75f, 1.1f, 0.9f, 0.35f, false),
+            new Blow("giro", 1.5f, 7.6f, 0, 180, 0, 7, 120, 1.0f, List.of(part("tongue", p(0, 40, 0), p(0, 22, 0), 1.48f, 2.62f, 0.75f, 1.1f, 0.9f, 0.35f, false),
                     new Part("elo0", p(0, 60, 0), "elo4", p(0, 36, 0), 1.48f, 2.62f, 0.35f, 0.6f, 0.8f, 0.2f, false),
                     new Part("elo4", p(0, 38, 0), "elo8", p(0, 13, 0), 1.48f, 2.62f, 0.35f, 0.6f, 0.8f, 0.2f, false)), null),
             new Blow("punho", 0, 4.8f, -40, 65, -38, 11, 50, 0.80f, List.of(part("haL", p(27, 24, 20), p(27, 14, 22), 0.88f, 1.06f, 0.95f, 1.0f, 0.5f, 0.35f, false)),

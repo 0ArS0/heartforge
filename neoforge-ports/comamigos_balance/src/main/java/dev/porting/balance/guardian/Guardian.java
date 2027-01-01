@@ -303,7 +303,7 @@ public final class Guardian extends Monster {
                     BlockPos under = p.blockPosition();
                     for (int i = 0; i < 5 && level.getBlockState(under.below()).getCollisionShape(level, under.below()).isEmpty(); i++) under = under.below();
                     marks.add(new Mark(p.getX(), p.onGround() ? p.getY() : under.getY(), p.getZ(), turn));
-                    level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, net.minecraft.sounds.SoundSource.HOSTILE, 1.6f, 0.7f);
+                    level.playSound(null, p.getX(), p.getY(), p.getZ(), Guardians.heard("borbulha"), net.minecraft.sounds.SoundSource.HOSTILE, 1.2f, 1f);
                 }
             }
             case "jorro" -> {
@@ -328,7 +328,7 @@ public final class Guardian extends Monster {
         level.sendParticles(ParticleTypes.SPLASH, m.x, m.y + 0.3, m.z, 90, 0.5, 0.6, 0.5, 0.5);
         level.sendParticles(WATER, m.x, m.y + 1.6, m.z, 46, 0.4, 1.3, 0.4, 0.2);
         level.sendParticles(ParticleTypes.CLOUD, m.x, m.y + 0.2, m.z, 10, 0.6, 0.1, 0.6, 0.06);
-        level.playSound(null, m.x, m.y, m.z, Guardians.WATER.get(), net.minecraft.sounds.SoundSource.HOSTILE, 2.4f, 0.7f);
+        level.playSound(null, m.x, m.y, m.z, Guardians.heard("jorro"), net.minecraft.sounds.SoundSource.HOSTILE, 1.5f, 1f);
         for (Player p : near(28)) {
             double dx = p.getX() - m.x, dz = p.getZ() - m.z;
             if (dx * dx + dz * dz > 1.9 * 1.9 || p.getY() - m.y > 3.5 || p.getY() - m.y < -1.5) continue;

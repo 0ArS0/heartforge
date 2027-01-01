@@ -15,7 +15,7 @@ sys.path[:0] = [HERE, os.path.dirname(HERE)]
 NBT = '../src/main/resources/data/comamigos_balance/structure/guardian/%s.nbt'
 PLACE = ['moradas.py', 'morada_palco.html', 'cavaleiro_rig.py', 'covil_vol.py', 'torre.py']
 MADE = {  # page: (how to make it, what it is made of)
-    **{b: ([b + '_rig.py', '{jar}', '{out}'], [b + '.py', b + '_rig.py', b + '_anim.js', b + '_palco.js', b + '_palco.html', p + '.py', 'cavaleiro_rig.py', 'motor.js', 'covil_vol.py'])
+    **{b: ([b + '_rig.py', '{jar}', '{out}'], [b + '.py', b + '_rig.py', b + '_anim.js', b + '_palco.js', b + '_palco.html', p + '.py', 'cavaleiro_rig.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py'])
        for b, p in (('cavaleiro', 'torre'), ('sineiro', 'capela'), ('coroado', 'circulo'))},
     'torre': (['moradas.py', '{jar}', '{out}', 'torre'], PLACE + [NBT % 'torre', 'cavaleiro.py']),
     'capela': (['moradas.py', '{jar}', '{out}', 'capela'], PLACE + [NBT % 'capela', 'sineiro.py']),

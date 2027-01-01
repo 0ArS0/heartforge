@@ -266,9 +266,10 @@ def build(jar, keep=None):
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
-    data = json.dumps(build(sys.argv[1]), separators=(',', ':'))
+    import sons
+    data = json.dumps({**build(sys.argv[1]), 'sons': sons.pagina('cavaleiro')}, separators=(',', ':'))
     page = open(os.path.join(here, 'cavaleiro_palco.html'), encoding='utf8').read()
-    for f in ('cavaleiro_anim.js', 'cavaleiro_palco.js'):
+    for f in ('cavaleiro_anim.js', 'cavaleiro_palco.js', 'som_palco.js'):
         page = page.replace('/*' + f + '*/', open(os.path.join(here, f), encoding='utf8').read())
     page = page.replace('/*DADOS*/', data)
     with open(sys.argv[2], 'w', encoding='utf8', newline='\n') as f:

@@ -38,10 +38,11 @@ input[type=range] { flex: 1 1 180px; min-width: 120px; accent-color: var(--ouro)
 <footer>
   <div class="linha rola"><button id="demo" aria-pressed="true">Luta inteira</button><span class="sep"></span><span id="golpes"></span></div>
   <div class="linha"><button id="pausa">Pausar</button><input id="tempo" type="range" min="0" max="8" step="0.01" value="0" aria-label="Momento do movimento">
-    <button data-v="1" aria-pressed="true">Normal</button><button data-v="0.5" aria-pressed="false">Metade</button><button data-v="0.2" aria-pressed="false">Lento</button><span class="sep"></span><button id="boneco" aria-pressed="true">Alvo</button></div>
+    <button data-v="1" aria-pressed="true">Normal</button><button data-v="0.5" aria-pressed="false">Metade</button><button data-v="0.2" aria-pressed="false">Lento</button><span class="sep"></span><button id="boneco" aria-pressed="true">Alvo</button><button id="som" aria-pressed="false">Ouvir</button></div>
 </footer>
 <script type="application/json" id="dados">/*DADOS*/</script>
 <script>/*cavaleiro_anim.js*/</script>
+<script>/*som_palco.js*/</script>
 <script>/*cavaleiro_palco.js*/</script>
 </body>
 </html>

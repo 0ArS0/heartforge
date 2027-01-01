@@ -1,0 +1,25 @@
+// Plays in the stage page the very files of the game, by the same table (sons.json) the game reads.
+const Som = {
+  get mesa() { return DATA.sons.mesa; }, get pico() { return DATA.sons.pico; }, last: {}, want: true, c: null, b: {},
+  async on() {
+    if (!this.c) {
+      const c = this.c = new (window.AudioContext || window.webkitAudioContext)(), lim = c.createDynamicsCompressor(); this.g = c.createGain(); this.g.gain.value = 0.85; lim.threshold.value = -14; lim.ratio.value = 5; lim.attack.value = 0.002; lim.release.value = 0.18; this.g.connect(lim); lim.connect(c.destination);
+      await Promise.all(Object.entries(DATA.sons.voz).map(async ([n, all]) => { this.b[n] = await Promise.all(all.map(s => c.decodeAudioData(Uint8Array.from(atob(s), q => q.charCodeAt(0)).buffer))); }));
+    }
+    if (this.c.state !== 'running') await this.c.resume(); this.show();
+  },
+  show() { const b = document.getElementById('som'), live = this.want && this.c && this.c.state === 'running'; b.setAttribute('aria-pressed', String(!!live)); b.textContent = live ? 'Som ligado' : this.want ? 'Ouvir' : 'Som desligado'; },
+  play(n, loud, pitch, wait) {
+    if (!this.want || !this.c || this.c.state !== 'running' || this.mute || !this.b[n]) return; const L = this.b[n]; let i = Math.floor(Math.random() * L.length); if (L.length > 1 && i === this.last[n]) i = (i + 1) % L.length; this.last[n] = i;
+    const s = this.c.createBufferSource(), g = this.c.createGain(), v = S.speed || 1; s.buffer = L[i]; s.playbackRate.value = (pitch || 1) * (0.96 + Math.random() * 0.08) * (v < 1 ? Math.pow(v, 0.35) : 1); g.gain.value = Math.min(1, loud); s.connect(g); g.connect(this.g); s.start(this.c.currentTime + (wait || 0) / v);
+  },
+  force: e => { const f = typeof e[2] === 'number' ? e[2] : typeof e[3] === 'number' ? e[3] : 1; return f > 4 ? 1 : f; },
+  key(kind, clip, f) { const m = this.mesa.ev; if (kind === 'golpe' && clip.startsWith('que')) return 'quebra'; return f < 0.75 && m[kind + '_fraco'] ? kind + '_fraco' : kind; },
+  ev(e, clip) { const f = this.force(e), L = this.mesa.ev[this.key(e[1], clip, f)] || []; for (const [n, loud, pitch, wait] of L) this.play(n, loud * clamp(0.55 + 0.45 * f, 0.35, 1.2), pitch, wait); const w = (this.mesa.molhado || {})[e[1]]; if (w) this.play('agua', w * clamp(f, 0.4, 1.2), 0.9); },
+  falas(c, clip, t0, t, wrapped) { for (const [at, n, loud, pitch] of this.mesa.falas[clip] || []) { const w = Math.max(0, at - (this.pico[n] || 0) / (pitch || 1)); if (w >= t0 && w < t || wrapped && (w >= t0 || w < t)) this.play(n, loud, pitch); } const a = this.mesa.sempre; if (a && c.fase === 2 && Math.floor(t0 / a[3]) !== Math.floor(t / a[3])) this.play(a[0], a[1], a[2]); }
+};
+document.getElementById('som').onclick = () => { if (Som.want && Som.c && Som.c.state === 'running') { Som.want = false; Som.c.suspend().then(() => Som.show()); } else { Som.want = true; Som.on(); } };
+for (const g of ['pointerdown', 'keydown']) addEventListener(g, e => { if (Som.want && !Som.c && !(e.target && e.target.id === 'som')) Som.on(); }, { passive: true });
+Som.show();
+// Inside the gallery sound is already allowed; the stage's own script, which brings the voices, comes after this one.
+addEventListener('load', () => { try { const c = new (window.AudioContext || window.webkitAudioContext)(); if (c.state === 'running' && !Som.c) Som.on(); c.close(); } catch (e) { /* no sound here */ } });

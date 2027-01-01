@@ -43,6 +43,7 @@ for (const name of list) {
   for (let i = -roll; i <= (F + tail) * EVERY; i++) {
     const at = t(i); P = pose(name, at); B = Rig.solve(P); const rang = step(c, P, B, v), live = i >= 0 && i < F * EVERY || (!c.loop && i === F * EVERY);
     if (live) {
+      if (ringer && !c.loop && i >= 0) for (const e of Body.heard(at, c.ev)) ev.push([at, e[1], '', e[2] || 1, 0, where(e[1], '', B, c)]);
       for (const e of c.ev) if (e[0] > at - H / 2 && e[0] <= at + H / 2) { const a = typeof e[2] === 'string' ? e[2] : '', s = typeof e[2] === 'number' ? e[2] : e[3] || 1, stop = typeof e[2] === 'number' ? e[3] || 0 : 0; if (e[1] === 'dobre') Body.va += 130 * s; ev.push([at, e[1], a, s, stop, where(e[1], e[2], B, c)]); }
       if (rang > 0 && !(P.solta > 0.3)) ev.push([at, 'tine', '', rang, 0, where('tine', 0, B, c)]);
     }

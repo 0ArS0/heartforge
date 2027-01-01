@@ -122,102 +122,616 @@
   "guardian.casco": {
     "subtitle": "comamigos_balance.subtitle.guardian.casco",
     "sounds": [
-      "comamigos_balance:guardian/casco_1",
-      "comamigos_balance:guardian/casco_2",
-      "comamigos_balance:guardian/casco_3"
+      {
+        "name": "comamigos_balance:guardian/casco_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/casco_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/casco_3",
+        "attenuation_distance": 40
+      }
     ]
   },
   "guardian.passo": {
     "subtitle": "comamigos_balance.subtitle.guardian.passo",
     "sounds": [
-      "comamigos_balance:guardian/passo_1",
-      "comamigos_balance:guardian/passo_2",
-      "comamigos_balance:guardian/passo_3"
+      {
+        "name": "comamigos_balance:guardian/passo_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/passo_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/passo_3",
+        "attenuation_distance": 40
+      }
     ]
   },
   "guardian.longe": {
     "subtitle": "comamigos_balance.subtitle.guardian.longe",
     "sounds": [
-      "comamigos_balance:guardian/longe_1",
-      "comamigos_balance:guardian/longe_2"
+      {
+        "name": "comamigos_balance:guardian/longe_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/longe_2",
+        "attenuation_distance": 40
+      }
     ]
   },
   "guardian.agua": {
     "subtitle": "comamigos_balance.subtitle.guardian.agua",
     "sounds": [
-      "comamigos_balance:guardian/agua_1",
-      "comamigos_balance:guardian/agua_2",
-      "comamigos_balance:guardian/agua_3"
+      {
+        "name": "comamigos_balance:guardian/agua_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/agua_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/agua_3",
+        "attenuation_distance": 40
+      }
     ]
   },
   "guardian.corte": {
     "subtitle": "comamigos_balance.subtitle.guardian.corte",
     "sounds": [
-      "comamigos_balance:guardian/corte_1",
-      "comamigos_balance:guardian/corte_2",
-      "comamigos_balance:guardian/corte_3"
+      {
+        "name": "comamigos_balance:guardian/corte_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/corte_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/corte_3",
+        "attenuation_distance": 40
+      }
     ]
   },
   "guardian.baque": {
     "subtitle": "comamigos_balance.subtitle.guardian.baque",
     "sounds": [
-      "comamigos_balance:guardian/baque_1",
-      "comamigos_balance:guardian/baque_2",
-      "comamigos_balance:guardian/baque_3"
+      {
+        "name": "comamigos_balance:guardian/baque_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/baque_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/baque_3",
+        "attenuation_distance": 40
+      }
     ]
   },
   "guardian.corrente": {
     "subtitle": "comamigos_balance.subtitle.guardian.corrente",
     "sounds": [
-      "comamigos_balance:guardian/corrente_1",
-      "comamigos_balance:guardian/corrente_2",
-      "comamigos_balance:guardian/corrente_3"
+      {
+        "name": "comamigos_balance:guardian/corrente_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/corrente_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/corrente_3",
+        "attenuation_distance": 40
+      }
     ]
   },
   "guardian.sino": {
     "subtitle": "comamigos_balance.subtitle.guardian.sino",
     "sounds": [
-      "comamigos_balance:guardian/sino_1"
+      {
+        "name": "comamigos_balance:guardian/sino_1",
+        "attenuation_distance": 40
+      }
     ]
   },
   "guardian.sino_surdo": {
     "subtitle": "comamigos_balance.subtitle.guardian.sino_surdo",
     "sounds": [
-      "comamigos_balance:guardian/sino_surdo_1",
-      "comamigos_balance:guardian/sino_surdo_2"
+      {
+        "name": "comamigos_balance:guardian/sino_surdo_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/sino_surdo_2",
+        "attenuation_distance": 40
+      }
     ]
   },
   "guardian.ferro": {
     "subtitle": "comamigos_balance.subtitle.guardian.ferro",
     "sounds": [
-      "comamigos_balance:guardian/ferro_1",
-      "comamigos_balance:guardian/ferro_2",
-      "comamigos_balance:guardian/ferro_3"
+      {
+        "name": "comamigos_balance:guardian/ferro_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/ferro_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/ferro_3",
+        "attenuation_distance": 40
+      }
     ]
   },
   "guardian.carne": {
     "subtitle": "comamigos_balance.subtitle.guardian.carne",
     "sounds": [
-      "comamigos_balance:guardian/carne_1",
-      "comamigos_balance:guardian/carne_2"
+      {
+        "name": "comamigos_balance:guardian/carne_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/carne_2",
+        "attenuation_distance": 40
+      }
     ]
   },
   "guardian.brasas": {
     "subtitle": "comamigos_balance.subtitle.guardian.brasas",
     "sounds": [
-      "comamigos_balance:guardian/brasas_1"
+      {
+        "name": "comamigos_balance:guardian/brasas_1",
+        "attenuation_distance": 40
+      }
     ]
   },
   "guardian.trompa": {
     "subtitle": "comamigos_balance.subtitle.guardian.trompa",
     "sounds": [
-      "comamigos_balance:guardian/trompa_1"
+      {
+        "name": "comamigos_balance:guardian/trompa_1",
+        "attenuation_distance": 40
+      }
     ]
   },
   "guardian.desafio": {
     "subtitle": "comamigos_balance.subtitle.guardian.desafio",
     "sounds": [
-      "comamigos_balance:guardian/desafio_1"
+      {
+        "name": "comamigos_balance:guardian/desafio_1",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.relincho": {
+    "subtitle": "comamigos_balance.subtitle.guardian.relincho",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/relincho_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/relincho_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.bufo": {
+    "subtitle": "comamigos_balance.subtitle.guardian.bufo",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/bufo_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/bufo_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.esforco": {
+    "subtitle": "comamigos_balance.subtitle.guardian.esforco",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/esforco_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/esforco_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/esforco_3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.brado": {
+    "subtitle": "comamigos_balance.subtitle.guardian.brado",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/brado_1",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.espada": {
+    "subtitle": "comamigos_balance.subtitle.guardian.espada",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/espada_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/espada_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/espada_3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.risco": {
+    "subtitle": "comamigos_balance.subtitle.guardian.risco",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/risco_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/risco_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.fogo": {
+    "subtitle": "comamigos_balance.subtitle.guardian.fogo",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/fogo_1",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.roda": {
+    "subtitle": "comamigos_balance.subtitle.guardian.roda",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/roda_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/roda_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.chama": {
+    "subtitle": "comamigos_balance.subtitle.guardian.chama",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/chama_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/chama_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.gemido": {
+    "subtitle": "comamigos_balance.subtitle.guardian.gemido",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/gemido_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/gemido_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/gemido_3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.zunido": {
+    "subtitle": "comamigos_balance.subtitle.guardian.zunido",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/zunido_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/zunido_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.arrasto": {
+    "subtitle": "comamigos_balance.subtitle.guardian.arrasto",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/arrasto_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/arrasto_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.mergulho": {
+    "subtitle": "comamigos_balance.subtitle.guardian.mergulho",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/mergulho_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/mergulho_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/mergulho_3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.borbulha": {
+    "subtitle": "comamigos_balance.subtitle.guardian.borbulha",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/borbulha_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/borbulha_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.jorro": {
+    "subtitle": "comamigos_balance.subtitle.guardian.jorro",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/jorro_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/jorro_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.cheia": {
+    "subtitle": "comamigos_balance.subtitle.guardian.cheia",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/cheia_1",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.onda": {
+    "subtitle": "comamigos_balance.subtitle.guardian.onda",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/onda_1",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.bramido": {
+    "subtitle": "comamigos_balance.subtitle.guardian.bramido",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/bramido_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/bramido_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.bramido_curto": {
+    "subtitle": "comamigos_balance.subtitle.guardian.bramido_curto",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/bramido_curto_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/bramido_curto_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.ronco": {
+    "subtitle": "comamigos_balance.subtitle.guardian.ronco",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/ronco_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/ronco_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.patada": {
+    "subtitle": "comamigos_balance.subtitle.guardian.patada",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/patada_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/patada_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/patada_3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.bufada": {
+    "subtitle": "comamigos_balance.subtitle.guardian.bufada",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/bufada_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/bufada_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.pata": {
+    "subtitle": "comamigos_balance.subtitle.guardian.pata",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/pata_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/pata_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/pata_3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.cava": {
+    "subtitle": "comamigos_balance.subtitle.guardian.cava",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/cava_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/cava_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.gelo": {
+    "subtitle": "comamigos_balance.subtitle.guardian.gelo",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/gelo_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/gelo_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/gelo_3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.gelos": {
+    "subtitle": "comamigos_balance.subtitle.guardian.gelos",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/gelos_1",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.nevasca": {
+    "subtitle": "comamigos_balance.subtitle.guardian.nevasca",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/nevasca_1",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.sopro": {
+    "subtitle": "comamigos_balance.subtitle.guardian.sopro",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/sopro_1",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.puxa_ar": {
+    "subtitle": "comamigos_balance.subtitle.guardian.puxa_ar",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/puxa_ar_1",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.galhada": {
+    "subtitle": "comamigos_balance.subtitle.guardian.galhada",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/galhada_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/galhada_2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.sineta": {
+    "subtitle": "comamigos_balance.subtitle.guardian.sineta",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/sineta_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/sineta_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "comamigos_balance:guardian/sineta_3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.coracao": {
+    "subtitle": "comamigos_balance.subtitle.guardian.coracao",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/coracao_1",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "guardian.degelo": {
+    "subtitle": "comamigos_balance.subtitle.guardian.degelo",
+    "sounds": [
+      {
+        "name": "comamigos_balance:guardian/degelo_1",
+        "attenuation_distance": 40
+      }
     ]
   }
 }

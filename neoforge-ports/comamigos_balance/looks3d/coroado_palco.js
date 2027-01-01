@@ -92,21 +92,6 @@ const X = {
 // ------------------------------------------------------------------------------------------------ playing
 const S = { nome: 'vigilia', t: 0, speed: 1, play: true, was: null, w: 1, B: null, P: null, origin: [0, 0], stop: 0, shake: 0, parts: [], rings: [], prints: [], trails: [[], []], flash: [0, 0, 0, 0], scroll: 0, foe: null, demo: null, yaw: 36, pitch: 7, dist: 225, at: [0, 52, 0], drag: [0, 0, 1], clock: 0, boneco: true, som: false, beat: 0 };
 const rnd = (a, b) => a + (b - a) * Math.random(), MAX = 1300;
-const Som = { // a throat as wide as a door, ice, weight, and the small bells of the village
-  on() { if (!this.c) { this.c = new (window.AudioContext || window.webkitAudioContext)(); this.g = this.c.createGain(); this.g.gain.value = 0.6; const l = this.c.createDynamicsCompressor(); this.g.connect(l); l.connect(this.c.destination); const n = this.c.sampleRate * 2, b = this.noise = this.c.createBuffer(1, n, this.c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; } this.c.resume(); },
-  tone(f, a, d, when, drop, type) { const c = this.c, o = c.createOscillator(), g = c.createGain(), t = c.currentTime + (when || 0); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (drop) o.frequency.exponentialRampToValueAtTime(drop, t + d * 0.6); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(this.g); o.start(t); o.stop(t + d + 0.05); },
-  hiss(a, d, f, q, type, when, rise) { const c = this.c, s = c.createBufferSource(), g = c.createGain(), l = c.createBiquadFilter(), t = c.currentTime + (when || 0); s.buffer = this.noise; s.loop = true; l.type = type || 'lowpass'; l.frequency.setValueAtTime(f, t); l.frequency.exponentialRampToValueAtTime(Math.max(60, f * 0.35), t + d); l.Q.value = q || 0.7; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + (rise || 0.012)); g.gain.exponentialRampToValueAtTime(0.0001, t + d); s.connect(l); l.connect(g); g.connect(this.g); s.start(t, Math.random()); s.stop(t + d + 0.05); },
-  roar(a) { if (!S.som) return; const c = this.c, t = c.currentTime, d = 0.7 + 1.0 * a, out = c.createGain(), sh = c.createWaveShaper(), k = new Float32Array(257); for (let i = 0; i < 257; i++) { const x = i / 128 - 1; k[i] = Math.tanh(x * 3.2); } sh.curve = k; out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(0.42 * a, t + 0.10); out.gain.setValueAtTime(0.42 * a, t + d * 0.55); out.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    const mix = c.createGain(); mix.gain.value = 0.5; for (const [f, v] of [[46, 1], [47.3, 1], [69.5, 0.7], [93, 0.5], [141, 0.25]]) { const o = c.createOscillator(), g = c.createGain(), lf = c.createOscillator(), lg = c.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f * 0.8, t); o.frequency.linearRampToValueAtTime(f * 1.35, t + d * 0.28); o.frequency.linearRampToValueAtTime(f * 0.72, t + d); lf.frequency.value = 21 + f * 0.1; lg.gain.value = f * 0.09; lf.connect(lg); lg.connect(o.frequency); g.gain.value = v * 0.22; o.connect(g); g.connect(mix); for (const q of [o, lf]) { q.start(t); q.stop(t + d + 0.1); } }
-    const n = c.createBufferSource(), ng = c.createGain(), nf = c.createBiquadFilter(); n.buffer = this.noise; n.loop = true; nf.type = 'bandpass'; nf.frequency.value = 480; nf.Q.value = 0.7; ng.gain.value = 0.55; n.connect(nf); nf.connect(ng); ng.connect(mix); n.start(t); n.stop(t + d + 0.1); mix.connect(sh); for (const [f, q, v] of [[260, 3, 1], [620, 4, 0.7], [1150, 5, 0.3]]) { const b = c.createBiquadFilter(), g = c.createGain(); b.type = 'bandpass'; b.frequency.setValueAtTime(f, t); b.frequency.linearRampToValueAtTime(f * 1.35, t + d * 0.3); b.frequency.linearRampToValueAtTime(f * 0.8, t + d); b.Q.value = q; g.gain.value = v * 1.5; sh.connect(b); b.connect(g); g.connect(out); } out.connect(this.g); },
-  thud(a) { if (!S.som) return; this.tone(66, 0.75 * a, 0.5, 0, 29); this.hiss(0.22 * a, 0.28, 320, 0.6); this.hiss(0.10 * a, 0.35, 2600, 0.6, 'bandpass', 0.02); },
-  snow(a) { if (!S.som) return; this.hiss(0.15 * a, 0.28, 2100, 0.8, 'bandpass'); },
-  ice(a) { if (!S.som) return; this.hiss(0.20 * a, 0.10, 5200, 1.2, 'highpass'); for (let i = 0; i < 5; i++) this.tone(rnd(1500, 4200), 0.045 * a, rnd(0.08, 0.3), rnd(0, 0.09)); this.tone(150, 0.3 * a, 0.18, 0, 70); },
-  cut(a) { if (!S.som) return; this.hiss(0.20 * a, 0.36, 800, 1.3, 'bandpass', 0, 0.07); },
-  bell(a) { if (!S.som) return; const f = rnd(1, 1.35) * 1180; for (const [m, v, d] of [[1, 1, 0.9], [2.7, 0.5, 0.5], [5.1, 0.25, 0.25]]) this.tone(f * m, 0.035 * a * v, d); },
-  puff(a) { if (!S.som) return; this.hiss(0.22 * a, 0.5, 900, 0.9, 'bandpass', 0, 0.05); this.tone(70, 0.12 * a, 0.35, 0, 45, 'sawtooth'); },
-  heart(a) { if (!S.som) return; this.tone(52, 0.34 * a, 0.20, 0, 34); this.tone(46, 0.22 * a, 0.20, 0.20, 30); }
-};
 const ring = (x, z, amp, speed, life) => { S.rings.push({ x, z, r: 6, amp, speed: speed || 90, life: life || 0.9, age: 0 }); if (S.rings.length > RINGS) S.rings.shift(); };
 const print = (x, z, r, v) => { S.prints.push([x, z + S.scroll, r, v]); if (S.prints.length > PRINTS) S.prints.shift(); };
 const put = q => { if (S.parts.length < MAX) S.parts.push(Object.assign({ age: 0, g: 260, d: 0.985, a: 0.85, c: [0.62, 0.72, 0.88] }, q)); };
@@ -119,24 +104,23 @@ function vapour(B, n, v) { const m = M.at(B.head, [0, 63, 72]), f = M.rv(B.head.
 function hit(at, arg) { const c = CLIPS[S.nome]; if (!S.foe || !S.boneco || !c.alvo) return; const d = V.norm(c.empurra || [c.alvo[0], 0, c.alvo[1]]); S.foe.v = [d[0] * 185 * arg, 150 * arg * (c.alto || 1), d[2] * 185 * arg]; S.foe.hit = true; }
 function happen(e, B) {
   const [, kind, arg, x] = e, foot = l => { const f = Rig.foot[l]; return M.at(B['pa' + l], V.mix(f.toe, f.heel, 0.4)); }, shake = v => S.shake = Math.max(S.shake, v), flash = (p, v) => S.flash = [p[0], Math.max(12, p[1]), p[2], v];
-  if (kind === 'pata') { const p = foot(arg); powder(p, 0.55 * x); print(p[0], p[2], arg[0] === 'F' ? 8.5 : 5.5, 0.85); if (x > 0.8) ring(p[0], p[2], 0.10 * x, 70, 0.5); Som.thud(0.30 * x); Som.snow(0.5 * x); shake(0.75 * x); }
-  if (kind === 'raspa') { const p = foot(arg); powder(p, 0.5, [0, 0, -70]); print(p[0], p[2], 6, 0.9); Som.snow(1); }
-  if (kind === 'galope') { const p = [B.root.t[0], 0, B.root.t[2]]; powder(p, 1.6, [0, 0, -40]); Som.thud(0.75); shake(2.0); print(p[0] - 9, p[2] + 12, 9, 0.9); print(p[0] + 9, p[2] + 24, 9, 0.9); }
-  if (kind === 'freia') { for (const l of ['FL', 'FR']) { const p = foot(l); powder(p, 0.9, [0, 0, 95]); print(p[0], p[2], 9, 0.95); } Som.snow(1.3); shake(1.6); }
-  if (kind === 'desaba') { const a = foot('FL'), b = foot('FR'), m = V.mix(a, b, 0.5); powder(a, 1.6 * arg); powder(b, 1.6 * arg); ring(m[0], m[2], 0.55 * arg, 190, 0.9); ring(m[0], m[2], 0.35 * arg, 120, 0.9); print(a[0], a[2], 12, 1); print(b[0], b[2], 12, 1); Som.thud(1); Som.ice(0.5); flash(m, 0.9); shake(7 * arg); S.stop = x; }
-  if (kind === 'tomba') { const p = M.at(B.chest, [0, 45, 8]); powder([p[0], 0, p[2]], 3.0 * arg); powder([p[0], 0, p[2] + 20], 1.6 * arg); ring(p[0], p[2], 0.4 * arg, 130, 0.9); print(p[0], p[2], 26, 0.75); Som.thud(arg); shake(5 * arg); }
-  if (kind === 'brado') { Som.roar(arg); vapour(B, 26 * arg, 120); shake(2.6 * arg); S.roar = arg; }
-  if (kind === 'bufa') { Som.puff(arg); vapour(B, 12 * arg, 75); }
+  if (kind === 'pata') { const p = foot(arg); powder(p, 0.55 * x); print(p[0], p[2], arg[0] === 'F' ? 8.5 : 5.5, 0.85); if (x > 0.8) ring(p[0], p[2], 0.10 * x, 70, 0.5); shake(0.75 * x); }
+  if (kind === 'raspa') { const p = foot(arg); powder(p, 0.5, [0, 0, -70]); print(p[0], p[2], 6, 0.9); }
+  if (kind === 'galope') { const p = [B.root.t[0], 0, B.root.t[2]]; powder(p, 1.6, [0, 0, -40]); shake(2.0); print(p[0] - 9, p[2] + 12, 9, 0.9); print(p[0] + 9, p[2] + 24, 9, 0.9); }
+  if (kind === 'freia') { for (const l of ['FL', 'FR']) { const p = foot(l); powder(p, 0.9, [0, 0, 95]); print(p[0], p[2], 9, 0.95); } shake(1.6); }
+  if (kind === 'desaba') { const a = foot('FL'), b = foot('FR'), m = V.mix(a, b, 0.5); powder(a, 1.6 * arg); powder(b, 1.6 * arg); ring(m[0], m[2], 0.55 * arg, 190, 0.9); ring(m[0], m[2], 0.35 * arg, 120, 0.9); print(a[0], a[2], 12, 1); print(b[0], b[2], 12, 1); flash(m, 0.9); shake(7 * arg); S.stop = x; }
+  if (kind === 'tomba') { const p = M.at(B.chest, [0, 45, 8]); powder([p[0], 0, p[2]], 3.0 * arg); powder([p[0], 0, p[2] + 20], 1.6 * arg); ring(p[0], p[2], 0.4 * arg, 130, 0.9); print(p[0], p[2], 26, 0.75); shake(5 * arg); }
+  if (kind === 'brado') { vapour(B, 26 * arg, 120); shake(2.6 * arg); S.roar = arg; }
+  if (kind === 'bufa') { vapour(B, 12 * arg, 75); }
   if (kind === 'puxa') S.puxa = 1.0;
-  if (kind === 'corte') Som.cut(1);
-  if (kind === 'ara') { const p = M.at(B.head, [0, 84, 52]); powder([p[0] + rnd(-16, 16), 0, p[2] + 10], 1.2, [0, 0, 80]); print(p[0] + rnd(-12, 12), p[2] + 14, 9, 0.9); Som.snow(1.2); shake(1.4); }
-  if (kind === 'lanca') { const p = M.at(B.head, [0, 80, 60]); for (let i = 0; i < 46; i++) put({ p: [p[0] + rnd(-34, 34), rnd(4, 40), p[2] + rnd(-4, 18)], v: [rnd(-30, 30), rnd(60, 210), rnd(10, 95)], s: rnd(0.9, 2.6), life: rnd(0.6, 1.3) }); for (let i = 0; i < 9; i++) Som.bell(rnd(0.5, 1.4)); }
-  if (kind === 'gelo') { const p = M.at(B.root, [arg[0], 0, arg[1]]); powder(p, 0.9 * x); shards([p[0], 8, p[2]], 12 * x, 130); Som.ice(0.9 * x); shake(2.4 * x); print(p[0], p[2], 11 * (0.6 + x), 0.8); }
-  if (kind === 'gelos') { for (let i = 0; i < 12; i++) { const a = i * 0.5236 + 0.2, p = [B.root.t[0] + arg * Math.sin(a), 0, B.root.t[2] + arg * Math.cos(a)]; powder(p, 0.7); shards([p[0], 8, p[2]], 5, 130); } Som.ice(1.3); shake(5); }
-  if (kind === 'nevasca') { const p = [B.root.t[0], 0, B.root.t[2]]; ring(p[0], p[2], 0.9, 260, 1.1); ring(p[0], p[2], 0.6, 190, 1.1); ring(p[0], p[2], 0.4, 130, 1.1); flash(B.heart, 3.4); S.onda = { r: 20, age: 0, at: p }; Som.thud(1); Som.ice(1); shake(7); S.stop = x; S.puxa = 0; }
-  if (kind === 'golpe') { const c = CLIPS[S.nome]; let p = M.at(B.chest, [8, 52, 20]); if (c.alvo) { if (!S.foe || !S.boneco) return; p = [S.foe.at[0], 18, S.foe.at[1]]; hit(p, arg); } shards(p, 20 * arg, 150); flash(p, 0.75 * arg); S.stop = x; shake(3.6 * arg); Som.thud(0.75); }
-  if (kind === 'pousa') { Som.snow(1); powder(M.at(B.head, [0, 60, 66]), 0.6); }
-  if (kind === 'apaga') { vapour(B, 16, 30); Som.puff(0.6); }
+  if (kind === 'ara') { const p = M.at(B.head, [0, 84, 52]); powder([p[0] + rnd(-16, 16), 0, p[2] + 10], 1.2, [0, 0, 80]); print(p[0] + rnd(-12, 12), p[2] + 14, 9, 0.9); shake(1.4); }
+  if (kind === 'lanca') { const p = M.at(B.head, [0, 80, 60]); for (let i = 0; i < 46; i++) put({ p: [p[0] + rnd(-34, 34), rnd(4, 40), p[2] + rnd(-4, 18)], v: [rnd(-30, 30), rnd(60, 210), rnd(10, 95)], s: rnd(0.9, 2.6), life: rnd(0.6, 1.3) });  }
+  if (kind === 'gelo') { const p = M.at(B.root, [arg[0], 0, arg[1]]); powder(p, 0.9 * x); shards([p[0], 8, p[2]], 12 * x, 130); shake(2.4 * x); print(p[0], p[2], 11 * (0.6 + x), 0.8); }
+  if (kind === 'gelos') { for (let i = 0; i < 12; i++) { const a = i * 0.5236 + 0.2, p = [B.root.t[0] + arg * Math.sin(a), 0, B.root.t[2] + arg * Math.cos(a)]; powder(p, 0.7); shards([p[0], 8, p[2]], 5, 130); } shake(5); }
+  if (kind === 'nevasca') { const p = [B.root.t[0], 0, B.root.t[2]]; ring(p[0], p[2], 0.9, 260, 1.1); ring(p[0], p[2], 0.6, 190, 1.1); ring(p[0], p[2], 0.4, 130, 1.1); flash(B.heart, 3.4); S.onda = { r: 20, age: 0, at: p }; shake(7); S.stop = x; S.puxa = 0; }
+  if (kind === 'golpe') { const c = CLIPS[S.nome]; let p = M.at(B.chest, [8, 52, 20]); if (c.alvo) { if (!S.foe || !S.boneco) return; p = [S.foe.at[0], 18, S.foe.at[1]]; hit(p, arg); } shards(p, 20 * arg, 150); flash(p, 0.75 * arg); S.stop = x; shake(3.6 * arg); }
+  if (kind === 'pousa') { powder(M.at(B.head, [0, 60, 66]), 0.6); }
+  if (kind === 'apaga') { vapour(B, 16, 30); }
 }
 function start(nome, soft) {
   const c = CLIPS[nome]; if (soft && S.P) { S.was = { ...S.P }; S.w = 0; const z = S.P.z || 0; S.origin = [S.origin[0], S.origin[1] + z]; S.was.z = 0; } else { S.was = null; S.w = 1; S.origin = [0, 0]; S.scroll = c.chao ? -2.35 * c.chao : 0; S.cutNow = true; S.at = [0, 52, 0]; S.parts = []; S.prints = []; }
@@ -152,9 +136,10 @@ function tick(h) { // one step of 1/120 s of his time
   if (S.fresh) { Hang.reset(B); S.fresh = false; }
   Hang.step(B, P, h, [16, 0, -26 - 2.0 * v]);
   // the small bells ring when what they hang from stops and they do not
-  for (const q of BELLS) { const n = Nets.nets.find(n => n.s.name === q), e = n.p[n.n - 1], top = n.p[0], a = Math.hypot(e[0] - top[0], e[2] - top[2]), d = n.sw === undefined ? 0 : (a - n.sw) / h; if (n.up && d < -6 && a > 4.5 && S.clock - (n.rang || 0) > 0.28) { n.rang = S.clock; Som.bell(Math.min(1.3, a / 9)); } n.up = d > 0; n.sw = a; }
-  const hb = P.cor === undefined ? 1 : P.cor; S.beat += h * (0.55 + 0.35 * Math.min(hb, 3)); const bp = S.beat % 1; if (bp < (S.bl || 0) && hb > 0.2) Som.heart(Math.min(1, 0.25 + 0.2 * hb)); S.bl = bp; S.cor = hb * (0.55 + 0.55 * (Math.exp(-(((bp - 0.06) / 0.05) ** 2)) + 0.6 * Math.exp(-(((bp - 0.26) / 0.06) ** 2))));
-  for (const e of c.ev) if ((e[0] > t0 && e[0] <= S.t) || (wrapped && e[0] > t0)) happen(e, B);
+  for (const q of BELLS) { const n = Nets.nets.find(n => n.s.name === q), e = n.p[n.n - 1], top = n.p[0], a = Math.hypot(e[0] - top[0], e[2] - top[2]), d = n.sw === undefined ? 0 : (a - n.sw) / h; if (n.up && d < -6 && a > 4.5 && S.clock - (n.rang || 0) > 0.28) { n.rang = S.clock; Som.ev([0, 'sineta', Math.min(1.3, a / 9)], S.nome); } n.up = d > 0; n.sw = a; }
+  const hb = P.cor === undefined ? 1 : P.cor; S.beat += h * (0.55 + 0.35 * Math.min(hb, 3)); const bp = S.beat % 1; if (bp < (S.bl || 0) && hb > 0.2) Som.ev([0, 'coracao', Math.min(1.4, 0.3 + 0.35 * hb)], S.nome); S.bl = bp; S.cor = hb * (0.55 + 0.55 * (Math.exp(-(((bp - 0.06) / 0.05) ** 2)) + 0.6 * Math.exp(-(((bp - 0.26) / 0.06) ** 2))));
+  Som.falas(c, S.nome, t0, S.t, wrapped);
+  for (const e of c.ev) if ((e[0] > t0 && e[0] <= S.t) || (wrapped && e[0] > t0)) { Som.ev(e, S.nome); happen(e, B); }
   const on = c.rastro && S.t > c.rastro[0] && S.t < c.rastro[1];
   if (on) {
     const two = c.chifre ? Rig.horns.map(q => [M.at(B.head, q[q.length - 1]), M.at(B.head, q[2])]) : c.rabo ? [[M.at(B.tail4, [0, 27, -78]), M.at(B.tail3, Rig.piv.tail3)]] : [[M.at(B.paFR, [-17.5, 1.5, 34]), M.at(B.paFR, [-16, 4, 30])], [M.at(B.paFR, [-7.5, 1.5, 34]), M.at(B.paFR, [-9, 4, 30])]]; two.forEach(([a, b], i) => S.trails[i].push({ a, b, age: 0 }));
@@ -165,7 +150,7 @@ function tick(h) { // one step of 1/120 s of his time
     const m = M.at(B.head, [0, 63, 72]), q = M.rv(B.head.r, [0, -0.25, 1]), f = V.norm([q[0], Math.min(-0.16, q[1] * 0.5), q[2]]), side = [f[2], 0, -f[0]];
     for (let i = 0; i < 4; i++) { const u = rnd(-1, 1), v = V.add(V.mul(f, rnd(150, 250)), V.add(V.mul(side, u * 96), [0, rnd(-20, 34), 0])); put({ p: V.add(m, V.mul(f, rnd(0, 8))), v, g: -4, d: 0.985, s: rnd(7, 15), life: rnd(0.5, 1.0), a: 0.17, soft: true, c: [0.50, 0.74, 1.0] }); }
     for (let i = 0; i < 4; i++) { const u = rnd(-1, 1); put({ p: m.slice(), v: V.add(V.mul(f, rnd(190, 300)), V.add(V.mul(side, u * 110), [0, rnd(-34, 60), 0])), g: 90, d: 0.99, s: rnd(0.7, 2.0), life: rnd(0.4, 0.9), a: 1, c: [0.8, 1.15, 1.5] }); }
-    if (Math.random() < 0.16) { const d = rnd(70, 190), u = rnd(-0.3, 0.3); powder([m[0] + (f[0] + side[0] * u) * d, 0, m[2] + (f[2] + side[2] * u) * d], 0.28, [f[0] * 90, 0, f[2] * 90]); } S.shake = Math.max(S.shake, 0.9); if (Math.random() < 0.03) Som.snow(1.3);
+    if (Math.random() < 0.16) { const d = rnd(70, 190), u = rnd(-0.3, 0.3); powder([m[0] + (f[0] + side[0] * u) * d, 0, m[2] + (f[2] + side[2] * u) * d], 0.28, [f[0] * 90, 0, f[2] * 90]); } S.shake = Math.max(S.shake, 0.9);
   }
   if (S.puxa > 0) for (let i = 0; i < 2; i++) { const a = rnd(0, 6.28), r = rnd(60, 120), p = [B.heart[0] + Math.cos(a) * r, rnd(4, 90), B.heart[2] + Math.sin(a) * r], d = V.mul(V.norm(V.sub(B.heart, p)), rnd(90, 150)); put({ p, v: d, g: 0, d: 1.004, s: rnd(0.8, 1.8), life: rnd(0.45, 0.7), a: 0.9, c: [0.6, 0.95, 1.35] }); }   // the winter goes back into him first
   if (Math.random() < 0.05 && P.cor > 0.3) put({ p: V.add(B.heart, [rnd(2, 6), rnd(-6, 6), rnd(-7, 7)]), v: V.add(M.rv(B.chest.r, [rnd(6, 16), rnd(-4, 4), rnd(-5, 5)]), [0, -2, 0]), g: 8, d: 0.985, s: rnd(0.5, 1.1), life: rnd(0.7, 1.6), a: 1, c: [0.5, 0.95, 1.4] });
@@ -173,7 +158,7 @@ function tick(h) { // one step of 1/120 s of his time
   if (P.some > 0.01 && P.some < 0.98) for (let i = 0; i < 4; i++) { const y = P.some * 76 + rnd(-10, 8); put({ p: [S.origin[0] + rnd(-24, 24), Math.max(2, y * 0.62), S.origin[1] + rnd(-44, 46)], v: [rnd(-10, 14), rnd(10, 42), rnd(-16, 8)], g: -8, d: 0.992, s: rnd(0.6, 1.6), life: rnd(1.0, 2.8), a: 1, c: Math.random() < 0.3 ? [1.6, 1.1, 0.45] : [0.75, 1.0, 1.35] }); }
   if (P.povo > 0.01 && P.povo < 0.98) for (let i = 0; i < 2; i++) { const q = POVO[Math.floor(Math.random() * FOLK)]; put({ p: [q[0] * 16 + rnd(-6, 6), rnd(2, 22), q[1] * 16 - S.scroll + rnd(-6, 6)], v: [rnd(-5, 7), rnd(10, 34), rnd(-7, 5)], g: -8, d: 0.992, s: rnd(0.6, 1.4), life: rnd(1, 2.6), a: 1, c: [1.7, 1.2, 0.5] }); }
   for (const q of S.parts) { q.age += h; q.v[1] -= q.g * h; const d = Math.pow(q.d, h * 120); for (let i = 0; i < 3; i++) { q.v[i] *= d; q.p[i] += q.v[i] * h; } q.p[2] -= v * h; if (q.g > 30 && q.p[1] < 0.3) q.age = q.life; } S.parts = S.parts.filter(q => q.age < q.life);
-  if (S.foe && S.foe.hit) { const f = S.foe; f.v[1] -= 560 * h; f.at[0] += f.v[0] * h; f.at[1] += f.v[2] * h; f.y += f.v[1] * h; f.r = Math.min(88, f.r + 260 * h); if (f.y < 0) { f.y = 0; if (f.v[1] < -60) { powder([f.at[0], 1, f.at[1]], 0.9); Som.thud(0.3); } f.v[1] = 0; f.v[0] *= 0.90; f.v[2] *= 0.90; } }
+  if (S.foe && S.foe.hit) { const f = S.foe; f.v[1] -= 560 * h; f.at[0] += f.v[0] * h; f.at[1] += f.v[2] * h; f.y += f.v[1] * h; f.r = Math.min(88, f.r + 260 * h); if (f.y < 0) { f.y = 0; if (f.v[1] < -60) { powder([f.at[0], 1, f.at[1]], 0.9); Som.play('pata', 0.4, 1.2); } f.v[1] = 0; f.v[0] *= 0.90; f.v[2] *= 0.90; } }
   S.shake *= Math.pow(0.0016, h * 1.6); S.flash[3] *= Math.pow(0.00002, h);
 }
 const FOLK = POVO.length, DEMO = ['vigilia', 'desafio', 'passo', 'garra', 'arado', 'cauda', 'inverno', 'nevasca', 'investida', 'quebra', 'eterno', 'bote', 'furia', 'sopro', 'queda'];
@@ -235,9 +220,8 @@ function pausa() { $('pausa').textContent = S.play ? 'Pausar' : 'Continuar'; }
 $('pausa').onclick = () => { S.play = !S.play; pausa(); };
 $('demo').onclick = () => { S.demo = 0; S.play = true; pausa(); start(DEMO[0]); };
 $('boneco').onclick = e => { S.boneco = !S.boneco; e.currentTarget.setAttribute('aria-pressed', String(S.boneco)); };
-$('som').onclick = e => { S.som = !S.som; if (S.som) { Som.on(); Som.roar(0.5); } e.currentTarget.setAttribute('aria-pressed', String(S.som)); };
 for (const b of document.querySelectorAll('[data-v]')) b.onclick = () => { S.speed = +b.dataset.v; for (const q of document.querySelectorAll('[data-v]')) q.setAttribute('aria-pressed', String(q === b)); };
-function seek(t) { const n = S.nome, d = S.demo; start(n); S.demo = d; S.parts = []; S.shake = 0; const som = S.som; S.som = false; const m = Math.max(1, Math.round(t * 120)); for (let i = 0; i < m; i++) tick(1 / 120); S.stop = 0; S.som = som; }
+function seek(t) { const n = S.nome, d = S.demo; start(n); S.demo = d; S.parts = []; S.shake = 0; const m = Math.max(1, Math.round(t * 120)); Som.mute = true; for (let i = 0; i < m; i++) tick(1 / 120); Som.mute = false; S.stop = 0; }
 $('tempo').oninput = e => { S.play = false; S.demo = null; pausa(); const d = S.drag.slice(); seek(+e.target.value); S.drag = d; label(); };
 const ptr = new Map(); let pinch = 0;
 cv.addEventListener('pointerdown', e => { ptr.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId); });

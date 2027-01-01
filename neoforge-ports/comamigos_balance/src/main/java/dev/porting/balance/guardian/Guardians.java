@@ -61,6 +61,15 @@ public final class Guardians {
     public static final DeferredHolder<SoundEvent, SoundEvent> HOOF = sound("casco"), STEP = sound("passo"), FAR = sound("longe"), WATER = sound("agua"), CUT = sound("corte"),
             CRASH = sound("baque"), CHAIN = sound("corrente"), BELL = sound("sino"), BELL_DULL = sound("sino_surdo"), IRON = sound("ferro"), FLESH = sound("carne"),
             EMBERS = sound("brasas"), HORN = sound("trompa"), CALL = sound("desafio");
+    static {                                                                      // called by name, from the table of the client (GuardianSounds)
+        for (String s : ("relincho bufo esforco brado espada risco fogo roda chama gemido zunido arrasto mergulho borbulha jorro cheia onda "
+                + "bramido bramido_curto ronco patada bufada pata cava gelo gelos nevasca sopro puxa_ar galhada sineta coracao degelo").split(" ")) sound(s);
+    }
+
+    public static SoundEvent heard(String name) {
+        var s = HEARD.get(name);
+        return s == null ? null : s.get();
+    }
 
     public static void register(IEventBus modBus) {
         ENTITIES.register(modBus);

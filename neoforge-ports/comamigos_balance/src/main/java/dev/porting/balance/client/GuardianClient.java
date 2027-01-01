@@ -24,9 +24,6 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -142,7 +139,7 @@ public final class GuardianClient {
                 if (turns > at && turns <= to && to > 0) happen(g, c, e);
             } else if (e.at() > at && e.at() <= to) happen(g, c, e);
         }
-        if (to < 0.06f && at <= 0.001f && !c.loop) begins(g, c);
+        if (s.clip == c || to < 0.06f) GuardianSounds.says(g, c, Math.max(0, at), to);
         s.heard = to;
         s.waves.removeIf(w -> !w.step(g.level()));
         for (var w : s.waves) wave(g, w);
@@ -189,66 +186,45 @@ public final class GuardianClient {
         if (in < out) p.setDeltaMovement(v.x + nx * (out - in), v.y, v.z + nz * (out - in));
     }
 
-    private static void sound(Guardian g, double x, double y, double z, SoundEvent s, float volume, float pitch) {
-        g.level().playLocalSound(x, y, z, s, SoundSource.HOSTILE, volume, pitch * (0.95f + g.getRandom().nextFloat() * 0.1f), false);
-    }
-
     private static void happen(Guardian g, Motion.Clip c, Motion.Event e) {
         Vec3 at = g.position().add(g.turned(e.x(), e.y(), e.z()));
         double x = at.x, y = Math.max(at.y, g.getY()), z = at.z;
         float f = e.force();
         boolean knight = g.kind == Guardian.Kind.KNIGHT;
         shown(g).waves.addAll(dev.porting.balance.guardian.Wave.of(g, e));
+        GuardianSounds.event(g, c, e.kind(), f, new Vec3(x, y, z));
         switch (e.kind()) {
             case "casco" -> {
                 boolean run = f > 1.1f;
-                sound(g, x, y, z, Guardians.HOOF.get(), run ? 2.2f : 1.7f, run ? 1.05f : 0.9f);
-                sound(g, x, y, z, Guardians.FAR.get(), run ? 3.2f : 3.6f, run ? 1.35f : 1.15f);
                 ground(g, x, z, run ? 9 : 6, run ? 0.16f : 0.09f);
                 shake(at, run ? 0.42f : 0.55f, 26);
             }
-            case "raspa" -> { sound(g, x, y, z, SoundEvents.GRAVEL_BREAK, 0.9f, 0.6f); ground(g, x, z, 5, 0.12f); }
-            case "freia" -> { sound(g, x, y, z, SoundEvents.GRAVEL_BREAK, 1.3f, 0.5f); ground(g, x, z, 14, 0.2f); shake(at, 0.3f, 18); }
+            case "raspa" -> ground(g, x, z, 5, 0.12f);
+            case "freia" -> { ground(g, x, z, 14, 0.2f); shake(at, 0.3f, 18); }
             case "pe" -> {
                 boolean step = f > 2;
                 float k = step ? 1 : 0.5f + f * 0.4f;
-                sound(g, x, y, z, Guardians.STEP.get(), 2.4f * k, step ? 0.95f : 1.05f);
-                sound(g, x, y, z, Guardians.FAR.get(), step ? 5f : 2.5f, 0.8f);
                 ground(g, x, z, (int) (22 * k), 0.17f * k);
                 shake(at, 1.25f * k, 36);
             }
-            case "joelho", "mao" -> { sound(g, x, y, z, Guardians.STEP.get(), 2, 0.8f); ground(g, x, z, 18, 0.16f); shake(at, f, 26); }
-            case "tremor" -> { sound(g, x, y, z, Guardians.CRASH.get(), 1.6f, 1.2f); sound(g, x, y, z, Guardians.FAR.get(), 3, 1); ground(g, x, z, 20, 0.2f); shake(at, 1.4f * f, 28); }
+            case "joelho", "mao" -> { ground(g, x, z, 18, 0.16f); shake(at, f, 26); }
+            case "tremor" -> { ground(g, x, z, 20, 0.2f); shake(at, 1.4f * f, 28); }
             case "esmaga", "baque", "punho", "lamina" -> {
-                sound(g, x, y, z, Guardians.CRASH.get(), 3f, e.kind().equals("lamina") ? 1.15f : 0.9f);
-                sound(g, x, y, z, Guardians.FAR.get(), 5f, 0.75f);
-                if (e.kind().equals("lamina")) sound(g, x, y, z, Guardians.IRON.get(), 1.6f, 0.9f);
-                if (e.kind().equals("baque")) sound(g, x, y, z, Guardians.BELL.get(), 4f, 0.8f);
                 burst(g, x, z, e.kind().equals("baque") ? 60 : 44);
                 shake(at, 2.6f * f, 34);
             }
-            case "corte" -> sound(g, x, y, z, Guardians.CUT.get(), 2f, knight ? 1f : 0.7f);
-            case "sai" -> sound(g, x, y, z, Guardians.CHAIN.get(), 1.8f, 0.9f);
-            case "cai" -> { sound(g, x, y, z, Guardians.CRASH.get(), 1.6f, 1.25f); sound(g, x, y, z, Guardians.CHAIN.get(), 1.2f, 0.8f); ground(g, x, z, 18, 0.18f); shake(at, f, 22); }
-            case "solta" -> { sound(g, x, y, z, knight ? Guardians.IRON.get() : Guardians.CHAIN.get(), 1.4f, 0.8f); if (knight) ground(g, x, z, 12, 0.2f); }
-            case "finca" -> { sound(g, x, y, z, Guardians.IRON.get(), 1.8f, 0.75f); ground(g, x, z, 14, 0.15f); shake(at, 0.6f, 18); }
-            case "golpe" -> { if (c.name.startsWith("que")) { sound(g, x, y, z, Guardians.IRON.get(), 2.4f, 0.7f); shake(at, 1.2f, 22); } }
-            case "tine" -> sound(g, x, y, z, Guardians.BELL.get(), 0.5f + f * 0.9f, 1.02f);
-            case "dobre" -> { sound(g, x, y, z, Guardians.BELL.get(), 7f, 0.72f); shake(at, 1.6f * f, 44); }
-            case "sino" -> { sound(g, x, y, z, Guardians.BELL.get(), 6f, 0.62f); sound(g, x, y, z, Guardians.CRASH.get(), 3, 0.8f); burst(g, x, z, 50); shake(at, 3, 36); }
-            case "dobre2" -> sound(g, x, y, z, Guardians.BELL.get(), 1.5f + f * 3, 0.62f);
-            case "brasas", "some" -> sound(g, x, y, z, Guardians.EMBERS.get(), 3f, 1);
+            case "cai" -> { ground(g, x, z, 18, 0.18f); shake(at, f, 22); }
+            case "solta" -> { if (knight) ground(g, x, z, 12, 0.2f); }
+            case "finca" -> { ground(g, x, z, 14, 0.15f); shake(at, 0.6f, 18); }
+            case "golpe" -> { if (c.name.startsWith("que")) shake(at, 1.2f, 22); }
+            case "dobre" -> shake(at, 1.6f * f, 44);
+            case "sino" -> { burst(g, x, z, 50); shake(at, 3, 36); }
             case "acende" -> {                                                     // the fire of the tower comes down to the iron
-                sound(g, x, y, z, Guardians.EMBERS.get(), 4f, 0.7f);
-                sound(g, x, y, z, Guardians.HORN.get(), 5f, 0.8f);
-                sound(g, x, y, z, SoundEvents.FIRECHARGE_USE, 2.5f, 0.6f);
                 shake(at, 1.6f, 34);
                 var r = g.getRandom();
                 for (int i = 0; i < 90; i++) g.level().addParticle(ParticleTypes.FLAME, x + r.nextGaussian() * 0.25, y + r.nextDouble() * 14, z + r.nextGaussian() * 0.25, 0, -0.25 - r.nextDouble() * 0.2, 0);
             }
-            case "roda", "brasa" -> { sound(g, x, y, z, SoundEvents.FIRECHARGE_USE, 2.2f, 0.7f); sound(g, x, y, z, Guardians.EMBERS.get(), 2f, 1.2f); }
             case "puxa" -> {                                                       // the water comes to fetch him
-                sound(g, x, y, z, Guardians.WATER.get(), 4f, 0.6f);
                 shake(at, 1.2f, 30);
                 var r = g.getRandom();
                 for (int i = 0; i < 160; i++) {
@@ -256,23 +232,12 @@ public final class GuardianClient {
                     g.level().addParticle(i % 3 == 0 ? TEAL : ParticleTypes.SPLASH, g.getX() + Math.cos(a) * d, g.getY() + 0.3 + h, g.getZ() + Math.sin(a) * d, -Math.sin(a) * 0.3, 0.4, Math.cos(a) * 0.3);
                 }
             }
-            case "pancada" -> { sound(g, x, y, z, Guardians.CRASH.get(), 2.4f, 1.1f); sound(g, x, y, z, Guardians.CHAIN.get(), 3f, 0.7f); burst(g, x, z, 26); shake(at, 1.8f, 28); }
+            case "pancada" -> { burst(g, x, z, 26); shake(at, 1.8f, 28); }
             default -> {}
         }
     }
 
     private static final net.minecraft.core.particles.DustParticleOptions TEAL = new net.minecraft.core.particles.DustParticleOptions(new Vector3f(0.36f, 0.80f, 0.76f), 1.6f);
-
-    private static void begins(Guardian g, Motion.Clip c) {
-        boolean change = c.name.equals(g.kind.change);
-        if (!c.name.equals("desafio") && !change) return;
-        Vec3 e = g.getEyePosition();
-        if (change && g.kind == Guardian.Kind.KNIGHT) sound(g, e.x, e.y, e.z, SoundEvents.HORSE_DEATH, 2.5f, 0.5f);
-        else if (g.kind == Guardian.Kind.KNIGHT) {
-            sound(g, e.x, e.y, e.z, SoundEvents.HORSE_ANGRY, 2.5f, 0.55f);
-            sound(g, e.x, e.y, e.z, Guardians.HORN.get(), 6f, 1);
-        } else sound(g, e.x, e.y, e.z, Guardians.CALL.get(), 5f, 1);
-    }
 
     /** Where the foot falls: the surface there, and what it is made of. */
     private record Floor(double y, ParticleOptions dust, boolean wet) {}
@@ -294,7 +259,7 @@ public final class GuardianClient {
         var r = g.getRandom();
         if (f.wet) {
             n *= 3;
-            sound(g, x, f.y, z, Guardians.WATER.get(), 0.8f + force * 5, 0.9f);
+            GuardianSounds.play(g, new Vec3(x, f.y, z), "agua", 0.35f + force * 2.2f, 0.9f, 0, 0);
         }
         for (int i = 0; i < n; i++) {
             double a = r.nextDouble() * Math.PI * 2, d = 0.25 + r.nextDouble() * 0.5, s = force * (0.5 + r.nextDouble());

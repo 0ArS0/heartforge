@@ -266,9 +266,10 @@ if __name__ == '__main__':
     old = pickle.load(open(keep, 'rb')) if os.path.exists(keep) else (None, None)
     data = old[1] if old[0] == stamp else build(sys.argv[1])
     pickle.dump((stamp, data), open(keep, 'wb'))
+    import sons
     page = open(os.path.join(here, 'coroado_palco.html'), encoding='utf8').read()
-    for f in ('motor.js', 'coroado_anim.js', 'coroado_palco.js'):
+    for f in ('motor.js', 'coroado_anim.js', 'coroado_palco.js', 'som_palco.js'):
         page = page.replace('/*' + f + '*/', open(os.path.join(here, f), encoding='utf8').read())
     with open(sys.argv[2], 'w', encoding='utf8', newline='\n') as f:
-        f.write(page.replace('/*DADOS*/', json.dumps(data, separators=(',', ':'))))
+        f.write(page.replace('/*DADOS*/', json.dumps({**data, 'sons': sons.pagina('coroado')}, separators=(',', ':'))))
     print('KB', os.path.getsize(sys.argv[2]) // 1024)

@@ -1,7 +1,8 @@
 // How the Drowned Ringer moves. No drawing here: this file is what goes to the game (with motor.js).
 // Space: px, x = his left, y up, z = where he looks. A pose is a bag of channels (all 0 at rest).
-// Feet are told where to stand, hands where to be, and the limbs follow. The tongue of the bell is told where to be too, by yaw, pitch and
-// length of chain from the hand; between the two the chain falls by itself. The bell is a real pendulum: when it comes back to him, it rings.
+// Feet are told where to stand, hands where to be, and the limbs follow. Nobody tells the tongue of the bell where to be: it is a weight at the end
+// of a chain, and a chain only pulls, along itself. yaw, pitch and length say where he WANTS it; his hand goes ahead of it, as in the throw of the
+// hammer, and what it does is what weight and chain do. The bell is a real pendulum too: when it comes back to him, it rings.
 'use strict';
 const REST = { eye: 1, yaw: 0, pit: -40, len: 40, pousa: 1, gx: -33, gz: 42, gd: 12, water: 3 };
 const Rig = {
@@ -27,7 +28,7 @@ const Rig = {
     }
     const arm = (k, x, y, z, w, el, bend, aim) => {
       const l = L['a' + k], rest = pv['ha' + k], sh = M.at(chest, l.H), off = [g(x), g(y), g(z)], ground = { r: turn, t: root.t };
-      const to = V.mix(M.at(chest, V.add(rest, off)), M.at(ground, V.add(rest, off)), clamp(g(w), 0, 1)), pole = M.rv(M.mix(chest.r, turn, clamp(g(w), 0, 1)), M.rv(M.rot(0, 0, (k === 'L' ? 1 : -1) * g(el)), l.pole));
+      let to = V.mix(M.at(chest, V.add(rest, off)), M.at(ground, V.add(rest, off)), clamp(g(w), 0, 1)); if (k === 'R') to = V.add(to, M.rv(turn, [g('mx'), g('my'), g('mz')])); const pole = M.rv(M.mix(chest.r, turn, clamp(g(w), 0, 1)), M.rv(M.rot(0, 0, (k === 'L' ? 1 : -1) * g(el)), l.pole));
       const F = Limb.bend(B, l, sh, to, pole, 3.5); let r = M.rmul(B['fo' + k].r, M.rx(g(bend)));
       if (aim) { const now = M.rv(r, V.norm(V.sub(this.hold, rest))), t = V.norm(V.sub(aim(F), F)), ful = M.turn(now, t); r = M.rmul(M.mix(I3, ful, V.dot(now, t) < -0.6 ? 0.25 : 0.55), r); }
       B['ha' + k] = { r, t: V.sub(F, M.rv(r, rest)) }; return F;
@@ -36,7 +37,7 @@ const Rig = {
     // the tongue: on the ground where it was left, or out at the end of the chain
     const most = this.chain - 1.5, sw = this.dir(g('yaw'), g('pit')), lie = M.rv(M.ry(g('gd')), [0, -0.02, 1]), po = clamp(g('pousa'), 0, 1);
     const ringAt = H => { let G = V.add(H, V.mul(sw, most)); if (po > 0) { const P0 = V.add(root.t, [g('gx'), 5.5, g('gz')]); G = V.mix(G, P0, po); } return G; };
-    arm('R', 'ax', 'ay', 'az', 'aw', 'elR', 'aR', F => ringAt(F));
+    arm('R', 'ax', 'ay', 'az', 'aw', 'elR', 'aR', F => P.mira || ringAt(F));
     const H = B.hold = M.at(B.haR, this.hold); let G = ringAt(H), d = V.norm(V.mix(sw, lie, ease(0, 1, po)));
     const hitting = clamp(g('bate'), 0, 1); if (hitting > 0) { const T = M.at(chest, [-21.5, 67, -31]), e = V.norm(V.sub(T, H)); G = V.mix(G, V.sub(T, V.mul(e, 14.5)), hitting); d = V.norm(V.mix(d, e, hitting)); }
     let off = V.sub(G, H), far = V.len(off); if (far > most) { G = V.add(H, V.mul(off, most / far)); }
@@ -48,48 +49,74 @@ const Rig = {
 };
 
 // ------------------------------------------------------------------------------------------------ bell and chain
+const G0 = 760;                                                                    // px/s2, as in everything else that hangs here
 const Hang = {
   HEAD: 14.5, SUB: 4,
   reset(B, P) {
     this.a = this.va = this.b = this.vb = 0; B.bell = this.bell(B, P); Nets.reset(B); Nets.step(B, 1 / 120, [0, 0, 0]); this.last = this.v = null; this.sm = null; this.toll = 0; this.ground = 0.9;
-    const n = Rig.links; this.p = []; for (let i = 0; i <= n; i++) this.p.push(V.mix(B.hold, B.ring, i / n)); this.p.push(B.ball.slice()); this.q = this.p.map(v => v.slice()); this.was = { hold: B.hold, ball: B.ball, ring: B.ring }; this.side = null;
+    const n = Rig.links; this.p = []; for (let i = 0; i <= n; i++) this.p.push(V.mix(B.hold, B.ring, i / n)); this.p.push(B.ball.slice()); this.q = this.p.map(v => v.slice()); this.was = { hold: B.hold }; this.side = null; this.vb0 = null; this.tug = 0; this.at = undefined; this.bateu = this.tocou = 0;
     for (let i = 0; i < 90; i++) this.links(B, P, 1 / 120);
   },
   // nodes 0..n are the joints of the chain (0 = his fist, n = the ring of the tongue), n+1 = the head of the tongue, by far the heaviest.
-  // He pulls the head towards where he wants it, as an arm does: hard in a blow, loosely when he only carries it. Nothing else is told.
+  // On the head act its weight, the chain and the ground. Nothing else.
   links(B, P, dt) {
-    const n = Rig.links, N = n + 1, p = this.p, q = this.q, was = this.was, h = dt / this.SUB, po = ease(0, 1, clamp(P.pousa, 0, 1)), bate = ease(0, 1, clamp(P.bate || 0, 0, 1)), firm = clamp(P.firme || 0, 0, 1);
-    const W = i => i === 0 ? 0 : i === N ? 0.035 : i === n ? 0.22 : 1, vT = V.mul(V.sub(B.ball, was.ball), 1 / dt);
-    const livre = clamp(P.livre || 0, 0, 1), K = ((1 - po) * (420 + 2600 * firm) + po * 260) * (1 - livre) + bate * 9000, C = 2 * Math.sqrt(K) * (0.55 + 0.25 * firm + 0.2 * po);
-    for (let u = 1; u <= this.SUB; u++) {
-      const f = u / this.SUB, hold = V.mix(was.hold, B.hold, f), want = V.mix(was.ball, B.ball, f);
-      for (let i = 1; i <= N; i++) {
-        const o = p[i], v = V.mul(V.sub(o, q[i]), (i === N ? 0.9996 : 0.997) / h); let a = [0, -760, 0];
-        if (i === N) a = V.add(a, V.add(V.mul(V.sub(want, o), K), V.mul(V.sub(vT, v), C)));
-        if (i === N && po < 0.5) a[1] += 760 * (1 - 2 * po) * 0.8 * (1 - livre);                       // what the arm already carries
-        q[i] = o; p[i] = V.add(o, V.mul(V.add(v, V.mul(a, h)), h));
-      }
-      p[0] = hold;
-      const join = (i, j, l, rope) => { const d = V.sub(p[j], p[i]), e = V.len(d) || 1e-6; if (rope && e <= l) return; const a = W(i), b = W(j); if (a + b === 0) return; const c = (e - l) / e / (a + b); p[i] = V.add(p[i], V.mul(d, c * a)); p[j] = V.sub(p[j], V.mul(d, c * b)); };
-      for (let it = 0; it < 16; it++) {
-        join(0, N, Rig.chain + this.HEAD, true); join(0, n, Rig.chain, true);              // a chain does not stretch, however hard he swings
-        for (let i = 0; i < n; i++) join(i, i + 1, Rig.step);
-        join(n, N, this.HEAD);
-        for (let i = 0; i < n - 1; i++) { const d = V.sub(p[i + 2], p[i]), e = V.len(d); if (e < Rig.step * 1.05) { const a = W(i), b = W(i + 2), c = (e - Rig.step * 1.05) / (e || 1) / (a + b) * 0.5; p[i] = V.add(p[i], V.mul(d, c * a)); p[i + 2] = V.sub(p[i + 2], V.mul(d, c * b)); } }   // links do not fold onto themselves
+    const n = Rig.links, N = n + 1, SUB = this.SUB, h = dt / SUB, step = Rig.step, whole = Rig.chain, far = whole + this.HEAD, flow = (P.chao || 0) * h;
+    const p = this.fp || (this.fp = new Float64Array(3 * (N + 1))), q = this.fq || (this.fq = new Float64Array(3 * (N + 1))), W = this.W || (this.W = Float64Array.from({ length: N + 1 }, (_, i) => i === 0 ? 0 : i === N ? 0.02 : i === n ? 0.25 : 1));
+    for (let i = 0; i <= N; i++) for (let k = 0; k < 3; k++) { p[i * 3 + k] = this.p[i][k]; q[i * 3 + k] = this.q[i][k]; }
+    const join = (i, j, l, kind) => { // kind: 0 = keeps the length, 1 = a rope (only when taut), 2 = may not fold
+      const I = i * 3, J = j * 3, x = p[J] - p[I], y = p[J + 1] - p[I + 1], z = p[J + 2] - p[I + 2], e = Math.sqrt(x * x + y * y + z * z) || 1e-6; if (kind === 1 && e <= l || kind === 2 && e >= l) return;
+      const a = W[i], b = W[j], c = (e - l) / e / (a + b) * (kind === 2 ? 0.5 : 1); p[I] += x * c * a; p[I + 1] += y * c * a; p[I + 2] += z * c * a; p[J] -= x * c * b; p[J + 1] -= y * c * b; p[J + 2] -= z * c * b;
+    };
+    const solid = [], axis = [M.at(B.bell, V.mix(Rig.sino.top, Rig.sino.lip, 0.2)), M.at(B.bell, V.mix(Rig.sino.top, Rig.sino.lip, 0.97))], bd = V.sub(axis[1], axis[0]), bb = V.dot(bd, bd); for (const k of ['chest', 'head', 'belly', 'body', 'thR', 'shR', 'thL', 'shL']) for (const [a, b, r] of Nets.now[k]) { const u = V.sub(b, a); solid.push([a[0], a[1], a[2], u[0], u[1], u[2], V.dot(u, u) || 1, r]); }
+    for (let u = 1; u <= SUB; u++) {
+      for (let i = 1; i <= N; i++) { const I = i * 3, keep = i === N ? 0.9999 : 0.998; for (let k = 0; k < 3; k++) { const o = p[I + k]; p[I + k] = o + (o - q[I + k]) * keep - (k === 1 ? G0 * h * h : 0); q[I + k] = o; } }
+      for (let k = 0; k < 3; k++) p[k] = this.was.hold[k] + (B.hold[k] - this.was.hold[k]) * u / SUB;
+      for (let it = 0; it < 12; it++) {
+        join(0, N, far, 1); join(0, n, whole, 1);                                         // a chain does not stretch, however hard he swings
+        for (let i = 0; i < n; i++) join(i, i + 1, step, 0);
+        join(n, N, this.HEAD, 0);
+        for (let i = 0; i < n - 1; i++) join(i, i + 2, step * 1.05, 2);                   // links do not fold onto themselves
         if (it % 4 === 0) for (let i = 1; i <= N; i++) {
-          const pad = i === N ? 7.2 : i === n ? 2.2 : 1.8;
-          if (bate < 0.05) for (const k of ['chest', 'head', 'belly', 'body', 'thR', 'shR', 'thL', 'shL']) for (const [a, b, r] of Nets.now[k]) { const ab = V.sub(b, a), t = clamp(V.dot(V.sub(p[i], a), ab) / (V.dot(ab, ab) || 1), 0, 1), d = V.sub(p[i], V.add(a, V.mul(ab, t))), l = V.len(d), R = r + pad; if (l < R) p[i] = V.add(p[i], V.mul(d, R / (l || 1) - 1)); }
-          const low = i === N ? 6.4 : i === n ? 2.4 : this.ground; if (p[i][1] < low) { const fell = (q[i][1] - p[i][1]) / h; p[i][1] = low; const drag = i === N ? (fell > 260 ? 0.93 : 0.03 + 0.05 * livre) : 0.10; q[i] = [q[i][0] + (p[i][0] - q[i][0]) * drag, Math.max(q[i][1], low - 0.0), q[i][2] + (p[i][2] - q[i][2]) * drag]; }
+          const I = i * 3, pad = i === N ? 7.2 : i === n ? 2.2 : 1.8;
+          for (const c of solid) { const x = p[I] - c[0], y = p[I + 1] - c[1], z = p[I + 2] - c[2], t = clamp((x * c[3] + y * c[4] + z * c[5]) / c[6], 0, 1), X = x - c[3] * t, Y = y - c[4] * t, Z = z - c[5] * t, l = X * X + Y * Y + Z * Z, R = c[7] + pad; if (l < R * R) { const g = R / (Math.sqrt(l) || 1) - 1; p[I] += X * g; p[I + 1] += Y * g; p[I + 2] += Z * g; } }
+          if (i === N && !(P.solta > 0)) { // iron on bronze: it bounces, and the bell sounds
+            const a = axis[0], x = p[I] - a[0], y = p[I + 1] - a[1], z = p[I + 2] - a[2], t = clamp((x * bd[0] + y * bd[1] + z * bd[2]) / bb, 0, 1), d = [x - bd[0] * t, y - bd[1] * t, z - bd[2] * t], l = V.len(d) || 1, R = 12.3 + 4.6 * t + 35 * Math.max(0, t - 0.8) + 7;
+            if (l < R) {
+              const e = V.mul(d, 1 / l), into = -((p[I] - q[I]) * e[0] + (p[I + 1] - q[I + 1]) * e[1] + (p[I + 2] - q[I + 2]) * e[2]); for (let k = 0; k < 3; k++) p[I + k] += e[k] * (R - l);
+              if (into > 0) { this.tocou = Math.max(this.tocou || 0, into / h); const now = (p[I] - q[I]) * e[0] + (p[I + 1] - q[I + 1]) * e[1] + (p[I + 2] - q[I + 2]) * e[2]; for (let k = 0; k < 3; k++) q[I + k] += e[k] * (now - 0.35 * into); }
+            }
+          }
+          const low = i === N ? 6.4 : i === n ? 2.4 : this.ground; if (p[I + 1] < low) {
+            const fell = (q[I + 1] - p[I + 1]) / h; p[I + 1] = low; if (i === N && fell > 120) this.bateu = Math.max(this.bateu || 0, fell);
+            if (i < N || it === 0) { // dry friction: it stops what is slow, not what is fast
+              const x = p[I] - q[I], z = p[I + 2] - q[I + 2] + flow, l = Math.sqrt(x * x + z * z) || 1e-9, rub = i === N ? (fell > 120 ? 0.7 * fell * h : 0.55 * G0 * h * h) : 0.9 * G0 * h * h, c = Math.min(1, rub / l); q[I] += x * c; q[I + 2] += z * c;
+            } q[I + 1] = low;
+          }
         }
       }
     }
-    this.was = { hold: B.hold, ball: B.ball, ring: B.ring };
-    const d = V.norm(V.sub(p[N], p[n])), spin = M.rmul(M.basis(V.mul(d, -1), Math.abs(d[0]) > 0.9 ? [0, 0, 1] : [1, 0, 0]), M.ry(P.roda || 0));
-    B.ring = p[n].slice(); B.ball = V.add(B.ring, V.mul(d, this.HEAD)); B.tongue = { r: spin, t: V.sub(B.ring, M.rv(spin, [0, 40, 0])) };
+    for (let i = 0; i <= N; i++) { this.p[i] = [p[i * 3], p[i * 3 + 1], p[i * 3 + 2]]; this.q[i] = [q[i * 3], q[i * 3 + 1], q[i * 3 + 2]]; }
+    const P1 = this.p;
+    this.was = { hold: B.hold };
+    const d = V.norm(V.sub(P1[N], P1[n])), spin = M.rmul(M.basis(V.mul(d, -1), Math.abs(d[0]) > 0.9 ? [0, 0, 1] : [1, 0, 0]), M.ry(P.roda || 0));
+    B.ring = P1[n].slice(); B.ball = V.add(B.ring, V.mul(d, this.HEAD)); B.tongue = { r: spin, t: V.sub(B.ring, M.rv(spin, [0, 40, 0])) };
+  },
+  // What the weight does to him: the hand points along the chain, and his trunk leans the other way, the more the chain pulls.
+  feel(B, P, dt) {
+    const N = Rig.links + 1, v = V.mul(V.sub(this.p[N], this.q[N]), this.SUB / dt), acc = this.vb0 ? V.mul(V.sub(v, this.vb0), 1 / dt) : [0, 0, 0]; this.vb0 = v;
+    const on = this.p[N][1] < 7 ? 0.15 : 1, pull = clamp(V.len(V.add(acc, [0, G0, 0])) / G0 - 0.6, 0, 11) / 11 * on; this.tug = (this.tug || 0) + (pull - (this.tug || 0)) * (1 - Math.exp(-14 * dt));
+    const d = M.rv(M.rt(B.chest.r), V.norm(V.sub(this.p[N], this.p[0]))), k = 8 * this.tug;
+    P.cx = (P.cx || 0) - k * d[2]; P.cz = (P.cz || 0) + k * d[0]; P.bx = (P.bx || 0) - 0.5 * k * d[0]; P.mira = V.mix(this.p[2], this.p[4], 0.5); Object.assign(B, Rig.solve(P));
+  },
+  // What the tongue does on its own: it leaves the water, it falls back into it. Nobody writes these instants down; they come from the movement.
+  heard(t, ev) {
+    const y = this.p[Rig.links + 1][1], hit = this.bateu || 0, out = []; this.bateu = this.tocou = 0; if (!(t >= this.at)) { this.at = t; this.wet = t; this.fell = -1; this.up = y > 10; } this.at = t;
+    if (hit > 250 && t - this.fell > 0.3) { this.fell = t; if (!ev.some(e => ['esmaga', 'pancada', 'baque', 'sino'].includes(e[1]) && Math.abs(e[0] - t) < 0.15)) out.push([t, 'cai', clamp(hit / 900, 0.3, 1)]); }
+    if (y < 7) { if (this.up) this.wet = t; this.up = false; } else if (y > 10 && !this.up) { if (t - this.wet > 0.25) out.push([t, 'sai']); this.up = true; } return out;
   },
   // the bell leans on his back; thrown off it, it comes back and rings. -> strength of the stroke, or 0
   step(B, P, dt, wind) {
-    B.bell = this.bell(B, P); Nets.step(B, dt, wind); this.links(B, P, dt); let rang = 0;
+    this.feel(B, P, dt); B.bell = this.bell(B, P); Nets.step(B, dt, wind); this.links(B, P, dt); let rang = 0;
     const top = Rig.sino.top, ax = Rig.sino.ax, c = M.at(B.chest, Rig.piv.bell); let acc = [0, 0, 0];
     if (this.last) { const v = V.mul(V.sub(c, this.last), 1 / dt); if (this.v) { acc = V.mul(V.sub(v, this.v), 1 / dt); const l = V.len(acc); if (l > 2600) acc = V.mul(acc, 2600 / l); this.sm = this.sm ? V.mix(this.sm, acc, 0.12) : acc; acc = this.sm; } this.v = v; } this.last = c;
     const inv = M.rt(B.chest.r), pull = V.sub(M.rv(inv, [0, -640, 0]), M.rv(inv, acc)), down = V.mul(ax, -1);   // what pulls it, seen from his back
@@ -158,7 +185,7 @@ const CLIPS = {
       by: k([0, 0], [0.5, 0.5], [0.95, -5], [1.5, -1], [2.0, 0.6], [2.14, -3.2], [2.6, -1], [3.5, -1], [3.68, -5], [4.3, -1], [5.6, 0]), bx: k([0, 0], [1.0, -2], [1.9, 2.5], [2.6, 0], [5.6, 0]), brz: k([0, 0], [1.0, 2], [1.9, -3.5], [2.2, 1.5], [2.8, 0], [5.6, 0]),
       ex: k([0, 0], [1.0, 0], [2.0, 4], [2.6, 15], [3.5, 15], [4.2, 2], [5.6, 0]), ey: k([0, 0], [1.0, 0], [2.0, 5], [2.6, 18], [3.5, 19], [4.2, 2], [5.6, 0]), ez: k([0, 0], [1.0, 4], [2.1, -8], [2.6, -2], [3.5, -2], [4.2, 0], [5.6, 0]),
       Lz: k([0, 0], [1.05, 0], [1.4, 6], [3.9, 6], [4.25, 0], [5.6, 0]), Ly: k([0, 0], [1.05, 0], [1.22, 5], [1.4, 0], [3.9, 0], [4.08, 4], [4.25, 0], [5.6, 0]), eye: k([0, 1], [0.5, 2.1], [1.9, 1.7], [2.15, 3], [3.4, 2.6], [4.6, 1.3], [5.6, 1])
-    }, f: (t, P) => { const a = ease(2.5, 2.7, t) * (1 - ease(3.2, 3.5, t)); P.hx += a * 2.0 * Math.sin(t * 41); P.hy = (P.hy || 0) + a * 2.4 * Math.sin(t * 33); P.cx += a * 0.9 * Math.sin(t * 41 + 1); breath(P, t, ease(4.2, 4.9, t)); }, ev: [[0.95, 'sai'], [1.4, 'pe', 'L', 1], [2.12, 'dobre', 1], [3.62, 'cai', 0.9], [4.25, 'pe', 'L', 0.6]]
+    }, f: (t, P) => { const a = ease(2.5, 2.7, t) * (1 - ease(3.2, 3.5, t)); P.hx += a * 2.0 * Math.sin(t * 41); P.hy = (P.hy || 0) + a * 2.4 * Math.sin(t * 33); P.cx += a * 0.9 * Math.sin(t * 41 + 1); breath(P, t, ease(4.2, 4.9, t)); }, ev: [[1.4, 'pe', 'L', 1], [2.17, 'dobre', 1], [4.25, 'pe', 'L', 0.6]]
   },
   martelo: {
     nome: 'Martelo', texto: 'Para quem está na frente, mesmo longe. O badalo dá a volta por trás dele e desce.', dur: 3.9, aviso: 1.5, lugar: 'frente', cam: [-34, 9, 235], alvo: [-3, 92, 65],
@@ -172,7 +199,7 @@ const CLIPS = {
       ex: k([0, 0], [0.95, 4], [1.3, 6], [1.56, 8], [2.3, 5], [3.3, 0], [3.9, 0]), ey: k([0, 0], [0.95, 9], [1.3, 22], [1.56, 6], [2.3, 4], [3.3, 0], [3.9, 0]), ez: k([0, 0], [0.95, 14], [1.3, 15], [1.56, -15], [2.3, -11], [3.3, 0], [3.9, 0]),
       Lz: k([0, 0], [1.22, 0], [1.5, 15], [2.9, 15], [3.25, 0], [3.9, 0]), Ly: k([0, 0], [1.22, 0], [1.36, 9], [1.5, 0], [2.9, 0], [3.08, 5], [3.25, 0], [3.9, 0]), Lp: k([0, 0], [1.22, 0], [1.4, -16], [1.5, 0], [3.9, 0]), Rp: k([0, 0], [1.45, 0], [1.6, 26], [2.4, 22], [2.8, 0], [3.9, 0]), Ry: k([0, 0], [1.45, 0], [1.6, 2.6], [2.4, 2.2], [2.8, 0], [3.9, 0]),
       eye: k([0, 1], [0.9, 2.1], [1.6, 2.6], [2.6, 1.3], [3.9, 1])
-    }, f: (t, P) => { const a = ease(0.92, 1.0, t) * (1 - ease(1.14, 1.2, t)); P.yaw += a * 1.2 * Math.sin(t * 50); P.cx += a * 0.6 * Math.sin(t * 44); breath(P, t, ease(2.6, 3.4, t)); }, ev: [[0.45, 'sai'], [1.28, 'corte'], [1.5, 'pe', 'L', 1.5], [1.56, 'esmaga', 1.25, 0.10], [3.25, 'pe', 'L', 0.6]], rastro: [1.16, 1.60]
+    }, f: (t, P) => { const a = ease(0.92, 1.0, t) * (1 - ease(1.14, 1.2, t)); P.yaw += a * 1.2 * Math.sin(t * 50); P.cx += a * 0.6 * Math.sin(t * 44); breath(P, t, ease(2.6, 3.4, t)); }, ev: [[1.28, 'corte'], [1.5, 'pe', 'L', 1.5], [1.56, 'esmaga', 1.25, 0.10], [3.25, 'pe', 'L', 0.6]], rastro: [1.16, 1.60]
   },
   giro: {
     nome: 'Roda do Sino', texto: 'Para quem o cerca. Ele torce o corpo, segura, e gira inteiro com o badalo rente à água.', dur: 4.9, aviso: 1.45, lugar: 'em volta', cam: [18, 22, 260], alvo: [56, 30, 110],
@@ -186,7 +213,7 @@ const CLIPS = {
       Lr: k([0, 0], [1.46, 0], [1.72, 112], [1.98, 112], [2.22, 300], [2.52, 300], [2.74, 360], [4.9, 360]), Ly: k([0, 0], [1.46, 0], [1.58, 5], [1.72, 0], [1.98, 0], [2.1, 5], [2.22, 0], [2.52, 0], [2.63, 4], [2.74, 0], [4.9, 0]),
       Rr: k([0, 0], [0.62, 0], [0.86, -20], [1.70, -20], [1.98, 206], [2.22, 206], [2.5, 360], [4.9, 360]), Ry: k([0, 0], [0.62, 0], [0.74, 4], [0.86, 0], [1.70, 0], [1.84, 6], [1.98, 0], [2.22, 0], [2.36, 5], [2.5, 0], [4.9, 0]),
       roda2: k([0, 0], [1.45, 0], [1.75, 420], [2.3, 420], [2.6, 0], [4.9, 0]), eye: k([0, 1], [1.2, 2.3], [2.4, 2.3], [3.2, 1.2], [4.9, 1])
-    }, f: (t, P) => { const a = ease(1.05, 1.15, t) * (1 - ease(1.36, 1.42, t)); P.yaw += a * 1.3 * Math.sin(t * 52); P.cy += a * 0.7 * Math.sin(t * 46); breath(P, t, ease(3.4, 4.2, t), 2.6); }, ev: [[0.55, 'sai'], [0.86, 'pe', 'R', 0.8], [1.42, 'corte'], [1.72, 'pe', 'L', 1], [1.97, 'golpe', 1.1, 0.07], [1.98, 'pe', 'R', 1], [2.22, 'pe', 'L', 1], [2.5, 'pe', 'R', 1.1], [2.74, 'pe', 'L', 0.9], [3.45, 'cai', 0.5]], rastro: [1.44, 2.62], risca: [1.5, 2.6]
+    }, f: (t, P) => { const a = ease(1.05, 1.15, t) * (1 - ease(1.36, 1.42, t)); P.yaw += a * 1.3 * Math.sin(t * 52); P.cy += a * 0.7 * Math.sin(t * 46); breath(P, t, ease(3.4, 4.2, t), 2.6); }, ev: [[0.86, 'pe', 'R', 0.8], [1.42, 'corte'], [1.72, 'pe', 'L', 1], [1.97, 'golpe', 1.1, 0.07], [1.98, 'pe', 'R', 1], [2.22, 'pe', 'L', 1], [2.5, 'pe', 'R', 1.1], [2.74, 'pe', 'L', 0.9]], rastro: [1.44, 2.62], risca: [1.5, 2.6]
   },
   punho: {
     nome: 'Punho', texto: 'Para quem está à esquerda ou colado nele. A mão livre sobe aberta e desce no chão.', dur: 2.9, aviso: 0.95, lugar: 'esquerda', cam: [30, 8, 205], alvo: [34, 44, 120],
@@ -207,7 +234,7 @@ const CLIPS = {
       hx: k([0, 3], [0.45, 2], [1.0, -12], [1.6, -12], [2.0, 8], [2.2, 14], [2.9, 8], [3.6, 0], [4.8, 4]), hy: k([0, 0], [1.0, -8], [1.9, -14], [2.4, 0], [4.8, 0]), hz: k([0, 0], [1.0, 7], [1.9, 9], [2.3, 0], [4.8, 0]),
       by: k([0, 0], [0.45, -5], [0.95, 0.8], [1.7, 0.8], [2.0, -5], [2.14, -9], [2.9, -7], [3.8, -1], [4.8, 0]), brz: k([0, 0], [1.0, -2], [1.7, -3], [2.05, 2], [2.8, 0], [4.8, 0]), brx: k([0, 0], [1, -2], [2, -1], [2.25, 3], [2.9, 2], [3.8, 0], [4.8, 0]),
       ex: k([0, 0], [0.9, 12], [1.7, 14], [2.05, 7], [2.9, 6], [3.8, 0], [4.8, 0]), ey: k([0, 0], [0.9, 12], [1.7, 15], [2.05, 4], [2.9, 3], [3.8, 0], [4.8, 0]), ez: k([0, 0], [0.9, 2], [1.7, 5], [2.05, 12], [2.9, 9], [3.8, 0], [4.8, 0]), Lz: k([0, 0], [0.55, 0], [0.9, 9], [3.3, 9], [3.65, 0], [4.8, 0]), Ly: k([0, 0], [0.55, 0], [0.72, 6], [0.9, 0], [3.3, 0], [3.48, 4], [3.65, 0], [4.8, 0]), eye: k([0, 1], [1.0, 1.8], [1.95, 2.4], [2.05, 3.2], [3.2, 1.6], [4.8, 1])
-    }, f: (t, P) => { const a = ease(0.9, 1.1, t) * (1 - ease(1.6, 1.8, t)), q = (P.yaw + 290) * rad; P.cz += a * 2.5 * Math.sin(q); P.cx += a * 2.5 * Math.cos(q); P.ax += a * 5 * Math.sin(P.yaw * rad); P.az += a * 5 * Math.cos(P.yaw * rad); breath(P, t, ease(3.4, 4.2, t)); }, ev: [[0.55, 'sai'], [0.9, 'pe', 'L', 1], [1.05, 'corte'], [1.45, 'corte'], [2.0, 'dobre', 1.4], [2.02, 'onda'], [2.62, 'golpe', 1.0, 0.04], [3.45, 'cai', 0.6], [3.65, 'pe', 'L', 0.6]], rastro: [0.8, 1.98]
+    }, f: (t, P) => { const a = ease(0.9, 1.1, t) * (1 - ease(1.6, 1.8, t)), q = (P.yaw + 290) * rad; P.cz += a * 2.5 * Math.sin(q); P.cx += a * 2.5 * Math.cos(q); P.ax += a * 5 * Math.sin(P.yaw * rad); P.az += a * 5 * Math.cos(P.yaw * rad); breath(P, t, ease(3.4, 4.2, t)); }, ev: [[0.9, 'pe', 'L', 1], [1.05, 'corte'], [1.45, 'corte'], [2.04, 'dobre', 1.4], [2.06, 'onda'], [2.62, 'golpe', 1.0, 0.04], [3.65, 'pe', 'L', 0.6]], rastro: [0.8, 1.98]
   },
   sentada: {
     nome: 'Peso do Sino', texto: 'Para quem está atrás. Ele se encolhe e se joga de costas: a boca do sino desce.', dur: 4.6, aviso: 1.2, lugar: 'costas', cam: [128, 9, 225], alvo: [4, -62, 60],
@@ -247,8 +274,18 @@ const CLIPS = {
     }, f: (t, P) => { breath(P, t, ease(1.5, 1.7, t) * (1 - ease(2.1, 2.3, t)) * 1.5, 1.2); breath(P, t, ease(4.4, 5.2, t) * 0.8, 3.6); }, ev: [[0.02, 'golpe', 1.2, 0.13], [1.05, 'joelho', 'L', 1], [1.25, 'joelho', 'R', 1.5], [1.3, 'mao', 'L'], [2.4, 'solta'], [2.86, 'sino', 1.3], [3.3, 'dobre2', 0.5], [3.9, 'dobre2', 0.25], [6.6, 'some']]
   }
 };
+// The way of his hand, blow by blow, found by sineiro_mao.js: what it adds to the movement so that weight and chain take the tongue where it must fall.
+const MAO = { // where the hand goes so that the tongue, left to its weight, arrives where the blow needs it: found by search (sineiro_mao.js)
+  desafio: [[[0.5,0],[0.65,11.9],[0.8,6.5],[0.95,-16],[1.1,-9.9],[1.25,-20],[1.4,-2],[1.55,-30.6],[1.7,-16.7],[1.85,-24.4],[2,13.3],[2.15,32.3],[2.3,19.2],[2.45,20.3],[2.6,3.1],[2.75,-21.8],[2.9,-9.6],[3.05,0.4],[3.2,-5.2],[3.35,-10.7],[3.5,5],[3.65,10.7],[3.8,-26.4],[3.95,-15.9],[4.1,-2.7],[4.25,9.1],[4.4,-1],[4.55,-7.7],[4.7,13.8],[4.85,10.1],[5,0]],[[0.5,0],[0.65,6.9],[0.8,-10.2],[0.95,-7.9],[1.1,-5.9],[1.25,-19.6],[1.4,-23.7],[1.55,-4.9],[1.7,2.9],[1.85,10.7],[2,-16.7],[2.15,-11.6],[2.3,-29.8],[2.45,-0.9],[2.6,8.2],[2.75,-2.3],[2.9,-21.3],[3.05,-22.9],[3.2,-9.5],[3.35,-15.9],[3.5,-10.4],[3.65,20.2],[3.8,11.1],[3.95,-9.3],[4.1,-4.2],[4.25,5.4],[4.4,0.4],[4.55,-7.7],[4.7,-2.1],[4.85,-7.1],[5,0]],[[0.5,0],[0.65,3.9],[0.8,18.3],[0.95,-1.8],[1.1,-8.5],[1.25,-5.1],[1.4,-13.7],[1.55,-7.5],[1.7,6.1],[1.85,-15.4],[2,-26.3],[2.15,17.9],[2.3,-17.4],[2.45,-20],[2.6,-20.1],[2.75,-14.4],[2.9,-13.4],[3.05,-7.2],[3.2,5.3],[3.35,1.5],[3.5,-16.5],[3.65,7.5],[3.8,-4.4],[3.95,6],[4.1,6.4],[4.25,-8.8],[4.4,-7.9],[4.55,-12.5],[4.7,6.3],[4.85,12.5],[5,0]]],
+  martelo: [[[0.15,0],[0.302,0.1],[0.454,-18.8],[0.606,18.6],[0.758,12.5],[0.91,-3.1],[1.063,-14.6],[1.215,-12.2],[1.367,16.3],[1.519,-15.6],[1.671,-5.4],[1.823,-8.1],[1.975,-24.3],[2.127,-22.3],[2.279,-9.2],[2.431,-15.8],[2.583,-12.5],[2.735,13],[2.888,-4.3],[3.04,9.7],[3.192,-4.7],[3.344,12.4],[3.496,14.4],[3.648,0],[3.8,0]],[[0.15,0],[0.302,13.7],[0.454,1.1],[0.606,-16.9],[0.758,-25.7],[0.91,-24.1],[1.063,-11.2],[1.215,8.2],[1.367,27.7],[1.519,-22.8],[1.671,3.2],[1.823,7.3],[1.975,2.1],[2.127,5],[2.279,-3],[2.431,-2.4],[2.583,-14.3],[2.735,0.1],[2.888,11],[3.04,-14.4],[3.192,-12.7],[3.344,-1.2],[3.496,-13.4],[3.648,-15.4],[3.8,0]],[[0.15,0],[0.302,0.9],[0.454,-2],[0.606,-19.3],[0.758,5.3],[0.91,23],[1.063,3.9],[1.215,7.8],[1.367,28.2],[1.519,-25],[1.671,7.1],[1.823,-7.6],[1.975,-11.4],[2.127,-9],[2.279,-17.3],[2.431,-10.5],[2.583,9.5],[2.735,25],[2.888,2.8],[3.04,-8.6],[3.192,4.8],[3.344,2.2],[3.496,9.4],[3.648,-20.4],[3.8,0]]],
+  giro: [[[0.15,0],[0.3,-22],[0.45,-6.5],[0.6,-18.9],[0.75,-24.9],[0.9,-15.4],[1.05,-4.4],[1.2,-13.8],[1.35,-23.5],[1.5,-23.2],[1.65,-27.1],[1.8,-11.5],[1.95,-9.5],[2.1,1.9],[2.25,16.8],[2.4,-12.4],[2.55,-24],[2.7,-15.8],[2.85,-7.7],[3,1.1],[3.15,-14],[3.3,-14.4],[3.45,-14.9],[3.6,-3.8],[3.75,0],[3.9,4.5],[4.05,3.2],[4.2,-4.8],[4.35,4.1],[4.5,0]],[[0.15,0],[0.3,5.7],[0.45,4.5],[0.6,-3.9],[0.75,7.2],[0.9,2.4],[1.05,-3.7],[1.2,3.9],[1.35,11.7],[1.5,-7.5],[1.65,-3.7],[1.8,-4.5],[1.95,-7.8],[2.1,-8.4],[2.25,4.9],[2.4,3],[2.55,-5.7],[2.7,-17.7],[2.85,-5.4],[3,0.4],[3.15,7.2],[3.3,1.3],[3.45,-0.1],[3.6,-4.9],[3.75,-2],[3.9,1.5],[4.05,-0.9],[4.2,-3.4],[4.35,-9.6],[4.5,0]],[[0.15,0],[0.3,0.6],[0.45,-13.6],[0.6,5.3],[0.75,11.4],[0.9,4.5],[1.05,21.7],[1.2,8.9],[1.35,13.6],[1.5,9.3],[1.65,13.7],[1.8,13.1],[1.95,-1.4],[2.1,-16.6],[2.25,-0.4],[2.4,16.3],[2.55,13.8],[2.7,-3],[2.85,-7.9],[3,1],[3.15,8.7],[3.3,-2.5],[3.45,-10.4],[3.6,11.7],[3.75,1.9],[3.9,1.2],[4.05,8.4],[4.2,13.9],[4.35,8.1],[4.5,0]]],
+  dobre: [[[0.1,0],[0.25,8.2],[0.4,-16],[0.55,5.7],[0.7,-29.7],[0.85,-14.1],[1,-3.5],[1.15,-2.3],[1.3,-15.5],[1.45,-17.5],[1.6,-12],[1.75,-25.5],[1.9,1.7],[2.05,8.7],[2.2,-0.2],[2.35,-13.9],[2.5,1.3],[2.65,-6.8],[2.8,-11.6],[2.95,-8.4],[3.1,-2.3],[3.25,-12.7],[3.4,-20.1],[3.55,13.2],[3.7,-2.5],[3.85,-4.3],[4,-2],[4.15,-26.4],[4.3,-0.6],[4.45,21.7],[4.6,0]],[[0.1,0],[0.25,-5.1],[0.4,8.2],[0.55,-9.7],[0.7,11.6],[0.85,-8.2],[1,-5.6],[1.15,-6],[1.3,-0.8],[1.45,-2.3],[1.6,-4.6],[1.75,13.2],[1.9,2],[2.05,-23.8],[2.2,6.6],[2.35,-26.1],[2.5,-4.6],[2.65,16],[2.8,-5.5],[2.95,-3.2],[3.1,-8.5],[3.25,22.6],[3.4,6.3],[3.55,-6],[3.7,-23.9],[3.85,8.6],[4,-2.2],[4.15,-16.1],[4.3,-27.5],[4.45,-1.6],[4.6,0]],[[0.1,0],[0.25,-6.5],[0.4,-5.6],[0.55,2.8],[0.7,2.3],[0.85,-11.3],[1,-6.9],[1.15,-2],[1.3,-2],[1.45,0.5],[1.6,6.8],[1.75,-7.9],[1.9,-28.4],[2.05,24.1],[2.2,3.8],[2.35,8.4],[2.5,-4.5],[2.65,0.1],[2.8,29.2],[2.95,2.4],[3.1,-1],[3.25,14.5],[3.4,15.5],[3.55,21.1],[3.7,-11.5],[3.85,13.6],[4,-15.7],[4.15,-14.2],[4.3,-24.7],[4.45,8.9],[4.6,0]]],
+  arrasto: [[[0.15,0],[0.302,5.3],[0.454,-25],[0.605,19.3],[0.757,8.1],[0.909,8],[1.061,0.2],[1.212,-6.4],[1.364,25.7],[1.516,-17],[1.668,21.8],[1.82,4.1],[1.971,0.3],[2.123,5.9],[2.275,-8.9],[2.427,-2.9],[2.579,-12.9],[2.73,-14.3],[2.882,-6.5],[3.034,7.6],[3.186,6.5],[3.337,-7.4],[3.489,-15.3],[3.641,-14.3],[3.793,-2.7],[3.945,-1.7],[4.096,7.4],[4.248,9],[4.4,0]],[[0.15,0],[0.302,-11.8],[0.454,-13.3],[0.605,-19.8],[0.757,-28],[0.909,-28.1],[1.061,-17.7],[1.212,11.6],[1.364,28.7],[1.516,-16],[1.668,2.5],[1.82,-2.2],[1.971,-5.5],[2.123,-10.8],[2.275,-17],[2.427,16],[2.579,-1.3],[2.73,-17],[2.882,13.1],[3.034,-4.7],[3.186,23.2],[3.337,17],[3.489,23.1],[3.641,-4.9],[3.793,-4.1],[3.945,25.7],[4.096,18],[4.248,2.9],[4.4,0]],[[0.15,0],[0.302,-15.5],[0.454,-8.9],[0.605,5.1],[0.757,-7.6],[0.909,-5.2],[1.061,-15.9],[1.212,-5.1],[1.364,21.3],[1.516,-18.3],[1.668,0.8],[1.82,23.3],[1.971,-9.6],[2.123,13.6],[2.275,4.5],[2.427,-1.6],[2.579,10.9],[2.73,-2],[2.882,2.5],[3.034,-1.7],[3.186,0.1],[3.337,-12],[3.489,19.8],[3.641,5.3],[3.793,0.8],[3.945,-6],[4.096,-0.5],[4.248,-7.5],[4.4,0]]],
+  cheia: [[[2.5,0],[2.652,9.5],[2.803,-9.8],[2.955,-36.4],[3.107,-15.8],[3.259,-18.8],[3.41,-5.1],[3.562,1.7],[3.714,17.4],[3.866,22.7],[4.017,12.2],[4.169,0.2],[4.321,-22],[4.472,19.6],[4.624,-15.7],[4.776,-1.3],[4.928,5.5],[5.079,-11.4],[5.231,9.5],[5.383,9.1],[5.534,-5.6],[5.686,-11.2],[5.838,9.3],[5.99,-19.7],[6.141,-39.6],[6.293,3.4],[6.445,-0.1],[6.597,17.8],[6.748,-8.3],[6.9,0]],[[2.5,0],[2.652,11.7],[2.803,-3.9],[2.955,-24.8],[3.107,-27],[3.259,15.5],[3.41,-34],[3.562,10.3],[3.714,-3.9],[3.866,-29.4],[4.017,-8.1],[4.169,20.2],[4.321,-2.5],[4.472,-4.2],[4.624,5.3],[4.776,-21.9],[4.928,-7.8],[5.079,-14.2],[5.231,-8.2],[5.383,6.7],[5.534,-15.2],[5.686,-3.3],[5.838,-6],[5.99,-14.5],[6.141,8.6],[6.293,-13.7],[6.445,-6.2],[6.597,-22.2],[6.748,-35],[6.9,0]],[[2.5,0],[2.652,18.3],[2.803,-6.7],[2.955,-3.9],[3.107,18.9],[3.259,20.1],[3.41,18],[3.562,-20.6],[3.714,9.9],[3.866,-0.7],[4.017,19.9],[4.169,-27.8],[4.321,-9.9],[4.472,-11.2],[4.624,2.6],[4.776,24.1],[4.928,-5.6],[5.079,-15.6],[5.231,-2.4],[5.383,3.7],[5.534,6.5],[5.686,-4.5],[5.838,-12.4],[5.99,-7.9],[6.141,5.7],[6.293,-3.1],[6.445,13],[6.597,16.8],[6.748,7.3],[6.9,0]]],
+  carrilhao: [[[0.1,0],[0.269,13.2],[0.438,1.5],[0.608,-11.7],[0.777,-14.9],[0.946,-9],[1.115,-0.7],[1.285,-6.2],[1.454,-3],[1.623,-32.2],[1.792,-23.1],[1.962,6],[2.131,1.2],[2.3,-14.7],[2.469,-2],[2.638,-2.1],[2.808,14.1],[2.977,12.1],[3.146,32.1],[3.315,-6.1],[3.485,16.1],[3.654,-26.6],[3.823,-18.9],[3.992,-8.5],[4.162,36.9],[4.331,13.6],[4.5,-19.2],[4.669,-25.3],[4.838,-8.6],[5.008,-13.6],[5.177,16.9],[5.346,26.3],[5.515,-3.6],[5.685,-8.5],[5.854,-23.8],[6.023,7.7],[6.192,-6.6],[6.362,-4.8],[6.531,-1.7],[6.7,0]],[[0.1,0],[0.269,9.9],[0.438,1.6],[0.608,-15.7],[0.777,9.1],[0.946,-20.5],[1.115,-10.2],[1.285,-8.4],[1.454,-2.6],[1.623,-5.4],[1.792,10.3],[1.962,-21.1],[2.131,-7.2],[2.3,-1.5],[2.469,-1.7],[2.638,-0.5],[2.808,-10.7],[2.977,-9.7],[3.146,-13],[3.315,-25],[3.485,2.9],[3.654,13],[3.823,13],[3.992,40],[4.162,6.5],[4.331,6.9],[4.5,4.3],[4.669,6.3],[4.838,-17],[5.008,-0.4],[5.177,17.1],[5.346,-2.3],[5.515,1.5],[5.685,-18.3],[5.854,-0.8],[6.023,-8.2],[6.192,-3.2],[6.362,-9.2],[6.531,-5.7],[6.7,0]],[[0.1,0],[0.269,6.5],[0.438,-7.3],[0.608,0.3],[0.777,-4.8],[0.946,-10.7],[1.115,0.3],[1.285,5],[1.454,0.2],[1.623,-4.7],[1.792,-12.4],[1.962,-1.3],[2.131,19],[2.3,5.8],[2.469,-8.1],[2.638,3.5],[2.808,-2.9],[2.977,8.9],[3.146,3.7],[3.315,9.3],[3.485,1.7],[3.654,33.8],[3.823,15.3],[3.992,-7],[4.162,-37],[4.331,-7.1],[4.5,-21.3],[4.669,-28.5],[4.838,0.8],[5.008,-4.4],[5.177,27.3],[5.346,16.9],[5.515,12.6],[5.685,-9.7],[5.854,-4.9],[6.023,-13.7],[6.192,20.5],[6.362,-1.5],[6.531,1.3],[6.7,0]]]
+};
 const TURNS = ['yaw', 'bry', 'Lr', 'Rr', 'pit', 'gd'];
-function pose(name, t) { const c = CLIPS[name], P = { ...REST }; for (const q in c.c) P[q] = curve(c.c[q], t); if (c.f) c.f(t, P); return P; }
+function pose(name, t) { const c = CLIPS[name], P = { ...REST }; for (const q in c.c) P[q] = curve(c.c[q], t); if (c.f) c.f(t, P); P.chao = c.chao || 0; if (MAO[name]) for (let i = 0; i < 3; i++) P['m' + 'xyz'[i]] = curve(MAO[name][i], t); return P; }
 function crossfade(a, b, w) { // turns go the short way round
   if (w <= 0) return a; if (w >= 1) return b; const o = {};
   for (const q of new Set([...Object.keys(a), ...Object.keys(b)])) { let x = a[q] === undefined ? REST[q] || 0 : a[q]; const y = b[q] === undefined ? REST[q] || 0 : b[q]; if (TURNS.includes(q)) x = y + ((x - y + 540) % 360 + 360) % 360 - 180; o[q] = x + (y - x) * w; }
@@ -274,17 +311,17 @@ Object.assign(CLIPS, {
   cheia: {
     nome: 'A cheia', texto: 'Ele cai de joelhos, e a água sobe para buscá-lo. Quando levanta, ela vem junto.', dur: 7.25, cam: [-26, 6, 225], fase: 1, c: {},
     f: (t, P) => { Object.assign(P, emenda(t, CHEIA)); const a = ease(1.0, 1.3, t) * (1 - ease(2.0, 2.3, t)), b = ease(4.15, 4.35, t) * (1 - ease(4.9, 5.2, t)); P.cx = (P.cx || 0) + a * 1.2 * Math.sin(t * 47); P.by = (P.by || 0) + a * 0.4 * Math.sin(t * 41); P.hx = (P.hx || 0) + b * 2 * Math.sin(t * 41); P.eye = Math.max(P.eye || 0, 2.2 * ease(1.6, 2.4, t)); },
-    ev: [[0.6, 'joelho', 'L', 1], [0.8, 'joelho', 'R', 1.5], [0.86, 'mao', 'L'], [1.5, 'puxa'], [2.6, 'sai'], [3.05, 'pe', 'L', 1], [3.77, 'dobre', 1.4], [3.79, 'onda'], [5.27, 'cai', 0.9], [5.9, 'pe', 'L', 0.6]]
+    ev: [[0.6, 'joelho', 'L', 1], [0.8, 'joelho', 'R', 1.5], [0.86, 'mao', 'L'], [1.5, 'puxa'], [3.05, 'pe', 'L', 1], [3.83, 'dobre', 1.4], [3.85, 'onda'], [5.9, 'pe', 'L', 0.6]]
   },
   carrilhao: {
     nome: 'Carrilhão', texto: 'Três toques, e nenhum no tempo do outro. Três ondas para pular.', dur: 7.0, aviso: 2.0, lugar: 'longe', cam: [-20, 13, 280], alvo: [34, 96, 150], chega: 0.62, fase: 2, c: {},
     f: (t, P) => { Object.assign(P, emenda(t, CARRILHAO)); P.eye = Math.max(1.8, P.eye || 0); },
-    ev: [[0.55, 'sai'], [0.9, 'pe', 'L', 1], [1.05, 'corte'], [1.45, 'corte'], [2.0, 'dobre', 1.3], [2.02, 'onda'], [2.62, 'golpe', 1.0, 0.04], [2.5, 'corte'], [2.95, 'dobre', 1.2], [2.97, 'onda'], [3.7, 'corte'], [4.27, 'dobre', 1.5], [4.29, 'onda'], [5.7, 'cai', 0.6], [5.9, 'pe', 'L', 0.6]], rastro: [0.8, 4.2]
+    ev: [[0.9, 'pe', 'L', 1], [1.05, 'corte'], [1.45, 'corte'], [2.01, 'dobre', 1.3], [2.03, 'onda'], [2.62, 'golpe', 1.0, 0.04], [2.5, 'corte'], [2.88, 'dobre', 1.2], [2.9, 'onda'], [3.7, 'corte'], [4.33, 'dobre', 1.5], [4.35, 'onda'], [5.9, 'pe', 'L', 0.6]], rastro: [0.8, 4.2]
   },
   arrasto: {
     nome: 'Arrasto', texto: 'O badalo prende quem acerta e volta para ele. A outra mão já está no alto.', dur: 4.6, aviso: 1.5, lugar: 'frente', cam: [-38, 9, 235], alvo: [34, 50, 120], fase: 2, c: {},
     f: (t, P) => { Object.assign(P, emenda(t, ARRASTO)); P.eye = Math.max(1.8, P.eye || 0); },
-    ev: [[0.45, 'sai'], [1.28, 'corte'], [1.5, 'pe', 'L', 1.5], [1.56, 'pancada', 1], [1.8, 'sai'], [2.71, 'pe', 'L', 1.2], [2.75, 'punho', 1.25, 0.1], [4.1, 'pe', 'L', 0.6]], rastro: [1.16, 1.60]
+    ev: [[1.28, 'corte'], [1.5, 'pe', 'L', 1.5], [1.56, 'pancada', 1], [2.71, 'pe', 'L', 1.2], [2.75, 'punho', 1.25, 0.1], [4.1, 'pe', 'L', 0.6]], rastro: [1.16, 1.60]
   },
   afogados: {
     nome: 'Os que ficaram', texto: 'A mão entra na água e chama. Onde você pisa, a água borbulha antes de subir. Não pare.', dur: 5.0, aviso: 1.0, lugar: 'em volta', cam: [-64, 20, 300], alvo: [60, 104, 150], chega: 0.5, olha: 62, fase: 2, c: {},

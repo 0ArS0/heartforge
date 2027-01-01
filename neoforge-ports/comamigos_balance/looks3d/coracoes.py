@@ -1118,9 +1118,147 @@ def yeti():
     return v
 
 
+def cavaleiro():
+    """The Oathless: a heart nailed shut in his own breastplate, split by the sword he swore on; the fire of the tower is what still beats in it."""
+    v = muscle(fresh(70), 'maroon', 0.9, pipes='steel', veins='black')
+    plate = lambda x, y, z: (((x + 0.4) / 9.9) ** 2 + ((y - 14.6) / 8.2) ** 2 + (z / 7.4) ** 2 < 1) & (z > -1.6 - 0.1 * y) & (y > 8.0 + 0.16 * np.abs(x + 0.4))
+    v.where((-12, 4, -4), (12, 25, 9), plate, 'steel', lambda x, y, z: 0.1 + 1.5 * (np.abs(x + 0.4) < 0.5) + (v.noise(x * 0.6, y * 2.4, z, 2) - 0.5) * 1.6)
+    paint(v, *ALL, lambda x, y, z: plate(x, y, z) & (v.noise(x + 20, y, z, 2.6) > 0.64), 'rust', 0.2)
+    for k in range(3):                                                   # the lames of the belly, one under the other, the last one torn
+        y = 8.6 - 2.5 * k
+        w = 7.4 - 1.7 * k
+        halo(v, lambda: cling(v, [(-w, y + 1.5), (-w * 0.5, y + 0.2), (0.4 - 0.5 * k, y - 0.7), (w * 0.5, y + 0.2), (w * (0.95 if k < 2 else 0.35), y + 1.4)], 1.35 - 0.12 * k, 1.25 - 0.12 * k, 'steel', (0.2, 0.7), sink=0.2), 1.6)
+    crack = [[(0.6, 20.6), (-0.8, 17.2), (1.4, 14.4), (-0.6, 11.4), (0.8, 8.6), (0.0, 4.4), (-0.4, 2.2)], [(-0.8, 17.2), (-3.8, 15.6), (-5.0, 13.0), (-7.6, 12.0)], [(1.4, 14.4), (4.4, 13.4), (5.8, 10.8)], [(-0.6, 11.4), (-3.0, 9.4)], [(0.8, 8.6), (3.4, 6.6)]]
+    for w in (1.0, 0.7):
+        v.m[_skin(v) & np.any([way(c, w, 1.0)(*grid(v)) for c in crack], 0)] = 0
+    rune(v, crack, 'lava', 0.62, 0.9, sink=True)
+    for s in (1, -1):                                                    # shoulder guards, with the gold of the order worn off
+        for k in range(3):
+            c, r = ((8.0 + 0.9 * k) * s, 21.2 - 2.1 * k, 1.0), 4.3 - 0.35 * k
+            halo(v, lambda: v.where((c[0] - 5, c[1] - 1.4, -5), (c[0] + 5, c[1] + 5, 7), lambda x, y, z: ((x - c[0]) / r) ** 2 + ((y - c[1]) / 3.4) ** 2 + ((z - c[2]) / r) ** 2 < 1, 'steel', lambda x, y, z: 0.9 - 0.8 * (v.noise(x, y, z, 1.6) > 0.6)), 1.3)
+            cord(v, [(c[0] - r * 0.9, c[1] - 0.6, 2.4), (c[0], c[1] - 1.0, r + 1.0), (c[0] + r * 0.9, c[1] - 0.6, 2.4)], (0.45, 0.45), 'gold', lambda t, a, b, e: -0.4 + 1.2 * np.sin(t * 9))
+    halo(v, lambda: chain(v, [(-9.6, 18.4), (-4.0, 15.4), (1.4, 12.2), (6.4, 9.4)], 'steel', 0.92, on=True), 1.2)     # the oath, on a chain, broken
+    for p in ([(6.4, 9.4, 5.0), (8.4, 7.2, 4.8), (9.0, 4.0, 4.4)],):
+        chain(v, p, 'steel', 0.9)
+    d = unit((-0.42, -1.0, 0.0))                                         # the sword, driven in from above and out below
+    a = np.array((7.6, 27.0, 6.6))
+    tip = a + d * 27
+    halo(v, lambda: leaf(v, a, tip, (1, -0.42, 0), 1.75, 'silver', -0.3, 0.0, 0.62, 0.01, lambda t: 0.95 - 0.85 * np.clip(t - 0.86, 0, 1) * 7, mid=-1.6), 1.8)
+    cord(v, [a + d * 4, a + d * 16], (0.34, 0.30), 'lava', 1.2)
+    for q, L in ((6.0, 1.7), (11.0, 1.2), (15.5, 1.5)):                  # notches in the edge
+        v.ball(a + d * q + np.array((1.9, -0.8, 0.2)) * (1 if q != 11 else -1), (0.8, 0.5 * L, 1.0), 'black', -0.6)
+    e = np.array((0.92, -0.39, 0))
+    halo(v, lambda: cord(v, [a - e * 4.8 + (0, 1.1, 0.2), a - e * 2.2, a, a + e * 2.2, a + e * 4.8 + (0, 1.1, 0.2)], lambda t: 0.85 + 0.35 * abs(2 * t - 1), 'gold', lambda t, x, y, z: 0.2 + y), 1.6)
+    cord(v, [a - d * 0.6, a - d * 4.6], (0.72, 0.62), 'black', lambda t, x, y, z: 1.0 + 1.5 * np.sin(t * 34))
+    v.ball(a - d * 5.0, (1.15, 1.15, 1.0), 'gold', 1.0)
+    v.ball(a - d * 5.0 + (0, 0, 0.9), 0.55, 'lava', 2.4)
+    x, y = -4.6, 15.6
+    z = (front(v, x, y) or 6) + 0.3
+    halo(v, lambda: v.where((x - 3, y - 3, z - 2), (x + 3, y + 3, z + 2), lambda q, w, c: (np.hypot(q - x, w - y) < 2.5) & (np.abs(c - z) < 0.75) & ~((np.abs((q - x) * 0.8 + (w - y) - 0.5 * np.sin((q - x) * 2.4)) < 0.4)), 'gold', lambda q, w, c: 0.5 + 1.2 * (np.abs(np.hypot(q - x, w - y) - 2.1) < 0.4) - 1.6 * (np.abs(q - x) < 0.4)), 1.6)
+    for s, h in ((-5.4, 4.2), (-3.0, 5.4), (-6.8, 3.0)):
+        flame(v, s, 22.6 if s > -6 else 21.8, h, 'lava', 1.1, 0.8, 1.2, 1, -0.2)
+    return v
+
+
+def sineiro():
+    """The Drowned Ringer: the heart grew into the mouth of his bell, and the tongue of it is what beats. Cracked bronze, weed, barnacles, and the light from under the water."""
+    v = muscle(fresh(71), 'teal', 1.0, pipes='teal', veins='aqua')
+    zk, top = 0.84, 20.4
+    prof = lambda y: 7.4 * np.clip((top + 1.2 - y) / 3.0, 0, 1) ** 0.5 + 1.3 + 0.16 * np.clip(17 - y, 0, 99) + 3.3 * np.clip((9.4 - y) / 5.4, 0, 1) ** 1.6      # shoulder, waist, lip
+    R = lambda x, z: np.hypot(x - 0.2, z / zk)
+    jag = lambda y: 1.7 + 0.16 * np.abs(y - 11) + 1.3 * (np.abs(((y * 0.42) % 1) - 0.5) * 2 - 0.5)
+    bite = lambda x, y, z: (x > jag(y)) & (x < 9.6 - 0.5 * jag(y)) & (z > 0) & (y < 16.6 - 0.5 * np.abs(x - 5.0)) & (y > 6.6)          # a piece of it is gone: there the heart shows
+    x, y, z = grid(v)
+    out = (y < top) & (R(x, z) > prof(y) - 0.2) & ~((y > top - 1.0) & (R(x, z) < 6))
+    v.m[out] = 0
+    v.m[(y > 3.4) & (y < 5.6) & (R(x, z) > 3.4)] = 0
+    bands = lambda y: (np.abs(y - 17.6) < 0.45) | (np.abs(y - 16.4) < 0.3) | (np.abs(y - 8.0) < 0.45) | (np.abs(y - 6.8) < 0.3) | (y < 4.6)
+    furrow = lambda y: (np.abs(y - 17.0) < 0.3) | (np.abs(y - 7.4) < 0.3) | (np.abs(y - 5.0) < 0.3)
+    bell = lambda x, y, z: (y > 3.6) & (y < top + 0.8) & (R(x, z) < prof(y) + 0.5 + 0.45 * bands(y)) & ((R(x, z) > prof(y) - 1.3) | (y > top - 0.9)) & ~bite(x, y, z)
+    v.where((-15, 3, -13), (15, 22, 13), bell, 'bronze', lambda x, y, z: -0.2 + 1.5 * (v.noise(x, y * 1.4, z, 2.6) - 0.5) + 1.2 * bands(y) - 1.6 * furrow(y))
+    green = lambda x, y, z: (R(x, z) > prof(y) - 0.8) & (y < top + 1) & (v.noise(x * 1.5, y * 0.42, z * 1.5, 2.6) + 0.018 * (12 - y) + 0.10 * furrow(y) > 0.60)
+    paint(v, *ALL, lambda x, y, z: green(x, y, z) & (v.m[v._box(*ALL)[0]] == ID['bronze']), 'scale', lambda x, y, z: 0.9 + 1.8 * (v.noise(x, y, z, 1.0) - 0.5) - 1.0 * furrow(y))      # verdigris that ran down
+    near = grid(v)
+    lip = bite(*near)
+    lip = np.any([np.roll(lip, s, a) for a in (0, 1) for s in (1, -1)], 0) & ~lip & (v.m == ID['bronze']) & (near[2] > 0)
+    v.m[lip], v.l[lip] = ID['brass'], 1.6                                # where it broke the metal is still clean
+    rune(v, [[(4.4, 16.4), (3.0, 18.2), (4.0, 19.8)], [(1.2, 8.4), (-1.4, 9.8), (-2.2, 12.2), (-4.2, 13.0)], [(-1.4, 9.8), (-3.4, 8.6)]], 'aqua', 0.40, 0.2, sink=True)
+    for x0 in (-6.6, -3.6):                                              # letters cast around the waist
+        rune(v, [[(x0 - 0.8, 13.0), (x0 - 0.8, 15.4), (x0 + 0.6, 14.8), (x0 - 0.6, 14.2)], [(x0, 14.2), (x0 + 0.8, 13.0)]], 'bronze', 0.34, -2.2, sink=True)
+    for x, y, r in ((5.0, 12.4, 1.5), (4.2, 9.0, 1.0), (7.0, 10.4, 0.9)):   # what beats in there has its own light
+        z = front(v, x, y)
+        if z is not None:
+            halo(v, lambda: v.ball((x, y, z), (r, r, 0.9), 'aqua', 1.4), 1.2)
+    halo(v, lambda: cord(v, [(0.4, 7, 0), (0.8, 4.0, 1.4), (1.4, 2.4, 2.0)], (1.3, 1.2), 'steel', 0.6), 1.2)
+    halo(v, lambda: v.ball((1.5, 2.1, 2.2), (3.2, 2.6, 3.0), 'steel', lambda x, y, z: 0.2 + 1.2 * (np.abs(y - 2.1) < 0.35)), 1.6)      # the tongue
+    chain(v, [(-2.0, 21.8, 5.4), (-7.4, 20.2, 7.0), (-10.4, 15.6, 6.6), (-9.6, 11.0, 8.0), (-4.8, 8.6, 10.6), (0.6, 8.6, 11.0), (4.6, 7.4, 10.8), (9.4, 8.4, 8.4), (12.0, 11.6, 4.4)], 'steel', 1.15)
+    for x, y, q in ((-9.0, 7.0, 1.5), (-6.4, 6.2, 1.1), (-10.4, 5.4, 1.0), (7.8, 18.6, 1.4), (5.6, 19.6, 1.0), (9.4, 5.6, 1.3), (-7.2, 18.4, 1.0)):       # barnacles: a small ribbed cone each
+        z = front(v, x, y)
+        if z is None:
+            continue
+        d, p = unit((x * 0.09, 0.25, 1)), np.array((x, y, z))
+        halo(v, lambda: cord(v, [p - d * 1.0, p + d * q * 0.8], (q * 1.25, q * 0.45), 'shell', lambda t, a, b, e: -1.4 + 2.0 * t + 1.2 * sin(7 * np.arctan2(b, a))), 1.4)
+        v.ball(p + d * q * 1.1, 0.34, 'black', -1)
+    for x, y, L in ((-4.6, 19.8, 7), (9.0, 17.0, 8), (-12.0, 5.0, 4.2), (-5.4, 4.6, 4.0), (6.4, 4.6, 3.6), (0.4, 19.4, 4.4)):        # weed hanging from it
+        z = front(v, x, y) or 2
+        for k in (-0.8, 0.6):
+            halo(v, lambda: cord(v, [(x + k, y, z + 0.2), (x + k * 1.9 + 0.4, y - L * 0.35, z + 0.9), (x + k * 0.6 - 0.5, y - L * 0.7, z + 1.1), (x + k * 1.6, y - L * (1 if k > 0 else 0.8), z + 1.0)], lambda t: 0.62 * (1 - 0.6 * t) + 0.12 * sin(t * 26), 'moss', lambda t, a, b, e: -2.2 + 2.0 * t), 1.0)
+    for x, y, L in ((4.6, 7.0, 3.0), (-2.6, 4.4, 2.6), (11.0, 4.6, 2.2)):
+        drip(v, x, y, L, 0.5, 'aqua', 0.8)
+    return v
+
+
+def coroado():
+    """The Crowned of Winter: black pelt parted over a winter that never ended, the ribbons with the names of a village tied to its antlers."""
+    v = muscle(fresh(72), 'black', 0.9, pipes='black')
+    hole = lambda k: lambda x, y, z: ((x - 0.6) / (5.3 * k)) ** 2 + ((y - 11.6) / (6.4 * k)) ** 2 < 1 + 0.25 * (v.noise(x, y, z, 2.0) - 0.5)
+    coat(v, ['black', 'black', 'pelt', 'steel'], 430, (3.8, 6.4), (0.6, 1.05), where=lambda x, y, z: not (hole(0.94)(x, y, z) and z > 0), flow=0.9, lvl=(-1.2, 2.3))
+    for _ in range(4):
+        v.m[_skin(v) & hole(0.94)(*grid(v)) & (grid(v)[2] > 0)] = 0
+    paint(v, *ALL, lambda x, y, z: hole(1.0)(x, y, z) & (z > 0), 'navy', -1.0)
+    for k, (x, y, d, L, r) in enumerate(((0.6, 11.0, (0.10, 0.5, 1), 7.4, 2.5), (-1.9, 9.0, (-0.55, -0.2, 1), 5.4, 1.7), (3.1, 9.4, (0.6, -0.1, 1), 5.4, 1.7), (-1.5, 13.8, (-0.5, 0.7, 1), 5.0, 1.6), (2.9, 14.0, (0.5, 0.7, 1), 5.0, 1.5), (0.7, 7.0, (0.05, -0.7, 1), 4.8, 1.5))):
+        z = (front(v, x, y) or 0) - 0.8
+        halo(v, lambda: crystal(v, (x, y, z), d, L, r, 'ice' if k else 'aqua', 0.3 + 0.8 * (k == 0)), 1.1)
+    for s in (1, -1):                                                    # ribs closed over the winter, as fingers
+        for k in range(4):
+            y = 16.6 - 3.1 * k
+            o = 7.6 - 0.75 * k
+            halo(v, lambda: cord(v, [(0.6 + o * s, y + 1.2, 2.6), (0.6 + (o - 0.9) * s, y + 0.5, 6.6), (0.6 + (o - 3.9) * s, y - 0.5, 8.0)], lambda t: 0.95 * (1 - 0.62 * t), 'bone', lambda t, a, b, c: 0.2 + 1.0 * t + 0.7 * b), 1.5)
+    ruff = [(-9.0, 18.4), (-5.4, 19.6), (0.4, 19.0), (5.8, 19.6), (9.2, 18.2)]                # the pale mane
+    C, _ = cv.spline([(x, y, 0) for x, y in ruff], 0.62)
+    for j in range(3):
+        for i, (x, y, _z) in enumerate(C):
+            z = front(v, x, y - j * 0.9)
+            if z is None:
+                continue
+            q, w = v.rng.uniform(-0.8, 0.8), v.rng.uniform(3.4, 5.6)
+            halo(v, lambda: cord(v, [(x, y + 1.4 - j * 0.9, z - 0.3), (x + q * 0.5, y - w * 0.4 - j * 0.9, z + 1.3), (x + q, y - w * (0.72 if abs(x - 0.6) < 4 else 1.0) - j * 0.9, z + 0.8)], lambda t: 0.72 * (1 - 0.75 * t), 'silver', lambda t, a, b, c: -2.2 + 2.9 * t), 0.5)
+    tine = lambda P, a, b: halo(v, lambda: cord(v, P, lambda t: a + (b - a) * t, 'wood', lambda t, x, y, z: -0.2 + 2.0 * t ** 2 + 0.7 * np.sin(7 * np.arctan2(z, x)) * (t < 0.8)), 1.2)
+    for s in (1, -1):                                                    # the antlers, and a tine broken on one side
+        tine([(3.4 * s, 20.6, 0), (6.6 * s, 23.4, 0.6), (11.0 * s, 24.6, 1.4), (14.4 * s, 28.0, 1.2), (14.2 * s, 31.4, 0.6)], 1.55, 0.5)
+        tine([(6.4 * s, 23.2, 0.6), (7.0 * s, 27.2, 1.6), (5.6 * s, 31.2, 1.8)], 1.0, 0.36)
+        tine([(10.4 * s, 24.4, 1.2), (10.6 * s, 28.0, 2.0), (9.6 * s, 31.2 if s > 0 else 29.0, 2.0)], 0.95, 0.36 if s > 0 else 0.7)
+        tine([(12.8 * s, 26.0, 1.2), (15.2 * s, 24.4, 2.4), (15.4 * s, 22.0, 2.8)], 0.8, 0.34)
+        crystal(v, (14.2 * s, 30.2, 0.6), (-0.05 * s, 1, 0), 1.6, 0.7, 'ice', 1)
+        for x, y, L in ((8.6, 23.4, 2.6), (12.0, 24.8, 2.2)):
+            crystal(v, (x * s, y, 1.2), (0, -1, 0.05), L, 0.62, 'ice', 0.6)
+    for x, y, L, m in ((-9.4, 24.0, 10.5, 'red'), (-12.6, 25.6, 7.4, 'maroon'), (9.2, 24.0, 8.0, 'maroon'), (11.8, 24.9, 11.0, 'red'), (6.2, 22.8, 6.0, 'red')):        # the names
+        z = 2.6 + 0.05 * abs(x)
+        halo(v, lambda: cord(v, [(x - 0.7, y - 0.4, 1.0), (x, y - 0.9, z), (x + 0.7, y - 0.3, 1.0)], (0.7, 0.7), m, 1.2), 1.0)
+        halo(v, lambda: leaf(v, (x, y - 0.6, z), (x + 0.9 * (1 if x > 0 else -1), y - L, z + 1.4), (1, 0.05, 0.25), 1.0, m, 0.4, 0.9, 0.42, 1.6, lambda t: 0.92 - 0.5 * (t > 0.93), notch=0.1), 1.3)
+    x, y, z = 0.6, 21.0, (front(v, 0.6, 21.0) or 4) + 0.6                 # the small bell of the village
+    halo(v, lambda: v.where((x - 2.4, y - 2.4, z - 2.4), (x + 2.4, y + 2.4, z + 2.6), lambda a, b, c: np.hypot(a - x, c - z) < 1.0 + 0.34 * np.clip(y + 1.6 - b, 0, 9) ** 0.9 * (b > y - 1.9) - 9.0 * (b < y - 1.9) - 9.0 * (b > y + 1.5), 'brass', lambda a, b, c: 0.6 + 1.0 * (b < y - 1.3)), 1.6)
+    v.ball((x, y - 2.2, z), 0.62, 'brass', -0.6)
+    for x, y, r in ((-5.0, 22.6, 1.8), (5.0, 22.6, 1.7), (-9.6, 21.6, 1.4), (9.8, 21.2, 1.4), (-7.6, 13.8, 1.0), (8.2, 12.6, 1.0)):        # snow that settled and never left
+        v.ball((x, y, 1.2), (r * 1.4, r * 0.6, r * 1.3), 'snow', 1.0, rough=0.5)
+    for x, L in ((-3.0, 3.0), (-0.6, 4.2), (2.6, 2.8)):
+        crystal(v, (x, 4.4 - 0.2 * abs(x), 3.4), (0, -1, 0.1), L, 0.66, 'ice', 0.6)
+    return v
+
+
 NAMES = ('vampire_baron wither ignis kraken cogwork gaia abaddon alpha_werewolf amarok ancient_remnant ashlord black_charro bonescaller cornelia cyclops dead_king doppelganger dread_lich dread_queen dwarf_king '
          'ender_dragon ender_guardian frostmaw gauntlet harbinger helvar krampus leviathan lord_pumpkinhead maledictus maze_mother minotaur monstrosity night_lich '
-         'obsidilith orchid_queen sandworm scorched_sentinel sculptor scylla sea_serpent tyros umvuthi void_blossom warborn_aegis warden wroughtnaut yeti').split()
+         'obsidilith orchid_queen sandworm scorched_sentinel sculptor scylla sea_serpent tyros umvuthi void_blossom warborn_aegis warden wroughtnaut yeti cavaleiro sineiro coroado').split()
 HEARTS = {n: globals()[n] for n in NAMES if n in globals()}
 
 
