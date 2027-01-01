@@ -98,6 +98,7 @@ public class ComamigosBalance {
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.DraconicEruption.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.WingDash.register(NeoForge.EVENT_BUS);   // Dracônico: Impulso Alar
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.LineageMemories.register(NeoForge.EVENT_BUS);   // evoluir por lembranças vividas, não por abates
+        if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.LineageBody.register(NeoForge.EVENT_BUS);   // o que a raça e a evolução dão ao corpo volta se faltar
         dev.porting.balance.tier.Burdens.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.Omen.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.LootShares.register(NeoForge.EVENT_BUS);
