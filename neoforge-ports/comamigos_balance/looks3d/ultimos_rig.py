@@ -301,6 +301,9 @@ def build(jar, who):
     F = R.faces(m)
     rec.append(R.pack(F, pal(np.array(((0, 0, 0), (150, 142, 128), (96, 104, 118), (70, 66, 74)))[m[tuple(F[:, :3].T)]], 0), *blend(F, ('alvo', 1.0))))
     hero = np.concatenate(rec)
+    if getattr(b, 'arena', None):                                                # a place with a machine in it: half of it moves (catedral.py, catedral.js)
+        far, size, things, arena = importlib.import_module(b.arena).dados(R, pal)
+        return page(b, who, hero, far, size, things, pal, mine, count, arena=arena)
     fim.use()
     tt = fim.textures(jar).reshape(len(covil_vol.MATS), -1, 3).mean(1)
     setattr(fim, b.land, lambda x, z: 2.0 + 0 * x)
@@ -317,6 +320,11 @@ def build(jar, who):
     lit = np.round(np.clip(sh[i] * 1.1 + 0.10 * (np.random.default_rng(1).random(len(F)) - 0.5), 0.3, 1.2) * 12) / 12
     fire = np.isin(f, [covil_vol.ID['candle'], covil_vol.ID['lava']])
     far = R.pack(F, pal(np.where(fire[:, None], (255, 176, 84), tt[f] * lit[:, None]), np.where(fire, 2, 0)))
+    return page(b, who, hero, far, tv.m.shape, [[x * 16, z * 16, w * 16, (y - 2) * 16, r * 16] for x, z, r, y, w in b.things], pal, mine, count)
+
+
+def page(b, who, hero, far, size, things, pal, mine, count, **more):
+    HALF, v, hot = b.half, b.pieces, np.isin(np.arange(64), [b.ids[m] for m in b.hot])
     eyes = []
     for n in b.olhos:
         p = v.parts[n]
@@ -332,13 +340,13 @@ def build(jar, who):
         return [[list(map(int, i)), [round(float(q), 4) for q in j]] for i, j in zip(B, W)]
     return {'quem': who, 'bones': [[a, c, list(map(float, q))] for a, c, q in b.bones], 'solid': b.solid, 'half': HALF, 'olhos': eyes, **b.extra,
             'softs': [dict(name=s.name, rows=s.rows, cols=s.cols, first=s.first, held=s.held, pins=pins(s), rest=np.round(s.rest, 3).reshape(-1, 3).tolist(), **s.k) for s in Soft.all],
-            'palette': b64(np.array(pal.rows, np.uint8)), 'hero': b64(hero), 'tower': b64(far), 'towerN': [int(q) for q in tv.m.shape], 'things': [[x * 16, z * 16, w * 16, (y - 2) * 16, r * 16] for x, z, r, y, w in b.things]}
+            'palette': b64(np.array(pal.rows, np.uint8)), 'hero': b64(hero), 'tower': b64(far), 'towerN': [int(q) for q in size], 'things': things, **more}
 
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
     who = sys.argv[3]
-    src = [os.path.join(here, f) for f in (who + '.py', 'ultimos_rig.py', 'fim.py')]
+    src = [os.path.join(here, f) for f in (who + '.py', 'ultimos_rig.py', 'fim.py', 'catedral.py')]
     keep = os.path.join(tempfile.gettempdir(), who + '_rig.cache')
     stamp = [os.path.getmtime(f) for f in src]
     old = pickle.load(open(keep, 'rb')) if os.path.exists(keep) else (None, None)
@@ -346,8 +354,8 @@ if __name__ == '__main__':
     pickle.dump((stamp, data), open(keep, 'wb'))
     import sons
     page = open(os.path.join(here, 'ultimos_palco.html'), encoding='utf8').read().replace('TITULO', WHO[who].titulo)
-    for f, g in (('motor.js', 'motor.js'), ('ultimos_motor.js', 'ultimos_motor.js'), ('anim.js', who + '_anim.js'), ('ultimos_palco.js', 'ultimos_palco.js'), ('som_palco.js', 'som_palco.js')):
-        page = page.replace('/*' + f + '*/', open(os.path.join(here, g), encoding='utf8').read())
+    for f, g in (('arena.js', getattr(WHO[who], 'arena', '') + '.js'), ('motor.js', 'motor.js'), ('ultimos_motor.js', 'ultimos_motor.js'), ('anim.js', who + '_anim.js'), ('ultimos_palco.js', 'ultimos_palco.js'), ('som_palco.js', 'som_palco.js')):
+        page = page.replace('/*' + f + '*/', open(os.path.join(here, g), encoding='utf8').read() if g != '.js' else '')
     with open(sys.argv[2], 'w', encoding='utf8', newline='\n') as f:
         f.write(page.replace('/*DADOS*/', json.dumps({**data, 'sons': sons.pagina(who)}, separators=(',', ':'))))
     print('KB', os.path.getsize(sys.argv[2]) // 1024)
