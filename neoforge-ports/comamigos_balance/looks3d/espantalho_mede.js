@@ -2,7 +2,7 @@
 // anything that jumps. usage: node espantalho_mede.js <page.html> [clip]
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const data = JSON.parse(fs.readFileSync(process.argv[2], 'utf8').match(/id="dados">(.*?)<\/script>/s)[1]);
-vm.runInThisContext(['motor.js', 'espantalho_anim.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n') + '\nObject.assign(globalThis, { V, M, clamp, Rig, Nets, Hang, CLIPS, pose });');
+vm.runInThisContext(['motor.js', 'espantalho_anim.js', 'espantalho_foice.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n') + '\nObject.assign(globalThis, { V, M, clamp, Rig, Nets, Hang, CLIPS, pose });');
 Rig.load(data); Nets.load(data, Rig.names);
 const near = (p, a, b) => { const ab = V.sub(b, a), t = clamp(V.dot(V.sub(p, a), ab) / (V.dot(ab, ab) || 1), 0, 1); return V.len(V.sub(p, V.add(a, V.mul(ab, t)))); };
 const NAME = { hips: 'quadril', belly: 'cintura', chest: 'peito', head: 'cabeça', thL: 'coxa E', thR: 'coxa D', shL: 'canela E', shR: 'estaca', upL: 'braço E', upR: 'braço D', foL: 'antebraço E', foR: 'antebraço D' };
@@ -13,7 +13,7 @@ for (const n in CLIPS) {
   const c = CLIPS[n], worst = {}, note = (k, v, t) => { if (!worst[k] || v > worst[k][0]) worst[k] = [v, t]; }; let prev = null, ready = false;
   for (let i = 0; i <= c.dur * 120; i++) {
     const t = i / 120, P = pose(n, t); if (P.some > 0.02) break; const B = Rig.solve(P); if (!ready) { Hang.reset(B); ready = true; } Hang.step(B, P, 1 / 120, [13, 0, -18]); if (i % 2) continue;
-    const under = (P.y || 0) < -3, solid = Rig.solid.map(([b, p, q, r]) => [b, M.at(B[b], p), M.at(B[b], q), r]), test = (who, pts, skip, slack) => { for (const [b, p, q, r] of solid) if (!skip.includes(b)) for (const [x, k] of pts) { const d = r + k - near(x, p, q); if (d > slack) note(who + ' x ' + NAME[b], d, t); } };
+    const under = (P.y || 0) < -3, solid = Rig.solid.filter(q => q[0] !== 'scythe').map(([b, p, q, r]) => [b, M.at(B[b], p), M.at(B[b], q), r]), test = (who, pts, skip, slack) => { for (const [b, p, q, r] of solid) if (!skip.includes(b)) for (const [x, k] of pts) { const d = r + k - near(x, p, q); if (d > slack) note(who + ' x ' + NAME[b], d, t); } };
     const sh = shaft.map(p => M.at(B.scythe, p)), bl = blade.map(p => M.at(B.scythe, p)); test('cabo', sh.map(p => [p, 1.6]), ['foR', 'upR'], 1.5); test('cabo', sh.slice(0, 4).concat(sh.slice(13)).map(p => [p, 1.6]), ['foL', 'hips', 'belly', 'chest', 'head', 'thL', 'thR', 'shL', 'shR', 'upL'], 1.5); test('lâmina', bl.map(p => [p, 2]), [], 1.5);
     for (const p of sh) for (const q of brim) if (V.len(V.sub(p, M.at(B.head, q))) < 4) note('cabo x chapéu', 4 - V.len(V.sub(p, M.at(B.head, q))), t);
     const cl = claws.map(p => M.at(B.haL, p)); test('foices da mão', cl.map(p => [p, 1]), ['foL', 'upL'], 1.5); for (const a of cl) for (const q of brim) { const d = V.len(V.sub(a, M.at(B.head, q))); if (d < 5) note('foices da mão x chapéu', 5 - d, t); } for (const a of cl) { const d = Math.min(...sh.slice(1).map((q, j) => near(a, q, sh[j]))); if (d < 3) note('foices x cabo', 3 - d, t); }

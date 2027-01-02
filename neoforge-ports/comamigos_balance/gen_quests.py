@@ -279,8 +279,37 @@ P.q('talentos', 'A Árvore de Talentos', -2, 0, [check()], D([
     [xp(5)], deps=['bemvindo'], icon=f'{H}:tier_heart_5')
 
 # ---------- generic tier chapter ----------
+# The five who were never laid to rest: who is asked for in each age, his name, where he is, the word of the chronicler, what the compass is tuned with.
+REST = {
+    2: ('cavaleiro', 'cavaleiro_sem_juramento', 'O Cavaleiro sem Juramento', 'o &6Cavaleiro sem Juramento&r, na &6Torre da Última Chama&r', 'do Cavaleiro', 'um bloco de ouro',
+        "Na Torre da Última Chama, um cavaleiro ainda monta guarda a um juramento que já não lembra. O coração dele arde por dentro, e o que arde pode ser vertido."),
+    3: ('sineiro', 'sineiro_afogado', 'O Sineiro Afogado', 'o &3Sineiro Afogado&r, na &3Capela Afogada&r das baixadas e dos pântanos', 'do Sineiro', 'um sino',
+        "A capela afundou na baixada com o sineiro dentro. Nas noites sem vento ainda se ouve o sino, e ninguém que foi ver quem o toca voltou para contar."),
+    4: ('coroado', 'coroado_do_inverno', 'O Coroado do Inverno', 'o &bCoroado do Inverno&r, no &bCírculo dos Nomes&r das terras nevadas', 'do Coroado', 'um bloco de neve',
+        "No meio das pedras onde os antigos gravavam os seus mortos, uma fera coroada de gelo guarda nomes que mais ninguém sabe ler."),
+    5: ('espantalho', 'guarda_da_seara', 'O Guarda da Seara', 'o &eGuarda da Seara&r, na &eSeara que Ninguém Colheu&r dos campos abertos', 'do Guarda da Seara', 'um fardo de feno',
+        "Puseram-no no campo para espantar os corvos. Os donos morreram, o trigo ficou de pé, e os corvos agora obedecem a ele."),
+    6: ('rei', 'rei_nao_posto', 'O Rei Que Não Foi Posto no Chão', 'o &6Rei Que Não Foi Posto no Chão&r, no &6Poço do Fim da Estrada&r dos desertos', 'do Rei', 'um elmo de ouro',
+        "Morreu de sede a caminho de casa, e os que levavam o andor nunca receberam ordem de parar. Ainda o carregam."),
+}
+
+
+def rest_trail(t):
+    who, body, title, where, of, tuned, lore = REST[t]
+    return ('descanso', f'{H}:{who}_heart', [
+        (who, title, [kill(f'{H}:{body}'), item(f'{H}:frasco_de_oleo_de_coracao')], D(
+            [lore],
+            [f"Derrote {where}, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia.",
+             f"Encha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo {of} é ingrediente do Coração {ROM[t + 1]}."],
+            [f"Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com {tuned}).",
+             "Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."]), [xp(200 * t)]),
+    ])
+
+
 def tier_chapter(t, trails, boss, heart_tasks, elixir=None, extra=None):
     """trails: list of (trail_key, label_icon, [ (quest_key, title, tasks, desc, rewards) ... ]) laid out in rows."""
+    if t in REST:
+        trails = trails + [rest_trail(t)]
     c = Chapter(f'tier{t}', f'{COLOR[t]}Tier {ROM[t]} - {NAMES[t]}', f'{H}:tier_heart_{t + 1}' if t < 8 else 'minecraft:dragon_egg',
                 f'Objetivo: forjar e comer o Coração do Tier {ROM[t + 1]}' if t < 8 else 'O desafio final')
     prev_eat = ref(f'tier{t - 1}', 'comer') if t > 1 else ref('prologo', 'maldicoes')
@@ -454,13 +483,7 @@ tier_chapter(2, [
             ["Uma gema que passa tempo demais perto dos mortos aprende a ouvi-los."],
             ["Consiga uma &5Gema Sintonizada&r (Spirit Attuned Gem) do Occultism. Ingrediente do Coração III."]), [xp(150)]),
     ]),
-    ('mundo', f'{H}:cavaleiro_heart', [
-        ('cavaleiro', 'O Cavaleiro sem Juramento', [kill(f'{H}:cavaleiro_sem_juramento'), item(f'{H}:balde_de_oleo_de_coracao')], D(
-            ["Na Torre da Última Chama, um cavaleiro ainda monta guarda a um juramento que já não lembra. O coração dele arde por dentro, e o que arde pode ser vertido."],
-            ["Derrote o &6Cavaleiro sem Juramento&r, na &6Torre da Última Chama&r, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia.",
-             "Recolha o óleo num balde: um coração enche &6um balde&r. Ingrediente do Coração III."],
-            ["Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha a torre (sintonize com um bloco de ouro).",
-             "Ele só espera uma vez em cada torre. Uma Candeia da Vigília, feita com o coração dele, o chama de novo."]), [xp(400)]),
+    ('mundo', 'born_in_chaos_v1:dark_metal_ingot', [
         ('metal', 'Metal Sombrio', [item('born_in_chaos_v1:dark_metal_ingot', 2)], D(
             ["As criaturas do Caos carregam no corpo um metal escuro que nenhuma mina produz."],
             ["Junte &82 Lingotes de Metal Sombrio&r, arrancados das criaturas da noite (Born in Chaos). Ingrediente do Coração III."]), [xp(150)]),
@@ -481,7 +504,7 @@ tier_chapter(2, [
     ([item(f'{H}:tier_heart_3')], D(
         ["Desta vez o coração é grande demais para uma bacia. Nove braços de ferro o montam, peça por peça."],
         ["No &6Mechanical Crafter&r, forje o &cCoração do Tier III&r com:",
-         "Coração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, balde do óleo do Cavaleiro, eco do cemitério e item de facção II."],
+         "Coração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, frasco do óleo do Cavaleiro, eco do cemitério e item de facção II."],
         ["Quantidades exatas no EMI."])),
     elixir=('elixir', 'Elixir Purificador I', [item(f'{H}:purifying_elixir_1')], D(
         ["O Coração II assenta mal no estômago. Os alquimistas chamam isso de &cIndigestão&7, e riem, até que acontece com eles."],
@@ -527,7 +550,7 @@ tier_chapter(3, [
     ([item(f'{H}:tier_heart_4')], D(
         ["Primeira montagem em sequência: o coração percorre a esteira, recebe cada ingrediente e sai prensado e quente."],
         ["Em &6Sequenced Assembly&r, forje o &cCoração do Tier IV&r com:",
-         "Coração do Rei Morto + elementium, tinta rara, metal antigo, iesnium, item de facção III, experiência líquida (pelo spout) e prensa."],
+         "Coração do Rei Morto + elementium, tinta rara, metal antigo, iesnium, item de facção III, experiência líquida (pelo spout), frasco do óleo do Sineiro e prensa."],
         ["A ordem exata das etapas está no EMI."])),
     elixir=('elixir', 'Elixir Purificador II', [item(f'{H}:purifying_elixir_2')], D(
         ["O Coração III deixa as veias rígidas, quase metálicas. Os alquimistas chamam isso de &cCoração de Latão&7."],
@@ -588,7 +611,7 @@ tier_chapter(4, [
     ([item(f'{H}:tier_heart_5')], D(
         ["Fogo de gênio, gelo de fera e o sangue negro do Wither: o quinto coração já nasce de mau humor."],
         ["Em &6Sequenced Assembly&r, forje o &cCoração do Tier V&r com:",
-         "Coração do Wither + netherite, essência de afrit, ignitium, tinta épica, chifre do Krampus, cristal de gelo do Frostmaw, infernum e prensa."],
+         "Coração do Wither + netherite, essência de afrit, ignitium, tinta épica, chifre do Krampus, cristal de gelo do Frostmaw, infernum, Coração do Minotauro, frasco do óleo do Coroado e prensa."],
         ["A ordem exata das etapas está no EMI."])),
     elixir=('elixir', 'Elixir Purificador III', [item(f'{H}:purifying_elixir_3')], D(
         ["O Coração IV aquece o sangue até borbulhar: a &cFebre de Magma&7."],
@@ -632,7 +655,7 @@ tier_chapter(5, [
     ([item(f'{H}:tier_heart_6')], D(
         ["Um coração de dragão nunca para de bater; a esteira só o convence a bater no ritmo da companhia."],
         ["Em &6Sequenced Assembly&r, forje o &cCoração do Tier VI&r com:",
-         "coração de dragão + terrasteel, essência de marid, cursium, aço de dragão, tinta épica e prensa."],
+         "coração de dragão + terrasteel, essência de marid, cursium, aço de dragão, tinta épica, frasco do óleo do Guarda da Seara e prensa."],
         ["A ordem exata das etapas está no EMI."])),
     elixir=('elixir', 'Elixir Purificador IV', [item(f'{H}:purifying_elixir_4')], D(
         ["O Coração V faz o sangue secar nas veias: o &cSangue Murcho&7."],
@@ -673,7 +696,7 @@ tier_chapter(6, [
     ([item(f'{H}:tier_heart_7')], D(
         ["O sétimo coração é feito de tempestade, abismo e raiz. Quem o comer vai ouvir o mar dentro dos pulmões."],
         ["Em &6Sequenced Assembly&r, forje o &cCoração do Tier VII&r com:",
-         "Coração de Scylla + lingote de Gaia, tinta lendária, essência da tempestade, sacrifício abissal, estrela do Nether e prensa."],
+         "Coração de Scylla + lingote de Gaia, tinta lendária, essência da tempestade, sacrifício abissal, estrela do Nether, frasco do óleo do Rei e prensa."],
         ["A ordem exata das etapas está no EMI."])),
     elixir=('elixir', 'Elixir Purificador V', [item(f'{H}:purifying_elixir_5')], D(
         ["O Coração VI pesa como escama: o &cPeso do Dragão&7 curva as costas de quem o carrega."],
@@ -776,8 +799,8 @@ for _c in CHAPTERS:
     if not _c.key.startswith('tier'):
         continue
     _t = int(_c.key[4:])
-    # the Oathless Knight already has his own quest in the trail of Heart III
-    _opt = [b for b in _BOSSES if b['tier'] == _t and not b.get('key') and b['id'] not in ('obsidilith_heart', 'cavaleiro_heart')]
+    # the five who were never laid to rest already have their own quests (rest_trail)
+    _opt = [b for b in _BOSSES if b['tier'] == _t and not b.get('key') and b['id'] != 'obsidilith_heart' and b['id'] not in [f'{r[0]}_heart' for r in REST.values()]]
     for _k, _b in enumerate(_opt):
         _ent = _b['entity'][0] if isinstance(_b['entity'], list) else _b['entity']
         _item = _b.get('existing') or f"{H}:{_b['id']}"

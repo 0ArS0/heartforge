@@ -15,7 +15,7 @@ sys.path[:0] = [HERE, os.path.dirname(HERE)]
 NBT = '../src/main/resources/data/comamigos_balance/structure/guardian/%s.nbt'
 PLACE = ['moradas.py', 'morada_palco.html', 'cavaleiro_rig.py', 'covil_vol.py', 'torre.py']
 MADE = {  # page: (how to make it, what it is made of)
-    **{b: ([b + '_rig.py', '{jar}', '{out}'], [b + '.py', b + '_rig.py', b + '_anim.js', b + '_palco.js', b + '_palco.html', p + '.py', 'cavaleiro_rig.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py'])
+    **{b: ([b + '_rig.py', '{jar}', '{out}'], [b + '.py', b + '_rig.py', b + '_anim.js', b + '_foice.js', b + '_palco.js', b + '_palco.html', p + '.py', 'cavaleiro_rig.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py'])
        for b, p in (('cavaleiro', 'torre'), ('sineiro', 'capela'), ('coroado', 'circulo'), ('espantalho', 'seara'))},
     'rei': (['rei_rig.py', '{jar}', '{out}'], ['andor.py', 'rei_rig.py', 'rei_anim.js', 'rei_palco.js', 'rei_palco.html', 'poco.py', 'cavaleiro_rig.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py']),
     'andante': (['cavaleiro_rig.py', '{jar}', '{out}', 'andante'], ['cavaleiro.py', 'cavaleiro_rig.py', 'cavaleiro_anim.js', 'andante_anim.js', 'cavaleiro_palco.js', 'cavaleiro_palco.html', 'torre.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py']),

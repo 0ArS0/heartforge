@@ -20,15 +20,19 @@
       "required": false
     },
     {
-      "id": "biomeswevegone:allium_fields",
-      "required": false
-    },
-    {
-      "id": "biomeswevegone:amaranth_fields",
-      "required": false
-    },
-    {
       "id": "biomeswevegone:coconino_meadow",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:allium_shrubland",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:amaranth_grassland",
+      "required": false
+    },
+    {
+      "id": "terralith:valley_clearing",
       "required": false
     }
   ]

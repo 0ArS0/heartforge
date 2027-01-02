@@ -428,3 +428,21 @@ distância do começo do mundo de 1000 para 2500 (`dangerousDistanceLimit`, que 
 60 para 6; e a era 1 corta metade dos nascimentos. Agora o peso é o original, 60, em grupos de 1 a 2 (o original ia a 3) e o troll volta a valer a partir de
 1000 blocos (`tier/SpawnBalance.java`); dragões continuam a 2500. Roteiro de contagem: `trolls.txt`. O cliente leve usa a config
 de fábrica de cada mod, não a do pack: antes de medir, confira a config em `_cliente/game/config`.
+
+## Procurar estrutura rara para o servidor
+
+`findNearestMapStructure` (o `/locate` e a bússola antiga) roda na linha do servidor: para uma morada rara foram perto de dois
+minutos com o mundo parado. A Bússola da Forja agora procura fora dela (`guardian/PlaceSearch.java`), anel por anel, e só confere os
+candidatos no servidor. Estrutura que não aparece nunca: confira os ids dos biomas na etiqueta. Com `required: false`, um id errado
+não dá erro nenhum, só some (foi o caso de `allium_fields` e `amaranth_fields`).
+
+## "Está limpo" medido por cápsula
+
+A foice do Guarda da Seara passava nas medições e atravessava palha, chapéu, capa e corvos no jogo: o corpo era medido por 20 cápsulas, com
+folga. Agora `looks3d/espantalho_livre.py` e `.js` usam o corpo inteiro em pontos, com o pano se mexendo, e escrevem a correção da
+pegada em `espantalho_foice.js`. Mudou um movimento dele, a escultura ou os ossos: gere de novo, meça com `mede`, e só então `assar`.
+
+## Janela do Crash Assistant aparecendo sozinha
+
+É o cliente de teste, não o jogo da pessoa: a janela mostra o limite de memória (3g). Nome de mod com espaço na lista do
+`cliente-leve.sh` vira dois filtros, e um filtro curto como "1" carrega o pack quase inteiro.

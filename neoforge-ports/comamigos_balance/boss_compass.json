@@ -834,5 +834,73 @@
    "A Torre da Última Chama se ergue em campo aberto, nas planícies e nos altos varridos pelo vento. Lá em cima, um cavaleiro sem senhor ainda guarda o farol.",
    "Vá em companhia e aprenda os avisos: cada golpe dele tem um. Pela metade da luta ele se transforma. O coração que ele deixa, esmagado, dá o óleo que o Coração do Tier III pede."
   ]
+ },
+ {
+  "boss": "sineiro_heart",
+  "entity": "comamigos_balance:sineiro_afogado",
+  "tier": 3,
+  "name": "Sineiro Afogado",
+  "mode": "structure",
+  "targets": [
+   "comamigos_balance:capela_afogada"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:bell",
+  "attune_text": "O sino treme sem que ninguém o toque, e a agulha se inclina para a água parada.",
+  "book": [
+   "A Capela Afogada apodrece em terra baixa e alagada: pântanos, beiras de rio, florestas escuras. O sineiro continua lá embaixo, com a corrente na mão.",
+   "Não fique longe achando que é seguro: ele corre, e o sino alcança. O coração que ele deixa, esmagado, dá o óleo que o Coração do Tier IV pede."
+  ]
+ },
+ {
+  "boss": "coroado_heart",
+  "entity": "comamigos_balance:coroado_do_inverno",
+  "tier": 4,
+  "name": "Coroado do Inverno",
+  "mode": "structure",
+  "targets": [
+   "comamigos_balance:circulo_dos_nomes"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:snow_block",
+  "attune_text": "A neve não derrete na mão. A agulha congela apontando para um só lado.",
+  "book": [
+   "O Círculo dos Nomes fica nas terras de neve: pedras em pé, cada uma com um nome gravado.",
+   "Ele morde, e morde depressa. O coração que ele deixa, esmagado, dá o óleo que o Coração do Tier V pede."
+  ]
+ },
+ {
+  "boss": "espantalho_heart",
+  "entity": "comamigos_balance:guarda_da_seara",
+  "tier": 5,
+  "name": "Guarda da Seara",
+  "mode": "structure",
+  "targets": [
+   "comamigos_balance:seara_que_ninguem_colheu"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:hay_block",
+  "attune_text": "A palha se eriça, e um corvo que ninguém vê grita na direção da agulha.",
+  "book": [
+   "A Seara que Ninguém Colheu fica nos campos abertos: trigo alto e cinzento, e no meio dele uma figura que não é de palha.",
+   "Os corvos são dele. O coração que ele deixa, esmagado, dá o óleo que o Coração do Tier VI pede."
+  ]
+ },
+ {
+  "boss": "rei_heart",
+  "entity": "comamigos_balance:rei_nao_posto",
+  "tier": 6,
+  "name": "Rei Que Não Foi Posto no Chão",
+  "mode": "structure",
+  "targets": [
+   "comamigos_balance:poco_do_fim_da_estrada"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:golden_helmet",
+  "attune_text": "A coroa pesa mais do que devia, e a agulha segue passos que ainda marcham na areia.",
+  "book": [
+   "O Poço do Fim da Estrada seca no meio dos desertos. É lá que o andor chega todos os dias, e nunca pousa.",
+   "São muitos braços e um só rei. O coração que ele deixa, esmagado, dá o óleo que o Coração do Tier VII pede."
+  ]
  }
 ]

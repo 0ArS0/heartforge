@@ -1,4 +1,4 @@
-# O Coracao III com o balde do oleo do Cavaleiro: tres maquinas de 25 bracos. 1 e 2 com o oleo certo (uma espelhada), 3 e 4 com o do Sineiro.
+# O Coracao III com o frasco do oleo do Cavaleiro: tres maquinas de 25 bracos. 1 e 2 com o oleo certo (uma espelhada), 3 e 4 com o do Sineiro.
 cmd gamemode creative
 cmd time set 6000
 cmd gamerule doDaylightCycle false
@@ -25,7 +25,7 @@ cmd setblock 0 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inven
 cmd setblock 4 -58 0 create:mechanical_crafter[facing=north,pointing=down]
 cmd setblock 3 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"born_in_chaos_v1:dark_metal_ingot",count:1}]}}
 cmd setblock 2 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"werewolves:dark_pelt",count:1}]}}
-cmd setblock 1 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:balde_de_oleo_de_coracao",count:1,components:{"comamigos_balance:oleo_de":"cavaleiro"}}]}}
+cmd setblock 1 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:frasco_de_oleo_de_coracao",count:1,components:{"comamigos_balance:oleo_de":"cavaleiro"}}]}}
 cmd setblock 0 -58 0 create:mechanical_crafter[facing=north,pointing=down]
 cmd setblock 4 -59 0 create:mechanical_crafter[facing=north,pointing=left]
 cmd setblock 3 -59 0 create:mechanical_crafter[facing=north,pointing=left]
@@ -52,7 +52,7 @@ cmd setblock 13 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inve
 cmd setblock 9 -58 0 create:mechanical_crafter[facing=north,pointing=down]
 cmd setblock 10 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"born_in_chaos_v1:dark_metal_ingot",count:1}]}}
 cmd setblock 11 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"werewolves:dark_pelt",count:1}]}}
-cmd setblock 12 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:balde_de_oleo_de_coracao",count:1,components:{"comamigos_balance:oleo_de":"cavaleiro"}}]}}
+cmd setblock 12 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:frasco_de_oleo_de_coracao",count:1,components:{"comamigos_balance:oleo_de":"cavaleiro"}}]}}
 cmd setblock 13 -58 0 create:mechanical_crafter[facing=north,pointing=down]
 cmd setblock 9 -59 0 create:mechanical_crafter[facing=north,pointing=left]
 cmd setblock 10 -59 0 create:mechanical_crafter[facing=north,pointing=left]
@@ -79,7 +79,7 @@ cmd setblock 18 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inve
 cmd setblock 22 -58 0 create:mechanical_crafter[facing=north,pointing=down]
 cmd setblock 21 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"born_in_chaos_v1:dark_metal_ingot",count:1}]}}
 cmd setblock 20 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"werewolves:dark_pelt",count:1}]}}
-cmd setblock 19 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:balde_de_oleo_de_coracao",count:1,components:{"comamigos_balance:oleo_de":"sineiro"}}]}}
+cmd setblock 19 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:frasco_de_oleo_de_coracao",count:1,components:{"comamigos_balance:oleo_de":"sineiro"}}]}}
 cmd setblock 18 -58 0 create:mechanical_crafter[facing=north,pointing=down]
 cmd setblock 22 -59 0 create:mechanical_crafter[facing=north,pointing=left]
 cmd setblock 21 -59 0 create:mechanical_crafter[facing=north,pointing=left]
@@ -106,7 +106,7 @@ cmd setblock 31 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inve
 cmd setblock 27 -58 0 create:mechanical_crafter[facing=north,pointing=down]
 cmd setblock 28 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"born_in_chaos_v1:dark_metal_ingot",count:1}]}}
 cmd setblock 29 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"werewolves:dark_pelt",count:1}]}}
-cmd setblock 30 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:balde_de_oleo_de_coracao",count:1,components:{"comamigos_balance:oleo_de":"sineiro"}}]}}
+cmd setblock 30 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:frasco_de_oleo_de_coracao",count:1,components:{"comamigos_balance:oleo_de":"sineiro"}}]}}
 cmd setblock 31 -58 0 create:mechanical_crafter[facing=north,pointing=down]
 cmd setblock 27 -59 0 create:mechanical_crafter[facing=north,pointing=left]
 cmd setblock 28 -59 0 create:mechanical_crafter[facing=north,pointing=left]
@@ -140,5 +140,60 @@ cmd execute as @e[type=item,x=-3,y=-62,z=-6,dx=11,dy=14,dz=12] run data get enti
 cmd execute as @e[type=item,x=6,y=-62,z=-6,dx=11,dy=14,dz=12] run data get entity @s Item
 cmd execute as @e[type=item,x=15,y=-62,z=-6,dx=11,dy=14,dz=12] run data get entity @s Item
 cmd execute as @e[type=item,x=24,y=-62,z=-6,dx=11,dy=14,dz=12] run data get entity @s Item
+wait 20
+cmd kill @e[type=item]
+cmd tp @s 110 -57 106 180 20
+wait 20
+cmd setblock 100 -60 100 create:depot
+cmd setblock 100 -58 100 create:deployer[facing=down]{Mode:"USE",Inventory:[{Slot:0b,id:"comamigos_balance:frasco_de_oleo_de_coracao",count:3,components:{"comamigos_balance:oleo_de":"sineiro"}}]}
+cmd setblock 100 -58 99 create:creative_motor[facing=south]{ScrollValue:128}
+cmd setblock 101 -58 100 create:creative_motor[facing=west]{ScrollValue:128}
+cmd setblock 104 -60 100 create:depot
+cmd setblock 104 -58 100 create:deployer[facing=down]{Mode:"USE",Inventory:[{Slot:0b,id:"comamigos_balance:frasco_de_oleo_de_coracao",count:3,components:{"comamigos_balance:oleo_de":"coroado"}}]}
+cmd setblock 104 -58 99 create:creative_motor[facing=south]{ScrollValue:128}
+cmd setblock 105 -58 100 create:creative_motor[facing=west]{ScrollValue:128}
+cmd setblock 108 -60 100 create:depot
+cmd setblock 108 -58 100 create:deployer[facing=down]{Mode:"USE",Inventory:[{Slot:0b,id:"comamigos_balance:frasco_de_oleo_de_coracao",count:3,components:{"comamigos_balance:oleo_de":"espantalho"}}]}
+cmd setblock 108 -58 99 create:creative_motor[facing=south]{ScrollValue:128}
+cmd setblock 109 -58 100 create:creative_motor[facing=west]{ScrollValue:128}
+cmd setblock 112 -60 100 create:depot
+cmd setblock 112 -58 100 create:deployer[facing=down]{Mode:"USE",Inventory:[{Slot:0b,id:"comamigos_balance:frasco_de_oleo_de_coracao",count:3,components:{"comamigos_balance:oleo_de":"rei"}}]}
+cmd setblock 112 -58 99 create:creative_motor[facing=south]{ScrollValue:128}
+cmd setblock 113 -58 100 create:creative_motor[facing=west]{ScrollValue:128}
+cmd setblock 116 -60 100 create:depot
+cmd setblock 116 -58 100 create:deployer[facing=down]{Mode:"USE",Inventory:[{Slot:0b,id:"comamigos_balance:frasco_de_oleo_de_coracao",count:3,components:{"comamigos_balance:oleo_de":"rei"}}]}
+cmd setblock 116 -58 99 create:creative_motor[facing=south]{ScrollValue:128}
+cmd setblock 117 -58 100 create:creative_motor[facing=west]{ScrollValue:128}
+wait 30
+cmd summon item 100.5 -58.9 100.5 {Item:{id:"comamigos_balance:incomplete_tier_heart_4",count:1,components:{"create:sequenced_assembly":{id:"comamigos_balance:tier_heart/tier_heart_4",step:6,progress:0.8f}}}}
+cmd summon item 104.5 -58.9 100.5 {Item:{id:"comamigos_balance:incomplete_tier_heart_5",count:1,components:{"create:sequenced_assembly":{id:"comamigos_balance:tier_heart/tier_heart_5",step:8,progress:0.8f}}}}
+cmd summon item 108.5 -58.9 100.5 {Item:{id:"comamigos_balance:incomplete_tier_heart_6",count:1,components:{"create:sequenced_assembly":{id:"comamigos_balance:tier_heart/tier_heart_6",step:5,progress:0.8f}}}}
+cmd summon item 112.5 -58.9 100.5 {Item:{id:"comamigos_balance:incomplete_tier_heart_7",count:1,components:{"create:sequenced_assembly":{id:"comamigos_balance:tier_heart/tier_heart_7",step:5,progress:0.8f}}}}
+cmd summon item 116.5 -58.9 100.5 {Item:{id:"comamigos_balance:incomplete_tier_heart_4",count:1,components:{"create:sequenced_assembly":{id:"comamigos_balance:tier_heart/tier_heart_4",step:6,progress:0.8f}}}}
+wait 20
+shot passo
+wait 160
+shot passo2
+cmd say MAQUINA 1 T4 sineiro
+cmd data get block 100 -60 100 HeldItem
+cmd data get block 100 -58 100 HeldItem
+cmd data get block 100 -58 100 Speed
+cmd say MAQUINA 2 T5 coroado
+cmd data get block 104 -60 100 HeldItem
+cmd data get block 104 -58 100 HeldItem
+cmd data get block 104 -58 100 Speed
+cmd say MAQUINA 3 T6 espantalho
+cmd data get block 108 -60 100 HeldItem
+cmd data get block 108 -58 100 HeldItem
+cmd data get block 108 -58 100 Speed
+cmd say MAQUINA 4 T7 rei
+cmd data get block 112 -60 100 HeldItem
+cmd data get block 112 -58 100 HeldItem
+cmd data get block 112 -58 100 Speed
+cmd say MAQUINA 5 T4 rei
+cmd data get block 116 -60 100 HeldItem
+cmd data get block 116 -58 100 HeldItem
+cmd data get block 116 -58 100 Speed
+cmd execute as @e[type=item] run data get entity @s Item
 wait 20
 quit

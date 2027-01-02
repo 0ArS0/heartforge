@@ -140,6 +140,13 @@ public class BossCompassItem extends Item {
                         CACHE.put(cacheKey, new Cached(from, pos, sl.getGameTime()));
                         if (!sp.hasDisconnected()) point(sp, sl, stack, e, pos);
                     }, server);
+        } else if (e.targets().size() == 1 && !e.targets().getFirst().startsWith("#") && sl.registryAccess().registryOrThrow(Registries.STRUCTURE)
+                .getHolder(ResourceKey.create(Registries.STRUCTURE, ResourceLocation.parse(e.targets().getFirst())))
+                .map(h -> dev.porting.balance.guardian.PlaceSearch.start(sl, h, from, pos -> {
+                    CACHE.put(cacheKey, new Cached(from, pos, sl.getGameTime()));
+                    if (!sp.hasDisconnected()) point(sp, sl, stack, e, pos);
+                })).orElse(false)) {
+            return InteractionResultHolder.success(stack);
         } else {
             BlockPos found = findStructure(sl, from, e.targets());   // structure lookups touch chunk data: server thread (like /locate)
             CACHE.put(cacheKey, new Cached(from, found, sl.getGameTime()));

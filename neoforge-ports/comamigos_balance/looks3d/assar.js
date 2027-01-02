@@ -4,7 +4,7 @@
 const fs = require('fs'), vm = require('vm'), path = require('path'), zlib = require('zlib');
 const [, , who, page, out] = process.argv, ringer = who === 'sineiro', beast = who === 'coroado', straw = who === 'espantalho', king = who === 'rei', hangs = ringer || beast || straw || king, walks = who === 'andante', read = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 const data = JSON.parse(fs.readFileSync(page, 'utf8').match(/id="dados">(.*?)<\/script>/s)[1]);
-vm.runInThisContext((ringer ? ['motor.js', 'sineiro_anim.js'] : hangs ? ['motor.js', who + '_anim.js'] : ['cavaleiro_anim.js', 'andante_anim.js']).map(read).join(`\n${walks ? 'Rig.pe = true;' : ''}\n`) + `\nObject.assign(globalThis, { V, M, clamp, ease, Rig, CLIPS, pose, Body: ${hangs ? 'Hang' : 'Cloth'}, Nets: ${hangs ? 'Nets' : 'Cloth'}${straw ? ', Corvos' : ''} });`);
+vm.runInThisContext((ringer ? ['motor.js', 'sineiro_anim.js'] : hangs ? ['motor.js', who + '_anim.js'].concat(straw ? ['espantalho_foice.js'] : []) : ['cavaleiro_anim.js', 'andante_anim.js']).map(read).join(`\n${walks ? 'Rig.pe = true;' : ''}\n`) + `\nObject.assign(globalThis, { V, M, clamp, ease, Rig, CLIPS, pose, Body: ${hangs ? 'Hang' : 'Cloth'}, Nets: ${hangs ? 'Nets' : 'Cloth'}${straw ? ', Corvos' : ''} });`);
 Rig.load(data); if (hangs) Nets.load(data, Rig.names); else Nets.build();
 const H = 1 / 120, FPS = 30, EVERY = 4, names = Rig.names, W = (V0 => V0)(0);
 const keep = names.map((n, i) => [n, i]).filter(([n]) => n !== 'alvo' && n !== 'root' && !/^(gelo|povo)/.test(n));

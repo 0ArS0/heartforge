@@ -257,16 +257,6 @@
 		""
 		"&6Objetivo:&r Consiga uma &5Gema Sintonizada&r. Ingrediente do Coração III."
 	]
-	"quest.0DE064B5851B8062.title": "O Cavaleiro sem Juramento"
-	"quest.0DE064B5851B8062.quest_desc": [
-		"&7Na Torre da Última Chama, um cavaleiro ainda monta guarda a um juramento que já não lembra. O coração dele arde por dentro, e o que arde pode ser vertido."
-		""
-		"&6Objetivo:&r Derrote o &6Cavaleiro sem Juramento&r, na &6Torre da Última Chama&r, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
-		"&fRecolha o óleo num balde: um coração enche &6um balde&r. Ingrediente do Coração III."
-		""
-		"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha a torre (sintonize com um bloco de ouro)."
-		"&8Ele só espera uma vez em cada torre. Uma Candeia da Vigília, feita com o coração dele, o chama de novo."
-	]
 	"quest.32E56D57387FA8A5.title": "Metal Sombrio"
 	"quest.32E56D57387FA8A5.quest_desc": [
 		"&7As criaturas do Caos carregam no corpo um metal escuro que nenhuma mina produz."
@@ -287,6 +277,16 @@
 		"&6Objetivo:&r Derrote a &dRainha das Orquídeas&r (Bosses Oddities) e junte &d2 Carapaças da Rainha&r. Ingrediente do Coração III."
 		""
 		"&8A Bússola da Forja encontra o santuário. Ela fica mais rápida e mais forte na metade da vida e de novo perto do fim."
+	]
+	"quest.4DF7E73AA8C6782A.title": "O Cavaleiro sem Juramento"
+	"quest.4DF7E73AA8C6782A.quest_desc": [
+		"&7Na Torre da Última Chama, um cavaleiro ainda monta guarda a um juramento que já não lembra. O coração dele arde por dentro, e o que arde pode ser vertido."
+		""
+		"&6Objetivo:&r Derrote o &6Cavaleiro sem Juramento&r, na &6Torre da Última Chama&r, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+		"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Cavaleiro é ingrediente do Coração III."
+		""
+		"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com um bloco de ouro)."
+		"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
 	]
 	"quest.0B0D6CAF2F6BB19E.title": "O Fantasma da Capitã Cornelia"
 	"quest.0B0D6CAF2F6BB19E.quest_desc": [
@@ -309,7 +309,7 @@
 		"&7Desta vez o coração é grande demais para uma bacia. Nove braços de ferro o montam, peça por peça."
 		""
 		"&6Objetivo:&r No &6Mechanical Crafter&r, forje o &cCoração do Tier III&r com:"
-		"&fCoração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, balde do óleo do Cavaleiro, eco do cemitério e item de facção II."
+		"&fCoração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, frasco do óleo do Cavaleiro, eco do cemitério e item de facção II."
 		""
 		"&8Quantidades exatas no livro de receitas."
 	]
@@ -375,6 +375,16 @@
 		""
 		"&6Objetivo:&r Junte &62 Lingotes de Metal Antigo&r; neste mundo eles só saem do &6Mixer aquecido&r. Ingrediente do Coração IV."
 	]
+	"quest.710103BF0E50CC9C.title": "O Sineiro Afogado"
+	"quest.710103BF0E50CC9C.quest_desc": [
+		"&7A capela afundou na baixada com o sineiro dentro. Nas noites sem vento ainda se ouve o sino, e ninguém que foi ver quem o toca voltou para contar."
+		""
+		"&6Objetivo:&r Derrote o &3Sineiro Afogado&r, na &3Capela Afogada&r das baixadas e dos pântanos, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+		"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Sineiro é ingrediente do Coração IV."
+		""
+		"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com um sino)."
+		"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+	]
 	"quest.48B95C90608F35DE.title": "O Rei Morto"
 	"quest.48B95C90608F35DE.quest_desc": [
 		"&7Nas &8Catacumbas&7, um rei se deitou para morrer e mudou de ideia."
@@ -394,7 +404,7 @@
 		"&7Primeira montagem em sequência: o coração percorre a esteira, recebe cada ingrediente e sai prensado e quente."
 		""
 		"&6Objetivo:&r Em &6Sequenced Assembly&r, forje o &cCoração do Tier IV&r com:"
-		"&fCoração do Rei Morto + elementium, tinta rara, metal antigo, iesnium, item de facção III, experiência líquida (pelo spout) e prensa."
+		"&fCoração do Rei Morto + elementium, tinta rara, metal antigo, iesnium, item de facção III, experiência líquida (pelo spout), frasco do óleo do Sineiro e prensa."
 		""
 		"&8A ordem exata das etapas está no livro de receitas."
 	]
@@ -491,6 +501,16 @@
 		""
 		"&8Um Mecanismo de Antikythera (coração do mar, fragmentos de eco, conchas de náutilo e bússola) aponta o portal e, lá dentro, o próximo passo."
 	]
+	"quest.76DAC37E5F0E3002.title": "O Coroado do Inverno"
+	"quest.76DAC37E5F0E3002.quest_desc": [
+		"&7No meio das pedras onde os antigos gravavam os seus mortos, uma fera coroada de gelo guarda nomes que mais ninguém sabe ler."
+		""
+		"&6Objetivo:&r Derrote o &bCoroado do Inverno&r, no &bCírculo dos Nomes&r das terras nevadas, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+		"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Coroado é ingrediente do Coração V."
+		""
+		"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com um bloco de neve)."
+		"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+	]
 	"quest.3D58FFD6591DE8F0.title": "O Wither"
 	"quest.3D58FFD6591DE8F0.quest_desc": [
 		"&7O &8Wither&7 não nasce: é invocado, por tolos ou por heróis. A companhia terá de ser as duas coisas."
@@ -512,7 +532,7 @@
 		"&7Fogo de gênio, gelo de fera e o sangue negro do Wither: o quinto coração já nasce de mau humor."
 		""
 		"&6Objetivo:&r Em &6Sequenced Assembly&r, forje o &cCoração do Tier V&r com:"
-		"&fCoração do Wither + netherite, essência de afrit, ignitium, tinta épica, chifre do Krampus, cristal de gelo do Frostmaw, infernum e prensa."
+		"&fCoração do Wither + netherite, essência de afrit, ignitium, tinta épica, chifre do Krampus, cristal de gelo do Frostmaw, infernum, Coração do Minotauro, frasco do óleo do Coroado e prensa."
 		""
 		"&8A ordem exata das etapas está no livro de receitas."
 	]
@@ -578,6 +598,16 @@
 		""
 		"&6Objetivo:&r Faça um &5Lingote de Cursium&r no &6Mixer aquecido&r. Ingrediente do Coração VI."
 	]
+	"quest.276E4F1E096AB675.title": "O Guarda da Seara"
+	"quest.276E4F1E096AB675.quest_desc": [
+		"&7Puseram-no no campo para espantar os corvos. Os donos morreram, o trigo ficou de pé, e os corvos agora obedecem a ele."
+		""
+		"&6Objetivo:&r Derrote o &eGuarda da Seara&r, na &eSeara que Ninguém Colheu&r dos campos abertos, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+		"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Guarda da Seara é ingrediente do Coração VI."
+		""
+		"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com um fardo de feno)."
+		"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+	]
 	"quest.6E5BC4E73642998A.title": "O Dragão"
 	"quest.6E5BC4E73642998A.quest_desc": [
 		"&7Nenhum coração do reino bate mais forte que o de um dragão adulto."
@@ -597,7 +627,7 @@
 		"&7Um coração de dragão nunca para de bater; a esteira só o convence a bater no ritmo da companhia."
 		""
 		"&6Objetivo:&r Em &6Sequenced Assembly&r, forje o &cCoração do Tier VI&r com:"
-		"&fcoração de dragão + terrasteel, essência de marid, cursium, aço de dragão, tinta épica e prensa."
+		"&fcoração de dragão + terrasteel, essência de marid, cursium, aço de dragão, tinta épica, frasco do óleo do Guarda da Seara e prensa."
 		""
 		"&8A ordem exata das etapas está no livro de receitas."
 	]
@@ -659,6 +689,16 @@
 		""
 		"&8Guardem uma segunda estrela: o último Elixir Purificador também pede uma."
 	]
+	"quest.6C163B55ABD9AB8D.title": "O Rei Que Não Foi Posto no Chão"
+	"quest.6C163B55ABD9AB8D.quest_desc": [
+		"&7Morreu de sede a caminho de casa, e os que levavam o andor nunca receberam ordem de parar. Ainda o carregam."
+		""
+		"&6Objetivo:&r Derrote o &6Rei Que Não Foi Posto no Chão&r, no &6Poço do Fim da Estrada&r dos desertos, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+		"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Rei é ingrediente do Coração VII."
+		""
+		"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com um elmo de ouro)."
+		"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+	]
 	"quest.39C6AF5E97EDBC1C.title": "Scylla"
 	"quest.39C6AF5E97EDBC1C.quest_desc": [
 		"&7Na cidade afundada, &9Scylla&7 dá ordens às tempestades. Os raios caem onde ela aponta."
@@ -677,7 +717,7 @@
 		"&7O sétimo coração é feito de tempestade, abismo e raiz. Quem o comer vai ouvir o mar dentro dos pulmões."
 		""
 		"&6Objetivo:&r Em &6Sequenced Assembly&r, forje o &cCoração do Tier VII&r com:"
-		"&fCoração de Scylla + lingote de Gaia, tinta lendária, essência da tempestade, sacrifício abissal, estrela do Nether e prensa."
+		"&fCoração de Scylla + lingote de Gaia, tinta lendária, essência da tempestade, sacrifício abissal, estrela do Nether, frasco do óleo do Rei e prensa."
 		""
 		"&8A ordem exata das etapas está no livro de receitas."
 	]

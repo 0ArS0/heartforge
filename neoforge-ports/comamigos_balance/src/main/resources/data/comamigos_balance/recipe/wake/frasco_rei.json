@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "type": "neoforge:components",
+      "amount": 500,
+      "fluids": "comamigos_balance:oleo_de_coracao",
+      "components": {
+        "comamigos_balance:oleo_de": "rei"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "comamigos_balance:frasco_de_oleo_de_coracao",
+      "components": {
+        "comamigos_balance:oleo_de": "rei"
+      }
+    }
+  ]
+}

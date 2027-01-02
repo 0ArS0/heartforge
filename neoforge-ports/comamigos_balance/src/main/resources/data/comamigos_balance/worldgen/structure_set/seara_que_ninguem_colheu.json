@@ -7,8 +7,8 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 40,
-    "separation": 16,
+    "spacing": 34,
+    "separation": 14,
     "salt": 418203920,
     "exclusion_zone": {
       "other_set": "comamigos_balance:torre_ultima_chama",

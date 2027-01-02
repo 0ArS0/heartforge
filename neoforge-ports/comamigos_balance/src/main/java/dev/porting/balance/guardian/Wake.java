@@ -15,7 +15,10 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
@@ -25,11 +28,15 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -89,6 +96,12 @@ public final class Wake {
         }
         @Override public boolean emptyContents(Player who, Level level, BlockPos at, BlockHitResult hit, ItemStack bucket) { return false; }
     }, new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
+    /** One night of oil, half a heart: what the heart of the third age asks for. A glass bottle on the basin fills one, and so does the spout. */
+    public static final DeferredItem<Item> FLASK = ITEMS.registerItem("frasco_de_oleo_de_coracao", p -> new Item(p) {
+        @Override public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> out, TooltipFlag flag) {
+            if (s.has(OF)) out.add(WakeLamp.text("de", name(s.get(OF))).withStyle(ChatFormatting.GRAY));
+        }
+    }, new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
     public static final DeferredHolder<EntityType<?>, EntityType<Vigil>> VIGIL = ENTITIES.register("vigilia", () ->
             EntityType.Builder.<Vigil>of(Vigil::new, MobCategory.MISC).sized(0.6f, 2.4f).fireImmune().clientTrackingRange(6).updateInterval(4).build("vigilia"));
 
@@ -136,6 +149,32 @@ public final class Wake {
         return bucket;
     }
 
+    public static ItemStack flask(String who) {
+        ItemStack flask = new ItemStack(FLASK.get());
+        if (who != null) flask.set(OF, who);
+        return flask;
+    }
+
+    /** A glass bottle held to whatever has a night of oil in it: basin, tank, drain. */
+    private static void bottle(PlayerInteractEvent.RightClickBlock e) {
+        if (!e.getItemStack().is(Items.GLASS_BOTTLE)) return;
+        IFluidHandler in = e.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, e.getPos(), e.getFace());
+        if (in == null) return;
+        for (int t = 0; t < in.getTanks(); t++) {
+            FluidStack f = in.getFluidInTank(t);
+            if (!f.is(OIL.get()) || !f.has(OF)) continue;
+            FluidStack some = f.copyWithAmount(FULL);
+            if (in.drain(some, IFluidHandler.FluidAction.SIMULATE).getAmount() < FULL) continue;
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide));
+            if (e.getLevel().isClientSide) return;
+            in.drain(some, IFluidHandler.FluidAction.EXECUTE);
+            e.getEntity().setItemInHand(e.getHand(), ItemUtils.createFilledResult(e.getItemStack(), e.getEntity(), flask(f.get(OF))));
+            e.getLevel().playSound(null, e.getPos(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 1, 0.8f);
+            return;
+        }
+    }
+
     static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ComamigosBalance.MOD_ID, path); }
 
     public static void register(IEventBus modBus) {
@@ -144,6 +183,7 @@ public final class Wake {
         PARTS.register(modBus);
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
+        NeoForge.EVENT_BUS.addListener(PlayerInteractEvent.RightClickBlock.class, Wake::bottle);
         modBus.addListener(RegisterCapabilitiesEvent.class, e -> e.registerItem(Capabilities.FluidHandler.ITEM, (stack, none) -> new net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper(stack) {   // a class of its own: Create refuses the plain one in a bucket that is not plain
             @Override public FluidStack getFluid() { return container.is(BUCKET.get()) ? oil(container.get(OF), FluidType.BUCKET_VOLUME) : super.getFluid(); }
         }, BUCKET.get()));

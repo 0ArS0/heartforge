@@ -31,6 +31,23 @@
     {
       "id": "terralith:snowy_badlands",
       "required": false
+    },
+    "minecraft:ice_spikes",
+    {
+      "id": "terralith:wintry_forest",
+      "required": false
+    },
+    {
+      "id": "terralith:wintry_lowlands",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:frosted_taiga",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:frosted_coniferous_forest",
+      "required": false
     }
   ]
 }

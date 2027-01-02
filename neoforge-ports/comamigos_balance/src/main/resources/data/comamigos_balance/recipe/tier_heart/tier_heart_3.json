@@ -59,7 +59,7 @@
     },
     "T": {
       "type": "neoforge:components",
-      "items": "comamigos_balance:balde_de_oleo_de_coracao",
+      "items": "comamigos_balance:frasco_de_oleo_de_coracao",
       "components": {
         "comamigos_balance:oleo_de": "cavaleiro"
       }

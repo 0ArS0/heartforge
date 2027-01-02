@@ -1,0 +1,44 @@
+# o frasco: garrafa de vidro na bacia (1000 dao dois, o terceiro nao sai), no bico do Create, e de volta ao ralo. Precisa do Create.
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd gamemode survival
+cmd setblock 0 -60 2 create:basin
+cmd setblock 6 -60 2 create:item_drain
+cmd setblock 12 -60 2 create:depot
+cmd setblock 12 -58 2 create:spout
+cmd data merge block 0 -60 2 {OutputTanks:[{TankContent:{Fluid:{id:"comamigos_balance:oleo_de_coracao",amount:1000,components:{"comamigos_balance:oleo_de":"cavaleiro"}}},Level:{Speed:0.25f,Target:1f,Value:1f}},{TankContent:{},Level:{Speed:0.25f,Target:0f,Value:0f}}]}
+cmd data merge block 12 -58 2 {Tanks:[{TankContent:{Fluid:{id:"comamigos_balance:oleo_de_coracao",amount:1000,components:{"comamigos_balance:oleo_de":"rei"}}},Level:{Speed:0.25f,Target:1f,Value:1f}}]}
+cmd tp @s 0.5 -60 1.4 0 42
+cmd item replace entity @s weapon.mainhand with minecraft:glass_bottle 5
+wait 30
+use
+wait 10
+cmd say UMA
+cmd data get entity @s Inventory
+cmd data get block 0 -60 2 OutputTanks[0]
+shot frasco-1
+use
+wait 10
+use
+wait 10
+cmd say TRES VEZES
+cmd data get entity @s Inventory
+cmd data get block 0 -60 2 OutputTanks[0]
+cmd summon item 12.5 -58.9 2.5 {Item:{id:"minecraft:glass_bottle",count:1}}
+wait 120
+cmd say BICO
+cmd data get block 12 -60 2 HeldItem
+cmd data get block 12 -58 2 Tanks
+cmd clear @s
+cmd item replace entity @s weapon.mainhand with comamigos_balance:frasco_de_oleo_de_coracao[comamigos_balance:oleo_de="coroado"]
+cmd tp @s 6.5 -60 1.4 0 48
+wait 20
+shot frasco-2
+tip
+use
+wait 15
+cmd say RALO
+cmd data get entity @s Inventory
+cmd data get block 6 -60 2 Tanks
+wait 10
+quit

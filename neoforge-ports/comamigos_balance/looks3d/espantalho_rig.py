@@ -21,7 +21,7 @@ SKULL = (1.2, 100.5, 18.0)
 SIDES = ((1, 'L'), (-1, 'R'))
 EL, WR = {'L': (36, 70, -6), 'R': (-36, 78, -6)}, {'L': (36, 49, 9), 'R': (-36, 54, 13.5)}
 perch = lambda x: (x, float(E.BY(x)) + 4.0, 1.0)
-PERCH = [perch(19), perch(41), perch(-16), perch(-41), (-7, 140, -8)]
+PERCH = [perch(19), perch(41), perch(-13), perch(-29), (-7, 140, -8)]
 BONES = [  # name, parent, pivot
     ('root', None, (0, 0, 0)), ('hips', 'root', (0, 57, -2)), ('belly', 'hips', (0, 62, -4)), ('chest', 'belly', (0, 72, -6)), ('neck', 'chest', (0, 94, 5)), ('head', 'neck', SKULL),
     ('crop', 'chest', (0, 95, -5)), ('heart', 'chest', (4.6, 84, 5)),
@@ -34,7 +34,8 @@ PIV = {b[0]: np.array(b[2], float) for b in BONES}
 SOLID = [['hips', [-5, 57, -2], [5, 57, -2], 7.0], ['belly', [0, 61, -4], [0, 71, -6], 6.5], ['chest', [-3, 79, 0], [3, 79, 0], 10.5], ['chest', [-5, 88, 1], [5, 88, 1], 12.0], ['head', [0, 101, 24], [-2, 113, 27], 11.0],
          ['chest', [-47, 103.5, 0], [-10, 98, 0], 3.4], ['chest', [10, 95, 0], [48, 89, 0], 3.4],
          ['thR', [-5.5, 56, -2], [-9.5, 31, 6], 4.0], ['shR', [-9.5, 31, 6], [-10.5, 3, -1], 3.6], ['thL', [5.5, 56, -2], [10.5, 33, 7], 5.0], ['shL', [10.5, 33, 7], [11.5, 5, -2], 4.6],
-         ['upL', [27, 88, 1], [36, 70, -6], 5.6], ['upR', [-27, 96, 1], [-36, 78, -6], 5.6], ['foL', [36, 70, -6], [36, 49, 9], 4.4], ['foR', [-36, 78, -6], [-36, 54, 13.5], 4.4]]
+         ['upL', [27, 88, 1], [36, 70, -6], 5.6], ['upR', [-27, 96, 1], [-36, 78, -6], 5.6], ['foL', [36, 70, -6], [36, 49, 9], 4.4], ['foR', [-36, 78, -6], [-36, 54, 13.5], 4.4],
+         ['scythe', [0, 9, 0], [0, 138, 0], 1.7], ['scythe', [-4, 133, 1], [-22, 133, 2.5], 2.0], ['scythe', [-22, 133, 2.5], [-40, 117, 5], 2.0]]                  # cloth and pots give way to it
 
 
 def trunk(P):
@@ -46,17 +47,17 @@ def softs():
     Soft.all.clear()
     legs, arms = ['thL', 'thR', 'shL', 'shR'], ['upL', 'upR', 'foL', 'foR']
     xs = np.linspace(-27, 29, 8)
-    Soft('cape', [[(x * k, E.BY(x) + 3.4 - d, z) for x in xs] for d, z, k in ((0, -2, 1), (8, -3.4, 1.01), (16, -4.8, 1.02), (25, -6.2, 1.03))], [['chest', 1]], 1, memory=0.010, drag=0.972, wind=0.9, peso=560, on=['upL', 'upR'], pad=1.2)
+    Soft('cape', [[(x * k, E.BY(x) + 3.4 - d, z) for x in xs] for d, z, k in ((0, -2, 1), (8, -3.4, 1.01), (16, -4.8, 1.02), (25, -6.2, 1.03))], [['chest', 1]], 1, memory=0.010, drag=0.972, wind=0.9, peso=560, on=['upL', 'upR', 'scythe'], pad=1.2)
     th, back = np.linspace(-math.pi / 2, math.pi / 2, 7), []
     for y in (88, 75, 62, 50, 38, 26):
         r = 11.2 + 6.4 * (88 - y) / 62
         back.append([(r * math.sin(a), y, -2 - 0.97 * r * math.cos(a)) for a in th])
-    Soft('coatB', back, [['trunk', 1]], 1, memory=0.0075, drag=0.968, wind=0.55, peso=640, own=True, on=['hips', 'belly'] + legs, pad=1.6)
+    Soft('coatB', back, [['trunk', 1]], 1, memory=0.0075, drag=0.968, wind=0.55, peso=640, own=True, on=['hips', 'belly', 'scythe'] + legs, pad=1.6)
     for s, n in SIDES:
-        Soft('coat' + n, [[((15.2 + 3.6 * d / 66 + (0.5 - 0.6 * c)) * s, 93 - d, -3.5 + 4.6 * c) for c in range(3)] for d in (0, 13, 27, 41, 54, 67)], [['trunk', 1]], 1, memory=0.0065, drag=0.968, wind=0.6, peso=640, own=True, on=['hips', 'chest', 'th' + n, 'sh' + n, 'up' + n, 'fo' + n], pad=1.6)
+        Soft('coat' + n, [[((15.2 + 3.6 * d / 66 + (0.5 - 0.6 * c)) * s, 93 - d, -3.5 + 4.6 * c) for c in range(3)] for d in (0, 13, 27, 41, 54, 67)], [['trunk', 1]], 1, memory=0.0065, drag=0.968, wind=0.6, peso=640, own=True, on=['hips', 'chest', 'th' + n, 'sh' + n, 'up' + n, 'fo' + n, 'scythe'], pad=1.6)
     for i, (x, L) in enumerate(((45.5, 19), (38, 11), (-36.5, 12), (-44.5, 21), (-40.5, 8))):
         y = float(E.BY(x)) - 2.6
-        Soft('tin%d' % i, [[(x, y + d, 4.6 + 0.3 * k)] for k, d in enumerate((4, -L * 0.34, -L * 0.7, -L - 4))], [['chest', 1]], 1, memory=0.0015, drag=0.988, wind=0.8, peso=780, on=arms, pad=2.6)
+        Soft('tin%d' % i, [[(x, y + d, 4.6 + 0.3 * k)] for k, d in enumerate((4, -L * 0.34, -L * 0.7, -L - 4))], [['chest', 1]], 1, memory=0.0015, drag=0.988, wind=0.8, peso=780, on=arms + ['scythe'], pad=3.6)
     n = GR[1] + 76
     Soft('strip', [[(2.4 + 0.9 * k, n - 5 - 5.0 * k, 1.6 - 0.5 * k)] for k in range(4)], [['scythe', 1]], 1, memory=0.002, drag=0.984, wind=1.5, on=[], pad=0)
 
@@ -210,7 +211,7 @@ if __name__ == '__main__':
     pickle.dump((stamp, data), open(keep, 'wb'))
     import sons
     page = open(os.path.join(here, 'espantalho_palco.html'), encoding='utf8').read()
-    for f in ('motor.js', 'espantalho_anim.js', 'espantalho_palco.js', 'som_palco.js'):
+    for f in ('motor.js', 'espantalho_anim.js', 'espantalho_foice.js', 'espantalho_palco.js', 'som_palco.js'):
         page = page.replace('/*' + f + '*/', open(os.path.join(here, f), encoding='utf8').read())
     with open(sys.argv[2], 'w', encoding='utf8', newline='\n') as f:
         f.write(page.replace('/*DADOS*/', json.dumps({**data, 'sons': sons.pagina('espantalho')}, separators=(',', ':'))))

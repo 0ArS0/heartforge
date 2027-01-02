@@ -1,0 +1,103 @@
+# As cinco moradas pela Bussola da Forja, de tres lugares, no terreno do pack. A distancia e o tempo saem no registro ("Heartforge: ... from").
+cmd gamemode creative
+cmd gamerule doMobSpawning false
+fly on
+wait 40
+cmd tp @s 0 250 0
+wait 40
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"cavaleiro_heart",heartforge_name:"cavaleiro"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"sineiro_heart",heartforge_name:"sineiro"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"coroado_heart",heartforge_name:"coroado"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"espantalho_heart",heartforge_name:"espantalho"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"rei_heart",heartforge_name:"rei"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+cmd tp @s 5000 250 -5000
+wait 40
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"cavaleiro_heart",heartforge_name:"cavaleiro"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"sineiro_heart",heartforge_name:"sineiro"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"coroado_heart",heartforge_name:"coroado"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"espantalho_heart",heartforge_name:"espantalho"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"rei_heart",heartforge_name:"rei"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+cmd tp @s -5000 250 5000
+wait 40
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"cavaleiro_heart",heartforge_name:"cavaleiro"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"sineiro_heart",heartforge_name:"sineiro"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"coroado_heart",heartforge_name:"coroado"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"espantalho_heart",heartforge_name:"espantalho"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"rei_heart",heartforge_name:"rei"}]
+wait 5
+hold on
+wait 4
+hold off
+wait 150
+wait 200
+quit
