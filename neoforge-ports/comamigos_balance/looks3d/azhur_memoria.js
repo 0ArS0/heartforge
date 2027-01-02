@@ -1,7 +1,7 @@
 // What the Eye remembers of whoever waits at the Forge: Vareth himself, his own bones, nets and movements, in a place and an hour of their own. Runs in the same room as his scripts
 // (ultimos_rig.py, dentro), so nothing of his is seen from outside; azhur_anim.js only says when. c = seconds since the memory began.
 'use strict';
-const CENA = { de: [-186, 30], rumo: 82, vira: -50, golpe: 3.30, volta: [7.50, 8.20, 8.90], olha: 9.55, sai: 10.5 }, PESADO = { T: 1.34, duty: 0.63, L: 32, h: 6 };      // the walk of his arrival
+const CENA = { de: [-186, 30], rumo: 82, vira: -50, golpe: 3.15, volta: [7.50, 8.20, 8.90], olha: 9.55, sai: 10.5 }, PESADO = { T: 1.34, duty: 0.63, L: 32, h: 6 };      // the walk of his arrival
 const ANDA = c => 38 * Math.min(c, 2.5) + (c > 2.5 ? 38 * (Math.min(c, 3.4) - 2.5) - 38 / 1.8 * (Math.min(c, 3.4) - 2.5) ** 2 : 0);
 const arrasta = (c, mais) => { const P = { ...REST, ...ARRASTA, tx: 3, cx: 5, hx: 5, cor: 0.6, ...mais }; idle(P, c, 0.5); return P; };
 function passa(P, d, w) { anda(P, PESADO, d / DIST(PESADO) + 0.1, w, 1.3); add(P, 'ez', 5 * w * Math.cos(2 * Math.PI * d / DIST(PESADO))); return P; }
