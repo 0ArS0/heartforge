@@ -375,7 +375,7 @@ def tail_rest(i):
 
 
 def arm_rest(s):
-    return np.stack([np.full(6, 70.0 * s), np.linspace(8, 200, 6), np.full(6, -60.0)], 1)
+    return np.stack([np.full(14, 70.0 * s), np.linspace(6, 234, 14), np.full(14, -60.0)], 1)      # long: what is not out yet is still on the other side
 
 
 LINK = CLEN / 15                                                                 # from one link to the next
@@ -577,13 +577,13 @@ def arms(v):
         R0 = arm_rest(s)
         b = v.new('braco' + k, R0.min(0) - 17, R0.max(0) + 17, 2)
         x, y, z = b.grid()
-        t = np.clip((y - 8) / 192, 0, 1)
+        t = np.clip((y - 6) / 228, 0, 1)
         X, Z = (x - R0[0][0]) * s, z + 60
         r, a = np.hypot(X, Z), np.arctan2(Z, X)
         R = 9.6 + 4.6 * np.sin(math.pi * np.clip((t - .44) / .50, 0, 1)) ** .8 + 2.4 * np.sin(math.pi * np.clip(t / .40, 0, 1)) + 1.4 * np.exp(-((t - .42) / .035) ** 2)
         cord = np.cos(a * 4 + t * 5)
-        cap = np.where(y > 200, np.hypot(r, y - 200), np.where(y < 8, np.hypot(r, y - 8), r))
-        on = (cap < R + 1.1 * cord) & (y > 1) & (y < 215)
+        cap = np.where(y > 234, np.hypot(r, y - 234), np.where(y < 6, np.hypot(r, y - 6), r))
+        on = (cap < R + 1.1 * cord) & (y > 1) & (y < 249)
         b.m[on] = np.where(cord > .55, ID['noitec'], ID['noite'])[on]
         b.l[on] = (1.2 * cord)[on]
 

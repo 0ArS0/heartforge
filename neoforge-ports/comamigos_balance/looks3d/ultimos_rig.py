@@ -362,7 +362,7 @@ class Azhur:
         self.solid = [['olho', [e[0], e[1], e[2]], [e[0], e[1], e[2] + .1], 50]]
         fios = {}
         for n, R0, r in (*[('corr%d' % i, A.chain_rest(i), np.full(10, 5.0)) for i in range(4)], *[('ten%d' % i, A.tent_rest(i), A.tent_r(i, np.linspace(0, 1, A.TN))) for i in range(6)], ('tronco', A.trunk_rest(), A.trunk_r(np.linspace(0, 1, 8))),
-                         *[('rabo%d' % i, A.tail_rest(i), np.array((4, 2.6, 1.4))) for i in range(6)], *[('braco' + k, A.arm_rest(s), np.full(6, 10.0)) for s, k in ((1, 'R'), (-1, 'L'))]):
+                         *[('rabo%d' % i, A.tail_rest(i), np.array((4, 2.6, 1.4))) for i in range(6)], *[('braco' + k, A.arm_rest(s), np.full(14, 10.0)) for s, k in ((1, 'R'), (-1, 'L'))]):
             fios[n] = (R0, r)
         self.fios = fios
         side = lambda n: {'corr': (0, 1, 0), 'tenX': (0, 0, 1), 'tron': (0, 0, 1), 'rabo': (1, 0, 0), 'brac': (1, 0, 0)}['tenX' if n.startswith('ten') else n[:4]]
