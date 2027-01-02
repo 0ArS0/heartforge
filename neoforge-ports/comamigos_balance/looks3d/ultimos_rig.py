@@ -291,7 +291,43 @@ class Vareth1:
     kind = staticmethod(lambda n: 2 if n == 'head' else 3)
 
 
-WHO = {'atlante': Atlante, 'pedra': Pedra, 'forja': Forja, 'vareth1': Vareth1}
+class Vareth2(Vareth1):
+    """The same man, a third larger, one arm that is not his any more. Drawn in the units of the first body; what leaves here is in px of the world."""
+    obra, titulo = 'vareth2', 'Vareth, o Coração Insaciável'
+    fendas = {'fenda1': 5, 'fenda2': 6, 'fenda3': 7}
+    anim = ('vareth_corpo.js', 'vareth2_anim.js', 'vareth_palco.js')
+
+    def __init__(self):
+        import vareth as A
+        import vareth2 as V2
+        self.A, self.vezes = A, V2.VEZES
+        V2.use()
+        self.tex, self.ids, self.escala = V2.textures(), dict(covil_vol.ID), A.GRAO
+        self.pieces = V2.pieces()
+        q = lambda a: T3(np.asarray(a, float))
+        J = lambda *w: [(a + k, None, T3(p[s])) for s, k in SIDES for a, p in w]
+        self.bones = [('root', None, (0, 0, 0)), ('hips', None, (0, 43, 0)), ('belly', 'hips', (0, 47, 0)), ('chest', 'belly', (0, 54, -.5)), ('neck', 'chest', T3(A.NECK)), ('head', 'neck', T3(A.HEAD)), ('elmo', None, (0, 75, 1)), ('coracao', 'chest', T3(A.HEART)),
+                      *J(('up', V2.SH), ('fo', V2.EL), ('ha', V2.HA), ('th', A.HIP), ('sh', A.KNEE), ('ft', A.ANK), ('omb', V2.SH)), *[('tas' + k, None, (8.0 * s, 40.0, 1.0)) for s, k in SIDES], ('arma', None, T3(A.GRIP)), ('ponta', None, (A.GRIP[0], V2.CABO + 17, 0)),
+                      *[(f + j, None, T3(w)) for s in (1, -1) for f, a, b, c, r in V2.fingers(s) for j, w in (('a', a), ('b', b))], ('alvo', None, (0, 0, 0))]
+        self.solid = [['hips', [-3, 41, 0], [3, 41, 0], 8], ['belly', [0, 46, 0], [0, 52, 0], 7.6], ['chest', [-5, 58, -.6], [5, 58, -.6], 8.6], ['chest', [-11, 63, -1], [11, 63, -1], 6.5], ['head', [0, 74, 1], [0, 76, 1], 6.4],
+                      *[[a + k, q(p[s]), q(r[s]), w if s < 0 or a in ('th', 'sh') else g] for s, k in SIDES for a, p, r, w, g in (('th', A.HIP, A.KNEE, 5.6, 0), ('sh', A.KNEE, A.ANK, 4.6, 0), ('up', V2.SH, V2.EL, 4.6, 7.4), ('fo', V2.EL, V2.HA, 4.2, 6.8))]]
+        self.extra = {'escala': A.GRAO * self.vezes, 'punho': T3(A.GRIP), 'lamina': [11.5, 11.5 + A.BLADE], 'raio': 5, 'grosso': {'L': 6.4, 'R': 4.0}, 'palma': {k: [q(e) for e in V2.frame(s)] for s, k in SIDES}, 'dedos': {k: [[f[:2], q(a), q(b), q(c), r] for f, a, b, c, r in V2.fingers(s)] for s, k in SIDES}}
+
+    def softs(self):
+        super().softs()
+        for i, (x, y, z, b) in enumerate(((27, 30, -2, 'foL'), (21, 47, 1, 'upL'), (5, 47, 9, 'chest'))):       # blood that burns, in strings
+            Soft('fio%d' % i, [[(x, y - 3.0 * j, z)] for j in range(5)], [[b, 1]], 1, memory=0.0, drag=0.965, wind=0.2, peso=700, on=[], pad=0)
+
+    def bind(self, name, P, PIV):
+        if name in ('upL', 'foL', 'haL'):
+            return blend(P, (name, 1.0))
+        return super().bind(name, P, PIV)
+
+    apart = staticmethod(lambda n: n if n in ('arma', 'ponta', 'elmo') or n.startswith(('tab', 'saia', 'capa', 'fio')) else '')
+    alone = staticmethod(lambda n: n in ('arma', 'ponta', 'elmo', 'head') or n.startswith(('tab', 'saia', 'capa', 'fio', 'd0', 'd1', 'd2', 'd3', 'd4', 'ha', 'ft')))
+
+
+WHO = {'atlante': Atlante, 'pedra': Pedra, 'forja': Forja, 'vareth1': Vareth1, 'vareth2': Vareth2}
 
 
 def paint(b, name, p, whole, hot, metal):
@@ -391,6 +427,15 @@ def build(jar, who):
     def pins(s):
         B, W = blend(s.rest[:s.held].reshape(-1, 3), (s.hold[0][0], 1.0))
         return [[list(map(int, i)), [round(float(q), 4) for q in j]] for i, j in zip(B, W)]
+    k = getattr(b, 'vezes', 1)                                                       # drawn in one size, seen in another
+    if k != 1:
+        up = lambda q: [float(a) * k for a in q]
+        b.bones = [(a, c, up(q)) for a, c, q in b.bones]
+        b.solid = [[n, up(p), up(q), r * k] for n, p, q, r in b.solid]
+        eyes = [[n, up(q)] for n, q in eyes]
+        for s in Soft.all:
+            s.rest = s.rest * k
+        b.extra = {**b.extra, 'vezes': k, 'punho': up(b.extra['punho']), 'lamina': up(b.extra['lamina']), 'dedos': {n: [[f, up(a), up(c), up(d), r * k] for f, a, c, d, r in L] for n, L in b.extra['dedos'].items()}}
     return {'quem': who, **({'anim': b.anim} if hasattr(b, 'anim') else {}), 'bones': [[a, c, list(map(float, q))] for a, c, q in b.bones], 'solid': b.solid, 'half': HALF, 'olhos': eyes, **b.extra,
             'softs': [dict(name=s.name, rows=s.rows, cols=s.cols, first=s.first, held=s.held, pins=pins(s), rest=np.round(s.rest, 3).reshape(-1, 3).tolist(), **s.k) for s in Soft.all],
             'palette': b64(np.array(pal.rows, np.uint8)), 'hero': b64(hero), 'tower': b64(far), 'towerN': [int(q) for q in tv.m.shape], 'things': [[x * 16, z * 16, w * 16, (y - 2) * 16, r * 16] for x, z, r, y, w in b.things]}
@@ -399,7 +444,7 @@ def build(jar, who):
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
     who = sys.argv[3]
-    src = [os.path.join(here, f) for f in (who.rstrip('123') + '.py', 'ultimos_rig.py', 'fim.py')]
+    src = [os.path.join(here, f) for f in (who.rstrip('123') + '.py', who + '.py', 'ultimos_rig.py', 'fim.py') if os.path.exists(os.path.join(here, f))]
     keep = os.path.join(tempfile.gettempdir(), who + '_rig.cache')
     stamp = [os.path.getmtime(f) for f in src]
     old = pickle.load(open(keep, 'rb')) if os.path.exists(keep) else (None, None)
