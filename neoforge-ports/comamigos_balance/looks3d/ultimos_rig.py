@@ -17,7 +17,6 @@ import fim  # noqa: E402
 from cavaleiro import Layers, crumbs  # noqa: E402
 from cavaleiro_rig import S01, Soft, blend  # noqa: E402
 
-HALF = 100
 T3 = lambda q: tuple(float(a) for a in q)
 unit = lambda q: np.asarray(q, float) / np.linalg.norm(q)
 SIDES = ((1, 'L'), (-1, 'R'))
@@ -33,6 +32,8 @@ def limb(name, P, PIV, cut=3.0):
 
 
 class Atlante:
+    dois = True                                                                  # two eyes
+    half = 100
     titulo, obra, chao = 'O Peso do Céu', 'atlante', 32
     place, land, soil = 'city', 'skyland', ('sbrick', 'scrack', 'smoss', 'cob', 'grass', 'dirt', 'podzol', 'gravel', 'black2')
     hot = ('lava', 'lavad')
@@ -116,11 +117,70 @@ class Atlante:
     kind = staticmethod(lambda n: 3 if n in ('star', 'heart') or n.startswith(('casca', 'lasca', 'ha', 'fo', 'up')) else 2)
 
 
-WHO = {'atlante': Atlante}
+class Pedra:
+    """No body, no cloth: every slab is a bone of its own, and the same slabs are wheel, wall, spear or cage."""
+    half = 112
+    titulo, obra, chao = 'O que dormia na Pedra', 'pedra', 32
+    place, land = 'ends', 'endland'
+    hot, metal = ('rune', 'runed', 'eye', 'iris'), ('gold', 'cut')
+    things = [(-25, -20, 5, 2.1, 30), (26, -26, 5.5, 2.1, 36), (-12, -37, 5, 2.1, 24), (36, -6, 4.6, 2.1, 20), (-38, -2, 4.6, 2.1, 17), (12, -40, 4.5, 2.1, 33)]
+    olhos, livre, dois = ('iris',), 17, False
+
+    def __init__(self):
+        import pedra as A
+        self.A = A
+        A.use()
+        self.tex, self.ids = A.textures(), dict(covil_vol.ID)
+        v = self.pieces = A.pieces()
+        i = lambda *m: [self.ids[q] for q in m]
+        o = v.parts['olho']                                                      # what looks comes off what it looks from
+        X = np.stack(np.meshgrid(*[np.arange(n) + .5 for n in o.m.shape], indexing='ij'), -1) + o.o - A.EYE
+        front = (np.abs(X[..., 0]) < 11.6) & (np.abs(X[..., 1]) < 19.1) & ((X[..., 0] / 11.5) ** 2 + (X[..., 1] / 19.0) ** 2 < 1) & (o.m > 0)
+        v.to('iris')
+        p = v.parts['iris']
+        skin = front & (X[..., 2] > 3)
+        p.m[:, :, 1:][skin[:, :, :-1]] = o.m[:, :, :-1][skin[:, :, :-1]]
+        o.m[front] = self.ids['eye']
+        crumbs(v)
+        c = A.EYE + (0, 2, -26)
+        rot = lambda *a: A.turn(*a)
+        L = []
+        for k in range(16):
+            n = 'roda%d' % k
+            if n in v.parts:
+                a, h = 2 * math.pi * (k + .5) / 16, 23 if k % 2 == 0 else 15
+                L.append((n, c + np.array((math.sin(a), math.cos(a), 0)) * (60 + h), rot(0, 0, -math.degrees(a)), h))
+        L += [('ponta', (0, 44, 0), rot(0, 0, 0), 27), ('ponta1', (17, 52, -4), rot(0, 0, 7), 21), ('ponta-1', (-17, 52, -4), rot(0, 0, -7), 21)]
+        for s, pts in ((1, ((57, 92, 6), (68, 82, 17))), (-1, ((-57, 90, 4), (-69, 80, 15)))):
+            L += [('ombro%d%d' % (s, k), q, rot(20 * s, 20, s * (48 if k == 0 else 20)), 13 - 2 * k) for k, q in enumerate(pts)]
+        hands = {'R': ((83, 104, 34), (-16, -8, -10)), 'L': ((-80, 66, 42), (20, 62, 8))}
+        self.bones = [('root', None, (0, 0, 0)), *[(n, None, T3(A.EYE)) for n in ('olho', 'iris', 'nuca', 'testa')], ('palpebraR', None, (20, 112, 1)), ('palpebraL', None, (-20, 112, 1)), ('aro', None, T3(c)), ('cacos', None, (0, 30, 0)), *[(n, None, T3(q)) for n, q, _, _ in L]]
+        for k, (q, a) in hands.items():
+            M = A.turn(*a)
+            s = 1 if k == 'R' else -1
+            self.bones.append(('palma' + k, None, T3(q)))
+            self.bones += [('dedo%s%d' % (k, j), None, T3(np.array(q) + M @ np.array((-12 + 8 * j, 17.5, 0)))) for j in range(4)]
+            self.bones.append(('polegar' + k, None, T3(np.array(q) + M @ np.array((-14.0 * s, -2, 3)))))
+        self.bones.append(('alvo', None, (0, 0, 0)))
+        self.solid = [['olho', [0, 84, 2], [0, 140, 2], 12], ['palpebraR', [22, 72, 0], [22, 150, 0], 13], ['palpebraL', [-22, 72, 0], [-22, 150, 0], 13], ['palmaR', [83, 95, 33], [83, 115, 33], 13], ['palmaL', [-80, 62, 34], [-80, 70, 52], 13]]
+        self.extra = {'lajes': [{'n': n, 'r': np.round(np.asarray(M).ravel(), 5).tolist(), 'h': h} for n, q, M, h in L], 'eixo': T3(c), 'maos': {k: np.round(A.turn(*a).ravel(), 5).tolist() for k, (q, a) in hands.items()}, 'raio': 15}
+
+    def softs(self):
+        pass
+
+    def bind(self, name, P, PIV):
+        return blend(P, (name, 1.0))
+
+    alone = staticmethod(lambda n: True)
+    kind = staticmethod(lambda n: 2 if n in ('olho', 'iris') else 3)
+
+
+WHO = {'atlante': Atlante, 'pedra': Pedra}
 
 
 def build(jar, who):
     b = WHO[who]()
+    HALF = b.half
     v, tex = b.pieces, b.tex
     R.BONES, R.IDX = b.bones, {q[0]: i for i, q in enumerate(b.bones)}
     PIV = {q[0]: np.array(q[2], float) for q in b.bones}
@@ -132,6 +192,7 @@ def build(jar, who):
     for n, p in v.parts.items():
         if not b.alone(n):
             full = p.m > 0 if full is None else full | (p.m > 0)
+    full = next(iter(v.parts.values())).m < 0 if full is None else full
     whole = R.blur(np.pad(full.astype(np.float32), 3), 3)[3:-3, 3:-3, 3:-3]
     pal, rec, count = R.Palette(), [], {}
     hot = np.isin(np.arange(64), [b.ids[m] for m in b.hot])
@@ -184,7 +245,7 @@ def build(jar, who):
     for n in b.olhos:
         p = v.parts[n]
         q = np.argwhere(hot[p.m.astype(int)]) + .5 + p.o
-        eyes += [[n, T3(np.round(q[on].mean(0) + (0, 0, 2), 2))] for on in ((q[:, 0] > 0, q[:, 0] <= 0) if len(b.olhos) == 1 else (q[:, 0] > -999,)) if on.any()]
+        eyes += [[n, T3(np.round(q[on].mean(0) + (0, 0, 2), 2))] for on in ((q[:, 0] > 0, q[:, 0] <= 0) if b.dois else (q[:, 0] > -999,)) if on.any()]
     nodes = sum(s.rows * s.cols for s in Soft.all)
     print('faces', mine, 'lugar', len(far), 'cores', len(pal.rows), 'ossos', len(b.bones) + nodes, {k: n for k, n in sorted(count.items(), key=lambda q: -q[1])[:8]})
     assert len(b.bones) + nodes <= 256 and len(pal.rows) < 16384
@@ -209,7 +270,7 @@ if __name__ == '__main__':
     pickle.dump((stamp, data), open(keep, 'wb'))
     import sons
     page = open(os.path.join(here, 'ultimos_palco.html'), encoding='utf8').read().replace('TITULO', WHO[who].titulo)
-    for f, g in (('motor.js', 'motor.js'), ('anim.js', who + '_anim.js'), ('ultimos_palco.js', 'ultimos_palco.js'), ('som_palco.js', 'som_palco.js')):
+    for f, g in (('motor.js', 'motor.js'), ('ultimos_motor.js', 'ultimos_motor.js'), ('anim.js', who + '_anim.js'), ('ultimos_palco.js', 'ultimos_palco.js'), ('som_palco.js', 'som_palco.js')):
         page = page.replace('/*' + f + '*/', open(os.path.join(here, g), encoding='utf8').read())
     with open(sys.argv[2], 'w', encoding='utf8', newline='\n') as f:
         f.write(page.replace('/*DADOS*/', json.dumps({**data, 'sons': sons.pagina(who)}, separators=(',', ':'))))

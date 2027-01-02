@@ -2,7 +2,7 @@
 // usage: node ultimos_mede.js <page.html> [clip]. What is particular to one of them is in his own anim file (Rig.mede).
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const data = JSON.parse(fs.readFileSync(process.argv[2], 'utf8').match(/id="dados">(.*?)<\/script>/s)[1]);
-vm.runInThisContext(['motor.js', data.quem + '_anim.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n') + '\nObject.assign(globalThis, { V, M, clamp, rad, Rig, Nets, Hang, CLIPS, pose, raw });');
+vm.runInThisContext(['motor.js', 'ultimos_motor.js', data.quem + '_anim.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n') + '\nObject.assign(globalThis, { V, M, clamp, rad, Rig, Nets, Hang, CLIPS, pose, raw });');
 Rig.load(data); Nets.load(data, Rig.names);
 const near = (p, a, b) => { const ab = V.sub(b, a), t = clamp(V.dot(V.sub(p, a), ab) / (V.dot(ab, ab) || 1), 0, 1); return V.len(V.sub(p, V.add(a, V.mul(ab, t)))); };
 const NAME = { hips: 'quadril', belly: 'cintura', chest: 'peito', head: 'cabeça', thL: 'coxa E', thR: 'coxa D', shL: 'canela E', shR: 'canela D', upL: 'braço E', upR: 'braço D', foL: 'antebraço E', foR: 'antebraço D' };
