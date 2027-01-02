@@ -43,6 +43,7 @@ Um por linha. Linha vazia ou começada por `#` é ignorada. O tempo é em ticks 
 | `key <nome>` | aperta uma vez o atalho com esse nome interno (ex.: `key.hoofprint.open`) |
 | `tap <nome>` | igual a `key`, sem esperar depois: para começar uma sequência de fotos no mesmo instante |
 | `burst <nome> <n>` | tira n fotos em quadros seguidos, sem parar o jogo: para movimento rápido, como trocar de mão |
+| `mate <nome> <ângulo> <blocos> <dano> <vida>` | um companheiro de mentira em volta do guardião mais próximo, batendo uma vez por segundo; não aparece nas fotos. `mate off` tira todos |
 | `scroll <n>` | gira a roda do mouse no meio da tela aberta (positivo aproxima, negativo afasta) |
 | `join <endereço>` | sai do mundo solo e entra num servidor sem fechar o jogo (ex.: `join 127.0.0.1:25599`, o servidor de teste) |
 | `quit` | fecha o jogo; todo roteiro termina com este |

@@ -110,7 +110,9 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   nas costas, ele gira (até 0,7 s) ou começa um golpe de aviso longo girando: o aviso continua inteiro. Antes: só a distância,
   com pouco peso para quem feria, e na hora do golpe escolhia ao acaso entre quem já estava na frente. Conta com cinco em
   volta (400 lutas no papel): todos iguais, 19 a 20% dos golpes em cada um; um parado na frente e outro batendo por trás, 4%
-  e 69%; quem nunca se fere, 13%; quem leva o dobro do dano, 32%, e 22% se ele se cura. Sozinho, nada muda.
+  e 69%; quem nunca se fere, 13%; quem leva o dobro do dano, 32%, e 22% se ele se cura. Visto no cliente
+  leve com quatro companheiros de mentira: um parado e outro batendo mais, 7 de 9 golpes do Cavaleiro e 5 de 6 do Coroado foram em
+  quem batia. Sozinho, nada muda.
 - **Raiva** (0 a 1, `Guardian.anger`): sobe com a vida que perde (40% da vida = raiva cheia), com cada golpe que acerta (+0,03)
   e com o tempo de perto; desce devagar longe e sem alvo; na segunda fase nunca abaixo de 0,35. É só a distância da morada
   até onde ele persegue: 44 blocos calmo, 84 furioso (antes: 44 sempre). Quem está ao alcance dos golpes de perto nunca é
@@ -119,7 +121,9 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   sobe até 8 blocos e, contra quem subiu, vale já na primeira fase e volta 60% mais cedo. Sem golpe possível, ele toma
   distância ou um lugar mais alto e salta; folhas naturais não seguram o salto (obedece à regra de estragar blocos). Cavaleiro:
   golpe novo, Arranca (lâmina 1,0, haste 0,7), só contra quem está acima: alcança até 9 blocos e puxa para baixo. O
-  Sineiro quase não alcança acima de 6 blocos.
+  Sineiro faz a água subir sob quem subiu já na primeira fase; o Rei toma a distância do machado. Visto no cliente leve, 20 s em
+  cada altura: Cavaleiro a 3, 4, 5, 6 e 7 blocos, 3 a 6 golpes, quase todos certeiros; Coroado e Guarda a 3 e 6, 4 a 6; Sineiro a
+  3, 5 e 7, 1 a 3; Rei a 3, 5 golpes, e a 6 e 8, 2 golpes (o menos perigoso para quem sobe).
 - **Cavaleiro, primeira fase mais dura**: ficar na frente batendo e recuar um passo não custava nada. Duas causas: golpe
   só com aviso longo e uma zona morta (a ceifada era escolhida a partir de 1,4 bloco e só acertava a partir de 3,5).
   Entraram golpes de aviso curto (0,32 a 0,44 s): mordida (0,5 do golpe), patada de quem cola no peito (0,8), ombrada de

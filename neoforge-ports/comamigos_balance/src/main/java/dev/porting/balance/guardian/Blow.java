@@ -79,6 +79,9 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
         };
     }
 
+    /** The water comes out under their own feet, however high they stand. */
+    boolean wells() { return clip.equals("afogados"); }
+
     /** Only for who climbed: it goes high, comes down tearing, and brings them along. */
     boolean tears() { return clip.equals("arranca"); }
 

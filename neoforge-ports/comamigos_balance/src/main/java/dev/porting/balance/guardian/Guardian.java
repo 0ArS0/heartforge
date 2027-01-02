@@ -315,7 +315,7 @@ public final class Guardian extends Monster {
         clip = motion.clip(name);
         entityData.set(LAG, lag);
         since = tickCount;
-        if (TELLS) tell("plays " + name + (second() ? String.format(java.util.Locale.ROOT, " fury %.2f", fury()) : "") + (target == null ? "" : String.format(java.util.Locale.ROOT, " at %.1f blocks", target.distanceTo(this))));
+        if (TELLS) tell("plays " + name + (second() ? String.format(java.util.Locale.ROOT, " fury %.2f", fury()) : "") + (target == null ? "" : String.format(java.util.Locale.ROOT, " at %.1f blocks, %.1f up, for %s, anger %.2f", target.distanceTo(this), target.getY() - getY(), target.getScoreboardName(), anger)));
         int turn = (entityData.get(CLIP) >> 6) + 1 & 1023;
         entityData.set(CLIP, clip.index | turn << 6);
         entityData.set(SINCE, (int) level().getGameTime());
@@ -749,7 +749,7 @@ public final class Guardian extends Monster {
         if (down) harm *= Felled.MERCY;
         float had = p.getHealth();
         boolean hurt = p.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * harm);
-        if (TELLS) tell("hits " + clip.name + " share " + harm + " life " + had + " -> " + p.getHealth() + (guard ? " guarded" : ""));
+        if (TELLS) tell("hits " + p.getScoreboardName() + " " + clip.name + " share " + harm + " life " + had + " -> " + p.getHealth() + (guard ? " guarded" : ""));
         if (hurt) {
             landed.merge(p.getUUID() + clip.name, 1, Integer::sum);
             focus.hurts(p.getUUID(), Math.max(0, had - p.getHealth()) / p.getMaxHealth());
@@ -1015,13 +1015,13 @@ public final class Guardian extends Monster {
             float side = side(p.position());
             for (Blow b : second() || up > LEVEL ? kind.all : kind.blows) {
                 boolean leap = Blow.air(kind.look, b.clip()) != null;
-                if (!second() && !leap && !kind.blows.contains(b)) continue;      // in the first half he only leaps, and only after who climbed
+                if (!second() && !leap && !b.wells() && !kind.blows.contains(b)) continue;      // in the first half only what goes after who climbed
                 if (!b.fits(d, side, many && p == target ? Math.min(100, b.aims() * 10 * kind.turnBlow) : 0) || !ready(b, up)) continue;
                 if (b.tears() && up <= LEVEL) continue;
                 if (off && (leap ? up > HIGHEST || up < -4 : !Reach.finds(kind.look, motion, b, d, up))) continue;
                 if (b.near() > 4 && !hasLineOfSight(p)) continue;
                 if (b.clip().equals("corvos") && second()) continue;              // they fled the fire
-                if ((b.clip().equals("investida") || b.clip().equals("salto") || b.clip().equals("machado") || b.clip().equals("bote") || b.clip().equals("redemoinho")) && !(off && leap ? over(position(), p, b) : clear(p))) continue;
+                if ((b.clip().equals("investida") || b.clip().equals("salto") || b.clip().equals("machado") && b.step() != null || b.clip().equals("bote") || b.clip().equals("redemoinho")) && !(off && leap ? over(position(), p, b) : clear(p))) continue;
                 can.add(b);
                 whom.add(p);
                 how.add(weight(b, p));
@@ -1118,7 +1118,7 @@ public final class Guardian extends Monster {
         }
         Blow leap = null;
         for (Blow b : kind.all) if (Blow.air(kind.look, b.clip()) != null) leap = b;
-        if (leap == null || rested.getOrDefault(leap.clip(), 0) - leap.rest() * 0.6f > tickCount + 50) return false;     // until then, what he has at hand
+        if (leap == null || rested.getOrDefault(leap.clip(), 0) - leap.rest() * 0.6f > tickCount + 50) return stands(d, up);     // until then, what he has at hand
         if (tickCount - vantageAt > 50) {
             vantageAt = tickCount;
             vantage = vantage(level, target, leap);
@@ -1130,6 +1130,28 @@ public final class Guardian extends Monster {
             face(target.position(), 0, kind.turn * 1.5f);
             loop(Math.abs(side(target.position())) > 16 ? kind.walks() : kind.still());
         }
+        return true;
+    }
+
+    private boolean serves(double r, double up) {
+        for (Blow b : second() ? kind.all : kind.blows)
+            if (Math.abs(b.side()) < 60 && !b.parts().isEmpty() && r >= b.near() && r <= b.far() && Blow.air(kind.look, b.clip()) == null && Reach.finds(kind.look, motion, b, r, up)) return true;
+        return false;
+    }
+
+    /** Who does not leap looks for the distance from which something of his gets up there. */
+    private boolean stands(double d, double up) {
+        if (serves(d, up)) return false;
+        double best = Double.NaN;
+        for (double r = 1; r <= 10; r += 0.5) if ((Double.isNaN(best) || Math.abs(r - d) < Math.abs(best - d)) && serves(r, up)) best = r;
+        if (Double.isNaN(best)) return false;
+        best += best > d ? 0.4 : -0.4;
+        Vec3 out = position().subtract(target.position()).multiply(1, 0, 1);
+        if (out.lengthSqr() < 0.01) return false;
+        Vec3 to = target.position().add(out.normalize().scale(best));
+        if (best > d) to = new Vec3(to.x, getY(), to.z);
+        if (!room(to.add(0, getY() - to.y + 0.1, 0), 1.2, 2)) return false;
+        walk(new Vec3(to.x, getY(), to.z), false);
         return true;
     }
 

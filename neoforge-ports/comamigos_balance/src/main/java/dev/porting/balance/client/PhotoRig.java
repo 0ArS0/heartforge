@@ -121,6 +121,12 @@ public final class PhotoRig {
             LOG.info("PHOTO step: {}", line);
             switch (p[0]) {
                 case "cmd" -> { mc.player.connection.sendCommand(arg); wait = 2; }
+                case "mate" -> {                                                 // "mate name angle blocks harm life", "mate off"
+                    var server = mc.getSingleplayerServer();
+                    var by = mc.player.position();
+                    server.execute(() -> { if (arg.equals("off")) PhotoMate.leave(server.overworld()); else PhotoMate.join(server.overworld(), by, arg); });
+                    wait = 2;
+                }
                 case "wait" -> wait = Integer.parseInt(arg);
                 case "hud" -> mc.options.hideGui = arg.equals("off");
                 case "shot" -> { mc.setScreen(null); Screenshot.grab(mc.gameDirectory, arg + ".png", mc.getMainRenderTarget(), c -> LOG.info("PHOTO saved {}", arg)); wait = 5; }

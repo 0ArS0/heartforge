@@ -1,0 +1,97 @@
+# Quem ele escolhe quando ha mais de um. No registro: GUARDIAN ... plays <golpe> ... for <nome>; conte por trecho (say).
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 14000
+cmd weather clear
+cmd difficulty normal
+cmd kill @e[type=!player]
+cmd fill -45 -61 -45 45 -61 45 minecraft:grass_block
+cmd gamemode creative
+cmd tp @s 0 -50 18 180 35
+fly on
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 -60 0
+wait 5
+mate Norte 180 3 3 1000
+mate Leste -90 3 3 1000
+mate Oeste 90 3 3 1000
+mate Sul 0 3 3 1000
+wait 140
+cmd say TRECHO cavaleiro_sem_juramento IGUAIS
+wait 600
+shot cavaleiro_sem_juramento-IGUAIS
+cmd say FIM
+mate off
+wait 5
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 -60 0
+wait 5
+mate Parado 0 3 0 1000
+mate Fere 180 3 9 1000
+mate Pouco1 90 3 1 1000
+mate Pouco2 -90 3 1 1000
+wait 140
+cmd say TRECHO cavaleiro_sem_juramento TRAS
+wait 600
+shot cavaleiro_sem_juramento-TRAS
+cmd say FIM
+mate off
+wait 5
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 -60 0
+wait 5
+mate Forte1 0 3 3 1000
+mate Forte2 180 3 3 1000
+mate Fraco 90 3 3 150
+mate Forte3 -90 3 3 1000
+wait 140
+cmd say TRECHO cavaleiro_sem_juramento FRACO
+wait 600
+shot cavaleiro_sem_juramento-FRACO
+cmd say FIM
+mate off
+wait 5
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0
+wait 5
+mate Norte 180 3 3 1000
+mate Leste -90 3 3 1000
+mate Oeste 90 3 3 1000
+mate Sul 0 3 3 1000
+wait 140
+cmd say TRECHO coroado_do_inverno IGUAIS
+wait 600
+shot coroado_do_inverno-IGUAIS
+cmd say FIM
+mate off
+wait 5
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0
+wait 5
+mate Parado 0 3 0 1000
+mate Fere 180 3 9 1000
+mate Pouco1 90 3 1 1000
+mate Pouco2 -90 3 1 1000
+wait 140
+cmd say TRECHO coroado_do_inverno TRAS
+wait 600
+shot coroado_do_inverno-TRAS
+cmd say FIM
+mate off
+wait 5
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0
+wait 5
+mate Forte1 0 3 3 1000
+mate Forte2 180 3 3 1000
+mate Fraco 90 3 3 150
+mate Forte3 -90 3 3 1000
+wait 140
+cmd say TRECHO coroado_do_inverno FRACO
+wait 600
+shot coroado_do_inverno-FRACO
+cmd say FIM
+mate off
+wait 5
+quit
