@@ -92,7 +92,7 @@ for n, full in (('candeia', False), ('candeia_acesa', True)):
 # ---- recipes
 # One for each of the five: the lamp is made around his heart and comes out with one night of his oil; a heart under the press gives two.
 def oil(who, amount): return {'id': 'comamigos_balance:oleo_de_coracao', 'amount': amount, 'components': {'comamigos_balance:oleo_de': who}}
-for who in ('cavaleiro', 'sineiro', 'coroado', 'espantalho', 'rei'):
+for who in ('cavaleiro', 'sineiro', 'coroado', 'espantalho', 'rei', 'atlante'):
     write(os.path.join(D, 'recipe/wake/candeia_%s.json' % who), {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'group': 'candeia', 'pattern': ['BCB', 'GLG', 'BHB'],
         'key': {'B': {'item': 'minecraft:bone_block'}, 'C': {'item': 'minecraft:chain'}, 'G': {'item': 'minecraft:gold_block'}, 'L': {'item': 'minecraft:soul_lantern'}, 'H': {'item': 'comamigos_balance:%s_heart' % who}},
@@ -141,5 +141,5 @@ write(os.path.join(A, 'models/item/frasco_de_oleo_de_coracao.json'), {'parent': 
 
 # ---- the bucket of oil, and an egg of each of the five for who builds
 write(os.path.join(A, 'models/item/balde_de_oleo_de_coracao.json'), {'parent': 'neoforge:item/bucket', 'loader': 'neoforge:fluid_container', 'fluid': 'comamigos_balance:oleo_de_coracao'})
-for who in ('cavaleiro_sem_juramento', 'sineiro_afogado', 'coroado_do_inverno', 'guarda_da_seara', 'rei_nao_posto'):
+for who in ('cavaleiro_sem_juramento', 'sineiro_afogado', 'coroado_do_inverno', 'guarda_da_seara', 'rei_nao_posto', 'o_peso_do_ceu', 'o_que_dormia_na_pedra', 'a_forja_de_coracoes'):
     write(os.path.join(A, 'models/item/%s_spawn_egg.json' % who), {'parent': 'minecraft:item/template_spawn_egg'})

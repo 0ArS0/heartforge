@@ -786,6 +786,16 @@
 		"&6Feitos a cumprir:"
 		"[{\"translate\": \"advancement.botania:gaiaGuardianHardmode\", \"fallback\": \"At the Mercy of a Dream\", \"color\": \"yellow\"}, {\"text\": \": Invoque e derrote um Guardião de Gaia fortalecido no Ritual de Gaia II\", \"color\": \"gray\"}]"
 	]
+	"quest.28B1FEE6C6CD1D4A.title": "O Peso do Céu"
+	"quest.28B1FEE6C6CD1D4A.quest_desc": [
+		"&7Ele era a muralha de uma cidade. Na noite em que o céu caiu, levantou-se e segurou. A cidade acabou mesmo assim, e ninguém lhe disse que podia soltar."
+		""
+		"&6Objetivo:&r Derrote o &3Peso do Céu&r, na &3Praça Onde o Céu Caiu&r das matas claras, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+		"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Peso do Céu é ingrediente do Coração VIII."
+		""
+		"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com tijolos de pedra talhados)."
+		"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+	]
 	"quest.60684D5F6F027A94.title": "O Dragão do Fim"
 	"quest.60684D5F6F027A94.quest_desc": [
 		"&7O Dragão do Fim das histórias antigas era só um aviso. Este, reforçado pelo vazio, é a lição."
@@ -804,7 +814,7 @@
 		"&7O último coração forjado. Depois dele não há mais selos, só o que espera nas ilhas."
 		""
 		"&6Objetivo:&r Em &6Sequenced Assembly&r, forje o &cCoração do Tier VIII&r com:"
-		"&fCoração do Dragão do Fim + sopro do dragão, pele de dragão, núcleo do vazio, anel do Doppelganger, uma Vontade Ancestral (qualquer) e prensa."
+		"&fCoração do Dragão do Fim + sopro do dragão, pele de dragão, núcleo do vazio, anel do Doppelganger, uma Vontade Ancestral (qualquer), um frasco do óleo do Peso do Céu e prensa."
 		""
 		"&8A ordem exata das etapas está no livro de receitas."
 	]
@@ -822,7 +832,7 @@
 		"&7Sete corações forjados e devorados. Nenhuma companhia chegou tão longe."
 		"&7Resta apenas a pedra viva que espera nas ilhas do End. Depois dela, a crônica termina."
 		""
-		"&6Objetivo:&r A companhia está no &eTier VIII - Divino&r. Preparem o último elixir e derrotem o &8Obsidilith&r, o boss final."
+		"&6Objetivo:&r A companhia está no &eTier VIII - Divino&r. Preparem o último elixir e derrotem o &8Obsidilith&r. Ele é só a tampa: o que dorme nele guarda o caminho até a &cForja de Corações&r."
 	]
 	"quest.5198DB6539E0C7C3.title": "Elixir Purificador VII"
 	"quest.5198DB6539E0C7C3.quest_desc": [
@@ -835,22 +845,41 @@
 	"quest.0179B488D5D00F0D.title": "O Obsidilith"
 	"quest.0179B488D5D00F0D.quest_desc": [
 		"&7Nas ilhas do End, uma pedra viva espera desde antes dos anões, antes dos dragões, antes dos selos."
-		"&7O &8Obsidilith&7 não guarda tesouro nenhum. Ele é o fim."
+		"&7O &8Obsidilith&7 não guarda tesouro nenhum. Os antigos diziam que ele não guarda, tampa."
 		""
-		"&6Objetivo:&r Derrote o &8Obsidilith&r no Tier VIII. É o &cboss final&r: a vitória da companhia."
+		"&6Objetivo:&r Derrote o &8Obsidilith&r no Tier VIII. Não é o fim: quando ele cai, a pedra se abre."
 		""
 		"&8Bebam o Elixir Purificador VII antes da luta; maldição nenhuma deve entrar nessa briga."
 	]
+	"quest.29F2D7E52ECE39E9.title": "O Que Dormia na Pedra"
+	"quest.29F2D7E52ECE39E9.quest_desc": [
+		"&7O Obsidilith nunca foi um guardião. Era uma tampa. Quando ele cai, a pedra se abre, e o que estava dentro olha para fora pela primeira vez."
+		""
+		"&6Objetivo:&r Derrote &5O Que Dormia na Pedra&r. Ela acorda ali mesmo, assim que o Obsidilith cai: não vão embora, e não cheguem feridos."
+		"&fOnde ela morre fica uma &6rachadura&r. Ela não se fecha."
+		""
+		"&8O olhar dela queima e anda devagar: pedra grossa o segura. O que construírem contra ela, ela atira de volta."
+		"&8Ela engole quem foge para longe. Fiquem espalhados, mas nunca sozinhos."
+	]
+	"quest.5D5CCB0DC9AB8A22.title": "A Forja de Corações"
+	"quest.5D5CCB0DC9AB8A22.quest_desc": [
+		"&7Todo coração que esta companhia comeu foi batido na mesma bigorna. Ela ainda está acesa, e ouviu vocês chegarem."
+		""
+		"&6Objetivo:&r Atravessem a &6rachadura&r e derrotem &cA Forja de Corações&r. É o fim da crônica: a vitória da companhia."
+		""
+		"&8Ela aprende o que mais a fere, e o metal endurece contra aquilo: levem lâmina, flecha, feitiço e peso, e revezem."
+		"&8Quando o coração dela acelera sem parar, batam todos juntos: só assim ela perde o compasso. Lá dentro nada se constrói e nada se quebra."
+	]
 	"quest.70DF3AEAD18C83B0.title": "Vitória"
 	"quest.70DF3AEAD18C83B0.quest_desc": [
-		"&7O Obsidilith caiu, e com ele o último selo. Pela primeira vez em eras, a Forja de Corações se cala."
+		"&7A bigorna esfriou. Pela primeira vez em eras, a Forja de Corações se cala."
 		"&7Os cronistas vão gravar os nomes desta companhia nas paredes das fortalezas anãs, ao lado dos reis."
 		""
-		"&6Objetivo:&r Derrotem o &8Obsidilith&r. Depois disso, a jornada está completa: &6parabéns à companhia!"
+		"&6Objetivo:&r Calem a &cForja de Corações&r. Depois disso, a jornada está completa: &6parabéns à companhia!"
 	]
 	"quest.10814A7B91977A1A.title": "Desafios"
 	"quest.10814A7B91977A1A.quest_desc": [
-		"&7A campanha leva a companhia até o Obsidilith. Os desafios são outra coisa: feitos que ninguém pede, que dão trabalho"
+		"&7A campanha leva a companhia até a Forja de Corações. Os desafios são outra coisa: feitos que ninguém pede, que dão trabalho"
 		"&7de verdade e que pagam como trabalho de verdade. Bolsas raras e acima, brasas de talento, às vezes um Tomo do Esquecimento."
 		""
 		"&7Na linha do meio, o &dgrande feito&7 de cada seção: o mais duro dela. Abaixo, os &6desafios&7. Acima, os &adesafios simples&7."

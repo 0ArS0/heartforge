@@ -242,6 +242,7 @@ public final class Vigil extends Entity {
             case "sineiro" -> ParticleTypes.SPLASH;
             case "coroado" -> ParticleTypes.SNOWFLAKE;
             case "espantalho" -> new BlockParticleOption(ParticleTypes.BLOCK, Blocks.HAY_BLOCK.defaultBlockState());
+            case "atlante" -> new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE_BRICKS.defaultBlockState());
             default -> new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState());
         };
     }

@@ -54,6 +54,9 @@ public final class BossTrial {
             Map.entry("comamigos_balance:coroado_do_inverno", new Rule(24, true, true, 0f, 0)),
             Map.entry("comamigos_balance:guarda_da_seara", new Rule(24, true, true, 0f, 0)),
             Map.entry("comamigos_balance:rei_nao_posto", new Rule(24, true, true, 0f, 0)),
+            Map.entry("comamigos_balance:o_peso_do_ceu", new Rule(30, true, true, 0f, 0)),
+            Map.entry("comamigos_balance:o_que_dormia_na_pedra", new Rule(34, false, true, 0f, 0)),
+            Map.entry("comamigos_balance:a_forja_de_coracoes", new Rule(34, true, true, 0f, 0)),
             Map.entry("cataclysm:scylla", new Rule(32, false, true, 0f, 0)),
             Map.entry("minecraft:ender_dragon", new Rule(0, false, false, 0f, 0)));
 

@@ -50,6 +50,9 @@ public final class GuardianClient {
             e.registerEntityRenderer(Guardians.CROWNED.get(), Body::new);
             e.registerEntityRenderer(Guardians.STRAW.get(), Body::new);
             e.registerEntityRenderer(Guardians.KING.get(), Body::new);
+            e.registerEntityRenderer(Guardians.SKY.get(), Body::new);
+            e.registerEntityRenderer(Guardians.STONE.get(), Body::new);
+            e.registerEntityRenderer(Guardians.FORGE.get(), Body::new);
         });
         bus.addListener(ViewportEvent.ComputeCameraAngles.class, GuardianClient::camera);
         Guardian.feel = GuardianClient::tick;
@@ -118,7 +121,7 @@ public final class GuardianClient {
     }
 
     private static float change(Motion.Clip to) {
-        return to.name.startsWith("que") ? 0.10f : to.loop ? 0.45f : to.name.equals("desafio") || to.name.equals("juramento") || to.name.equals("cheia") || to.name.equals("eterno") || to.name.equals("arde") || to.name.equals("desce") ? 0.5f : 0.22f;
+        return to.name.startsWith("que") ? 0.10f : to.loop ? 0.45f : to.name.equals("desafio") || to.name.equals("juramento") || to.name.equals("cheia") || to.name.equals("eterno") || to.name.equals("arde") || to.name.equals("desce") || to.name.equals("larga") || to.name.equals("deita") || to.name.equals("forja") || to.name.equals("arranca") ? 0.5f : 0.22f;
     }
 
     /** The pose of this frame: the movement he is in, coming out of the one he was in. */
@@ -136,7 +139,7 @@ public final class GuardianClient {
             s.clip = c;
             s.start = g.startedAt();
         }
-        g.motion.sample(c, time(g, s, c, partial), s.now);
+        g.sampled(c, time(g, s, c, partial), s.now);
         if (g.straw() && g.second() && !c.name.equals("arde") && !c.name.equals("queda"))      // the crows fled the fire, whatever he does from then on
             for (int i = 0; i < of(g).length; i++) s.now[Motion.BONES + of(g)[i] * 7 + 1] = Motion.NOWHERE - 100;
         float w = s.blend <= 0 ? 1 : Mth.clamp((age - s.since) / s.blend, 0, 1);
@@ -182,8 +185,12 @@ public final class GuardianClient {
         if (c.name.equals("sopro") && to > Guardian.BREATH[0] && to < Guardian.BREATH[1] && s.had) breath(g, s);
         s.waves.removeIf(w -> !w.step(g.level()));
         for (var w : s.waves) wave(g, w);
-        if (g.second() && !g.isDeadOrDying()) burns(g, s, c, to);
-        if (c.name.startsWith("queda")) leaving(g, c, to);
+        if (g.kind.last()) {
+            if (s.had) LastClient.tick(g, c, to, s.mix);
+            if (g.kind == Guardian.Kind.BARE && c.loop && g.level().getGameTime() % 40 == 0) s.waves.add(dev.porting.balance.guardian.Wave.beat(g));
+            if (c.name.equals("queda")) LastClient.leaves(g, c, to);
+        } else if (g.second() && !g.isDeadOrDying()) burns(g, s, c, to);
+        if (c.name.startsWith("queda") && !g.kind.last()) leaving(g, c, to);
         if (c.name.equals("desmonta") && to > 2.5f) ashes(g, s);
         keepOut(g);
     }
@@ -198,7 +205,7 @@ public final class GuardianClient {
             yaw = Mth.clamp(Mth.wrapDegrees((float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90 - g.getYRot()), -75, 75);
             pitch = Mth.clamp((float) (-Mth.atan2(to.y, to.horizontalDistance()) * Mth.RAD_TO_DEG), -20, 40);
             boolean ringer = g.kind == Guardian.Kind.RINGER;
-            float most = ringer ? 24 : g.crowned() ? 30 : g.straw() ? 40 : g.king() ? 42 : 55;
+            float most = ringer || g.kind.last() ? 24 : g.crowned() ? 30 : g.straw() ? 40 : g.king() ? 42 : 55;
             yaw = Mth.clamp(yaw, -most, most) * much;
             pitch = (ringer ? Mth.clamp(pitch * 0.4f, -6, 8) : Mth.clamp(pitch * 0.7f, -10, 22)) * much;
         }
@@ -250,12 +257,13 @@ public final class GuardianClient {
     }
 
     private static void happen(Guardian g, Motion.Clip c, Motion.Event e) {
-        Vec3 at = g.position().add(g.turned(e.x(), e.y(), e.z()));
+        Vec3 at = g.spot(e);
         double x = at.x, y = Math.max(at.y, g.getY()), z = at.z;
         float f = e.force();
         boolean knight = g.knight();
         shown(g).waves.addAll(dev.porting.balance.guardian.Wave.of(g, e));
         GuardianSounds.event(g, c, e.kind(), f, new Vec3(x, y, z));
+        if (g.kind.last()) { LastClient.happen(g, c, e, at, f); return; }
         if (g.straw()) { harvest(g, c, e.kind(), x, y, z, f); return; }
         if (g.king()) { thirst(g, c, e.kind(), x, y, z, f); return; }
         switch (e.kind()) {
@@ -330,11 +338,11 @@ public final class GuardianClient {
         }
     }
 
-    private static ParticleOptions crumb(net.minecraft.world.level.block.Block b) { return new BlockParticleOption(ParticleTypes.BLOCK, b.defaultBlockState()); }
+    static ParticleOptions crumb(net.minecraft.world.level.block.Block b) { return new BlockParticleOption(ParticleTypes.BLOCK, b.defaultBlockState()); }
     private static final ParticleOptions STRAW = crumb(net.minecraft.world.level.block.Blocks.HAY_BLOCK), FEATHER = crumb(net.minecraft.world.level.block.Blocks.BLACK_WOOL), SPLINTER = crumb(net.minecraft.world.level.block.Blocks.DARK_OAK_PLANKS),
             SAND = crumb(net.minecraft.world.level.block.Blocks.SAND), SHARD = crumb(net.minecraft.world.level.block.Blocks.TERRACOTTA), WRAP = crumb(net.minecraft.world.level.block.Blocks.BONE_BLOCK);
 
-    private static void throwsUp(Guardian g, ParticleOptions what, double x, double y, double z, int n, double wide, double force) {
+    static void throwsUp(Guardian g, ParticleOptions what, double x, double y, double z, int n, double wide, double force) {
         var r = g.getRandom();
         for (int i = 0; i < n; i++) g.level().addParticle(what, x + r.nextGaussian() * wide, y + r.nextDouble() * wide, z + r.nextGaussian() * wide, r.nextGaussian() * force, force * (0.5 + r.nextDouble()), r.nextGaussian() * force);
     }
@@ -466,7 +474,7 @@ public final class GuardianClient {
         return new Floor(g.getY(), ParticleTypes.POOF, false);
     }
 
-    private static void ground(Guardian g, double x, double z, int n, float force) {
+    static void ground(Guardian g, double x, double z, int n, float force) {
         Floor f = floor(g, x, z);
         var r = g.getRandom();
         if (f.wet) {
@@ -479,7 +487,7 @@ public final class GuardianClient {
         }
     }
 
-    private static void burst(Guardian g, double x, double z, int n) {
+    static void burst(Guardian g, double x, double z, int n) {
         ground(g, x, z, n, 0.34f);
         Floor f = floor(g, x, z);
         var r = g.getRandom();
@@ -593,7 +601,7 @@ public final class GuardianClient {
     private record Jolt(long at, float force, float side) {}
     private static final List<Jolt> JOLTS = new ArrayList<>();
 
-    private static void shake(Vec3 from, float force, float far) {
+    static void shake(Vec3 from, float force, float far) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
         if (p == null) return;
@@ -663,7 +671,7 @@ public final class GuardianClient {
             Matrix4f at = stack.last().pose();
             Matrix3f turn = new Matrix3f(stack.last().normal());
             boolean falls = g.clip().name.equals("desmonta");                     // only the horse goes: he stays
-            shadowRadius = g.afoot() ? 0.9f : g.crowned() ? 2.4f : g.straw() ? 1.3f : g.crawls() ? 2.2f : g.king() ? 2.9f : 1.6f;
+            shadowRadius = g.kind.last() ? 3.2f : g.afoot() ? 0.9f : g.crowned() ? 2.4f : g.straw() ? 1.3f : g.crawls() ? 2.2f : g.king() ? 2.9f : 1.6f;
             shadowStrength = falls ? 1 : 1 - Mth.clamp(pose[Motion.GONE] * 1.3f, 0, 1);
             boolean shadow = TakenClient.shadows(), flat = com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix().m33() != 0;
             double far = entityRenderDispatcher.camera == null ? 0 : entityRenderDispatcher.distanceToSqr(g);
@@ -675,6 +683,7 @@ public final class GuardianClient {
             shape.draw(out, at, turn, bones, eye, light, overlay, pose[Motion.EYES], pose[Motion.GONE], g.knight(), falls ? mount(m) : null);
             if (!shadow) trail(g, partial, at, buffers);
             stack.popPose();
+            if (!shadow && g.kind.last()) LastClient.draw(g, partial, pose, stack, buffers);
             if (!s.ice.isEmpty()) ice(g, s, partial, stack, buffers, light);
             super.render(g, yaw, partial, stack, buffers, light);
         }
@@ -720,7 +729,7 @@ public final class GuardianClient {
             float t = time(g, s, c, partial);
             Guardian.Swing w = g.swing(t);
             if (w == null) return;
-            boolean fire = g.straw() && g.second();
+            boolean fire = g.straw() && g.second() || g.kind.look.equals("forja");
             int red = fire ? 255 : g.straw() ? 214 : 226, green = fire ? 150 : g.straw() ? 206 : 212, blue = fire ? 70 : g.straw() ? 176 : 180, bone = g.motion.bone(w.bone()), n = 11, last = 0;
             VertexConsumer out = buffers.getBuffer(RenderType.lightning());
             float[] p = new float[g.motion.width], a = null, b = null, root = null, x = w.a(), y = w.b();
@@ -728,7 +737,7 @@ public final class GuardianClient {
             for (int i = 0; i < n; i++) {
                 float u = t - i * 0.013f;
                 if (u < w.from()) break;
-                g.motion.sample(c, u, p);
+                g.sampled(c, u, p);
                 if (root == null) root = new float[] {p[0], p[1]};
                 float ox = p[0] - root[0], oz = p[1] - root[1], fade = 1 - i / (float) (n - 1);
                 float[] q = g.motion.point(p, bone, x[0], x[1], x[2]), r = g.motion.point(p, bone, y[0], y[1], y[2]);
@@ -750,7 +759,7 @@ public final class GuardianClient {
         private void trail(Guardian g, float partial, Matrix4f at, MultiBufferSource buffers) {
             Motion.Clip c = g.clip();
             Shown s = shown(g);
-            if (g.straw() || g.king()) { swing(g, s, c, partial, at, buffers); return; }
+            if (g.straw() || g.king() || g.kind.last()) { swing(g, s, c, partial, at, buffers); return; }
             if (c.trailTo <= 0 || s.clip != c) return;
             float t = time(g, s, c, partial);
             if (t < c.trailFrom || t > c.trailTo + 0.13f) return;

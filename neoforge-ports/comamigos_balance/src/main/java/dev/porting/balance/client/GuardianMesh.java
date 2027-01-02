@@ -186,7 +186,7 @@ final class GuardianMesh {
     // ---- from the recorded pose to the bones of the drawing ---------------------------------------------------------------------------------------------
 
     static void bones(Motion m, float[] s, float look, float tilt, float[] out) {
-        int head = m.bone("head"), jaw = -1, o = Motion.BONES + head * 7;
+        int head = java.util.Arrays.asList(m.bones).indexOf("head"), jaw = -1, o = Motion.BONES + Math.max(0, head) * 7;       // two of the last ones have no neck to turn
         float hx = s[o], hy = s[o + 1], hz = s[o + 2], ly = -look * Mth.DEG_TO_RAD, lx = tilt * Mth.DEG_TO_RAD;
         float[] t = turn(ly, lx);
         for (int b = 0; b < m.bones.length; b++) if (m.bones[b].equals("jaw") && java.util.Arrays.asList(m.bones).contains("litter")) jaw = b;

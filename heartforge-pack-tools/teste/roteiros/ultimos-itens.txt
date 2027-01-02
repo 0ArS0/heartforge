@@ -1,0 +1,50 @@
+# Os tres ultimos: coracoes na mao e na bolsa, ovos, oleo, a candeia do Peso, a bussola, a rachadura de perto.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd gamemode creative
+cmd heartforge tier set 8
+cmd give @s comamigos_balance:atlante_heart
+cmd give @s comamigos_balance:pedra_heart
+cmd give @s comamigos_balance:forja_heart
+cmd give @s comamigos_balance:o_peso_do_ceu_spawn_egg
+cmd give @s comamigos_balance:o_que_dormia_na_pedra_spawn_egg
+cmd give @s comamigos_balance:a_forja_de_coracoes_spawn_egg
+cmd give @s comamigos_balance:frasco_de_oleo_de_coracao[comamigos_balance:oleo_de="atlante"]
+cmd give @s comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"atlante_heart",heartforge_name:"Peso do Céu"}]
+wait 20
+inv
+wait 10
+shotgui itens-bolsa
+close
+cmd item replace entity @s weapon.mainhand with comamigos_balance:atlante_heart
+wait 20
+tip
+shot itens-mao-atlante
+cmd item replace entity @s weapon.mainhand with comamigos_balance:pedra_heart
+wait 20
+tip
+shot itens-mao-pedra
+cmd item replace entity @s weapon.mainhand with comamigos_balance:forja_heart
+wait 20
+tip
+shot itens-mao-forja
+cmd fill 3 -60 -6 3 -57 -6 comamigos_balance:fenda
+cmd tp @s 3.5 -60 -1 180 -10
+wait 20
+shot itens-fenda-dia
+cmd time set 18000
+wait 20
+shot itens-fenda-noite
+cmd recipe give @s comamigos_balance:tier_heart/tier_heart_8
+cmd recipe give @s comamigos_balance:wake/candeia_atlante
+cmd recipe give @s comamigos_balance:wake/oleo_atlante
+cmd recipe give @s comamigos_balance:boss_compass/attune_atlante_heart
+cmd loot spawn 0 -59 0 loot comamigos_balance:entities/a_forja_de_coracoes
+cmd loot spawn 0 -59 0 loot comamigos_balance:entities/o_peso_do_ceu
+cmd loot spawn 0 -59 0 loot comamigos_balance:entities/o_que_dormia_na_pedra
+cmd loot spawn 0 -59 0 loot comamigos_balance:chests/praca
+cmd summon comamigos_balance:o_peso_do_ceu 0 -60 -25
+wait 60
+shot itens-nome
+quit

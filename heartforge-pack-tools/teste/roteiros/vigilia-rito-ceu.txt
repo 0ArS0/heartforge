@@ -1,0 +1,107 @@
+# Vigilia com o oleo do Peso do Ceu, cumprida por um so: no fim ele esta de pe.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 14000
+cmd weather clear
+cmd difficulty normal
+cmd tp @s 200.5 -60 206.5 180 20
+wait 60
+cmd gamemode survival
+cmd effect give @s minecraft:saturation infinite 1 true
+cmd effect give @s minecraft:resistance infinite 4 true
+cmd item replace entity @s weapon.mainhand with comamigos_balance:candeia
+cmd tp @s 200.5 -60 202.5 180 50
+wait 10
+tip
+use
+wait 10
+cmd item replace entity @s weapon.mainhand with comamigos_balance:candeia[comamigos_balance:candeia_oleo={id:"comamigos_balance:oleo_de_coracao",amount:500,components:{"comamigos_balance:oleo_de":"atlante"}}]
+view 0
+cmd kill @e[type=item]
+cmd clear @s
+cmd item replace entity @s weapon.mainhand with comamigos_balance:candeia[comamigos_balance:candeia_oleo={id:"comamigos_balance:oleo_de_coracao",amount:500,components:{"comamigos_balance:oleo_de":"atlante"}}]
+cmd tp @s 200.5 -60 202.5 180 50
+wait 10
+use
+wait 30
+view 1
+cmd tp @s 200.50 -60 205.90 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 205.64 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 203.67 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 197.33 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 195.36 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 200.50 -60 205.90 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 205.64 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 203.67 -60 196.13 facing 200.5 -59 200.5
+wait 16
+shot ritoceu-vela-1
+cmd tp @s 197.33 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 195.36 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 200.50 -60 205.90 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 205.64 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 203.67 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 197.33 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 195.36 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 200.50 -60 205.90 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 205.64 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 203.67 -60 196.13 facing 200.5 -59 200.5
+wait 16
+shot ritoceu-vela-3
+cmd tp @s 197.33 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 195.36 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 200.50 -60 205.90 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 205.64 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 203.67 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 197.33 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 195.36 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 200.50 -60 205.90 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 205.64 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 203.67 -60 196.13 facing 200.5 -59 200.5
+wait 16
+shot ritoceu-vela-5
+cmd tp @s 197.33 -60 196.13 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 195.36 -60 202.17 facing 200.5 -59 200.5
+wait 16
+cmd tp @s 200.5 -60 211 180 5
+wait 60
+shot ritoceu-bate
+wait 30
+shot ritoceu-escuro
+wait 20
+shot ritoceu-levanta
+wait 20
+shot ritoceu-de-pe
+wait 80
+shot ritoceu-chama
+cmd execute as @e[type=comamigos_balance:o_peso_do_ceu] run data get entity @s Home
+cmd say CUMPRIDA
+cmd data get entity @s Inventory
+tip
+quit

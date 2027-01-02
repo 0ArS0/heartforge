@@ -113,6 +113,8 @@ class Atlante:
             return blend(P, ('chest', 1 - a), ('neck', a * (1 - b)), ('head', b))
         return blend(P, ({'collar': 'chest', 'papers': 'chest'}.get(name, name), 1.0))
 
+    apart = staticmethod(lambda n: n if n.startswith(('star', 'casca', 'lasca', 'chains', 'est', 'cor')) else '')      # what one day is not there hides nothing
+    rough = staticmethod(lambda n: n.startswith(('star', 'casca', 'lasca', 'chains')))      # broken stone: in the game, at half the detail
     alone = staticmethod(lambda n: n.startswith(('star', 'casca', 'lasca', 'chains', 'cor', 'est', 'ha', 'ft')))
     kind = staticmethod(lambda n: 3 if n in ('star', 'heart') or n.startswith(('casca', 'lasca', 'ha', 'fo', 'up')) else 2)
 
@@ -171,7 +173,8 @@ class Pedra:
     def bind(self, name, P, PIV):
         return blend(P, (name, 1.0))
 
-    alone = staticmethod(lambda n: True)
+    apart = alone = staticmethod(lambda n: n)
+    rough = staticmethod(lambda n: False)
     kind = staticmethod(lambda n: 2 if n in ('olho', 'iris') else 3)
 
 
@@ -226,6 +229,8 @@ class Forja:
             return blend(P, ('torso', 1.0))
         return blend(P, ({'anvil': 'base', 'martelo': 't1c', 'tenaz': 't2c', 'concha': 't3c', 'chave': 't4c'}.get(name, name), 1.0))
 
+    rough = staticmethod(lambda n: n in ('anvil', 't1', 't2', 't3', 't4', 'brR', 'brL', 'anR', 'anL', 'martelo', 'sino') or n.startswith(('veia', 'preso', 'chamine')))
+    apart = staticmethod(lambda n: n if n in ('alabarda', 'sino', 'foice', 'espada', 'coracao', 'martelo', 'tenaz', 'concha', 'chave') or n.startswith(('veia', 'preso')) else '')
     alone = staticmethod(lambda n: n not in ('torso', 'anvil', 'coracao', 'cara'))
     kind = staticmethod(lambda n: 2 if n == 'cara' else 3)
 
@@ -233,39 +238,54 @@ class Forja:
 WHO = {'atlante': Atlante, 'pedra': Pedra, 'forja': Forja}
 
 
-def build(jar, who):
+def paint(b, name, p, whole, hot, metal):
+    """Every face of a piece with its colour and what it is (1 metal, 2 and 3 what burns)."""
+    F = R.faces(p.m)
+    i = tuple(F[:, :3].T)
+    mat = p.m[i].astype(int)
+    own = R.blur(np.pad((p.m > 0).astype(np.float32), 3), 3)[3:-3, 3:-3, 3:-3]
+    dark = (own if b.alone(name) else np.maximum(own, 0.5 * own + 0.5 * whole))[i]
+    lit = np.round(np.clip(1.02 - 0.72 * (dark - 0.40) + 0.085 * p.l[i], 0.30, 1.35) * 12) / 12
+    ax = F[:, 3] // 2
+    u, t = np.where(ax == 0, F[:, 2], F[:, 0]) % 16, np.where(ax == 1, F[:, 2], -F[:, 1] - 1) % 16
+    rgb, shine = b.tex[mat, t, u], hot[mat]
+    rgb = np.where(shine[:, None], rgb, rgb * lit[:, None])
+    return F, rgb, np.where(shine, b.kind(name), np.where(metal[mat], 1, 0))
+
+
+def ready(who):
+    """The guardian, his bones in place: -> him, how each corner follows them, and the whole of what shades itself."""
     b = WHO[who]()
-    HALF = b.half
-    v, tex = b.pieces, b.tex
     R.BONES, R.IDX = b.bones, {q[0]: i for i, q in enumerate(b.bones)}
     PIV = {q[0]: np.array(q[2], float) for q in b.bones}
     Soft.all.clear()
     b.softs()
     soft = {s.name: s for s in Soft.all}
-    nets = lambda n, P: soft[n].bind(P) if n in soft else b.bind(n, P, PIV)
     full = None
-    for n, p in v.parts.items():
+    for n, p in b.pieces.parts.items():
         if not b.alone(n):
             full = p.m > 0 if full is None else full | (p.m > 0)
-    full = next(iter(v.parts.values())).m < 0 if full is None else full
+    full = next(iter(b.pieces.parts.values())).m < 0 if full is None else full
     whole = R.blur(np.pad(full.astype(np.float32), 3), 3)[3:-3, 3:-3, 3:-3]
+    return b, lambda n, P: soft[n].bind(P) if n in soft else b.bind(n, P, PIV), whole, *(np.isin(np.arange(64), [b.ids[m] for m in q]) for q in (b.hot, b.metal))
+
+
+def pieces(jar, who, out):
+    """For assar.py: what the game draws of him."""
+    b, nets, whole, hot, metal = ready(who)
+    out += [(n, p, *paint(b, n, p, whole, hot, metal)) for n, p in b.pieces.parts.items() if (p.m > 0).any()]
+    R.Soft = Soft
+    return nets
+
+
+def build(jar, who):
+    b, nets, whole, hot, metal = ready(who)
+    HALF, v = b.half, b.pieces
     pal, rec, count = R.Palette(), [], {}
-    hot = np.isin(np.arange(64), [b.ids[m] for m in b.hot])
-    metal = np.isin(np.arange(64), [b.ids[m] for m in b.metal])
     for name, p in v.parts.items():
         if not (p.m > 0).any():
             continue
-        F = R.faces(p.m)
-        i = tuple(F[:, :3].T)
-        mat = p.m[i].astype(int)
-        own = R.blur(np.pad((p.m > 0).astype(np.float32), 3), 3)[3:-3, 3:-3, 3:-3]
-        dark = (own if b.alone(name) else np.maximum(own, 0.5 * own + 0.5 * whole))[i]
-        lit = np.round(np.clip(1.02 - 0.72 * (dark - 0.40) + 0.085 * p.l[i], 0.30, 1.35) * 12) / 12
-        ax = F[:, 3] // 2
-        u, t = np.where(ax == 0, F[:, 2], F[:, 0]) % 16, np.where(ax == 1, F[:, 2], -F[:, 1] - 1) % 16
-        rgb, shine = tex[mat, t, u], hot[mat]
-        rgb = np.where(shine[:, None], rgb, rgb * lit[:, None])
-        kind = np.where(shine, b.kind(name), np.where(metal[mat], 1, 0))
+        F, rgb, kind = paint(b, name, p, whole, hot, metal)
         vox, back = np.unique(F[:, :3], axis=0, return_inverse=True)
         B, W = nets(name, vox + p.o + 0.5)
         G = F.copy()

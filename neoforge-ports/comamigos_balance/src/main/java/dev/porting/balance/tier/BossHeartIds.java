@@ -52,7 +52,8 @@ public final class BossHeartIds {
             "doppelganger_heart",
             "obsidilith_heart",
             "orchid_queen_heart",
-            "minotaur_heart", "cavaleiro_heart", "sineiro_heart", "coroado_heart", "espantalho_heart", "rei_heart"
+            "minotaur_heart", "cavaleiro_heart", "sineiro_heart", "coroado_heart", "espantalho_heart", "rei_heart",
+            "atlante_heart", "pedra_heart", "forja_heart"
     };
 
     public static final BossHeartItem.Def[] DEFS = {
@@ -108,6 +109,9 @@ public final class BossHeartIds {
             new BossHeartItem.Def("sineiro_heart", 3, false, new String[]{"water_breathing:0", "resistance:0"}, new String[]{"mining_fatigue:0"}),
             new BossHeartItem.Def("coroado_heart", 4, false, new String[]{"strength:1", "absorption:1"}, new String[]{"slowness:0", "hunger:0"}),
             new BossHeartItem.Def("espantalho_heart", 4, false, new String[]{"speed:0", "regeneration:0"}, new String[]{"weakness:0"}),
-            new BossHeartItem.Def("rei_heart", 5, false, new String[]{"health_boost:2", "resistance:1"}, new String[]{"hunger:1", "slowness:0"})
+            new BossHeartItem.Def("rei_heart", 5, false, new String[]{"health_boost:2", "resistance:1"}, new String[]{"hunger:1", "slowness:0"}),
+            new BossHeartItem.Def("atlante_heart", 7, false, new String[]{"strength:1", "resistance:1"}, new String[]{"slowness:1"}),
+            new BossHeartItem.Def("pedra_heart", 8, false, new String[]{"absorption:2", "resistance:1", "night_vision:0"}, new String[]{"weakness:0"}),
+            new BossHeartItem.Def("forja_heart", 8, false, new String[]{"strength:2", "fire_resistance:0", "health_boost:3"}, new String[]{"hunger:2", "slowness:0"})
     };
 }

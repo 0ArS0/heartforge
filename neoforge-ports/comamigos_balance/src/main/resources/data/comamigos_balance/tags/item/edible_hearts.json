@@ -231,6 +231,18 @@
   {
    "id": "comamigos_balance:rei_heart",
    "required": false
+  },
+  {
+   "id": "comamigos_balance:atlante_heart",
+   "required": false
+  },
+  {
+   "id": "comamigos_balance:pedra_heart",
+   "required": false
+  },
+  {
+   "id": "comamigos_balance:forja_heart",
+   "required": false
   }
  ]
 }

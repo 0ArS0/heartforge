@@ -112,6 +112,7 @@ public final class Wake {
         WHO.put("coroado", Guardians.CROWNED);
         WHO.put("espantalho", Guardians.STRAW);
         WHO.put("rei", Guardians.KING);
+        WHO.put("atlante", Guardians.SKY);
     }
     public static final List<String> NAMES = List.copyOf(WHO.keySet());
 

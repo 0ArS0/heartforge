@@ -1,0 +1,85 @@
+# o_que_dormia_na_pedra: a luta inteira num chao liso: golpes, mudancas de fase, queda.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 14000
+cmd weather clear
+cmd difficulty normal
+cmd kill @e[type=!player]
+cmd fill -40 -61 -40 0 -61 0 minecraft:end_stone
+cmd fill -40 -61 0 0 -61 40 minecraft:end_stone
+cmd fill 0 -61 -40 40 -61 0 minecraft:end_stone
+cmd fill 0 -61 0 40 -61 40 minecraft:end_stone
+cmd gamemode survival
+cmd attribute @s minecraft:generic.max_health base set 1000
+cmd effect give @s minecraft:instant_health 1 20
+cmd effect give @s minecraft:saturation infinite 1 true
+cmd tp @s 0 -60 17 180 -8
+cmd summon comamigos_balance:o_que_dormia_na_pedra 0 -60 0
+view 1
+wait 30
+shot pedra-desafio
+wait 90
+cmd tp @s -15 -60 -2 -98 -8
+cmd effect give @s minecraft:instant_health 1 20
+wait 70
+burst pedra-f1-0 5
+wait 60
+cmd tp @s 4 -60 -9 24 -8
+cmd effect give @s minecraft:instant_health 1 20
+wait 70
+burst pedra-f1-1 5
+wait 60
+cmd tp @s 13 -60 6 115 -8
+cmd effect give @s minecraft:instant_health 1 20
+wait 70
+burst pedra-f1-2 5
+wait 60
+cmd tp @s -4 -60 7 210 -8
+cmd effect give @s minecraft:instant_health 1 20
+wait 70
+burst pedra-f1-3 5
+wait 60
+cmd tp @s 0 -60 14 180 -8
+cmd effect give @s minecraft:instant_health 1 20
+wait 70
+burst pedra-f1-4 5
+wait 60
+cmd damage @e[type=comamigos_balance:o_que_dormia_na_pedra,limit=1] 240 minecraft:player_attack by @s
+wait 60
+burst pedra-muda1 9
+wait 240
+cmd data get entity @e[type=comamigos_balance:o_que_dormia_na_pedra,limit=1] Health
+cmd tp @s 4 -60 -9 24 -8
+cmd effect give @s minecraft:instant_health 1 20
+wait 70
+burst pedra-f2-0 5
+wait 60
+cmd tp @s 13 -60 6 115 -8
+cmd effect give @s minecraft:instant_health 1 20
+wait 70
+burst pedra-f2-1 5
+wait 60
+cmd tp @s -4 -60 7 210 -8
+cmd effect give @s minecraft:instant_health 1 20
+wait 70
+burst pedra-f2-2 5
+wait 60
+cmd tp @s 0 -60 14 180 -8
+cmd effect give @s minecraft:instant_health 1 20
+wait 70
+burst pedra-f2-3 5
+wait 60
+cmd tp @s -15 -60 -2 -98 -8
+cmd effect give @s minecraft:instant_health 1 20
+wait 70
+burst pedra-f2-4 5
+wait 60
+cmd damage @e[type=comamigos_balance:o_que_dormia_na_pedra,limit=1] 218 minecraft:player_attack by @s
+wait 40
+burst pedra-queda 9
+wait 330
+shot pedra-fim
+cmd data get entity @e[type=comamigos_balance:o_que_dormia_na_pedra,limit=1] Health
+wait 20
+quit

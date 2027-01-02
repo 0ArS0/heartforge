@@ -69,16 +69,17 @@ public final class BossHearts extends SimpleJsonResourceReloadListener {
         ResourceLocation type = EntityType.getKey(boss.getType());
         ItemStack drop = DROPS.get(type);
         boolean obsidilith = type.toString().equals("bosses_of_mass_destruction:obsidilith");
-        if (drop == null && !obsidilith) return;
+        if (drop == null && !obsidilith && !(boss instanceof dev.porting.balance.guardian.Guardian)) return;
         if (boss instanceof dev.porting.balance.guardian.Guardian g && !g.gone()) return;      // he is still falling: what he leaves is there when he is gone
         if (DONE.putIfAbsent(boss.getUUID(), Boolean.TRUE) != null) return;
 
         if (obsidilith) {
-            if (Tiers.current(level.getServer()) >= TierData.MAX) Tiers.victory(level.getServer());
+            if (Tiers.current(level.getServer()) >= TierData.MAX) dev.porting.balance.guardian.Rift.wakes(level, boss.position());      // it was only the lid
             else level.getServer().getPlayerList().broadcastSystemMessage(Component.translatableWithFallback(
-                    "comamigos_balance.victory.too_early", "O Obsidilith caiu, mas o grupo ainda não alcançou o %s: a vitória não conta.",
+                    "comamigos_balance.victory.too_early", "O Obsidilith caiu, e a pedra não se abriu: o que dorme nela só acorda no %s.",
                     Tiers.name(TierData.MAX)).withStyle(ChatFormatting.GRAY), false);
         }
+        if (type.toString().equals("comamigos_balance:a_forja_de_coracoes")) Tiers.victory(level.getServer());
         if (drop == null) return;
 
         // The heart drops on the ground where the boss fell, like any loot. It counts when a player brought the boss

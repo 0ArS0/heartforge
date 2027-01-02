@@ -1366,6 +1366,83 @@ def rei():
     return v
 
 
+def atlante():
+    """The Weight of the Sky: stone that was a wall, and between its fingers the star that fell on him and that he never put down."""
+    v = muscle(fresh(75), 'ash', 0.3, pipes='rock')
+    shards(v, 'ash', 40, 2.6, 0.42, lvl=0.3)
+    paint(v, *ALL, lambda x, y, z: v.noise(x, y, z, 3.4) > 0.70, 'moss', -0.6)
+    v.ball((0, 21.6, 1.4), (7.4, 7.2, 7.0), 'black', 0.4, rough=0.5)                # the star
+    cracks = [[(-5.6, 24.6), (-2.6, 22.4), (0.4, 24.0), (3.2, 21.4), (6.2, 23.0)], [(-2.6, 22.4), (-3.4, 18.6), (-1.0, 16.4)], [(3.2, 21.4), (2.0, 18.4), (4.4, 16.8)], [(0.4, 24.0), (-0.6, 27.6)], [(3.2, 21.4), (0.2, 20.2), (-2.9, 20.4)]]
+    rune(v, cracks, 'glass', 0.66, 1.4, sink=True)
+    for s in (1, -1):                                                    # the fingers that hold it up
+        for k, (a, b, c) in enumerate((((6.6, 11.4, 5.0), (8.6, 17.0, 6.6), (5.4, 21.4, 7.9)), ((8.6, 12.4, 1.4), (10.6, 18.6, 3.0), (7.4, 24.6, 4.8)), ((8.0, 12.0, -3.2), (10.2, 19.0, -2.6), (7.2, 25.4, -0.8)))):
+            f = lambda q: (q[0] * s, q[1], q[2])
+            halo(v, lambda: cord(v, [f(a), f(b), f(c)], lambda t: 1.9 - 0.75 * t, 'ash', lambda t, x, y, z: 0.4 + 1.0 * np.sin(t * 15) ** 2), 1.5)
+            v.ball(f(b), (1.9, 1.3, 1.9), 'gold', 0.8)
+    halo(v, lambda: cord(v, [(-8.2, 9.6, 4.6), (-3.6, 8.2, 8.6), (2.4, 8.0, 8.8), (8.0, 9.8, 4.4)], (1.0, 1.0), 'gold', lambda t, x, y, z: 0.4 + 1.0 * np.sin(t * 40)), 1.5)        # what is left of his belt
+    for x in (-5.4, 0.0, 5.0):
+        v.ball((x, 8.3, (front(v, x, 8.3) or 8) + 0.3), (1.3, 1.3, 0.7), 'bronze', 1.4)
+    for x, y, z, r in ((-12.4, 27.0, 1.0, 1.7), (12.0, 28.4, -1.0, 1.5), (-4.0, 30.2, 0.0, 1.2), (13.4, 21.0, 3.0, 1.2)):        # what it pulls stays round it
+        v.ball((x, y, z), (r, r * 0.85, r), 'black', 1.0, rough=0.6)
+        halo(v, lambda: cord(v, [(x, y, z), (x * 0.45, 21.6 + (y - 21.6) * 0.5, z * 0.5)], lambda t: 0.3 + 0.3 * t, 'glass', 0.2), 0.4)
+    return v
+
+
+def pedra():
+    """What Slept in the Stone: the lid is open, and it looks."""
+    v = muscle(fresh(76), 'obs', 0.0, pipes='obs')
+    shards(v, 'obs', 30, 3.6, 0.5, lvl=1.0)
+    lid = lambda k: lambda x, y, z: (np.abs(x) / (4.6 * k)) ** 1.5 + (np.abs(y - 12.4) / (8.4 * k)) ** 1.5 < 1
+    for _ in range(5):
+        v.m[_skin(v) & lid(1.0)(*grid(v)) & (grid(v)[2] > 0.5)] = 0
+    paint(v, *ALL, lambda x, y, z: lid(1.15)(x, y, z) & (z > 0), 'pit', -0.8)
+    z = (front(v, 0, 12.4) or 2) + 0.4
+    v.where((-5, 3, z - 4), (5, 22, z + 3), lambda x, y, c: lid(0.9)(x, y, c) & (c < z + 1.9 - 0.05 * x * x - 0.03 * (y - 12.4) ** 2), 'snow', lambda x, y, c: 1.0 - 0.10 * np.abs(y - 12.4) - 0.3 * np.abs(x))        # the white of it
+    paint(v, *ALL, lambda x, y, c: (c > 0) & (np.hypot(x, (y - 12.4) * 0.85) < 3.2) & lid(0.9)(x, y, c), 'violet', 1.0)
+    paint(v, *ALL, lambda x, y, c: (c > 0) & (np.hypot(x, (y - 12.4) * 0.85) < 2.5) & lid(0.9)(x, y, c), 'eye', 2.0)
+    paint(v, *ALL, lambda x, y, c: (c > 0) & ((x / 0.85) ** 2 + ((y - 12.4) / 2.7) ** 2 < 1), 'pit', -2.0)
+    for s in (1, -1):                                                    # the slabs that were shut over it, standing off
+        for y0, y1, x0, w in ((16.6, 25.6, 6.4, 1.9), (8.0, 19.0, 9.4, 1.7), (2.6, 11.0, 6.8, 1.6)):
+            halo(v, lambda: v.where((x0 * s - 4, y0 - 1, -4), (x0 * s + 4, y1 + 1, 9), lambda x, y, c: (np.abs(x - s * (x0 + 0.16 * (y - y0))) < w) & (np.abs(c - 4.4 + 0.25 * np.abs(y - 12.4)) < 1.25) & (y > y0 + 0.5 * np.abs(x - x0 * s)) & (y < y1 - 0.7 * np.abs(x - x0 * s)), 'obs', lambda x, y, c: 2.0 + 1.2 * (c > 4) - 0.1 * (y1 - y)), 1.2)
+            rune(v, [[(s * (x0 + 0.16 * 2.5), y0 + 2.5), (s * (x0 + 0.16 * (y1 - y0 - 2.5)), y1 - 2.5)], [(s * (x0 - 0.5), (y0 + y1) / 2), (s * (x0 + 1.9), (y0 + y1) / 2 + 1.1)]], 'violet', 0.5, 1.4, sink=True)
+    halo(v, lambda: ring(v, (0, 13.8, -2.6), (0.16, 0.22, 1), 12.6, 0.85, 'gold', 0.8), 1.2)                # the ring that kept it
+    for a in range(0, 360, 45):
+        v.ball((12.6 * math.cos(math.radians(a)), 13.8 + 12.3 * math.sin(math.radians(a)), -2.8), (1.2, 1.2, 1.2), 'bronze', 1.2)
+    return v
+
+
+def forja():
+    """The Forge of Hearts: the heart all the others were beaten out of. Half is flesh, half is the furnace, and it is lit."""
+    v = muscle(fresh(77), 'meat', 1.0, pipes='iron', veins='vein')
+    plate = lambda x, y, z: (x > 1.6 + 1.6 * np.sin(y * 0.55)) | (y < 5.0)
+    paint(v, *ALL, plate, 'iron', 0.2)
+    relief(v, lambda x, y, z: plate(x, y, z) & ((np.abs((y * 1.0) % 5.2 - 2.6) < 0.26) | (np.abs((x + 0.4 * y) % 6.4 - 3.2) < 0.26)))
+    mouth = lambda k: lambda x, y, z: (np.abs(x - 1.0) < 4.5 * k) & (y > 7.0 - 1.0 * (k - 1)) & (y < 7.0 + 6.8 * k * np.sqrt(np.clip(1 - ((x - 1.0) / (4.6 * k)) ** 2, 0, 1)) + 1.4)
+    for _ in range(6):
+        v.m[_skin(v) & mouth(1.0)(*grid(v)) & (grid(v)[2] > 0.5)] = 0
+    paint(v, *ALL, lambda x, y, z: mouth(1.05)(x, y, z) & (z > 0), 'lava', 0.0)
+    paint(v, *ALL, lambda x, y, z: mouth(1.05)(x, y, z) & (z > 0) & (y < 9.6), 'fire', 1.8)
+    for x, h in ((-1.8, 4.4), (0.8, 6.2), (3.4, 4.0)):
+        v.where((x - 2, 7, 1), (x + 2, 8 + h, 8), lambda a, b, c: np.hypot(a - x - 0.5 * np.sin(b), (c - 4.4) * 0.8) < 1.5 * (1 - (b - 7) / h), 'fire', lambda a, b, c: 2.6 - 0.35 * (b - 7))
+    z = (front(v, 6.8, 9) or 6)
+    frame = [(-4.2, 6.8, 7.4), (-4.2, 10.6, 7.6), (-2.6, 14.0, 7.8), (1.0, 15.8, 8.0), (4.6, 14.0, 7.6), (6.2, 10.6, 7.0), (6.2, 6.8, 6.8)]
+    halo(v, lambda: cord(v, frame, (1.25, 1.25), 'brass', lambda t, x, y, c: 0.4 + 0.9 * np.sin(t * 50)), 1.6)
+    halo(v, lambda: cord(v, [frame[0], (1.0, 6.2, 8.4), frame[-1]], (1.1, 1.1), 'iron', 0.8), 1.3)
+    for x in (-2.0, 0.0, 2.0, 4.0):
+        halo(v, lambda: cord(v, [(x, 6.6, 7.8), (x, 9.6, 7.8)], (0.42, 0.42), 'steel', 0.4), 0.8)
+    for s, P in ((1, [(5.0, 20.0, -1), (7.0, 25.0, -1), (7.2, 30.4, -1)]), (-1, [(-4.4, 20.4, -2), (-5.2, 24.0, -2), (-5.0, 27.2, -2)])):        # chimneys where there were veins
+        pipe(v, P, 2.3, 2.0, 'iron', (0.0, 1.6), rings=3)
+        v.ball(P[-1], (1.5, 0.9, 1.5), 'hot', 2.0)
+    chain(v, [(-10.6, 17.6, 3.0), (-5.4, 18.0, 8.4), (0.6, 18.4, 8.2), (6.4, 17.2, 7.4), (10.4, 14.4, 2.0)], 'steel', 1.0)
+    chain(v, [(-9.4, 6.4, 3.0), (-6.4, 3.6, 7.2), (-1.0, 2.6, 7.0), (4.4, 3.2, 5.6)], 'steel', 0.9)
+    for x, y, m in ((-7.4, 14.0, 'aqua'), (-8.4, 10.4, 'jade'), (-6.4, 7.6, 'amber')):        # three that were not taken out of it yet
+        q = (front(v, x, y) or 4)
+        halo(v, lambda: v.ball((x, y, q + 0.4), (1.25, 1.35, 1.1), m, 1.4), 1.2)
+    for x, y in ((8.6, 18.6), (9.6, 9.0), (7.6, 4.6), (3.6, 20.4)):
+        bolt(v, x, y, 'gold')
+    return v
+
+
 def _candeia(full):
     """The Lamp of the Unburied: ribs closed over a phial, black iron, and around the foot one token of each of the five who were never laid to rest."""
     v = fresh(80)
@@ -1428,7 +1505,7 @@ def candeia_acesa():
 
 NAMES = ('vampire_baron wither ignis kraken cogwork gaia abaddon alpha_werewolf amarok ancient_remnant ashlord black_charro bonescaller cornelia cyclops dead_king doppelganger dread_lich dread_queen dwarf_king '
          'ender_dragon ender_guardian frostmaw gauntlet harbinger helvar krampus leviathan lord_pumpkinhead maledictus maze_mother minotaur monstrosity night_lich '
-         'obsidilith orchid_queen sandworm scorched_sentinel sculptor scylla sea_serpent tyros umvuthi void_blossom warborn_aegis warden wroughtnaut yeti cavaleiro sineiro coroado espantalho rei').split()
+         'obsidilith orchid_queen sandworm scorched_sentinel sculptor scylla sea_serpent tyros umvuthi void_blossom warborn_aegis warden wroughtnaut yeti cavaleiro sineiro coroado espantalho rei atlante pedra forja').split()
 HEARTS = {n: globals()[n] for n in NAMES if n in globals()}
 THINGS = {'candeia': candeia, 'candeia_acesa': candeia_acesa}                # not hearts, but made and held like them
 

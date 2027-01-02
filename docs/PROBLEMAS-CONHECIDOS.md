@@ -446,3 +446,24 @@ pegada em `espantalho_foice.js`. Mudou um movimento dele, a escultura ou os osso
 
 É o cliente de teste, não o jogo da pessoa: a janela mostra o limite de memória (3g). Nome de mod com espaço na lista do
 `cliente-leve.sh` vira dois filtros, e um filtro curto como "1" carrega o pack quase inteiro.
+
+## Árvore nascendo dentro de uma morada
+
+A mata é plantada depois das construções: todo bloco de grama ou terra a céu aberto dentro da arena pode receber uma árvore. Em
+`looks3d/lugar.py`, `square()` cobre a terra da arena com tapete de musgo e pedra musgosa. Terreno plano não mostra isso: confira com
+`HF_TERRENO`.
+
+## O jogo cai ao abrir com `duplicate key`
+
+`Map.ofEntries` e `Map.of` não aceitam a mesma chave duas vezes, e isso só aparece ao carregar, não ao compilar. Antes de acrescentar um
+chefe em `BossTrial` ou `Wake`, procure o nome dele no arquivo.
+
+## O Obsidilith deixa um pilar onde morre
+
+O que sai da pedra (`guardian/Rift.java`, `wakes`) não pode nascer no mesmo ponto: o pilar de obsidiana cresce dentro dele. Ele aparece
+até seis blocos na direção da pessoa mais perto.
+
+## A Forja de Corações depois da vitória
+
+A dimensão `a_forja` tem uma sala só. Ela volta a acender 72000 tiques depois da queda, e só quando não há ninguém lá dentro. Quem sai
+volta ao ponto em que entrou; se não houver registro, vai para onde acordaria.

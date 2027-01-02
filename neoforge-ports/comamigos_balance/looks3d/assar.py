@@ -1,6 +1,6 @@
 """Turns the sculpture of a guardian into what the game draws: faces joined into rectangles, one painted sheet, and the bones each corner follows.
 Near: every voxel. Far and for the shadows: the same body at half the detail. The movements come from assar.js.
-usage: python assar.py cavaleiro|andante|sineiro|coroado|gelo|espantalho|rei <game jar> <out dir>"""
+usage: python assar.py cavaleiro|andante|sineiro|coroado|gelo|espantalho|rei|atlante|pedra|forja <game jar> <out dir>"""
 import gzip
 import os
 import struct
@@ -101,11 +101,12 @@ def bury(pieces):
     return out
 
 
-def bake(pieces, bind, index, sheet, half, soft):
+def bake(pieces, bind, index, sheet, half, soft, rough=lambda n: False):
     hard, loose = {}, []
     for name, p, F, col, kind in pieces:
         s = 1
-        if half:
+        was = sum(map(len, hard.values())), len(loose)
+        if half or rough(name):
             thin = (p.m > 0).sum() < 900
             F, col, kind = halve(F, col, kind, p.m, thin)
             s = 2
@@ -144,6 +145,8 @@ def bake(pieces, bind, index, sheet, half, soft):
                         hard.setdefault((index[int(B[0, 0])], d), []).append(rec)
                     else:
                         loose.append(rec)
+        if not half and sum(map(len, hard.values())) + len(loose) - sum(was) > 1500:
+            print('  ', name, sum(map(len, hard.values())) - was[0], len(loose) - was[1])
     return hard, loose
 
 
@@ -182,11 +185,17 @@ if __name__ == '__main__':
         Q.build(jar, pieces)
         bind = Q.binding
         pieces = [(n, p, F, col, np.where(k & 16, 3, k & 7)) for n, p, F, col, k in pieces]
+    elif who in ('atlante', 'pedra', 'forja'):
+        import ultimos_rig as Q
+        bind = Q.pieces(jar, who, pieces)
     else:
         R.build(jar, pieces)
         bind = R.binding
     if who in ('espantalho', 'rei'):                                               # what one day is not there hides nothing: each of them by itself
         whole = lambda n: n if n.startswith(('crow', 'voo', 'asa', 'jar')) or n == 'litter' else n[-2:] if n.startswith(('car', 'cab', 'leg')) and n != 'legs' else ''
+    if who in ('atlante', 'pedra', 'forja'):
+        whole = Q.WHO[who].apart
+    if who in ('espantalho', 'rei', 'atlante', 'pedra', 'forja'):
         pieces = [q for g in sorted({whole(n) for n, *_ in pieces}) for q in bury([t for t in pieces if whole(t[0]) == g])]
     elif who != 'gelo':
         pieces = bury(pieces)
@@ -195,7 +204,7 @@ if __name__ == '__main__':
     nodes = 0 if who == 'gelo' else sum(s.rows * s.cols for s in R.Soft.all)
     index = {i: k for k, i in enumerate(kept)} | {len(names) + i: len(kept) + i for i in range(nodes)}
     sheet = Sheet(512)
-    near, far = (bake(pieces, bind, index, sheet, h, len(names)) for h in (False, True))
+    near, far = (bake(pieces, bind, index, sheet, h, len(names), Q.WHO[who].rough if who in ('atlante', 'pedra', 'forja') else lambda n: False) for h in (False, True))
     at, im = sheet.lay()
     rest = [b''.join((struct.pack('>2s', b'M2'), struct.pack('>HH', im.shape[1], im.shape[0])))]
     for hard, loose in (near, far):

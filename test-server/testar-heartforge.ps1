@@ -183,6 +183,12 @@ if ($done) {
       @{ Cmd = "list";                    Expect = 'There are \d+ of a max';         What = "servidor responde" },
       @{ Cmd = "summon comamigos_balance:cavaleiro_sem_juramento 0 100 0"; Expect = 'Summoned|Invocou'; What = "o Cavaleiro sem Juramento pode ser invocado" },
       @{ Cmd = "summon comamigos_balance:sineiro_afogado 0 100 0"; Expect = 'Summoned|Invocou'; What = "o Sineiro Afogado pode ser invocado" },
+      @{ Cmd = "summon comamigos_balance:coroado_do_inverno 0 100 0"; Expect = 'Summoned|Invocou'; What = "o Inverno Cativo pode ser invocado" },
+      @{ Cmd = "summon comamigos_balance:guarda_da_seara 0 100 0"; Expect = 'Summoned|Invocou'; What = "a Fome de Palha pode ser invocado" },
+      @{ Cmd = "summon comamigos_balance:rei_nao_posto 0 100 0"; Expect = 'Summoned|Invocou'; What = "o Rei da Ultima Gota pode ser invocado" },
+      @{ Cmd = "summon comamigos_balance:o_peso_do_ceu 0 100 0"; Expect = 'Summoned|Invocou'; What = "o Peso do Ceu pode ser invocado" },
+      @{ Cmd = "summon comamigos_balance:o_que_dormia_na_pedra 0 100 0"; Expect = 'Summoned|Invocou'; What = "o Que Dormia na Pedra pode ser invocado" },
+      @{ Cmd = "summon comamigos_balance:a_forja_de_coracoes 0 100 0"; Expect = 'Summoned|Invocou'; What = "a Forja de Coracoes pode ser invocado" },
       @{ Cmd = "datapack list enabled";   Expect = 'comamigos_balance|Heartforge';   What = "datapack interno do Heartforge ativo" },
       @{ Cmd = "heartforge tier get";     Expect = '^Tier \d';                       What = "comandos do mod registrados" },
       @{ Cmd = "neoforge tps";            Expect = 'TPS';                            What = "tick do servidor" }

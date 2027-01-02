@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "comamigos_balance:praca_onde_o_ceu_caiu",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 30,
+    "separation": 12,
+    "salt": 418203922
+  }
+}

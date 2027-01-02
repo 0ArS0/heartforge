@@ -106,11 +106,11 @@ public final class Tiers {
             p.connection.send(new ClientboundSetTitleTextPacket(Component.translatableWithFallback(
                     "comamigos_balance.victory.title", "VITÓRIA").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)));
             p.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatableWithFallback(
-                    "comamigos_balance.victory.subtitle", "O Obsidilith caiu. A jornada está completa!").withStyle(ChatFormatting.GOLD)));
+                    "comamigos_balance.victory.subtitle", "A Forja se calou. A jornada está completa!").withStyle(ChatFormatting.GOLD)));
             p.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.MASTER, 1f, 0.8f);
         }
         server.getPlayerList().broadcastSystemMessage(Component.translatableWithFallback("comamigos_balance.victory.chat",
-                "O Obsidilith foi derrotado! O grupo completou a campanha.").withStyle(ChatFormatting.LIGHT_PURPLE), false);
+                "A Forja de Corações se calou. O grupo chegou ao fim da jornada.").withStyle(ChatFormatting.LIGHT_PURPLE), false);
     }
 
     /**

@@ -48,11 +48,23 @@ public final class Wave {
                 yield all;
             }
             case "nevasca" -> List.of(new Wave(false, true, here, null, 1.2f, 13, 11.5f, 0.9f));
-            case "desaba" -> g.king() ? List.of(new Wave(false, false, here.add(g.turned(0, 0, 44)), null, 1.6f, 11, 9.5f, 0.55f)) : List.of();    // the litter falls on its front: the sand runs
+            case "batida" -> List.of(new Wave(false, false, here, null, 2.4f, 8.5f, 11 + 4 * e.force(), 0.55f * Math.max(0.8f, e.force())));       // the heart of the forge: the ground jumps with it
+            case "martelo" -> {
+                if (g.kind != Guardian.Kind.EMBER && g.kind != Guardian.Kind.BARE) yield List.of();
+                Vec3 at = g.position().add(g.turned(e.x(), 0, e.z()));
+                List<Wave> all = new java.util.ArrayList<>();
+                for (float a : new float[] {-30, 0, 30}) all.add(new Wave(true, false, at, g.turned((float) Math.sin(Math.toRadians(a)) * 16, 0, (float) Math.cos(Math.toRadians(a)) * 16), 1.2f, 12, 15, 0.6f));
+                yield all;
+            }
+            case "pisa" -> g.kind == Guardian.Kind.SKY ? List.of(new Wave(false, false, g.spot(e), null, 0.5f, 9.5f, 8, 0.55f)) : List.of();
+            case "desaba" -> g.kind == Guardian.Kind.SKY || g.kind == Guardian.Kind.FREE ? List.of(new Wave(false, false, g.spot(e), null, 1.4f, 10, 4 + 4 * e.force(), 0.55f)) : g.king() ? List.of(new Wave(false, false, here.add(g.turned(0, 0, 44)), null, 1.6f, 11, 9.5f, 0.55f)) : List.of();    // the litter falls on its front: the sand runs
             case "estoura" -> List.of(new Wave(false, false, here, null, 5.5f, 12, 13, 0.6f));
             default -> List.of();
         };
     }
+
+    /** Once her heart is out it does not stop: every two seconds of the world, on both sides. */
+    public static Wave beat(Guardian g) { return new Wave(false, false, g.position(), null, 2.4f, 8, 11, 0.4f); }
 
     /** A twentieth of a second of it; false when it is over. */
     public boolean step(Level level) {

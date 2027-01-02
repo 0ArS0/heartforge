@@ -24,6 +24,8 @@ MADE = {  # page: (how to make it, what it is made of)
     'capela': (['moradas.py', '{jar}', '{out}', 'capela'], PLACE + [NBT % 'capela', 'sineiro.py']),
     'circulo': (['moradas.py', '{jar}', '{out}', 'circulo'], PLACE + [NBT % 'circulo', 'coroado.py']),
     'seara': (['moradas.py', '{jar}', '{out}', 'seara'], PLACE + [NBT % 'seara', 'espantalho.py']),
+    'praca': (['moradas.py', '{jar}', '{out}', 'praca'], PLACE + [NBT % 'praca', 'atlante.py']),
+    'nave': (['moradas.py', '{jar}', '{out}', 'nave'], PLACE + [NBT % 'nave', 'forja.py']),
     'poco': (['moradas.py', '{jar}', '{out}', 'poco'], PLACE + [NBT % 'poco', 'andor.py'])}
 GAME, DRAWN = 'Pronto no jogo de teste, ainda não publicado', 'Só desenho e animação, ainda não está no jogo'
 TEXT = {  # name, where it stands, what it is, facts, the other half
@@ -39,12 +41,12 @@ TEXT = {  # name, where it stands, what it is, facts, the other half
                    [('Onde vive', 'Seara que Ninguém Colheu'), ('Arma', 'A foice grande, as foices da mão e os corvos'), ('Na metade da vida', 'O trigo das costas dele pega fogo'), ('Quando cai', 'O campo inteiro amadurece e pode, enfim, ser colhido')], 'seara'),
     'rei': ('O Rei da Última Gota', GAME, 'Morreu de sede a caminho do poço. Prometeram não o baixar antes de chegar à água, e nove mortos ainda o carregam.',
             [('Onde vive', 'Poço do Fim da Estrada'), ('Arma', 'A espada que sai do andor, os jarros e a sede'), ('Na metade da vida', 'O andor cai, e ele vem rastejando'), ('Quando cai', 'A água volta ao poço')], 'poco'),
-    'atlante': ('O Peso do Céu', DRAWN, 'Uma cidade inteira morreria esmagada, e ele ergueu os braços. Está segurando desde então. Ninguém nunca perguntou o que aconteceria se largasse.',
-                [('Onde vive', 'A cidade que ele salvou'), ('Arma', 'A estrela, e o peso de tudo em volta'), ('Na metade da vida', 'Ele larga. Ela não cai'), ('Quando cai', 'Ele a põe no chão, devagar')], None),
-    'pedra': ('O que dormia na Pedra', DRAWN, 'A pedra que todos achavam que era o fim era só uma pálpebra.',
+    'atlante': ('O Peso do Céu', GAME, 'Uma cidade inteira morreria esmagada, e ele ergueu os braços. Está segurando desde então. Ninguém nunca perguntou o que aconteceria se largasse.',
+                [('Onde vive', 'A Praça Onde o Céu Caiu'), ('Arma', 'A estrela, e o peso de tudo em volta'), ('Na metade da vida', 'Ele larga. Ela não cai'), ('Quando cai', 'Ele a põe no chão, devagar')], 'praca'),
+    'pedra': ('O Que Dormia na Pedra', GAME, 'A pedra que todos achavam que era o fim era só uma pálpebra.',
               [('Onde vive', 'Nas ilhas do fim, dentro da pedra negra'), ('Arma', 'As próprias lajes: muro, lança, jaula, roda'), ('Na metade da vida', 'O olho deita, e vira boca'), ('Quando cai', 'As mãos dela o fecham, e pela rachadura se vê uma forja acesa')], None),
-    'forja': ('A Forja de Corações', DRAWN, 'Foi aqui que todos eles foram feitos. Ela ainda trabalha.',
-              [('Onde vive', 'Do outro lado da pedra'), ('Arma', 'Martelo, punho, e as armas de quem já caiu'), ('Segunda fase', 'Tira do próprio peito a lança, o sino, a foice e a espada'), ('Terceira fase', 'Arranca o coração e luta com ele na mão'), ('Quando cai', 'Dá a última martelada, e é nela mesma')], None),
+    'forja': ('A Forja de Corações', GAME, 'Foi aqui que todos eles foram feitos. Ela ainda trabalha.',
+              [('Onde vive', 'Do outro lado da pedra'), ('Arma', 'Martelo, punho, e as armas de quem já caiu'), ('Segunda fase', 'Tira do próprio peito a lança, o sino, a foice e a espada'), ('Terceira fase', 'Arranca o coração e luta com ele na mão'), ('Quando cai', 'Dá a última martelada, e é nela mesma')], 'nave'),
     'torre': ('A Torre da Última Chama', GAME, 'O último farol aceso da estrada velha. A fogueira no topo se vê de muito longe; quem chega perto vê também quem a guarda.',
               [('Onde nasce', 'Campos, estepes e colinas de vento'), ('Tamanho', '72 × 72 blocos, 62 de altura'), ('Quem guarda', 'O Último da Vigília')], 'cavaleiro'),
     'capela': ('A Capela Afogada', GAME, 'O chão cedeu e o brejo entrou pela porta. As velas do altar continuam acesas, e o sino já não está na torre.',
@@ -54,7 +56,11 @@ TEXT = {  # name, where it stands, what it is, facts, the other half
     'seara': ('A Seara que Ninguém Colheu', GAME, 'O trigo ainda está de pé, e a mesa da ceia ainda está posta. Ao longo do caminho, uma cruz para cada um que tentou colher.',
               [('Onde nasce', 'Campos e estepes'), ('Tamanho', '72 × 72 blocos, 34 de altura'), ('Quem guarda', 'A Fome de Palha')], 'espantalho'),
     'poco': ('O Poço do Fim da Estrada', GAME, 'Um gigante de pedra despeja um jarro de onde não cai nada. Em volta, os jarros de todos que chegaram e não puderam voltar.',
-             [('Onde nasce', 'Desertos'), ('Tamanho', '84 × 84 blocos, 35 de altura'), ('Quem guarda', 'O Rei da Última Gota')], 'rei')}
+             [('Onde nasce', 'Desertos'), ('Tamanho', '84 × 84 blocos, 35 de altura'), ('Quem guarda', 'O Rei da Última Gota')], 'rei'),
+    'praca': ('A Praça Onde o Céu Caiu', GAME, 'As casas em volta estão partidas, e a do meio nunca chegou a cair. As pessoas saíram correndo e ninguém voltou para agradecer.',
+              [('Onde nasce', 'Matas claras'), ('Tamanho', '88 × 88 blocos, 34 de altura'), ('Quem guarda', 'O Peso do Céu')], 'atlante'),
+    'nave': ('A Nave da Forja', GAME, 'Não fica em terra nenhuma. Chega-se pela rachadura que a pedra deixa, e sai-se pela outra, ao lado da porta.',
+             [('Onde fica', 'Do outro lado da pedra'), ('Tamanho', '88 × 88 blocos, 45 de altura'), ('Quem guarda', 'A Forja de Corações')], 'forja')}
 
 
 def find_jar():

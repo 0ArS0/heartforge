@@ -128,7 +128,8 @@ seq(7, f'{MOD}:scylla_heart', [
     ('deploy', oil('rei')), ('press', None)])
 seq(8, f'{MOD}:ender_dragon_heart', [
     ('deploy', 'minecraft:dragon_breath'), ('deploy', 'irons_spellbooks:dragonskin'), ('deploy', 'cataclysm:void_core'),
-    ('deploy', 'darkdoppelganger:doppelganger_ring'), ('deploy', f'#{MOD}:ancient_wills'), ('press', None)])
+    ('deploy', 'darkdoppelganger:doppelganger_ring'), ('deploy', f'#{MOD}:ancient_wills'),
+    ('deploy', oil('atlante')), ('press', None)])
 print('recipes written')
 
 # Elixir Purificador I..VII: brewed on the Brewing Stand (see ElixirBrewing.java), no crafting recipes.

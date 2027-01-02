@@ -34,6 +34,7 @@ public final class Seat extends BlockEntity {
     static final double CALLS = 96, FORGETS = 128;
     private Guardian guardian;
     private boolean fallen;
+    private long fell;                                                            // when that was
     private int spring;                                                           // how far the thaw has gone, in thirds of a block
     private int dims;                                                             // ticks until the lights go out
 
@@ -59,7 +60,7 @@ public final class Seat extends BlockEntity {
         for (var p : level.players()) if (!p.isSpectator()) near = Math.min(near, p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5));
         if (g == null) {
             if (near > CALLS * CALLS || level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
-            g = (seat.knight() ? Guardians.KNIGHT : seat.crowned() ? Guardians.CROWNED : seat.straw() ? Guardians.STRAW : seat.king() ? Guardians.KING : Guardians.RINGER).get().create(level);
+            g = (seat.knight() ? Guardians.KNIGHT : seat.crowned() ? Guardians.CROWNED : seat.straw() ? Guardians.STRAW : seat.king() ? Guardians.KING : state.is(Guardians.SEAT_SKY.get()) ? Guardians.SKY : state.is(Guardians.SEAT_FORGE.get()) ? Guardians.FORGE : Guardians.RINGER).get().create(level);
             if (g == null) return;
             float yaw = state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot();
             g.moveTo(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, yaw, 0);
@@ -73,8 +74,16 @@ public final class Seat extends BlockEntity {
 
     void fallen(Guardian who) {
         fallen = true;
+        fell = level == null ? 0 : level.getGameTime();
         guardian = null;
         dims = 150;
+        setChanged();
+    }
+
+    /** Only the Forge: the fire under her never goes out whole. Three days after she fell it takes again, for who was not there. */
+    void kindles() {
+        if (!fallen || level == null || level.getGameTime() - fell < 72000) return;
+        fallen = false;
         setChanged();
     }
 
@@ -162,11 +171,13 @@ public final class Seat extends BlockEntity {
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
         super.saveAdditional(tag, r);
         if (fallen) tag.putBoolean("Fallen", true);
+        if (fallen) tag.putLong("Fell", fell);
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
         super.loadAdditional(tag, r);
         fallen = tag.getBoolean("Fallen");
+        fell = tag.getLong("Fell");
     }
 
     @Override public void setRemoved() {

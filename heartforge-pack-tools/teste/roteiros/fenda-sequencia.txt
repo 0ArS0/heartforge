@@ -1,0 +1,96 @@
+# O fim da cronica: o Obsidilith cai, a pedra abre, a rachadura, a Forja, a vitoria, e a volta.
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd difficulty normal
+cmd heartforge tier set 8
+cmd gamemode creative
+cmd execute in minecraft:the_end run tp @s 400 101 400 180 0
+wait 100
+cmd fill 380 99 370 420 100 410 minecraft:end_stone
+wait 20
+cmd tp @s 400 101 400 180 -5
+cmd summon bosses_of_mass_destruction:obsidilith 400 101 385
+cmd attribute @s minecraft:generic.max_health base set 1000
+cmd gamemode survival
+cmd effect give @s minecraft:instant_health 1 20
+cmd effect give @s minecraft:resistance infinite 4 true
+cmd effect give @s minecraft:night_vision infinite 1 true
+view 1
+wait 60
+shot fenda-1-obsidilith
+cmd damage @e[type=bosses_of_mass_destruction:obsidilith,limit=1] 5000 minecraft:player_attack by @s
+wait 10
+burst fenda-2-abre 10
+wait 60
+shot fenda-3-pedra
+cmd data get entity @e[type=comamigos_balance:o_que_dormia_na_pedra,limit=1] Health
+cmd damage @e[type=comamigos_balance:o_que_dormia_na_pedra,limit=1] 9000 minecraft:player_attack by @s
+wait 90
+cmd damage @e[type=comamigos_balance:o_que_dormia_na_pedra,limit=1] 9000 minecraft:player_attack by @s
+wait 90
+cmd damage @e[type=comamigos_balance:o_que_dormia_na_pedra,limit=1] 9000 minecraft:player_attack by @s
+wait 90
+cmd damage @e[type=comamigos_balance:o_que_dormia_na_pedra,limit=1] 9000 minecraft:player_attack by @s
+wait 90
+cmd damage @e[type=comamigos_balance:o_que_dormia_na_pedra,limit=1] 9000 minecraft:player_attack by @s
+wait 90
+cmd damage @e[type=comamigos_balance:o_que_dormia_na_pedra,limit=1] 9000 minecraft:player_attack by @s
+wait 90
+cmd damage @e[type=comamigos_balance:o_que_dormia_na_pedra,limit=1] 9000 minecraft:player_attack by @s
+wait 90
+cmd damage @e[type=comamigos_balance:o_que_dormia_na_pedra,limit=1] 9000 minecraft:player_attack by @s
+wait 90
+wait 320
+shot fenda-4-rachadura
+cmd execute as @e[type=item] run data get entity @s Item.id
+cmd tp @s 400.5 101 402 180 0
+wait 20
+shot fenda-5-perto
+walk on
+wait 60
+walk off
+wait 120
+shot fenda-6-nave
+cmd data get entity @s Dimension
+cmd data get entity @s Pos
+cmd setblock ~ ~3 ~ minecraft:air
+view 0
+wait 20
+shot fenda-7-nave-olhos
+view 1
+walk on
+wait 30
+walk off
+wait 20
+shot fenda-8-chegando
+cmd execute as @e[type=comamigos_balance:a_forja_de_coracoes] run data get entity @s Pos
+wait 60
+burst fenda-9-luta 10
+wait 120
+burst fenda-10-luta 10
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 9000 minecraft:player_attack by @s
+wait 220
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 9000 minecraft:player_attack by @s
+wait 260
+burst fenda-11-nua 10
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 9000 minecraft:player_attack by @s
+wait 60
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 9000 minecraft:player_attack by @s
+wait 60
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 9000 minecraft:player_attack by @s
+wait 60
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 9000 minecraft:player_attack by @s
+wait 60
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 9000 minecraft:player_attack by @s
+wait 60
+shot fenda-12-cai
+wait 260
+shot fenda-13-vitoria
+cmd advancement revoke @s only minecraft:story/root
+cmd execute as @e[type=item] run data get entity @s Item.id
+cmd tp @s 0.5 66 36.5 0 0
+wait 120
+cmd data get entity @s Dimension
+cmd data get entity @s Pos
+shot fenda-14-volta
+quit

@@ -1,5 +1,6 @@
 package dev.porting.balance.guardian;
 
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.util.Mth;
 
@@ -65,7 +66,7 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
     boolean quick() { return aims <= 0.45f; }
 
     /** It gets to who has just stepped back. */
-    boolean chases() { return clip.equals("estocada") || clip.equals("investida") || clip.equals("rastro") || clip.equals("salto") || clip.equals("pontada") || clip.equals("machado") || clip.equals("cabecada") || clip.equals("bote") || clip.equals("redemoinho") || clip.equals("some") || clip.equals("ombro"); }
+    boolean chases() { return clip.equals("estocada") || clip.equals("investida") || clip.equals("rastro") || clip.equals("salto") || clip.equals("pontada") || clip.equals("machado") || clip.equals("cabecada") || clip.equals("bote") || clip.equals("redemoinho") || clip.equals("some") || clip.equals("ombro") || clip.equals("empurra") || clip.equals("cometa") || clip.equals("bigorna") || clip.equals("engole") || clip.equals("lanca") || clip.equals("espada"); }
 
     /** Seconds in which he is off the ground, in the blows that are a leap: in them he also goes up to where they stand. */
     static float[] air(String look, String clip) {
@@ -76,6 +77,7 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
             case "espantalho/salto" -> new float[] {0.80f, 1.42f};
             case "rei/bote" -> new float[] {0.78f, 1.30f};
             case "sineiro/tombo" -> new float[] {0.95f, 1.75f};
+            case "forja/bigorna" -> new float[] {1.05f, 1.50f};
             default -> null;
         };
     }
@@ -256,4 +258,127 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
             new Blow("sorve", 2.0f, 15f, 0, 180, 0, 10, 240, 0.60f, List.of(part("hips", p(0, 60, -9), p(0, 70, -9), 2.84f, 2.96f, 2.2f, 1.7f, 1.2f, 0.6f, true)), new Burst(2.84f, "hips", p(0, 60, -9), 6.2f, 1.3f, 1.3f)),
             new Blow("furia", 0, 6.8f, -6, 60, -4, 14, 140, 0.28f, List.of(palm(0.33f, 0.50f, 0.65f, 0.2f, false), sword(0.84f, 1.14f, 0.8f, 0.2f, false), guard(0.84f, 1.14f, 0.55f, 0.2f), sword(1.40f, 1.70f, 0.8f, 0.2f, false), guard(1.40f, 1.70f, 0.55f, 0.2f),
                     palm(1.97f, 2.16f, 0.65f, 0.2f, false), sword(2.82f, 3.04f, 1.5f, 0.4f, true)), new Burst(2.98f, "sword", p(0, 80, 0), 2.9f, 0.5f, 0.6f), new float[] {0.7f, 1.25f, 1.85f, 2.5f}, new float[] {0.6f, 2.72f, 2}));
+
+    // ---- the Weight of the Sky: both hands are on the star, so it is the star, a foot, or one hand for an instant ----
+
+    private static Part hand(boolean left, float from, float to, float harm, float push, boolean breaks) {
+        return left ? new Part("haL", p(33.5f, 143, 12), "foL", p(40, 126.8f, 9.7f), from, to, 1.1f, harm, push, 0.3f, breaks, breaks) : new Part("haR", p(-35.6f, 147, 10.5f), "foR", p(-41.7f, 130.8f, 7.6f), from, to, 1.1f, harm, push, 0.3f, breaks, breaks);
+    }
+    private static Part star(float from, float to, float harm, float push, float lift) { return part("star", p(-4, 150, -11), p(4, 150, -11), from, to, 2.2f, harm, push, lift, true); }
+
+    static final List<Blow> SKY = List.of(
+            new Blow("chute", 0, 4.7f, -12, 55, -12, 14, 40, 0.34f, List.of(new Part("ftL", p(22, 2, 16), "shL", p(24, 34, 12), 0.39f, 0.56f, 0.9f, 0.85f, 1.8f, 0.45f, false, false)), null),
+            new Blow("tapa", 2.6f, 6.1f, 4, 70, 4, 12, 50, 0.48f, List.of(hand(false, 0.52f, 0.80f, 0.95f, 1.2f, false)), null),
+            new Blow("reves", 2.6f, 6.1f, 4, 66, 4, 11, 90, 0.48f, List.of(hand(false, 0.52f, 0.80f, 0.9f, 0.3f, false), hand(false, 1.30f, 1.60f, 1.0f, 1.2f, false)), null, new float[] {1.05f}, new float[] {0.85f, 1.25f, 0}),
+            new Blow("pisao", 0, 6.0f, 18, 90, 18, 11, 100, 1.05f, List.of(part("ftR", p(-25, 2, -12), p(-25, 12, 8), 1.06f, 1.24f, 1.3f, 1.4f, 0.8f, 0.4f, true)), new Burst(1.18f, "ftR", p(-25, 2, -2), 3.4f, 0.6f, 0.8f)),
+            new Blow("estrela", 3.0f, 10.0f, 0, 36, 0, 12, 120, 1.10f, List.of(star(1.16f, 1.42f, 1.7f, 0.4f, 0.3f)), new Burst(1.34f, "star", p(0, 150, -11), 4.6f, 0.8f, 1.0f)),
+            new Blow("empurra", 7.0f, 22f, 0, 40, 0, 13, 180, 1.30f, List.of(star(1.45f, 3.05f, 1.5f, 1.8f, 0.5f)), null).step(1.35f, 0.5f, 3.5f, 14.5f, 0.3f, 1.35f),
+            new Blow("lascas", 6.0f, 20f, 0, 50, 0, 12, 130, 0.95f, List.of(), null),
+            new Blow("peso", 0, 12f, 0, 180, 0, 12, 260, 0.60f, List.of(), null));
+
+    /** And once he lets go: two free hands, and a star that goes where he points. */
+    static final List<Blow> FREE = List.of(
+            new Blow("soco", 1.2f, 7.2f, 8, 40, 8, 14, 34, 0.33f, List.of(hand(false, 0.35f, 0.50f, 0.95f, 1.3f, false)), null),
+            new Blow("tres", 1.2f, 7.0f, 6, 52, 6, 13, 80, 0.33f, List.of(hand(false, 0.35f, 0.50f, 0.8f, 0.2f, false), hand(true, 0.74f, 0.92f, 0.8f, 0.2f, false), hand(true, 1.36f, 1.66f, 1.0f, 1.3f, false)), null, new float[] {0.6f, 1.1f}, new float[] {0.5f, 1.30f, 0}),
+            new Blow("martelo", 0.8f, 6.9f, 12, 40, 12, 11, 90, 0.78f, List.of(hand(false, 0.84f, 0.97f, 1.5f, 0.3f, true), hand(true, 0.84f, 0.97f, 1.5f, 0.3f, true)), new Burst(0.92f, "haR", p(-35.6f, 143, 10.5f), 3.6f, 0.7f, 0.8f)),
+            new Blow("orbita", 3.0f, 8.6f, 0, 180, 0, 10, 150, 0.90f, List.of(star(1.05f, 2.40f, 1.4f, 1.6f, 0.6f)), null),
+            new Blow("cometa", 8.0f, 28f, 0, 40, 0, 14, 130, 1.30f, List.of(star(1.20f, 1.50f, 1.8f, 0.6f, 0.5f)), new Burst(1.43f, "star", p(0, 150, -11), 5.0f, 0.9f, 1.2f)),
+            new Blow("chuva", 5.0f, 24f, 0, 180, 0, 11, 200, 1.20f, List.of(), null),
+            new Blow("poco", 0, 17f, 0, 180, 0, 10, 300, 2.30f, List.of(), null),
+            new Blow("furia", 0.8f, 7.2f, 6, 60, 6, 13, 190, 0.33f, List.of(hand(false, 0.35f, 0.50f, 0.7f, 0.1f, false), hand(true, 0.74f, 0.92f, 0.7f, 0.1f, false), hand(true, 1.36f, 1.66f, 0.8f, 0.2f, false), hand(false, 2.30f, 2.44f, 1.3f, 0.3f, true), hand(true, 2.30f, 2.44f, 1.3f, 0.3f, true), star(3.55f, 4.65f, 1.4f, 1.6f, 0.6f)),
+                    new Burst(2.39f, "haR", p(-35.6f, 143, 10.5f), 3.4f, 0.6f, 0.5f), new float[] {0.6f, 1.1f, 1.9f, 3.2f}, new float[] {0.5f, 2.2f, 4}));
+
+    // ---- what slept in the Stone: two hands that no arm holds, and slabs that are whatever she needs ----
+
+    private static Part claw(boolean left, float from, float to, float harm, float push, boolean breaks) {
+        return left ? part("palmaL", p(-74.3f, 81.8f, 71.6f), p(-76, 66, 41), from, to, 1.1f, harm, push, 0.3f, breaks) : part("palmaR", p(90, 137, 31), p(87, 103, 35), from, to, 1.1f, harm, push, 0.3f, breaks);
+    }
+    private static Part lids(float from, float to, float harm) { return new Part("palpebraR", p(12, 112, 30), "palpebraL", p(-12, 112, 30), from, to, 1.6f, harm, 0.6f, 0.4f, true, false); }
+    private static final Object[][] SLABS = {{"roda0", 16.2f, 195.4f, 0.20f, 0.98f, 23}, {"roda1", 41.7f, 176.4f, 0.56f, 0.83f, 15}, {"roda2", 69f, 160.1f, 0.83f, 0.56f, 23}, {"roda3", 73.6f, 128.6f, 0.98f, 0.20f, 15}, {"roda4", 81.4f, 97.8f, 0.98f, -0.20f, 23}, {"roda5", 62.4f, 72.3f, 0.83f, -0.56f, 15},
+            {"roda10", -69f, 67.9f, -0.83f, -0.56f, 23}, {"roda11", -73.6f, 99.4f, -0.98f, -0.20f, 15}, {"roda12", -81.4f, 130.2f, -0.98f, 0.20f, 23}, {"roda13", -62.4f, 155.7f, -0.83f, 0.56f, 15}, {"roda14", -46.1f, 183f, -0.56f, 0.83f, 23}, {"roda15", -14.6f, 187.6f, -0.20f, 0.98f, 15}};
+    static final String[] SLAB = java.util.Arrays.stream(SLABS).map(q -> (String) q[0]).toArray(String[]::new);
+
+    /** Every slab, wherever it is at the moment. */
+    private static List<Part> slabs(float from, float to, float harm, float push, float lift, boolean heavy) {
+        List<Part> all = new ArrayList<>();
+        for (Object[] q : SLABS) {
+            float x = (float) q[1], y = (float) q[2], dx = (float) q[3] * (int) q[5], dy = (float) q[4] * (int) q[5];
+            all.add(part((String) q[0], p(x - dx, y - dy, -22), p(x + dx, y + dy, -22), from, to, 0.55f, harm, push, lift, heavy));
+        }
+        all.add(part("ponta", p(0, 17, 0), p(0, 71, 0), from, to, 0.6f, harm, push, lift, heavy));
+        return all;
+    }
+
+    static final List<Blow> STONE = List.of(
+            new Blow("basta", 0.8f, 9.8f, -13, 46, -13, 13, 60, 0.70f, List.of(claw(false, 0.74f, 0.90f, 1.5f, 0.4f, true)), new Burst(0.86f, "palmaR", p(88, 120, 33), 3.4f, 0.6f, 0.8f)),
+            new Blow("varre", 0.8f, 9.6f, 0, 72, 0, 12, 90, 0.58f, List.of(claw(true, 0.62f, 0.92f, 0.95f, 0.5f, false), claw(true, 1.46f, 1.74f, 0.95f, 1.2f, false)), null, new float[] {1.2f}, new float[] {0.95f, 1.40f, 0}),
+            new Blow("palmas", 0.8f, 9.6f, 0, 34, 0, 11, 110, 0.88f, List.of(claw(false, 0.94f, 1.06f, 1.5f, 0.3f, true), claw(true, 0.94f, 1.06f, 1.5f, 0.3f, true)), null),
+            new Blow("olhar", 5.0f, 32f, 0, 70, 0, 13, 170, 2.90f, List.of(), null),
+            new Blow("parede", 3.4f, 13.5f, 0, 40, 0, 11, 150, 1.10f, slabs(1.28f, 1.74f, 1.3f, 1.8f, 0.4f, true), null),
+            new Blow("lanca", 7.6f, 28f, 0, 36, 0, 13, 150, 1.36f, List.of(part("ponta", p(0, 14, 0), p(0, 74, 0), 1.42f, 1.62f, 1.0f, 1.7f, 0.9f, 0.4f, true)), new Burst(1.57f, "ponta", p(0, 20, 0), 3.0f, 0.7f, 0.9f)),
+            new Blow("jaula", 4.0f, 24f, 0, 60, 0, 11, 280, 0.66f, List.of(), null),
+            new Blow("serra", 0, 21f, 0, 34, 0, 12, 180, 1.15f, slabs(1.25f, 3.90f, 1.3f, 1.3f, 0.5f, true), null, new float[] {2.55f}, null));
+
+    /** The eye lay down, and it is a mouth. */
+    static final List<Blow> MAW = List.of(
+            new Blow("morde", 0.8f, 7.4f, 0, 34, 0, 14, 44, 0.48f, List.of(lids(0.52f, 0.68f, 1.25f)), null),
+            new Blow("garras", 1.5f, 8.0f, 4, 66, 0, 14, 60, 0.43f, List.of(claw(false, 0.46f, 0.68f, 0.9f, 0.3f, false), claw(true, 0.92f, 1.14f, 1.0f, 1.0f, false)), null, new float[] {0.8f}, new float[] {0.68f, 0.9f, 0}),
+            new Blow("engole", 4.0f, 32f, 0, 180, 0, 14, 210, 0.60f, List.of(), null),
+            new Blow("horizonte", 0, 18f, 0, 180, 0, 11, 280, 0.60f, List.of(), null),
+            new Blow("tempestade", 0, 13f, 0, 180, 0, 11, 220, 0.60f, slabs(1.25f, 3.95f, 0.85f, 1.3f, 0.4f, false), null, new float[] {2.0f, 2.9f}, null),
+            new Blow("furia", 0.8f, 8.0f, 2, 60, 0, 13, 230, 0.43f, List.of(claw(false, 0.42f, 0.62f, 0.75f, 0.2f, false), claw(true, 0.84f, 1.04f, 0.8f, 0.2f, false), lids(1.66f, 1.82f, 1.1f)), null, new float[] {0.75f, 1.3f}, new float[] {0.6f, 1.6f, 0}));
+
+    // ---- the Forge of Hearts: two arms that drag an anvil, and what she makes with the other four ----
+
+    private static Part fist(float from, float to, float harm, float push, boolean breaks) { return new Part("maR", p(68, 20, 54), "anR", p(73, 52, 23), from, to, 1.3f, harm, push, 0.35f, breaks, breaks); }
+    private static Part maul(float from, float to, float harm, float push, boolean breaks) { return new Part("maL", p(-66, 21, 72), "anL", p(-73, 55, 28), from, to, 1.4f, harm, push, 0.35f, breaks, breaks); }
+    private static Part hot(String arm, float top, float low, float z, float from, float to, float thick, float harm, float push) { return part(arm, p(0, top, z), p(0, low, 0), from, to, thick, harm, push, 0.4f, true); }
+
+    static final List<Blow> FORGE = List.of(
+            new Blow("soco", 0.8f, 9.8f, -10, 42, -10, 13, 44, 0.52f, List.of(fist(0.54f, 0.70f, 1.0f, 1.5f, false)), null),
+            new Blow("martelo", 0.8f, 10.4f, 8, 40, 8, 12, 90, 1.00f, List.of(maul(0.99f, 1.16f, 1.6f, 0.4f, true)), new Burst(1.13f, "maL", p(-66, 21, 66), 3.8f, 0.7f, 0.9f)),
+            new Blow("varre", 0.8f, 8.8f, -4, 72, -4, 12, 80, 0.70f, List.of(maul(0.72f, 1.06f, 1.15f, 1.6f, true)), null),
+            new Blow("compasso", 0, 15f, 0, 180, 0, 11, 240, 1.00f, List.of(), null),
+            new Blow("concha", 5.0f, 24f, 0, 180, 0, 11, 150, 1.20f, List.of(), null),
+            new Blow("chave", 7.0f, 28f, 0, 180, 0, 11, 240, 1.40f, List.of(), null),
+            new Blow("tenaz", 6.0f, 24f, 0, 180, 0, 11, 220, 0.75f, List.of(), null),
+            new Blow("bigorna", 2.4f, 21f, 0, 46, 0, 13, 190, 1.05f, List.of(part("base", p(0, 20, -24), p(0, 20, 30), 1.38f, 1.58f, 2.6f, 1.9f, 0.9f, 0.5f, true)), new Burst(1.5f, "base", p(0, 10, 0), 5.4f, 0.9f, 1.3f)).step(1.06f, 0.6f, 2.0f, 9.4f, 0.3f, 2.05f));
+
+    /** What she takes out of her own fire. */
+    static final List<Blow> OF_OLD = List.of(
+            new Blow("alabarda", 7.4f, 16.5f, -9, 34, -9, 13, 150, 1.50f, List.of(hot("alabarda", 188, 100, 0, 1.58f, 1.76f, 1.1f, 1.7f, 0.6f)), new Burst(1.72f, "alabarda", p(0, 176, 0), 3.8f, 0.7f, 0.9f)),
+            new Blow("sino", 7.4f, 15.0f, -8, 36, -8, 12, 190, 1.60f, List.of(hot("sino", 150, 84, 0, 1.68f, 1.86f, 1.7f, 1.7f, 0.6f)), new Burst(1.82f, "sino", p(0, 130, 0), 4.0f, 0.7f, 1.0f)),
+            new Blow("foice", 5.4f, 14.5f, 0, 74, 0, 13, 170, 1.30f, List.of(hot("foice", 158, 60, 24, 1.47f, 1.84f, 1.0f, 1.2f, 0.4f), hot("foice", 158, 60, 24, 2.36f, 2.74f, 1.0f, 1.2f, 1.3f)), null, new float[] {2.0f}, new float[] {1.9f, 2.3f, 0}),
+            new Blow("espada", 10.6f, 18.5f, -5, 24, -5, 13, 160, 1.30f, List.of(hot("espada", 184, 60, 0, 1.35f, 1.50f, 1.5f, 1.5f, 1.2f), hot("espada", 184, 60, 0, 2.02f, 2.20f, 1.5f, 1.1f, 0.5f)), null, new float[] {1.8f}, new float[] {1.55f, 1.98f, -3}));
+
+    static final List<Blow> EMBER;
+    static {
+        List<Blow> q = new ArrayList<>(OF_OLD);
+        for (Blow b : FORGE) if (!b.clip().equals("varre")) q.add(b);
+        EMBER = List.copyOf(q);
+    }
+
+    /** Her heart is in her hand, and she hits with it. */
+    static final List<Blow> BARE = List.of(
+            new Blow("esmaga", 0.8f, 9.2f, -12, 46, -12, 14, 70, 0.70f, List.of(fist(0.71f, 0.90f, 1.7f, 0.5f, true)), new Burst(0.84f, "maR", p(68, 20, 50), 4.0f, 0.8f, 1.0f)),
+            new Blow("martelo3", 0.8f, 10.4f, 8, 42, 8, 13, 60, 0.74f, List.of(maul(0.75f, 0.91f, 1.5f, 0.4f, true)), new Burst(0.86f, "maL", p(-66, 21, 66), 3.8f, 0.7f, 0.9f)),
+            new Blow("rodamoinho", 5.8f, 10.4f, 0, 180, 0, 12, 170, 0.80f, List.of(fist(1.02f, 3.20f, 1.3f, 1.5f, true), maul(1.02f, 3.20f, 1.3f, 1.5f, true)), null, new float[] {1.75f, 2.4f}, null),
+            new Blow("crescendo", 0, 20f, 0, 180, 0, 11, 420, 0.90f, List.of(), null),
+            new Blow("furia", 0.8f, 9.2f, 0, 55, -6, 13, 240, 0.60f, List.of(fist(0.62f, 0.82f, 1.3f, 0.3f, true), maul(1.82f, 2.0f, 1.3f, 0.3f, true), fist(3.10f, 3.30f, 1.4f, 0.4f, true), fist(4.7f, 6.5f, 1.1f, 1.5f, false), maul(4.7f, 6.5f, 1.1f, 1.5f, false)),
+                    new Burst(0.76f, "maR", p(68, 20, 50), 3.8f, 0.7f, 0.8f), new float[] {1.3f, 2.5f, 4.2f, 5.3f, 5.9f}, new float[] {1.0f, 3.0f, 0}));
+
+    /** Blocks from his middle at which each blow begins to land (measured on the movement, from where he stands). */
+    static float room(String look, String clip) {
+        return switch (look + clip) {
+            case "atlantesoco" -> 3.9f;
+            case "atlantetres" -> 3.5f;
+            case "pedrabasta", "pedravarre", "pedrapalmas", "pedragarras" -> 4.3f;
+            case "forjasoco" -> 5.6f;
+            case "forjamartelo" -> 5.0f;
+            case "forjavarre" -> 4.0f;
+            case "forjaesmaga", "forjafuria" -> 3.6f;
+            case "forjamartelo3" -> 4.6f;
+            default -> 0;
+        };
+    }
 }

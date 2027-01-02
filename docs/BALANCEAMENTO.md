@@ -143,11 +143,11 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   | Vida dele nessa luta (uma pessoa) | 660 | 880 | 1150 | 1450 | 1800 |
 
   No III ele substitui a presa de troll; nos outros é uma peça a mais, nada saiu. Uma vitória basta para o grupo (a era é do mundo), e o
-  segundo frasco do mesmo coração é uma carga de Candeia. O II e o VIII não pedem nenhum. O vidro vazio volta. A Bússola da Forja acha as cinco
+  segundo frasco do mesmo coração é uma carga de Candeia. O VIII pede o do Peso do Céu (vida 2200); só o II não pede nenhum. O vidro vazio volta. A Bússola da Forja acha as cinco
   moradas: bloco de ouro, sino, bloco de neve, fardo de feno, elmo de ouro. Distância medida pela bússola, terreno do pack:
   torre 602 a 5342 (19 pontos, metade abaixo de 2250), capela 1182 a 3768 (3 pontos), círculo 901 a 6325, seara 647 a 4050, poço 2730 a 5013
   (estes de 3 a 4 pontos cada: é ordem de grandeza, não média).
-- **Ovos geradores** dos cinco, uma Candeia, um frasco e um balde de cada um: só no criativo.
+- **Ovos geradores** dos oito; dos seis que dão óleo, uma Candeia, um frasco e um balde de cada um: só no criativo.
 - **Cavaleiro, primeira fase mais dura**: ficar na frente batendo e recuar um passo não custava nada. Duas causas: golpe
   só com aviso longo e uma zona morta (a ceifada era escolhida a partir de 1,4 bloco e só acertava a partir de 3,5).
   Entraram golpes de aviso curto (0,32 a 0,44 s): mordida (0,5 do golpe), patada de quem cola no peito (0,8), ombrada de
@@ -212,6 +212,36 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   garra 0,75, dois cortes 0,85 e 0,95, martelo 1,5, bote 1,4, Sorve (puxa 2 s e estoura, 1,3 a 2,2, só perto dele) e fúria de cinco golpes.
   Quando ele cai, um palmo de água volta ao poço.
 - Os dois pagam como os outros: 4 a 8 esmeraldas, uma maçã dourada, um livro (15 a 25), fardos de feno ou 3 a 6 barras de ouro, e uma lembrança.
+- **Os três últimos** (`guardian/Last.java`; mesma tabela de vida e golpe, na era em que acordam). Cada um tem uma ideia só, e tudo sai dela.
+
+  | | Peso do Céu | O Que Dormia na Pedra | A Forja de Corações |
+  |---|---|---|---|
+  | Era | VII | VIII | VIII |
+  | Vida, uma pessoa | 2200 | 2508 (0,95x) | 3300 (1,25x) |
+  | Golpe | 42 | 50 | 50 |
+  | Fases | 2 (muda a 50%) | 2 (50%) | 3 (66% e 33%) |
+  | Onde | matas claras | onde o Obsidilith cai | dimensão própria, pela rachadura |
+
+  Antes, a campanha acabava no Obsidilith, e a era VII não tinha guardião. Agora a vitória é da Forja; o Obsidilith no Tier VIII só abre a pedra.
+  Nenhum golpe tira mais de 8% da vida além do ponto em que a fase muda: as fases não são puladas.
+  - **Peso do Céu**: a estrela puxa quem está a até 15 blocos; flecha atirada perto dela cai dentro e volta. Chute 0,45; tapa 0,95; pisão 1,4
+    (pesado); estrela no chão 1,7 (pesado); empurra a estrela rolando 1,5 (pesado). "Peso" levanta todos e solta. Na segunda fase ele larga a estrela:
+    duas mãos livres, a estrela voa aonde ele aponta (cometa 1,8), chuva de pedras e poço que suga.
+  - **O Que Dormia na Pedra**: quem está sob o olhar anda devagar; o olhar queima e é lento, pedra grossa o segura. Bloco posto perto dela na luta é
+    arrancado e atirado em quem o pôs; pérola do Ender cai na frente dela; a jaula prende uma pessoa e os outros a quebram. Segunda fase: a boca engole
+    quem foge, e o horizonte varre tudo em volta (atrás de parede, ou das lajes dela caídas no chão, não pega).
+  - **A Forja**: o chão pula com o coração dela. Aprende o tipo de dano que mais a fere e passa a receber só 60% dele até mudarem (lâmina, peso, flecha,
+    feitiço, fogo; aviso na tela). Prende com corrente quem está mais longe (os outros batem na corrente para soltar); atira um coração que pode ser devolvido com um golpe. Segunda fase: tira do fogo as armas dos outros
+    guardiões. Terceira: luta com o coração na mão; o crescendo só para se a companhia tirar 5% da vida dela a tempo.
+  - **Alcance** (medido no movimento): os golpes de perto acertam de 1 a 8 blocos. Os de braço longo não pegavam quem colava no corpo (olho até 3,5
+    blocos, Forja até 4,5): agora eles recuam enquanto erguem a mão.
+  - **Não trava ninguém**: a rachadura nunca se fecha; quem morre lá volta por ela. Na dimensão da Forja não se constrói, não se quebra e nada explode; quem cai volta
+    à porta. Três dias do mundo depois de vencida, sem ninguém lá dentro, ela acende de novo para quem não estava. Todo Obsidilith vencido no Tier VIII abre a pedra outra vez.
+  - **O que pagam**: Peso 6 a 12 esmeraldas, 1 a 2 maçãs douradas, um livro (20 a 30), 2 a 4 blocos de ferro e obsidiana ou ametista; Pedra 8 a 14 esmeraldas, maçãs, um livro
+    (25 a 30), obsidiana chorosa e pérolas; Forja 14 a 24 esmeraldas, uma maçã dourada encantada, dois livros (30), 2 a 4 fragmentos de netherite e 6 a 10 diamantes. Nada de era
+    seguinte: depois da VIII não há outra.
+  - **Corações tomados**: Peso (queda agachada vira pancada de 3 corações, a cada 30 s; preço: salto menor, queda comum +30%), Pedra (devolve um projétil a cada 8 s;
+    preço: 4 s quase cego e lento), Forja (até +18% de dano batendo sem parar, dentro do teto de 20%; preço: 6 s com -15% ao perder o ritmo). O óleo do Peso alimenta a Candeia; os outros dois não dão óleo.
 - **A janela de quem luta**: depois da sequência ele respira de 1,2 a 2 s (0,9 a 1,5 s na segunda fase). Toda onda e toda
   brasa passa por baixo de quem pula. Cada pessoa que cai devolve 8% da vida dele: mandar gente morrendo não o vence.
 - **Não desiste**: a regra que faz sumir a criatura que mata a mesma pessoa duas vezes em 4 minutos não vale para eles.

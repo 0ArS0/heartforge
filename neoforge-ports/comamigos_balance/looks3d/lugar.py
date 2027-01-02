@@ -1,7 +1,8 @@
 """The two places (torre.py, capela.py) as structures of the game: the grid of half blocks becomes whole blocks, slabs, stairs, walls and fences.
-Writes src/main/resources/data/comamigos_balance/structure/guardian/<name>.nbt.   usage: python lugar.py [torre|capela|circulo|seara|poco]"""
+Writes src/main/resources/data/comamigos_balance/structure/guardian/<name>.nbt.   usage: python lugar.py [torre|capela|circulo|seara|poco|praca|nave]"""
 import gzip
 import itertools
+import math
 import os
 import struct
 import sys
@@ -343,6 +344,96 @@ def well():
     fences(blocks); write('poco', blocks, extra, w, seat)
 
 
+RUIN = {**{k: WHOLE[k] for k in ('sbrick', 'scrack', 'smoss', 'cob', 'tuff', 'grass', 'gravel', 'plank', 'podzol', 'deep') if k in WHOLE}, 'dirt': 'coarse_dirt', 'black2': 'blackstone', 'deep': 'cobbled_deepslate', 'black': 'polished_blackstone', 'pbrick': 'polished_blackstone_bricks',
+        'pcrack': 'cracked_polished_blackstone_bricks', 'gild': 'gilded_blackstone', 'candle': 'shroomlight', 'wool': 'nether_wart_block', 'iron': 'blackstone', 'coal': 'blackstone'}
+RUIN_KIN = {**FAMILY, 'black2': 'blackstone', 'deep': 'cobbled_deepslate', 'pbrick': 'polished_blackstone_brick', 'pcrack': 'polished_blackstone_brick', 'gild': None, 'candle': None, 'wool': None, 'iron': 'blackstone', 'coal': None}
+
+
+def carved(v, land, skip=lambda x, y, z, mat, k: None):
+    """Any of the last two places by whole blocks; skip may answer with a block of its own, or with False to leave it out."""
+    names, (cells, full, X, Z), blocks, earth = list(MATS), halves(v), {}, {'grass', 'dirt', 'gravel', 'podzol'}
+    for x, y, z in zip(*np.nonzero(full.sum(3))):
+        c, f = cells[x, y, z], full[x, y, z]; ids, n = np.unique(c[f], return_counts=True); mat = names[ids[n.argmax()]]; k = int(f.sum()); own = skip(X[x, z], y, Z[x, z], mat, k)
+        if own is False: continue
+        if own: blocks[x, y, z] = own; continue
+        if mat in earth:
+            if k >= 4: blocks[x, y, z] = ('dirt' if y + 1 < land[x, z] else RUIN[mat], {})
+            continue
+        b = piece(f, k, RUIN[mat], RUIN_KIN.get(mat), only_slab=y < land[x, z] + .5)
+        if b: blocks[x, y, z] = b
+    return blocks, X, Z
+
+
+def square():
+    """What is left of the city he fell on: a square that gave way under two feet, and the walls that were round it."""
+    import fim
+    steep = fim.skyland; fim.skyland = lambda x, z: 2.0 + (steep(x, z) - 2.0) * (1 - np.clip((np.hypot(x, z) - 30) / 6, 0, 1))
+    fim.use(); v, _ = fim.city(); w, half = v.wide, v.wide // 2; xs = np.arange(w) - half + .5; land = fim.half(fim.skyland(*np.meshgrid(xs, xs, indexing='ij')))
+    blocks, X, Z = carved(v, land); settle(blocks, half, land, 30); S = lugar_detalhe.Site(blocks, half, 0, 23); r = S.rng
+    for _ in range(420):                                                          # nobody has walked here for an age
+        a, d = r.uniform(0, 6.283), r.uniform(9, 40); x, z = d * math.sin(a), d * math.cos(a); y = S.top(x, z, 34); under = S.get(x, y - 1, z)
+        if under in ('grass_block', 'podzol') and S.get(x, y, z) == 'air': S.put(x, y, z, 'short_grass' if r.random() < .7 else 'fern')
+        elif y > 5 and S.solid(x, y - 1, z) and S.get(x, y, z) == 'air': S.put(x, y, z, 'moss_carpet')
+    for i in range(7):                                                            # where it dragged its chains: they are still there, and they are as thick as a man
+        a = i * 6.283 / 7 + .3
+        for d in np.arange(5.5, 12.5, 1.0):
+            x, z = d * math.sin(a), d * math.cos(a); y = S.top(x, z, 6)
+            if S.solid(x, y - 1, z) and S.get(x, y, z) == 'air' and r.random() < .8: S.put(x, y, z, 'chain', axis='x' if abs(math.sin(a)) > .7 else 'z', waterlogged=False)
+    for x, z in ((-7, 27), (8, 27), (-21, 2), (21, -4)): S.post(x, z, 'cobblestone_wall', 3, 'soul_lantern')
+    extra, seat = ends('praca', blocks, half, 'atlante', (3, 14, 3), (-24, -12))
+    for (x, y, z), (b, st) in list(blocks.items()):
+        if b in ('grass_block', 'podzol'): blocks[x, y, z] = (b, {'snowy': 'false'}) if blocks.get((x, y + 1, z), ('air',))[0] in lugar_detalhe.SOFT or blocks[x, y + 1, z][0].endswith(('_wall', 'chest')) else ('dirt', {})
+    for x, z in itertools.product(range(w), range(w)):                             # where he fights no tree takes root: moss lies over the earth
+        if math.hypot(x - half + .5, z - half + .5) > 35: continue
+        for y in range(30, 0, -1):
+            n = blocks.get((x, y, z), ('air',))[0]
+            if n == 'air' or n in lugar_detalhe.SOFT: continue
+            if n in ('grass_block', 'podzol', 'dirt', 'coarse_dirt', 'rooted_dirt', 'moss_block'):
+                up = blocks.get((x, y + 1, z), ('air',))[0]
+                if up == 'air' or up in ('short_grass', 'fern', 'moss_carpet'): blocks[x, y + 1, z] = ('moss_carpet', {})
+                else: blocks[x, y, z] = ('mossy_cobblestone', {})
+                if n in ('dirt', 'coarse_dirt') and r.random() < .5: blocks[x, y, z] = ('mossy_cobblestone', {}); blocks[x, y + 1, z] = ('air', {}) if up in ('air', 'short_grass', 'fern') else blocks[x, y + 1, z]
+            break
+    fences(blocks); write('praca', blocks, extra, w, seat)
+
+
+def nave():
+    """Where the hearts are made: it stands in no land at all, so it has walls, and a door that is a crack."""
+    import fim
+    fim.use(); v = fim.hall(); w, half, high = v.wide, v.wide // 2, v.high; land = np.full((w, w), 2.0)
+
+    def own(x, y, z, mat, k):
+        if mat == 'coal' and y > 3: return ('chain', {'axis': 'y', 'waterlogged': 'false'}) if k >= 1 else False
+        if mat == 'iron' and z < -34: return ('iron_bars', {'waterlogged': 'false'}) if k >= 1 else False
+        if mat == 'candle' and y > 2: return ('magma_block', {}) if (int(x * 3 + y * 5 + z) % 3) else ('shroomlight', {})
+        return None
+    blocks, X, Z = carved(v, land, own); S = lugar_detalhe.Site(blocks, half, 0, 11); r = S.rng
+    for x, z in itertools.product(range(-half, half), range(-half, half)):        # the floor has no hole, and the walls no end
+        for y in (0, 1): blocks.setdefault((x + half, y, z + half), ('blackstone', {}))
+        d = max(abs(x + .5), abs(z + .5))
+        if d > half - 3:
+            deep = d > half - 2 or (x // 4 + z // 4) % 2 == 0
+            for y in range(2, high):
+                if z < -33 and abs(x) < 17: break                                # the fire is there
+                if deep: blocks[x + half, y, z + half] = (('polished_blackstone_bricks', 'cracked_polished_blackstone_bricks', 'blackstone', 'deepslate_bricks')[int(r.choice(4, p=(.55, .2, .15, .1)))], {})
+                elif y % 11 == 5: blocks[x + half, y, z + half] = ('gilded_blackstone', {})
+    for x, z in itertools.product(range(-half, half), range(-half, half)):        # a roof, black, where the chains come from
+        for y in (high,): blocks[x + half, y, z + half] = ('blackstone' if r.random() < .8 else 'polished_blackstone', {})
+        if (x % 11 == 0 or z % 11 == 0): blocks[x + half, high - 1, z + half] = ('polished_blackstone_bricks', {})
+    for s in (-1, 1):                                                             # what she makes, in rows, along the walls: hearts that nobody has asked for yet
+        for z in range(-28, 34, 6):
+            x = s * 36
+            for y in range(2, 5): S.put(x, y, z, 'polished_blackstone_wall' if y < 4 else 'chiseled_polished_blackstone', True, **({'up': True, 'waterlogged': False} if y < 4 else {}))
+            S.put(x, 5, z, 'nether_wart_block' if (z // 6) % 3 else 'redstone_block', True); S.put(x, 6, z, 'soul_lantern' if (z // 6) % 2 else 'lantern', True, hanging=False, waterlogged=False)
+    for (x, y, z) in list(blocks):
+        if y > 2 and max(abs(x - half + .5), abs(z - half + .5)) < 11.5 and y < 24: blocks[x, y, z] = ('air', {})
+    for (x, y, z), (b, st) in list(blocks.items()):                               # a chain that holds nothing and hangs from nothing is not there
+        if b == 'chain' and blocks.get((x, y + 1, z), ('air',))[0] == 'air': blocks[x, y, z] = ('air', {})
+    x, z = half, half - 2; top = 1; blocks[x, top, z] = ('comamigos_balance:assento_forja', {'facing': 'south'}); extra = {(x, top, z): {'id': 'comamigos_balance:assento'}}
+    fences(blocks); blocks = {k: b for k, b in blocks.items() if b[0] != 'air'}      # around it there is nothing at all
+    write('nave', blocks, extra, w, (x, top, z))
+
+
 def fences(blocks):
     for (x, y, z), (b, st) in list(blocks.items()):
         if b.endswith('_fence') or b.endswith('_wall') or b == 'iron_bars':
@@ -353,4 +444,4 @@ def fences(blocks):
 
 
 if __name__ == '__main__':
-    for n in sys.argv[1:] or ('torre', 'capela', 'circulo', 'seara', 'poco'): {'circulo': ring, 'seara': harvest, 'poco': well}[n]() if n in ('circulo', 'seara', 'poco') else build(n)
+    for n in sys.argv[1:] or ('torre', 'capela', 'circulo', 'seara', 'poco', 'praca', 'nave'): {'circulo': ring, 'seara': harvest, 'poco': well, 'praca': square, 'nave': nave}[n]() if n in ('circulo', 'seara', 'poco', 'praca', 'nave') else build(n)

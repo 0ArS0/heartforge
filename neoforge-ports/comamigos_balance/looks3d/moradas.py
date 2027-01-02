@@ -22,7 +22,7 @@ RES = os.path.join(HERE, '..', 'src', 'main', 'resources')
 GRAIN, GLOW, THIN, VOXEL, SOIL, BRICK, PLANK, BARK, TILE = range(9)
 SOILS = ('grass_block', 'dirt', 'podzol', 'mud', 'gravel', 'moss_block', 'snow', 'dirt_path')
 LAMPS = {'shroomlight': (9, 1.0), 'campfire': (8, 1.0), 'lantern': (7, .8), 'soul_lantern': (6, .8), 'candle': (4, .5)}      # reach in blocks, strength
-TINT = {'torre': (.50, .55, .30), 'capela': (.36, .44, .22), 'circulo': (.38, .50, .36), 'seara': (.52, .55, .28), 'poco': (.60, .58, .36)}                       # what the land does to grass and leaves
+TINT = {'torre': (.50, .55, .30), 'capela': (.36, .44, .22), 'circulo': (.38, .50, .36), 'seara': (.52, .55, .28), 'poco': (.60, .58, .36), 'praca': (.44, .56, .28), 'nave': (.5, .5, .5)}                       # what the land does to grass and leaves
 BOXES = {'chest': [((1, 0, 1), (15, 14, 15), (118, 82, 38)), ((7, 7, 15), (9, 11, 16), (150, 150, 146))], 'skeleton_skull': [((4, 0, 4), (12, 8, 12), (176, 174, 160))],
          'decorated_pot': [((1, 0, 1), (15, 16, 15), (132, 74, 54)), ((5, 16, 5), (11, 19, 11), (120, 66, 48))]}
 
@@ -372,7 +372,7 @@ def from_game(name, jar):
                 q = np.clip(j, 0, (W - 1, H - 1, W - 1))
                 keep = ~(inside & (solid[tuple(q.T)] == 1.0)) & ~((j[:, 1] < 0))
             if keep.any():
-                glow = n == 'shroomlight' or n in ('campfire', 'lantern', 'soul_lantern', 'candle') and max(rgb) > 190
+                glow = n in ('shroomlight', 'magma_block') or n in ('campfire', 'lantern', 'soul_lantern', 'candle') and max(rgb) > 190
                 sheet.add(c[None] + base[keep][:, None], nn, rgb * (1.25 if glow else 1), GLOW if glow else kind if whole else THIN)
     # the skin of the water
     top = water & ~np.pad(water, ((0, 0), (0, 1), (0, 0)))[:, 1:]
@@ -404,6 +404,14 @@ def spots(name, sheet, solid, half, seat):
         import andor as C
         C.use()
         figure(sheet, C.carried(), C.textures(), (x * 16, y * 16, z * 16), 0)
+    elif name == 'praca':
+        import atlante as C
+        C.use()
+        figure(sheet, C.whole(), C.textures(), (x * 16, y * 16, z * 16), 0)
+    elif name == 'nave':
+        import forja as C
+        C.use()
+        figure(sheet, C.whole(), C.textures(), (x * 16, y * 16, z * 16), 0)
     else:
         import sineiro as C
         C.use()
@@ -416,7 +424,9 @@ VIEW = {'torre': dict(nome='A Torre da Última Chama', ceu='brasa', nivel=14, ch
         'capela': dict(nome='A Capela Afogada', ceu='brejo', nivel=44, agua=True, chao=(.05, .075, .060), cam=[(0, 'De longe', 38, 12, 1250, [0, 190, 0]), (1, 'O guardião', 28, 7, 250, [0, 95, 350]), (2, 'De cima', 30, 55, 1100, [0, 110, 0])]),
         'circulo': dict(nome='O Círculo dos Nomes', ceu='gelo', nivel=23, chao=(.34, .40, .52), cam=[(0, 'De longe', 4, 33, 1150, [0, 60, 0]), (1, 'O guardião', 30, 7, 205, [0, 78, 0]), (2, 'De cima', 30, 62, 900, [0, 40, 0])]),
         'seara': dict(nome='A Seara que Ninguém Colheu', ceu='brasa', nivel=14, chao=(.17, .165, .085), cam=[(0, 'De longe', 24, 13, 1150, [0, 130, 0]), (1, 'O guardião', 30, 7, 270, [0, 90, 0]), (2, 'De cima', 30, 52, 1050, [0, 60, 0])]),
-        'poco': dict(nome='O Poço do Fim da Estrada', ceu='brasa', nivel=14, chao=(.42, .34, .22), cam=[(0, 'De longe', 22, 13, 1300, [0, 150, 0]), (1, 'O guardião', 30, 7, 290, [0, 85, 0]), (2, 'De cima', 30, 52, 1200, [0, 70, 0])])}
+        'poco': dict(nome='O Poço do Fim da Estrada', ceu='brasa', nivel=14, chao=(.42, .34, .22), cam=[(0, 'De longe', 22, 13, 1300, [0, 150, 0]), (1, 'O guardião', 30, 7, 290, [0, 85, 0]), (2, 'De cima', 30, 52, 1200, [0, 70, 0])]),
+        'praca': dict(nome='A Praça Onde o Céu Caiu', ceu='brasa', nivel=14, chao=(.15, .18, .08), cam=[(0, 'De longe', 24, 13, 1400, [0, 170, 0]), (1, 'O guardião', 28, 6, 420, [0, 140, 0]), (2, 'De cima', 30, 52, 1300, [0, 80, 0])]),
+        'nave': dict(nome='A Nave da Forja', ceu='brasa', nivel=0, chao=(.03, .025, .025), cam=[(0, 'Da porta', 8, 4, 560, [0, 150, 0]), (1, 'O guardião', 28, 6, 400, [0, 130, 0])])}
 
 
 def page(name, jar):

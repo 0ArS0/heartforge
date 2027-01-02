@@ -37,6 +37,7 @@ public final class TakenKinds {
             new Kind("monstrosity", Nature.FIRE, false, false),
             new Kind("scorched_sentinel", Nature.FIRE, false, false),
             new Kind("ashlord", Nature.FIRE, false, true),
+            new Kind("forja", Nature.FIRE, false, false),
             new Kind("tyros", Nature.FIRE, false, false),
             new Kind("abaddon", Nature.FIRE, false, false),
             new Kind("cavaleiro", Nature.FIRE, false, false),
@@ -57,6 +58,7 @@ public final class TakenKinds {
             new Kind("gauntlet", Nature.STONE, false, false),
             new Kind("sculptor", Nature.STONE, false, false),
             new Kind("cogwork", Nature.STONE, false, false),
+            new Kind("atlante", Nature.STONE, false, false),
             new Kind("harbinger", Nature.STONE, false, false),
             new Kind("lord_pumpkinhead", Nature.SAP, true, false),
             new Kind("gaia", Nature.SAP, true, false),
@@ -67,6 +69,7 @@ public final class TakenKinds {
             new Kind("ender_guardian", Nature.VOID, false, false),
             new Kind("warden", Nature.VOID, false, false),
             new Kind("doppelganger", Nature.VOID, false, false),
+            new Kind("pedra", Nature.VOID, false, false),
             new Kind("obsidilith", Nature.VOID, false, false)).collect(Collectors.toUnmodifiableMap(Kind::id, k -> k));
 
     /** What two natures make together. */

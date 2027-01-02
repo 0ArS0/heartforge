@@ -93,6 +93,7 @@ Dom e maldição de cada um. A força do dom cresce pouco com a era do chefe; a 
 | Monstruosidade de Netherite | 4 | Nada te empurra. | Você anda 10% mais devagar, e 20% na chuva. |
 | Sentinela Chamuscada | 4 | Fogo e lava ferem só metade. | Seus passos deixam cinza, e os inimigos te percebem de 30% mais longe. |
 | Ashlord | 4 | Fogo não te fere, e a lava fere só metade. Ali corre sangue: você pode ser mordido. | Carne e peixe crus queimam na sua mão: só desce o que passou pelo fogo. |
+| Forja | 8 | Cada golpe certeiro, sem 3 s de pausa, acelera o compasso: o seguinte fere 3% mais, até 18%. | Perdido o compasso, o ferro esfria: por 6 s seus golpes ferem 15% menos. |
 | Eco de Tyros | 5 | Com menos de metade da vida, você fere 15% mais. | Cada golpe dado nesse estado também gasta a sua fome. |
 | Abaddon | 6 | Você fere 12% mais, sempre. | Toda cura chega 20% menor. |
 | Último da Vigília | 3 | Com um companheiro a até 12 blocos, tudo te fere 12% menos. | Sem ninguém por perto, tudo te fere 10% mais. |
@@ -123,6 +124,7 @@ Dom e maldição de cada um. A força do dom cresce pouco com a era do chefe; a 
 | Manopla do Nether | 4 | Cada quarto golpe é um soco que arremessa. | Mãos pesadas: o arco demora 25% mais para armar. |
 | Tongbi, o Escultor | 5 | Pedra se quebra na sua mão vazia como sob uma picareta. | Você cai como pedra: a queda fere 50% mais. |
 | Construto de Engrenagens | 5 | Cada inimigo morto conserta um pouco o que está na sua mão. | Você precisa de corda: um dia inteiro sem pó de redstone na bolsa e o passo emperra, 15% mais lento. |
+| Peso do Céu | 7 | Caia agachado de 4 blocos ou mais e você pousa como a estrela: a queda não te fere, e quem está a até 4 blocos leva 3 corações e voa longe. Repousa 30 s. | O céu ainda pesa nos seus ombros: seus saltos são mais baixos, e a queda de quem não se agacha fere 30% mais. |
 | Arauto | 6 | Agache e chame o Vazio mirando um inimigo a até 20 blocos: um raio de 4 corações o atinge. Repousa 45 s. | Depois do raio você superaquece: 5 s de passo muito pesado. |
 
 ### Seiva
@@ -143,6 +145,7 @@ Dom e maldição de cada um. A força do dom cresce pouco com a era do chefe; a 
 | Guardião do Ender | 7 | Projéteis ferem 20% menos. | Cada salto de pérola custa 2 corações, sem tirar os 2 últimos. |
 | Warden | 7 | No escuro, você sente quem se move a até 16 blocos. | Em lugar claro, a vista escurece. |
 | Doppelganger Sombrio | 7 | A cada 90 s, um golpe erra você e acerta a sombra. | Uma vez por noite, a sua sombra se ergue e te ataca. |
+| Que Dormia na Pedra | 8 | O que atiram em você pela frente volta a quem atirou. Repousa 8 s. | Depois de cada uma o olho se fecha: por 4 s você mal enxerga e anda devagar. |
 | Obsidilith | 8 | Parado, nada te empurra e você ganha 4 de armadura. | Você não nada: na água, afunda. |
 
 ### O que mudou em relação ao plano, e por quê

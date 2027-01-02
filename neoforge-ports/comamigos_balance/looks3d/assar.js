@@ -1,26 +1,29 @@
 // Records the approved movements, cloth, chain and bell already settled, for the game to play back: nothing is simulated there.
 // A bone that is not there in an instant (crows that flew, a litter left behind) is written 900 px under him: the game does not draw it.
-// usage: node assar.js cavaleiro|andante|sineiro|coroado|espantalho|rei <page.html with the data> <out file>
+// usage: node assar.js cavaleiro|andante|sineiro|coroado|espantalho|rei|atlante|pedra|forja <page.html with the data> <out file>
 const fs = require('fs'), vm = require('vm'), path = require('path'), zlib = require('zlib');
-const [, , who, page, out] = process.argv, ringer = who === 'sineiro', beast = who === 'coroado', straw = who === 'espantalho', king = who === 'rei', hangs = ringer || beast || straw || king, walks = who === 'andante', read = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+const [, , who, page, out] = process.argv, ringer = who === 'sineiro', beast = who === 'coroado', straw = who === 'espantalho', king = who === 'rei', last = ['atlante', 'pedra', 'forja'].includes(who), hangs = ringer || beast || straw || king || last, walks = who === 'andante', read = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 const data = JSON.parse(fs.readFileSync(page, 'utf8').match(/id="dados">(.*?)<\/script>/s)[1]);
-vm.runInThisContext((ringer ? ['motor.js', 'sineiro_anim.js'] : hangs ? ['motor.js', who + '_anim.js'].concat(straw ? ['espantalho_foice.js'] : []) : ['cavaleiro_anim.js', 'andante_anim.js']).map(read).join(`\n${walks ? 'Rig.pe = true;' : ''}\n`) + `\nObject.assign(globalThis, { V, M, clamp, ease, Rig, CLIPS, pose, Body: ${hangs ? 'Hang' : 'Cloth'}, Nets: ${hangs ? 'Nets' : 'Cloth'}${straw ? ', Corvos' : ''} });`);
+vm.runInThisContext((ringer ? ['motor.js', 'sineiro_anim.js'] : hangs ? ['motor.js'].concat(last ? ['ultimos_motor.js'] : [], [who + '_anim.js']).concat(straw ? ['espantalho_foice.js'] : []) : ['cavaleiro_anim.js', 'andante_anim.js']).map(read).join(`\n${walks ? 'Rig.pe = true;' : ''}\n`) + `\nObject.assign(globalThis, { V, M, clamp, ease, Rig, CLIPS, pose, Body: ${hangs ? 'Hang' : 'Cloth'}, Nets: ${hangs ? 'Nets' : 'Cloth'}${straw ? ', Corvos' : ''} });`);
 Rig.load(data); if (hangs) Nets.load(data, Rig.names); else Nets.build();
 const H = 1 / 120, FPS = 30, EVERY = 4, names = Rig.names, W = (V0 => V0)(0);
 const keep = names.map((n, i) => [n, i]).filter(([n]) => n !== 'alvo' && n !== 'root' && !/^(gelo|povo)/.test(n));
+if (who === 'pedra') { keep.push(['fim', -1]); Rig.piv.fim = [0, 0, 0]; }                // not a bone: where her look ends, while it burns
 const foot = hangs ? null : walks ? ['pL', 'pR'] : ['FL', 'FR', 'HL', 'HR'], sola = (B, q) => q[0] === 'p' ? M.at(B['ft' + q[1]], [Rig.piv['ft' + q[1]][0], 14.5, Rig.piv['ft' + q[1]][2] + 4]) : M.at(B['f' + q], [Rig.piv['f' + q][0], 0, Rig.piv['f' + q][2] + 1]);
 const buf = []; const u8 = v => buf.push(Buffer.from([v])), i16 = v => { const b = Buffer.alloc(2); b.writeInt16BE(v); buf.push(b); }, f32 = v => { const b = Buffer.alloc(4); b.writeFloatBE(v); buf.push(b); }, str = s => { const b = Buffer.from(s, 'utf8'); i16(b.length); buf.push(b); };
 const quat = r => { const t = r[0] + r[4] + r[8]; let q; if (t > 0) { const s = Math.sqrt(t + 1) * 2; q = [(r[7] - r[5]) / s, (r[2] - r[6]) / s, (r[3] - r[1]) / s, s / 4]; } else if (r[0] > r[4] && r[0] > r[8]) { const s = Math.sqrt(1 + r[0] - r[4] - r[8]) * 2; q = [s / 4, (r[1] + r[3]) / s, (r[2] + r[6]) / s, (r[7] - r[5]) / s]; } else if (r[4] > r[8]) { const s = Math.sqrt(1 + r[4] - r[0] - r[8]) * 2; q = [(r[1] + r[3]) / s, s / 4, (r[5] + r[7]) / s, (r[2] - r[6]) / s]; } else { const s = Math.sqrt(1 + r[8] - r[0] - r[4]) * 2; q = [(r[2] + r[6]) / s, (r[5] + r[7]) / s, s / 4, (r[3] - r[1]) / s]; } const l = Math.hypot(...q); return q.map(v => v / l); };
-function step(c, P, B, v, t) { if (straw) { Body.step(B, P, H, [13, 0, -18 - 1.9 * v]); Corvos.put(B, c, t); return 0; } if (king) { Body.step(B, P, H, [20, 0, -12 - 1.6 * v]); return 0; } if (beast) { Body.step(B, P, H, [16, 0, -26 - 2 * v]); return 0; } if (ringer) return Body.step(B, P, H, [14, 0, -20 - 1.5 * v]); Body.step(B, H, [24, 0, -46 - 1.75 * v]); return 0; }
+function step(c, P, B, v, t) { if (last) { Body.step(B, P, H, [20, 0, -12 - 1.6 * v]); return 0; } if (straw) { Body.step(B, P, H, [13, 0, -18 - 1.9 * v]); Corvos.put(B, c, t); return 0; } if (king) { Body.step(B, P, H, [20, 0, -12 - 1.6 * v]); return 0; } if (beast) { Body.step(B, P, H, [16, 0, -26 - 2 * v]); return 0; } if (ringer) return Body.step(B, P, H, [14, 0, -20 - 1.5 * v]); Body.step(B, H, [24, 0, -46 - 1.75 * v]); return 0; }
 function frame(P, B) { // everything at this instant, measured from under his feet
   const scratch = new Float32Array(Rig.count * 12); if (ringer) Body.bones(B, P, scratch); else Body.bones(B, scratch); const none = b => b.r.every(q => q === 0), away = [0, -900 * 32, 0];
-  const x = P.x || 0, z = P.z || 0, o = [x * 16, z * 16, (P.eye === undefined ? 1 : Math.max(0, P.eye)) * 256, (P.some || 0) * 1024];
+  const x = P.x || 0, z = P.z || 0, shines = last ? (P.cor === undefined ? 1 : P.cor) * (who === 'pedra' && P.eye !== undefined ? P.eye : 1) : P.eye, o = [x * 16, z * 16, Math.min(8, shines === undefined ? 1 : Math.max(0, shines)) * 256, (P.some || 0) * 1024];
+  if (who === 'pedra') B.fim = P.raio > 0.01 ? { r: [1, 0, 0, 0, 1, 0, 0, 0, 1], t: B.raios[0].b } : { r: [0, 0, 0, 0, 0, 0, 0, 0, 0], t: away };
   for (const [n] of keep) { if (none(B[n])) { o.push(...away, 0, 0, 0, 32000); continue; } const p = M.at(B[n], Rig.piv[n]), q = quat(B[n].r); o.push((p[0] - x) * 32, p[1] * 32, (p[2] - z) * 32, ...q.map(v => v * 32000)); }
   for (const n of Nets.nets) for (const p of n.p) if (none(B[names[n.s.pins[0][0][0]]])) o.push(...away); else o.push((p[0] - x) * 32, p[1] * 32, (p[2] - z) * 32);
   return o;
 }
 function where(kind, arg, B, c) { // where it happens, for dust, water and sound
   const at = (b, p) => M.at(B[b], p);
+  if (last) return Rig.onde(kind, B, arg, c.ev.find(e => e[1] === kind && e[2] === arg)?.[3]);
   if (straw) {
     const tip = M.at(B.shR, Rig.tip), fio = M.at(B.scythe, [-24, 128, 2]);
     if (kind === 'corvo') return M.at(B.root, [arg[0], 8, arg[1]]);
@@ -87,7 +90,7 @@ for (const name of list) {
     const at = t(i); P = pose(name, at); B = Rig.solve(P); const rang = step(c, P, B, v, at), live = i >= 0 && i < F * EVERY || (!c.loop && i === F * EVERY);
     if (live) {
       if (ringer && !c.loop && i >= 0) for (const e of Body.heard(at, c.ev)) ev.push([at, e[1], '', e[2] || 1, 0, where(e[1], '', B, c)]);
-      for (const e of Q) if (e[0] > at - H / 2 && e[0] <= at + H / 2) { const a = typeof e[2] === 'string' ? e[2] : e[1] === 'espinho' ? e[4] : '', s = typeof e[2] === 'number' ? e[2] : e[3] || 1, stop = typeof e[2] === 'number' ? e[3] || 0 : 0; if (e[1] === 'dobre') Body.va += 130 * s; ev.push([at, e[1], a, s, stop, where(e[1], e[2], B, c)]); }
+      for (const e of Q) if (e[0] > at - H / 2 && e[0] <= at + H / 2) { const a = typeof e[2] === 'string' ? e[2] : e[1] === 'espinho' ? e[4] : '', s = typeof e[2] === 'number' ? e[2] : e[3] || 1, stop = typeof e[2] === 'number' ? e[3] || 0 : 0; if (last) { const word = typeof e[3] === 'string' ? e[3] : Array.isArray(e[2]) && Array.isArray(e[2][0]) ? e[2].map(q => q.join(' ')).join(',') : ''; ev.push([at, e[1], word, typeof e[2] === 'number' ? e[2] : 1, e[1] === 'golpe' ? e[3] || 0 : 0, Rig.onde(e[1], B, Array.isArray(e[2]) && Array.isArray(e[2][0]) ? e[2][0] : e[2], e[3])]); continue; } if (e[1] === 'dobre') Body.va += 130 * s; ev.push([at, e[1], a, s, stop, where(e[1], e[2], B, c)]); }
       if (straw) for (const q of ['tin0', 'tin2', 'tin4', 'tin1', 'tin3']) {        // pots against each other
         const n = Nets.nets.find(n => n.s.name === q), e = n.p[n.n - 1], top = n.p[0], a = Math.hypot(e[0] - top[0], e[2] - top[2]), r = rung[q] || (rung[q] = { sw: a, at: -9 }), d = (a - r.sw) / H;
         if (r.up && d < -6 && a > 4.5 && at - r.at > 0.6 && at - (rung.all || -9) > 0.28) { r.at = rung.all = at; ev.push([at, q === 'tin1' || q === 'tin3' ? 'ossos' : 'lata', '', Math.min(1.2, a / 10), 0, e.slice()]); } r.up = d > 0; r.sw = a;

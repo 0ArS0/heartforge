@@ -1,0 +1,129 @@
+# Os dons dos tres ultimos coracoes: a forja (compasso), o peso do ceu (queda e pulo) e a pedra (flecha devolvida). Mods: neoorigins-2 puzzleslib ForgeConfigAPIPort
+view 0
+wait 120
+cmd difficulty normal
+cmd time set 18000
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule naturalRegeneration false
+cmd gamerule sendCommandFeedback true
+cmd gamemode survival
+cmd heartforge tier set 8
+cmd origin set @s neoorigins:origin comamigos_balance:fallen_heart
+cmd origin set @s neoorigins:class neoorigins:class_cleric
+wait 60
+cmd kill @e[type=!player]
+cmd heartforge coracoes @s ritmo 3
+cmd fill 80 -61 80 96 -50 96 stone hollow
+cmd tp @s 88.5 -60 84.5 0 0
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar forja
+wait 30
+cmd say FORJA: seis golpes de 10, um por segundo; esperado 10.3 a 11.8
+cmd summon minecraft:cow 88.5 -60 90.5 {NoAI:1b,Tags:["alvo"],attributes:[{id:"minecraft:generic.max_health",base:1000}],Health:1000f}
+wait 10
+cmd damage @e[tag=alvo,limit=1] 10 minecraft:player_attack by @s
+wait 2
+cmd data get entity @e[tag=alvo,limit=1] Health
+wait 18
+cmd damage @e[tag=alvo,limit=1] 10 minecraft:player_attack by @s
+wait 2
+cmd data get entity @e[tag=alvo,limit=1] Health
+wait 18
+cmd damage @e[tag=alvo,limit=1] 10 minecraft:player_attack by @s
+wait 2
+cmd data get entity @e[tag=alvo,limit=1] Health
+wait 18
+cmd damage @e[tag=alvo,limit=1] 10 minecraft:player_attack by @s
+wait 2
+cmd data get entity @e[tag=alvo,limit=1] Health
+wait 18
+cmd damage @e[tag=alvo,limit=1] 10 minecraft:player_attack by @s
+wait 2
+cmd data get entity @e[tag=alvo,limit=1] Health
+wait 18
+cmd damage @e[tag=alvo,limit=1] 10 minecraft:player_attack by @s
+wait 2
+cmd data get entity @e[tag=alvo,limit=1] Health
+wait 18
+cmd damage @e[tag=alvo,limit=1] 10 minecraft:player_attack by @s
+wait 2
+cmd data get entity @e[tag=alvo,limit=1] Health
+wait 18
+cmd say FORJA: perdeu o compasso; esperado 8.5 e depois do frio 10.3
+wait 62
+cmd damage @e[tag=alvo,limit=1] 10 minecraft:player_attack by @s
+wait 2
+cmd data get entity @e[tag=alvo,limit=1] Health
+wait 18
+wait 130
+cmd damage @e[tag=alvo,limit=1] 10 minecraft:player_attack by @s
+wait 2
+cmd data get entity @e[tag=alvo,limit=1] Health
+wait 18
+cmd kill @e[type=!player]
+cmd say ATLANTE: queda de 7 blocos, em pe, com inimigos em volta
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar atlante
+wait 30
+cmd data get entity @s attributes
+cmd effect give @s minecraft:instant_health 1 5
+cmd summon minecraft:zombie 90.5 -60 88.5 {NoAI:1b,Tags:["alvo"],attributes:[{id:"minecraft:generic.max_health",base:200}],Health:200f,ArmorItems:[{},{},{},{id:"minecraft:stone_button",count:1}]}
+wait 25
+cmd data get entity @s Health
+cmd tp @s 88.5 -52.5 88.5 0 0
+wait 35
+cmd data get entity @s Health
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd say ATLANTE: agachado
+cmd effect give @s minecraft:instant_health 1 5
+wait 25
+sneak on
+cmd tp @s 88.5 -52.5 88.5 0 0
+wait 35
+shot dons-atlante
+cmd data get entity @s Health
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd data get entity @e[tag=alvo,limit=1] Pos
+cmd say ATLANTE: agachado de novo, ainda sem descanso
+cmd effect give @s minecraft:instant_health 1 5
+wait 25
+cmd tp @s 88.5 -52.5 88.5 0 0
+wait 35
+sneak off
+cmd data get entity @s Health
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd kill @e[type=!player]
+cmd say PEDRA: flecha de frente volta; a segunda acerta
+cmd heartforge coracoes @s tirar
+cmd heartforge coracoes @s dar pedra
+cmd effect give @s minecraft:instant_health 1 5
+cmd tp @s 88.5 -60 82.5 0 0
+wait 30
+cmd summon minecraft:skeleton 88.5 -60 92.5 {Tags:["alvo"],attributes:[{id:"minecraft:generic.max_health",base:200}],Health:200f,HandItems:[{id:"minecraft:bow",count:1},{}],ArmorItems:[{},{},{},{id:"minecraft:stone_button",count:1}]}
+wait 40
+cmd data get entity @s Health
+cmd data get entity @s active_effects
+cmd data get entity @e[tag=alvo,limit=1] Health
+wait 40
+cmd data get entity @s Health
+cmd data get entity @s active_effects
+cmd data get entity @e[tag=alvo,limit=1] Health
+wait 40
+cmd data get entity @s Health
+cmd data get entity @s active_effects
+cmd data get entity @e[tag=alvo,limit=1] Health
+wait 40
+cmd data get entity @s Health
+cmd data get entity @s active_effects
+cmd data get entity @e[tag=alvo,limit=1] Health
+wait 40
+cmd data get entity @s Health
+cmd data get entity @s active_effects
+cmd data get entity @e[tag=alvo,limit=1] Health
+wait 40
+cmd data get entity @s Health
+cmd data get entity @s active_effects
+cmd data get entity @e[tag=alvo,limit=1] Health
+shot dons-pedra
+quit

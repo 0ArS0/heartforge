@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "candeia",
+  "pattern": [
+    "BCB",
+    "GLG",
+    "BHB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bone_block"
+    },
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "G": {
+      "item": "minecraft:gold_block"
+    },
+    "L": {
+      "item": "minecraft:soul_lantern"
+    },
+    "H": {
+      "item": "comamigos_balance:atlante_heart"
+    }
+  },
+  "result": {
+    "id": "comamigos_balance:candeia",
+    "count": 1,
+    "components": {
+      "comamigos_balance:candeia_oleo": {
+        "id": "comamigos_balance:oleo_de_coracao",
+        "amount": 500,
+        "components": {
+          "comamigos_balance:oleo_de": "atlante"
+        }
+      }
+    }
+  }
+}
