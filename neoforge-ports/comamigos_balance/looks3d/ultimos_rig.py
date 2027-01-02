@@ -1,5 +1,5 @@
 """The skeletons of the last guardians, and the page where their movements are seen and judged before they go to the game.
-usage: python ultimos_rig.py <game jar> <out.html> atlante|pedra|forja"""
+usage: python ultimos_rig.py <game jar> <out.html> atlante|pedra|forja|azhur"""
 import importlib
 import json
 import math
@@ -328,15 +328,82 @@ class Vareth2(Vareth1):
     alone = staticmethod(lambda n: n in ('arma', 'lasca', 'elmo', 'head') or n.startswith(('tab', 'saia', 'capa', 'fio', 'd0', 'd1', 'd2', 'd3', 'd4', 'ha', 'ft')))
 
 
-WHO = {'atlante': Atlante, 'pedra': Pedra, 'forja': Forja, 'vareth1': Vareth1, 'vareth2': Vareth2}
+class Azhur:
+    """The eye and what it is the eye of. Nothing is carved where it stands: every piece has a box of its own, and what hangs (chains, nerves, arms) is a string of nodes."""
+    half = 128
+    titulo, obra, chao = 'O Olho do Abismo', 'azhur', 32
+    place, land = 'azhur_abismo', 'flat'
+    hot, metal = (), ('ferro', 'ferroc')
+    things = [(-35, -24, 5.5, 2.1, 34), (37, -20, 5, 2.1, 30), (-12, -39, 5, 2.1, 36), (16, -40, 5, 2.1, 30), (-38, 6, 4.5, 2.1, 20), (39, 8, 4.5, 2.1, 15)]
+    olhos, livre, dois = (), 17, False
+
+    def __init__(self):
+        import azhur as A
+        self.A = A
+        fim.azhur_abismo = A.abyss
+        A.use()
+        self.tex, self.ids = A.textures(), dict(covil_vol.ID)
+        self.hot = A.LUZ
+        self.tipos = np.zeros(64, int)
+        for m, k in A.TIPO.items():
+            self.tipos[self.ids[m]] = k
+        v = self.pieces = A.pieces()
+        e = T3(A.E)
+        mid = lambda n: T3(np.round(np.argwhere(v.parts[n].m > 0).mean(0) * v.parts[n].px + v.parts[n].o))
+        foot = lambda n: (lambda q: (q[0], 0.0, q[2]))(mid(n))
+        V, O = A.VU, A.CAV
+        aneis = ['anel%s%d' % (k, h) for k in 'ABC' for h in (0, 1)]
+        self.bones = [('root', None, (0, 0, 0)), *[(n, None, e) for n in ('olho', 'globo', 'capR', 'capL', *[a + k for a in ('irisA', 'irisB', 'irisC') for k in 'RL'], 'palS', 'palI', 'selo', *aneis, 'presaA0', 'presaA1', 'manR', 'manL')],
+                      *[('olhinho%d' % i, None, T3(A.tail_rest(i)[0] + (0, 0, 9))) for i in range(6)], *[('gota%d' % i, None, mid('gota%d' % i)) for i in range(3)], *[('poca%d' % i, None, (-84.0 + 84 * i, 0, 60.0)) for i in range(3)],
+                      *[q for s, k in ((1, 'R'), (-1, 'L')) for q in (('palma' + k, None, T3(A.MAO[s])), *[(n, None, T3(p)) for n, p, *_ in A.finger_points(s)])],
+                      ('vulto', None, T3(V)), ('vpeito', None, T3(V - (0, 40, 4))), *[('solta%d' % i, None, mid('solta%d' % i)) for i in range(8)],
+                      ('vperna', None, T3(O)), ('vcorpo', None, T3(O + (0, 42, 0))), ('vcabeca', None, T3(O + (0, 72, 0))), ('vbraco', None, T3(O + (0, 64, 0))), ('vcapa', None, T3(O + (0, 70, -9))),
+                      *[q for x, i in A.GENTE for q in (('gente%d' % i, None, (float(x), 0.0, 40.0)), ('arma%d' % i, None, (x + 5.5, 20.0, 40.0)))], ('alvo', None, (0, 0, 0))]
+        self.solid = [['olho', [e[0], e[1], e[2]], [e[0], e[1], e[2] + .1], 50]]
+        fios = {}
+        for n, R0, r in (*[('corr%d' % i, A.chain_rest(i), np.full(10, 5.0)) for i in range(4)], *[('ten%d' % i, A.tent_rest(i), A.tent_r(i, np.linspace(0, 1, A.TN))) for i in range(6)], ('tronco', A.trunk_rest(), A.trunk_r(np.linspace(0, 1, 8))),
+                         *[('rabo%d' % i, A.tail_rest(i), np.array((4, 2.6, 1.4))) for i in range(6)], *[('braco' + k, A.arm_rest(s), np.full(6, 10.0)) for s, k in ((1, 'R'), (-1, 'L'))]):
+            fios[n] = (R0, r)
+        self.fios = fios
+        side = lambda n: {'corr': (0, 1, 0), 'tenX': (0, 0, 1), 'tron': (0, 0, 1), 'rabo': (1, 0, 0), 'brac': (1, 0, 0)}['tenX' if n.startswith('ten') else n[:4]]
+        eix = {k: [np.round(q, 6).tolist() for q in A.ring(k)] for k in 'ABC'}
+        self.extra = {'E': e, 'fios': {n: {'lado': side(n), 'r': np.round(r, 2).tolist()} for n, (_, r) in fios.items()}, 'eixos': eix, 'RA': A.RA, 'RB': A.RB, 'ancoras': [T3(q) for q in A.ANCORAS], 'raio': 15,
+                      'dedos': {n: [T3(d), L] for s in (1, -1) for n, p, L, r, d in A.finger_points(s)}, 'globos': [[*e, A.RO], *[[*T3(A.tail_rest(i)[0] + (0, 0, 9)), 8.6] for i in range(6)]]}
+
+    def softs(self):
+        for n, (R0, _) in self.fios.items():
+            Soft(n, [[T3(p)] for p in R0], [['root', 1]], 1, memory=0, drag=.98, wind=0, peso=0, on=[], pad=0)
+
+    def bind(self, name, P, PIV):
+        return blend(P, (name.split('_')[0], 1.0))
+
+    apart = alone = staticmethod(lambda n: n.split('_')[0])
+    rough = staticmethod(lambda n: False)                                         # what can be rough was already carved so
+    kind = staticmethod(lambda n: 3)
+
+
+WHO = {'atlante': Atlante, 'pedra': Pedra, 'forja': Forja, 'vareth1': Vareth1, 'vareth2': Vareth2, 'azhur': Azhur}
+
+
+def seen(p):
+    """The faces of a piece that look at air; what its neighbours cover for good (tapa) is not air."""
+    if getattr(p, 'tapa', None) is None:
+        return R.faces(p.m)
+    pad, out = np.pad((p.m > 0) | p.tapa, 1), []
+    for d, (dx, dy, dz) in enumerate(R.DIRS):
+        nb = pad[1 + dx:pad.shape[0] - 1 + dx, 1 + dy:pad.shape[1] - 1 + dy, 1 + dz:pad.shape[2] - 1 + dz]
+        q = np.argwhere((p.m > 0) & ~nb)
+        out.append(np.c_[q, np.full(len(q), d)])
+    return np.concatenate(out)
 
 
 def paint(b, name, p, whole, hot, metal):
     """Every face of a piece with its colour and what it is (1 metal, 2 and 3 what burns)."""
-    F = R.faces(p.m)
+    F = seen(p)
     i = tuple(F[:, :3].T)
     mat = p.m[i].astype(int)
-    own = R.blur(np.pad((p.m > 0).astype(np.float32), 3), 3)[3:-3, 3:-3, 3:-3]
+    own = getattr(p, 'escuro', None)                                             # the shade it had when it was whole
+    own = R.blur(np.pad((p.m > 0).astype(np.float32), 3), 3)[3:-3, 3:-3, 3:-3] if own is None else own
     dark = (own if b.alone(name) else np.maximum(own, 0.5 * own + 0.5 * whole))[i]
     lit = np.round(np.clip(1.02 - 0.72 * (dark - 0.40) + 0.085 * p.l[i], 0.30, 1.35) * 12) / 12
     ax = F[:, 3] // 2
@@ -346,7 +413,14 @@ def paint(b, name, p, whole, hot, metal):
     kind = np.where(shine, b.kind(name), np.where(metal[mat], 1, 0))
     for m, k in getattr(b, 'fendas', {}).items():
         kind = np.where(mat == b.ids[m], k, kind)
-    return F, rgb, kind
+    if hasattr(b, 'tipos') and (b.tipos[mat] == 7).any():                        # light in the shape of somebody: not a colour, but where his edges are (r), what the light finds (g) and who he is (b)
+        q = np.pad((p.m > 0).astype(np.float32), 1)
+        q = sum(np.roll(q, (x, y, z), (0, 1, 2)) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1))[1:-1, 1:-1, 1:-1][i] / 27
+        h = 3 if p.px == 1 else 2                                                # of somebody made of plates only the ends and the rims burn, not every step of a curve
+        far = R.blur(np.pad((p.m > 0).astype(np.float32), 3), h)[3:-3, 3:-3, 3:-3][i]
+        edge = np.where(mat == b.ids['memk'], np.clip((.47 - far) / .26, 0, 1) * np.clip((.72 - q) / .2, 0, 1), np.clip((.64 - q) / .24, 0, 1))
+        rgb = np.round(np.stack((edge, np.clip((.95 - dark) * 1.4, 0, 1), np.select([mat == b.ids['memk'], mat == b.ids['memf']], [.5, 1.0], 0.0)), 1) * 15) * 17
+    return F, rgb, b.tipos[mat] if hasattr(b, 'tipos') else kind
 
 
 def ready(who):
@@ -383,9 +457,13 @@ def build(jar, who):
             continue
         F, rgb, kind = paint(b, name, p, whole, hot, metal)
         vox, back = np.unique(F[:, :3], axis=0, return_inverse=True)
-        B, W = nets(name, (vox + 0.5) * grain + p.o)
+        B, W = nets(name, (vox + 0.5) * p.px * grain + p.o)
         G = F.copy()
-        G[:, [0, 2]] += HALF - p.m.shape[0] // 2
+        if grain == 1:
+            G[:, :3] = F[:, :3] * p.px + np.round(p.o + (HALF, 0, HALF)).astype(int)
+        else:                                                                   # cut finer than a px: the net counts cubes, not px
+            G[:, [0, 2]] += HALF - p.m.shape[0] // 2
+        G[:, 3] += 8 * (p.px == 2)                                              # big stone is made of bigger cubes
         assert G.min() >= 0 and G[:, [0, 2]].max() < 2 * HALF and G[:, 1].max() < 256, name
         rec.append(R.pack(G, pal(rgb, kind), B[back.ravel()], W[back.ravel()]))
         count[name] = len(F)
