@@ -91,7 +91,7 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   18 (conta); os cinco juntos, 864 e 21 (medido). Para experimentar sozinho a força de uma companhia:
   `/heartforge companhia 5` (só quem administra; vale para o que nascer depois; 0 volta à conta real).
 - Ele é para a companhia. Na era 1, de armadura de ferro, dois golpes cheios derrubam. Sozinho só quem aprende os avisos.
-- **Segunda fase**, na metade da vida: ele se transforma (enquanto isso recebe 20% do dano) e ganha três golpes, anda 12% mais
+- **Segunda fase**, na metade da vida: ele se transforma (enquanto isso nada o fere) e ganha três golpes, anda 12% mais
   rápido e descansa menos. Cavaleiro: Salto do Farol (cai onde você vai estar, anel de fogo), Foice de Brasa (leque de
   brasa que corre pelo chão), Três Luas (o terceiro golpe espera). Sineiro: Carrilhão (três ondas fora de ritmo), Arrasto
   (o badalo puxa até o punho), Os que ficaram (a água borbulha sob cada um 0,8 s antes de subir).
@@ -162,8 +162,8 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   agora; batendo e recuando, 7,2 e 8,7. Uma rodada de cada, sem ninguém desviando: serve para comparar, não é a luta real.
 - **Cavaleiro, o cavalo cai antes**: o golpe mirado no cavalo (ou a flecha que entra nele) tira da vida do Cavaleiro como
   antes e também de uma reserva só do cavalo, de 30% da vida total (era 1: 144 de 480). Não há vida a mais nem a menos:
-  a luta inteira custa o mesmo, só muda em que corpo ele a termina. Zerada a reserva, o cavalo desaba (5 s; entre 1,3 e
-  3,2 s ele está aberto, dano 1,3x; nessa cena a vida dele não passa do último ponto) e ele luta a pé até o fim.
+  a luta inteira custa o mesmo, só muda em que corpo ele a termina. Zerada a reserva, o cavalo desaba (5 s, em que nada
+  o fere; até 02/01/2027 havia 1,9 s de dano 1,3x nessa cena) e ele luta a pé até o fim.
   A pé: mais baixo e estreito (1,4 x 3,7 blocos; montado 2,3 x 3,9), vira mais rápido (9 graus por instante no golpe,
   contra 6,5), corre a 7,6 blocos/s, para a 2,4 blocos. Golpes (parte do dano dele): Talho 1,0; Talho e revés 0,9 + 0,9;
   Pontada 0,8; Escudo 0,75; Salto da Lua 1,4 (pesado); Roda do Chão 1,1 em volta (pesado); cabo da arma 0,6. Depois da
