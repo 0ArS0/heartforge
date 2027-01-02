@@ -56,13 +56,14 @@ class Atlante:
         nb = np.array([unit((math.sqrt(max(0, 1 - y * y)) * math.cos(i * 2.39996), y, math.sqrt(max(0, 1 - y * y)) * math.sin(i * 2.39996))) for i in range(self.CUT) for y in [1 - 2 * (i + .5) / self.CUT]])
         self.dirs = nb
         self.pieces = self.sculpt()
+        self.bones += [(f + j, None, pv(q)) for s in (1, -1) for f, a, b, c, r in A.fingers(s) for j, q in (('a', a), ('b', b))]
         for i in range(9):
             p = self.pieces.parts['lasca%d' % i]
             self.bones.append(('lasca%d' % i, None, T3(np.argwhere(p.m > 0).mean(0) + .5 + p.o)))
         self.bones.append(('alvo', None, (0, 0, 0)))
         self.solid = [['hips', [-9, 61, -7], [9, 61, -7], 13], ['belly', [0, 69, -7], [0, 82, -4], 14], ['chest', [-13, 90, -3], [13, 90, -3], 15], ['chest', [-10, 103, 0], [10, 103, 0], 13], ['head', [0, 92, 30], [0, 110, 27], 9.5],
                       *[[a + k, T3(p), T3(q), r] for s, k in SIDES for a, p, q, r in (('th', A.HIP + (10.5 * s, 12, 0), kn[s], 10.5), ('sh', kn[s], an[s], 8.5), ('up', pv(A.SH[s]), pv(A.EL[s]), 9), ('fo', pv(A.EL[s]), pv(A.HA[s]), 8))]]
-        self.extra = {'astro': T3(self.star), 'raio': A.SR, 'casca': np.round(nb, 4).tolist(), 'mao': {k: T3(A.HA[s] + U) for s, k in SIDES}}
+        self.extra = {'astro': T3(self.star), 'raio': A.SR, 'casca': np.round(nb, 4).tolist(), 'palma': {k: [T3(q) for q in A.palm(s)] for s, k in SIDES}, 'dedos': {k: [[f[:2], pv(a), pv(b), pv(c), r] for f, a, b, c, r in A.fingers(s)] for s, k in SIDES}}
 
     def sculpt(self):
         A = self.A
@@ -115,8 +116,8 @@ class Atlante:
 
     apart = staticmethod(lambda n: n if n.startswith(('star', 'casca', 'lasca', 'chains', 'est', 'cor')) else '')      # what one day is not there hides nothing
     rough = staticmethod(lambda n: n.startswith(('star', 'casca', 'lasca', 'chains')))      # broken stone: in the game, at half the detail
-    alone = staticmethod(lambda n: n.startswith(('star', 'casca', 'lasca', 'chains', 'cor', 'est', 'ha', 'ft')))
-    kind = staticmethod(lambda n: 3 if n in ('star', 'heart') or n.startswith(('casca', 'lasca', 'ha', 'fo', 'up')) else 2)
+    alone = staticmethod(lambda n: n.startswith(('star', 'casca', 'lasca', 'chains', 'cor', 'est', 'ha', 'ft', 'd0', 'd1', 'd2', 'd3', 'd4')))
+    kind = staticmethod(lambda n: 3 if n in ('star', 'heart') or n.startswith(('casca', 'lasca', 'ha', 'fo', 'up', 'd0', 'd1', 'd2', 'd3', 'd4')) else 2)
 
 
 class Pedra:

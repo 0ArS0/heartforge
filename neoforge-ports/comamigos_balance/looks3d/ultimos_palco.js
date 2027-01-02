@@ -171,7 +171,7 @@ function tick(h) { // one step of 1/120 s of his time
   if (Rig.sempre) Rig.sempre(S, B, P, h, { put, dust, sparks, rnd, any, print, low, stones });
   if (S.nome === 'empurra' && S.t > 1.4 && S.t < 3.2 && Math.random() < 0.5) dust(low(V.add(B.fogo, [rnd(-22, 22), 0, 0])), 0.4, [0, 0, 60]);
   for (const q of S.rings) { q.age += h; q.r += q.speed * h; q.z -= v * h; } S.rings = S.rings.filter(q => q.age < q.life);
-  if (P.some > 0.01 && P.some < 0.98) for (let i = 0; i < 4; i++) put({ p: M.at(B.chest || B.olho, [rnd(-24, 24), rnd(50, 120), rnd(-14, 18)]), v: [rnd(6, 34), rnd(-6, 14), rnd(-20, 4)], g: 26, d: 0.985, s: rnd(0.7, 1.8), life: rnd(0.8, 2.2), a: 1, c: any(TM.pedra) });
+  if (P.some > 0.01 && P.some < 0.98) for (let i = 0; i < 4; i++) put({ p: M.at(B.chest || B.olho || B.t2 || B.root, [rnd(-24, 24), rnd(50, 120), rnd(-14, 18)]), v: [rnd(6, 34), rnd(-6, 14), rnd(-20, 4)], g: 26, d: 0.985, s: rnd(0.7, 1.8), life: rnd(0.8, 2.2), a: 1, c: any(TM.pedra) });
   if (Math.random() < 0.07 * Math.min(4, hb)) put({ p: from(B.fogo, (Rig.raio || 12) + 1), v: [rnd(-7, 7), rnd(4, 20), rnd(-7, 7)], g: -4, d: 0.985, s: rnd(0.7, 1.4), life: rnd(0.7, 1.7), a: 1, c: TM.faisca });
   if (S.puxa > 0 && S.foe && S.boneco && !S.foe.hit && Rig.astro) { const f = S.foe; f.at[0] += (B.root.t[0] - f.at[0]) * 0.9 * S.puxa * h; f.at[1] += (B.root.t[2] + 66 - f.at[1]) * 1.5 * S.puxa * h; f.r = 12 * Math.min(1, S.puxa); S.puxa *= Math.pow(0.1, h); }
   for (const q of S.parts) { q.age += h; q.v[1] -= q.g * h; const d = Math.pow(q.d, h * 120); for (let i = 0; i < 3; i++) { q.v[i] *= d; q.p[i] += q.v[i] * h; } q.p[2] -= v * h; if (q.g > 20 && q.p[1] < 0.5) { q.p[1] = 0.5; q.v = [0, 0, 0]; q.g = 21; } } S.parts = S.parts.filter(q => q.age < q.life);

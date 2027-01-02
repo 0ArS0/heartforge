@@ -201,6 +201,7 @@ final class LastClient {
         float t = g.time(partial);
         Vec3 me = new Vec3(Mth.lerp(partial, g.xOld, g.getX()), Mth.lerp(partial, g.yOld, g.getY()), Mth.lerp(partial, g.zOld, g.getZ()));
         if (g.kind.look.equals("pedra")) {
+            if (c.name.equals("queda") && t > 12.5f) crack(g, t, pose[Motion.GONE], stack, buffers);
             boolean look = c.name.equals("olhar"), round = c.name.equals("horizonte");
             if (look && t > 0.55f && t < 3.1f || round && t > 1.45f && t < 3.95f) {
                 Vec3[] b = beam(g, pose, c, t);
@@ -240,6 +241,21 @@ final class LastClient {
             stack.scale(size, size, size);
             Minecraft.getInstance().getItemRenderer().renderStatic(HEART[0], ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, stack, buffers, g.level(), 0);
             stack.popPose();
+        }
+    }
+
+    private static final float[] CRACK = {0, 2.6f, -2.4f, 3.2f, -3.0f, 2.2f, -1.8f, 0};
+
+    /** What is lit on the other side shows through her, and stays when she is dust: the same numbers as in pedra_anim.js. */
+    private static void crack(Guardian g, float t, float gone, PoseStack stack, MultiBufferSource buffers) {
+        float k = 0.42f * Mth.clamp((t - 12.5f) / 0.14f, 0, 1) + 0.58f * (float) Mth.smoothstep(Mth.clamp((t - 13.3f) / 1.3f, 0, 1)), s = Mth.clamp(gone, 0, 1);
+        float high = (6 + 92 * k) * (1 - s) + 61 * s, wide = (2.2f + 2.6f * k) * (1 - 0.35f * s) / 32 * (1 + 0.08f * Mth.sin(t * 31));
+        if (k < 0.01f) return;
+        for (int j = 0; j < 7; j++) {
+            Vec3 a = g.turned(CRACK[j] * (1 - 0.5f * s), 3 + high * j / 7, 23 * (1 - s)), b = g.turned(CRACK[j + 1] * (1 - 0.5f * s), 3 + high * (j + 1) / 7, 23 * (1 - s));
+            float w = wide * (0.35f + 0.65f * Mth.sin(Mth.PI * (j + 0.5f) / 7));
+            ray(stack, buffers, a, b, w * 1.7f, 255, 96, 20, 90);
+            ray(stack, buffers, a, b, w * 0.7f, 255, 214, 130, 230);
         }
     }
 

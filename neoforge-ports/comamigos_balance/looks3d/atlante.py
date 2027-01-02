@@ -327,20 +327,58 @@ def arms(v):
         v.to('up' + k)
         burn(v, [EL[s] + (-4 * s, 2, 9), (SH[s] + EL[s]) / 2 + (0, 2, 10), SH[s] + (2 * s, 3, 11)], 1.2, 'lavad')
         v.to('ha' + k)
-        n = unit(STAR - HA[s])                                                   # the palm against it; the fingers have sunk into the rock
-        up = unit(P(0, 1, 0) - n * n[1])
-        sd = np.cross(n, up)
-        v.ball(HA[s] - n * 0.5, (6.4, 7.0, 6.8), 'stoned', 0)
-        block(v, HA[s] - n * 2.6, (4.0, 6.6, 6.6), 'stone', 0.3, yaw=-18 * s, round_=3, chip=1.2)
-        on = lambda a, b, h: STAR + unit(-n * math.cos(a) * math.cos(b) + up * math.sin(a) + sd * math.sin(b) * math.cos(a)) * (SR + h)
-        for i in range(4):
-            g = (i - 1.5) * 0.125
-            pts = [on(0.10, g * 0.9, 3.6), on(0.30, g * 1.15, 5.0), on(0.47 - 0.03 * abs(i - 1.5), g * 1.3, 2.0)]
-            v.tube(pts, 3.0, 1.8, 'stone', (0.2, 1.0), facets=5)
-            v.ball(pts[1], (2.9, 2.9, 2.9), 'stoned', 0.7)
-            v.ball(pts[2], (2.2, 2.2, 2.2), 'lava')                              # where they have sunk in
-        g = 0.30 * (1 if sd[2] > 0 else -1)
-        v.tube([on(-0.04, g * 0.6, 4.0), on(0.10, g, 4.6), on(0.22, g * 1.25, 2.0)], 3.0, 2.0, 'stone', (0.2, 1), facets=5)
+        hand(v, s)
+
+
+def palm(s):
+    """The frame of a hand: where the palm looks (at the star), where the fingers go, and the side of the thumb."""
+    n = unit(STAR - HA[s])
+    up = unit(P(0, 1, 0) - n * n[1])
+    return n, up, np.cross(n, up) * s
+
+
+FINGER = ((0.43, 2.55, 0.02), (0.49, 2.95, 0.0), (0.51, 3.05, 0.0), (0.47, 2.9, 0.01))      # little, ring, middle, index: how far round the star it reaches, how thick, how low it starts
+
+
+def fingers(s):
+    """Every finger: its name, the knuckle, the joint, the tip and how thick it is. They lie against the star."""
+    n, up, th = palm(s)
+    k = 'L' if s > 0 else 'R'
+    on = lambda a, b, h: STAR + unit(-n * math.cos(a) * math.cos(b) + up * math.sin(a) + th * math.sin(b) * math.cos(a)) * (SR + h)
+    out = []
+    for i, (far, r, low) in enumerate(FINGER):
+        g = (i - 1.5) * 0.140
+        out.append(('d%d' % i + k, on(0.155 - low, g, 4.0), on(0.155 + (far - 0.155) * 0.52, g * 1.10, 4.8), on(far, g * 1.16, 3.2), r))
+    out.append(('d4' + k, on(-0.06, 0.20, 3.6), on(0.045, 0.37, 4.6), on(0.17, 0.45, 3.4), 3.2))
+    return out
+
+
+def hand(v, s):
+    """A mason's hand in dressed stone. Each finger is two stones, and closes."""
+    k = 'L' if s > 0 else 'R'
+    n, up, th = palm(s)
+    at = lambda a, b, c: HA[s] + up * a + th * b + n * c
+    F = fingers(s)
+    v.to('ha' + k)
+    v.ball(at(-1.5, 0, -0.6), (6.3, 6.3, 6.3), 'stoned', 0)
+    slab = lambda X, a, b, c, ra, rb, rc, round_: (lambda q: np.maximum(abs(q[0]) - (ra - round_), 0) ** 2 + np.maximum(abs(q[1]) - (rb - round_), 0) ** 2 + np.maximum(abs(q[2]) - (rc - round_), 0) ** 2 < round_ ** 2)([sum((X[i] - HA[s][i]) * e[i] for i in range(3)) - o for e, o in ((up, a), (th, b), (n, c))])
+    for (a, b, c, ra, rb, rc), mat, lvl in (((1.0, 0.2, -0.2, 5.6, 7.3, 3.5), 'stone', 0.2), ((3.2, -3.8, -2.6, 3.6, 3.3, 2.6), 'stone', 0.7), ((3.4, 3.3, -2.7, 3.8, 3.5, 2.6), 'stone', 0.5), ((-2.6, 4.4, 0.8, 3.6, 3.4, 3.4), 'stone', 0.1)):
+        v.where(HA[s] - 14, HA[s] + 14, lambda x, y, z: slab((x, y, z), a, b, c, ra, rb, rc, 1.8), mat, lvl)
+    v.where(HA[s] - 14, HA[s] + 14, lambda x, y, z: slab((x, y, z), 3.3, -0.3, -4.9, 4.2, 0.55, 1.4, 0.5), 'stoned', -0.4)      # the seam between two stones
+    burn(v, [at(-3, -5, -2.5), at(0, -1, -4.6), at(4.5, 0.5, -5.0)], 0.9, 'lavad')
+    for name, a, b, c, r in F:
+        v.to('ha' + k)
+        if name[1] != '4':
+            v.ball(a - n * 0.3, r + 0.35, 'stoned', 0.5)                         # the knuckle stays with the palm
+        v.to(name + 'a')
+        d, e = unit(b - a), unit(c - b)
+        v.ball(a, r - 0.25, 'stoned', -0.2)
+        v.tube([a + d * 1.0, (a + b) / 2, b - d * 0.5], r, r - 0.1, 'stone', (0.3, 0.8), facets=4)
+        v.to(name + 'b')
+        v.ball(b, r - 0.05, 'stoned', 0.3)
+        v.tube([b + e * 0.9, (b + c) / 2, c], r - 0.15, r - 0.75, 'stone', (0.6, 0.3), facets=4)
+        v.ball(c, r - 0.55, 'stoned', -0.5)                                         # what was sunk in the star came out burnt
+
 
 def head(v):
     """Bowed as far as it goes. The face was carved by his own people: they gave him a calm one."""
