@@ -822,7 +822,7 @@
   "boss": "cavaleiro_heart",
   "entity": "comamigos_balance:cavaleiro_sem_juramento",
   "tier": 2,
-  "name": "Cavaleiro sem Juramento",
+  "name": "Último da Vigília",
   "mode": "structure",
   "targets": [
    "comamigos_balance:torre_ultima_chama"
@@ -839,7 +839,7 @@
   "boss": "sineiro_heart",
   "entity": "comamigos_balance:sineiro_afogado",
   "tier": 3,
-  "name": "Sineiro Afogado",
+  "name": "Sino dos Afogados",
   "mode": "structure",
   "targets": [
    "comamigos_balance:capela_afogada"
@@ -856,7 +856,7 @@
   "boss": "coroado_heart",
   "entity": "comamigos_balance:coroado_do_inverno",
   "tier": 4,
-  "name": "Coroado do Inverno",
+  "name": "Inverno Cativo",
   "mode": "structure",
   "targets": [
    "comamigos_balance:circulo_dos_nomes"
@@ -873,7 +873,7 @@
   "boss": "espantalho_heart",
   "entity": "comamigos_balance:guarda_da_seara",
   "tier": 5,
-  "name": "Guarda da Seara",
+  "name": "Fome de Palha",
   "mode": "structure",
   "targets": [
    "comamigos_balance:seara_que_ninguem_colheu"
@@ -890,7 +890,7 @@
   "boss": "rei_heart",
   "entity": "comamigos_balance:rei_nao_posto",
   "tier": 6,
-  "name": "Rei Que Não Foi Posto no Chão",
+  "name": "Rei da Última Gota",
   "mode": "structure",
   "targets": [
    "comamigos_balance:poco_do_fim_da_estrada"

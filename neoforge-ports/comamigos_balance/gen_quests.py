@@ -281,15 +281,15 @@ P.q('talentos', 'A Árvore de Talentos', -2, 0, [check()], D([
 # ---------- generic tier chapter ----------
 # The five who were never laid to rest: who is asked for in each age, his name, where he is, the word of the chronicler, what the compass is tuned with.
 REST = {
-    2: ('cavaleiro', 'cavaleiro_sem_juramento', 'O Cavaleiro sem Juramento', 'o &6Cavaleiro sem Juramento&r, na &6Torre da Última Chama&r', 'do Cavaleiro', 'um bloco de ouro',
+    2: ('cavaleiro', 'cavaleiro_sem_juramento', 'O Último da Vigília', 'o &6Último da Vigília&r, na &6Torre da Última Chama&r', 'do Último da Vigília', 'um bloco de ouro',
         "Na Torre da Última Chama, um cavaleiro ainda monta guarda a um juramento que já não lembra. O coração dele arde por dentro, e o que arde pode ser vertido."),
-    3: ('sineiro', 'sineiro_afogado', 'O Sineiro Afogado', 'o &3Sineiro Afogado&r, na &3Capela Afogada&r das baixadas e dos pântanos', 'do Sineiro', 'um sino',
+    3: ('sineiro', 'sineiro_afogado', 'O Sino dos Afogados', 'o &3Sino dos Afogados&r, na &3Capela Afogada&r das baixadas e dos pântanos', 'do Sino dos Afogados', 'um sino',
         "A capela afundou na baixada com o sineiro dentro. Nas noites sem vento ainda se ouve o sino, e ninguém que foi ver quem o toca voltou para contar."),
-    4: ('coroado', 'coroado_do_inverno', 'O Coroado do Inverno', 'o &bCoroado do Inverno&r, no &bCírculo dos Nomes&r das terras nevadas', 'do Coroado', 'um bloco de neve',
+    4: ('coroado', 'coroado_do_inverno', 'O Inverno Cativo', 'o &bInverno Cativo&r, no &bCírculo dos Nomes&r das terras nevadas', 'do Inverno Cativo', 'um bloco de neve',
         "No meio das pedras onde os antigos gravavam os seus mortos, uma fera coroada de gelo guarda nomes que mais ninguém sabe ler."),
-    5: ('espantalho', 'guarda_da_seara', 'O Guarda da Seara', 'o &eGuarda da Seara&r, na &eSeara que Ninguém Colheu&r dos campos abertos', 'do Guarda da Seara', 'um fardo de feno',
+    5: ('espantalho', 'guarda_da_seara', 'A Fome de Palha', 'a &eFome de Palha&r, na &eSeara que Ninguém Colheu&r dos campos abertos', 'da Fome de Palha', 'um fardo de feno',
         "Puseram-no no campo para espantar os corvos. Os donos morreram, o trigo ficou de pé, e os corvos agora obedecem a ele."),
-    6: ('rei', 'rei_nao_posto', 'O Rei Que Não Foi Posto no Chão', 'o &6Rei Que Não Foi Posto no Chão&r, no &6Poço do Fim da Estrada&r dos desertos', 'do Rei', 'um elmo de ouro',
+    6: ('rei', 'rei_nao_posto', 'O Rei da Última Gota', 'o &6Rei da Última Gota&r, no &6Poço do Fim da Estrada&r dos desertos', 'do Rei da Última Gota', 'um elmo de ouro',
         "Morreu de sede a caminho de casa, e os que levavam o andor nunca receberam ordem de parar. Ainda o carregam."),
 }
 
@@ -504,7 +504,7 @@ tier_chapter(2, [
     ([item(f'{H}:tier_heart_3')], D(
         ["Desta vez o coração é grande demais para uma bacia. Nove braços de ferro o montam, peça por peça."],
         ["No &6Mechanical Crafter&r, forje o &cCoração do Tier III&r com:",
-         "Coração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, frasco do óleo do Cavaleiro, eco do cemitério e item de facção II."],
+         "Coração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, frasco do óleo do Último da Vigília, eco do cemitério e item de facção II."],
         ["Quantidades exatas no EMI."])),
     elixir=('elixir', 'Elixir Purificador I', [item(f'{H}:purifying_elixir_1')], D(
         ["O Coração II assenta mal no estômago. Os alquimistas chamam isso de &cIndigestão&7, e riem, até que acontece com eles."],
@@ -550,7 +550,7 @@ tier_chapter(3, [
     ([item(f'{H}:tier_heart_4')], D(
         ["Primeira montagem em sequência: o coração percorre a esteira, recebe cada ingrediente e sai prensado e quente."],
         ["Em &6Sequenced Assembly&r, forje o &cCoração do Tier IV&r com:",
-         "Coração do Rei Morto + elementium, tinta rara, metal antigo, iesnium, item de facção III, experiência líquida (pelo spout), frasco do óleo do Sineiro e prensa."],
+         "Coração do Rei Morto + elementium, tinta rara, metal antigo, iesnium, item de facção III, experiência líquida (pelo spout), frasco do óleo do Sino dos Afogados e prensa."],
         ["A ordem exata das etapas está no EMI."])),
     elixir=('elixir', 'Elixir Purificador II', [item(f'{H}:purifying_elixir_2')], D(
         ["O Coração III deixa as veias rígidas, quase metálicas. Os alquimistas chamam isso de &cCoração de Latão&7."],
@@ -611,7 +611,7 @@ tier_chapter(4, [
     ([item(f'{H}:tier_heart_5')], D(
         ["Fogo de gênio, gelo de fera e o sangue negro do Wither: o quinto coração já nasce de mau humor."],
         ["Em &6Sequenced Assembly&r, forje o &cCoração do Tier V&r com:",
-         "Coração do Wither + netherite, essência de afrit, ignitium, tinta épica, chifre do Krampus, cristal de gelo do Frostmaw, infernum, Coração do Minotauro, frasco do óleo do Coroado e prensa."],
+         "Coração do Wither + netherite, essência de afrit, ignitium, tinta épica, chifre do Krampus, cristal de gelo do Frostmaw, infernum, Coração do Minotauro, frasco do óleo do Inverno Cativo e prensa."],
         ["A ordem exata das etapas está no EMI."])),
     elixir=('elixir', 'Elixir Purificador III', [item(f'{H}:purifying_elixir_3')], D(
         ["O Coração IV aquece o sangue até borbulhar: a &cFebre de Magma&7."],
@@ -655,7 +655,7 @@ tier_chapter(5, [
     ([item(f'{H}:tier_heart_6')], D(
         ["Um coração de dragão nunca para de bater; a esteira só o convence a bater no ritmo da companhia."],
         ["Em &6Sequenced Assembly&r, forje o &cCoração do Tier VI&r com:",
-         "coração de dragão + terrasteel, essência de marid, cursium, aço de dragão, tinta épica, frasco do óleo do Guarda da Seara e prensa."],
+         "coração de dragão + terrasteel, essência de marid, cursium, aço de dragão, tinta épica, frasco do óleo da Fome de Palha e prensa."],
         ["A ordem exata das etapas está no EMI."])),
     elixir=('elixir', 'Elixir Purificador IV', [item(f'{H}:purifying_elixir_4')], D(
         ["O Coração V faz o sangue secar nas veias: o &cSangue Murcho&7."],
@@ -696,7 +696,7 @@ tier_chapter(6, [
     ([item(f'{H}:tier_heart_7')], D(
         ["O sétimo coração é feito de tempestade, abismo e raiz. Quem o comer vai ouvir o mar dentro dos pulmões."],
         ["Em &6Sequenced Assembly&r, forje o &cCoração do Tier VII&r com:",
-         "Coração de Scylla + lingote de Gaia, tinta lendária, essência da tempestade, sacrifício abissal, estrela do Nether, frasco do óleo do Rei e prensa."],
+         "Coração de Scylla + lingote de Gaia, tinta lendária, essência da tempestade, sacrifício abissal, estrela do Nether, frasco do óleo do Rei da Última Gota e prensa."],
         ["A ordem exata das etapas está no EMI."])),
     elixir=('elixir', 'Elixir Purificador V', [item(f'{H}:purifying_elixir_5')], D(
         ["O Coração VI pesa como escama: o &cPeso do Dragão&7 curva as costas de quem o carrega."],

@@ -73,7 +73,9 @@ Rode no servidor de teste o comando de auditoria (`/heartforge auditgear`, só p
 equipamento e a era em que caiu. Item forte de mod novo cai, por padrão, na era I, e é aí que mora o perigo.
 Classifique cada um em `gen_tiers.py` antes de publicar.
 
-## Guardiões (Cavaleiro sem Juramento, Sineiro Afogado, Coroado do Inverno, Guarda da Seara, Rei Que Não Foi Posto no Chão)
+## Guardiões (O Último da Vigília, O Sino dos Afogados, O Inverno Cativo, A Fome de Palha, O Rei da Última Gota)
+
+No código e nas notas abaixo eles seguem com os apelidos de trabalho, nessa ordem: Cavaleiro, Sineiro, Coroado, Guarda da Seara (espantalho) e Rei.
 
 A força acompanha a era do mundo no momento em que o guardião acorda. Valores em `guardian/Guardian.java`.
 
@@ -137,7 +139,7 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
 
   | Coração | III | IV | V | VI | VII |
   |---|---|---|---|---|---|
-  | Óleo de | Cavaleiro | Sineiro | Coroado | Guarda da Seara | Rei |
+  | Óleo de | Cavaleiro | Sineiro | Coroado | Fome de Palha | Rei |
   | Vida dele nessa luta (uma pessoa) | 660 | 880 | 1150 | 1450 | 1800 |
 
   No III ele substitui a presa de troll; nos outros é uma peça a mais, nada saiu. Uma vitória basta para o grupo (a era é do mundo), e o
@@ -184,7 +186,7 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   Medido no cliente leve, primeira fase, 25 s de cada, antes e agora, em golpes cheios recebidos: parado batendo 5,1 e 7,8;
   andando em volta 4,7 e 4,8; batendo e recuando 4,4 e 6,0; a 11 blocos 1,8 e 4,8. Total: 21 e 32 golpes, 18 e 30 acertos.
   Uma rodada de cada, sem ninguém desviando: serve para comparar, não é a luta real.
-- **Coroado do Inverno** (mesma vida e mesmo golpe da tabela). Nove blocos de ponta a ponta: a cabeça e a garupa também
+- **Inverno Cativo** (mesma vida e mesmo golpe da tabela). Nove blocos de ponta a ponta: a cabeça e a garupa também
   recebem golpe. Parte do dano de cada golpe: dentada 0,7; mordida para cada lado 0,8; cabeçada que salta atrás de quem recua 0,85;
   bocada 1,1 (fecha e sacode); galhada que ara o chão 1,4 (pesado); cauda 0,9 (todo o lado de trás); inverno (pancada 1,0 e uma fila de gelo
   que nasce do chão, 0,8); investida 1,35 (pesado); nevasca (onda 0,9, passa por baixo de quem pula, e dois anéis de gelo).
@@ -196,14 +198,14 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   Passa com o tempo ou perto do fogo, e roupa de couro protege, como sempre. Alcance medido sem zona morta de 1 a 5,5 blocos.
   Prêmio igual ao dos outros, com gelo compacto no lugar do ferro e um chifre ou um sino.
   Quando ele cai, a neve do Círculo derrete e o chão floresce (só no Círculo, uma vez).
-- **Guarda da Seara** (mesma vida e mesmo golpe da tabela). Mantém todos no comprimento da foice, e onde ele não está, sai do
+- **Fome de Palha, a Guarda da Seara** (mesma vida e mesmo golpe da tabela). Mantém todos no comprimento da foice, e onde ele não está, sai do
   chão. Parte do dano: foices da mão 0,7; estaca 0,75 (quem cola nele); cabo 0,7; ceifada 1,05; ceifa e revés 0,9 e 1,0;
   debulha 1,45 (pesado, e a foice puxa quem ficou por perto); roda 1,25 (pesado); lança 0,7 a 0,9, na ida e na volta; cinco
   corvos 0,4 cada (cegam por instantes); some na terra e brota ao lado de alguém, 1,3 (pesado), com o chão mexendo antes.
   Segunda fase: o trigo das costas pega fogo e os golpes largos queimam; redemoinho 1,1, salto da estaca 1,5 e fúria de
   quatro golpes. Os corvos fogem do fogo: nessa fase não há mais corvos. Quando ele cai, o trigo da Seara amadurece: cerca
   de 1.700 pés, uma vez só. É comida que qualquer horta daria, não é item de era seguinte.
-- **Rei Que Não Foi Posto no Chão** (mesma vida e mesmo golpe). Carregado por nove: lento e de alcance enorme. Mão 0,75;
+- **Rei da Última Gota** (mesma vida e mesmo golpe). Carregado por nove: lento e de alcance enorme. Mão 0,75;
   estocada 0,85; ceifada 1,05; ceifada e recurso 0,9 e 1,05; espada de cima 1,5 (pesado); o andor que bate no chão 1,5 (pesado, e a
   onda passa por baixo de quem pula); volta do cortejo 1,25 (pesado); investida 1,35 (pesado); jarros 0,75; Sede: puxa todos,
   dá lentidão e fome. Enquanto é carregado ele não morre: o andor precisa cair primeiro. Segunda fase: sem pernas, rastejando, mais rápido:

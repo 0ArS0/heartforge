@@ -438,7 +438,7 @@ não dá erro nenhum, só some (foi o caso de `allium_fields` e `amaranth_fields
 
 ## "Está limpo" medido por cápsula
 
-A foice do Guarda da Seara passava nas medições e atravessava palha, chapéu, capa e corvos no jogo: o corpo era medido por 20 cápsulas, com
+A foice da Fome de Palha passava nas medições e atravessava palha, chapéu, capa e corvos no jogo: o corpo era medido por 20 cápsulas, com
 folga. Agora `looks3d/espantalho_livre.py` e `.js` usam o corpo inteiro em pontos, com o pano se mexendo, e escrevem a correção da
 pegada em `espantalho_foice.js`. Mudou um movimento dele, a escultura ou os ossos: gere de novo, meça com `mede`, e só então `assar`.
 
