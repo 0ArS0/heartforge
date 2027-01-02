@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.porting.balance.guardian.Vigil;
 import dev.porting.balance.guardian.Wake;
+import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -16,6 +17,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CandleBlock;
@@ -25,20 +27,29 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
 import org.joml.Matrix4f;
 
-/** What is seen of the wake of the unburied: the oil that runs out into signs on the ground, the five flames, the lamp, and the heart that rises over it. */
+/** What is seen of the wake of the unburied: the blood that runs out into signs on the ground, the five flames, the lamp, and the heart that rises over it. */
 public final class VigilClient {
     private VigilClient() {}
 
     private static ResourceLocation id(String p) { return ResourceLocation.fromNamespaceAndPath("comamigos_balance", p); }
 
+    /** Each of them bleeds his own colour (gen_blood.py). */
+    private static ResourceLocation blood(String who, String how) { return id("block/sangue_" + (who != null && Wake.NAMES.contains(who) ? who : Wake.NAMES.getFirst()) + how); }
+
     public static void register(IEventBus modBus) {
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> e.registerEntityRenderer(Wake.VIGIL.get(), Scene::new));
         modBus.addListener(FMLClientSetupEvent.class, e -> e.enqueueWork(() -> ItemProperties.register(Wake.LAMP.get(), id("cheia"), (s, l, who, seed) -> Wake.full(s) ? 1 : 0)));
+        modBus.addListener(FMLClientSetupEvent.class, e -> e.enqueueWork(() -> {
+            for (Item it : List.of(Wake.FLASK.get(), Wake.BUCKET.get())) ItemProperties.register(it, id("de_quem"), (s, l, who, seed) -> Math.max(0, Wake.NAMES.indexOf(s.get(Wake.OF))) / 8f);
+        }));
         modBus.addListener(RegisterClientExtensionsEvent.class, e -> e.registerFluidType(new IClientFluidTypeExtensions() {
-            @Override public ResourceLocation getStillTexture() { return id("block/oleo_de_coracao"); }
-            @Override public ResourceLocation getFlowingTexture() { return id("block/oleo_de_coracao_corrente"); }
+            @Override public ResourceLocation getStillTexture() { return blood(null, ""); }
+            @Override public ResourceLocation getFlowingTexture() { return blood(null, "_corrente"); }
+            @Override public ResourceLocation getStillTexture(FluidStack f) { return blood(f.get(Wake.OF), ""); }
+            @Override public ResourceLocation getFlowingTexture(FluidStack f) { return blood(f.get(Wake.OF), "_corrente"); }
         }, Wake.OIL_TYPE.get()));
     }
 

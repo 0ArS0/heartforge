@@ -29,7 +29,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.DragonRoars.register(modBus);
         dev.porting.balance.tier.Lair.register(modBus);   // Coração de Brasa: o covil do Dracônico
         dev.porting.balance.guardian.Guardians.register(modBus);   // os guardiões dos lugares mortos
-        dev.porting.balance.guardian.Wake.register(modBus);        // a vigília que os levanta de novo: candeia, óleo de coração
+        dev.porting.balance.guardian.Wake.register(modBus);        // a vigília que os levanta de novo: candeia, sangue de coração
         dev.porting.balance.statue.BossStatue.register(modBus);   // estátuas-troféu dos chefes
         dev.porting.balance.tier.AncientSaplings.register(modBus);   // mudas das árvores gigantes do Bosque Exuberante (bétulas e carvalho)
         if (ModList.get().isLoaded("ftbquests") && ModList.get().isLoaded("ftbteams"))

@@ -302,7 +302,7 @@ def rest_trail(t):
         (who, title, [kill(f'{H}:{body}'), item(f'{H}:frasco_de_oleo_de_coracao')], D(
             [lore],
             [f"Derrote {where}, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia.",
-             f"Encha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo {of} é ingrediente do Coração {ROM[t + 1]}."],
+             f"Encha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O sangue {of} é ingrediente do Coração {ROM[t + 1]}."],
             [f"Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com {tuned}).",
              "Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."]), [xp(200 * t)]),
     ])
@@ -506,7 +506,7 @@ tier_chapter(2, [
     ([item(f'{H}:tier_heart_3')], D(
         ["Desta vez o coração é grande demais para uma bacia. Nove braços de ferro o montam, peça por peça."],
         ["No &6Mechanical Crafter&r, forje o &cCoração do Tier III&r com:",
-         "Coração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, frasco do óleo do Último da Vigília, eco do cemitério e item de facção II."],
+         "Coração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, frasco do sangue do Último da Vigília, eco do cemitério e item de facção II."],
         ["Quantidades exatas no EMI."])),
     elixir=('elixir', 'Elixir Purificador I', [item(f'{H}:purifying_elixir_1')], D(
         ["O Coração II assenta mal no estômago. Os alquimistas chamam isso de &cIndigestão&7, e riem, até que acontece com eles."],
@@ -552,7 +552,7 @@ tier_chapter(3, [
     ([item(f'{H}:tier_heart_4')], D(
         ["Primeira montagem em sequência: o coração percorre a esteira, recebe cada ingrediente e sai prensado e quente."],
         ["Em &6Sequenced Assembly&r, forje o &cCoração do Tier IV&r com:",
-         "Coração do Rei Morto + elementium, tinta rara, metal antigo, iesnium, item de facção III, experiência líquida (pelo spout), frasco do óleo do Sino dos Afogados e prensa."],
+         "Coração do Rei Morto + elementium, tinta rara, metal antigo, iesnium, item de facção III, experiência líquida (pelo spout), frasco do sangue do Sino dos Afogados e prensa."],
         ["A ordem exata das etapas está no EMI."])),
     elixir=('elixir', 'Elixir Purificador II', [item(f'{H}:purifying_elixir_2')], D(
         ["O Coração III deixa as veias rígidas, quase metálicas. Os alquimistas chamam isso de &cCoração de Latão&7."],
@@ -613,7 +613,7 @@ tier_chapter(4, [
     ([item(f'{H}:tier_heart_5')], D(
         ["Fogo de gênio, gelo de fera e o sangue negro do Wither: o quinto coração já nasce de mau humor."],
         ["Em &6Sequenced Assembly&r, forje o &cCoração do Tier V&r com:",
-         "Coração do Wither + netherite, essência de afrit, ignitium, tinta épica, chifre do Krampus, cristal de gelo do Frostmaw, infernum, Coração do Minotauro, frasco do óleo do Inverno Cativo e prensa."],
+         "Coração do Wither + netherite, essência de afrit, ignitium, tinta épica, chifre do Krampus, cristal de gelo do Frostmaw, infernum, Coração do Minotauro, frasco do sangue do Inverno Cativo e prensa."],
         ["A ordem exata das etapas está no EMI."])),
     elixir=('elixir', 'Elixir Purificador III', [item(f'{H}:purifying_elixir_3')], D(
         ["O Coração IV aquece o sangue até borbulhar: a &cFebre de Magma&7."],
@@ -657,7 +657,7 @@ tier_chapter(5, [
     ([item(f'{H}:tier_heart_6')], D(
         ["Um coração de dragão nunca para de bater; a esteira só o convence a bater no ritmo da companhia."],
         ["Em &6Sequenced Assembly&r, forje o &cCoração do Tier VI&r com:",
-         "coração de dragão + terrasteel, essência de marid, cursium, aço de dragão, tinta épica, frasco do óleo da Fome de Palha e prensa."],
+         "coração de dragão + terrasteel, essência de marid, cursium, aço de dragão, tinta épica, frasco do sangue da Fome de Palha e prensa."],
         ["A ordem exata das etapas está no EMI."])),
     elixir=('elixir', 'Elixir Purificador IV', [item(f'{H}:purifying_elixir_4')], D(
         ["O Coração V faz o sangue secar nas veias: o &cSangue Murcho&7."],
@@ -698,7 +698,7 @@ tier_chapter(6, [
     ([item(f'{H}:tier_heart_7')], D(
         ["O sétimo coração é feito de tempestade, abismo e raiz. Quem o comer vai ouvir o mar dentro dos pulmões."],
         ["Em &6Sequenced Assembly&r, forje o &cCoração do Tier VII&r com:",
-         "Coração de Scylla + lingote de Gaia, tinta lendária, essência da tempestade, sacrifício abissal, estrela do Nether, frasco do óleo do Rei da Última Gota e prensa."],
+         "Coração de Scylla + lingote de Gaia, tinta lendária, essência da tempestade, sacrifício abissal, estrela do Nether, frasco do sangue do Rei da Última Gota e prensa."],
         ["A ordem exata das etapas está no EMI."])),
     elixir=('elixir', 'Elixir Purificador V', [item(f'{H}:purifying_elixir_5')], D(
         ["O Coração VI pesa como escama: o &cPeso do Dragão&7 curva as costas de quem o carrega."],
@@ -739,7 +739,7 @@ tier_chapter(7, [
     ([item(f'{H}:tier_heart_8')], D(
         ["O último coração forjado. Depois dele não há mais selos, só o que espera nas ilhas."],
         ["Em &6Sequenced Assembly&r, forje o &cCoração do Tier VIII&r com:",
-         "Coração do Dragão do Fim + sopro do dragão, pele de dragão, núcleo do vazio, anel do Doppelganger, uma Vontade Ancestral (qualquer), um frasco do óleo do Peso do Céu e prensa."],
+         "Coração do Dragão do Fim + sopro do dragão, pele de dragão, núcleo do vazio, anel do Doppelganger, uma Vontade Ancestral (qualquer), um frasco do sangue do Peso do Céu e prensa."],
         ["A ordem exata das etapas está no EMI."])),
     elixir=('elixir', 'Elixir Purificador VI', [item(f'{H}:purifying_elixir_6')], D(
         ["O Coração VII enche o peito de água salgada: os &cPulmões Afogados&7."],

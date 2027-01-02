@@ -1,6 +1,38 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "comamigos_balance:item/frasco_de_oleo_de_coracao"
-  }
+    "layer0": "comamigos_balance:item/sangue/frasco_cavaleiro"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "comamigos_balance:de_quem": 0.125
+      },
+      "model": "comamigos_balance:item/sangue/frasco_sineiro"
+    },
+    {
+      "predicate": {
+        "comamigos_balance:de_quem": 0.25
+      },
+      "model": "comamigos_balance:item/sangue/frasco_coroado"
+    },
+    {
+      "predicate": {
+        "comamigos_balance:de_quem": 0.375
+      },
+      "model": "comamigos_balance:item/sangue/frasco_espantalho"
+    },
+    {
+      "predicate": {
+        "comamigos_balance:de_quem": 0.5
+      },
+      "model": "comamigos_balance:item/sangue/frasco_rei"
+    },
+    {
+      "predicate": {
+        "comamigos_balance:de_quem": 0.625
+      },
+      "model": "comamigos_balance:item/sangue/frasco_atlante"
+    }
+  ]
 }

@@ -127,19 +127,19 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   cada altura: Cavaleiro a 3, 4, 5, 6 e 7 blocos, 3 a 6 golpes, quase todos certeiros; Coroado e Guarda a 3 e 6, 4 a 6; Sineiro a
   3, 5 e 7, 1 a 3; Rei a 3, 5 golpes, e a 6 e 8, 2 golpes (o menos perigoso para quem sobe).
 - **Chamar de novo (a Vigília)**: cada guardião deixa o coração quando cai. Ou se come (dom e preço), ou vira chamado. A Candeia
-  custa o coração, 4 blocos de osso, 2 blocos de ouro, 1 lanterna das almas e 1 corrente, já sai com uma carga (500 de óleo) e
-  nunca se gasta. O óleo guarda de quem é (componente `oleo_de`), e é esse guardião que se levanta; óleos diferentes não se
-  misturam. Um coração esmagado na prensa do Create dá 1000 de óleo, **duas cargas**. Conta: cada volta gasta meio coração e
+  custa o coração, 4 blocos de osso, 2 blocos de ouro, 1 lanterna das almas e 1 corrente, já sai com uma carga (500 de sangue) e
+  nunca se gasta. O sangue guarda de quem é (componente `oleo_de`), e é esse guardião que se levanta; sangues diferentes não se
+  misturam. Um coração esmagado na prensa do Create dá 1000 de sangue, **duas cargas**. Conta: cada volta gasta meio coração e
   devolve um, sobra meio; antes gastava dois e devolvia um. O freio passa a ser a espera: 5 dias do mundo (1 h 40) por candeia
   depois de uma vigília cumprida, 10 minutos depois de uma que falhou (a carga fica). Mais candeias encurtam a espera, e cada
   uma custa um coração. Durante a vigília a Candeia está no chão, no meio das chamas; no fim volta para a mão de quem a
   acendeu, ou espera no chão sem sumir. Só à noite, sob o céu, em chão plano, a mais de 64 blocos de camas e do ponto
-  inicial, e de 128 de outro guardião. O óleo anda em cano, em balde (1000) ou em frasco (500, uma carga): garrafa de vidro na bacia, no tanque ou no bico do Create; não se derrama no mundo.
-- **Os cinco são obrigatórios, um por era**: cada coração de era pede um frasco do óleo de um deles (meio coração, 500).
+  inicial, e de 128 de outro guardião. O sangue anda em cano, em balde (1000) ou em frasco (500, uma carga): garrafa de vidro na bacia, no tanque ou no bico do Create; não se derrama no mundo.
+- **Os cinco são obrigatórios, um por era**: cada coração de era pede um frasco do sangue de um deles (meio coração, 500).
 
   | Coração | III | IV | V | VI | VII |
   |---|---|---|---|---|---|
-  | Óleo de | Cavaleiro | Sineiro | Coroado | Fome de Palha | Rei |
+  | Sangue de | Cavaleiro | Sineiro | Coroado | Fome de Palha | Rei |
   | Vida dele nessa luta (uma pessoa) | 660 | 880 | 1150 | 1450 | 1800 |
 
   No III ele substitui a presa de troll; nos outros é uma peça a mais, nada saiu. Uma vitória basta para o grupo (a era é do mundo), e o
@@ -147,7 +147,7 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   moradas: bloco de ouro, sino, bloco de neve, fardo de feno, elmo de ouro. Distância medida pela bússola, terreno do pack:
   torre 602 a 5342 (19 pontos, metade abaixo de 2250), capela 1182 a 3768 (3 pontos), círculo 901 a 6325, seara 647 a 4050, poço 2730 a 5013
   (estes de 3 a 4 pontos cada: é ordem de grandeza, não média).
-- **Ovos geradores** dos oito; dos seis que dão óleo, uma Candeia, um frasco e um balde de cada um: só no criativo.
+- **Ovos geradores** dos oito; dos seis que dão sangue, uma Candeia, um frasco e um balde de cada um: só no criativo.
 - **Cavaleiro, primeira fase mais dura**: ficar na frente batendo e recuar um passo não custava nada. Duas causas: golpe
   só com aviso longo e uma zona morta (a ceifada era escolhida a partir de 1,4 bloco e só acertava a partir de 3,5).
   Entraram golpes de aviso curto (0,32 a 0,44 s): mordida (0,5 do golpe), patada de quem cola no peito (0,8), ombrada de
@@ -241,7 +241,7 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
     (25 a 30), obsidiana chorosa e pérolas; Forja 14 a 24 esmeraldas, uma maçã dourada encantada, dois livros (30), 2 a 4 fragmentos de netherite e 6 a 10 diamantes. Nada de era
     seguinte: depois da VIII não há outra.
   - **Corações tomados**: Peso (queda agachada vira pancada de 3 corações, a cada 30 s; preço: salto menor, queda comum +30%), Pedra (devolve um projétil a cada 8 s;
-    preço: 4 s quase cego e lento), Forja (até +18% de dano batendo sem parar, dentro do teto de 20%; preço: 6 s com -15% ao perder o ritmo). O óleo do Peso alimenta a Candeia; os outros dois não dão óleo.
+    preço: 4 s quase cego e lento), Forja (até +18% de dano batendo sem parar, dentro do teto de 20%; preço: 6 s com -15% ao perder o ritmo). O sangue do Peso alimenta a Candeia; os outros dois não dão sangue.
 - **A janela de quem luta**: depois da sequência ele respira de 1,2 a 2 s (0,9 a 1,5 s na segunda fase). Toda onda e toda
   brasa passa por baixo de quem pula. Cada pessoa que cai devolve 8% da vida dele: mandar gente morrendo não o vence.
 - **Não desiste**: a regra que faz sumir a criatura que mata a mesma pessoa duas vezes em 4 minutos não vale para eles.
