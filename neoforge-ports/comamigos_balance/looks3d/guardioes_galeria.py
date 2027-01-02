@@ -20,6 +20,7 @@ MADE = {  # page: (how to make it, what it is made of)
     'azhur': (['ultimos_rig.py', '{jar}', '{out}', 'azhur'], ['azhur.py', 'azhur_anim.js', *ULTIMOS]),
     'vareth1': (['ultimos_rig.py', '{jar}', '{out}', 'vareth1'], ['vareth1_anim.js', *VARETH, *ULTIMOS]),
     'vareth2': (['ultimos_rig.py', '{jar}', '{out}', 'vareth2'], ['vareth2.py', 'vareth2_anim.js', *VARETH, *ULTIMOS]),
+    'vareth3': (['ultimos_rig.py', '{jar}', '{out}', 'vareth3'], ['vareth3.py', 'vareth3_anim.js', 'vareth3_palco.js', *VARETH, *ULTIMOS]),
     **{b: ([b + '_rig.py', '{jar}', '{out}'], [b + '.py', b + '_rig.py', b + '_anim.js', b + '_foice.js', b + '_palco.js', b + '_palco.html', p + '.py', 'cavaleiro_rig.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py'])
        for b, p in (('cavaleiro', 'torre'), ('sineiro', 'capela'), ('coroado', 'circulo'), ('espantalho', 'seara'))},
     'rei': (['rei_rig.py', '{jar}', '{out}'], ['andor.py', 'rei_rig.py', 'rei_anim.js', 'rei_palco.js', 'rei_palco.html', 'poco.py', 'cavaleiro_rig.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py']),
@@ -40,7 +41,9 @@ TEXT = {  # name, where it stands, what it is, facts, the other half
     'vareth1': ('Vareth, 1ª fase', NOVO, 'O Primeiro Forjado. O martelo para, as portas abrem, e antes dele chega o som da espada no chão.',
                 [('Onde vive', 'A catedral dentro da montanha, onde a Forja trabalha'), ('Arma', 'A espada maior que ele'), ('Ao longo da fase', 'A armadura racha, a ombreira quebra, a mão treme'), ('Como termina', 'Crava a espada e tenta segurar o próprio coração')], None),
     'vareth2': ('Vareth, 2ª fase', NOVO, 'O Coração Insaciável. Ele arranca o elmo, e o braço que cresce já não é dele.',
-                [('Arma', 'A espada em uma mão, a garra na outra'), ('O que muda', 'Corre, agarra, rasga, bebe da fornalha'), ('Como termina', 'A espada se parte, e a Forja responde'), ('Terceira fase', 'HEARTFORGE ainda está sendo feita')], None),
+                [('Arma', 'A espada em uma mão, a garra na outra'), ('O que muda', 'Corre, agarra, rasga, bebe da fornalha'), ('Como termina', 'A espada se parte, e a Forja responde')], None),
+    'vareth3': ('HEARTFORGE, 3ª fase', NOVO, 'A Forja de Corações. Vareth nunca foi o dono dela: foi o primeiro combustível.',
+                [('Tamanho', 'De 12 a 15 blocos, quatro braços, oito corações'), ('Arma', 'O próprio corpo, as correntes e o martelo da montanha'), ('Onde ferir', 'Nos corações, quando as costelas abrem'), ('Quando cai', 'Sobra um homem ajoelhado, e o Coração Primordial')], None),
     'cavaleiro': ('O Último da Vigília', GAME, 'Jurou guardar a torre até que alguém viesse rendê-lo. Ninguém veio, e a chama ainda queima. Ele e o cavalo já são uma coisa só.',
                   [('Onde vive', 'Torre da Última Chama'), ('Arma', 'Alabarda, e o peso do cavalo'), ('Na metade da vida', 'A chama da torre desce pela arma')], 'torre'),
     'andante': ('O Último da Vigília, a pé', GAME, 'O cavalo cai antes. Ele se levanta das cinzas, tira a lança do chão e continua: o juramento nunca foi do cavalo.',
