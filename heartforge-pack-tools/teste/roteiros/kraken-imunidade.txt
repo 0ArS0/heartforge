@@ -1,0 +1,49 @@
+# a entrada do Kraken da 5 s de imunidade a todos; com a classe clerigo ela virava eterna. Mede a duracao do efeito depois das duas cenas, e se o dano volta. Precisa de block_factorys geckolib.
+# mods: neoorigins-2 puzzleslib ForgeConfigAPIPort block_factorys geckolib
+cmd gamerule doMobSpawning false
+cmd gamerule sendCommandFeedback true
+cmd origin set @s neoorigins:origin neoorigins:draconic
+cmd origin set @s neoorigins:class neoorigins:class_cleric
+cmd gamemode survival
+cmd tp @s 0.5 -60 -6
+walk on
+wait 25
+walk off
+cmd effect give @s minecraft:speed 10 0
+wait 10
+cmd say CLERIGO DOBRA 10 S DE VELOCIDADE
+cmd data get entity @s active_effects
+cmd fill -20 -62 2 20 -61 40 minecraft:water
+cmd summon block_factorys_bosses:kraken 0 -60 14
+wait 20
+cmd say DEPOIS DE 1 S
+cmd data get entity @s active_effects
+wait 60
+shot kraken-cena
+cmd say DEPOIS DE 4 S
+cmd data get entity @s active_effects
+wait 200
+cmd say DEPOIS DE 14 S
+cmd data get entity @s active_effects
+cmd damage @e[type=block_factorys_bosses:kraken,limit=1] 400 minecraft:player_attack by @s
+wait 20
+cmd damage @e[type=block_factorys_bosses:kraken,limit=1] 200 minecraft:player_attack by @s
+wait 100
+cmd say SEGUNDA CENA
+cmd data get entity @s active_effects
+cmd data get entity @e[type=block_factorys_bosses:kraken,limit=1] Health
+wait 300
+cmd say FIM DAS CENAS
+cmd data get entity @s active_effects
+cmd kill @e[type=!player]
+wait 260
+cmd say SEM KRAKEN HA 13 S
+cmd data get entity @s active_effects
+cmd data get entity @s Health
+cmd damage @s 6 minecraft:mob_attack
+wait 5
+cmd say DANO DE 6
+cmd data get entity @s Health
+cmd effect give @s minecraft:resistance 100000 200 true
+wait 5
+quit

@@ -1,5 +1,38 @@
 {
-  "parent": "neoforge:item/bucket",
-  "loader": "neoforge:fluid_container",
-  "fluid": "comamigos_balance:oleo_de_coracao"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "comamigos_balance:item/sangue/balde_cavaleiro"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "comamigos_balance:de_quem": 0.125
+      },
+      "model": "comamigos_balance:item/sangue/balde_sineiro"
+    },
+    {
+      "predicate": {
+        "comamigos_balance:de_quem": 0.25
+      },
+      "model": "comamigos_balance:item/sangue/balde_coroado"
+    },
+    {
+      "predicate": {
+        "comamigos_balance:de_quem": 0.375
+      },
+      "model": "comamigos_balance:item/sangue/balde_espantalho"
+    },
+    {
+      "predicate": {
+        "comamigos_balance:de_quem": 0.5
+      },
+      "model": "comamigos_balance:item/sangue/balde_rei"
+    },
+    {
+      "predicate": {
+        "comamigos_balance:de_quem": 0.625
+      },
+      "model": "comamigos_balance:item/sangue/balde_atlante"
+    }
+  ]
 }

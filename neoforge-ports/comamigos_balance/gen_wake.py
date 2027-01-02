@@ -1,5 +1,5 @@
-"""The wake of the unburied (guardian/Wake.java): signs drawn on the ground, the two textures of the heart oil, the models of the lamp, its recipe and
-that of the oil. The sculpture of the lamp and its picture for the bag come from looks3d/coracoes_jogo.py. usage: python gen_wake.py"""
+"""The wake of the unburied (guardian/Wake.java): signs drawn on the ground, the models of the lamp, its recipe and
+that of the blood (drawn by gen_blood.py). The sculpture of the lamp and its picture for the bag come from looks3d/coracoes_jogo.py. usage: python gen_wake.py"""
 import json
 import os
 
@@ -61,25 +61,6 @@ pool = np.clip(1.15 - r * 1.1, 0, 1) * 0.35
 al = np.clip(np.maximum(v, pool), 0, 1)
 Image.fromarray(np.dstack([np.full((N, N, 3), 255, np.uint8), (np.round(al * 12) / 12 * 255).astype(np.uint8)]), 'RGBA').save(os.path.join(A, 'textures/entity/vigilia.png'))
 
-# ---- the oil: thick, almost black, with something still burning in it. 16 by 16, and it goes round without a seam
-RAMP = np.array([(28, 4, 6), (52, 8, 10), (84, 13, 14), (122, 22, 18), (168, 38, 20), (222, 84, 26), (255, 166, 62)], float)
-
-
-def waves(k, n, flow):
-    Y, X = np.mgrid[0:16, 0:16] * 2 * np.pi / 16
-    t = 2 * np.pi * k / n
-    g = np.sin(X + 1.3 * np.sin(Y + t)) + np.sin((2 * Y if flow else Y) - (2 * t if flow else t) + 1.1 * np.sin(2 * X)) + 0.7 * np.sin(2 * X - Y + t + 1)
-    return (g + 2.7) / 5.4
-
-
-for name, flow, n in (('oleo_de_coracao', False, 16), ('oleo_de_coracao_corrente', True, 16)):
-    size = 2 if flow else 1                                              # what runs is read at twice the size
-    im = np.vstack([np.tile(RAMP[np.clip((waves(k, n, flow) ** 1.7 * 7.2).astype(int), 0, 6)], (size, size, 1)) for k in range(n)]).astype(np.uint8)
-    p = os.path.join(A, 'textures/block', name + '.png')
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    Image.fromarray(np.dstack([im, np.full(im.shape[:2], 255, np.uint8)]), 'RGBA').save(p)
-    write(p + '.mcmeta', {'animation': {'frametime': 3, 'interpolate': True}})
-
 # ---- models
 for n, full in (('candeia', False), ('candeia_acesa', True)):
     m = {'parent': 'minecraft:item/generated', 'loader': 'neoforge:separate_transforms', 'textures': {'layer0': 'comamigos_balance:item/' + n},
@@ -111,35 +92,6 @@ for who in ('cavaleiro', 'sineiro', 'coroado', 'espantalho', 'rei', 'atlante'):
         'results': [{'id': 'minecraft:glass_bottle'}, oil(who, 500)]})
 print('ok')
 
-# ---- the flask: a squat glass wound with black wire, the oil up to the shoulder and an ember alive in it
-FLASK = '''
-................
-......rrR.......
-......rRd.......
-.....wkkkw......
-......g.G.......
-......gaG.......
-.....gaabG......
-....wkkwkkkw....
-...gabcddcabG...
-...gbcdeedcaG...
-...kwkkdedkwk...
-...gwbcddcbaG...
-...Gabbccb.aG...
-....Gaabb.aG....
-.....GGGGG......
-................'''.split()
-PAINT = {'r': (122, 30, 26), 'R': (92, 18, 20), 'd': (200, 70, 28), 'w': (118, 116, 124), 'k': (46, 44, 52), 'g': (196, 214, 226), 'G': (112, 138, 160),
-         'a': (40, 6, 9), 'b': (74, 11, 13), 'c': (128, 24, 18), 'e': (255, 176, 70)}
-im = np.zeros((16, 16, 4), np.uint8)
-for j, row in enumerate(FLASK):
-    for i, ch in enumerate(row):
-        if ch in PAINT:
-            im[j, i] = (*PAINT[ch], 255)
-Image.fromarray(im, 'RGBA').save(os.path.join(A, 'textures/item/frasco_de_oleo_de_coracao.png'))
-write(os.path.join(A, 'models/item/frasco_de_oleo_de_coracao.json'), {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'comamigos_balance:item/frasco_de_oleo_de_coracao'}})
-
-# ---- the bucket of oil, and an egg of each of the five for who builds
-write(os.path.join(A, 'models/item/balde_de_oleo_de_coracao.json'), {'parent': 'neoforge:item/bucket', 'loader': 'neoforge:fluid_container', 'fluid': 'comamigos_balance:oleo_de_coracao'})
+# ---- an egg of each of the five for who builds
 for who in ('cavaleiro_sem_juramento', 'sineiro_afogado', 'coroado_do_inverno', 'guarda_da_seara', 'rei_nao_posto', 'o_peso_do_ceu', 'o_que_dormia_na_pedra', 'a_forja_de_coracoes'):
     write(os.path.join(A, 'models/item/%s_spawn_egg.json' % who), {'parent': 'minecraft:item/template_spawn_egg'})

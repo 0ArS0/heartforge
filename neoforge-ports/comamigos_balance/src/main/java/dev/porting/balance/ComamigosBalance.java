@@ -29,7 +29,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.DragonRoars.register(modBus);
         dev.porting.balance.tier.Lair.register(modBus);   // Coração de Brasa: o covil do Dracônico
         dev.porting.balance.guardian.Guardians.register(modBus);   // os guardiões dos lugares mortos
-        dev.porting.balance.guardian.Wake.register(modBus);        // a vigília que os levanta de novo: candeia, óleo de coração
+        dev.porting.balance.guardian.Wake.register(modBus);        // a vigília que os levanta de novo: candeia, sangue de coração
         dev.porting.balance.statue.BossStatue.register(modBus);   // estátuas-troféu dos chefes
         dev.porting.balance.tier.AncientSaplings.register(modBus);   // mudas das árvores gigantes do Bosque Exuberante (bétulas e carvalho)
         if (ModList.get().isLoaded("ftbquests") && ModList.get().isLoaded("ftbteams"))
@@ -114,6 +114,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.Durability.register(NeoForge.EVENT_BUS);   // equipamento nunca some: fica partido
         dev.porting.balance.tier.RegenUnvisited.register(NeoForge.EVENT_BUS);   // admin: forget never-visited chunks (world/heartforge_regen.txt)
         dev.porting.balance.tier.LoginGrace.register(NeoForge.EVENT_BUS);
+        dev.porting.balance.tier.EndlessWard.register(NeoForge.EVENT_BUS);   // imunidade eterna que sobrava da entrada do Kraken
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.RaceClaims.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.HunterMark.register(NeoForge.EVENT_BUS);   // Elfo: Marca do Caçador, Golpe no Tendão, Fragilidade
         dev.porting.balance.tier.BowBalance.register(NeoForge.EVENT_BUS);   // arcos: multiplicadores e acessórios do Too Many Bows em todo arco (gen_arcos.py)

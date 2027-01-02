@@ -17,6 +17,8 @@
     "LanternStandMixin",
     "LavaSwimMixin",
     "LivingJumpAccessor",
+    "EffectHiddenAccessor",
+    "OwnEffectMixin",
     "SlowEntryKeepAliveMixin",
     "SlowEntryReadTimeoutMixin"
   ],
