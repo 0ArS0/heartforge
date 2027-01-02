@@ -2,26 +2,10 @@
 'use strict';
 const REST = { eye: 1, cor: 1.1, gL: 1, gR: 1, pw: 1, px: -7, py: 43, pz: 15, rumo: 12, el: 50, ro: 0, by: -2.5, bry: -10, cy: -8, hy: 16, fLz: 7, fLx: 1, fLg: 6, fRz: -7, fRx: -1.5, fRg: -32, tx: 2, cx: 3, hx: 1, eC: 0.30, aC: 0.30, eX: -1, aX: -1, eZ: -0.2, aZ: -0.2, eF: 8, aF: 8 };
 const VOLTAS = ['gi', 'rumo'];
-const W = (x, y, z, rumo, el, ro) => ({ px: x, py: y, pz: z, rumo, el, ro: ro || 0 });                                      // where the sword is
 const Ee = (x, y, z) => ({ ex: x - 18, ey: y - 35.5, ez: z - 2, ew: 1 }), Dd = (x, y, z) => ({ ax: x + 18, ay: y - 35.5, az: z - 2, aw: 1 });      // his left wrist, his right one: from under his feet
 const LADO = { gL: 0, ...W(-17, 39, 13, -24, -26.5, 0), ...Ee(18, 36, 3), by: -0.8, bry: -4, cy: -2, hy: 5, fLz: 2, fRz: -3, tx: 0, cx: 0 };                   // at rest: one hand, the point on the floor beside him
 const OMBRO = { gL: 0, ...W(-16, 47, 13, 0, 121, 0), ...Ee(19, 36, 3), bry: 0, cy: 0, hy: 0, fLz: 0, fRz: 0, fRg: -8, fLg: 5, fRx: 0, fLx: 0 };                // the blade lying on his shoulder
 const ARRASTA = { gL: 0, ...W(-20, 34, -3, -166, -22, 0), ...Ee(18, 36, 4), bry: 0, cy: -5, hy: 4, fLz: 0, fRz: 0, fRg: -8, fLg: 5, fRx: 0, fLx: 0 };            // dragged behind him
-const idle = (P, t, a) => { P.ar = t; add(P, 'cx', 1.1 * a * Math.sin(t * 1.7)); add(P, 'hx', -1.0 * a * Math.sin(t * 1.7 - 0.5)); add(P, 'by', -0.45 * a * Math.sin(t * 1.7 + 0.4)); add(P, 'py', 0.5 * a * Math.sin(t * 1.7 - 0.3)); add(P, 'cz', 0.5 * a * Math.sin(t * 0.85)); };
-const PASSO = { T: 1.24, duty: 0.62, L: 27, h: 5.5 }, CORRIDA = { T: 0.60, duty: 0.44, L: 38, h: 10 }, MARCHA = { T: 1.06, duty: 0.60, L: 31, h: 6 };
-function anda(P, g, ph, k, peso) { // two feet: one carries everything while the other goes
-  const go = (o, f) => { const q = ((ph - o) % 1 + 1) % 1; let z, y = 0, p = 0; if (q < g.duty) { const u = q / g.duty; z = g.L * (0.5 - u); p = -14 * (1 - ease(0, 0.16, u)) + 30 * ease(0.70, 1, u); } else { const u = (q - g.duty) / (1 - g.duty); z = g.L * (ease(0, 1, u) - 0.5); y = g.h * Math.sin(Math.PI * Math.pow(u, 0.85)); p = 30 * (1 - ease(0, 0.45, u)) - 14 * ease(0.55, 1, u); } add(P, f + 'z', k * (z + 1)); add(P, f + 'y', k * y); add(P, f + 'p', k * p); };
-  go(0, 'fL'); go(0.5, 'fR'); const c = (n, a) => Math.cos(n * Math.PI * (ph - a)), m = peso || 1;
-  add(P, 'by', k * (-1.6 - 1.25 * m * c(4, 0.07))); add(P, 'bx', k * 2.0 * m * c(2, 0.30)); add(P, 'brz', k * -2.0 * m * c(2, 0.30)); add(P, 'bry', k * 7 * c(2, 0.02)); add(P, 'cy', k * -11 * c(2, 0.04)); add(P, 'cz', k * 2.0 * m * c(2, 0.36)); add(P, 'cx', k * 1.8 * m * c(4, 0.16)); add(P, 'hx', k * -1.5 * m * c(4, 0.24)); add(P, 'hy', k * 4 * c(2, 0.04));
-}
-const passos = (g, n, a) => Array.from({ length: n }, (_, i) => [[(i + 0.02) * g.T, 'passo', a, 'L'], [(i + 0.52) * g.T, 'passo', a, 'R']]).flat();
-const vai = u => { const a = 0.22; u = clamp(u, 0, 1); return (u < a ? u * u / (2 * a) : u < 1 - a ? u - a / 2 : 1 - a - (1 - u) * (1 - u) / (2 * a)) / (1 - a); };      // gathers speed, goes, brakes
-function volta(P, deg, T, t) { // he turns on one foot, then on the other: the one that carries him does not slide
-  const u1 = ease(T[0], T[1], t), u2 = ease(T[1], T[2], t), a = deg / 2, pe = k => [Rig.piv['ft' + k][0] + (P['f' + k + 'x'] || 0), 0, Rig.piv['ft' + k][2] + (P['f' + k + 'z'] || 0)], pR = pe('R'), pL = pe('L'); P.gi = a * (u1 + u2);
-  let c = V.sub(pR, M.rv(M.ry(a * u1), pR)); if (u2 > 0) { const foot = V.add(c, M.rv(M.ry(a), pL)); c = V.sub(foot, M.rv(M.ry(a * (1 + u2)), pL)); } P.x = (P.x || 0) + c[0]; P.z = (P.z || 0) + c[2]; add(P, 'fLy', 6 * Math.sin(Math.PI * u1) * (u1 < 1 ? 1 : 0)); add(P, 'fRy', 6 * Math.sin(Math.PI * u2) * (u2 < 1 ? 1 : 0));
-}
-const DIST = g => g.L / g.duty, treme = (P, a) => { add(P, 'bx', 0.5 * a); add(P, 'cz', 0.8 * a); add(P, 'hz', 0.9 * a); };
-
 const CLIPS = {
   vigilia: {
     nome: 'O Primeiro Forjado', texto: 'Ele espera com a ponta no chão, como quem já ganhou e não tem para quem contar.', dur: 7.4, loop: true, cam: [30, 3, 168],

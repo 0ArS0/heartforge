@@ -249,13 +249,13 @@ def pieces():
     braco(v)
     rosto(v)
     a = v.parts['arma']                                                           # the sword: two pieces that are still one
-    v.to('ponta')
-    b = v.parts['ponta']
+    v.to('lasca')
+    b = v.parts['lasca']
     X, Y, Z = np.meshgrid(*[(np.arange(k) + .5) * a.s + o for k, o in zip(a.m.shape, a.o)], indexing='ij')
     jag = Y > CABO + 2.2 * np.sin(X * 1.7) + 1.3 * np.sin(X * 4.1)
     b.m[jag], b.l[jag] = a.m[jag], a.l[jag]
     a.m[jag] = 0
-    for p, w in (('arma', .018), ('ponta', .026)):
+    for p, w in (('arma', .018), ('lasca', .026)):
         v.to(p)
         grava(v, lambda x, y, z: (abs(v.noise(x, y * .8, z, 6.0) - .5) < w) & (y > A.GRIP[1] + 14), 'fenda2', ('lamina', 'gume'), 0)
         grava(v, lambda x, y, z: abs(Y_(x, y) - CABO) < 1.0, 'fenda3', ('lamina', 'gume', 'ourod'), 0)

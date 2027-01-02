@@ -239,13 +239,14 @@ class Forja:
 class Vareth1:
     """A man in armour, five blocks tall, and a sword that is longer than he is: it is the sword that moves, and the hands go with it."""
     half, titulo, obra, chao = 112, 'Vareth, o Primeiro Forjado', 'vareth1', 32
+    arena = 'catedral'
     place, land = 'hall', 'flat'
     hot = ('lava', 'sangue', 'fenda1', 'fenda2', 'fenda3')
     metal = ('aco', 'acod', 'relevo', 'ouro', 'ourod', 'lamina', 'gume')
     fendas = {'fenda1': 5, 'fenda2': 6, 'fenda3': 7}
     things = [*[(18.5 * s, z, 7.5, 2.1, 44) for s in (1, -1) for z in (-26, -13, 0, 13)], (0, -37, 14, 2.1, 30)]
     olhos, livre, dois = ('head',), 13, True
-    anim = ('vareth_corpo.js', 'vareth1_anim.js', 'vareth_palco.js')
+    anim = ('vareth_corpo.js', 'vareth_gestos.js', 'vareth1_anim.js', 'vareth_palco.js')
 
     def __init__(self):
         import vareth as A
@@ -295,7 +296,7 @@ class Vareth2(Vareth1):
     """The same man, a third larger, one arm that is not his any more. Drawn in the units of the first body; what leaves here is in px of the world."""
     obra, titulo = 'vareth2', 'Vareth, o Coração Insaciável'
     fendas = {'fenda1': 5, 'fenda2': 6, 'fenda3': 7}
-    anim = ('vareth_corpo.js', 'vareth2_anim.js', 'vareth_palco.js')
+    anim = ('vareth_corpo.js', 'vareth_gestos.js', 'vareth2_anim.js', 'vareth_palco.js')
 
     def __init__(self):
         import vareth as A
@@ -307,7 +308,7 @@ class Vareth2(Vareth1):
         q = lambda a: T3(np.asarray(a, float))
         J = lambda *w: [(a + k, None, T3(p[s])) for s, k in SIDES for a, p in w]
         self.bones = [('root', None, (0, 0, 0)), ('hips', None, (0, 43, 0)), ('belly', 'hips', (0, 47, 0)), ('chest', 'belly', (0, 54, -.5)), ('neck', 'chest', T3(A.NECK)), ('head', 'neck', T3(A.HEAD)), ('elmo', None, (0, 75, 1)), ('coracao', 'chest', T3(A.HEART)),
-                      *J(('up', V2.SH), ('fo', V2.EL), ('ha', V2.HA), ('th', A.HIP), ('sh', A.KNEE), ('ft', A.ANK), ('omb', V2.SH)), *[('tas' + k, None, (8.0 * s, 40.0, 1.0)) for s, k in SIDES], ('arma', None, T3(A.GRIP)), ('ponta', None, (A.GRIP[0], V2.CABO + 17, 0)),
+                      *J(('up', V2.SH), ('fo', V2.EL), ('ha', V2.HA), ('th', A.HIP), ('sh', A.KNEE), ('ft', A.ANK), ('omb', V2.SH)), *[('tas' + k, None, (8.0 * s, 40.0, 1.0)) for s, k in SIDES], ('arma', None, T3(A.GRIP)), ('lasca', None, (A.GRIP[0], V2.CABO + 17, 0)),
                       *[(f + j, None, T3(w)) for s in (1, -1) for f, a, b, c, r in V2.fingers(s) for j, w in (('a', a), ('b', b))], ('alvo', None, (0, 0, 0))]
         self.solid = [['hips', [-3, 41, 0], [3, 41, 0], 8], ['belly', [0, 46, 0], [0, 52, 0], 7.6], ['chest', [-5, 58, -.6], [5, 58, -.6], 8.6], ['chest', [-11, 63, -1], [11, 63, -1], 6.5], ['head', [0, 74, 1], [0, 76, 1], 6.4],
                       *[[a + k, q(p[s]), q(r[s]), w if s < 0 or a in ('th', 'sh') else g] for s, k in SIDES for a, p, r, w, g in (('th', A.HIP, A.KNEE, 5.6, 0), ('sh', A.KNEE, A.ANK, 4.6, 0), ('up', V2.SH, V2.EL, 4.6, 7.4), ('fo', V2.EL, V2.HA, 4.2, 6.8))]]
@@ -323,8 +324,8 @@ class Vareth2(Vareth1):
             return blend(P, (name, 1.0))
         return super().bind(name, P, PIV)
 
-    apart = staticmethod(lambda n: n if n in ('arma', 'ponta', 'elmo') or n.startswith(('tab', 'saia', 'capa', 'fio')) else '')
-    alone = staticmethod(lambda n: n in ('arma', 'ponta', 'elmo', 'head') or n.startswith(('tab', 'saia', 'capa', 'fio', 'd0', 'd1', 'd2', 'd3', 'd4', 'ha', 'ft')))
+    apart = staticmethod(lambda n: n if n in ('arma', 'lasca', 'elmo') or n.startswith(('tab', 'saia', 'capa', 'fio')) else '')
+    alone = staticmethod(lambda n: n in ('arma', 'lasca', 'elmo', 'head') or n.startswith(('tab', 'saia', 'capa', 'fio', 'd0', 'd1', 'd2', 'd3', 'd4', 'ha', 'ft')))
 
 
 WHO = {'atlante': Atlante, 'pedra': Pedra, 'forja': Forja, 'vareth1': Vareth1, 'vareth2': Vareth2}
@@ -398,6 +399,9 @@ def build(jar, who):
     F = R.faces(m)
     rec.append(R.pack(F, pal(np.array(((0, 0, 0), (150, 142, 128), (96, 104, 118), (70, 66, 74)))[m[tuple(F[:, :3].T)]], 0), *blend(F, ('alvo', 1.0))))
     hero = np.concatenate(rec)
+    if getattr(b, 'arena', None):                                                # a place with a machine in it: half of it moves (catedral.py, catedral.js)
+        far, size, things, arena = importlib.import_module(b.arena).dados(R, pal)
+        return page(b, who, hero, far, size, things, pal, mine, count, arena=arena)
     fim.use()
     tt = fim.textures(jar).reshape(len(covil_vol.MATS), -1, 3).mean(1)
     setattr(fim, b.land, lambda x, z: 2.0 + 0 * x)
@@ -414,6 +418,12 @@ def build(jar, who):
     lit = np.round(np.clip(sh[i] * 1.1 + 0.10 * (np.random.default_rng(1).random(len(F)) - 0.5), 0.3, 1.2) * 12) / 12
     fire = np.isin(f, [covil_vol.ID['candle'], covil_vol.ID['lava']])
     far = R.pack(F, pal(np.where(fire[:, None], (255, 176, 84), tt[f] * lit[:, None]), np.where(fire, 2, 0)))
+    return page(b, who, hero, far, tv.m.shape, [[x * 16, z * 16, w * 16, (y - 2) * 16, r * 16] for x, z, r, y, w in b.things], pal, mine, count)
+
+
+def page(b, who, hero, far, size, things, pal, mine, count, **more):
+    grain = getattr(b, 'escala', 1)
+    HALF, v, hot = b.half, b.pieces, np.isin(np.arange(64), [b.ids[m] for m in b.hot])
     eyes = []
     for n in b.olhos:
         p = v.parts[n]
@@ -438,13 +448,13 @@ def build(jar, who):
         b.extra = {**b.extra, 'vezes': k, 'punho': up(b.extra['punho']), 'lamina': up(b.extra['lamina']), 'dedos': {n: [[f, up(a), up(c), up(d), r * k] for f, a, c, d, r in L] for n, L in b.extra['dedos'].items()}}
     return {'quem': who, **({'anim': b.anim} if hasattr(b, 'anim') else {}), 'bones': [[a, c, list(map(float, q))] for a, c, q in b.bones], 'solid': b.solid, 'half': HALF, 'olhos': eyes, **b.extra,
             'softs': [dict(name=s.name, rows=s.rows, cols=s.cols, first=s.first, held=s.held, pins=pins(s), rest=np.round(s.rest, 3).reshape(-1, 3).tolist(), **s.k) for s in Soft.all],
-            'palette': b64(np.array(pal.rows, np.uint8)), 'hero': b64(hero), 'tower': b64(far), 'towerN': [int(q) for q in tv.m.shape], 'things': [[x * 16, z * 16, w * 16, (y - 2) * 16, r * 16] for x, z, r, y, w in b.things]}
+            'palette': b64(np.array(pal.rows, np.uint8)), 'hero': b64(hero), 'tower': b64(far), 'towerN': [int(q) for q in size], 'things': things, **more}
 
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
     who = sys.argv[3]
-    src = [os.path.join(here, f) for f in (who.rstrip('123') + '.py', who + '.py', 'ultimos_rig.py', 'fim.py') if os.path.exists(os.path.join(here, f))]
+    src = [os.path.join(here, f) for f in (who.rstrip('123') + '.py', who + '.py', 'ultimos_rig.py', 'fim.py', 'catedral.py') if os.path.exists(os.path.join(here, f))]
     keep = os.path.join(tempfile.gettempdir(), who + '_rig.cache')
     stamp = [os.path.getmtime(f) for f in src]
     old = pickle.load(open(keep, 'rb')) if os.path.exists(keep) else (None, None)
@@ -453,8 +463,8 @@ if __name__ == '__main__':
     import sons
     page = open(os.path.join(here, 'ultimos_palco.html'), encoding='utf8').read().replace('TITULO', WHO[who].titulo)
     page = page.replace('/*anim.js*/', '\n'.join(open(os.path.join(here, g), encoding='utf8').read() for g in getattr(WHO[who], 'anim', (who + '_anim.js',))))
-    for f, g in (('motor.js', 'motor.js'), ('ultimos_motor.js', 'ultimos_motor.js'), ('ultimos_palco.js', 'ultimos_palco.js'), ('som_palco.js', 'som_palco.js')):
-        page = page.replace('/*' + f + '*/', open(os.path.join(here, g), encoding='utf8').read())
+    for f, g in (('arena.js', getattr(WHO[who], 'arena', '') + '.js'), ('motor.js', 'motor.js'), ('ultimos_motor.js', 'ultimos_motor.js'), ('ultimos_palco.js', 'ultimos_palco.js'), ('som_palco.js', 'som_palco.js')):
+        page = page.replace('/*' + f + '*/', open(os.path.join(here, g), encoding='utf8').read() if g != '.js' else '')
     with open(sys.argv[2], 'w', encoding='utf8', newline='\n') as f:
         f.write(page.replace('/*DADOS*/', json.dumps({**data, 'sons': sons.pagina(who)}, separators=(',', ':'))))
     print('KB', os.path.getsize(sys.argv[2]) // 1024)
