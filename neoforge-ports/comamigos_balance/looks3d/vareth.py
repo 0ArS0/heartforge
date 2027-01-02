@@ -522,7 +522,7 @@ def pieces():
 def sobrio(v):
     """Gold is for the door of his chest. Everything else is black steel, and the silver of where it was engraved."""
     for n, p in v.parts.items():
-        if n in ('chest', 'hips', 'belly', 'trofeu', 'coracao'):
+        if n in ('chest', 'hips', 'belly', 'trofeu', 'coracao', 'coroa'):
             continue
         p.m[p.m == ID['ouro']] = ID['relevo']
         p.m[p.m == ID['ourod']] = ID['acod']
@@ -571,7 +571,7 @@ class Altas:
             return lambda y: self.EL[s][1] + (y - E0[s][1]) * np.where(y < E0[s][1], BRACO, 1)
         if n[:2] == 'ha' or n[0] == 'd' and n[1:2].isdigit():
             return lambda y: y + self.HA[s][1] - H0[s][1]
-        if n[:3] == 'omb' or n in ('carneL', 'neck', 'head', 'elmo', 'gola'):
+        if n[:3] == 'omb' or n in ('carneL', 'neck', 'head', 'elmo', 'coroa', 'gola'):
             return lambda y: y + 12.0
         if n == 'coracao':
             return lambda y: y + self.HEART[1] - HEART[1]

@@ -199,7 +199,8 @@ def rosto(v):
         q = c + P(4.0 * e[0], 2.6, 4.6 * e[2] - .2)
         v.tube([q, q + e * 1.6 + P(0, -4, 0), q + e * (2.4 + k) + P(0, -9 - 3 * k, 0), q + e * (2.0 + 2 * k) + P(0, -13 - 4 * k, -.6)], 1.25, .5, 'cabelo', (.4, 1.4))
     v.where(lo, hi, lambda x, y, z: (sk(x * .95, y - .5, z * .96) <= 1.06) & (y > 78.2 - .5 * (z - 2)) & (z < 5.0), 'cabelo', .2)
-    # the crown stayed: the band is in the bone, the points that broke are in the helm
+    # the crown stayed on him when the helm went: a thing of its own, because one day he throws it
+    v.to('coroa')
     band = lambda x, y, z: np.hypot(x / 4.9, (z - c[2]) / 5.5)
     v.where(lo, hi, lambda x, y, z: (abs(band(x, y, z) - 1) < .15) & (abs(y - 79.4 - .10 * (z - c[2]) + .5 * np.sin(x * 1.1)) < 1.0), 'ouro', .2)
     for i, h in enumerate((7.5, 2.5, 5.5, 8.0, 3.0, 6.0, 0, 4.0)):
@@ -209,6 +210,7 @@ def rosto(v):
             q = c + P(5.0 * e[0], 4.6, 5.5 * e[2])
             sd = P(e[2], 0, -e[0])
             v.fin(q - sd * 1.7, q + sd * 1.7, q + e * 1.9 + P(0, h, 0), 1.7, 'aco' if i % 3 else 'acod', (0, 1.8))
+    v.to('head')
     for a, b in (((-4.0, 78.6, 4.2), (-4.3, 73.6, 3.0)), ((4.2, 78.4, 3.6), (4.5, 74.0, 2.8))):        # and it bleeds fire
         v.tube([a, b], .55, .45, 'sangue', (.6, .2))
     v.to('neck')

@@ -316,7 +316,7 @@ class Vareth2(Vareth1):
         F, A, U = A, A.Altas((V2.SH, V2.EL, V2.HA)), lambda x, y, z: (x, round(float(F.Y(y)), 3), z)       # drawn out upwards: joints from there, and every height written here through U
         q = lambda a: T3(np.asarray(a, float))
         J = lambda *w: [(a + k, None, T3(p[s])) for s, k in SIDES for a, p in w]
-        self.bones = [('root', None, (0, 0, 0)), ('hips', None, U(0, 43, 0)), ('belly', 'hips', U(0, 47, 0)), ('chest', 'belly', U(0, 54, -.5)), ('neck', 'chest', T3(A.NECK)), ('head', 'neck', T3(A.HEAD)), ('elmo', None, (0, 87, 1)), ('coracao', 'chest', T3(A.HEART)),
+        self.bones = [('root', None, (0, 0, 0)), ('hips', None, U(0, 43, 0)), ('belly', 'hips', U(0, 47, 0)), ('chest', 'belly', U(0, 54, -.5)), ('neck', 'chest', T3(A.NECK)), ('head', 'neck', T3(A.HEAD)), ('elmo', None, (0, 87, 1)), ('coroa', None, (0, 91, 1)), ('coracao', 'chest', T3(A.HEART)),
                       *J(('up', A.SH), ('fo', A.EL), ('ha', A.HA), ('th', A.HIP), ('sh', A.KNEE), ('ft', A.ANK), ('omb', A.SH)), *[('tas' + k, None, U(8.0 * s, 40.0, 1.0)) for s, k in SIDES], ('arma', None, T3(A.GRIP)), ('lasca', None, (A.GRIP[0], V2.CABO + 17, 0)),
                       *[(f + j, None, T3(w)) for s in (1, -1) for f, a, b, c, r in self.dedos(V2, A, s) for j, w in (('a', a), ('b', b))], ('alvo', None, (0, 0, 0))]
         self.solid = [['hips', [-3, 50, 0], [3, 50, 0], 8], ['belly', [0, 55, 0], [0, 62, 0], 7.6], ['chest', [-5, 69, -.6], [5, 69, -.6], 8.6], ['chest', [-11, 75, -1], [11, 75, -1], 6.5], ['head', [0, 86, 1], [0, 88, 1], 6.4],
@@ -333,8 +333,8 @@ class Vareth2(Vareth1):
             return blend(P, (name, 1.0))
         return super().bind(name, P, PIV)
 
-    apart = staticmethod(lambda n: n if n in ('arma', 'lasca', 'elmo') or n.startswith(('tab', 'saia', 'capa', 'fio')) else '')
-    alone = staticmethod(lambda n: n in ('arma', 'lasca', 'elmo', 'head') or n.startswith(('tab', 'saia', 'capa', 'fio', 'd0', 'd1', 'd2', 'd3', 'd4', 'ha', 'ft')))
+    apart = staticmethod(lambda n: n if n in ('arma', 'lasca', 'elmo', 'coroa') or n.startswith(('tab', 'saia', 'capa', 'fio')) else '')
+    alone = staticmethod(lambda n: n in ('arma', 'lasca', 'elmo', 'coroa', 'head') or n.startswith(('tab', 'saia', 'capa', 'fio', 'd0', 'd1', 'd2', 'd3', 'd4', 'ha', 'ft')))
 
 
 class Azhur:
