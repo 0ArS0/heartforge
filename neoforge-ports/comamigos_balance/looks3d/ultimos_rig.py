@@ -254,35 +254,43 @@ class Vareth1:
         A.use()
         self.tex, self.ids, self.escala = A.textures(), dict(covil_vol.ID), A.GRAO
         self.pieces = A.pieces()
+        F, A, U = A, A.Altas(), lambda x, y, z: (x, round(float(F.Y(y)), 3), z)       # drawn out upwards: joints from there, and every height written here through U
         J = lambda *q: [(a + k, None, T3(p[s])) for s, k in SIDES for a, p in q]
-        self.bones = [('root', None, (0, 0, 0)), ('hips', None, (0, 43, 0)), ('belly', 'hips', (0, 47, 0)), ('chest', 'belly', (0, 54, -.5)), ('neck', 'chest', T3(A.NECK)), ('head', 'neck', T3(A.HEAD)), ('coracao', 'chest', T3(A.HEART)),
-                      *J(('up', A.SH), ('fo', A.EL), ('ha', A.HA), ('th', A.HIP), ('sh', A.KNEE), ('ft', A.ANK), ('omb', A.SH)), *[('tas' + k, None, (8.0 * s, 40.0, 1.0)) for s, k in SIDES], ('carneL', None, T3(A.SH[1])), ('arma', None, T3(A.GRIP)), ('trofeu', None, T3(A.TROFEU)),
-                      *[(f + j, None, T3(q)) for s in (1, -1) for f, a, b, c, r in A.fingers(s) for j, q in (('a', a), ('b', b))], ('alvo', None, (0, 0, 0))]
+        self.bones = [('root', None, (0, 0, 0)), ('hips', None, U(0, 43, 0)), ('belly', 'hips', U(0, 47, 0)), ('chest', 'belly', U(0, 54, -.5)), ('neck', 'chest', T3(A.NECK)), ('head', 'neck', T3(A.HEAD)), ('coracao', 'chest', T3(A.HEART)),
+                      *J(('up', A.SH), ('fo', A.EL), ('ha', A.HA), ('th', A.HIP), ('sh', A.KNEE), ('ft', A.ANK), ('omb', A.SH)), *[('tas' + k, None, U(8.0 * s, 40.0, 1.0)) for s, k in SIDES], ('carneL', None, T3(A.SH[1])), ('arma', None, T3(A.GRIP)), ('trofeu', None, T3(A.TROFEU)),
+                      *[(f + j, None, T3(q)) for s in (1, -1) for f, a, b, c, r in self.dedos(F, A, s) for j, q in (('a', a), ('b', b))], ('alvo', None, (0, 0, 0))]
         q = lambda a: T3(np.asarray(a, float))
-        self.solid = [['hips', [-3, 41, 0], [3, 41, 0], 8], ['belly', [0, 46, 0], [0, 52, 0], 7.6], ['chest', [-5, 58, -.6], [5, 58, -.6], 8.6], ['chest', [-11, 63, -1], [11, 63, -1], 6.5], ['head', [0, 74, 1], [0, 76, 1], 6.4],
+        self.solid = [['hips', [-3, 50, 0], [3, 50, 0], 8], ['belly', [0, 55, 0], [0, 62, 0], 7.6], ['chest', [-5, 69, -.6], [5, 69, -.6], 8.6], ['chest', [-11, 75, -1], [11, 75, -1], 6.5], ['head', [0, 86, 1], [0, 88, 1], 6.4],
                       *[[a + k, q(p[s]), q(r[s]), w] for s, k in SIDES for a, p, r, w in (('th', A.HIP, A.KNEE, 5.6), ('sh', A.KNEE, A.ANK, 4.6), ('up', A.SH, A.EL, 4.6), ('fo', A.EL, A.HA, 4.2))]]
-        self.extra = {'escala': A.GRAO, 'punho': T3(A.GRIP), 'lamina': [11.5, 11.5 + A.BLADE], 'raio': 4, 'palma': {k: [q(e) for e in A.frame(s)] for s, k in SIDES}, 'dedos': {k: [[f[:2], q(a), q(b), q(c), r] for f, a, b, c, r in A.fingers(s)] for s, k in SIDES}}
+        self.extra = {'escala': F.GRAO, 'punho': T3(A.GRIP), 'lamina': [11.5, 11.5 + A.BLADE], 'raio': 4, 'palma': {k: [q(e) for e in F.frame(s)] for s, k in SIDES}, 'dedos': {k: [[f[:2], q(a), q(b), q(c), r] for f, a, b, c, r in self.dedos(F, A, s)] for s, k in SIDES}}
+
+    @staticmethod
+    def dedos(F, A, s):
+        d = A.HA[s] - A.de[2][s]                                                 # the hands are as they were: only higher
+        return [(f, a + d, b + d, c + d, r) for f, a, b, c, r in F.fingers(s)]
 
     def softs(self):
-        net = lambda top, low, rows: [[T3(np.array(a, float) + (np.array(b, float) - a) * t) for a, b in zip(top, low)] for t in np.linspace(0, 1, rows)]
+        V = self.A
+        net = lambda top, low, rows: [[(lambda q: T3((q[0], float(V.Y(q[1])), q[2])))(np.array(a, float) + (np.array(b, float) - a) * t) for a, b in zip(top, low)] for t in np.linspace(0, 1, rows)]
         pano = dict(memory=0.003, drag=0.968, wind=0.8, peso=620, pad=1.2)
         legs = ['thL', 'thR', 'shL', 'shR', 'hips']
         Soft('tabF', net([(-4.6, 44, 9.2), (0, 44, 9.9), (4.6, 44, 9.2)], [(-5.6, 7, 12.9), (0, 6, 14.2), (5.6, 7, 12.9)], 7), [['hips', 1]], 1, on=legs, **pano)
         Soft('tabT', net([(-6, 43.5, -8.6), (0, 43.5, -9.4), (6, 43.5, -8.6)], [(-7.4, 7, -12.2), (0, 6, -13.4), (7.4, 7, -12.2)], 6), [['hips', 1]], 1, on=legs, **pano)
         for s, k in SIDES:
-            Soft('saia' + k, net([(10.4 * s, 41.5, 3.4), (10.8 * s, 41.5, -2), (8.4 * s, 41.5, -7.6)], [(17.4 * s, 8, 6.4), (19 * s, 7, -3), (14 * s, 8, -14.2)], 6), [['hips', 1]], 1, on=legs, **pano)
+            Soft('saia' + k, net(*[[tuple(p * (s, 1, 1)) for p in q] for q in V.SAIA], 6), [['hips', 1]], 1, on=legs, **pano)
         A = [(-13.5, 65.5, -5.6), (-7.5, 66.8, -8.2), (-2.6, 67.3, -9.1), (2.6, 67.3, -9.1), (7.5, 66.8, -8.2), (13.5, 65.5, -5.6)]
-        B = [(-25, 3, -18), (-15.5, 2, -23.6), (-5.4, 1.4, -27.6), (5.4, 1.4, -27.6), (15.5, 2, -23.6), (25, 3, -18)]
+        B = [(-17, 3, -16), (-10.5, 2, -20.4), (-3.7, 1.4, -22.8), (3.7, 1.4, -22.8), (10.5, 2, -20.4), (17, 3, -16)]
         Soft('capa', net(A, B, 9), [['chest', 1]], 1, on=['chest', 'hips', 'belly', 'thL', 'thR', 'shL', 'shR', 'upL', 'upR', 'foL', 'foR'], **{**pano, 'wind': 1.0, 'drag': 0.975, 'pad': 2.0})
 
     def bind(self, name, P, PIV):
         if name[:2] in ('up', 'fo', 'th', 'sh') and name[2:] in ('L', 'R'):
             return limb(name, P, PIV, 2.0) if name[:2] in ('up', 'th') else blend(P, (name, 1.0))
+        y = self.A.deY(P[:, 1])
         if name == 'belly':
-            a, b = S01(44.5, 48, P[:, 1]), S01(51, 55, P[:, 1])
+            a, b = S01(44.5, 48, y), S01(51, 55, y)
             return blend(P, ('hips', 1 - a), ('belly', a * (1 - b)), ('chest', b))
         if name == 'neck':
-            a, b = S01(64.5, 67, P[:, 1]), S01(69.5, 72, P[:, 1])
+            a, b = S01(64.5, 67, y), S01(69.5, 72, y)
             return blend(P, ('chest', 1 - a), ('neck', a * (1 - b)), ('head', b))
         return blend(P, ({'gola': 'chest'}.get(name, name), 1.0))
 
@@ -305,18 +313,19 @@ class Vareth2(Vareth1):
         V2.use()
         self.tex, self.ids, self.escala = V2.textures(), dict(covil_vol.ID), A.GRAO
         self.pieces = V2.pieces()
+        F, A, U = A, A.Altas((V2.SH, V2.EL, V2.HA)), lambda x, y, z: (x, round(float(F.Y(y)), 3), z)       # drawn out upwards: joints from there, and every height written here through U
         q = lambda a: T3(np.asarray(a, float))
         J = lambda *w: [(a + k, None, T3(p[s])) for s, k in SIDES for a, p in w]
-        self.bones = [('root', None, (0, 0, 0)), ('hips', None, (0, 43, 0)), ('belly', 'hips', (0, 47, 0)), ('chest', 'belly', (0, 54, -.5)), ('neck', 'chest', T3(A.NECK)), ('head', 'neck', T3(A.HEAD)), ('elmo', None, (0, 75, 1)), ('coracao', 'chest', T3(A.HEART)),
-                      *J(('up', V2.SH), ('fo', V2.EL), ('ha', V2.HA), ('th', A.HIP), ('sh', A.KNEE), ('ft', A.ANK), ('omb', V2.SH)), *[('tas' + k, None, (8.0 * s, 40.0, 1.0)) for s, k in SIDES], ('arma', None, T3(A.GRIP)), ('lasca', None, (A.GRIP[0], V2.CABO + 17, 0)),
-                      *[(f + j, None, T3(w)) for s in (1, -1) for f, a, b, c, r in V2.fingers(s) for j, w in (('a', a), ('b', b))], ('alvo', None, (0, 0, 0))]
-        self.solid = [['hips', [-3, 41, 0], [3, 41, 0], 8], ['belly', [0, 46, 0], [0, 52, 0], 7.6], ['chest', [-5, 58, -.6], [5, 58, -.6], 8.6], ['chest', [-11, 63, -1], [11, 63, -1], 6.5], ['head', [0, 74, 1], [0, 76, 1], 6.4],
-                      *[[a + k, q(p[s]), q(r[s]), w if s < 0 or a in ('th', 'sh') else g] for s, k in SIDES for a, p, r, w, g in (('th', A.HIP, A.KNEE, 5.6, 0), ('sh', A.KNEE, A.ANK, 4.6, 0), ('up', V2.SH, V2.EL, 4.6, 7.4), ('fo', V2.EL, V2.HA, 4.2, 6.8))]]
-        self.extra = {'escala': A.GRAO * self.vezes, 'punho': T3(A.GRIP), 'lamina': [11.5, 11.5 + A.BLADE], 'raio': 5, 'grosso': {'L': 6.4, 'R': 4.0}, 'palma': {k: [q(e) for e in V2.frame(s)] for s, k in SIDES}, 'dedos': {k: [[f[:2], q(a), q(b), q(c), r] for f, a, b, c, r in V2.fingers(s)] for s, k in SIDES}}
+        self.bones = [('root', None, (0, 0, 0)), ('hips', None, U(0, 43, 0)), ('belly', 'hips', U(0, 47, 0)), ('chest', 'belly', U(0, 54, -.5)), ('neck', 'chest', T3(A.NECK)), ('head', 'neck', T3(A.HEAD)), ('elmo', None, (0, 87, 1)), ('coracao', 'chest', T3(A.HEART)),
+                      *J(('up', A.SH), ('fo', A.EL), ('ha', A.HA), ('th', A.HIP), ('sh', A.KNEE), ('ft', A.ANK), ('omb', A.SH)), *[('tas' + k, None, U(8.0 * s, 40.0, 1.0)) for s, k in SIDES], ('arma', None, T3(A.GRIP)), ('lasca', None, (A.GRIP[0], V2.CABO + 17, 0)),
+                      *[(f + j, None, T3(w)) for s in (1, -1) for f, a, b, c, r in self.dedos(V2, A, s) for j, w in (('a', a), ('b', b))], ('alvo', None, (0, 0, 0))]
+        self.solid = [['hips', [-3, 50, 0], [3, 50, 0], 8], ['belly', [0, 55, 0], [0, 62, 0], 7.6], ['chest', [-5, 69, -.6], [5, 69, -.6], 8.6], ['chest', [-11, 75, -1], [11, 75, -1], 6.5], ['head', [0, 86, 1], [0, 88, 1], 6.4],
+                      *[[a + k, q(p[s]), q(r[s]), w if s < 0 or a in ('th', 'sh') else g] for s, k in SIDES for a, p, r, w, g in (('th', A.HIP, A.KNEE, 5.6, 0), ('sh', A.KNEE, A.ANK, 4.6, 0), ('up', A.SH, A.EL, 4.6, 7.4), ('fo', A.EL, A.HA, 4.2, 6.8))]]
+        self.extra = {'escala': F.GRAO * self.vezes, 'punho': T3(A.GRIP), 'lamina': [11.5, 11.5 + A.BLADE], 'raio': 5, 'grosso': {'L': 6.4, 'R': 4.0}, 'palma': {k: [q(e) for e in V2.frame(s)] for s, k in SIDES}, 'dedos': {k: [[f[:2], q(a), q(b), q(c), r] for f, a, b, c, r in self.dedos(V2, A, s)] for s, k in SIDES}}
 
     def softs(self):
         super().softs()
-        for i, (x, y, z, b) in enumerate(((27, 30, -2, 'foL'), (21, 47, 1, 'upL'), (5, 47, 9, 'chest'))):       # blood that burns, in strings
+        for i, (x, y, z, b) in enumerate(((27, 40, -2, 'foL'), (21, 58, 1, 'upL'), (5, 58, 9, 'chest'))):       # blood that burns, in strings
             Soft('fio%d' % i, [[(x, y - 3.0 * j, z)] for j in range(5)], [[b, 1]], 1, memory=0.0, drag=0.965, wind=0.2, peso=700, on=[], pad=0)
 
     def bind(self, name, P, PIV):

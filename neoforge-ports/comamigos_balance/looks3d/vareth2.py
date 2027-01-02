@@ -208,7 +208,7 @@ def rosto(v):
             e = P(math.sin(a), 0, math.cos(a))
             q = c + P(5.0 * e[0], 4.6, 5.5 * e[2])
             sd = P(e[2], 0, -e[0])
-            v.fin(q - sd * 1.7, q + sd * 1.7, q + e * 1.9 + P(0, h, 0), 1.7, 'ouro' if i % 3 else 'ourod', (0, 1.8))
+            v.fin(q - sd * 1.7, q + sd * 1.7, q + e * 1.9 + P(0, h, 0), 1.7, 'aco' if i % 3 else 'acod', (0, 1.8))
     for a, b in (((-4.0, 78.6, 4.2), (-4.3, 73.6, 3.0)), ((4.2, 78.4, 3.6), (4.5, 74.0, 2.8))):        # and it bleeds fire
         v.tube([a, b], .55, .45, 'sangue', (.6, .2))
     v.to('neck')
@@ -262,8 +262,9 @@ def pieces():
     for p, q in (('foR', 9), ('ombR', 8), ('shR', 6), ('hips', 2), ('upR', 4)):
         v.to(p)
         grava(v, lambda x, y, z: abs(v.noise(x + q, y * .8 + q, z + 3 * q, 6.5) - .5) < .022, 'fenda1', ('aco', 'acod'), 0)
+    A.sobrio(v)
     crumbs(v)
-    return v
+    return A.alto(v, (SH, EL, HA))
 
 
 Y_ = lambda x, y: y - 2.2 * np.sin(x * 1.7) - 1.3 * np.sin(x * 4.1)

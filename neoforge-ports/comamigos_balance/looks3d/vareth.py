@@ -26,7 +26,7 @@ RAMPS = {
     'malha': '#0e0f12 #16181c #1f2227 #2b2e35 #3a3e46 #4c515b',
     'pano': '#1a0406 #260608 #33090b #420d0e #521213 #631a18',
     'panod': '#0c0203 #120304 #1a0506 #230708 #2d0a0b #380e0e',
-    'fio': '#2a1a0a #38240f #483015 #593d1c #6b4b25 #7e5c31',
+    'fio': '#20251f #2f382f #414c42 #556156 #6c796c #869384',
     'cinza': '#090708 #0f0b0b #171010 #20150f #2b1a10 #3a2010',
     'couro': '#120c09 #1c130e #281b13 #35251a #443123 #54402f',
     'ferro': '#030304 #060608 #09090c #0c0d10 #101116 #15161c',
@@ -343,16 +343,13 @@ def cabeca(v):
     v.where(*box, lambda x, y, z: shell(x, y, z) & (ax(x) < .55) & (y < 78.4), 'relevo', .9)                                                            # the keel of the visor
     v.fin((-1, 69.2, 7.0), (1, 69.2, 7.0), (0, 66.0, 9.2), 1.2, 'relevo', (.2, 1.2))
     grava(v, lambda x, y, z: (z < .5) & volutas(z + 3, y, 6.0, 2.5, .42), 'relevo', ('aco',), .2)
-    # the crown: a band, and blades that were swords before they were a crown; one is broken
+    # the crown: it is not worn, it grew: a low band of the same black steel, and thorns that lean away from his face
     band = lambda x, y, z: np.hypot(x / 5.3, (z - c[2]) / 6.0)
-    v.where(c - 10, c + 12, lambda x, y, z: (abs(band(x, y, z) - 1) < .17) & (abs(y - 79.0 - .10 * (z - c[2])) < 1.35), 'ouro', lambda x, y, z: .4 + 1.0 * (abs(y - 79.0) > .8))
-    for i, h in enumerate((11.5, 8.0, 9.5, 6.5, 8.5, 6.5, 3.0, 8.0)):
-        a = i * math.pi / 4
-        e = P(math.sin(a), 0, math.cos(a))
-        q = c + P(5.3 * e[0], 4.2, 6.0 * e[2])
-        sd = P(e[2], 0, -e[0])
-        v.fin(q - sd * 2.0, q + sd * 2.0, q + e * 2.4 + P(0, h + 1, 0) + sd * (.8 if i == 6 else 0), 2.0, 'ouro' if i != 6 else 'ourod', (.0, 2.0))
-        v.ball(q + e * .9 + (0, .2, 0), .9, 'sangue' if i == 0 else 'ourod', .8)
+    v.where(c - 10, c + 12, lambda x, y, z: (abs(band(x, y, z) - 1) < .17) & (abs(y - 79.0 - .10 * (z - c[2])) < 1.1), 'acod', lambda x, y, z: .4 + 1.0 * (abs(y - 79.0) > .6))
+    for i, (g, h, out, back) in enumerate(((0, 6.5, 1.6, -1.0), (26, 5.0, 2.6, -1.6), (-24, 4.2, 2.4, -1.4), (52, 8.5, 4.2, -3.0), (-50, 7.0, 4.0, -3.0), (82, 6.0, 5.6, -4.0), (-80, 9.0, 4.8, -4.4), (116, 9.5, 4.0, -5.0), (-112, 6.0, 5.0, -4.4), (150, 7.0, 2.6, -5.6), (-148, 8.5, 2.6, -6.0), (180, 6.0, .6, -6.4))):
+        e = P(math.sin(math.radians(g)), 0, math.cos(math.radians(g)))
+        q = c + P(4.9 * e[0], 3.4, 5.6 * e[2])
+        v.tube([q, q + e * out * .5 + P(0, h * .42, back * .3), q + e * out * .8 + P(0, h * .74, back)], 1.15, .3, 'aco' if i % 3 else 'relevo', (-.2, 1.8), rings=3, depth=.9)
     v.to('neck')
     v.tube([(0, 64, -1), (0, 72, .2)], 4.0, 3.6, 'malha')
 
@@ -404,21 +401,25 @@ def ombros(v):
         v.ball((-14.8, 64.4, z), 1.0, 'ouro', 1)
 
 
+SAIA = ((P(9.6, 42.0, 7.0), P(11.4, 41.5, 1.0), P(9.4, 41.5, -6.4)), (P(13.4, 9, 13.0), P(16.0, 7, 4.0), P(13.0, 9, -7.0)))       # the side panels: top and bottom
+vao = lambda y, z: np.clip((z - (-6.4 - .6 * (41.5 - y) / 32)) / (13.4 + 6.6 * (41.5 - y) / 32), 0, 1)                            # 0 at their back edge, 1 at the front one
+
+
 def panos(v):
     """What is left of a royal red: a cape down to the heels, and panels worked in gold thread."""
     v.to('tabF')
     v.sheet([(-4.6, 44, 9.2), (0, 44, 9.9), (4.6, 44, 9.2)], [(-5.6, 9, 12.8), (0, 6, 14.2), (5.6, 9, 12.8)], 1.3, 'pano', .6, creases=0, over=True)
     grava(v, lambda x, y, z: abs(abs(x) - (4.1 + (44 - y) * .028)) < .42, 'fio', ('pano',), .6)
-    grava(v, lambda x, y, z: (abs(x) < 3.5) & volutas(x + 4.0, y, 8.0, 2.66, .40) & (y > 14), 'fio', ('pano',), -.3)
+    grava(v, lambda x, y, z: (abs(x) < 3.5) & volutas(x + 3.5, y, 7.0, 2.33, .46) & (y > 12), 'fio', ('pano',), -.1)
     v.to('tabT')
     v.sheet([(-6.0, 43.5, -8.6), (0, 43.5, -9.4), (6.0, 43.5, -8.6)], [(-7.4, 9, -12), (0, 6, -13.4), (7.4, 9, -12)], 1.3, 'panod', .6, creases=0, over=True)
     for s, k in SIDES:                                                            # long split skirts at the sides, lined dark, edged in gold
         v.to('saia' + k)
-        v.sheet([(10.4 * s, 41.5, 3.4), (10.8 * s, 41.5, -2), (8.4 * s, 41.5, -7.6)], [(17.4 * s, 10, 6.2), (19.0 * s, 7, -3), (14.0 * s, 9, -14)], 1.3, 'pano', .4, creases=5, over=True)
-        grava(v, lambda x, y, z: (z > (2.5 + (41.5 - y) * .088)) & (y < 41), 'fio', ('pano',), .5)
-        grava(v, lambda x, y, z: volutas(z, y, 7.5, 2.5, .40) & (y > 15) & (z < 1.6 + (41.5 - y) * .08), 'fio', ('pano',), -.5)
+        v.sheet([SAIA[0][0] * (s, 1, 1), SAIA[0][1] * (s, 1, 1), SAIA[0][2] * (s, 1, 1)], [SAIA[1][0] * (s, 1, 1), SAIA[1][1] * (s, 1, 1), SAIA[1][2] * (s, 1, 1)], 1.3, 'pano', .4, creases=0, over=True)
+        grava(v, lambda x, y, z: (lambda u: (u < .05) | (u > .94))(vao(y, z)) & (y < 41), 'fio', ('pano',), .5)
+        grava(v, lambda x, y, z: volutas((vao(y, z) - .5) * 11, y, 7.0, 2.4, .46) & (y > 12) & (abs(vao(y, z) - .5) < .36), 'fio', ('pano',), -.2)
     v.to('capa')
-    v.sheet([(-13.5, 65.5, -5.6), (-6, 67.0, -8.6), (0, 67.4, -9.2), (6, 67.0, -8.6), (13.5, 65.5, -5.6)], [(-25, 4, -18), (-13, 1.5, -25), (0, 1.2, -28), (13, 1.5, -25), (25, 4, -18)], 1.5, 'pano', .4, billow=-2.5, creases=9, over=True)
+    v.sheet([(-13.5, 65.5, -5.6), (-6, 67.0, -8.6), (0, 67.4, -9.2), (6, 67.0, -8.6), (13.5, 65.5, -5.6)], [(-17, 4, -16), (-9, 1.5, -21), (0, 1.2, -23), (9, 1.5, -21), (17, 4, -16)], 1.5, 'pano', .4, billow=-2.5, creases=9, over=True)
     n = v.noise
     for name, top in (('capa', 24), ('tabF', 17), ('tabT', 18), ('saiaL', 18), ('saiaR', 18)):                    # burnt hems, then ash, then nothing
         v.to(name)
@@ -513,7 +514,81 @@ def pieces():
     carne(v)
     racha(v)
     trofeu(v)
+    sobrio(v)
     crumbs(v)
+    return alto(v)
+
+
+def sobrio(v):
+    """Gold is for the door of his chest. Everything else is black steel, and the silver of where it was engraved."""
+    for n, p in v.parts.items():
+        if n in ('chest', 'hips', 'belly', 'trofeu', 'coracao'):
+            continue
+        p.m[p.m == ID['ouro']] = ID['relevo']
+        p.m[p.m == ID['ourod']] = ID['acod']
+        if n == 'ombL':                                                           # horns of steel, teeth of bone
+            y = (np.arange(p.m.shape[1]) + .5) * p.s + p.o[1]
+            q = p.m[:, np.flatnonzero(y > SH[1][1] + 7.5)[0]:]
+            q[q == ID['osso']] = ID['acod']
+
+
+# ---- taller, not wider (the owner, 2027-01-02): he is drawn as he was, and then drawn out upwards. Legs most, trunk a little, arms with it; hands, head and sword as they are
+_Y = np.array([(-50, -50), (6.5, 6.5), (24.5, 28.9), (42, 51.0), (47, 56.0), (62, 74.0), (200, 212)], float)
+BRACO = 1.12                                                                     # arms
+
+
+def Y(y):
+    return np.interp(y, *_Y.T)
+
+
+def deY(y):
+    return np.interp(y, *_Y.T[::-1])
+
+
+class Altas:
+    """Where every joint is once he is drawn out. own = the arms of who is not him any more."""
+    def __init__(self, own=None):
+        S0, E0, H0 = own or (SH, EL, HA)
+        up = lambda p: P(p[0], Y(p[1]), p[2])
+        self.HIP, self.KNEE, self.ANK = ({s: up(q[s]) for s in q} for q in (HIP, KNEE, ANK))
+        self.SH = {s: up(S0[s]) for s in S0}
+        k = P(1, BRACO, 1)
+        self.EL = {s: self.SH[s] + (E0[s] - S0[s]) * k for s in S0}
+        self.HA = {s: self.EL[s] + (H0[s] - E0[s]) * k for s in S0}
+        self.NECK, self.HEAD, self.HEART = up(NECK), up(HEAD), up(HEART)
+        self.GRIP, self.TROFEU, self.BLADE = GRIP, TROFEU, BLADE
+        self.de = (S0, E0, H0)
+
+    def mapa(self, n):
+        """Of a piece: how high each of its heights goes."""
+        S0, E0, H0 = self.de
+        s = 1 if n.rstrip('ab').endswith('L') else -1
+        if n in ('arma', 'lasca', 'trofeu'):
+            return lambda y: y
+        if n[:2] == 'up':
+            return lambda y: self.SH[s][1] + (y - S0[s][1]) * np.where(y < S0[s][1], BRACO, 1)
+        if n[:2] == 'fo':
+            return lambda y: self.EL[s][1] + (y - E0[s][1]) * np.where(y < E0[s][1], BRACO, 1)
+        if n[:2] == 'ha' or n[0] == 'd' and n[1:2].isdigit():
+            return lambda y: y + self.HA[s][1] - H0[s][1]
+        if n[:3] == 'omb' or n in ('carneL', 'neck', 'head', 'elmo', 'gola'):
+            return lambda y: y + 12.0
+        if n == 'coracao':
+            return lambda y: y + self.HEART[1] - HEART[1]
+        return Y
+
+
+def alto(v, own=None):
+    a = Altas(own)
+    for n, p in v.parts.items():
+        y = (np.arange(p.m.shape[1]) + .5) * p.s + p.o[1]
+        new = a.mapa(n)(y)
+        i = np.round(np.interp(y, new, np.arange(len(y)), left=-1, right=-1)).astype(int)      # for each row now, the row it was
+        for k in ('m', 'l'):
+            q = getattr(p, k)
+            w = q[:, np.maximum(i, 0)].copy()
+            w[:, i < 0] = 0
+            setattr(p, k, w)
     return v
 
 

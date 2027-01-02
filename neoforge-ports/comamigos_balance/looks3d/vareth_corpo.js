@@ -60,11 +60,11 @@ const Rig = {
       const e = M.at(B['fo' + k], this.piv['fo' + k]), h = M.at(B['ha' + k], this.piv['ha' + k]); test('antebraço ' + k, [0.4, 0.7, 1].map(q => V.mix(e, h, q)), ['hips', 'belly', 'chest', 'head', 'thL', 'thR'], k === 'L' ? this.grosso.L * this.k - 1 : 3.0 * this.k, 2.5 * this.k); if (h[1] < 2) note('mão ' + k + ' no chão', 2 - h[1], t); if (e[1] < 4) note('cotovelo ' + k + ' no chão', 4 - e[1], t);
       const held = P['g' + k] === undefined ? REST['g' + k] || 0 : P['g' + k]; if (held > 0.99) { const p = V.sub(M.at(B['ha' + k], V.add(this.piv['ha' + k], V.add(V.mul(this.palma[k][1], 4.0 * this.k), V.mul(this.palma[k][0], 2.7 * this.k)))), B.cabo), off = V.len(V.sub(p, V.mul(B.fio, V.dot(p, B.fio)))); if (off > 1.2) note('mão ' + k + ' fora do cabo', off, t); }
     }
-    for (const [b, p] of [['chest', [0, 52, 8]], ['head', [0, 68, 8]], ['hips', [0, 38, -6]]]) { const y = M.at(B[b], V.mul(p, this.k))[1]; if (y < 0) note(b + ' no chão', -y, t); }
+    for (const [b, p] of [['chest', [0, 62, 8]], ['head', [0, 80, 8]], ['hips', [0, 46, -6]]]) { const y = M.at(B[b], V.mul(p, this.k))[1]; if (y < 0) note(b + ' no chão', -y, t); }
   },
   onde(kind, B, arg, x) {
     const pe = k => { const p = M.at(B['ft' + k], [this.piv['ft' + k][0], 0, this.piv['ft' + k][2] + 4]); return [p[0], 0, p[2]]; };
-    if (kind === 'passo' || kind === 'pisa') return pe(x || 'L'); if (['brado', 'suspira', 'geme'].includes(kind)) return M.at(B.head, V.mul([0, 72, 8], this.k)); if (kind === 'punho') return M.at(B['ha' + (x || 'R')], this.piv['ha' + (x || 'R')]);
+    if (kind === 'passo' || kind === 'pisa') return pe(x || 'L'); if (['brado', 'suspira', 'geme'].includes(kind)) return M.at(B.head, V.mul([0, 84, 8], this.k)); if (kind === 'punho') return M.at(B['ha' + (x || 'R')], this.piv['ha' + (x || 'R')]);
     if (['crava', 'racha', 'risca'].includes(kind)) return [B.ponta[0], 0, B.ponta[2]]; return B.fogo;
   }
 };

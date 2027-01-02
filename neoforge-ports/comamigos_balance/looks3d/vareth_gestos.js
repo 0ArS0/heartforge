@@ -2,7 +2,7 @@
 'use strict';
 const W = (x, y, z, rumo, el, ro) => ({ px: x, py: y, pz: z, rumo, el, ro: ro || 0 });                                      // where the sword is
 const idle = (P, t, a) => { P.ar = t; add(P, 'cx', 1.1 * a * Math.sin(t * 1.7)); add(P, 'hx', -1.0 * a * Math.sin(t * 1.7 - 0.5)); add(P, 'by', -0.45 * a * Math.sin(t * 1.7 + 0.4)); add(P, 'py', 0.5 * a * Math.sin(t * 1.7 - 0.3)); add(P, 'cz', 0.5 * a * Math.sin(t * 0.85)); };
-const PASSO = { T: 1.24, duty: 0.62, L: 27, h: 5.5 }, CORRIDA = { T: 0.60, duty: 0.44, L: 38, h: 10 }, MARCHA = { T: 1.06, duty: 0.60, L: 31, h: 6 };
+const PASSO = { T: 1.72, duty: 0.64, L: 32, h: 6 }, CORRIDA = { T: 0.64, duty: 0.44, L: 43, h: 11 }, MARCHA = { T: 1.34, duty: 0.62, L: 34, h: 7 };
 function anda(P, g, ph, k, peso) { // two feet: one carries everything while the other goes
   const go = (o, f) => { const q = ((ph - o) % 1 + 1) % 1; let z, y = 0, p = 0; if (q < g.duty) { const u = q / g.duty; z = g.L * (0.5 - u); p = -14 * (1 - ease(0, 0.16, u)) + 30 * ease(0.70, 1, u); } else { const u = (q - g.duty) / (1 - g.duty); z = g.L * (ease(0, 1, u) - 0.5); y = g.h * Math.sin(Math.PI * Math.pow(u, 0.85)); p = 30 * (1 - ease(0, 0.45, u)) - 14 * ease(0.55, 1, u); } add(P, f + 'z', k * (z + 1)); add(P, f + 'y', k * y); add(P, f + 'p', k * p); };
   go(0, 'fL'); go(0.5, 'fR'); const c = (n, a) => Math.cos(n * Math.PI * (ph - a)), m = peso || 1;
