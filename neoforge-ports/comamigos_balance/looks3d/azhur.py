@@ -675,88 +675,19 @@ def ooze(v):
 
 
 # ------------------------------------------------------------------------------------------------ what it saw
-CAV = P(0, 0, -20)
 GENTE = ((-70, 0), (-34, 1), (34, 2), (70, 3))
 
 
 def memory(v):
-    """Light in the shape of people. The first company, small; and the one who was waiting for them, five blocks tall, with a crown."""
+    """Light in the shape of people: the first company, small. The one who was waiting for them is himself (ultimos_rig.sonho)."""
     bx = lambda b, c, r, over=True: b.where(P(*c) - r, P(*c) + r, lambda x, y, z: (np.abs(x - c[0]) <= r[0]) & (np.abs(y - c[1]) <= r[1]) & (np.abs(z - c[2]) <= r[2]), 'mem', 0, over)
-    o, K, F = CAV, 'memk', 'memf'
-    blade = lambda b, lo, hi, f, m=K: b.where(o + P(*lo), o + P(*hi), lambda x, y, z: f(x - o[0], y - o[1], z - o[2]), m)
-    b = v.new('vperna', o - (26, 0, 22), o + (26, 46, 22), 2)
-    for s in (1, -1):
-        b.tube([o + (6.5 * s, 42, 0), o + (8.5 * s, 24, 2 + 3 * s)], 6.6, 5.0, K)
-        b.tube([o + (8.5 * s, 22, 2 + 3 * s), o + (10 * s, 13, -1 + 4 * s), o + (10 * s, 5, -2 + 4 * s)], 5.6, 4.6, K)
-        b.ball(o + (9 * s, 23, 5 + 3 * s), (4.6, 4.6, 5), K)                           # a knee with a spike on it
-        b.tube([o + (9 * s, 24, 9 + 3 * s), o + (9.6 * s, 31, 13 + 3 * s)], 2.0, .7, K)
-        b.tube([o + (10 * s, 3, -5 + 4 * s), o + (11 * s, 2, 9 + 4 * s)], 4.6, 2.2, K)
-    b = v.new('vcorpo', o + (-38, 28, -20), o + (42, 92, 20), 2)
-    b.tube([o + (0, 42, 0), o + (0, 50, 0)], 8.0, 8.4, K, flat=(1.1, 1, .8))
-    b.tube([o + (0, 50, 0), o + (0, 60, 1), o + (0, 68, 0)], 8.6, 13.5, K, flat=(1.12, 1, .78))
-    for s in (1, -1):                                                              # a skirt of plates, one over the other
-        for j in range(3):
-            b.tube([o + ((5 + 3 * j) * s, 46 - 3 * j, 3 - 3 * j), o + ((8 + 5 * j) * s, 31 - 1 * j, 7 - 6 * j)], 3.6, 4.2, K)
-    for s, big in ((1, 1.0), (-1, .74)):                                             # one shoulder bigger than the other: three lames, and what grows on them
-        for j in range(3):
-            c = o + P(s * (15 + 5.5 * j * big), 70 - 6.5 * j * big, 0)
-            b.ball(c, ((10.5 - 1.2 * j) * big, 5.2 * big, (10.5 - 1.4 * j) * big), K)
-        for j in range(4 if s > 0 else 2):
-            b.tube([o + (s * (15 + 5 * j) * big, 73 - 2.5 * j, 0), o + (s * (19 + 7.5 * j) * big, (91 - 6.5 * j) if s > 0 else 82 - 5 * j, -4)], 2.4, .7, K)
-    h = v.new('vcabeca', o + (-15, 66, -14), o + (15, 112, 16), 1)
-    x, y, z = h.grid()
-    X, Y, Z = x - o[0], y - o[1] - 79, z - o[2] - 1                                  # a closed helm with a keel, and the crown is part of it
-    w = 6.4 - .10 * np.maximum(Y - 1, 0) ** 1.25 - .16 * np.maximum(-Y, 0)
-    d = 7.0 + .05 * np.maximum(-Y, 0)
-    on = (np.abs(X) < w) & (np.abs(Z) < d) & (Y > -9.5) & (Y < 10) & (np.abs(X) / (w + .01) * .62 + np.maximum(Z, -Z * .8) / d * .72 < 1)
-    h.m[on] = ID[K]
-    rim = (np.hypot(X / 1.0, Z / 1.1) < 7.9 - .05 * Y) & (np.hypot(X / 1.0, Z / 1.1) > 4.5) & (np.abs(Y - 6.4) < 1.6)
-    h.m[rim] = ID[K]
-    slit = on & (np.abs(Y - .6 - .10 * np.abs(X)) < .9) & (Z > 1) & (np.abs(X) > .8)
-    h.m[slit] = ID[F]
-    for i in range(3):                                                             # where it would breathe
-        for s in (1, -1):
-            h.m[on & (np.abs(X - s * (1.8 + 1.1 * i)) < .5) & (Y < -3) & (Y > -7.5 + i) & (Z > 2)] = 0
-    for i, L in enumerate((11, 15, 22, 15, 11)):
-        a = math.radians(-76 + 38 * i)
-        p = o + P(7.0 * math.sin(a), 85, 1 + 7.2 * math.cos(a))
-        h.tube([p, p + P(1.4 * math.sin(a), L * .55, .8 * math.cos(a)), p + P(.2 * math.sin(a), L, -.6 * math.cos(a))], 2.0, .5, K)
-    for s in (1, -1):
-        p = o + P(5.5 * s, 85, -6)
-        h.tube([p, p + P(1.5 * s, 9, -2)], 1.8, .5, K)
-    b = v.new('vbraco', o + (-34, 34, -14), o + (34, 84, 34), 2)                        # both arms on one hilt
-    hx = o + (0, 52, 22)
-    for s in (1, -1):
-        b.tube([o + (19 * s, 64, 0), o + (19 * s, 52, 10)], 5.2, 4.8, K)
-        b.ball(o + (19.5 * s, 51, 9), (5.2, 5, 5.4), K)
-        b.tube([o + (19 * s, 51, 11), hx + (3.5 * s, 4 * s, 0)], 4.8, 3.9, K)
-    e = v.new('vbraco_e', hx + (-16, -20, -6), hx + (16, 90, 6), 1)                     # the sword: as long as he is tall, and chipped
-    x, y, z = e.grid()
-    X, Y, Z = np.abs(x - hx[0]), y - hx[1], np.abs(z - hx[2])
-    half = np.where(Y < 76, 5.6 - .018 * (Y - 14) + 1.5 * np.exp(-((Y - 17) / 4) ** 2), 4.5 * np.clip((88 - Y) / 12, 0, 1))
-    nick = (N3(x * 0, y, z * 0, 3.0) > .66) * 1.3
-    on = (Y > 13) & (Y < 88) & (X < half - nick * (Y < 74)) & (Z < 2.6 * (1 - .55 * X / (half + .01)))
-    e.m[on] = ID[K]
-    e.m[on & (X < 1.0) & (Y > 18) & (Y < 66)] = 0                                     # the fuller is open: light comes through it
-    e.m[(X < .9) & (Z < .9) & (Y > 18) & (Y < 66)] = ID[F]
-    e.m[(Y > -14) & (Y < 13) & (np.hypot(X, Z) < 1.9 + .3 * np.sin(Y * 1.6))] = ID[K]
-    e.m[(np.hypot(X, Y + 15.5) < 3.6) & (Z < 2.4)] = ID[K]
-    e.m[(X < 14) & (np.abs(Y - 13 + .012 * X ** 2) < 2.3 - .09 * X) & (Z < 2.4)] = ID[K]
-    b = v.new('vcapa', o + (-38, 0, -44), o + (38, 74, -4), 2)
-    x, y, z = b.grid()
-    X, Y, Z = x - o[0], y, z - o[2]
-    u = np.clip((70 - Y) / 66, 0, 1)
-    bot = 3 + 15 * N3(x, y * 0, z * 0, 4.0) ** 1.5 + 6 * np.abs(np.sin(X * .21 + 1))
-    on = (np.abs(X) < 15 + 17 * u ** .8) & (np.abs(Z + 10 + 19 * u ** 1.2 + 2.4 * np.sin(X * .34 + u)) < 2.0) & (Y > bot) & (Y < 71)
-    on &= ~((N3(x, y, z * 0, 4.5) > .70) & (u > .45))                                 # it has been through fire
-    b.m[on] = ID[K]
     for xx, i in GENTE:
         c = P(xx, 0, 40)
         b = v.new('gente%d' % i, c - (12, 0, 12), c + (12, 32, 12), 1)
         bx(b, c + (0, 25, 0), (3.6, 3.9, 3.6))
         bx(b, c + (0, 15.5, 0), (4, 5.6, 2.2))
-        bx(b, c + (-2.2, 5, 1.2), (1.7, 5, 1.7))
-        bx(b, c + (2.2, 5, -1.2), (1.7, 5, 1.7))
+        for s, k in ((1, 'L'), (-1, 'R')):
+            bx(v.new('perna%s%d' % (k, i), c - (6, 0, 6), c + (6, 12, 6), 1), c + (2.2 * s, 5, 0), (1.7, 5, 1.7))
         if i == 2:
             bx(b, c + (0, 27, 0), (5.4, .9, 5.4)); bx(b, c + (0, 30, 0), (2.4, 2, 2.4))           # one had a hat
         bx(b, c + (-5.4, 15.5, .6), (1.5, 5.4, 1.7))

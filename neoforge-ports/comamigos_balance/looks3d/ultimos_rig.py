@@ -332,6 +332,8 @@ class Azhur:
     """The eye and what it is the eye of. Nothing is carved where it stands: every piece has a box of its own, and what hangs (chains, nerves, arms) is a string of nodes."""
     half = 128
     titulo, obra, chao = 'O Olho do Abismo', 'azhur', 32
+    sonha = 'vareth1'                                                            # who is in what it remembers: him, his bones and his own movements (azhur_memoria.js)
+    dentro = ('Memoria', ('motor.js', 'ultimos_motor.js', 'vareth_corpo.js', 'vareth_gestos.js', 'vareth1_anim.js', 'azhur_memoria.js'))
     place, land = 'azhur_abismo', 'flat'
     hot, metal = (), ('ferro', 'ferroc')
     things = [(-35, -24, 5.5, 2.1, 34), (37, -20, 5, 2.1, 30), (-12, -39, 5, 2.1, 36), (16, -40, 5, 2.1, 30), (-38, 6, 4.5, 2.1, 20), (39, 8, 4.5, 2.1, 15)]
@@ -351,14 +353,13 @@ class Azhur:
         e = T3(A.E)
         mid = lambda n: T3(np.round(np.argwhere(v.parts[n].m > 0).mean(0) * v.parts[n].px + v.parts[n].o))
         foot = lambda n: (lambda q: (q[0], 0.0, q[2]))(mid(n))
-        V, O = A.VU, A.CAV
+        V = A.VU
         aneis = ['anel%s%d' % (k, h) for k in 'ABC' for h in (0, 1)]
         self.bones = [('root', None, (0, 0, 0)), *[(n, None, e) for n in ('olho', 'globo', 'capR', 'capL', *[a + k for a in ('irisA', 'irisB', 'irisC') for k in 'RL'], 'palS', 'palI', 'selo', *aneis, 'presaA0', 'presaA1', 'manR', 'manL')],
                       *[('olhinho%d' % i, None, T3(A.tail_rest(i)[0] + (0, 0, 9))) for i in range(6)], *[('gota%d' % i, None, mid('gota%d' % i)) for i in range(3)], *[('poca%d' % i, None, (-84.0 + 84 * i, 0, 60.0)) for i in range(3)],
                       *[q for s, k in ((1, 'R'), (-1, 'L')) for q in (('palma' + k, None, T3(A.MAO[s])), *[(n, None, T3(p)) for n, p, *_ in A.finger_points(s)])],
                       ('vulto', None, T3(V)), ('vpeito', None, T3(V - (0, 40, 4))), *[('solta%d' % i, None, mid('solta%d' % i)) for i in range(8)],
-                      ('vperna', None, T3(O)), ('vcorpo', None, T3(O + (0, 42, 0))), ('vcabeca', None, T3(O + (0, 72, 0))), ('vbraco', None, T3(O + (0, 64, 0))), ('vcapa', None, T3(O + (0, 70, -9))),
-                      *[q for x, i in A.GENTE for q in (('gente%d' % i, None, (float(x), 0.0, 40.0)), ('arma%d' % i, None, (x + 5.5, 20.0, 40.0)))], ('alvo', None, (0, 0, 0))]
+                      *[q for x, i in A.GENTE for q in (('gente%d' % i, None, (float(x), 0.0, 40.0)), ('arma%d' % i, None, (x + 5.5, 20.0, 40.0)), *[('perna%s%d' % (k, i), None, (x + 2.2 * s, 10.0, 40.0)) for s, k in SIDES])], ('alvo', None, (0, 0, 0))]
         self.solid = [['olho', [e[0], e[1], e[2]], [e[0], e[1], e[2] + .1], 50]]
         fios = {}
         for n, R0, r in (*[('corr%d' % i, A.chain_rest(i), np.full(10, 5.0)) for i in range(4)], *[('ten%d' % i, A.tent_rest(i), A.tent_r(i, np.linspace(0, 1, A.TN))) for i in range(6)], ('tronco', A.trunk_rest(), A.trunk_r(np.linspace(0, 1, 8))),
@@ -519,7 +520,39 @@ def pieces(jar, who, out):
     return nets
 
 
+def panos():
+    """The nets of whoever was made ready last, as motor.js wants them."""
+    def pins(s):
+        B, W = blend(s.rest[:s.held].reshape(-1, 3), (s.hold[0][0], 1.0))
+        return [[list(map(int, i)), [round(float(q), 4) for q in j]] for i, j in zip(B, W)]
+    return [dict(name=s.name, rows=s.rows, cols=s.cols, first=s.first, held=s.held, pins=pins(s), rest=np.round(s.rest, 3).reshape(-1, 3).tolist(), **s.k) for s in Soft.all]
+
+
+def sonho(who, fora=('carneL', 'trofeu', 'coracao')):
+    """Another guardian as he is remembered: every cube of his and every bone, and the shape only. Before ready(): it leaves his bones behind."""
+    from types import SimpleNamespace as N
+    b, nets, *_ = ready(who)
+    import azhur as Z
+    out, fogo = [], {'head': ('sangue', 'lava'), 'arma': ('sangue',), 'ombL': ('sangue',)}
+    Q = N(alone=lambda n: True, kind=lambda n: 7, ids={'memk': 1, 'memf': 2}, tipos=np.full(64, 7), tex=np.zeros((64, 16, 16, 3)))
+    for n, p in b.pieces.parts.items():
+        if n in fora or not (p.m > 0).any():
+            continue
+        m = (p.m > 0).astype(np.int8)
+        m[np.isin(p.m, [b.ids[q] for q in fogo.get(n, ())])] = 2
+        F, rgb, kind = paint(Q, n, N(m=m, l=p.l, px=p.px, o=p.o), None, np.ones(64, bool), np.zeros(64, bool))
+        vox, back = np.unique(F[:, :3], axis=0, return_inverse=True)
+        B, W = nets(n, (vox + 0.5) * p.px * b.escala + p.o)
+        G = F.copy()
+        G[:, [0, 2]] += b.half - p.m.shape[0] // 2
+        out.append((G, rgb, kind, B[back.ravel()], W[back.ravel()]))
+    nodes = sum(s.rows * s.cols for s in Soft.all)
+    assert len(b.bones) + nodes <= 256
+    return out, {'bones': [[a, c, list(map(float, q))] for a, c, q in b.bones], 'solid': b.solid, 'half': b.half, **b.extra, 'softs': panos()}
+
+
 def build(jar, who):
+    lembra = guarda('sonho_' + WHO[who].sonha, (WHO[who].sonha.rstrip('123') + '.py', 'ultimos_rig.py'), lambda: sonho(WHO[who].sonha)) if hasattr(WHO[who], 'sonha') else None
     b, nets, whole, hot, metal = ready(who)
     HALF, v, grain = b.half, b.pieces, getattr(b, 'escala', 1)
     pal, rec, count = R.Palette(), [], {}
@@ -548,6 +581,12 @@ def build(jar, who):
     F = R.faces(m)
     rec.append(R.pack(F, pal(np.array(((0, 0, 0), (150, 142, 128), (96, 104, 118), (70, 66, 74)))[m[tuple(F[:, :3].T)]], 0), *blend(F, ('alvo', 1.0))))
     hero = np.concatenate(rec)
+    more = {}
+    if lembra:
+        parts, dados = lembra
+        q = np.concatenate([R.pack(G, pal(rgb, kind), B, W) for G, rgb, kind, B, W in parts])
+        print('lembrado', len(q))
+        more['outro'] = {**dados, 'hero': R.base64.b64encode(q.tobytes()).decode()}
     if getattr(b, 'arena', None):                                                # a place with a machine in it: half of it moves (catedral.py, catedral.js)
         far, size, things, arena = importlib.import_module(b.arena).dados(R, pal)
         return page(b, who, hero, far, size, things, pal, mine, count, arena=arena)
@@ -567,7 +606,7 @@ def build(jar, who):
     lit = np.round(np.clip(sh[i] * 1.1 + 0.10 * (np.random.default_rng(1).random(len(F)) - 0.5), 0.3, 1.2) * 12) / 12
     fire = np.isin(f, [covil_vol.ID['candle'], covil_vol.ID['lava']])
     far = R.pack(F, pal(np.where(fire[:, None], (255, 176, 84), tt[f] * lit[:, None]), np.where(fire, 2, 0)))
-    return page(b, who, hero, far, tv.m.shape, [[x * 16, z * 16, w * 16, (y - 2) * 16, r * 16] for x, z, r, y, w in b.things], pal, mine, count)
+    return page(b, who, hero, far, tv.m.shape, [[x * 16, z * 16, w * 16, (y - 2) * 16, r * 16] for x, z, r, y, w in b.things], pal, mine, count, **more)
 
 
 def page(b, who, hero, far, size, things, pal, mine, count, **more):
@@ -583,9 +622,6 @@ def page(b, who, hero, far, size, things, pal, mine, count, **more):
     assert len(b.bones) + nodes <= 256 and len(pal.rows) < 16384
     b64 = lambda a: R.base64.b64encode(a.tobytes()).decode()
 
-    def pins(s):
-        B, W = blend(s.rest[:s.held].reshape(-1, 3), (s.hold[0][0], 1.0))
-        return [[list(map(int, i)), [round(float(q), 4) for q in j]] for i, j in zip(B, W)]
     k = getattr(b, 'vezes', 1)                                                       # drawn in one size, seen in another
     if k != 1:
         up = lambda q: [float(a) * k for a in q]
@@ -596,14 +632,28 @@ def page(b, who, hero, far, size, things, pal, mine, count, **more):
             s.rest = s.rest * k
         b.extra = {**b.extra, 'vezes': k, 'punho': up(b.extra['punho']), 'lamina': up(b.extra['lamina']), 'dedos': {n: [[f, up(a), up(c), up(d), r * k] for f, a, c, d, r in L] for n, L in b.extra['dedos'].items()}}
     return {'quem': who, **({'anim': b.anim} if hasattr(b, 'anim') else {}), 'bones': [[a, c, list(map(float, q))] for a, c, q in b.bones], 'solid': b.solid, 'half': HALF, 'olhos': eyes, **b.extra,
-            'softs': [dict(name=s.name, rows=s.rows, cols=s.cols, first=s.first, held=s.held, pins=pins(s), rest=np.round(s.rest, 3).reshape(-1, 3).tolist(), **s.k) for s in Soft.all],
+            'softs': panos(),
             'palette': b64(np.array(pal.rows, np.uint8)), 'hero': b64(hero), 'tower': b64(far), 'towerN': [int(q) for q in size], 'things': things, **more}
+
+
+def guarda(nome, arquivos, faz):
+    """What takes long to carve, kept until one of its files changes."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    f, stamp = os.path.join(tempfile.gettempdir(), nome + '_rig.cache'), [(q, os.path.getmtime(os.path.join(here, q))) for q in arquivos]
+    try:
+        old = pickle.load(open(f, 'rb'))
+    except (OSError, EOFError, pickle.UnpicklingError):
+        old = (None, None)
+    if old[0] != stamp:
+        old = (stamp, faz())
+        pickle.dump(old, open(f, 'wb'))
+    return old[1]
 
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
     who = sys.argv[3]
-    src = [os.path.join(here, f) for f in (who.rstrip('123') + '.py', who + '.py', 'ultimos_rig.py', 'fim.py', 'catedral.py') if os.path.exists(os.path.join(here, f))]
+    src = [os.path.join(here, f) for f in (getattr(WHO[who], 'sonha', who).rstrip('123') + '.py', who.rstrip('123') + '.py', who + '.py', 'ultimos_rig.py', 'fim.py', 'catedral.py') if os.path.exists(os.path.join(here, f))]
     keep = os.path.join(tempfile.gettempdir(), who + '_rig.cache')
     stamp = [os.path.getmtime(f) for f in src]
     old = pickle.load(open(keep, 'rb')) if os.path.exists(keep) else (None, None)
@@ -611,7 +661,9 @@ if __name__ == '__main__':
     pickle.dump((stamp, data), open(keep, 'wb'))
     import sons
     page = open(os.path.join(here, 'ultimos_palco.html'), encoding='utf8').read().replace('TITULO', WHO[who].titulo)
-    page = page.replace('/*anim.js*/', '\n'.join(open(os.path.join(here, g), encoding='utf8').read() for g in getattr(WHO[who], 'anim', (who + '_anim.js',))))
+    junta = lambda fs: '\n'.join(open(os.path.join(here, g), encoding='utf8').read() for g in fs)
+    dentro = 'const %s = (() => {\n%s\n})();\n' % (WHO[who].dentro[0], junta(WHO[who].dentro[1])) if hasattr(WHO[who], 'dentro') else ''      # the other one's scripts, in a room of their own
+    page = page.replace('/*anim.js*/', dentro + junta(getattr(WHO[who], 'anim', (who + '_anim.js',))))
     for f, g in (('arena.js', getattr(WHO[who], 'arena', '') + '.js'), ('motor.js', 'motor.js'), ('ultimos_motor.js', 'ultimos_motor.js'), ('ultimos_palco.js', 'ultimos_palco.js'), ('som_palco.js', 'som_palco.js')):
         page = page.replace('/*' + f + '*/', open(os.path.join(here, g), encoding='utf8').read() if g != '.js' else '')
     with open(sys.argv[2], 'w', encoding='utf8', newline='\n') as f:
