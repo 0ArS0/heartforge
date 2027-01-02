@@ -1,0 +1,71 @@
+# pack completo: os oito guardioes de perto, sem e com shader: aparecem inteiros, e quanto custam.
+view 1
+wait 200
+cmd gamemode creative
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd weather clear
+cmd time set 3000
+cmd tp @s 7.5 -59.5 11.5 147 -12
+wait 60
+hud off
+fps vazio_sem
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 -60 0 {Repeat:"vigilia"}
+wait 50
+fps cavaleiro_sem_juramento_sem
+shot cavaleiro_sem_juramento-sem
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:rei_nao_posto 0 -60 0 {Repeat:"vigilia"}
+wait 50
+fps rei_nao_posto_sem
+shot rei_nao_posto-sem
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:o_peso_do_ceu 0 -60 0 {Repeat:"solto"}
+wait 50
+fps o_peso_do_ceu_sem
+shot o_peso_do_ceu-sem
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:o_que_dormia_na_pedra 0 -60 0 {Repeat:"vigilia"}
+wait 50
+fps o_que_dormia_na_pedra_sem
+shot o_que_dormia_na_pedra-sem
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:a_forja_de_coracoes 0 -60 0 {Repeat:"vigilia"}
+wait 50
+fps a_forja_de_coracoes_sem
+shot a_forja_de_coracoes-sem
+shaders on
+wait 200
+fps vazio_com
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 -60 0 {Repeat:"vigilia"}
+wait 50
+fps cavaleiro_sem_juramento_com
+shot cavaleiro_sem_juramento-com
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:rei_nao_posto 0 -60 0 {Repeat:"vigilia"}
+wait 50
+fps rei_nao_posto_com
+shot rei_nao_posto-com
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:o_peso_do_ceu 0 -60 0 {Repeat:"solto"}
+wait 50
+fps o_peso_do_ceu_com
+shot o_peso_do_ceu-com
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:o_que_dormia_na_pedra 0 -60 0 {Repeat:"vigilia"}
+wait 50
+fps o_que_dormia_na_pedra_com
+shot o_que_dormia_na_pedra-com
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:a_forja_de_coracoes 0 -60 0 {Repeat:"vigilia"}
+wait 50
+fps a_forja_de_coracoes_com
+shot a_forja_de_coracoes-com
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:o_que_dormia_na_pedra 0 -60 0 {Repeat:"queda"}
+wait 268
+shot queda-pedra-com
+shaders off
+wait 60
