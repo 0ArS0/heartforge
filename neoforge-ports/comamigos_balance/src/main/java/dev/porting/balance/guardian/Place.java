@@ -36,18 +36,21 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  */
 public class Place extends Structure {
     public static final MapCodec<Place> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(settingsCodec(i), ResourceLocation.CODEC.fieldOf("template").forGetter(s -> s.template),
-            Codec.INT.optionalFieldOf("floor").forGetter(s -> s.floor)).apply(i, Place::new));
+            Codec.INT.optionalFieldOf("floor").forGetter(s -> s.floor), Codec.INT.optionalFieldOf("sunk", 0).forGetter(s -> s.sunk)).apply(i, Place::new));
     /** How far the slope goes beyond the template. */
     private static final int SKIRT = 18;
 
     private final ResourceLocation template;
     /** Fixed height of the lowest layer, for what stands in the water of a marsh; without it the place follows the land. */
     private final Optional<Integer> floor;
+    /** How many layers of the template are under the ground. */
+    private final int sunk;
 
-    public Place(StructureSettings settings, ResourceLocation template, Optional<Integer> floor) {
+    public Place(StructureSettings settings, ResourceLocation template, Optional<Integer> floor, int sunk) {
         super(settings);
         this.template = template;
         this.floor = floor;
+        this.sunk = sunk;
     }
 
     @Override
@@ -63,7 +66,7 @@ public class Place extends Structure {
         // not in a lake, not on the side of a mountain
         if (deep > 2 || h[7] - h[1] > 16 || Math.abs(h[4] - y) > 7 || floor.isEmpty() && y < sea - 1) return Optional.empty();
         Rotation turn = Rotation.getRandom(c.random());
-        return Optional.of(new GenerationStub(new BlockPos(x, y, z), b -> b.addPiece(new Piece(c.structureTemplateManager(), template, new BlockPos(x, y, z), turn, floor.isPresent()))));
+        return Optional.of(new GenerationStub(new BlockPos(x, y, z), b -> b.addPiece(new Piece(c.structureTemplateManager(), template, new BlockPos(x, y, z), turn, floor.isPresent(), sunk))));
     }
 
     @Override
@@ -77,26 +80,27 @@ public class Place extends Structure {
         private final BlockPos centre;
         private final Rotation turn;
         private final boolean marsh;
-        private final int half;
+        private final int half, sunk;
 
-        Piece(StructureTemplateManager m, ResourceLocation name, BlockPos centre, Rotation turn, boolean marsh) {
-            super(Guardians.PLACE_PIECE.get(), 0, box(m.getOrCreate(name), centre));
+        Piece(StructureTemplateManager m, ResourceLocation name, BlockPos centre, Rotation turn, boolean marsh, int sunk) {
+            super(Guardians.PLACE_PIECE.get(), 0, box(m.getOrCreate(name), centre, sunk));
             this.template = m.getOrCreate(name);
             this.name = name;
             this.centre = centre;
             this.turn = turn;
             this.marsh = marsh;
+            this.sunk = sunk;
             this.half = template.getSize().getX() / 2;
         }
 
         public Piece(StructurePieceSerializationContext c, CompoundTag t) {
             this(c.structureTemplateManager(), ResourceLocation.parse(t.getString("Template")), new BlockPos(t.getInt("CX"), t.getInt("CY"), t.getInt("CZ")),
-                    Rotation.valueOf(t.getString("Turn")), t.getBoolean("Marsh"));
+                    Rotation.valueOf(t.getString("Turn")), t.getBoolean("Marsh"), t.getInt("Sunk"));
         }
 
-        private static BoundingBox box(StructureTemplate t, BlockPos c) {
+        private static BoundingBox box(StructureTemplate t, BlockPos c, int sunk) {
             int r = t.getSize().getX() / 2 + SKIRT;
-            return new BoundingBox(c.getX() - r, c.getY() - 8, c.getZ() - r, c.getX() + r, c.getY() + t.getSize().getY(), c.getZ() + r);
+            return new BoundingBox(c.getX() - r, c.getY() - Math.max(8, sunk), c.getZ() - r, c.getX() + r, c.getY() + t.getSize().getY() - sunk, c.getZ() + r);
         }
 
         @Override
@@ -107,6 +111,7 @@ public class Place extends Structure {
             t.putInt("CZ", centre.getZ());
             t.putString("Turn", turn.name());
             t.putBoolean("Marsh", marsh);
+            t.putInt("Sunk", sunk);
         }
 
         @Override
@@ -119,7 +124,7 @@ public class Place extends Structure {
             int dx = turn == Rotation.CLOCKWISE_90 || turn == Rotation.CLOCKWISE_180 ? -1 : 0, dz = turn == Rotation.COUNTERCLOCKWISE_90 || turn == Rotation.CLOCKWISE_180 ? -1 : 0;
             StructurePlaceSettings s = new StructurePlaceSettings().setRotation(turn).setMirror(Mirror.NONE).setRotationPivot(mid).setBoundingBox(chunk).setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
             s.setKnownShape(name.getPath().endsWith("seara"));                     // the light is not there yet, and wheat asked about it would come loose
-            BlockPos origin = centre.offset(dx - half, 0, dz - half);
+            BlockPos origin = centre.offset(dx - half, -sunk, dz - half);
             template.placeInWorld(level, origin, origin, s, random, Block.UPDATE_CLIENTS);
         }
 

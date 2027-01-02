@@ -1,7 +1,9 @@
 """The two places (torre.py, capela.py) as structures of the game: the grid of half blocks becomes whole blocks, slabs, stairs, walls and fences.
-Writes src/main/resources/data/comamigos_balance/structure/guardian/<name>.nbt.   usage: python lugar.py [torre|capela|circulo|seara|poco|praca|nave]"""
+Writes src/main/resources/data/comamigos_balance/structure/moradas/<name>.nbt.   usage: python lugar.py [torre|capela|circulo|seara|poco|praca|nave]"""
+import glob
 import gzip
 import itertools
+import json
 import math
 import os
 import struct
@@ -18,7 +20,7 @@ import seara  # noqa: E402
 import torre  # noqa: E402
 from covil_vol import MATS  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'data', 'comamigos_balance', 'structure', 'guardian')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'data', 'comamigos_balance', 'structure', 'moradas')
 M = 'minecraft:'
 # material: whole block, family of its stairs and slab, thin piece (post), and whether it is ground (no half pieces)
 WHOLE = {'dbrick': 'deepslate_bricks', 'dtile': 'deepslate_tiles', 'dcrack': 'cracked_deepslate_bricks', 'dcob': 'cobbled_deepslate', 'sbrick': 'stone_bricks', 'scrack': 'cracked_stone_bricks', 'smoss': 'mossy_stone_bricks',
@@ -154,23 +156,30 @@ def build(name):
     write(name, blocks, extra, w, (int(half + np.floor(xo)), top, zs + half))
 
 
-def write(name, blocks, extra, w, seat):
+def write(name, blocks, extra, w, seat, last=None):
+    import lugar_moradas
+    sunk = lugar_moradas.finish(name, blocks, extra, w // 2, seat)
+    if last: last(); [blocks.pop(k) for k in [k for k, b in blocks.items() if b[0] == 'air']]      # around it there is nothing at all
+    fences(blocks)
     palette, index, rows = [], {}, []
     for (x, y, z), (b, st) in sorted(blocks.items(), key=lambda e: (e[0][1], e[0][0], e[0][2])):
         key = (b, tuple(sorted(st.items())))
         if key not in index: index[key] = len(palette); palette.append({'Name': b if ':' in b else M + b, **({'Properties': st} if st else {})})
-        row = {'pos': [int(x), int(y), int(z)], 'state': index[key]}
+        row = {'pos': [int(x), int(y) + sunk, int(z)], 'state': index[key]}
         if (x, y, z) in extra: row['nbt'] = extra[x, y, z]
         elif b in TOLD: row['nbt'] = {'id': M + TOLD[b]}
         elif b.endswith('_banner'): row['nbt'] = {'id': M + 'banner'}
         rows.append(row)
-    high = 1 + max(p[1] for p in blocks)
-    data = {'DataVersion': 3955, 'size': [w, high, w], 'palette': palette, 'blocks': rows, 'entities': []}
+    high = 1 + sunk + max(p[1] for p in blocks)
+    data = {'DataVersion': 3955, 'size': [w, high, w], 'palette': palette, 'blocks': rows, 'entities': [], 'heartforge_fundo': sunk}
     os.makedirs(OUT, exist_ok=True); f = os.path.join(OUT, name + '.nbt')
     with open(f, 'wb') as o: o.write(gzip.compress(b'\x0a\0\0' + nbt(data)[1], 9, mtime=0))
+    for j in glob.glob(os.path.join(OUT, '..', '..', 'worldgen', 'structure', '*.json')):    # the land is told how deep it goes
+        t = json.load(open(j, encoding='utf8'))
+        if t.get('template', '').endswith('/' + name): t['template'] = 'comamigos_balance:moradas/' + name; t['sunk'] = sunk; open(j, 'w', encoding='utf8', newline='\n').write(json.dumps(t, indent=2, ensure_ascii=False) + '\n')
     kinds = {}
     for b, _ in blocks.values(): kinds[b] = kinds.get(b, 0) + 1
-    print(name, (w, high, w), 'blocks', len(rows), 'palette', len(palette), 'KB', os.path.getsize(f) >> 10, 'seat', seat); print(sorted(kinds.items(), key=lambda e: -e[1]))
+    print(name, (w, high, w), 'blocks', len(rows), 'palette', len(palette), 'KB', os.path.getsize(f) >> 10, 'sunk', sunk, 'seat', seat); print(sorted(kinds.items(), key=lambda e: -e[1]))
 
 
 SNOWY = {'snow': 'snow_block', 'pack': 'packed_ice', 'ice': 'blue_ice', 'stone': 'stone', 'andes': 'andesite', 'cob': 'cobblestone', 'cobm': 'mossy_cobblestone', 'tuff': 'tuff', 'deep': 'cobbled_deepslate', 'dirt': 'coarse_dirt',
@@ -398,40 +407,10 @@ def square():
 
 
 def nave():
-    """Where the hearts are made: it stands in no land at all, so it has walls, and a door that is a crack."""
-    import fim
-    fim.use(); v = fim.hall(); w, half, high = v.wide, v.wide // 2, v.high; land = np.full((w, w), 2.0)
-
-    def own(x, y, z, mat, k):
-        if mat == 'coal' and y > 3: return ('chain', {'axis': 'y', 'waterlogged': 'false'}) if k >= 1 else False
-        if mat == 'iron' and z < -34: return ('iron_bars', {'waterlogged': 'false'}) if k >= 1 else False
-        if mat == 'candle' and y > 2: return ('magma_block', {}) if (int(x * 3 + y * 5 + z) % 3) else ('shroomlight', {})
-        return None
-    blocks, X, Z = carved(v, land, own); S = lugar_detalhe.Site(blocks, half, 0, 11); r = S.rng
-    for x, z in itertools.product(range(-half, half), range(-half, half)):        # the floor has no hole, and the walls no end
-        for y in (0, 1): blocks.setdefault((x + half, y, z + half), ('blackstone', {}))
-        d = max(abs(x + .5), abs(z + .5))
-        if d > half - 3:
-            deep = d > half - 2 or (x // 4 + z // 4) % 2 == 0
-            for y in range(2, high):
-                if z < -33 and abs(x) < 17: break                                # the fire is there
-                if deep: blocks[x + half, y, z + half] = (('polished_blackstone_bricks', 'cracked_polished_blackstone_bricks', 'blackstone', 'deepslate_bricks')[int(r.choice(4, p=(.55, .2, .15, .1)))], {})
-                elif y % 11 == 5: blocks[x + half, y, z + half] = ('gilded_blackstone', {})
-    for x, z in itertools.product(range(-half, half), range(-half, half)):        # a roof, black, where the chains come from
-        for y in (high,): blocks[x + half, y, z + half] = ('blackstone' if r.random() < .8 else 'polished_blackstone', {})
-        if (x % 11 == 0 or z % 11 == 0): blocks[x + half, high - 1, z + half] = ('polished_blackstone_bricks', {})
-    for s in (-1, 1):                                                             # what she makes, in rows, along the walls: hearts that nobody has asked for yet
-        for z in range(-28, 34, 6):
-            x = s * 36
-            for y in range(2, 5): S.put(x, y, z, 'polished_blackstone_wall' if y < 4 else 'chiseled_polished_blackstone', True, **({'up': True, 'waterlogged': False} if y < 4 else {}))
-            S.put(x, 5, z, 'nether_wart_block' if (z // 6) % 3 else 'redstone_block', True); S.put(x, 6, z, 'soul_lantern' if (z // 6) % 2 else 'lantern', True, hanging=False, waterlogged=False)
-    for (x, y, z) in list(blocks):
-        if y > 2 and max(abs(x - half + .5), abs(z - half + .5)) < 11.5 and y < 24: blocks[x, y, z] = ('air', {})
-    for (x, y, z), (b, st) in list(blocks.items()):                               # a chain that holds nothing and hangs from nothing is not there
-        if b == 'chain' and blocks.get((x, y + 1, z), ('air',))[0] == 'air': blocks[x, y, z] = ('air', {})
-    x, z = half, half - 2; top = 1; blocks[x, top, z] = ('comamigos_balance:assento_forja', {'facing': 'south'}); extra = {(x, top, z): {'id': 'comamigos_balance:assento'}}
-    fences(blocks); blocks = {k: b for k, b in blocks.items() if b[0] != 'air'}      # around it there is nothing at all
-    write('nave', blocks, extra, w, (x, top, z))
+    """Where the hearts are made (lugar_nave.py): it stands in no land at all, so it has walls, and a door that is a crack."""
+    import lugar_nave
+    half = lugar_nave.HALF; w, x, top, z = half * 2, half, 1, half - 2; blocks, extra = {}, {(x, top, z): {'id': 'comamigos_balance:assento'}}
+    write('nave', blocks, extra, w, (x, top, z), lambda: blocks.update({(x, top, z): ('comamigos_balance:assento_forja', {'facing': 'south'})}))
 
 
 def fences(blocks):

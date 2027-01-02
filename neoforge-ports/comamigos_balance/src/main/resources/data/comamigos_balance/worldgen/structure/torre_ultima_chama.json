@@ -9,5 +9,6 @@
     }
   },
   "terrain_adaptation": "none",
-  "template": "comamigos_balance:guardian/torre"
+  "template": "comamigos_balance:moradas/torre",
+  "sunk": 11
 }

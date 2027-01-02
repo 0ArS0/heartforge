@@ -9,6 +9,7 @@
     }
   },
   "terrain_adaptation": "none",
-  "template": "comamigos_balance:guardian/capela",
-  "floor": 60
+  "template": "comamigos_balance:moradas/capela",
+  "floor": 60,
+  "sunk": 13
 }

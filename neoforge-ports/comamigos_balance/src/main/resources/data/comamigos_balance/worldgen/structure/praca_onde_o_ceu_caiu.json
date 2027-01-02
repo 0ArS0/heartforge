@@ -9,5 +9,6 @@
     }
   },
   "terrain_adaptation": "none",
-  "template": "comamigos_balance:guardian/praca"
+  "template": "comamigos_balance:moradas/praca",
+  "sunk": 15
 }

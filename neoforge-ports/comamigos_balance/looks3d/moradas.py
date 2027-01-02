@@ -23,6 +23,7 @@ GRAIN, GLOW, THIN, VOXEL, SOIL, BRICK, PLANK, BARK, TILE = range(9)
 SOILS = ('grass_block', 'dirt', 'podzol', 'mud', 'gravel', 'moss_block', 'snow', 'dirt_path')
 LAMPS = {'shroomlight': (9, 1.0), 'campfire': (8, 1.0), 'lantern': (7, .8), 'soul_lantern': (6, .8), 'candle': (4, .5)}      # reach in blocks, strength
 TINT = {'torre': (.50, .55, .30), 'capela': (.36, .44, .22), 'circulo': (.38, .50, .36), 'seara': (.52, .55, .28), 'poco': (.60, .58, .36), 'praca': (.44, .56, .28), 'nave': (.5, .5, .5)}                       # what the land does to grass and leaves
+DEEP = [0]                                                                       # layers of this place that lie under the ground
 BOXES = {'chest': [((1, 0, 1), (15, 14, 15), (118, 82, 38)), ((7, 7, 15), (9, 11, 16), (150, 150, 146))], 'skeleton_skull': [((4, 0, 4), (12, 8, 12), (176, 174, 160))],
          'decorated_pot': [((1, 0, 1), (15, 16, 15), (132, 74, 54)), ((5, 16, 5), (11, 19, 11), (120, 66, 48))]}
 
@@ -259,7 +260,7 @@ def person(sheet, at, yaw):
 def light(sheet, full, half, lamps):
     """Corner light: how much of the sky each corner sees, and how much of the lamps."""
     c, n = np.concatenate(sheet.c), np.concatenate(sheet.n)
-    P = c.reshape(-1, 3) / 16 + (half, 0, half)
+    P = c.reshape(-1, 3) / 16 + (half, DEEP[0], half)
     N = np.repeat(n, 4, 0)
     pad = 8
     occ = np.pad(full.astype(np.float32), pad)
@@ -318,11 +319,13 @@ def pack(sheet, sky, warm, cold):
 
 
 def from_game(name, jar):
-    d = read_nbt(os.path.join(RES, 'data', 'comamigos_balance', 'structure', 'guardian', name + '.nbt'))
+    d = read_nbt(os.path.join(RES, 'data', 'comamigos_balance', 'structure', 'moradas', name + '.nbt'))
+    sunk = d.get('heartforge_fundo', 0)
+    DEEP[0] = sunk
     W, H, _ = d['size']
     lost = [b for b in d['blocks'] if not all(0 <= q < m for q, m in zip(b['pos'], d['size']))]
     if lost:
-        print(name, 'fora do tamanho:', [(d['palette'][b['state']]['Name'], b['pos']) for b in lost])
+        print(name, 'fora do tamanho:', len(lost))
     d['blocks'] = [b for b in d['blocks'] if b not in lost] if lost else d['blocks']
     half, M, sheet = W / 2, Models(jar, TINT[name]), Sheet()
     grid = np.full((W, H, W), -1, np.int32)
@@ -348,7 +351,7 @@ def from_game(name, jar):
             seat = at[0]
         if n in LAMPS and st.get('lit', 'true') == 'true':
             lamps += [(p + (.5, .6, .5), *LAMPS[n], n == 'soul_lantern') for p in at]
-        base = (at - (half, 0, half)) * 16
+        base = (at - (half, sunk, half)) * 16
         if n in BOXES or n.endswith('_wall_banner'):
             f = st.get('facing', 'south')
             if n in BOXES:
@@ -377,13 +380,13 @@ def from_game(name, jar):
     # the skin of the water
     top = water & ~np.pad(water, ((0, 0), (0, 1), (0, 0)))[:, 1:]
     w = np.argwhere(top)
-    pool = [[float(x - half), float(y + .88), float(z - half)] for x, y, z in w]
+    pool = [[float(x - half), float(y - sunk + .88), float(z - half)] for x, y, z in w]
     return sheet, solid, half, lamps, pool, seat
 
 
 def spots(name, sheet, solid, half, seat):
     """Who lives there and, for size, someone of ours."""
-    floor = lambda x, z, most=12: max([y for y in range(min(most, solid.shape[1])) if solid[int(x + half), y, int(z + half)] >= .5], default=0) + 1
+    floor = lambda x, z, most=12: max([y for y in range(min(most, solid.shape[1] - DEEP[0])) if solid[int(x + half), y + DEEP[0], int(z + half)] >= .5], default=0) + 1
     if name == 'circulo':
         import coroado
         coroado.use()
@@ -391,7 +394,7 @@ def spots(name, sheet, solid, half, seat):
         person(sheet, (4.5 * 16, 32, 9.5 * 16), 200)
         return
     x, z = seat[0] + .5 - half, seat[2] + .5 - half
-    y = seat[1] + 1
+    y = seat[1] + 1 - DEEP[0]
     if name == 'torre':
         import cavaleiro as C
         C.use()

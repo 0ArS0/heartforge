@@ -36,7 +36,10 @@ public final class Rift extends Block {
     public static final ResourceKey<Level> FORGE = ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath(ComamigosBalance.MOD_ID, "a_forja"));
     private static final MapCodec<Rift> CODEC = simpleCodec(Rift::new);
     private static final VoxelShape SHAPE = Block.box(5, 0, 5, 11, 16, 11);
-    private static final BlockPos CORNER = new BlockPos(-44, 64, -44), DOOR = new BlockPos(0, 66, 36);
+    /** Where the seat stands. The place around it has been made twice: in a world where the first one was already set down, that one stays, with its own door. */
+    private static final BlockPos SEAT = new BlockPos(0, 65, -2), DOOR = SEAT.offset(0, 1, 46), FIRST_DOOR = SEAT.offset(0, 1, 38);
+    /** Under the lowest floor there is. */
+    private static final int LOST = SEAT.getY() - 30;
     private static final String BACK = "comamigos_fenda", WAITS = "comamigos_fenda_ate";
     static final int HIGH = 4;
 
@@ -89,7 +92,7 @@ public final class Rift extends Block {
         back.putDouble("z", near.z);
         who.getPersistentData().put(BACK, back);
         from.playSound(null, p, SoundEvents.PORTAL_TRAVEL, SoundSource.PLAYERS, 0.5f, 0.6f);
-        who.changeDimension(new DimensionTransition(to, Vec3.atBottomCenterOf(DOOR).add((who.getRandom().nextDouble() - 0.5) * 3, 0, -2.5), Vec3.ZERO, 180, 0, DimensionTransition.DO_NOTHING));
+        who.changeDimension(new DimensionTransition(to, Vec3.atBottomCenterOf(door(to)).add((who.getRandom().nextDouble() - 0.5) * 3, 0, -2.5), Vec3.ZERO, 180, 0, DimensionTransition.DO_NOTHING));
         who.resetFallDistance();
     }
 
@@ -105,16 +108,20 @@ public final class Rift extends Block {
 
     /** The place is set down the first time somebody goes there. */
     private static void ready(ServerLevel level) {
-        BlockPos seat = CORNER.offset(44, 1, 42);
-        if (level.getBlockState(seat).is(Guardians.SEAT_FORGE.get())) {
-            if (level.players().isEmpty() && level.getBlockEntity(seat) instanceof Seat s) s.kindles();
+        if (level.getBlockState(SEAT).is(Guardians.SEAT_FORGE.get())) {
+            if (level.players().isEmpty() && level.getBlockEntity(SEAT) instanceof Seat s) s.kindles();
             return;
         }
-        var made = level.getStructureManager().get(ResourceLocation.fromNamespaceAndPath(ComamigosBalance.MOD_ID, "guardian/nave"));
+        var made = level.getStructureManager().get(ResourceLocation.fromNamespaceAndPath(ComamigosBalance.MOD_ID, "moradas/nave"));
         if (made.isEmpty()) return;
-        made.get().placeInWorld(level, CORNER, CORNER, new StructurePlaceSettings().setKnownShape(true), level.random, Block.UPDATE_CLIENTS);
+        var seats = made.get().filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Guardians.SEAT_FORGE.get());
+        if (seats.isEmpty()) return;
+        BlockPos corner = SEAT.subtract(seats.getFirst().pos());
+        made.get().placeInWorld(level, corner, corner, new StructurePlaceSettings().setKnownShape(true), level.random, Block.UPDATE_CLIENTS);
         stands(level, DOOR);
     }
+
+    private static BlockPos door(ServerLevel level) { return level.getBlockState(DOOR).is(Guardians.RIFT.get()) ? DOOR : FIRST_DOOR; }
 
     /** Nobody builds there, and nobody breaks it: the place is not theirs. What falls out of it comes back in. */
     public static void listen(net.neoforged.bus.api.IEventBus bus) {
@@ -127,8 +134,9 @@ public final class Rift extends Block {
         });
         bus.addListener(net.neoforged.neoforge.event.level.ExplosionEvent.Detonate.class, e -> { if (e.getLevel().dimension() == FORGE) e.getAffectedBlocks().clear(); });
         bus.addListener(net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, e -> {
-            if (e.getEntity() instanceof ServerPlayer p && p.level().dimension() == FORGE && p.getY() < CORNER.getY() - 12) {
-                p.teleportTo(DOOR.getX() + 0.5, DOOR.getY(), DOOR.getZ() - 2.5);
+            if (e.getEntity() instanceof ServerPlayer p && p.level().dimension() == FORGE && p.getY() < LOST) {
+                BlockPos door = door(p.serverLevel());
+                p.teleportTo(door.getX() + 0.5, door.getY(), door.getZ() - 2.5);
                 p.resetFallDistance();
             }
         });

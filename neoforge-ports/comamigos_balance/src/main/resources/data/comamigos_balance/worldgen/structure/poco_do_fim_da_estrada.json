@@ -9,5 +9,6 @@
     }
   },
   "terrain_adaptation": "none",
-  "template": "comamigos_balance:guardian/poco"
+  "template": "comamigos_balance:moradas/poco",
+  "sunk": 14
 }
