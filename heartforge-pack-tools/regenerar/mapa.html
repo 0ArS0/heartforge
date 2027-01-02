@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>O que fica e o que renasce</title>
+<style>*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:1fr 400px;height:100vh;background:#101218;color:#dfe3ea;font:14px/1.45 system-ui}#m{position:relative;overflow:hidden;cursor:grab}canvas{display:block}#pos{position:absolute;left:12px;bottom:12px;background:#000a;padding:4px 10px;border-radius:6px}
+aside{overflow:auto;border-left:1px solid #2a303b;padding:16px}h1{font-size:18px;margin:0 0 8px}p{margin:6px 0;color:#aab2bf}.k{display:flex;gap:8px;align-items:center;margin:3px 0}.k i{width:14px;height:14px;border-radius:3px}.l{padding:8px;border-radius:8px;cursor:pointer;border:1px solid #242a35;margin:6px 0}.l:hover{background:#1b2029}.l b{color:#ffb25e}.l.r b{color:#7fd39b}.l small{color:#98a1af;display:block}button,input{background:#1b2029;color:inherit;border:1px solid #333b48;border-radius:6px;padding:6px 10px;font:inherit}button[aria-pressed=true]{background:#39455a}@media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:55vh 1fr}}</style>
+<div id="m"><canvas id="c"></canvas><div id="pos"></div></div>
+<aside><h1>O que fica e o que renasce</h1><div id="num"></div><div id="leg"></div><p>Arraste para andar, use a roda para aproximar. Clique num lugar da lista para ir até ele. Se faltar alguma base, anote as coordenadas do canto de baixo.</p>
+<p><button id="bf" aria-pressed="true">Construções que ficam</button> <button id="bn" aria-pressed="false">Parecem, mas nasceram sozinhas: somem</button> <button id="br" aria-pressed="false">Rastros: somem</button></p><input id="q" placeholder="Procurar" style="width:100%"><div id="lista"></div></aside>
+<script>
+const D=/*DADOS*/0,c=document.getElementById('c'),g=c.getContext('2d'),m=document.getElementById('m'),$=i=>document.getElementById(i)
+const a=new Image,b=new Image;a.src='/*FUNDO*/';b.src='/*SOBRE*/'
+let s=1,ox=0,oz=0,sel=null,modo='fica'
+const N=v=>v.toLocaleString('pt-BR'),n=D.n
+$('num').innerHTML=`<p><b>${N(n.ficam)}</b> chunks ficam, <b>${N(n.renascem)}</b> renascem. Destes, <b>${N(n.visitados_que_renascem)}</b> alguém já viu, mas não construiu.</p>`
+for(const [k,t] of [['obra','construção: fica'],['folga','folga em volta: fica'],['marco','marco de viagem: fica'],['portal','portal: fica'],['corpo','corpo com pertences: fica'],['bicho','bicho com dono ou nome: fica'],['gente','onde alguém parou ou dorme: fica'],['tempo','muito tempo com gente por perto: fica'],['morada','morada de guardião já visitada: fica'],['#3cc86e','visitado, sem construção: renasce'],['#465044','ninguém esteve: renasce']]){const e=document.createElement('div');e.className='k';e.innerHTML=`<i style="background:${D.cor[k]||k}"></i>${t}`;$('leg').append(e)}
+function draw(){const r=devicePixelRatio||1;c.width=m.clientWidth*r;c.height=m.clientHeight*r;c.style.width=m.clientWidth+'px';c.style.height=m.clientHeight+'px';g.setTransform(r,0,0,r,0,0);g.imageSmoothingEnabled=s<1;g.drawImage(a,ox,oz,D.w*s,D.h*s);g.drawImage(b,ox,oz,D.w*s,D.h*s)
+ g.font='12px system-ui';g.textBaseline='middle';for(const p of D.P){if(s<2&&p.c!=='marco')continue;const [x,y]=at(p);if(x<-99||y<-9||x>c.width||y>c.height)continue;g.fillStyle=D.cor[p.c];g.beginPath();g.arc(x,y,3.5,0,7);g.fill();if(p.c==='marco'&&s>.6||s>6){g.lineWidth=3;g.strokeStyle='#000c';g.strokeText(p.r,x+6,y);g.fillStyle='#fff';g.fillText(p.r,x+6,y)}}
+ if(sel){const [x,y]=at(sel);g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(x,y,16,0,7);g.stroke()}}
+const at=p=>[(p.x/16-D.x0)*s+ox,(p.z/16-D.z0)*s+oz]
+function go(p,z){s=z;ox=m.clientWidth/2-(p.x/16-D.x0)*s;oz=m.clientHeight/2-(p.z/16-D.z0)*s;draw()}
+function lista(){const q=$('q').value.toLowerCase();$('lista').replaceChildren(...D.L.filter(o=>o.g===modo&&JSON.stringify(o).toLowerCase().includes(q)).slice(0,500).map(o=>{const e=document.createElement('div');e.className='l'+(modo!=='fica'?' r':'');e.innerHTML='<b></b><small></small><small></small>';e.children[0].textContent=`${o.x}, ${o.z}`+(o.r?'  '+o.r:'');e.children[1].textContent=`${o.n} chunks, até ${o.m} min com gente, ${o.a} blocos postos à mão`;e.children[2].textContent=[o.p,o.b].filter(Boolean).join(' | ');e.onclick=()=>{sel=o;go(o,8)};return e}))}
+const B={bf:'fica',bn:'nascida',br:'rastro'};for(const i in B)$(i).onclick=()=>{modo=B[i];for(const j in B)$(j).setAttribute('aria-pressed',i===j);lista()}
+$('q').oninput=lista;let d=null
+m.onpointerdown=e=>{d=[e.clientX-ox,e.clientY-oz];m.setPointerCapture(e.pointerId)};m.onpointerup=()=>d=null
+m.onpointermove=e=>{const r=m.getBoundingClientRect();if(d){ox=e.clientX-d[0];oz=e.clientY-d[1];draw()}$('pos').textContent=`x ${Math.floor(((e.clientX-r.left-ox)/s+D.x0)*16)}, z ${Math.floor(((e.clientY-r.top-oz)/s+D.z0)*16)}`}
+m.addEventListener('wheel',e=>{e.preventDefault();const r=m.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,f=Math.exp(-e.deltaY*.0015),z=Math.min(40,Math.max(.05,s*f));ox=x-(x-ox)*z/s;oz=y-(y-oz)*z/s;s=z;draw()},{passive:false})
+onresize=draw;Promise.all([a.decode(),b.decode()]).then(()=>{lista();go(D.L[0]||{x:0,z:0},1.5)})
+</script>

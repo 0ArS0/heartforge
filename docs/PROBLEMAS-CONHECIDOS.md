@@ -467,3 +467,13 @@ até seis blocos na direção da pessoa mais perto.
 
 A dimensão `a_forja` tem uma sala só. Ela volta a acender 72000 tiques depois da queda, e só quando não há ninguém lá dentro. Quem sai
 volta ao ponto em que entrou; se não houver registro, vai para onde acordaria.
+
+## Estrutura nova não aparece em terra já gerada
+
+O servidor tem mais de 1,2 milhão de chunks prontos, gerados antes das moradas dos guardiões: em toda essa terra só uma
+morada existia. Renasce com `heartforge-pack-tools/regenerar/` (leia o `LEIA-ME.md` de lá), nunca apagando arquivo de região à mão.
+
+- Estrutura que começa num chunk apagado e atravessa um chunk que ficou nasce **cortada**, porque chunk pronto não recebe
+  pedaço novo. Por isso `decide.py` guarda também o chunk em que a morada começaria.
+- O painel recusa (429) quem faz mais de uns 200 pedidos por minuto. `traz.py` já espera a vez.
+- Uma cópia do mundo para teste com `playerdata` incompleto não liga: o Asterion lê todos os arquivos da pasta ao abrir.

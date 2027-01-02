@@ -113,6 +113,7 @@ public class ComamigosBalance {
         dev.porting.balance.tier.SatchelItem.register(NeoForge.EVENT_BUS);   // Bornal: abre com um clique, depois da animação
         dev.porting.balance.tier.Durability.register(NeoForge.EVENT_BUS);   // equipamento nunca some: fica partido
         dev.porting.balance.tier.RegenUnvisited.register(NeoForge.EVENT_BUS);   // admin: forget never-visited chunks (world/heartforge_regen.txt)
+        dev.porting.balance.tier.RegenByList.register(NeoForge.EVENT_BUS);      // admin: forget the chunks of a list (world/heartforge_regen_lista.txt)
         dev.porting.balance.tier.LoginGrace.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.RaceClaims.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.HunterMark.register(NeoForge.EVENT_BUS);   // Elfo: Marca do Caçador, Golpe no Tendão, Fragilidade
