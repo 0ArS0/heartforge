@@ -209,8 +209,9 @@ def bindings(v):
             o = P(math.sin(a) * math.cos(t) , math.cos(a), math.sin(a) * math.sin(t) + tilt * math.cos(a))
             pts.append(STAR + unit(o) * (SR + 1.2))
         chain(v, pts, 1.12)
-    for s in (1, -1):                                                             # and down to the collar
-        chain(v, [STAR + P(16 * s, -25, 20), P(17 * s, 100, 19), P(13 * s, 90, 22)], 1.0)
+    for s in (1, -1):                                                             # two that gave way long ago hang from the collar
+        v.to('cor' + ('L' if s > 0 else 'R'))
+        chain(v, [P(13 * s, 89.5, 24.5), P(14.5 * s, 79, 27), P(15 * s, 66 if s > 0 else 71, 26)], 0.9)
 
 
 # ------------------------------------------------------------------------------------------------ himself

@@ -311,5 +311,47 @@
       "queda": [[0.4, "lamento_curto", 0.9, 0.8], [10.5, "suspiro", 0.5, 0.75]]
     },
     "sempre": ["areia", 0.16, 0.8, 7]
+  },
+  "atlante": {
+    "ev": {
+      "passo": [["baque", 0.85, 0.72, 0, 70], ["longe", 0.55, 0.85, 0, 80]],
+      "passo_fraco": [["baque", 0.6, 0.8], ["areia", 0.3, 0.8]],
+      "pisa": [["baque", 1, 0.55, 0, 110], ["parte", 0.9, 0.62, 0, 90], ["longe", 1, 0.62, 0, 140]],
+      "golpe": [["carne", 0.95, 0.75], ["baque", 0.6, 0.9]],
+      "quebra": [["parte", 1, 0.7, 0, 80], ["carne", 0.8, 0.65]],
+      "pedra": [["parte", 0.45, 0.62], ["arrasto", 0.4, 0.6]],
+      "pedra_fraco": [["arrasto", 0.3, 0.65]],
+      "corrente": [["corrente", 0.8, 0.7, 0, 50]],
+      "corrente_fraco": [["corrente", 0.45, 0.8]],
+      "geme": [["gemido", 0.9, 0.62, 0, 70]],
+      "geme_fraco": [["gemido", 0.55, 0.6]],
+      "suspira": [["suspiro", 0.8, 0.62]],
+      "suspira_fraco": [["suspiro", 0.55, 0.62]],
+      "brado": [["bramido", 1, 0.62, 0, 160], ["desafio", 0.7, 0.6, 0, 120]],
+      "brilho": [["fogo", 0.7, 0.7], ["longe", 0.5, 0.6]],
+      "baque": [["baque", 1, 0.55, 0, 110], ["longe", 1, 0.6, 0, 140]],
+      "desaba": [["baque", 1, 0.48, 0, 130], ["parte", 1, 0.52, 0.01, 110], ["longe", 1, 0.55, 0, 160], ["caco", 0.6, 0.6, 0.08]],
+      "pousa": [["baque", 0.5, 0.6], ["arrasto", 0.5, 0.55]],
+      "rola": [["arrasto", 0.9, 0.55, 0, 60], ["baque", 0.6, 0.65]],
+      "lasca": [["baque", 0.7, 0.9, 0, 60], ["parte", 0.6, 0.9]],
+      "ergue": [["puxa_ar", 1, 0.6, 0, 90], ["arrasto", 0.6, 0.5]],
+      "punho": [["baque", 1, 0.62, 0, 100], ["parte", 0.9, 0.7, 0, 90]],
+      "zune": [["zunido", 0.9, 0.5, 0, 60]],
+      "casca": [["parte", 1, 0.5, 0, 110], ["caco", 0.9, 0.6, 0.03]],
+      "nova": [["longe", 1, 0.5, 0, 160], ["fogo", 1, 0.6, 0, 120], ["baque", 0.9, 0.5, 0, 120]],
+      "puxa": [["puxa_ar", 0.6, 0.55, 0, 80], ["longe", 0.35, 0.6]]
+    },
+    "falas": {
+      "chute": [[0.45, "corte", 0.8, 0.5]],
+      "tapa": [[0.6, "corte", 1, 0.5]],
+      "reves": [[0.6, "corte", 1, 0.5], [1.42, "corte", 1, 0.45]],
+      "soco": [[0.38, "corte", 1, 0.55]],
+      "tres": [[0.38, "corte", 1, 0.55], [0.77, "corte", 1, 0.52], [1.45, "foice", 0.9, 0.7]],
+      "martelo": [[0.86, "foice", 1, 0.6, 70]],
+      "orbita": [[1.4, "zunido", 1, 0.45, 80], [1.9, "zunido", 0.9, 0.42, 80]],
+      "cometa": [[1.36, "foice", 1, 0.5, 90]],
+      "furia": [[0.38, "corte", 1, 0.55], [0.77, "corte", 1, 0.52], [1.45, "foice", 0.9, 0.7], [2.34, "foice", 1, 0.6, 70], [3.85, "zunido", 1, 0.45, 80]]
+    },
+    "sempre": ["longe", 0.16, 0.5, 6]
   }
 }
