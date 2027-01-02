@@ -19,6 +19,11 @@ def ing(x):
     return {"tag": x[1:]} if x.startswith('#') else {"item": x}
 
 
+def oil(who):
+    """A bucket of the oil pressed out of that guardian's heart (the component says whose it is)."""
+    return {"type": "neoforge:components", "items": f'{MOD}:balde_de_oleo_de_coracao', "components": {f'{MOD}:oleo_de': who}}
+
+
 def mods_of(obj):
     s = json.dumps(obj)
     import re
@@ -56,6 +61,7 @@ write('recipe/tier_heart/tier_heart_2.json', conditioned({
 }))
 
 # ---- Tier III: Mechanical Crafter (needs brass + precision mechanism) ----
+# One bucket = one heart of the Oathless Knight, pressed. The crafter gives the empty bucket back.
 write('recipe/tier_heart/tier_heart_3.json', conditioned({
     "type": "create:mechanical_crafting",
     "accept_mirrored": False,
@@ -63,7 +69,7 @@ write('recipe/tier_heart/tier_heart_3.json', conditioned({
     "key": {
         "H": ing(f'{MOD}:cornelia_heart'), "P": ing('create:precision_mechanism'), "B": ing('create:brass_ingot'),
         "R": ing('#botania:runes'), "I": ing('irons_spellbooks:uncommon_ink'), "O": ing('occultism:spirit_attuned_gem'),
-        "D": ing('born_in_chaos_v1:dark_metal_ingot'), "F": ing(f'#{MOD}:faction_token_2'), "T": ing('iceandfire:troll_tusk'),
+        "D": ing('born_in_chaos_v1:dark_metal_ingot'), "F": ing(f'#{MOD}:faction_token_2'), "T": oil('cavaleiro'),
         "A": ing('aquamirae:ship_graveyard_echo'), "Q": ing('oddities:orchid_queen_carapace'),
     },
     "pattern": [

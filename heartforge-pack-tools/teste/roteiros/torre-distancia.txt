@@ -1,0 +1,31 @@
+# Distancia ate a Torre da Ultima Chama a partir de nove pontos, no terreno do pack (Terralith, Tectonic, Biomes We've Gone).
+cmd gamemode creative
+cmd gamerule doMobSpawning false
+fly on
+wait 60
+cmd execute in minecraft:overworld positioned 0 100 0 run locate structure comamigos_balance:torre_ultima_chama
+wait 20
+cmd execute in minecraft:overworld positioned 5000 100 0 run locate structure comamigos_balance:torre_ultima_chama
+wait 20
+cmd execute in minecraft:overworld positioned -5000 100 0 run locate structure comamigos_balance:torre_ultima_chama
+wait 20
+cmd execute in minecraft:overworld positioned 0 100 5000 run locate structure comamigos_balance:torre_ultima_chama
+wait 20
+cmd execute in minecraft:overworld positioned 0 100 -5000 run locate structure comamigos_balance:torre_ultima_chama
+wait 20
+cmd execute in minecraft:overworld positioned 5000 100 5000 run locate structure comamigos_balance:torre_ultima_chama
+wait 20
+cmd execute in minecraft:overworld positioned -5000 100 -5000 run locate structure comamigos_balance:torre_ultima_chama
+wait 20
+cmd execute in minecraft:overworld positioned 5000 100 -5000 run locate structure comamigos_balance:torre_ultima_chama
+wait 20
+cmd execute in minecraft:overworld positioned -5000 100 5000 run locate structure comamigos_balance:torre_ultima_chama
+wait 20
+cmd give @s comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"cavaleiro_heart",heartforge_name:"Cavaleiro sem Juramento"}]
+wait 200
+hud on
+shot bussola
+use
+wait 100
+shot bussola2
+quit

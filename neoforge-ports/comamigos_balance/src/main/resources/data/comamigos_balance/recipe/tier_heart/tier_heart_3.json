@@ -18,10 +18,6 @@
     },
     {
       "type": "neoforge:mod_loaded",
-      "modid": "iceandfire"
-    },
-    {
-      "type": "neoforge:mod_loaded",
       "modid": "irons_spellbooks"
     },
     {
@@ -62,7 +58,11 @@
       "tag": "comamigos_balance:faction_token_2"
     },
     "T": {
-      "item": "iceandfire:troll_tusk"
+      "type": "neoforge:components",
+      "items": "comamigos_balance:balde_de_oleo_de_coracao",
+      "components": {
+        "comamigos_balance:oleo_de": "cavaleiro"
+      }
     },
     "A": {
       "item": "aquamirae:ship_graveyard_echo"

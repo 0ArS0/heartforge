@@ -454,10 +454,13 @@ tier_chapter(2, [
             ["Uma gema que passa tempo demais perto dos mortos aprende a ouvi-los."],
             ["Consiga uma &5Gema Sintonizada&r (Spirit Attuned Gem) do Occultism. Ingrediente do Coração III."]), [xp(150)]),
     ]),
-    ('mundo', 'iceandfire:troll_tusk', [
-        ('troll', 'Presa de Troll', [item('iceandfire:troll_tusk')], D(
-            ["Trolls não caçam por fome; caçam por tédio. Uma presa de troll prova que alguém os divertiu primeiro."],
-            ["Derrote um troll (florestas, montanhas e neve) e pegue uma &6Presa de Troll&r. Ingrediente do Coração III."]), [xp(200)]),
+    ('mundo', f'{H}:cavaleiro_heart', [
+        ('cavaleiro', 'O Cavaleiro sem Juramento', [kill(f'{H}:cavaleiro_sem_juramento'), item(f'{H}:balde_de_oleo_de_coracao')], D(
+            ["Na Torre da Última Chama, um cavaleiro ainda monta guarda a um juramento que já não lembra. O coração dele arde por dentro, e o que arde pode ser vertido."],
+            ["Derrote o &6Cavaleiro sem Juramento&r, na &6Torre da Última Chama&r, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia.",
+             "Recolha o óleo num balde: um coração enche &6um balde&r. Ingrediente do Coração III."],
+            ["Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha a torre (sintonize com um bloco de ouro).",
+             "Ele só espera uma vez em cada torre. Uma Candeia da Vigília, feita com o coração dele, o chama de novo."]), [xp(400)]),
         ('metal', 'Metal Sombrio', [item('born_in_chaos_v1:dark_metal_ingot', 2)], D(
             ["As criaturas do Caos carregam no corpo um metal escuro que nenhuma mina produz."],
             ["Junte &82 Lingotes de Metal Sombrio&r, arrancados das criaturas da noite (Born in Chaos). Ingrediente do Coração III."]), [xp(150)]),
@@ -478,7 +481,7 @@ tier_chapter(2, [
     ([item(f'{H}:tier_heart_3')], D(
         ["Desta vez o coração é grande demais para uma bacia. Nove braços de ferro o montam, peça por peça."],
         ["No &6Mechanical Crafter&r, forje o &cCoração do Tier III&r com:",
-         "Coração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, presa de troll, eco do cemitério e item de facção II."],
+         "Coração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, balde do óleo do Cavaleiro, eco do cemitério e item de facção II."],
         ["Quantidades exatas no EMI."])),
     elixir=('elixir', 'Elixir Purificador I', [item(f'{H}:purifying_elixir_1')], D(
         ["O Coração II assenta mal no estômago. Os alquimistas chamam isso de &cIndigestão&7, e riem, até que acontece com eles."],
@@ -773,7 +776,8 @@ for _c in CHAPTERS:
     if not _c.key.startswith('tier'):
         continue
     _t = int(_c.key[4:])
-    _opt = [b for b in _BOSSES if b['tier'] == _t and not b.get('key') and b['id'] != 'obsidilith_heart']
+    # the Oathless Knight already has his own quest in the trail of Heart III
+    _opt = [b for b in _BOSSES if b['tier'] == _t and not b.get('key') and b['id'] not in ('obsidilith_heart', 'cavaleiro_heart')]
     for _k, _b in enumerate(_opt):
         _ent = _b['entity'][0] if isinstance(_b['entity'], list) else _b['entity']
         _item = _b.get('existing') or f"{H}:{_b['id']}"

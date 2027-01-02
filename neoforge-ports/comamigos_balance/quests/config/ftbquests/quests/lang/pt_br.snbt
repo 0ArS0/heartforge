@@ -257,11 +257,15 @@
 		""
 		"&6Objetivo:&r Consiga uma &5Gema Sintonizada&r. Ingrediente do Coração III."
 	]
-	"quest.6C9CB1287D415BE6.title": "Presa de Troll"
-	"quest.6C9CB1287D415BE6.quest_desc": [
-		"&7Trolls não caçam por fome; caçam por tédio. Uma presa de troll prova que alguém os divertiu primeiro."
+	"quest.0DE064B5851B8062.title": "O Cavaleiro sem Juramento"
+	"quest.0DE064B5851B8062.quest_desc": [
+		"&7Na Torre da Última Chama, um cavaleiro ainda monta guarda a um juramento que já não lembra. O coração dele arde por dentro, e o que arde pode ser vertido."
 		""
-		"&6Objetivo:&r Derrote um troll (florestas, montanhas e neve) e pegue uma &6Presa de Troll&r. Ingrediente do Coração III."
+		"&6Objetivo:&r Derrote o &6Cavaleiro sem Juramento&r, na &6Torre da Última Chama&r, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+		"&fRecolha o óleo num balde: um coração enche &6um balde&r. Ingrediente do Coração III."
+		""
+		"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha a torre (sintonize com um bloco de ouro)."
+		"&8Ele só espera uma vez em cada torre. Uma Candeia da Vigília, feita com o coração dele, o chama de novo."
 	]
 	"quest.32E56D57387FA8A5.title": "Metal Sombrio"
 	"quest.32E56D57387FA8A5.quest_desc": [
@@ -305,7 +309,7 @@
 		"&7Desta vez o coração é grande demais para uma bacia. Nove braços de ferro o montam, peça por peça."
 		""
 		"&6Objetivo:&r No &6Mechanical Crafter&r, forje o &cCoração do Tier III&r com:"
-		"&fCoração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, presa de troll, eco do cemitério e item de facção II."
+		"&fCoração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, balde do óleo do Cavaleiro, eco do cemitério e item de facção II."
 		""
 		"&8Quantidades exatas no livro de receitas."
 	]
@@ -1095,6 +1099,7 @@
 	"quest.3040031B8FB3CD1B.quest_subtitle": "&6Desafio"
 	"quest.3040031B8FB3CD1B.quest_desc": [
 		"&7Os trolls viram pedra ao sol. O Colosso Ferroso já é de ferro. Nenhum dos dois entende o recado na primeira vez."
+		"&7Eles moram no fundo das cavernas, sob florestas, montanhas e neve, longe de onde o mundo começou."
 		""
 		"&6Desafio:&r Derrote &610 trolls&r e o &6Colosso Ferroso&r duas vezes."
 	]

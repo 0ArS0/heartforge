@@ -420,3 +420,11 @@ duas mortes seguidas de nova escolha; quem morreu e não escolheu de novo não p
 
 Escolher golpe só pela distância no plano deixa qualquer pessoa em cima de três blocos a salvo. Todo golpe novo de guardião
 tem de responder a `Reach.finds`, e o salto a `Blow.air`.
+
+## "Não nasce troll"
+
+Quatro freios somados: o Ice and Fire só deixa a 10 blocos ou mais abaixo da superfície, no escuro; o pack subiu o limite de
+distância do começo do mundo de 1000 para 2500 (`dangerousDistanceLimit`, que também segura dragões); nós baixamos o peso de
+60 para 6; e a era 1 corta metade dos nascimentos. Agora o peso é o original, 60, em grupos de 1 a 2 (o original ia a 3) e o troll volta a valer a partir de
+1000 blocos (`tier/SpawnBalance.java`); dragões continuam a 2500. Roteiro de contagem: `trolls.txt`. O cliente leve usa a config
+de fábrica de cada mod, não a do pack: antes de medir, confira a config em `_cliente/game/config`.

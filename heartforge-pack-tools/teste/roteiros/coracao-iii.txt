@@ -1,0 +1,144 @@
+# O Coracao III com o balde do oleo do Cavaleiro: tres maquinas de 25 bracos. 1 e 2 com o oleo certo (uma espelhada), 3 e 4 com o do Sineiro.
+cmd gamemode creative
+cmd time set 6000
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+fly on
+cmd tp @s 15 -56 -14 0 5
+wait 40
+cmd setblock 4 -55 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"oddities:orchid_queen_carapace",count:1}]}}
+cmd setblock 3 -55 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 2 -55 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:brass_ingot",count:1}]}}
+cmd setblock 1 -55 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 0 -55 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"oddities:orchid_queen_carapace",count:1}]}}
+cmd setblock 4 -56 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 3 -56 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"botania:rune_water",count:1}]}}
+cmd setblock 2 -56 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:precision_mechanism",count:1}]}}
+cmd setblock 1 -56 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"botania:rune_water",count:1}]}}
+cmd setblock 0 -56 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 4 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:brass_ingot",count:1}]}}
+cmd setblock 3 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"irons_spellbooks:uncommon_ink",count:1}]}}
+cmd setblock 2 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:cornelia_heart",count:1}]}}
+cmd setblock 1 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"occultism:spirit_attuned_gem",count:1}]}}
+cmd setblock 0 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:brass_ingot",count:1}]}}
+cmd setblock 4 -58 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 3 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"born_in_chaos_v1:dark_metal_ingot",count:1}]}}
+cmd setblock 2 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"werewolves:dark_pelt",count:1}]}}
+cmd setblock 1 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:balde_de_oleo_de_coracao",count:1,components:{"comamigos_balance:oleo_de":"cavaleiro"}}]}}
+cmd setblock 0 -58 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 4 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 3 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 2 -59 0 create:mechanical_crafter[facing=north,pointing=left]{Inventory:{Size:1,Items:[{Slot:0,id:"aquamirae:ship_graveyard_echo",count:1}]}}
+cmd setblock 1 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 0 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 5 -57 0 create:cogwheel[axis=z]
+cmd setblock 5 -57 1 create:creative_motor[facing=north]{ScrollValue:64}
+cmd setblock 9 -55 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"oddities:orchid_queen_carapace",count:1}]}}
+cmd setblock 10 -55 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 11 -55 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:brass_ingot",count:1}]}}
+cmd setblock 12 -55 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 13 -55 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"oddities:orchid_queen_carapace",count:1}]}}
+cmd setblock 9 -56 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 10 -56 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"botania:rune_water",count:1}]}}
+cmd setblock 11 -56 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:precision_mechanism",count:1}]}}
+cmd setblock 12 -56 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"botania:rune_water",count:1}]}}
+cmd setblock 13 -56 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 9 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:brass_ingot",count:1}]}}
+cmd setblock 10 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"irons_spellbooks:uncommon_ink",count:1}]}}
+cmd setblock 11 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:cornelia_heart",count:1}]}}
+cmd setblock 12 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"occultism:spirit_attuned_gem",count:1}]}}
+cmd setblock 13 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:brass_ingot",count:1}]}}
+cmd setblock 9 -58 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 10 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"born_in_chaos_v1:dark_metal_ingot",count:1}]}}
+cmd setblock 11 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"werewolves:dark_pelt",count:1}]}}
+cmd setblock 12 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:balde_de_oleo_de_coracao",count:1,components:{"comamigos_balance:oleo_de":"cavaleiro"}}]}}
+cmd setblock 13 -58 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 9 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 10 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 11 -59 0 create:mechanical_crafter[facing=north,pointing=left]{Inventory:{Size:1,Items:[{Slot:0,id:"aquamirae:ship_graveyard_echo",count:1}]}}
+cmd setblock 12 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 13 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 14 -57 0 create:cogwheel[axis=z]
+cmd setblock 14 -57 1 create:creative_motor[facing=north]{ScrollValue:64}
+cmd setblock 22 -55 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"oddities:orchid_queen_carapace",count:1}]}}
+cmd setblock 21 -55 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 20 -55 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:brass_ingot",count:1}]}}
+cmd setblock 19 -55 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 18 -55 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"oddities:orchid_queen_carapace",count:1}]}}
+cmd setblock 22 -56 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 21 -56 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"botania:rune_water",count:1}]}}
+cmd setblock 20 -56 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:precision_mechanism",count:1}]}}
+cmd setblock 19 -56 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"botania:rune_water",count:1}]}}
+cmd setblock 18 -56 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 22 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:brass_ingot",count:1}]}}
+cmd setblock 21 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"irons_spellbooks:uncommon_ink",count:1}]}}
+cmd setblock 20 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:cornelia_heart",count:1}]}}
+cmd setblock 19 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"occultism:spirit_attuned_gem",count:1}]}}
+cmd setblock 18 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:brass_ingot",count:1}]}}
+cmd setblock 22 -58 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 21 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"born_in_chaos_v1:dark_metal_ingot",count:1}]}}
+cmd setblock 20 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"werewolves:dark_pelt",count:1}]}}
+cmd setblock 19 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:balde_de_oleo_de_coracao",count:1,components:{"comamigos_balance:oleo_de":"sineiro"}}]}}
+cmd setblock 18 -58 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 22 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 21 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 20 -59 0 create:mechanical_crafter[facing=north,pointing=left]{Inventory:{Size:1,Items:[{Slot:0,id:"aquamirae:ship_graveyard_echo",count:1}]}}
+cmd setblock 19 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 18 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 23 -57 0 create:cogwheel[axis=z]
+cmd setblock 23 -57 1 create:creative_motor[facing=north]{ScrollValue:64}
+cmd setblock 27 -55 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"oddities:orchid_queen_carapace",count:1}]}}
+cmd setblock 28 -55 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 29 -55 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:brass_ingot",count:1}]}}
+cmd setblock 30 -55 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 31 -55 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"oddities:orchid_queen_carapace",count:1}]}}
+cmd setblock 27 -56 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 28 -56 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"botania:rune_water",count:1}]}}
+cmd setblock 29 -56 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:precision_mechanism",count:1}]}}
+cmd setblock 30 -56 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"botania:rune_water",count:1}]}}
+cmd setblock 31 -56 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 27 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:brass_ingot",count:1}]}}
+cmd setblock 28 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"irons_spellbooks:uncommon_ink",count:1}]}}
+cmd setblock 29 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:cornelia_heart",count:1}]}}
+cmd setblock 30 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"occultism:spirit_attuned_gem",count:1}]}}
+cmd setblock 31 -57 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"create:brass_ingot",count:1}]}}
+cmd setblock 27 -58 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 28 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"born_in_chaos_v1:dark_metal_ingot",count:1}]}}
+cmd setblock 29 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"werewolves:dark_pelt",count:1}]}}
+cmd setblock 30 -58 0 create:mechanical_crafter[facing=north,pointing=down]{Inventory:{Size:1,Items:[{Slot:0,id:"comamigos_balance:balde_de_oleo_de_coracao",count:1,components:{"comamigos_balance:oleo_de":"sineiro"}}]}}
+cmd setblock 31 -58 0 create:mechanical_crafter[facing=north,pointing=down]
+cmd setblock 27 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 28 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 29 -59 0 create:mechanical_crafter[facing=north,pointing=left]{Inventory:{Size:1,Items:[{Slot:0,id:"aquamirae:ship_graveyard_echo",count:1}]}}
+cmd setblock 30 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 31 -59 0 create:mechanical_crafter[facing=north,pointing=left]
+cmd setblock 32 -57 0 create:cogwheel[axis=z]
+cmd setblock 32 -57 1 create:creative_motor[facing=north]{ScrollValue:64}
+wait 60
+shot 1
+cmd data get block 4 -55 0 Inventory
+cmd data get block 4 -55 0 Speed
+cmd setblock 2 -54 0 minecraft:redstone_block
+cmd setblock 11 -54 0 minecraft:redstone_block
+cmd setblock 20 -54 0 minecraft:redstone_block
+cmd setblock 29 -54 0 minecraft:redstone_block
+wait 10
+cmd setblock 2 -54 0 minecraft:air
+cmd setblock 11 -54 0 minecraft:air
+cmd setblock 20 -54 0 minecraft:air
+cmd setblock 29 -54 0 minecraft:air
+wait 100
+shot 2
+wait 100
+shot 3
+wait 100
+shot 4
+wait 100
+shot 5
+cmd execute as @e[type=item,x=-3,y=-62,z=-6,dx=11,dy=14,dz=12] run data get entity @s Item
+cmd execute as @e[type=item,x=6,y=-62,z=-6,dx=11,dy=14,dz=12] run data get entity @s Item
+cmd execute as @e[type=item,x=15,y=-62,z=-6,dx=11,dy=14,dz=12] run data get entity @s Item
+cmd execute as @e[type=item,x=24,y=-62,z=-6,dx=11,dy=14,dz=12] run data get entity @s Item
+wait 20
+quit

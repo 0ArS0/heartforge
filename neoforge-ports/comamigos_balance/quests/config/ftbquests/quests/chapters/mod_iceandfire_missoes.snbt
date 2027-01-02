@@ -918,6 +918,14 @@
 					type: "xp"
 					xp: 400
 				}
+				{
+					id: "6FF866334562641D"
+					type: "item"
+					item: {
+						count: 1
+						id: "comamigos_balance:loot_bag_incomum"
+					}
+				}
 			]
 			title: "Temos um Troll!"
 			description: [

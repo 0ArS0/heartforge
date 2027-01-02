@@ -284,35 +284,57 @@
 			]
 		}
 		{
-			id: "6C9CB1287D415BE6"
+			id: "0DE064B5851B8062"
 			x: 2.0d
 			y: 4.800000000000001d
 			dependencies: [
 				"47FF0B2D7185F617"
 			]
+			icon: {
+				count: 1
+				id: "comamigos_balance:balde_de_oleo_de_coracao"
+			}
 			tasks: [
 				{
-					id: "329FC6B2F99F01A7"
+					id: "0D51F408E81545D3"
+					type: "kill"
+					entity: "comamigos_balance:cavaleiro_sem_juramento"
+					value: 1L
+				}
+				{
+					id: "4BC47E4F26A7D043"
 					type: "item"
 					item: {
 						count: 1
-						id: "iceandfire:troll_tusk"
+						id: "comamigos_balance:balde_de_oleo_de_coracao"
 					}
 					count: 1L
 				}
 			]
 			rewards: [
 				{
-					id: "3A640D4F878B843B"
+					id: "4BC5F7B8F99A1CDF"
 					type: "xp"
-					xp: 200
+					xp: 400
+				}
+				{
+					id: "3E766178A31A44C3"
+					type: "item"
+					item: {
+						count: 1
+						id: "comamigos_balance:loot_bag_incomum"
+					}
 				}
 			]
-			title: "Presa de Troll"
+			title: "O Cavaleiro sem Juramento"
 			description: [
-				"&7Trolls não caçam por fome; caçam por tédio. Uma presa de troll prova que alguém os divertiu primeiro."
+				"&7Na Torre da Última Chama, um cavaleiro ainda monta guarda a um juramento que já não lembra. O coração dele arde por dentro, e o que arde pode ser vertido."
 				""
-				"&6Objetivo:&r Derrote um troll (florestas, montanhas e neve) e pegue uma &6Presa de Troll&r. Ingrediente do Coração III."
+				"&6Objetivo:&r Derrote o &6Cavaleiro sem Juramento&r, na &6Torre da Última Chama&r, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+				"&fRecolha o óleo num balde: um coração enche &6um balde&r. Ingrediente do Coração III."
+				""
+				"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha a torre (sintonize com um bloco de ouro)."
+				"&8Ele só espera uma vez em cada torre. Uma Candeia da Vigília, feita com o coração dele, o chama de novo."
 			]
 		}
 		{
@@ -320,7 +342,7 @@
 			x: 3.6d
 			y: 4.800000000000001d
 			dependencies: [
-				"6C9CB1287D415BE6"
+				"0DE064B5851B8062"
 			]
 			tasks: [
 				{
@@ -564,7 +586,7 @@
 				"&7Desta vez o coração é grande demais para uma bacia. Nove braços de ferro o montam, peça por peça."
 				""
 				"&6Objetivo:&r No &6Mechanical Crafter&r, forje o &cCoração do Tier III&r com:"
-				"&fCoração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, presa de troll, eco do cemitério e item de facção II."
+				"&fCoração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, balde do óleo do Cavaleiro, eco do cemitério e item de facção II."
 				""
 				"&8Quantidades exatas no livro de receitas."
 			]

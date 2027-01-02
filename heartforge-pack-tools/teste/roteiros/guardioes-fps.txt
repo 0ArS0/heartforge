@@ -1,0 +1,46 @@
+# Quanto cada guardiao custa a 7 blocos, sem shader: "PHOTO fps" no registro, com o campo vazio antes e depois.
+cmd gamemode creative
+cmd time set 6000
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd weather clear
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -58.5 8.5 180 0
+fly on
+hud off
+wait 100
+fps vazio
+wait 120
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 -60 0 {Repeat:"vigilia"}
+wait 60
+fps cavaleiro_sem_juramento
+wait 120
+cmd kill @e[type=!player]
+wait 20
+cmd summon comamigos_balance:sineiro_afogado 0 -60 0 {Repeat:"vigilia"}
+wait 60
+fps sineiro_afogado
+wait 120
+cmd kill @e[type=!player]
+wait 20
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"vigilia"}
+wait 60
+fps coroado_do_inverno
+wait 120
+cmd kill @e[type=!player]
+wait 20
+cmd summon comamigos_balance:guarda_da_seara 0 -60 0 {Repeat:"vigilia"}
+wait 60
+fps guarda_da_seara
+wait 120
+cmd kill @e[type=!player]
+wait 20
+cmd summon comamigos_balance:rei_nao_posto 0 -60 0 {Repeat:"vigilia"}
+wait 60
+fps rei_nao_posto
+wait 120
+cmd kill @e[type=!player]
+wait 20
+fps vazio-2
+wait 120
+quit

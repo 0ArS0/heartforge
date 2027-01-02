@@ -133,6 +133,10 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   uma custa um coração. Durante a vigília a Candeia está no chão, no meio das chamas; no fim volta para a mão de quem a
   acendeu, ou espera no chão sem sumir. Só à noite, sob o céu, em chão plano, a mais de 64 blocos de camas e do ponto
   inicial, e de 128 de outro guardião. O óleo anda em cano ou em balde (da bacia ao ralo do Create); não se derrama no mundo.
+- **O óleo no Coração III**: a receita pede um balde do óleo do Cavaleiro (um coração inteiro, 1000) no lugar da presa de troll.
+  O Cavaleiro vira passagem obrigatória da era 2 para a 3. Antes: um bicho de 50 de vida que quase não nascia; agora: um
+  guardião de 660 de vida na era 2 (mais o reforço da companhia). Uma vitória basta para o grupo. Quem preferir fazer a Candeia primeiro gasta
+  aquele coração e precisa vencer de novo. O balde vazio volta. A Bússola da Forja acha a torre (bloco de ouro).
 - **Ovos geradores** dos cinco, uma Candeia e um balde de cada um: só no criativo.
 - **Cavaleiro, primeira fase mais dura**: ficar na frente batendo e recuar um passo não custava nada. Duas causas: golpe
   só com aviso longo e uma zona morta (a ceifada era escolhida a partir de 1,4 bloco e só acertava a partir de 3,5).
