@@ -512,12 +512,30 @@ def pieces():
     gume(v)
     carne(v)
     racha(v)
+    trofeu(v)
     crumbs(v)
     return v
 
 
+TROFEU = P(0, 50, 0)
+
+
+def trofeu(v):
+    """The heart he takes off the anvil: metal that still remembers what it was."""
+    c = TROFEU
+    v.to('trofeu')
+    v.ball(c + (0, 1.0, 0), (6.6, 6.2, 5.8), 'lava', -.2)
+    v.ball(c + (-2.6, 4.0, 0), (4.0, 4.0, 4.0), 'lava', .3)
+    v.ball(c + (2.8, 3.8, 0), (3.8, 3.8, 3.8), 'sangue', .4)
+    v.tube([c + (0, 0, 0), c + (.8, -5.0, .6), c + (1.0, -9.0, .8)], 4.6, 1.2, 'lava', (0, -.6))
+    v.tube([c + (-1.6, 6.0, 0), c + (-2.2, 10.0, -.6)], 1.7, 1.3, 'sangue', (.2, .8))
+    v.tube([c + (2.6, 6.0, 0), c + (4.2, 9.4, .4)], 1.5, 1.1, 'lava', (.2, .8))
+    grava(v, lambda x, y, z: abs(v.noise(x, y, z, 4.5) - .5) < .06, 'acod', ('lava', 'sangue'), 0)
+
+
 def whole():
     v = pieces()
+    del v.parts['trofeu']
     del v.parts['carneL']
     return v.whole()
 

@@ -39,7 +39,7 @@ vec3 luz(vec3 p, vec3 n){ p.z+=uRolo; vec3 f=uBi.xyz-p; float d=dot(f,f), s=uBi.
     this.rasgo = [0, 1].map(() => ({ n: 7, id: add('elo', 7) }));                            // what is left hanging when the head is torn away
     this.n = inst.length; if (this.n > this.MAX) throw new Error('catedral: ' + this.n + ' peças');
     const buf = new Uint8Array(inst.reduce((a, p) => a + A.pecas[p].n * 14, 0)); let at = 0;
-    this.fixo = inst.map((p, i) => { const q = A.pecas[p], s = raw.slice(q.de * 14, (q.de + q.n) * 14); for (let k = 0; k < q.n; k++) s[k * 14 + 6] = i; buf.set(s, at); at += s.length; const h = DATA.half; return { px: q.px, t: [0, 1, 2].map(k => (k === 1 ? 0 : h * q.px) + q.o[k] - q.piv[k]) }; });
+    this.fixo = inst.map((p, i) => { const q = A.pecas[p], s = raw.slice(q.de * 14, (q.de + q.n) * 14); for (let k = 0; k < q.n; k++) s[k * 14 + 6] = i; buf.set(s, at); at += s.length; const h = DATA.half; return { px: q.px / (DATA.escala || 1), t: [0, 1, 2].map(k => (k === 1 ? 0 : h * q.px) + q.o[k] - q.piv[k]) }; });
     const nc = A.pecas.cabeca.n * 14; this.cabeca = voxels(buf.slice(0, nc)); this.malha = voxels(buf.slice(nc)); this.ossos = new Float32Array(this.n * 12); this.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 3, this.n, 0, gl.RGBA, gl.FLOAT, this.ossos);
     for (const q of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, q, gl.NEAREST);
     // ---- the gutters: one line of cells each, and a ring that feeds them
@@ -86,7 +86,7 @@ void main(){ vec3 n=normalize(vN), c; if(vT.x>=0.&&vPos.y>6.){ vec2 to=normalize
     this.martelo(h, para || apaga > 0.5, mao ? B.martelo : null, cora); this.metal(h, apaga); this.balanca(h, g('solta', 0), treme, B); this.cai(h);
     if (treme > 0.01 && S) { S.shake = Math.max(S.shake, 2.6 * treme); if (Math.random() < 9 * h * treme) this.farelo(1); } this.ab *= Math.pow(0.05, h);
     // the doors are heavy: they come late, and grind
-    const alvo = clamp(g('porta', 0), 0, 1), d = alvo - this.porta; this.porta += clamp(d, -h * 0.9, h * 0.9); if (S && Math.abs(d) > 0.0005 && Math.random() < 40 * h) for (const s of [1, -1]) { const a = this.porta * 100 * rad, e = r(20, 100), z = this.A.porta.z + Math.sin(a) * e; this.po([s * (100 - Math.cos(a) * e), 2, z], 0.25, 9); }
+    const alvo = clamp(g('porta', 0), 0, 1), d = alvo - this.porta; this.porta += clamp(d, -h * 0.9, h * 0.9); if (S && Math.abs(d) > 0.0005 && Math.random() < 40 * h) for (const s of [1, -1]) { const a = this.porta * 100 * rad, e = r(20, 100), z = this.A.porta.z + Math.sin(a) * e; this.po([s * (100 - Math.cos(a) * e), 2, z], 0.09, 5); }
     for (let k = 0; k < 8; k++) { const quer = Math.max(g('forno', 0), g('forno' + k, 0), 0.30 * ease(2500, 9000, this.fx[k])) * (1 - apaga), e = quer - this.tampas[k]; this.tampas[k] += clamp(e, -h * 1.1, h * 2.4); if (S && this.tampas[k] > 0.35 && Math.random() < 7 * h * this.tampas[k]) { const [x, z] = this.A.fornos[k], u = this.cal[k].u; put({ p: [x - u[0] * 8 + r(-26, 26), r(20, 60), z - u[1] * 8 - this.rolo + r(-10, 10)], v: [-u[0] * r(20, 90), r(20, 70), -u[1] * r(20, 90)], g: -12, d: 0.985, s: r(0.9, 2.2), life: r(0.7, 1.6), a: 1, c: TM.faisca }); } }
   },
   ar: [[[-330, 940, 120], [-90, 0, -350], 120, 0.085], [[150, 940, -20], [350, 0, -430], 90, 0.065], [[-120, 940, 330], [60, 0, 120], 150, 0.045]],      // what little day comes down through the mountain: from, to, half width, how much

@@ -256,7 +256,7 @@ class Vareth1:
         self.pieces = A.pieces()
         J = lambda *q: [(a + k, None, T3(p[s])) for s, k in SIDES for a, p in q]
         self.bones = [('root', None, (0, 0, 0)), ('hips', None, (0, 43, 0)), ('belly', 'hips', (0, 47, 0)), ('chest', 'belly', (0, 54, -.5)), ('neck', 'chest', T3(A.NECK)), ('head', 'neck', T3(A.HEAD)), ('coracao', 'chest', T3(A.HEART)),
-                      *J(('up', A.SH), ('fo', A.EL), ('ha', A.HA), ('th', A.HIP), ('sh', A.KNEE), ('ft', A.ANK), ('omb', A.SH)), *[('tas' + k, None, (8.0 * s, 40.0, 1.0)) for s, k in SIDES], ('carneL', None, T3(A.SH[1])), ('arma', None, T3(A.GRIP)),
+                      *J(('up', A.SH), ('fo', A.EL), ('ha', A.HA), ('th', A.HIP), ('sh', A.KNEE), ('ft', A.ANK), ('omb', A.SH)), *[('tas' + k, None, (8.0 * s, 40.0, 1.0)) for s, k in SIDES], ('carneL', None, T3(A.SH[1])), ('arma', None, T3(A.GRIP)), ('trofeu', None, T3(A.TROFEU)),
                       *[(f + j, None, T3(q)) for s in (1, -1) for f, a, b, c, r in A.fingers(s) for j, q in (('a', a), ('b', b))], ('alvo', None, (0, 0, 0))]
         q = lambda a: T3(np.asarray(a, float))
         self.solid = [['hips', [-3, 41, 0], [3, 41, 0], 8], ['belly', [0, 46, 0], [0, 52, 0], 7.6], ['chest', [-5, 58, -.6], [5, 58, -.6], 8.6], ['chest', [-11, 63, -1], [11, 63, -1], 6.5], ['head', [0, 74, 1], [0, 76, 1], 6.4],
@@ -287,8 +287,8 @@ class Vareth1:
         return blend(P, ({'gola': 'chest'}.get(name, name), 1.0))
 
     rough = staticmethod(lambda n: False)
-    apart = staticmethod(lambda n: n if n in ('arma', 'ombL', 'carneL') or n.startswith(('tab', 'saia', 'capa')) else '')
-    alone = staticmethod(lambda n: n in ('arma', 'carneL', 'head') or n.startswith(('tab', 'saia', 'capa', 'd0', 'd1', 'd2', 'd3', 'd4', 'ha', 'ft')))
+    apart = staticmethod(lambda n: n if n in ('arma', 'ombL', 'carneL', 'trofeu') or n.startswith(('tab', 'saia', 'capa')) else '')
+    alone = staticmethod(lambda n: n in ('arma', 'carneL', 'head', 'trofeu') or n.startswith(('tab', 'saia', 'capa', 'd0', 'd1', 'd2', 'd3', 'd4', 'ha', 'ft')))
     kind = staticmethod(lambda n: 2 if n == 'head' else 3)
 
 
