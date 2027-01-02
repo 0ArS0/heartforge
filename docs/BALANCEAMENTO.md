@@ -137,7 +137,7 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   O Cavaleiro vira passagem obrigatória da era 2 para a 3. Antes: um bicho de 50 de vida que quase não nascia; agora: um
   guardião de 660 de vida na era 2 (mais o reforço da companhia). Uma vitória basta para o grupo. Quem preferir fazer a Candeia primeiro gasta
   aquele coração e precisa vencer de novo. O balde vazio volta. A Bússola da Forja acha a torre (bloco de ouro).
-  Distância medida até a torre mais próxima, 18 pontos em dois mundos com o terreno do pack: 613 a 5342 blocos, metade abaixo de 2250.
+  Distância medida até a torre mais próxima, 16 pontos em dois mundos com o terreno do pack: 613 a 5342 blocos, metade abaixo de 2250.
 - **Ovos geradores** dos cinco, uma Candeia e um balde de cada um: só no criativo.
 - **Cavaleiro, primeira fase mais dura**: ficar na frente batendo e recuar um passo não custava nada. Duas causas: golpe
   só com aviso longo e uma zona morta (a ceifada era escolhida a partir de 1,4 bloco e só acertava a partir de 3,5).

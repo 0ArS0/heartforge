@@ -1,0 +1,24 @@
+# A Bussola da Forja sintonizada com o Cavaleiro, no terreno do pack (Terralith, Tectonic, Biomes We've Gone).
+cmd gamemode creative
+cmd gamerule doMobSpawning false
+fly on
+wait 60
+wait 20
+wait 20
+wait 20
+wait 20
+wait 20
+wait 20
+wait 20
+wait 20
+wait 20
+cmd give @s comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"cavaleiro_heart",heartforge_name:"Cavaleiro sem Juramento"}]
+wait 60
+hold on
+wait 5
+hold off
+wait 200
+hud on
+shot bussola
+wait 20
+quit
