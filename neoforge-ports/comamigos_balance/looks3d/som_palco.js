@@ -1,3 +1,9 @@
+// A broken guard lasts here what it lasts in the game (Motion.DOWN): the time he stays down runs faster, the fall and the getting up do not. Only on the stage: the record keeps the whole.
+{
+  const DOWN = 0.75, whole = {}, before = pose;
+  for (const n in CLIPS) { const c = CLIPS[n]; if (!n.startsWith('quebra') || !c.aberto) continue; const [a, b] = c.aberto, e = a + (b - a) * DOWN, cut = b - e, back = t => t <= a ? t : t >= e ? t + cut : a + (t - a) / DOWN, on = t => t <= a ? t : t >= b ? t - cut : a + (t - a) * DOWN; whole[n] = [c.dur, back]; c.dur -= cut; c.aberto = [a, e]; c.ev = c.ev.map(([t, ...r]) => [on(t), ...r]); }
+  pose = (n, t) => { const w = whole[n]; if (!w) return before(n, t); const c = CLIPS[n], d = c.dur; c.dur = w[0]; try { return before(n, w[1](t)); } finally { c.dur = d; } };
+}
 // Plays in the stage page the very files of the game, by the same table (sons.json) the game reads.
 const Som = {
   get mesa() { return DATA.sons.mesa; }, get pico() { return DATA.sons.pico; }, last: {}, want: true, c: null, b: {}, vol: 0.45,
