@@ -1,0 +1,739 @@
+# Quantos trolls nascem: sala escura e funda em floresta, a 1500 e a 3000 blocos do comeco do mundo. Conta e limpa a cada 2 s.
+cmd gamemode creative
+cmd difficulty normal
+cmd time set 18000
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobLoot false
+cmd gamerule doMobSpawning false
+cmd gamerule commandModificationBlockLimit 4000000
+cmd scoreboard objectives add conta dummy
+fly on
+cmd tp @s 1500 -30 0
+wait 100
+cmd fillbiome 1452 -64 -48 1499 0 -1 minecraft:forest
+cmd fill 1452 -46 -48 1499 -44 -1 minecraft:stone
+cmd fillbiome 1452 -64 0 1499 0 47 minecraft:forest
+cmd fill 1452 -46 0 1499 -44 47 minecraft:stone
+cmd fillbiome 1500 -64 -48 1547 0 -1 minecraft:forest
+cmd fill 1500 -46 -48 1547 -44 -1 minecraft:stone
+cmd fillbiome 1500 -64 0 1547 0 47 minecraft:forest
+cmd fill 1500 -46 0 1547 -44 47 minecraft:stone
+cmd fill 1340 -61 -160 1371 -61 -129 minecraft:glass
+cmd fill 1340 -61 -128 1371 -61 -97 minecraft:glass
+cmd fill 1340 -61 -96 1371 -61 -65 minecraft:glass
+cmd fill 1340 -61 -64 1371 -61 -33 minecraft:glass
+cmd fill 1340 -61 -32 1371 -61 -1 minecraft:glass
+cmd fill 1340 -61 0 1371 -61 31 minecraft:glass
+cmd fill 1340 -61 32 1371 -61 63 minecraft:glass
+cmd fill 1340 -61 64 1371 -61 95 minecraft:glass
+cmd fill 1340 -61 96 1371 -61 127 minecraft:glass
+cmd fill 1340 -61 128 1371 -61 159 minecraft:glass
+cmd fill 1372 -61 -160 1403 -61 -129 minecraft:glass
+cmd fill 1372 -61 -128 1403 -61 -97 minecraft:glass
+cmd fill 1372 -61 -96 1403 -61 -65 minecraft:glass
+cmd fill 1372 -61 -64 1403 -61 -33 minecraft:glass
+cmd fill 1372 -61 -32 1403 -61 -1 minecraft:glass
+cmd fill 1372 -61 0 1403 -61 31 minecraft:glass
+cmd fill 1372 -61 32 1403 -61 63 minecraft:glass
+cmd fill 1372 -61 64 1403 -61 95 minecraft:glass
+cmd fill 1372 -61 96 1403 -61 127 minecraft:glass
+cmd fill 1372 -61 128 1403 -61 159 minecraft:glass
+cmd fill 1404 -61 -160 1435 -61 -129 minecraft:glass
+cmd fill 1404 -61 -128 1435 -61 -97 minecraft:glass
+cmd fill 1404 -61 -96 1435 -61 -65 minecraft:glass
+cmd fill 1404 -61 -64 1435 -61 -33 minecraft:glass
+cmd fill 1404 -61 -32 1435 -61 -1 minecraft:glass
+cmd fill 1404 -61 0 1435 -61 31 minecraft:glass
+cmd fill 1404 -61 32 1435 -61 63 minecraft:glass
+cmd fill 1404 -61 64 1435 -61 95 minecraft:glass
+cmd fill 1404 -61 96 1435 -61 127 minecraft:glass
+cmd fill 1404 -61 128 1435 -61 159 minecraft:glass
+cmd fill 1436 -61 -160 1467 -61 -129 minecraft:glass
+cmd fill 1436 -61 -128 1467 -61 -97 minecraft:glass
+cmd fill 1436 -61 -96 1467 -61 -65 minecraft:glass
+cmd fill 1436 -61 -64 1467 -61 -33 minecraft:glass
+cmd fill 1436 -61 -32 1467 -61 -1 minecraft:glass
+cmd fill 1436 -61 0 1467 -61 31 minecraft:glass
+cmd fill 1436 -61 32 1467 -61 63 minecraft:glass
+cmd fill 1436 -61 64 1467 -61 95 minecraft:glass
+cmd fill 1436 -61 96 1467 -61 127 minecraft:glass
+cmd fill 1436 -61 128 1467 -61 159 minecraft:glass
+cmd fill 1468 -61 -160 1499 -61 -129 minecraft:glass
+cmd fill 1468 -61 -128 1499 -61 -97 minecraft:glass
+cmd fill 1468 -61 -96 1499 -61 -65 minecraft:glass
+cmd fill 1468 -61 -64 1499 -61 -33 minecraft:glass
+cmd fill 1468 -61 -32 1499 -61 -1 minecraft:glass
+cmd fill 1468 -61 0 1499 -61 31 minecraft:glass
+cmd fill 1468 -61 32 1499 -61 63 minecraft:glass
+cmd fill 1468 -61 64 1499 -61 95 minecraft:glass
+cmd fill 1468 -61 96 1499 -61 127 minecraft:glass
+cmd fill 1468 -61 128 1499 -61 159 minecraft:glass
+cmd fill 1500 -61 -160 1531 -61 -129 minecraft:glass
+cmd fill 1500 -61 -128 1531 -61 -97 minecraft:glass
+cmd fill 1500 -61 -96 1531 -61 -65 minecraft:glass
+cmd fill 1500 -61 -64 1531 -61 -33 minecraft:glass
+cmd fill 1500 -61 -32 1531 -61 -1 minecraft:glass
+cmd fill 1500 -61 0 1531 -61 31 minecraft:glass
+cmd fill 1500 -61 32 1531 -61 63 minecraft:glass
+cmd fill 1500 -61 64 1531 -61 95 minecraft:glass
+cmd fill 1500 -61 96 1531 -61 127 minecraft:glass
+cmd fill 1500 -61 128 1531 -61 159 minecraft:glass
+cmd fill 1532 -61 -160 1563 -61 -129 minecraft:glass
+cmd fill 1532 -61 -128 1563 -61 -97 minecraft:glass
+cmd fill 1532 -61 -96 1563 -61 -65 minecraft:glass
+cmd fill 1532 -61 -64 1563 -61 -33 minecraft:glass
+cmd fill 1532 -61 -32 1563 -61 -1 minecraft:glass
+cmd fill 1532 -61 0 1563 -61 31 minecraft:glass
+cmd fill 1532 -61 32 1563 -61 63 minecraft:glass
+cmd fill 1532 -61 64 1563 -61 95 minecraft:glass
+cmd fill 1532 -61 96 1563 -61 127 minecraft:glass
+cmd fill 1532 -61 128 1563 -61 159 minecraft:glass
+cmd fill 1564 -61 -160 1595 -61 -129 minecraft:glass
+cmd fill 1564 -61 -128 1595 -61 -97 minecraft:glass
+cmd fill 1564 -61 -96 1595 -61 -65 minecraft:glass
+cmd fill 1564 -61 -64 1595 -61 -33 minecraft:glass
+cmd fill 1564 -61 -32 1595 -61 -1 minecraft:glass
+cmd fill 1564 -61 0 1595 -61 31 minecraft:glass
+cmd fill 1564 -61 32 1595 -61 63 minecraft:glass
+cmd fill 1564 -61 64 1595 -61 95 minecraft:glass
+cmd fill 1564 -61 96 1595 -61 127 minecraft:glass
+cmd fill 1564 -61 128 1595 -61 159 minecraft:glass
+cmd fill 1596 -61 -160 1627 -61 -129 minecraft:glass
+cmd fill 1596 -61 -128 1627 -61 -97 minecraft:glass
+cmd fill 1596 -61 -96 1627 -61 -65 minecraft:glass
+cmd fill 1596 -61 -64 1627 -61 -33 minecraft:glass
+cmd fill 1596 -61 -32 1627 -61 -1 minecraft:glass
+cmd fill 1596 -61 0 1627 -61 31 minecraft:glass
+cmd fill 1596 -61 32 1627 -61 63 minecraft:glass
+cmd fill 1596 -61 64 1627 -61 95 minecraft:glass
+cmd fill 1596 -61 96 1627 -61 127 minecraft:glass
+cmd fill 1596 -61 128 1627 -61 159 minecraft:glass
+cmd fill 1628 -61 -160 1659 -61 -129 minecraft:glass
+cmd fill 1628 -61 -128 1659 -61 -97 minecraft:glass
+cmd fill 1628 -61 -96 1659 -61 -65 minecraft:glass
+cmd fill 1628 -61 -64 1659 -61 -33 minecraft:glass
+cmd fill 1628 -61 -32 1659 -61 -1 minecraft:glass
+cmd fill 1628 -61 0 1659 -61 31 minecraft:glass
+cmd fill 1628 -61 32 1659 -61 63 minecraft:glass
+cmd fill 1628 -61 64 1659 -61 95 minecraft:glass
+cmd fill 1628 -61 96 1659 -61 127 minecraft:glass
+cmd fill 1628 -61 128 1659 -61 159 minecraft:glass
+cmd fill 1452 -61 -48 1547 -61 47 minecraft:stone
+cmd fill 1451 -60 -49 1451 -44 49 minecraft:stone
+cmd fill 1548 -60 -49 1548 -44 49 minecraft:stone
+cmd fill 1451 -60 -49 1548 -44 -49 minecraft:stone
+cmd fill 1451 -60 48 1548 -44 48 minecraft:stone
+cmd kill @e[type=!player]
+wait 20
+cmd tick rate 60
+cmd gamerule doMobSpawning true
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=1452,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos1500 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls1500 conta 1
+cmd kill @e[type=!player]
+cmd tick rate 20
+cmd gamerule doMobSpawning false
+cmd scoreboard players get todos1500 conta
+cmd scoreboard players get trolls1500 conta
+cmd tp @s 3000 -30 0
+wait 100
+cmd fillbiome 2952 -64 -48 2999 0 -1 minecraft:forest
+cmd fill 2952 -46 -48 2999 -44 -1 minecraft:stone
+cmd fillbiome 2952 -64 0 2999 0 47 minecraft:forest
+cmd fill 2952 -46 0 2999 -44 47 minecraft:stone
+cmd fillbiome 3000 -64 -48 3047 0 -1 minecraft:forest
+cmd fill 3000 -46 -48 3047 -44 -1 minecraft:stone
+cmd fillbiome 3000 -64 0 3047 0 47 minecraft:forest
+cmd fill 3000 -46 0 3047 -44 47 minecraft:stone
+cmd fill 2840 -61 -160 2871 -61 -129 minecraft:glass
+cmd fill 2840 -61 -128 2871 -61 -97 minecraft:glass
+cmd fill 2840 -61 -96 2871 -61 -65 minecraft:glass
+cmd fill 2840 -61 -64 2871 -61 -33 minecraft:glass
+cmd fill 2840 -61 -32 2871 -61 -1 minecraft:glass
+cmd fill 2840 -61 0 2871 -61 31 minecraft:glass
+cmd fill 2840 -61 32 2871 -61 63 minecraft:glass
+cmd fill 2840 -61 64 2871 -61 95 minecraft:glass
+cmd fill 2840 -61 96 2871 -61 127 minecraft:glass
+cmd fill 2840 -61 128 2871 -61 159 minecraft:glass
+cmd fill 2872 -61 -160 2903 -61 -129 minecraft:glass
+cmd fill 2872 -61 -128 2903 -61 -97 minecraft:glass
+cmd fill 2872 -61 -96 2903 -61 -65 minecraft:glass
+cmd fill 2872 -61 -64 2903 -61 -33 minecraft:glass
+cmd fill 2872 -61 -32 2903 -61 -1 minecraft:glass
+cmd fill 2872 -61 0 2903 -61 31 minecraft:glass
+cmd fill 2872 -61 32 2903 -61 63 minecraft:glass
+cmd fill 2872 -61 64 2903 -61 95 minecraft:glass
+cmd fill 2872 -61 96 2903 -61 127 minecraft:glass
+cmd fill 2872 -61 128 2903 -61 159 minecraft:glass
+cmd fill 2904 -61 -160 2935 -61 -129 minecraft:glass
+cmd fill 2904 -61 -128 2935 -61 -97 minecraft:glass
+cmd fill 2904 -61 -96 2935 -61 -65 minecraft:glass
+cmd fill 2904 -61 -64 2935 -61 -33 minecraft:glass
+cmd fill 2904 -61 -32 2935 -61 -1 minecraft:glass
+cmd fill 2904 -61 0 2935 -61 31 minecraft:glass
+cmd fill 2904 -61 32 2935 -61 63 minecraft:glass
+cmd fill 2904 -61 64 2935 -61 95 minecraft:glass
+cmd fill 2904 -61 96 2935 -61 127 minecraft:glass
+cmd fill 2904 -61 128 2935 -61 159 minecraft:glass
+cmd fill 2936 -61 -160 2967 -61 -129 minecraft:glass
+cmd fill 2936 -61 -128 2967 -61 -97 minecraft:glass
+cmd fill 2936 -61 -96 2967 -61 -65 minecraft:glass
+cmd fill 2936 -61 -64 2967 -61 -33 minecraft:glass
+cmd fill 2936 -61 -32 2967 -61 -1 minecraft:glass
+cmd fill 2936 -61 0 2967 -61 31 minecraft:glass
+cmd fill 2936 -61 32 2967 -61 63 minecraft:glass
+cmd fill 2936 -61 64 2967 -61 95 minecraft:glass
+cmd fill 2936 -61 96 2967 -61 127 minecraft:glass
+cmd fill 2936 -61 128 2967 -61 159 minecraft:glass
+cmd fill 2968 -61 -160 2999 -61 -129 minecraft:glass
+cmd fill 2968 -61 -128 2999 -61 -97 minecraft:glass
+cmd fill 2968 -61 -96 2999 -61 -65 minecraft:glass
+cmd fill 2968 -61 -64 2999 -61 -33 minecraft:glass
+cmd fill 2968 -61 -32 2999 -61 -1 minecraft:glass
+cmd fill 2968 -61 0 2999 -61 31 minecraft:glass
+cmd fill 2968 -61 32 2999 -61 63 minecraft:glass
+cmd fill 2968 -61 64 2999 -61 95 minecraft:glass
+cmd fill 2968 -61 96 2999 -61 127 minecraft:glass
+cmd fill 2968 -61 128 2999 -61 159 minecraft:glass
+cmd fill 3000 -61 -160 3031 -61 -129 minecraft:glass
+cmd fill 3000 -61 -128 3031 -61 -97 minecraft:glass
+cmd fill 3000 -61 -96 3031 -61 -65 minecraft:glass
+cmd fill 3000 -61 -64 3031 -61 -33 minecraft:glass
+cmd fill 3000 -61 -32 3031 -61 -1 minecraft:glass
+cmd fill 3000 -61 0 3031 -61 31 minecraft:glass
+cmd fill 3000 -61 32 3031 -61 63 minecraft:glass
+cmd fill 3000 -61 64 3031 -61 95 minecraft:glass
+cmd fill 3000 -61 96 3031 -61 127 minecraft:glass
+cmd fill 3000 -61 128 3031 -61 159 minecraft:glass
+cmd fill 3032 -61 -160 3063 -61 -129 minecraft:glass
+cmd fill 3032 -61 -128 3063 -61 -97 minecraft:glass
+cmd fill 3032 -61 -96 3063 -61 -65 minecraft:glass
+cmd fill 3032 -61 -64 3063 -61 -33 minecraft:glass
+cmd fill 3032 -61 -32 3063 -61 -1 minecraft:glass
+cmd fill 3032 -61 0 3063 -61 31 minecraft:glass
+cmd fill 3032 -61 32 3063 -61 63 minecraft:glass
+cmd fill 3032 -61 64 3063 -61 95 minecraft:glass
+cmd fill 3032 -61 96 3063 -61 127 minecraft:glass
+cmd fill 3032 -61 128 3063 -61 159 minecraft:glass
+cmd fill 3064 -61 -160 3095 -61 -129 minecraft:glass
+cmd fill 3064 -61 -128 3095 -61 -97 minecraft:glass
+cmd fill 3064 -61 -96 3095 -61 -65 minecraft:glass
+cmd fill 3064 -61 -64 3095 -61 -33 minecraft:glass
+cmd fill 3064 -61 -32 3095 -61 -1 minecraft:glass
+cmd fill 3064 -61 0 3095 -61 31 minecraft:glass
+cmd fill 3064 -61 32 3095 -61 63 minecraft:glass
+cmd fill 3064 -61 64 3095 -61 95 minecraft:glass
+cmd fill 3064 -61 96 3095 -61 127 minecraft:glass
+cmd fill 3064 -61 128 3095 -61 159 minecraft:glass
+cmd fill 3096 -61 -160 3127 -61 -129 minecraft:glass
+cmd fill 3096 -61 -128 3127 -61 -97 minecraft:glass
+cmd fill 3096 -61 -96 3127 -61 -65 minecraft:glass
+cmd fill 3096 -61 -64 3127 -61 -33 minecraft:glass
+cmd fill 3096 -61 -32 3127 -61 -1 minecraft:glass
+cmd fill 3096 -61 0 3127 -61 31 minecraft:glass
+cmd fill 3096 -61 32 3127 -61 63 minecraft:glass
+cmd fill 3096 -61 64 3127 -61 95 minecraft:glass
+cmd fill 3096 -61 96 3127 -61 127 minecraft:glass
+cmd fill 3096 -61 128 3127 -61 159 minecraft:glass
+cmd fill 3128 -61 -160 3159 -61 -129 minecraft:glass
+cmd fill 3128 -61 -128 3159 -61 -97 minecraft:glass
+cmd fill 3128 -61 -96 3159 -61 -65 minecraft:glass
+cmd fill 3128 -61 -64 3159 -61 -33 minecraft:glass
+cmd fill 3128 -61 -32 3159 -61 -1 minecraft:glass
+cmd fill 3128 -61 0 3159 -61 31 minecraft:glass
+cmd fill 3128 -61 32 3159 -61 63 minecraft:glass
+cmd fill 3128 -61 64 3159 -61 95 minecraft:glass
+cmd fill 3128 -61 96 3159 -61 127 minecraft:glass
+cmd fill 3128 -61 128 3159 -61 159 minecraft:glass
+cmd fill 2952 -61 -48 3047 -61 47 minecraft:stone
+cmd fill 2951 -60 -49 2951 -44 49 minecraft:stone
+cmd fill 3048 -60 -49 3048 -44 49 minecraft:stone
+cmd fill 2951 -60 -49 3048 -44 -49 minecraft:stone
+cmd fill 2951 -60 48 3048 -44 48 minecraft:stone
+cmd kill @e[type=!player]
+wait 20
+cmd tick rate 60
+cmd gamerule doMobSpawning true
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+wait 40
+cmd execute as @e[type=!player,type=!item,x=2952,y=-61,z=-48,dx=95,dy=14,dz=95] run scoreboard players add todos3000 conta 1
+cmd execute as @e[type=iceandfire:troll] run scoreboard players add trolls3000 conta 1
+cmd kill @e[type=!player]
+cmd tick rate 20
+cmd gamerule doMobSpawning false
+cmd scoreboard players get todos3000 conta
+cmd scoreboard players get trolls3000 conta
+hud on
+shot fim
+quit

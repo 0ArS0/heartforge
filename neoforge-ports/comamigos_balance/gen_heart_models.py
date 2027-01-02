@@ -1,4 +1,4 @@
-"""The 48 heart items: the icon everywhere, the sculpture in the hand (client/TakenClient.java draws it). usage: python gen_heart_models.py"""
+"""The 53 heart items: the icon everywhere, the sculpture in the hand (client/TakenClient.java draws it). usage: python gen_heart_models.py"""
 import json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))

@@ -33,14 +33,27 @@ public final class Company {
     private static volatile long readAt;
     private static volatile MinecraftServer readFor;
 
+    /** For trying things out alone: the world counts this many present (0 = the real count). Forgotten when the world closes. */
+    private static volatile int pretended;
+    private static volatile MinecraftServer pretendedFor;
+
+    public static void pretend(MinecraftServer server, int n) {
+        pretended = n;
+        pretendedFor = server;
+    }
+
+    private static int pretended(MinecraftServer server) { return pretendedFor == server ? pretended : 0; }
+
     public static int size(MinecraftServer server) {
         if (server == null) return 0;
+        if (pretended(server) > 0) return pretended(server);
         return Math.max(server.getPlayerList().getPlayerCount(), recent(server));
     }
 
     /** {companions present besides the first, companions away}, with the company limited to {@code cap}. */
     public static int[] extras(MinecraftServer server, int cap) {
         if (server == null) return new int[2];
+        if (pretended(server) > 0) return new int[] {Math.min(pretended(server), cap) - 1, 0};
         int online = server.getPlayerList().getPlayerCount();
         int extra = Math.max(0, Math.min(Math.max(online, recent(server)), cap) - 1);
         int present = Math.min(extra, Math.max(0, online - 1));

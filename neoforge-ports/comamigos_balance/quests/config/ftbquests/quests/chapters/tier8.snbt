@@ -42,7 +42,7 @@
 				"&7Sete corações forjados e devorados. Nenhuma companhia chegou tão longe."
 				"&7Resta apenas a pedra viva que espera nas ilhas do End. Depois dela, a crônica termina."
 				""
-				"&6Objetivo:&r A companhia está no &eTier VIII - Divino&r. Preparem o último elixir e derrotem o &8Obsidilith&r, o boss final."
+				"&6Objetivo:&r A companhia está no &eTier VIII - Divino&r. Preparem o último elixir e derrotem o &8Obsidilith&r. Ele é só a tampa: o que dorme nele guarda o caminho até a &cForja de Corações&r."
 			]
 		}
 		{
@@ -130,18 +130,111 @@
 			title: "O Obsidilith"
 			description: [
 				"&7Nas ilhas do End, uma pedra viva espera desde antes dos anões, antes dos dragões, antes dos selos."
-				"&7O &8Obsidilith&7 não guarda tesouro nenhum. Ele é o fim."
+				"&7O &8Obsidilith&7 não guarda tesouro nenhum. Os antigos diziam que ele não guarda, tampa."
 				""
-				"&6Objetivo:&r Derrote o &8Obsidilith&r no Tier VIII. É o &cboss final&r: a vitória da companhia."
+				"&6Objetivo:&r Derrote o &8Obsidilith&r no Tier VIII. Não é o fim: quando ele cai, a pedra se abre."
 				""
 				"&8Bebam o Elixir Purificador VII antes da luta; maldição nenhuma deve entrar nessa briga."
 			]
 			hide_dependency_lines: true
 		}
 		{
-			id: "70DF3AEAD18C83B0"
+			id: "29F2D7E52ECE39E9"
 			x: 5.6d
-			y: 0.0d
+			y: -1.8d
+			shape: "diamond"
+			size: 1.5d
+			dependencies: [
+				"0179B488D5D00F0D"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:dragon_egg"
+			}
+			tasks: [
+				{
+					id: "1400DF844BE342DD"
+					type: "kill"
+					entity: "comamigos_balance:o_que_dormia_na_pedra"
+					value: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "413C419E60A9491B"
+					type: "xp"
+					xp: 4000
+				}
+				{
+					id: "18DFF57C351EBE5E"
+					type: "item"
+					item: {
+						count: 1
+						id: "comamigos_balance:loot_bag_lendaria"
+					}
+				}
+			]
+			title: "O Que Dormia na Pedra"
+			description: [
+				"&7O Obsidilith nunca foi um guardião. Era uma tampa. Quando ele cai, a pedra se abre, e o que estava dentro olha para fora pela primeira vez."
+				""
+				"&6Objetivo:&r Derrote &5O Que Dormia na Pedra&r. Ela acorda ali mesmo, assim que o Obsidilith cai: não vão embora, e não cheguem feridos."
+				"&fOnde ela morre fica uma &6rachadura&r. Ela não se fecha."
+				""
+				"&8O olhar dela queima e anda devagar: pedra grossa o segura. O que construírem contra ela, ela atira de volta."
+				"&8Ela engole quem foge para longe. Fiquem espalhados, mas nunca sozinhos."
+			]
+		}
+		{
+			id: "5D5CCB0DC9AB8A22"
+			x: 7.6d
+			y: -1.8d
+			shape: "diamond"
+			size: 2.0d
+			dependencies: [
+				"29F2D7E52ECE39E9"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:dragon_egg"
+			}
+			tasks: [
+				{
+					id: "55CBC8DAF9C2190E"
+					type: "kill"
+					entity: "comamigos_balance:a_forja_de_coracoes"
+					value: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "7B1C7D71AEC21A3D"
+					type: "xp"
+					xp: 6000
+				}
+				{
+					id: "75E3E782658A5C8C"
+					type: "item"
+					item: {
+						count: 1
+						id: "comamigos_balance:loot_bag_mitica"
+					}
+				}
+			]
+			title: "A Forja de Corações"
+			description: [
+				"&7Todo coração que esta companhia comeu foi batido na mesma bigorna. Ela ainda está acesa, e ouviu vocês chegarem."
+				""
+				"&6Objetivo:&r Atravessem a &6rachadura&r e derrotem &cA Forja de Corações&r. É o fim da crônica: a vitória da companhia."
+				""
+				"&8Ela aprende o que mais a fere, e o metal endurece contra aquilo: levem lâmina, flecha, feitiço e peso, e revezem."
+				"&8Quando o coração dela acelera sem parar, batam todos juntos: só assim ela perde o compasso. Lá dentro nada se constrói e nada se quebra."
+			]
+		}
+		{
+			id: "70DF3AEAD18C83B0"
+			x: 9.6d
+			y: -1.8d
 			shape: "gear"
 			size: 2.0d
 			icon: {
@@ -149,7 +242,7 @@
 				id: "minecraft:dragon_egg"
 			}
 			dependencies: [
-				"0179B488D5D00F0D"
+				"5D5CCB0DC9AB8A22"
 			]
 			tasks: [
 				{
@@ -180,10 +273,10 @@
 			]
 			title: "Vitória"
 			description: [
-				"&7O Obsidilith caiu, e com ele o último selo. Pela primeira vez em eras, a Forja de Corações se cala."
+				"&7A bigorna esfriou. Pela primeira vez em eras, a Forja de Corações se cala."
 				"&7Os cronistas vão gravar os nomes desta companhia nas paredes das fortalezas anãs, ao lado dos reis."
 				""
-				"&6Objetivo:&r Derrotem o &8Obsidilith&r. Depois disso, a jornada está completa: &6parabéns à companhia!"
+				"&6Objetivo:&r Calem a &cForja de Corações&r. Depois disso, a jornada está completa: &6parabéns à companhia!"
 			]
 		}
 	]

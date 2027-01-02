@@ -365,6 +365,11 @@ choccos_mobs:raccoon
 choccos_mobs:red_panda
 choccos_mobs:shrimp
 choccos_mobs:turkey
+comamigos_balance:cavaleiro_sem_juramento
+comamigos_balance:coroado_do_inverno
+comamigos_balance:guarda_da_seara
+comamigos_balance:rei_nao_posto
+comamigos_balance:sineiro_afogado
 corpse:corpse
 create:carriage_contraption
 create:contraption
@@ -1054,3 +1059,6 @@ wildernature:swift_fox
 wildernature:termite
 wildernature:turkey
 wildernature:turkey_egg
+comamigos_balance:o_peso_do_ceu
+comamigos_balance:o_que_dormia_na_pedra
+comamigos_balance:a_forja_de_coracoes

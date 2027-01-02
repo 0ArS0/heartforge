@@ -354,3 +354,116 @@ entrando num servidor de teste, não só no mundo solo.
 
 Colmeia e abelha já funcionam assim: `tier/BeeSight` pergunta ao servidor e `client/BeesOnSight` só desenha a resposta.
 O roteiro `abelhas-servidor.txt` entra num servidor de teste e fotografa as duas, mais blocos com líquido.
+
+## Construção grande com parede reta perto de lago
+
+O preenchimento de terreno do próprio jogo (`terrain_adaptation`, nas construções do tipo `jigsaw`) trabalha na caixa
+quadrada da construção. Numa construção de 70 blocos à beira de um lago, o resultado é uma parede reta de dezenas de
+blocos. As moradas dos guardiões usam um tipo nosso (`guardian/Place.java`): a terra sai da borda redonda em rampa, para
+cima ou para baixo, e o lugar é recusado se for lago ou encosta. A forma da borda está em dois lugares que têm de dizer
+a mesma coisa: `Place.java` e `looks3d/lugar.py`.
+
+## Guardião parado atrás de uma pedra
+
+No mundo plano de teste a luta ia bem; dentro da própria morada o guardião ficava preso, trocando passo por corrida a cada
+instante: cada troca recomeça o arranque, e ele nunca ganhava velocidade nem para se dar conta de que estava preso. Hoje ele
+guarda por um tempo que esbarrou e contorna (`around` em `Guardian.java`). Todo chefe novo tem de ser testado **dentro da
+construção dele** (`circulo-luta.txt`), e a construção não deve nascer em bioma que planta blocos depois dela (os espinhos
+de gelo brotavam no meio da arena).
+
+## Teste de luta em que nada acontece
+
+Três motivos que não são defeito da criatura, todos já encontrados: o mundo do cliente leve nasce no pacífico (use
+`cmd difficulty normal` no roteiro); quem ainda não escolheu origem é intocável (`[skip_initial_selection] enabled =
+true` em `_cliente/game/config/neoorigins/gameplay.toml`); e o teste de servidor mostra "has no attributes" para as
+criaturas de todos os mods, porque a checagem roda antes do registro (as nossas são provadas invocando cada uma).
+
+## Queda de corpo mole (golpe pesado) que não acontece
+
+O corpo mole é do Asterion, e ele só o aceita dentro do próprio labirinto: fora de lá o servidor marca a queda e o
+cliente a ignora, sem erro nenhum. `mixin/AsterionFallMixin` abre a exceção só enquanto uma queda pedida pelo servidor
+está começando. Ele também solta o corpo de quem está a menos de 12 blocos do fundo do mundo: no mundo plano de teste
+(chão em -60) nada acontece, então os roteiros `guardioes-derruba*` constroem um chão alto. Sem o nosso limite
+(`Felled.DOWN`, 86 batidas), quem não aperta nada ficaria caído para sempre.
+
+## Equipamento comum sumia ao se gastar
+
+O `ItemStack.hurtAndBreak` tem duas versões no NeoForge: a que recebe `ServerPlayer` só repassa para a que recebe
+`LivingEntity`, e ataque, mineração e armadura chamam esta direto. A regra "nada quebra de vez" estava na primeira, e espada
+de madeira, pedra, ferro ou ouro sumia no deployer. Ajuste em método com várias versões: confira no código qual delas o
+jogo chama, e teste gastando o item até o fim. O que não tem conserto (lixa, supercola) fica na lista
+`gasta_ate_o_fim`; sem isso, uma lixa num deployer nunca acabaria.
+
+Confira também se há uma cópia antiga do nosso jar com outro nome em `test-server/mods`: o teste pode carregar a errada.
+
+## Botão do meio do mouse fechava o jogo perto de uma caixa de ferramentas do Create
+
+Mirando em pessoa ou criatura que não tem item correspondente, o `ToolboxHandlerClient.onPickItem` do Create 6.0.10 recebe
+`null` e usa mesmo assim. O nosso `ToolboxPickMixin` troca por pilha vazia. Roteiro de teste: `caixa-de-ferramentas.txt`.
+Se o Create for atualizado, rode o roteiro sem o ajuste antes de removê-lo.
+
+## Plantação de construção gerada some em parte do terreno
+
+Trigo e outras plantas perguntam quanta luz há antes de aceitar o lugar. Na geração do mundo a luz ainda não foi
+calculada, e o encaixe do modelo no terreno faz cada bloco se conferir: o que está longe do centro é arrancado. No
+mundo plano, posto por comando, tudo aparece. Saída: `setKnownShape(true)` ao pôr o modelo (ver `guardian/Place.java`),
+com os encaixes de cerca e escada já certos no arquivo. Confira sempre a construção no terreno gerado (`HF_TERRENO`).
+
+## Escolher a raça de novo apaga o que a evolução dava ao corpo
+
+Ao escolher de novo a mesma raça, o NeoOrigins (`ActiveOriginService.applyOriginPowers`) devolve só os poderes da raça, não os
+dos estágios: a pessoa continua no estágio, sem a vida e a força dele. Visto num arquivo de jogador do servidor depois de
+duas mortes seguidas de nova escolha; quem morreu e não escolheu de novo não perdeu nada. Sair e entrar conserta.
+`tier/LineageBody.java` confere a cada 2 s e devolve o que faltar.
+
+## Golpe de criatura que não olha a altura
+
+Escolher golpe só pela distância no plano deixa qualquer pessoa em cima de três blocos a salvo. Todo golpe novo de guardião
+tem de responder a `Reach.finds`, e o salto a `Blow.air`.
+
+## "Não nasce troll"
+
+Quatro freios somados: o Ice and Fire só deixa a 10 blocos ou mais abaixo da superfície, no escuro; o pack subiu o limite de
+distância do começo do mundo de 1000 para 2500 (`dangerousDistanceLimit`, que também segura dragões); nós baixamos o peso de
+60 para 6; e a era 1 corta metade dos nascimentos. Agora o peso é o original, 60, em grupos de 1 a 2 (o original ia a 3) e o troll volta a valer a partir de
+1000 blocos (`tier/SpawnBalance.java`); dragões continuam a 2500. Roteiro de contagem: `trolls.txt`. O cliente leve usa a config
+de fábrica de cada mod, não a do pack: antes de medir, confira a config em `_cliente/game/config`.
+
+## Procurar estrutura rara para o servidor
+
+`findNearestMapStructure` (o `/locate` e a bússola antiga) roda na linha do servidor: para uma morada rara foram perto de dois
+minutos com o mundo parado. A Bússola da Forja agora procura fora dela (`guardian/PlaceSearch.java`), anel por anel, e só confere os
+candidatos no servidor. Estrutura que não aparece nunca: confira os ids dos biomas na etiqueta. Com `required: false`, um id errado
+não dá erro nenhum, só some (foi o caso de `allium_fields` e `amaranth_fields`).
+
+## "Está limpo" medido por cápsula
+
+A foice da Fome de Palha passava nas medições e atravessava palha, chapéu, capa e corvos no jogo: o corpo era medido por 20 cápsulas, com
+folga. Agora `looks3d/espantalho_livre.py` e `.js` usam o corpo inteiro em pontos, com o pano se mexendo, e escrevem a correção da
+pegada em `espantalho_foice.js`. Mudou um movimento dele, a escultura ou os ossos: gere de novo, meça com `mede`, e só então `assar`.
+
+## Janela do Crash Assistant aparecendo sozinha
+
+É o cliente de teste, não o jogo da pessoa: a janela mostra o limite de memória (3g). Nome de mod com espaço na lista do
+`cliente-leve.sh` vira dois filtros, e um filtro curto como "1" carrega o pack quase inteiro.
+
+## Árvore nascendo dentro de uma morada
+
+A mata é plantada depois das construções: todo bloco de grama ou terra a céu aberto dentro da arena pode receber uma árvore. Em
+`looks3d/lugar.py`, `square()` cobre a terra da arena com tapete de musgo e pedra musgosa. Terreno plano não mostra isso: confira com
+`HF_TERRENO`.
+
+## O jogo cai ao abrir com `duplicate key`
+
+`Map.ofEntries` e `Map.of` não aceitam a mesma chave duas vezes, e isso só aparece ao carregar, não ao compilar. Antes de acrescentar um
+chefe em `BossTrial` ou `Wake`, procure o nome dele no arquivo.
+
+## O Obsidilith deixa um pilar onde morre
+
+O que sai da pedra (`guardian/Rift.java`, `wakes`) não pode nascer no mesmo ponto: o pilar de obsidiana cresce dentro dele. Ele aparece
+até seis blocos na direção da pessoa mais perto.
+
+## A Forja de Corações depois da vitória
+
+A dimensão `a_forja` tem uma sala só. Ela volta a acender 72000 tiques depois da queda, e só quando não há ninguém lá dentro. Quem sai
+volta ao ponto em que entrou; se não houver registro, vai para onde acordaria.

@@ -1,0 +1,61 @@
+# Segunda fase: quanto menos vida resta, mais ele ataca. Tres trechos de 25 s: 45%, 20% e 5% da vida.
+# No registro: GUARDIAN ... plays <golpe> fury 0.xx. Conte os golpes de cada trecho. A cada 5 s a pessoa volta para perto dele.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 14000
+cmd difficulty normal
+cmd kill @e[type=!player]
+cmd gamemode survival
+cmd attribute @s minecraft:generic.max_health base set 1000
+cmd effect give @s minecraft:instant_health 1 20
+cmd effect give @s minecraft:resistance infinite 3 true
+cmd fill -45 0 -45 45 0 45 minecraft:grass_block
+cmd tp @s 0 1 10 180 0
+view 1
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 1 0
+wait 130
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 260 minecraft:player_attack by @s
+wait 190
+cmd data merge entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] {Health:216f}
+cmd say TRECHO 1
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 98
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 98
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 98
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 98
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 98
+cmd tp @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 0 1 0
+cmd data merge entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] {Health:96f}
+cmd say TRECHO 2
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 98
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 98
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 98
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 98
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 98
+cmd tp @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 0 1 0
+cmd data merge entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] {Health:24f}
+cmd say TRECHO 3
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 98
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 98
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+burst furia 12
+wait 98
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 98
+cmd execute at @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] run tp @s ^ ^ ^4 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 98
+cmd tp @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 0 1 0
+cmd say FIM
+quit

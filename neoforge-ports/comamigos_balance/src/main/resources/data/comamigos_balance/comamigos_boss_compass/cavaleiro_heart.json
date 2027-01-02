@@ -1,0 +1,18 @@
+{
+  "boss": "cavaleiro_heart",
+  "entity": "comamigos_balance:cavaleiro_sem_juramento",
+  "tier": 2,
+  "name": "Último da Vigília",
+  "mode": "structure",
+  "targets": [
+    "comamigos_balance:torre_ultima_chama"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:gold_block",
+  "attune_text": "O ouro esquenta na mão, e a agulha se vira para uma chama que ninguém mais alimenta.",
+  "book": [
+    "A Torre da Última Chama se ergue em campo aberto, nas planícies e nos altos varridos pelo vento. Lá em cima, um cavaleiro sem senhor ainda guarda o farol.",
+    "Vá em companhia e aprenda os avisos: cada golpe dele tem um. Pela metade da luta ele se transforma. O coração que ele deixa, esmagado, dá o óleo que o Coração do Tier III pede."
+  ],
+  "key": false
+}

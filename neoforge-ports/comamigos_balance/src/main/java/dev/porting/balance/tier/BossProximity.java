@@ -29,7 +29,7 @@ public final class BossProximity {
     static final Set<String> KEY_BOSSES = Set.of(
             "aquamirae:captain_cornelia", "irons_spellbooks:dead_king", "mowziesmobs:ferrous_wroughtnaut", "minecraft:wither",
             "cataclysm:scylla", "minecraft:ender_dragon", "asterion:minotaur", "iceandfire:fire_dragon", "iceandfire:ice_dragon",
-            "iceandfire:lightning_dragon", "bosses_of_mass_destruction:obsidilith");
+            "iceandfire:lightning_dragon", "bosses_of_mass_destruction:obsidilith", "comamigos_balance:a_forja_de_coracoes");
     static final double SENSE = 32, TOGETHER = 48;
     static final long COOLDOWN = 6000;   // 5 min per player and boss
     private static final Map<UUID, Map<UUID, Long>> LAST = new HashMap<>();

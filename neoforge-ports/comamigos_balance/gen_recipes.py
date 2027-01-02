@@ -19,6 +19,11 @@ def ing(x):
     return {"tag": x[1:]} if x.startswith('#') else {"item": x}
 
 
+def oil(who):
+    """A flask of the oil pressed out of that guardian's heart (the component says whose it is)."""
+    return {"type": "neoforge:components", "items": f'{MOD}:frasco_de_oleo_de_coracao', "components": {f'{MOD}:oleo_de': who}}
+
+
 def mods_of(obj):
     s = json.dumps(obj)
     import re
@@ -56,6 +61,7 @@ write('recipe/tier_heart/tier_heart_2.json', conditioned({
 }))
 
 # ---- Tier III: Mechanical Crafter (needs brass + precision mechanism) ----
+# One flask = half a heart of the Oathless Knight, pressed: the other half calls him again. The crafter gives the glass back.
 write('recipe/tier_heart/tier_heart_3.json', conditioned({
     "type": "create:mechanical_crafting",
     "accept_mirrored": False,
@@ -63,7 +69,7 @@ write('recipe/tier_heart/tier_heart_3.json', conditioned({
     "key": {
         "H": ing(f'{MOD}:cornelia_heart'), "P": ing('create:precision_mechanism'), "B": ing('create:brass_ingot'),
         "R": ing('#botania:runes'), "I": ing('irons_spellbooks:uncommon_ink'), "O": ing('occultism:spirit_attuned_gem'),
-        "D": ing('born_in_chaos_v1:dark_metal_ingot'), "F": ing(f'#{MOD}:faction_token_2'), "T": ing('iceandfire:troll_tusk'),
+        "D": ing('born_in_chaos_v1:dark_metal_ingot'), "F": ing(f'#{MOD}:faction_token_2'), "T": oil('cavaleiro'),
         "A": ing('aquamirae:ship_graveyard_echo'), "Q": ing('oddities:orchid_queen_carapace'),
     },
     "pattern": [
@@ -79,12 +85,13 @@ write('recipe/tier_heart/tier_heart_3.json', conditioned({
 
 
 # ---- Tiers IV..VIII: Sequenced Assembly (deployers + spout + press) ----
+# From III to VII each heart asks for a flask of the oil of one of the five who were never laid to rest, one for each age.
 def seq(tier, base, steps, loops=1):
     inc = f'{MOD}:incomplete_tier_heart_{tier}'
     sequence = []
     for kind, x in steps:
         if kind == 'deploy':
-            sequence.append({"type": "create:deploying", "ingredients": [{"item": inc}, ing(x)], "results": [{"id": inc}]})
+            sequence.append({"type": "create:deploying", "ingredients": [{"item": inc}, x if isinstance(x, dict) else ing(x)], "results": [{"id": inc}]})
         elif kind == 'fill':
             fluid, amount = x
             sequence.append({"type": "create:filling", "ingredients": [{"item": inc},
@@ -104,20 +111,25 @@ def seq(tier, base, steps, loops=1):
 seq(4, f'{MOD}:dead_king_heart', [
     ('deploy', 'botania:elementium_ingot'), ('deploy', 'irons_spellbooks:rare_ink'),
     ('deploy', 'cataclysm:ancient_metal_ingot'), ('deploy', 'occultism:iesnium_ingot'),
-    ('deploy', f'#{MOD}:faction_token_3'), ('fill', ('create_enchantment_industry:experience', 100)), ('press', None)])
+    ('deploy', f'#{MOD}:faction_token_3'), ('fill', ('create_enchantment_industry:experience', 100)),
+    ('deploy', oil('sineiro')), ('press', None)])
 seq(5, f'{MOD}:wither_heart', [
     ('deploy', 'minecraft:netherite_ingot'), ('deploy', 'occultism:afrit_essence'), ('deploy', 'cataclysm:ignitium_ingot'),
     ('deploy', 'irons_spellbooks:epic_ink'), ('deploy', 'born_in_chaos_v1:krampus_horn'), ('deploy', 'mowziesmobs:ice_crystal'),
-    ('deploy', 'mythsandlegends:infernum_ingot'), ('deploy', f'{MOD}:minotaur_heart'), ('press', None)])
+    ('deploy', 'mythsandlegends:infernum_ingot'), ('deploy', f'{MOD}:minotaur_heart'),
+    ('deploy', oil('coroado')), ('press', None)])
 seq(6, f'#{MOD}:dragon_hearts', [
     ('deploy', 'botania:terrasteel_ingot'), ('deploy', 'occultism:marid_essence'), ('deploy', 'cataclysm:cursium_ingot'),
-    ('deploy', f'#{MOD}:dragonsteel_ingots'), ('deploy', 'irons_spellbooks:epic_ink'), ('press', None)])
+    ('deploy', f'#{MOD}:dragonsteel_ingots'), ('deploy', 'irons_spellbooks:epic_ink'),
+    ('deploy', oil('espantalho')), ('press', None)])
 seq(7, f'{MOD}:scylla_heart', [
     ('deploy', 'botania:gaia_ingot'), ('deploy', 'irons_spellbooks:legendary_ink'), ('deploy', 'cataclysm:essence_of_the_storm'),
-    ('deploy', 'cataclysm:abyssal_sacrifice'), ('deploy', 'minecraft:nether_star'), ('press', None)])
+    ('deploy', 'cataclysm:abyssal_sacrifice'), ('deploy', 'minecraft:nether_star'),
+    ('deploy', oil('rei')), ('press', None)])
 seq(8, f'{MOD}:ender_dragon_heart', [
     ('deploy', 'minecraft:dragon_breath'), ('deploy', 'irons_spellbooks:dragonskin'), ('deploy', 'cataclysm:void_core'),
-    ('deploy', 'darkdoppelganger:doppelganger_ring'), ('deploy', f'#{MOD}:ancient_wills'), ('press', None)])
+    ('deploy', 'darkdoppelganger:doppelganger_ring'), ('deploy', f'#{MOD}:ancient_wills'),
+    ('deploy', oil('atlante')), ('press', None)])
 print('recipes written')
 
 # Elixir Purificador I..VII: brewed on the Brewing Stand (see ElixirBrewing.java), no crafting recipes.

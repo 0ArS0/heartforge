@@ -1,0 +1,75 @@
+# poco posto inteiro no chao, visto de perto, de longe e de cima; quem mora ali desperta, cai, e a agua volta.
+cmd gamemode creative
+cmd difficulty normal
+fly on
+cmd time set 12300
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd weather clear
+cmd kill @e[type=!player]
+cmd fill -46 -61 -46 0 -61 0 minecraft:sandstone
+cmd fill -46 -61 0 0 -61 46 minecraft:sandstone
+cmd fill 0 -61 -46 46 -61 0 minecraft:sandstone
+cmd fill 0 -61 0 46 -61 46 minecraft:sandstone
+cmd place template comamigos_balance:guardian/poco -42 -60 -42
+wait 60
+hud off
+cmd tp @s -2 -56 27 176 -6
+fly on
+wait 45
+shot poco-entrada
+cmd tp @s 3 -57.5 12 170 -8
+fly on
+wait 45
+shot poco-dentro
+cmd tp @s -8 -57.5 -4 200 -28
+fly on
+wait 45
+shot poco-gigante
+cmd tp @s 20 -55 10 120 8
+fly on
+wait 45
+shot poco-jarros
+cmd tp @s 34 -28 34 135 40
+fly on
+wait 45
+shot poco-cima
+cmd tp @s 26 -54 -8 150 -10
+fly on
+wait 45
+shot poco-canal
+cmd time set 14000
+cmd tp @s -2 -56 27 176 -6
+fly on
+wait 45
+shot poco-noite
+cmd time set 12300
+cmd tp @s 0 -58 15 180 0
+wait 20
+cmd gamemode survival
+cmd effect give @s minecraft:resistance infinite 4 true
+walk on
+wait 25
+walk off
+wait 90
+view 1
+wait 30
+shot poco-desperta
+view 0
+cmd gamemode creative
+fly on
+cmd tp @s 9 -55 14 148 8
+fly on
+cmd damage @e[type=comamigos_balance:rei_nao_posto,limit=1] 3000 minecraft:player_attack by @s
+wait 40
+burst poco-meio 6
+wait 200
+cmd damage @e[type=comamigos_balance:rei_nao_posto,limit=1] 3000 minecraft:player_attack by @s
+burst poco-queda 16
+wait 520
+shot poco-depois
+cmd tp @s 34 -28 34 135 40
+fly on
+wait 60
+shot poco-depois-cima
+quit

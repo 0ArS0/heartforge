@@ -1,0 +1,13 @@
+{
+  "type": "comamigos_balance:a_forja",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "comamigos_balance:a_forja",
+      "lakes": false,
+      "features": false,
+      "layers": [],
+      "structure_overrides": []
+    }
+  }
+}

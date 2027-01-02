@@ -1,0 +1,40 @@
+# So a Capela Afogada, a mais rara das cinco, de quatro lugares.
+cmd gamemode creative
+cmd gamerule doMobSpawning false
+cmd time set 6000
+fly on
+wait 40
+cmd tp @s 0 250 0
+wait 100
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"sineiro_heart",heartforge_name:"sineiro"}]
+wait 10
+hold on
+wait 5
+hold off
+wait 60
+cmd tp @s 6000 250 -6000
+wait 100
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"sineiro_heart",heartforge_name:"sineiro"}]
+wait 10
+hold on
+wait 5
+hold off
+wait 60
+cmd tp @s -6000 250 6000
+wait 100
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"sineiro_heart",heartforge_name:"sineiro"}]
+wait 10
+hold on
+wait 5
+hold off
+wait 60
+cmd tp @s 6000 250 6000
+wait 100
+cmd item replace entity @s weapon.mainhand with comamigos_balance:boss_compass_attuned[minecraft:custom_data={heartforge_boss:"sineiro_heart",heartforge_name:"sineiro"}]
+wait 10
+hold on
+wait 5
+hold off
+wait 60
+wait 200
+quit

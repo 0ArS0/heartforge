@@ -1,0 +1,51 @@
+# As maos do Peso do Ceu depois que ele larga a estrela, e a morte dos tres ultimos: todos viram po; da Pedra fica a rachadura acesa.
+cmd gamemode creative
+cmd time set 14000
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd weather clear
+cmd kill @e[type=!player]
+cmd tp @s 7 -59.5 12 150 -12
+wait 60
+hud off
+cmd summon comamigos_balance:o_peso_do_ceu 0 -60 0 {Repeat:"solto"}
+wait 75
+shot mao-solto
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:o_peso_do_ceu 0 -60 0 {Repeat:"martelo"}
+wait 20
+burst mao-martelo 8
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:o_peso_do_ceu 0 -60 0 {Repeat:"larga"}
+wait 110
+burst mao-larga-a 6
+wait 60
+burst mao-larga-b 8
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:o_peso_do_ceu 0 -60 0 {Repeat:"queda"}
+wait 285
+shot queda-ceu-1
+wait 25
+shot queda-ceu-2
+wait 15
+shot queda-ceu-3
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:o_que_dormia_na_pedra 0 -60 0 {Repeat:"queda"}
+wait 200
+shot queda-pedra-0
+wait 60
+shot queda-pedra-1
+wait 32
+shot queda-pedra-2
+wait 15
+shot queda-pedra-3
+wait 20
+shot queda-pedra-4
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:a_forja_de_coracoes 0 -60 0 {Repeat:"queda"}
+wait 275
+shot queda-forja-1
+wait 25
+shot queda-forja-2
+wait 15
+shot queda-forja-3

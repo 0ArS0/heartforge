@@ -1,0 +1,53 @@
+# A segunda fase lutando: abaixo da metade da vida ele se transforma e usa o que e so dela. O registro (GUARDIAN) traz cada golpe e quem acertou.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 14000
+cmd weather clear
+cmd difficulty normal
+cmd kill @e[type=!player]
+cmd gamemode survival
+cmd attribute @s minecraft:generic.max_health base set 1000
+cmd effect give @s minecraft:instant_health 1 20
+cmd effect give @s minecraft:saturation infinite 1 true
+cmd effect give @s minecraft:night_vision infinite 1 true
+# chao alto e cercado: o Asterion nao derruba ninguem a menos de 12 blocos do fundo do mundo
+cmd fill -45 0 -45 45 0 45 minecraft:grass_block
+cmd tp @s 0 1 16 180 0
+view 1
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 1 0
+wait 180
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 300 minecraft:player_attack by @s
+wait 60
+burst cav2-a 4
+wait 200
+burst cav2-b 16
+wait 300
+cmd tp @s 0 1 20 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 60
+burst cav2-c 16
+wait 200
+cmd give @s minecraft:golden_apple 8
+hold on
+wait 200
+hold off
+cmd tp @s 0 1 20 facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 200
+shot cav2-fim
+cmd kill @e[type=!player]
+cmd effect give @s minecraft:instant_health 1 20
+cmd tp @s 0 1 12 180 0
+cmd summon comamigos_balance:sineiro_afogado 0 1 0
+wait 190
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 300 minecraft:player_attack by @s
+wait 60
+burst sin2-a 4
+wait 200
+burst sin2-b 16
+wait 300
+cmd tp @s 0 1 20 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 60
+burst sin2-c 16
+wait 400
+shot sin2-fim
+quit

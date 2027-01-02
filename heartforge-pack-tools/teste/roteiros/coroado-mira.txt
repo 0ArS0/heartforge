@@ -1,0 +1,38 @@
+# Golpe de verdade (botao) na cabeca, no peito e na garupa do Coroado: cada linha GUARDIAN "takes" e um golpe que entrou; no ar, nenhum.
+cmd gamemode survival
+cmd gamerule doMobSpawning false
+cmd time set 1000
+cmd kill @e[type=!player]
+cmd summon comamigos_balance:coroado_do_inverno 0 -60 0 {Repeat:"vigilia"}
+wait 40
+cmd say ALVO cabeca
+cmd execute anchored eyes run tp @s 0 -60 4.9 facing 0 -55.8 3.6
+wait 15
+tap key.attack
+wait 30
+tap key.attack
+wait 30
+tap key.attack
+wait 30
+tap key.attack
+wait 30
+tap key.attack
+wait 30
+tap key.attack
+wait 15
+cmd say ALVO garupa
+cmd execute anchored eyes run tp @s 0 -60 -4.6 facing 0 -58.0 -2.4
+wait 15
+tap key.attack
+wait 15
+cmd say ALVO peito
+cmd execute anchored eyes run tp @s 3.4 -60 0 facing 0 -58.0 0
+wait 15
+tap key.attack
+wait 15
+cmd say ALVO ar
+cmd execute anchored eyes run tp @s 0 -60 9.5 facing 0 -57.0 4.2
+wait 15
+tap key.attack
+wait 15
+quit

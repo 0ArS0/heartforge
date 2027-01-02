@@ -69,6 +69,7 @@ Dom e maldição de cada um. A força do dom cresce pouco com a era do chefe; a 
 | Frostmaw | 4 | A cada 4 s, um golpe firme solta uma rajada de gelo que fere e atrasa quem está em volta do alvo. | O sono não te descansa: você acorda fraco por 2 min. |
 | Krampus | 4 | Um em cada cinco inimigos que você mata larga algo a mais. | Ele cobra o presente: a cada amanhecer, 3 de fome a menos. |
 | Amarok | 6 | Você corre 10% mais, e outros 10% à noite. | Ferido, você uiva sem querer e chama os inimigos a até 24 blocos. |
+| Inverno Cativo | 4 | Abaixo de 40% da vida, o inverno sai do seu peito: quem está a até 5 blocos congela por 2 s. Repousa 90 s. | O que passou pelo fogo já não te serve: carne e peixe assados alimentam 30% menos. |
 | Umvuthi | 5 | Sob o sol aberto, meio coração volta a cada 6 s. | No escuro total, a luz do peito te entrega: os inimigos a até 24 blocos te enxergam. |
 | Sirok, o Verme da Areia | 3 | Você cava terra e areia duas vezes e meia mais rápido. | Seu passo é pesado: agachar não esconde mais você. |
 
@@ -82,6 +83,7 @@ Dom e maldição de cada um. A força do dom cresce pouco com a era do chefe; a 
 | Leviatã | 6 | Na água, você resiste a 15% do dano. | Fora dela, a sede chega duas vezes mais rápido. |
 | Nerakyss, o Kraken | 6 | Agache e chame o Vazio mirando um inimigo a até 8 blocos: um tentáculo o arrasta até você. Repousa 30 s. | Barco nenhum te aguenta: em 5 s ele te larga na água. |
 | Serpente Marinha | 6 | Você nada 30% mais rápido. | Fogo te fere 25% mais. |
+| Sino dos Afogados | 3 | O inimigo que você derruba dobra o sino: você e os companheiros a até 12 blocos recuperam 1 coração. Repousa 20 s. | Depois da badalada os braços pesam: por 4 s, seus golpes ferem 20% menos. |
 
 ### Fogo
 
@@ -91,8 +93,10 @@ Dom e maldição de cada um. A força do dom cresce pouco com a era do chefe; a 
 | Monstruosidade de Netherite | 4 | Nada te empurra. | Você anda 10% mais devagar, e 20% na chuva. |
 | Sentinela Chamuscada | 4 | Fogo e lava ferem só metade. | Seus passos deixam cinza, e os inimigos te percebem de 30% mais longe. |
 | Ashlord | 4 | Fogo não te fere, e a lava fere só metade. Ali corre sangue: você pode ser mordido. | Carne e peixe crus queimam na sua mão: só desce o que passou pelo fogo. |
+| Forja | 8 | Cada golpe certeiro, sem 3 s de pausa, acelera o compasso: o seguinte fere 3% mais, até 18%. | Perdido o compasso, o ferro esfria: por 6 s seus golpes ferem 15% menos. |
 | Eco de Tyros | 5 | Com menos de metade da vida, você fere 15% mais. | Cada golpe dado nesse estado também gasta a sua fome. |
 | Abaddon | 6 | Você fere 12% mais, sempre. | Toda cura chega 20% menor. |
+| Último da Vigília | 3 | Com um companheiro a até 12 blocos, tudo te fere 12% menos. | Sem ninguém por perto, tudo te fere 10% mais. |
 
 ### Morte
 
@@ -109,6 +113,7 @@ Dom e maldição de cada um. A força do dom cresce pouco com a era do chefe; a 
 | Lich do Pavor | 5 | Mortos-vivos comuns te ignoram até você ferir um deles. | Nenhum fogo te aquece: em lugar gelado, o frio pesa nas pernas e embaça a vista. |
 | Rainha do Pavor | 6 | Quem te fere de perto fica lento por 2 s. | O calor do Nether e do deserto tira 2 corações enquanto durar. |
 | Remanescente Antigo | 3 | Areia nenhuma te atrasa, e você ganha 2 de armadura. | Seu corpo só se refaz sozinho quando você está parado. |
+| Rei da Última Gota | 5 | Abaixo de 30% da vida, quem te fere de perto afunda na areia e não sai do lugar por 2 s. Repousa 15 s. | Sua garganta é pó: tudo o que você bebe demora o dobro para descer. |
 
 ### Pedra e metal
 
@@ -119,6 +124,7 @@ Dom e maldição de cada um. A força do dom cresce pouco com a era do chefe; a 
 | Manopla do Nether | 4 | Cada quarto golpe é um soco que arremessa. | Mãos pesadas: o arco demora 25% mais para armar. |
 | Tongbi, o Escultor | 5 | Pedra se quebra na sua mão vazia como sob uma picareta. | Você cai como pedra: a queda fere 50% mais. |
 | Construto de Engrenagens | 5 | Cada inimigo morto conserta um pouco o que está na sua mão. | Você precisa de corda: um dia inteiro sem pó de redstone na bolsa e o passo emperra, 15% mais lento. |
+| Peso do Céu | 7 | Caia agachado de 4 blocos ou mais e você pousa como a estrela: a queda não te fere, e quem está a até 4 blocos leva 3 corações e voa longe. Repousa 30 s. | O céu ainda pesa nos seus ombros: seus saltos são mais baixos, e a queda de quem não se agacha fere 30% mais. |
 | Arauto | 6 | Agache e chame o Vazio mirando um inimigo a até 20 blocos: um raio de 4 corações o atinge. Repousa 45 s. | Depois do raio você superaquece: 5 s de passo muito pesado. |
 
 ### Seiva
@@ -129,6 +135,7 @@ Dom e maldição de cada um. A força do dom cresce pouco com a era do chefe; a 
 | Guardião de Gaia | 5 | De pé sobre a grama e sem lutar, meio coração volta a cada 6 s. | Longe do verde, no Nether, no Fim ou debaixo da terra, seu corpo não se refaz sozinho. |
 | Flor do Vazio | 5 | Espinhos: quem te fere de perto leva 15% de volta. | Você desabrocha: ao cair abaixo de metade da vida, o próprio veneno te toma por 4 s. |
 | Rainha das Orquídeas | 2 | Você salta mais alto, e as abelhas por perto te defendem. | Na neve e no frio, seus golpes perdem 15% da força. |
+| Fome de Palha | 4 | Parado por 3 s, você é só palha: as criaturas te notam de um terço da distância. | Palha queima: o fogo te fere 30% mais. |
 
 ### Vazio
 
@@ -138,6 +145,7 @@ Dom e maldição de cada um. A força do dom cresce pouco com a era do chefe; a 
 | Guardião do Ender | 7 | Projéteis ferem 20% menos. | Cada salto de pérola custa 2 corações, sem tirar os 2 últimos. |
 | Warden | 7 | No escuro, você sente quem se move a até 16 blocos. | Em lugar claro, a vista escurece. |
 | Doppelganger Sombrio | 7 | A cada 90 s, um golpe erra você e acerta a sombra. | Uma vez por noite, a sua sombra se ergue e te ataca. |
+| Que Dormia na Pedra | 8 | O que atiram em você pela frente volta a quem atirou. Repousa 8 s. | Depois de cada uma o olho se fecha: por 4 s você mal enxerga e anda devagar. |
 | Obsidilith | 8 | Parado, nada te empurra e você ganha 4 de armadura. | Você não nada: na água, afunda. |
 
 ### O que mudou em relação ao plano, e por quê

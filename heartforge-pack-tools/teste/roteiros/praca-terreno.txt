@@ -1,0 +1,11 @@
+# A Praca Onde o Ceu Caiu no mundo de verdade (HF_TERRENO): onde nasce, como assenta, quem espera nela.
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd weather clear
+cmd gamemode spectator
+cmd locate structure comamigos_balance:praca_onde_o_ceu_caiu
+wait 60
+cmd execute in minecraft:overworld run locate biome minecraft:birch_forest
+wait 20
+quit

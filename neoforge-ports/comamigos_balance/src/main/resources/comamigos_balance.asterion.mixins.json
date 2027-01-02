@@ -8,5 +8,8 @@
   },
   "mixins": [
     "AsterionRecipesMixin"
+  ],
+  "client": [
+    "AsterionFallMixin"
   ]
 }

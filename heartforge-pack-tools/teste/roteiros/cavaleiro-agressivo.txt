@@ -1,0 +1,297 @@
+# O Cavaleiro na primeira fase contra quem fica na frente batendo, e depois contra quem bate e recua.
+# No registro, GUARDIAN traz cada golpe escolhido, "answers" (o descanso que ele interrompeu) e cada acerto com o dano.
+# "TRECHO 1" e "TRECHO 2" separam as duas partes; cada uma dura cerca de 30 segundos.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 1000
+cmd weather clear
+cmd difficulty normal
+cmd kill @e[type=!player]
+cmd gamemode survival
+cmd attribute @s minecraft:generic.max_health base set 1000
+cmd effect give @s minecraft:instant_health 1 20
+cmd effect give @s minecraft:saturation infinite 1 true
+cmd tp @s 0 -60 12 180 0
+view 1
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 -60 0
+wait 130
+cmd say TRECHO 1
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+burst frente 20
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 8
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd effect give @s minecraft:instant_health 1 20
+cmd say TRECHO 2
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+burst recua 20
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd tp @s ~ ~ ~ facing entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+walk on
+wait 9
+walk off
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 1 minecraft:player_attack by @s
+holdkey key.back
+wait 16
+holdkey off
+wait 9
+cmd say FIM
+quit

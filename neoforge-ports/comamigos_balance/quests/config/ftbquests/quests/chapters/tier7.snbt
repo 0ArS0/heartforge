@@ -14,7 +14,7 @@
 		{
 			id: "22C27622F8FE5EB6"
 			x: 0.0d
-			y: 0.8d
+			y: 1.6d
 			shape: "hexagon"
 			size: 1.25d
 			dependencies: [
@@ -291,6 +291,60 @@
 			]
 		}
 		{
+			id: "28B1FEE6C6CD1D4A"
+			x: 2.0d
+			y: 3.2d
+			dependencies: [
+				"22C27622F8FE5EB6"
+			]
+			icon: {
+				count: 1
+				id: "comamigos_balance:frasco_de_oleo_de_coracao"
+			}
+			tasks: [
+				{
+					id: "091AB36D3EF9CDFA"
+					type: "kill"
+					entity: "comamigos_balance:o_peso_do_ceu"
+					value: 1L
+				}
+				{
+					id: "58C509C007A25A3B"
+					type: "item"
+					item: {
+						count: 1
+						id: "comamigos_balance:frasco_de_oleo_de_coracao"
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "658BEACCA78A5EB6"
+					type: "xp"
+					xp: 1400
+				}
+				{
+					id: "03EAEB12C7EDC7E5"
+					type: "item"
+					item: {
+						count: 1
+						id: "comamigos_balance:loot_bag_lendaria"
+					}
+				}
+			]
+			title: "O Peso do Céu"
+			description: [
+				"&7Ele era a muralha de uma cidade. Na noite em que o céu caiu, levantou-se e segurou. A cidade acabou mesmo assim, e ninguém lhe disse que podia soltar."
+				""
+				"&6Objetivo:&r Derrote o &3Peso do Céu&r, na &3Praça Onde o Céu Caiu&r das matas claras, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+				"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Peso do Céu é ingrediente do Coração VIII."
+				""
+				"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com tijolos de pedra talhados)."
+				"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+			]
+		}
+		{
 			id: "60684D5F6F027A94"
 			x: 8.4d
 			y: -1.8d
@@ -349,7 +403,7 @@
 		{
 			id: "36414FB4B13EE5AB"
 			x: 2.0d
-			y: 3.6d
+			y: 5.200000000000001d
 			shape: "rsquare"
 			dependencies: [
 				"22C27622F8FE5EB6"
@@ -392,7 +446,7 @@
 		{
 			id: "4BA670228063678E"
 			x: 10.4d
-			y: 0.8d
+			y: 1.6d
 			shape: "gear"
 			size: 1.75d
 			icon: {
@@ -402,6 +456,7 @@
 			dependencies: [
 				"56BB1B52ED6947B8"
 				"687D2974A015567B"
+				"28B1FEE6C6CD1D4A"
 				"60684D5F6F027A94"
 			]
 			tasks: [
@@ -435,7 +490,7 @@
 				"&7O último coração forjado. Depois dele não há mais selos, só o que espera nas ilhas."
 				""
 				"&6Objetivo:&r Em &6Sequenced Assembly&r, forje o &cCoração do Tier VIII&r com:"
-				"&fCoração do Dragão do Fim + sopro do dragão, pele de dragão, núcleo do vazio, anel do Doppelganger, uma Vontade Ancestral (qualquer) e prensa."
+				"&fCoração do Dragão do Fim + sopro do dragão, pele de dragão, núcleo do vazio, anel do Doppelganger, uma Vontade Ancestral (qualquer), um frasco do óleo do Peso do Céu e prensa."
 				""
 				"&8A ordem exata das etapas está no livro de receitas."
 			]
@@ -443,7 +498,7 @@
 		{
 			id: "7DC7ED3CB1245DBE"
 			x: 12.4d
-			y: 0.8d
+			y: 1.6d
 			shape: "heart"
 			size: 1.5d
 			dependencies: [
@@ -485,7 +540,7 @@
 		{
 			id: "7447CAF0F4954789"
 			x: 2.0d
-			y: 5.4d
+			y: 7.000000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -543,7 +598,7 @@
 		{
 			id: "1922EFBB35C085D2"
 			x: 3.6d
-			y: 5.4d
+			y: 7.000000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -601,7 +656,7 @@
 		{
 			id: "2626B565DAD20AAD"
 			x: 5.2d
-			y: 5.4d
+			y: 7.000000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1

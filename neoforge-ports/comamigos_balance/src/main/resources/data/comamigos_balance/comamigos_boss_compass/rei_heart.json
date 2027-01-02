@@ -1,0 +1,18 @@
+{
+  "boss": "rei_heart",
+  "entity": "comamigos_balance:rei_nao_posto",
+  "tier": 6,
+  "name": "Rei da Última Gota",
+  "mode": "structure",
+  "targets": [
+    "comamigos_balance:poco_do_fim_da_estrada"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:golden_helmet",
+  "attune_text": "A coroa pesa mais do que devia, e a agulha segue passos que ainda marcham na areia.",
+  "book": [
+    "O Poço do Fim da Estrada seca no meio dos desertos. É lá que o andor chega todos os dias, e nunca pousa.",
+    "São muitos braços e um só rei. O coração que ele deixa, esmagado, dá o óleo que o Coração do Tier VII pede."
+  ],
+  "key": false
+}

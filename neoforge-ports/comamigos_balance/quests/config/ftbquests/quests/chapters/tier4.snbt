@@ -14,7 +14,7 @@
 		{
 			id: "3AF83DB296D42789"
 			x: 0.0d
-			y: 1.6d
+			y: 2.4000000000000004d
 			shape: "hexagon"
 			size: 1.25d
 			dependencies: [
@@ -427,6 +427,60 @@
 			]
 		}
 		{
+			id: "76DAC37E5F0E3002"
+			x: 2.0d
+			y: 4.800000000000001d
+			dependencies: [
+				"3AF83DB296D42789"
+			]
+			icon: {
+				count: 1
+				id: "comamigos_balance:frasco_de_oleo_de_coracao"
+			}
+			tasks: [
+				{
+					id: "484302AC9914060D"
+					type: "kill"
+					entity: "comamigos_balance:coroado_do_inverno"
+					value: 1L
+				}
+				{
+					id: "509570C9DA4313A8"
+					type: "item"
+					item: {
+						count: 1
+						id: "comamigos_balance:frasco_de_oleo_de_coracao"
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "1C45F59AC9A40362"
+					type: "xp"
+					xp: 800
+				}
+				{
+					id: "5FC5EEC8A2206F4F"
+					type: "item"
+					item: {
+						count: 1
+						id: "comamigos_balance:loot_bag_rara"
+					}
+				}
+			]
+			title: "O Inverno Cativo"
+			description: [
+				"&7No meio das pedras onde os antigos gravavam os seus mortos, uma fera coroada de gelo guarda nomes que mais ninguém sabe ler."
+				""
+				"&6Objetivo:&r Derrote o &bInverno Cativo&r, no &bCírculo dos Nomes&r das terras nevadas, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+				"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Inverno Cativo é ingrediente do Coração V."
+				""
+				"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com um bloco de neve)."
+				"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+			]
+		}
+		{
 			id: "3D58FFD6591DE8F0"
 			x: 11.600000000000001d
 			y: -1.8d
@@ -488,7 +542,7 @@
 		{
 			id: "442776AE09B63766"
 			x: 2.0d
-			y: 5.200000000000001d
+			y: 6.800000000000001d
 			shape: "rsquare"
 			dependencies: [
 				"3AF83DB296D42789"
@@ -531,7 +585,7 @@
 		{
 			id: "0BDF6EE846E0F704"
 			x: 13.600000000000001d
-			y: 1.6d
+			y: 2.4000000000000004d
 			shape: "gear"
 			size: 1.75d
 			icon: {
@@ -542,6 +596,7 @@
 				"1F41AA82C98B574E"
 				"0565AC7F751304BA"
 				"15918B580F6BBEFE"
+				"76DAC37E5F0E3002"
 				"3D58FFD6591DE8F0"
 			]
 			tasks: [
@@ -575,7 +630,7 @@
 				"&7Fogo de gênio, gelo de fera e o sangue negro do Wither: o quinto coração já nasce de mau humor."
 				""
 				"&6Objetivo:&r Em &6Sequenced Assembly&r, forje o &cCoração do Tier V&r com:"
-				"&fCoração do Wither + netherite, essência de afrit, ignitium, tinta épica, chifre do Krampus, cristal de gelo do Frostmaw, infernum e prensa."
+				"&fCoração do Wither + netherite, essência de afrit, ignitium, tinta épica, chifre do Krampus, cristal de gelo do Frostmaw, infernum, Coração do Minotauro, frasco do óleo do Inverno Cativo e prensa."
 				""
 				"&8A ordem exata das etapas está no livro de receitas."
 			]
@@ -583,7 +638,7 @@
 		{
 			id: "1C979661703F338B"
 			x: 15.600000000000001d
-			y: 1.6d
+			y: 2.4000000000000004d
 			shape: "heart"
 			size: 1.5d
 			dependencies: [
@@ -625,7 +680,7 @@
 		{
 			id: "3EBC268EA4DF79AA"
 			x: 2.0d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -683,7 +738,7 @@
 		{
 			id: "35FC8118FF207F59"
 			x: 3.6d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -741,7 +796,7 @@
 		{
 			id: "4E38D98ADA452B09"
 			x: 5.2d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -799,7 +854,7 @@
 		{
 			id: "6FD8D5E9F0432D44"
 			x: 6.800000000000001d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -857,7 +912,7 @@
 		{
 			id: "517634A75BC2A3EF"
 			x: 8.4d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -915,7 +970,7 @@
 		{
 			id: "618FE5FFE8994B67"
 			x: 10.0d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -973,7 +1028,7 @@
 		{
 			id: "44020034C3154FF9"
 			x: 2.0d
-			y: 8.600000000000001d
+			y: 10.200000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1

@@ -1,0 +1,50 @@
+# Os golpes novos do Sineiro, um a um (nada aqui luta: "Repeat" repete um movimento).
+cmd gamemode creative
+cmd time set 13500
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd weather clear
+cmd kill @e[type=!player]
+cmd effect give @s minecraft:night_vision infinite 0 true
+cmd fill -24 -61 -24 24 -61 24 minecraft:mud_bricks
+cmd tp @s 9 -58.5 6 124 4
+fly on
+hud off
+wait 40
+cmd kill @e[type=!player]
+wait 5
+cmd summon comamigos_balance:sineiro_afogado 0 -60 0 {Repeat:"tapa"}
+wait 3
+burst tapa 5
+wait 37
+cmd kill @e[type=!player]
+wait 5
+cmd summon comamigos_balance:sineiro_afogado 0 -60 0 {Repeat:"pisao"}
+wait 3
+burst pisao 5
+wait 37
+cmd kill @e[type=!player]
+wait 5
+cmd summon comamigos_balance:sineiro_afogado 0 -60 -2 {Repeat:"ombro"}
+wait 3
+burst ombro 6
+wait 42
+cmd kill @e[type=!player]
+wait 5
+cmd summon comamigos_balance:sineiro_afogado 0 -60 -6 {Repeat:"tombo"}
+wait 16
+burst tombo 12
+wait 72
+cmd kill @e[type=!player]
+wait 5
+cmd summon comamigos_balance:sineiro_afogado 0 -60 0 {Repeat:"ressaca"}
+wait 3
+burst ressaca 11
+wait 67
+cmd kill @e[type=!player]
+wait 5
+cmd summon comamigos_balance:sineiro_afogado 0 -60 -10 {Repeat:"corrida"}
+wait 20
+burst corrida 5
+wait 37
+quit

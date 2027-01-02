@@ -1,0 +1,21 @@
+# poco no terreno de verdade (HF_TERRENO=12345): a borda encontra a terra?
+cmd gamemode spectator
+cmd time set 1000
+cmd gamerule doDaylightCycle false
+cmd weather clear
+hud off
+cmd tp @s -3672 130 -4424 180 90
+wait 260
+cmd execute positioned -3672 0 -4424 positioned over world_surface run tp @s ~50 ~40 ~50 135 35
+wait 160
+shot poco-terreno-1
+cmd execute positioned -3672 0 -4424 positioned over world_surface run tp @s ~-50 ~40 ~50 225 35
+wait 160
+shot poco-terreno-2
+cmd execute positioned -3672 0 -4424 positioned over world_surface run tp @s ~50 ~30 ~-50 45 30
+wait 160
+shot poco-terreno-3
+cmd execute positioned -3672 0 -4424 positioned over world_surface run tp @s ~0 ~14 ~60 180 12
+wait 160
+shot poco-terreno-4
+quit

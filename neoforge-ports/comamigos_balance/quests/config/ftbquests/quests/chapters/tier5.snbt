@@ -14,7 +14,7 @@
 		{
 			id: "791A9052F59DE32F"
 			x: 0.0d
-			y: 1.6d
+			y: 2.4000000000000004d
 			shape: "hexagon"
 			size: 1.25d
 			dependencies: [
@@ -290,6 +290,60 @@
 			]
 		}
 		{
+			id: "276E4F1E096AB675"
+			x: 2.0d
+			y: 4.800000000000001d
+			dependencies: [
+				"791A9052F59DE32F"
+			]
+			icon: {
+				count: 1
+				id: "comamigos_balance:frasco_de_oleo_de_coracao"
+			}
+			tasks: [
+				{
+					id: "47104946871F1C4D"
+					type: "kill"
+					entity: "comamigos_balance:guarda_da_seara"
+					value: 1L
+				}
+				{
+					id: "450BB5EA97E6B8A7"
+					type: "item"
+					item: {
+						count: 1
+						id: "comamigos_balance:frasco_de_oleo_de_coracao"
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "6113BBEE5183A2B4"
+					type: "xp"
+					xp: 1000
+				}
+				{
+					id: "4DCD1B885A4E78F8"
+					type: "item"
+					item: {
+						count: 1
+						id: "comamigos_balance:loot_bag_epica"
+					}
+				}
+			]
+			title: "A Fome de Palha"
+			description: [
+				"&7Puseram-no no campo para espantar os corvos. Os donos morreram, o trigo ficou de pé, e os corvos agora obedecem a ele."
+				""
+				"&6Objetivo:&r Derrote a &eFome de Palha&r, na &eSeara que Ninguém Colheu&r dos campos abertos, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+				"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo da Fome de Palha é ingrediente do Coração VI."
+				""
+				"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com um fardo de feno)."
+				"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+			]
+		}
+		{
 			id: "6E5BC4E73642998A"
 			x: 8.4d
 			y: -1.8d
@@ -327,7 +381,7 @@
 		{
 			id: "67387B857B926A36"
 			x: 2.0d
-			y: 5.200000000000001d
+			y: 6.800000000000001d
 			shape: "rsquare"
 			dependencies: [
 				"791A9052F59DE32F"
@@ -370,7 +424,7 @@
 		{
 			id: "3FEA7BBF3C6948A1"
 			x: 10.4d
-			y: 1.6d
+			y: 2.4000000000000004d
 			shape: "gear"
 			size: 1.75d
 			icon: {
@@ -381,6 +435,7 @@
 				"4D076125A894B7DF"
 				"3D4DAEF652956E0E"
 				"2D90CAAE4B8C48CC"
+				"276E4F1E096AB675"
 				"6E5BC4E73642998A"
 			]
 			tasks: [
@@ -414,7 +469,7 @@
 				"&7Um coração de dragão nunca para de bater; a esteira só o convence a bater no ritmo da companhia."
 				""
 				"&6Objetivo:&r Em &6Sequenced Assembly&r, forje o &cCoração do Tier VI&r com:"
-				"&fcoração de dragão + terrasteel, essência de marid, cursium, aço de dragão, tinta épica e prensa."
+				"&fcoração de dragão + terrasteel, essência de marid, cursium, aço de dragão, tinta épica, frasco do óleo da Fome de Palha e prensa."
 				""
 				"&8A ordem exata das etapas está no livro de receitas."
 			]
@@ -422,7 +477,7 @@
 		{
 			id: "218EBD5226C3D37F"
 			x: 12.4d
-			y: 1.6d
+			y: 2.4000000000000004d
 			shape: "heart"
 			size: 1.5d
 			dependencies: [
@@ -464,7 +519,7 @@
 		{
 			id: "72CF1892F430BC85"
 			x: 2.0d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -522,7 +577,7 @@
 		{
 			id: "06A7D1D9EF4231AF"
 			x: 3.6d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -580,7 +635,7 @@
 		{
 			id: "5DA2304854904B36"
 			x: 5.2d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -638,7 +693,7 @@
 		{
 			id: "2AC140B9517B1F8C"
 			x: 6.800000000000001d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -696,7 +751,7 @@
 		{
 			id: "77F3B9EEAD9A9754"
 			x: 8.4d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -754,7 +809,7 @@
 		{
 			id: "050BFEFF0CB20505"
 			x: 10.0d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -812,7 +867,7 @@
 		{
 			id: "00F04C7D479A84E2"
 			x: 2.0d
-			y: 8.600000000000001d
+			y: 10.200000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -870,7 +925,7 @@
 		{
 			id: "6983E7FF8C8D50AC"
 			x: 3.6d
-			y: 8.600000000000001d
+			y: 10.200000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1

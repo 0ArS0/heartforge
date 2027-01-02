@@ -1,0 +1,16 @@
+# Capelas (e poco) vistas de perto no terreno do pack; o mundo e o da variavel HF_TERRENO.
+cmd gamerule sendCommandFeedback false
+cmd gamemode spectator
+cmd gamerule doMobSpawning false
+cmd time set 5000
+cmd weather clear
+wait 40
+cmd tp @s 1000 180 -632 0 60
+wait 240
+cmd execute positioned 1000 0 -632 positioned over motion_blocking_no_leaves run tp @s ~ ~24 ~-44 0 24
+wait 160
+shot capela991-sul
+cmd execute positioned 1000 0 -632 positioned over motion_blocking_no_leaves run tp @s ~40 ~22 ~ 90 24
+wait 80
+shot capela991-oeste
+quit

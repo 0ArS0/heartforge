@@ -1,0 +1,12 @@
+# As construcoes nascendo no terreno de verdade. Rodar com HF_TERRENO=<semente>.
+cmd gamemode spectator
+cmd time set 1000
+cmd gamerule doDaylightCycle false
+cmd weather clear
+hud off
+wait 60
+cmd locate structure comamigos_balance:torre_ultima_chama
+cmd locate structure comamigos_balance:capela_afogada
+cmd execute in minecraft:overworld run locate structure minecraft:village_plains
+wait 20
+quit

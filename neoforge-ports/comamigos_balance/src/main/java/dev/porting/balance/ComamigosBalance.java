@@ -28,6 +28,8 @@ public class ComamigosBalance {
         ModItems.register(modBus);
         dev.porting.balance.tier.DragonRoars.register(modBus);
         dev.porting.balance.tier.Lair.register(modBus);   // Coração de Brasa: o covil do Dracônico
+        dev.porting.balance.guardian.Guardians.register(modBus);   // os guardiões dos lugares mortos
+        dev.porting.balance.guardian.Wake.register(modBus);        // a vigília que os levanta de novo: candeia, óleo de coração
         dev.porting.balance.statue.BossStatue.register(modBus);   // estátuas-troféu dos chefes
         dev.porting.balance.tier.AncientSaplings.register(modBus);   // mudas das árvores gigantes do Bosque Exuberante (bétulas e carvalho)
         if (ModList.get().isLoaded("ftbquests") && ModList.get().isLoaded("ftbteams"))
@@ -98,6 +100,7 @@ public class ComamigosBalance {
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.DraconicEruption.register(NeoForge.EVENT_BUS);
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.WingDash.register(NeoForge.EVENT_BUS);   // Dracônico: Impulso Alar
         if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.LineageMemories.register(NeoForge.EVENT_BUS);   // evoluir por lembranças vividas, não por abates
+        if (ModList.get().isLoaded("neoorigins")) dev.porting.balance.tier.LineageBody.register(NeoForge.EVENT_BUS);   // o que a raça e a evolução dão ao corpo volta se faltar
         dev.porting.balance.tier.Burdens.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.Omen.register(NeoForge.EVENT_BUS);
         dev.porting.balance.tier.LootShares.register(NeoForge.EVENT_BUS);
@@ -127,6 +130,8 @@ public class ComamigosBalance {
             dev.porting.balance.client.WeightTooltip.register(NeoForge.EVENT_BUS);
             dev.porting.balance.client.CompassClient.register(modBus);
             dev.porting.balance.client.BossStatueClient.register(modBus);
+            dev.porting.balance.client.GuardianClient.register(modBus, NeoForge.EVENT_BUS);   // os guardiões: corpo, peso dos passos, som
+            dev.porting.balance.client.VigilClient.register(modBus);
             dev.porting.balance.client.LairClient.register(modBus);
             if (System.getProperty("heartforge.photo") != null)      // ferramenta de teste: dorme no jogo normal
                 dev.porting.balance.client.PhotoRig.register(NeoForge.EVENT_BUS, System.getProperty("heartforge.photo"));

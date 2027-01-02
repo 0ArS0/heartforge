@@ -43,6 +43,14 @@
   "O sangue que você tomou adormece.",
   "O sangue que você tomou adormece."
  ],
+ "comamigos_balance.taken.atlante.curse": [
+  "O céu ainda pesa nos seus ombros: seus saltos são mais baixos, e a queda de quem não se agacha fere 30% mais.",
+  "O céu ainda pesa nos seus ombros: seus saltos são mais baixos, e a queda de quem não se agacha fere 30% mais."
+ ],
+ "comamigos_balance.taken.atlante.gift": [
+  "Caia agachado de 4 blocos ou mais e você pousa como a estrela: a queda não te fere, e quem está a até 4 blocos leva 3 corações e voa longe. Repousa 30 s.",
+  "Caia agachado de 4 blocos ou mais e você pousa como a estrela: a queda não te fere, e quem está a até 4 blocos leva 3 corações e voa longe. Repousa 30 s."
+ ],
  "comamigos_balance.taken.awake": [
   "O sangue que dormia acorda.",
   "O sangue que dormia acorda."
@@ -74,6 +82,14 @@
  "comamigos_balance.taken.bonescaller.gift": [
   "A cada 60 s, um inimigo que você mata se ergue como esqueleto e luta por você durante 30 s.",
   "A cada 60 s, um inimigo que você mata se ergue como esqueleto e luta por você durante 30 s."
+ ],
+ "comamigos_balance.taken.cavaleiro.curse": [
+  "Sem ninguém por perto, tudo te fere 10% mais.",
+  "Sem ninguém por perto, tudo te fere 10% mais."
+ ],
+ "comamigos_balance.taken.cavaleiro.gift": [
+  "Com um companheiro a até 12 blocos, tudo te fere 12% menos.",
+  "Com um companheiro a até 12 blocos, tudo te fere 12% menos."
  ],
  "comamigos_balance.taken.chord": [
   "Acorde: %s",
@@ -175,6 +191,14 @@
   "Você respira debaixo da água.",
   "Você respira debaixo da água."
  ],
+ "comamigos_balance.taken.coroado.curse": [
+  "O que passou pelo fogo já não te serve: carne e peixe assados alimentam 30% menos.",
+  "O que passou pelo fogo já não te serve: carne e peixe assados alimentam 30% menos."
+ ],
+ "comamigos_balance.taken.coroado.gift": [
+  "Abaixo de 40% da vida, o inverno sai do seu peito: quem está a até 5 blocos congela por 2 s. Repousa 90 s.",
+  "Abaixo de 40% da vida, o inverno sai do seu peito: quem está a até 5 blocos congela por 2 s. Repousa 90 s."
+ ],
  "comamigos_balance.taken.cyclops.curse": [
   "Você só enxerga bem no centro: o que vem dos lados e das costas fere 15% mais.",
   "Você só enxerga bem no centro: o que vem dos lados e das costas fere 15% mais."
@@ -247,6 +271,14 @@
   "Projéteis ferem 20% menos.",
   "Projéteis ferem 20% menos."
  ],
+ "comamigos_balance.taken.espantalho.curse": [
+  "Palha queima: o fogo te fere 30% mais.",
+  "Palha queima: o fogo te fere 30% mais."
+ ],
+ "comamigos_balance.taken.espantalho.gift": [
+  "Parado por 3 s, você é só palha: as criaturas te notam de um terço da distância.",
+  "Parado por 3 s, você é só palha: as criaturas te notam de um terço da distância."
+ ],
  "comamigos_balance.taken.feel": [
   "Sentir os corações do peito (segure)",
   "Sentir os corações do peito (segure)"
@@ -254,6 +286,14 @@
  "comamigos_balance.taken.fits": [
   "Há lugar no peito.",
   "Há lugar no peito."
+ ],
+ "comamigos_balance.taken.forja.curse": [
+  "Perdido o compasso, o ferro esfria: por 6 s seus golpes ferem 15% menos.",
+  "Perdido o compasso, o ferro esfria: por 6 s seus golpes ferem 15% menos."
+ ],
+ "comamigos_balance.taken.forja.gift": [
+  "Cada golpe certeiro, sem 3 s de pausa, acelera o compasso: o seguinte fere 3% mais, até 18%.",
+  "Cada golpe certeiro, sem 3 s de pausa, acelera o compasso: o seguinte fere 3% mais, até 18%."
  ],
  "comamigos_balance.taken.frostmaw.curse": [
   "O sono não te descansa: você acorda fraco por 2 min.",
@@ -447,9 +487,25 @@
   "Você salta mais alto, e as abelhas por perto te defendem.",
   "Você salta mais alto, e as abelhas por perto te defendem."
  ],
+ "comamigos_balance.taken.pedra.curse": [
+  "Depois de cada uma o olho se fecha: por 4 s você mal enxerga e anda devagar.",
+  "Depois de cada uma o olho se fecha: por 4 s você mal enxerga e anda devagar."
+ ],
+ "comamigos_balance.taken.pedra.gift": [
+  "O que atiram em você pela frente volta a quem atirou. Repousa 8 s.",
+  "O que atiram em você pela frente volta a quem atirou. Repousa 8 s."
+ ],
  "comamigos_balance.taken.raw": [
   "Cru, isto queima na sua mão.",
   "Cru, isto queima na sua mão."
+ ],
+ "comamigos_balance.taken.rei.curse": [
+  "Sua garganta é pó: tudo o que você bebe demora o dobro para descer.",
+  "Sua garganta é pó: tudo o que você bebe demora o dobro para descer."
+ ],
+ "comamigos_balance.taken.rei.gift": [
+  "Abaixo de 30% da vida, quem te fere de perto afunda na areia e não sai do lugar por 2 s. Repousa 15 s.",
+  "Abaixo de 30% da vida, quem te fere de perto afunda na areia e não sai do lugar por 2 s. Repousa 15 s."
  ],
  "comamigos_balance.taken.rest": [
   "O coração repousa por mais %s s.",
@@ -510,6 +566,14 @@
  "comamigos_balance.taken.sign": [
   "O que bate no peito",
   "O que bate no peito"
+ ],
+ "comamigos_balance.taken.sineiro.curse": [
+  "Depois da badalada os braços pesam: por 4 s, seus golpes ferem 20% menos.",
+  "Depois da badalada os braços pesam: por 4 s, seus golpes ferem 20% menos."
+ ],
+ "comamigos_balance.taken.sineiro.gift": [
+  "O inimigo que você derruba dobra o sino: você e os companheiros a até 12 blocos recuperam 1 coração. Repousa 20 s.",
+  "O inimigo que você derruba dobra o sino: você e os companheiros a até 12 blocos recuperam 1 coração. Repousa 20 s."
  ],
  "comamigos_balance.taken.sneak": [
   "Este coração serve à forja. Agache para tomá-lo mesmo assim.",

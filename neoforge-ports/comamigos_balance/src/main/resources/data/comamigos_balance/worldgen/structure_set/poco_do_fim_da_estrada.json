@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "comamigos_balance:poco_do_fim_da_estrada",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 26,
+    "separation": 10,
+    "salt": 418203921
+  }
+}

@@ -1,0 +1,54 @@
+# Mira no Cavaleiro montado: cada "ALVO" diz onde o golpe foi mirado. Linha "horse" so pode vir depois dos que dizem cavalo, flanco ou garupa (sao cinco).
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 1000
+cmd weather clear
+cmd difficulty normal
+cmd kill @e[type=!player]
+cmd gamemode survival
+cmd attribute @s minecraft:generic.max_health base set 1000
+cmd effect give @s minecraft:instant_health 1 20
+cmd effect give @s minecraft:saturation infinite 1 true
+cmd fill -45 0 -45 45 0 45 minecraft:grass_block
+cmd gamemode creative
+cmd say MIRA
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 1 0 {Repeat:"vigilia"}
+wait 20
+cmd execute anchored eyes run tp @s 0 1 3.5 facing 0 4.0 -0.2
+cmd say ALVO cavaleiro de frente
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 6 minecraft:player_attack by @s
+wait 12
+cmd execute anchored eyes run tp @s 0 1 3.5 facing 0 2.7 1
+cmd say ALVO peito do cavalo
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 6 minecraft:player_attack by @s
+wait 12
+cmd execute anchored eyes run tp @s 0 1 4 facing 0 3.8 2
+cmd say ALVO cabeca do cavalo
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 6 minecraft:player_attack by @s
+wait 12
+cmd execute anchored eyes run tp @s 3.5 1 0 facing 0 4 -0.2
+cmd say ALVO cavaleiro de lado
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 6 minecraft:player_attack by @s
+wait 12
+cmd execute anchored eyes run tp @s 3.5 1 -0.9 facing 0 2.3 -0.9
+cmd say ALVO flanco do cavalo
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 6 minecraft:player_attack by @s
+wait 12
+cmd execute anchored eyes run tp @s 0 1 -3.5 facing 0 2.6 -1
+cmd say ALVO garupa
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 6 minecraft:player_attack by @s
+wait 12
+cmd execute anchored eyes run tp @s 0 1 -3.5 facing 0 4.3 -0.2
+cmd say ALVO costas do cavaleiro
+cmd damage @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] 6 minecraft:player_attack by @s
+wait 12
+cmd say ALVO flecha no cavaleiro
+cmd summon minecraft:arrow 5 4.2 -0.2 {Motion:[-2.0,0.05,0.0]}
+wait 22
+cmd say ALVO flecha no cavalo
+cmd summon minecraft:arrow 5 2.4 -0.9 {Motion:[-2.0,0.05,0.0]}
+wait 22
+cmd kill @e[type=!player]
+cmd say FIM
+quit

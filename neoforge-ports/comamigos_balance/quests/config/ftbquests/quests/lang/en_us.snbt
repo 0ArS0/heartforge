@@ -257,12 +257,6 @@
 		""
 		"&6Objetivo:&r Consiga uma &5Gema Sintonizada&r. Ingrediente do Coração III."
 	]
-	"quest.6C9CB1287D415BE6.title": "Presa de Troll"
-	"quest.6C9CB1287D415BE6.quest_desc": [
-		"&7Trolls não caçam por fome; caçam por tédio. Uma presa de troll prova que alguém os divertiu primeiro."
-		""
-		"&6Objetivo:&r Derrote um troll (florestas, montanhas e neve) e pegue uma &6Presa de Troll&r. Ingrediente do Coração III."
-	]
 	"quest.32E56D57387FA8A5.title": "Metal Sombrio"
 	"quest.32E56D57387FA8A5.quest_desc": [
 		"&7As criaturas do Caos carregam no corpo um metal escuro que nenhuma mina produz."
@@ -283,6 +277,16 @@
 		"&6Objetivo:&r Derrote a &dRainha das Orquídeas&r (Bosses Oddities) e junte &d2 Carapaças da Rainha&r. Ingrediente do Coração III."
 		""
 		"&8A Bússola da Forja encontra o santuário. Ela fica mais rápida e mais forte na metade da vida e de novo perto do fim."
+	]
+	"quest.4DF7E73AA8C6782A.title": "O Último da Vigília"
+	"quest.4DF7E73AA8C6782A.quest_desc": [
+		"&7Na Torre da Última Chama, um cavaleiro ainda monta guarda a um juramento que já não lembra. O coração dele arde por dentro, e o que arde pode ser vertido."
+		""
+		"&6Objetivo:&r Derrote o &6Último da Vigília&r, na &6Torre da Última Chama&r, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+		"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Último da Vigília é ingrediente do Coração III."
+		""
+		"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com um bloco de ouro)."
+		"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
 	]
 	"quest.0B0D6CAF2F6BB19E.title": "O Fantasma da Capitã Cornelia"
 	"quest.0B0D6CAF2F6BB19E.quest_desc": [
@@ -305,7 +309,7 @@
 		"&7Desta vez o coração é grande demais para uma bacia. Nove braços de ferro o montam, peça por peça."
 		""
 		"&6Objetivo:&r No &6Mechanical Crafter&r, forje o &cCoração do Tier III&r com:"
-		"&fCoração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, presa de troll, eco do cemitério e item de facção II."
+		"&fCoração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, frasco do óleo do Último da Vigília, eco do cemitério e item de facção II."
 		""
 		"&8Quantidades exatas no livro de receitas."
 	]
@@ -371,6 +375,16 @@
 		""
 		"&6Objetivo:&r Junte &62 Lingotes de Metal Antigo&r; neste mundo eles só saem do &6Mixer aquecido&r. Ingrediente do Coração IV."
 	]
+	"quest.710103BF0E50CC9C.title": "O Sino dos Afogados"
+	"quest.710103BF0E50CC9C.quest_desc": [
+		"&7A capela afundou na baixada com o sineiro dentro. Nas noites sem vento ainda se ouve o sino, e ninguém que foi ver quem o toca voltou para contar."
+		""
+		"&6Objetivo:&r Derrote o &3Sino dos Afogados&r, na &3Capela Afogada&r das baixadas e dos pântanos, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+		"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Sino dos Afogados é ingrediente do Coração IV."
+		""
+		"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com um sino)."
+		"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+	]
 	"quest.48B95C90608F35DE.title": "O Rei Morto"
 	"quest.48B95C90608F35DE.quest_desc": [
 		"&7Nas &8Catacumbas&7, um rei se deitou para morrer e mudou de ideia."
@@ -390,7 +404,7 @@
 		"&7Primeira montagem em sequência: o coração percorre a esteira, recebe cada ingrediente e sai prensado e quente."
 		""
 		"&6Objetivo:&r Em &6Sequenced Assembly&r, forje o &cCoração do Tier IV&r com:"
-		"&fCoração do Rei Morto + elementium, tinta rara, metal antigo, iesnium, item de facção III, experiência líquida (pelo spout) e prensa."
+		"&fCoração do Rei Morto + elementium, tinta rara, metal antigo, iesnium, item de facção III, experiência líquida (pelo spout), frasco do óleo do Sino dos Afogados e prensa."
 		""
 		"&8A ordem exata das etapas está no livro de receitas."
 	]
@@ -487,6 +501,16 @@
 		""
 		"&8Um Mecanismo de Antikythera (coração do mar, fragmentos de eco, conchas de náutilo e bússola) aponta o portal e, lá dentro, o próximo passo."
 	]
+	"quest.76DAC37E5F0E3002.title": "O Inverno Cativo"
+	"quest.76DAC37E5F0E3002.quest_desc": [
+		"&7No meio das pedras onde os antigos gravavam os seus mortos, uma fera coroada de gelo guarda nomes que mais ninguém sabe ler."
+		""
+		"&6Objetivo:&r Derrote o &bInverno Cativo&r, no &bCírculo dos Nomes&r das terras nevadas, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+		"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Inverno Cativo é ingrediente do Coração V."
+		""
+		"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com um bloco de neve)."
+		"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+	]
 	"quest.3D58FFD6591DE8F0.title": "O Wither"
 	"quest.3D58FFD6591DE8F0.quest_desc": [
 		"&7O &8Wither&7 não nasce: é invocado, por tolos ou por heróis. A companhia terá de ser as duas coisas."
@@ -508,7 +532,7 @@
 		"&7Fogo de gênio, gelo de fera e o sangue negro do Wither: o quinto coração já nasce de mau humor."
 		""
 		"&6Objetivo:&r Em &6Sequenced Assembly&r, forje o &cCoração do Tier V&r com:"
-		"&fCoração do Wither + netherite, essência de afrit, ignitium, tinta épica, chifre do Krampus, cristal de gelo do Frostmaw, infernum e prensa."
+		"&fCoração do Wither + netherite, essência de afrit, ignitium, tinta épica, chifre do Krampus, cristal de gelo do Frostmaw, infernum, Coração do Minotauro, frasco do óleo do Inverno Cativo e prensa."
 		""
 		"&8A ordem exata das etapas está no livro de receitas."
 	]
@@ -574,6 +598,16 @@
 		""
 		"&6Objetivo:&r Faça um &5Lingote de Cursium&r no &6Mixer aquecido&r. Ingrediente do Coração VI."
 	]
+	"quest.276E4F1E096AB675.title": "A Fome de Palha"
+	"quest.276E4F1E096AB675.quest_desc": [
+		"&7Puseram-no no campo para espantar os corvos. Os donos morreram, o trigo ficou de pé, e os corvos agora obedecem a ele."
+		""
+		"&6Objetivo:&r Derrote a &eFome de Palha&r, na &eSeara que Ninguém Colheu&r dos campos abertos, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+		"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo da Fome de Palha é ingrediente do Coração VI."
+		""
+		"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com um fardo de feno)."
+		"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+	]
 	"quest.6E5BC4E73642998A.title": "O Dragão"
 	"quest.6E5BC4E73642998A.quest_desc": [
 		"&7Nenhum coração do reino bate mais forte que o de um dragão adulto."
@@ -593,7 +627,7 @@
 		"&7Um coração de dragão nunca para de bater; a esteira só o convence a bater no ritmo da companhia."
 		""
 		"&6Objetivo:&r Em &6Sequenced Assembly&r, forje o &cCoração do Tier VI&r com:"
-		"&fcoração de dragão + terrasteel, essência de marid, cursium, aço de dragão, tinta épica e prensa."
+		"&fcoração de dragão + terrasteel, essência de marid, cursium, aço de dragão, tinta épica, frasco do óleo da Fome de Palha e prensa."
 		""
 		"&8A ordem exata das etapas está no livro de receitas."
 	]
@@ -655,6 +689,16 @@
 		""
 		"&8Guardem uma segunda estrela: o último Elixir Purificador também pede uma."
 	]
+	"quest.6C163B55ABD9AB8D.title": "O Rei da Última Gota"
+	"quest.6C163B55ABD9AB8D.quest_desc": [
+		"&7Morreu de sede a caminho de casa, e os que levavam o andor nunca receberam ordem de parar. Ainda o carregam."
+		""
+		"&6Objetivo:&r Derrote o &6Rei da Última Gota&r, no &6Poço do Fim da Estrada&r dos desertos, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+		"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Rei da Última Gota é ingrediente do Coração VII."
+		""
+		"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com um elmo de ouro)."
+		"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+	]
 	"quest.39C6AF5E97EDBC1C.title": "Scylla"
 	"quest.39C6AF5E97EDBC1C.quest_desc": [
 		"&7Na cidade afundada, &9Scylla&7 dá ordens às tempestades. Os raios caem onde ela aponta."
@@ -673,7 +717,7 @@
 		"&7O sétimo coração é feito de tempestade, abismo e raiz. Quem o comer vai ouvir o mar dentro dos pulmões."
 		""
 		"&6Objetivo:&r Em &6Sequenced Assembly&r, forje o &cCoração do Tier VII&r com:"
-		"&fCoração de Scylla + lingote de Gaia, tinta lendária, essência da tempestade, sacrifício abissal, estrela do Nether e prensa."
+		"&fCoração de Scylla + lingote de Gaia, tinta lendária, essência da tempestade, sacrifício abissal, estrela do Nether, frasco do óleo do Rei da Última Gota e prensa."
 		""
 		"&8A ordem exata das etapas está no livro de receitas."
 	]
@@ -742,6 +786,16 @@
 		"&6Feitos a cumprir:"
 		"[{\"translate\": \"advancement.botania:gaiaGuardianHardmode\", \"fallback\": \"At the Mercy of a Dream\", \"color\": \"yellow\"}, {\"text\": \": Invoque e derrote um Guardião de Gaia fortalecido no Ritual de Gaia II\", \"color\": \"gray\"}]"
 	]
+	"quest.28B1FEE6C6CD1D4A.title": "O Peso do Céu"
+	"quest.28B1FEE6C6CD1D4A.quest_desc": [
+		"&7Ele era a muralha de uma cidade. Na noite em que o céu caiu, levantou-se e segurou. A cidade acabou mesmo assim, e ninguém lhe disse que podia soltar."
+		""
+		"&6Objetivo:&r Derrote o &3Peso do Céu&r, na &3Praça Onde o Céu Caiu&r das matas claras, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+		"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Peso do Céu é ingrediente do Coração VIII."
+		""
+		"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com tijolos de pedra talhados)."
+		"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+	]
 	"quest.60684D5F6F027A94.title": "O Dragão do Fim"
 	"quest.60684D5F6F027A94.quest_desc": [
 		"&7O Dragão do Fim das histórias antigas era só um aviso. Este, reforçado pelo vazio, é a lição."
@@ -760,7 +814,7 @@
 		"&7O último coração forjado. Depois dele não há mais selos, só o que espera nas ilhas."
 		""
 		"&6Objetivo:&r Em &6Sequenced Assembly&r, forje o &cCoração do Tier VIII&r com:"
-		"&fCoração do Dragão do Fim + sopro do dragão, pele de dragão, núcleo do vazio, anel do Doppelganger, uma Vontade Ancestral (qualquer) e prensa."
+		"&fCoração do Dragão do Fim + sopro do dragão, pele de dragão, núcleo do vazio, anel do Doppelganger, uma Vontade Ancestral (qualquer), um frasco do óleo do Peso do Céu e prensa."
 		""
 		"&8A ordem exata das etapas está no livro de receitas."
 	]
@@ -778,7 +832,7 @@
 		"&7Sete corações forjados e devorados. Nenhuma companhia chegou tão longe."
 		"&7Resta apenas a pedra viva que espera nas ilhas do End. Depois dela, a crônica termina."
 		""
-		"&6Objetivo:&r A companhia está no &eTier VIII - Divino&r. Preparem o último elixir e derrotem o &8Obsidilith&r, o boss final."
+		"&6Objetivo:&r A companhia está no &eTier VIII - Divino&r. Preparem o último elixir e derrotem o &8Obsidilith&r. Ele é só a tampa: o que dorme nele guarda o caminho até a &cForja de Corações&r."
 	]
 	"quest.5198DB6539E0C7C3.title": "Elixir Purificador VII"
 	"quest.5198DB6539E0C7C3.quest_desc": [
@@ -791,22 +845,41 @@
 	"quest.0179B488D5D00F0D.title": "O Obsidilith"
 	"quest.0179B488D5D00F0D.quest_desc": [
 		"&7Nas ilhas do End, uma pedra viva espera desde antes dos anões, antes dos dragões, antes dos selos."
-		"&7O &8Obsidilith&7 não guarda tesouro nenhum. Ele é o fim."
+		"&7O &8Obsidilith&7 não guarda tesouro nenhum. Os antigos diziam que ele não guarda, tampa."
 		""
-		"&6Objetivo:&r Derrote o &8Obsidilith&r no Tier VIII. É o &cboss final&r: a vitória da companhia."
+		"&6Objetivo:&r Derrote o &8Obsidilith&r no Tier VIII. Não é o fim: quando ele cai, a pedra se abre."
 		""
 		"&8Bebam o Elixir Purificador VII antes da luta; maldição nenhuma deve entrar nessa briga."
 	]
+	"quest.29F2D7E52ECE39E9.title": "O Que Dormia na Pedra"
+	"quest.29F2D7E52ECE39E9.quest_desc": [
+		"&7O Obsidilith nunca foi um guardião. Era uma tampa. Quando ele cai, a pedra se abre, e o que estava dentro olha para fora pela primeira vez."
+		""
+		"&6Objetivo:&r Derrote &5O Que Dormia na Pedra&r. Ela acorda ali mesmo, assim que o Obsidilith cai: não vão embora, e não cheguem feridos."
+		"&fOnde ela morre fica uma &6rachadura&r. Ela não se fecha."
+		""
+		"&8O olhar dela queima e anda devagar: pedra grossa o segura. O que construírem contra ela, ela atira de volta."
+		"&8Ela engole quem foge para longe. Fiquem espalhados, mas nunca sozinhos."
+	]
+	"quest.5D5CCB0DC9AB8A22.title": "A Forja de Corações"
+	"quest.5D5CCB0DC9AB8A22.quest_desc": [
+		"&7Todo coração que esta companhia comeu foi batido na mesma bigorna. Ela ainda está acesa, e ouviu vocês chegarem."
+		""
+		"&6Objetivo:&r Atravessem a &6rachadura&r e derrotem &cA Forja de Corações&r. É o fim da crônica: a vitória da companhia."
+		""
+		"&8Ela aprende o que mais a fere, e o metal endurece contra aquilo: levem lâmina, flecha, feitiço e peso, e revezem."
+		"&8Quando o coração dela acelera sem parar, batam todos juntos: só assim ela perde o compasso. Lá dentro nada se constrói e nada se quebra."
+	]
 	"quest.70DF3AEAD18C83B0.title": "Vitória"
 	"quest.70DF3AEAD18C83B0.quest_desc": [
-		"&7O Obsidilith caiu, e com ele o último selo. Pela primeira vez em eras, a Forja de Corações se cala."
+		"&7A bigorna esfriou. Pela primeira vez em eras, a Forja de Corações se cala."
 		"&7Os cronistas vão gravar os nomes desta companhia nas paredes das fortalezas anãs, ao lado dos reis."
 		""
-		"&6Objetivo:&r Derrotem o &8Obsidilith&r. Depois disso, a jornada está completa: &6parabéns à companhia!"
+		"&6Objetivo:&r Calem a &cForja de Corações&r. Depois disso, a jornada está completa: &6parabéns à companhia!"
 	]
 	"quest.10814A7B91977A1A.title": "Desafios"
 	"quest.10814A7B91977A1A.quest_desc": [
-		"&7A campanha leva a companhia até o Obsidilith. Os desafios são outra coisa: feitos que ninguém pede, que dão trabalho"
+		"&7A campanha leva a companhia até a Forja de Corações. Os desafios são outra coisa: feitos que ninguém pede, que dão trabalho"
 		"&7de verdade e que pagam como trabalho de verdade. Bolsas raras e acima, brasas de talento, às vezes um Tomo do Esquecimento."
 		""
 		"&7Na linha do meio, o &dgrande feito&7 de cada seção: o mais duro dela. Abaixo, os &6desafios&7. Acima, os &adesafios simples&7."
@@ -1095,6 +1168,7 @@
 	"quest.3040031B8FB3CD1B.quest_subtitle": "&6Desafio"
 	"quest.3040031B8FB3CD1B.quest_desc": [
 		"&7Os trolls viram pedra ao sol. O Colosso Ferroso já é de ferro. Nenhum dos dois entende o recado na primeira vez."
+		"&7Eles moram no fundo das cavernas, sob florestas, montanhas e neve, longe de onde o mundo começou."
 		""
 		"&6Desafio:&r Derrote &610 trolls&r e o &6Colosso Ferroso&r duas vezes."
 	]

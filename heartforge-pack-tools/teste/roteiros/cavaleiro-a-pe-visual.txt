@@ -1,0 +1,86 @@
+# Os dois corpos do Cavaleiro vistos de perto: a cena em que o cavalo cai, e cada movimento dele a pe. Depois, a volta para casa: ele dorme e o cavalo volta.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 1000
+cmd weather clear
+cmd difficulty normal
+cmd kill @e[type=!player]
+cmd gamemode creative
+cmd fill -45 0 -45 45 0 45 minecraft:grass_block
+cmd tp @s 7 1.5 5 125 -2
+fly on
+hud off
+view 0
+wait 20
+cmd kill @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 4
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 1 0 {Repeat:"desmonta"}
+cmd tp @s 9 2.5 6 facing 0 2 2
+wait 3
+wait 45
+burst desmonta 20
+wait 60
+cmd kill @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 4
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 1 0 {Afoot:1b,Repeat:"vigilia"}
+cmd tp @s 7 1.5 5 facing 0 2.4 0
+wait 3
+burst vigilia 8
+wait 20
+cmd kill @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 4
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 1 0 {Afoot:1b,Repeat:"galope"}
+cmd tp @s 7 1.5 5 facing 0 2.4 0
+wait 3
+burst galope 8
+wait 20
+cmd kill @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 4
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 1 0 {Afoot:1b,Repeat:"talho"}
+cmd tp @s 7 1.5 5 facing 0 2.4 0
+wait 3
+burst talho 8
+wait 40
+cmd kill @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 4
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 1 0 {Afoot:1b,Repeat:"escudo"}
+cmd tp @s 7 1.5 5 facing 0 2.4 0
+wait 3
+burst escudo 8
+wait 40
+cmd kill @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 4
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 1 0 {Afoot:1b,Repeat:"varrida"}
+cmd tp @s 7 1.5 5 facing 0 2.4 0
+wait 3
+burst varrida 8
+wait 50
+cmd kill @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 4
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 1 0 {Afoot:1b,Repeat:"quebra"}
+cmd tp @s 7 1.5 5 facing 0 2.4 0
+wait 3
+burst quebra 8
+wait 60
+cmd kill @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+wait 4
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 1 0 {Afoot:1b,Repeat:"juramento"}
+cmd tp @s 7 1.5 5 facing 0 2.4 0
+wait 3
+burst juramento 8
+wait 110
+cmd kill @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1]
+cmd say VOLTA
+cmd gamemode survival
+cmd summon comamigos_balance:cavaleiro_sem_juramento 0 1 0 {Afoot:1b,Health:440f}
+wait 110
+shot luta_ape
+cmd gamemode creative
+cmd tp @s 0 1.5 12 180 0
+wait 330
+shot voltou
+cmd data get entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] Afoot
+cmd data get entity @e[type=comamigos_balance:cavaleiro_sem_juramento,limit=1] Steed
+cmd say FIM
+quit

@@ -103,7 +103,7 @@ public final class TakenGifts {
     static final String COUNTS = "taken";                      // counters that outlive a relog, inside FallenHeart.data
     private static final int DAY = 24000;
     private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("comamigos_balance", "taken_heart");
-    private static final TagKey<Item> RAW_MEAT = food("raw_meat"), RAW_FISH = food("raw_fish");
+    private static final TagKey<Item> RAW_MEAT = food("raw_meat"), RAW_FISH = food("raw_fish"), COOKED_MEAT = food("cooked_meat"), COOKED_FISH = food("cooked_fish");
     private static final Map<UUID, St> STATES = new HashMap<>();
     private static final Map<UUID, Shade> SHADES = new HashMap<>();
     private static final String SHADE = "hf_shade";
@@ -114,10 +114,10 @@ public final class TakenGifts {
         final Set<UUID> struck = new HashSet<>();
         Vec3 last = Vec3.ZERO;
         float strength = 1;
-        long struckAt, undeadUntil, fever, steam;
+        long struckAt, undeadUntil, fever, steam, tolled, beatAt, cold;
         final Set<UUID> blind = new HashSet<>();
         boolean wet;
-        int target = -1, still, run, chased, blows, mirror, boat, sun;
+        int target = -1, still, run, chased, blows, mirror, boat, sun, beat;
     }
 
     private record Shade(Mob body, UUID owner, long until, boolean foe) {}
@@ -187,6 +187,11 @@ public final class TakenGifts {
 
     private static boolean enemy(ServerPlayer p, LivingEntity e) {
         return e instanceof Enemy && e.isAlive() && !(e instanceof OwnableEntity) && !p.isAlliedTo(e) && !SHADES.containsKey(e.getUUID());
+    }
+
+    /** Who fights by his side: other people alive within 12 blocks. */
+    private static List<ServerPlayer> company(ServerPlayer p) {
+        return p.serverLevel().getPlayers(q -> q != p && q.isAlive() && !q.isSpectator() && q.distanceToSqr(p) < 144);
     }
 
     private static List<LivingEntity> enemies(ServerPlayer p, AABB box) {
@@ -275,6 +280,7 @@ public final class TakenGifts {
             case "cogwork" -> speed -= count(p, "cord") >= DAY ? 0.15 : 0;
             case "orchid_queen" -> jump += 0.08;
             case "ender_dragon" -> life += 4;
+            case "atlante" -> jump -= 0.035;
             case "obsidilith" -> {
                 if (still) hold = 1;
                 if (still) armour += 4;
@@ -642,6 +648,37 @@ public final class TakenGifts {
         return hit != null && hit.getEntity() instanceof LivingEntity e ? e : null;
     }
 
+    /** The time he keeps: every blow within three seconds of the last is heavier, and who loses it finds the iron cold. */
+    private static float tempo(ServerPlayer p, St s) {
+        long t = p.level().getGameTime();
+        if (t != s.beatAt) {                                                     // a sweep that takes three is one blow
+            if (t - s.beatAt > 60) {
+                if (s.beat >= 3) s.cold = Math.min(t, s.beatAt + 60) + 120;
+                s.beat = 0;
+            } else if (t >= s.cold) s.beat++;
+            s.beatAt = t;
+        }
+        return t < s.cold ? -0.15f : Math.min(0.18f, 0.03f * s.beat);
+    }
+
+    /** From high up, crouching: the star that fell. */
+    private static void falls(LivingFallEvent e, ServerPlayer p) {
+        if (!p.isShiftKeyDown() || p.isFallFlying()) {
+            e.setDamageMultiplier(e.getDamageMultiplier() * 1.3f);
+            return;
+        }
+        if (e.getDistance() < 4 || !ready(p, "star", 600)) return;
+        e.setDamageMultiplier(0);
+        ServerLevel l = p.serverLevel();
+        l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, p.getBlockStateOn().isAir() ? Blocks.STONE.defaultBlockState() : p.getBlockStateOn()), p.getX(), p.getY() + 0.1, p.getZ(), 120, 1.8, 0.1, 1.8, 0.2);
+        l.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 0.3, p.getZ(), 26, 0.4, 0.2, 0.4, 0.22);
+        sound(p, SoundEvents.MACE_SMASH_GROUND_HEAVY, 1.2f, 0.7f);
+        for (LivingEntity q : enemies(p, p.getBoundingBox().inflate(4, 2, 4))) {
+            strike(q, p.damageSources().playerAttack(p), 6);
+            if (!Signatures.isBoss(q)) shove(p, q, 1.5);
+        }
+    }
+
     // ---------------------------------------------------------------- blows given and taken
     private static void incoming(LivingIncomingDamageEvent e) {
         if (busy || e.getAmount() <= 0) return;
@@ -653,6 +690,8 @@ public final class TakenGifts {
                 case "cyclops" -> s.target == e.getEntity().getId() && by.level().getGameTime() - s.struckAt < 200 ? 0.15f : 0;
                 case "tyros" -> by.getHealth() < by.getMaxHealth() / 2 ? 0.15f : 0;
                 case "abaddon" -> 0.12f;
+                case "sineiro" -> by.level().getGameTime() < s.tolled ? -0.2f : 0;
+                case "forja" -> tempo(by, s);
                 case "dead_king" -> s.struck.contains(e.getEntity().getUUID()) ? 0 : 0.2f;
                 default -> 0;
             };
@@ -679,6 +718,11 @@ public final class TakenGifts {
             case "cyclops" -> worse += outside && side < 0.5 ? 0.15f : 0;
             case "leviathan" -> less += p.isInWater() ? 0.15f : 0;
             case "sea_serpent" -> worse += fire ? 0.25f : 0;
+            case "espantalho" -> worse += fire ? 0.3f : 0;
+            case "cavaleiro" -> {
+                if (company(p).isEmpty()) worse += 0.1f;
+                else less += 0.12f;
+            }
             case "scorched_sentinel" -> e.setAmount(e.getAmount() * (fire ? 0.5f : 1));
             case "ashlord" -> e.setAmount(e.getAmount() * (!fire ? 1 : src.is(net.minecraft.world.damagesource.DamageTypes.LAVA) ? 0.5f : 0));
             case "wroughtnaut" -> {
@@ -740,6 +784,22 @@ public final class TakenGifts {
             }
             case "maze_mother" -> {
                 if (a != null && !wet(p)) effect(p, MobEffects.CONFUSION, 100, 0);
+            }
+            case "coroado" -> {
+                if (p.getHealth() >= p.getMaxHealth() * 0.4f || a == null || !ready(p, "winter", 1800)) break;
+                ServerLevel l = p.serverLevel();
+                l.sendParticles(ParticleTypes.SNOWFLAKE, p.getX(), p.getY() + 1, p.getZ(), 160, 2.4, 0.8, 2.4, 0.12);
+                sound(p, SoundEvents.PLAYER_HURT_FREEZE, 1.4f, 0.6f);
+                for (LivingEntity q : enemies(p, p.getBoundingBox().inflate(5))) {
+                    q.setTicksFrozen(Math.max(q.getTicksFrozen(), q.getTicksRequiredToFreeze() + 40));
+                    effect(q, MobEffects.MOVEMENT_SLOWDOWN, 40, Signatures.isBoss(q) ? 1 : 6);       // a great boss is only slowed
+                }
+            }
+            case "rei" -> {
+                if (!near || p.getHealth() >= p.getMaxHealth() * 0.3f || !ready(p, "sand", 300)) break;
+                p.serverLevel().sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState()), a.getX(), a.getY() + 0.2, a.getZ(), 60, a.getBbWidth() / 2, 0.2, a.getBbWidth() / 2, 0.1);
+                sound(p, SoundEvents.SAND_BREAK, 1.4f, 0.5f);
+                effect(a, MobEffects.MOVEMENT_SLOWDOWN, 40, Signatures.isBoss(a) ? 1 : 6);
             }
             case "dread_queen" -> {
                 if (near) effect(a, MobEffects.MOVEMENT_SLOWDOWN, 40, 1);
@@ -847,6 +907,12 @@ public final class TakenGifts {
             if (p == null || !enemy0(e.getEntity())) return;
             ItemStack tool = p.getMainHandItem();
             if (has(p, "cogwork") && tool.isDamageableItem() && tool.isDamaged()) tool.setDamageValue(Math.max(0, tool.getDamageValue() - 4));
+            if (has(p, "sineiro") && ready(p, "toll", 400)) {
+                st(p).tolled = p.level().getGameTime() + 80;
+                sound(p, SoundEvents.BELL_BLOCK, 1.6f, 0.5f);
+                p.heal(2);
+                for (ServerPlayer q : company(p)) q.heal(2);
+            }
             if (TakenHearts.chord(p, "mulch") && ready(p, "mulch", 100)) mulch(p, e.getEntity().blockPosition());
             if (has(p, "bonescaller") && !Signatures.isBoss(e.getEntity()) && ready(p, "bones", 1200))
                 rise(p, EntityType.SKELETON, e.getEntity().position(), "bones_name", false, 600);
@@ -894,6 +960,22 @@ public final class TakenGifts {
         });
         bus.addListener(LivingFallEvent.class, e -> {
             if (bearer(e.getEntity()) instanceof ServerPlayer p && has(p, "sculptor")) e.setDamageMultiplier(e.getDamageMultiplier() * 1.5f);
+            if (bearer(e.getEntity()) instanceof ServerPlayer p && has(p, "atlante")) falls(e, p);
+        });
+        bus.addListener(net.neoforged.neoforge.event.entity.ProjectileImpactEvent.class, e -> {
+            if (!(e.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult hit) || !(bearer(hit.getEntity()) instanceof ServerPlayer p) || !has(p, "pedra")) return;
+            var shot = e.getProjectile();
+            if (!(shot.getOwner() instanceof LivingEntity who) || who == p || shot.getDeltaMovement().normalize().dot(p.getLookAngle()) > -0.3 || !ready(p, "lid", 160)) return;
+            e.setCanceled(true);
+            Vec3 back = who.getEyePosition().subtract(shot.position()).normalize().scale(Math.max(1.2, shot.getDeltaMovement().length()));
+            shot.setOwner(p);
+            shot.setPos(p.getEyePosition().add(back.normalize().scale(1.1)));
+            shot.setDeltaMovement(back);
+            shot.hurtMarked = true;
+            p.serverLevel().sendParticles(ParticleTypes.REVERSE_PORTAL, shot.getX(), shot.getY(), shot.getZ(), 24, 0.2, 0.2, 0.2, 0.1);
+            sound(p, SoundEvents.AMETHYST_BLOCK_RESONATE, 1.4f, 0.6f);
+            effect(p, MobEffects.BLINDNESS, 80, 0);
+            effect(p, MobEffects.MOVEMENT_SLOWDOWN, 80, 0);
         });
         bus.addListener(ArrowLooseEvent.class, e -> {
             if (has(e.getEntity(), "gauntlet")) e.setCharge(Math.round(e.getCharge() / 1.25f));
@@ -916,6 +998,7 @@ public final class TakenGifts {
             if (p == null) return;
             if (has(p, "sandworm") && p.isDiscrete()) e.modifyVisibility(1.25);
             if (has(p, "scorched_sentinel")) e.modifyVisibility(1.3);
+            if (has(p, "espantalho") && st(p).still >= 60) e.modifyVisibility(0.34);
             if (p.isDiscrete() && TakenHearts.chord(p, "hush")) e.modifyVisibility(0.75);
         });
         bus.addListener(LivingEquipmentChangeEvent.class, e -> {
@@ -938,8 +1021,13 @@ public final class TakenGifts {
             e.setCanceled(true);
             if (p instanceof ServerPlayer sp) TakenHearts.say(sp, TakenHearts.text("raw"));
         });
+        bus.addListener(LivingEntityUseItemEvent.Start.class, e -> {         // both sides: his own game counts the gulps too
+            if (e.getEntity() instanceof Player p && has(p, "rei") && e.getItem().getUseAnimation() == net.minecraft.world.item.UseAnim.DRINK) e.setDuration(e.getDuration() * 2);
+        });
         bus.addListener(LivingEntityUseItemEvent.Finish.class, e -> {
             if (!(bearer(e.getEntity()) instanceof ServerPlayer p)) return;
+            if (has(p, "coroado") && (e.getItem().is(COOKED_MEAT) || e.getItem().is(COOKED_FISH)) && e.getItem().getFoodProperties(p) instanceof net.minecraft.world.food.FoodProperties f)
+                p.getFoodData().setFoodLevel(Math.max(0, p.getFoodData().getFoodLevel() - Math.round(f.nutrition() * 0.3f)));
             if ((e.getItem().is(Tags.Items.FOODS_FRUIT) || e.getItem().is(Tags.Items.FOODS_VEGETABLE) || e.getItem().is(Tags.Items.FOODS_BERRY))
                     && TakenHearts.chord(p, "graft") && p.getHealth() < p.getMaxHealth() && ready(p, "graft", 200)) p.heal(1);
             if (!has(p, "dead_king")) return;

@@ -1,0 +1,65 @@
+# O Circulo dos Nomes posto inteiro no chao, visto de perto, de longe e de cima; ele desperta, cai e a primavera vem.
+cmd gamemode creative
+cmd difficulty normal
+fly on
+cmd time set 1000
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd weather clear
+cmd kill @e[type=!player]
+cmd fill -48 -61 -48 48 -61 48 minecraft:snow_block
+cmd place template comamigos_balance:guardian/circulo -40 -60 -40
+wait 60
+hud off
+cmd tp @s 0 -56.5 28 180 2
+wait 60
+shot entrada
+cmd tp @s 9 -57 9 135 0
+wait 40
+shot dentro
+cmd tp @s -3 -57.5 -6 200 -6
+wait 30
+shot portal
+cmd tp @s 0 -58 2 100 -14
+wait 30
+shot mastro
+cmd tp @s 30 -32 30 135 38
+fly on
+wait 40
+shot cima
+cmd tp @s -9 -57.5 13 -150 6
+wait 30
+shot ajoelhado
+cmd time set 14000
+cmd tp @s 0 -56.5 24 180 0
+wait 40
+shot noite
+cmd time set 1000
+cmd tp @s 0 -57.5 14 180 0
+wait 20
+cmd gamemode survival
+cmd effect give @s minecraft:resistance infinite 4 true
+walk on
+wait 25
+walk off
+wait 90
+view 1
+wait 30
+shot desperta
+view 0
+cmd gamemode creative
+cmd difficulty normal
+fly on
+cmd damage @e[type=comamigos_balance:coroado_do_inverno,limit=1] 3000 minecraft:player_attack by @s
+wait 60
+cmd damage @e[type=comamigos_balance:coroado_do_inverno,limit=1] 3000 minecraft:player_attack by @s
+fly on
+cmd tp @s 7 -48 15 155 32
+burst primavera 10
+wait 320
+shot primavera-fim
+cmd tp @s 30 -32 30 135 38
+fly on
+wait 100
+shot primavera-cima
+quit

@@ -14,7 +14,7 @@
 		{
 			id: "02C315BF0367D84D"
 			x: 0.0d
-			y: 1.6d
+			y: 2.4000000000000004d
 			shape: "hexagon"
 			size: 1.25d
 			dependencies: [
@@ -253,6 +253,60 @@
 			]
 		}
 		{
+			id: "6C163B55ABD9AB8D"
+			x: 2.0d
+			y: 4.800000000000001d
+			dependencies: [
+				"02C315BF0367D84D"
+			]
+			icon: {
+				count: 1
+				id: "comamigos_balance:frasco_de_oleo_de_coracao"
+			}
+			tasks: [
+				{
+					id: "10B1AF2DC8979E9F"
+					type: "kill"
+					entity: "comamigos_balance:rei_nao_posto"
+					value: 1L
+				}
+				{
+					id: "2945BD7DABB999A9"
+					type: "item"
+					item: {
+						count: 1
+						id: "comamigos_balance:frasco_de_oleo_de_coracao"
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "647E6267B46679DA"
+					type: "xp"
+					xp: 1200
+				}
+				{
+					id: "055F2B9D649FC663"
+					type: "item"
+					item: {
+						count: 1
+						id: "comamigos_balance:loot_bag_epica"
+					}
+				}
+			]
+			title: "O Rei da Última Gota"
+			description: [
+				"&7Morreu de sede a caminho de casa, e os que levavam o andor nunca receberam ordem de parar. Ainda o carregam."
+				""
+				"&6Objetivo:&r Derrote o &6Rei da Última Gota&r, no &6Poço do Fim da Estrada&r dos desertos, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+				"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Rei da Última Gota é ingrediente do Coração VII."
+				""
+				"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com um elmo de ouro)."
+				"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+			]
+		}
+		{
 			id: "39C6AF5E97EDBC1C"
 			x: 8.4d
 			y: -1.8d
@@ -311,7 +365,7 @@
 		{
 			id: "4E6C814A8551875C"
 			x: 2.0d
-			y: 5.200000000000001d
+			y: 6.800000000000001d
 			shape: "rsquare"
 			dependencies: [
 				"02C315BF0367D84D"
@@ -354,7 +408,7 @@
 		{
 			id: "0FF56608508C5599"
 			x: 10.4d
-			y: 1.6d
+			y: 2.4000000000000004d
 			shape: "gear"
 			size: 1.75d
 			icon: {
@@ -365,6 +419,7 @@
 				"369DF2407A029A85"
 				"6C008590EF5FDCE8"
 				"4CF2A374105CAA79"
+				"6C163B55ABD9AB8D"
 				"39C6AF5E97EDBC1C"
 			]
 			tasks: [
@@ -398,7 +453,7 @@
 				"&7O sétimo coração é feito de tempestade, abismo e raiz. Quem o comer vai ouvir o mar dentro dos pulmões."
 				""
 				"&6Objetivo:&r Em &6Sequenced Assembly&r, forje o &cCoração do Tier VII&r com:"
-				"&fCoração de Scylla + lingote de Gaia, tinta lendária, essência da tempestade, sacrifício abissal, estrela do Nether e prensa."
+				"&fCoração de Scylla + lingote de Gaia, tinta lendária, essência da tempestade, sacrifício abissal, estrela do Nether, frasco do óleo do Rei da Última Gota e prensa."
 				""
 				"&8A ordem exata das etapas está no livro de receitas."
 			]
@@ -406,7 +461,7 @@
 		{
 			id: "7AEEA153BEC22F61"
 			x: 12.4d
-			y: 1.6d
+			y: 2.4000000000000004d
 			shape: "heart"
 			size: 1.5d
 			dependencies: [
@@ -448,7 +503,7 @@
 		{
 			id: "04BC430AD3E814BC"
 			x: 2.0d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -506,7 +561,7 @@
 		{
 			id: "6ACFF670F89B5C9B"
 			x: 3.6d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -564,7 +619,7 @@
 		{
 			id: "60C9F586D0BEBE33"
 			x: 5.2d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -622,7 +677,7 @@
 		{
 			id: "7C5BB3DCD218EA2F"
 			x: 6.800000000000001d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -680,7 +735,7 @@
 		{
 			id: "2688AB47EF325D1A"
 			x: 8.4d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -738,7 +793,7 @@
 		{
 			id: "48AED0F880E03CC0"
 			x: 10.0d
-			y: 7.000000000000001d
+			y: 8.600000000000001d
 			shape: "diamond"
 			icon: {
 				count: 1

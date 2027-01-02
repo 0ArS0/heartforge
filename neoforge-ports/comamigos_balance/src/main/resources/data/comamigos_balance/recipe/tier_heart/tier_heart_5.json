@@ -169,6 +169,26 @@
       ]
     },
     {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comamigos_balance:incomplete_tier_heart_5"
+        },
+        {
+          "type": "neoforge:components",
+          "items": "comamigos_balance:frasco_de_oleo_de_coracao",
+          "components": {
+            "comamigos_balance:oleo_de": "coroado"
+          }
+        }
+      ],
+      "results": [
+        {
+          "id": "comamigos_balance:incomplete_tier_heart_5"
+        }
+      ]
+    },
+    {
       "type": "create:pressing",
       "ingredients": [
         {

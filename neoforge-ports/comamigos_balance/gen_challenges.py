@@ -51,7 +51,8 @@ CHALLENGES = [
      [_bag('epica'), 'T2', xp(1500)]),
     (3, 'trolls', 'Presas de Pedra', 'iceandfire:troll_tusk',
      [kill('iceandfire:troll', 10), kill('mowziesmobs:ferrous_wroughtnaut', 2)],
-     ['Os trolls viram pedra ao sol. O Colosso Ferroso já é de ferro. Nenhum dos dois entende o recado na primeira vez.'],
+     ['Os trolls viram pedra ao sol. O Colosso Ferroso já é de ferro. Nenhum dos dois entende o recado na primeira vez.',
+      'Eles moram no fundo das cavernas, sob florestas, montanhas e neve, longe de onde o mundo começou.'],
      'Derrote &610 trolls&r e o &6Colosso Ferroso&r duas vezes.', [_bag('epica'), 'T1', xp(1500)]),
     (4, 'tripla_coroa', 'A Tripla Coroa', 'minecraft:wither_skeleton_skull',
      [kill('minecraft:wither', 3)],
@@ -218,7 +219,7 @@ def _chain(parent, x, y, direction, label, shape, size):
 
 _ch = Chapter('desafios', '&6Desafios', 'minecraft:nether_star', 'Feitos difíceis para quem quer mais: nada aqui é obrigatório')
 _ch.q('sobre', 'Desafios', -3.0, 0, [check()],
-      ['&7A campanha leva a companhia até o Obsidilith. Os desafios são outra coisa: feitos que ninguém pede, que dão trabalho',
+      ['&7A campanha leva a companhia até a Forja de Corações. Os desafios são outra coisa: feitos que ninguém pede, que dão trabalho',
        '&7de verdade e que pagam como trabalho de verdade. Bolsas raras e acima, brasas de talento, às vezes um Tomo do Esquecimento.',
        '', '&7Na linha do meio, o &dgrande feito&7 de cada seção: o mais duro dela. Abaixo, os &6desafios&7. Acima, os &adesafios simples&7.',
        '&7Todos estão abertos desde o primeiro dia e nenhum espera por outro: comece por onde quiser, o que for feito antes conta.',

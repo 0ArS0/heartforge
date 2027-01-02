@@ -1,0 +1,7 @@
+# Onde o mundo de verdade poe a Seara e o Poco (HF_TERRENO=12345).
+cmd gamemode spectator
+cmd locate structure comamigos_balance:seara_que_ninguem_colheu
+wait 60
+cmd locate structure comamigos_balance:poco_do_fim_da_estrada
+wait 60
+quit

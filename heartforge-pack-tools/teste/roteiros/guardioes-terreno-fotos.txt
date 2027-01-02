@@ -1,0 +1,48 @@
+# Fotos das construcoes no terreno. Rodar com HF_TERRENO=77 e o terralith; as coordenadas sao dessa semente (achadas por guardioes-terreno).
+cmd gamemode spectator
+cmd difficulty normal
+cmd time set 1000
+cmd gamerule doDaylightCycle false
+cmd weather clear
+hud off
+cmd tp @s 848 190 1086 180 8
+wait 200
+cmd execute positioned 848 0 1086 positioned over world_surface run tp @s ~ ~16 ~ 180 8
+wait 140
+shot torre-sul
+cmd tp @s 910 190 1024 90 8
+wait 70
+cmd execute positioned 910 0 1024 positioned over world_surface run tp @s ~ ~16 ~ 90 8
+wait 60
+shot torre-leste
+cmd tp @s 848 190 962 0 8
+wait 70
+cmd execute positioned 848 0 962 positioned over world_surface run tp @s ~ ~16 ~ 0 8
+wait 60
+shot torre-norte
+cmd tp @s 848 190 1024 180 90
+wait 70
+cmd execute positioned 848 0 1024 positioned over world_surface run tp @s ~ ~95 ~ 180 90
+wait 60
+shot torre-cima
+cmd tp @s -1632 190 -1026 180 8
+wait 200
+cmd execute positioned -1632 0 -1026 positioned over world_surface run tp @s ~ ~16 ~ 180 8
+wait 140
+shot capela-sul
+cmd tp @s -1570 190 -1088 90 8
+wait 70
+cmd execute positioned -1570 0 -1088 positioned over world_surface run tp @s ~ ~16 ~ 90 8
+wait 60
+shot capela-leste
+cmd tp @s -1632 190 -1150 0 8
+wait 70
+cmd execute positioned -1632 0 -1150 positioned over world_surface run tp @s ~ ~16 ~ 0 8
+wait 60
+shot capela-norte
+cmd tp @s -1632 190 -1088 180 90
+wait 70
+cmd execute positioned -1632 0 -1088 positioned over world_surface run tp @s ~ ~95 ~ 180 90
+wait 60
+shot capela-cima
+quit

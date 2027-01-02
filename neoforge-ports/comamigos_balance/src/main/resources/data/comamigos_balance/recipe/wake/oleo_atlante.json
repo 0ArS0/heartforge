@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "comamigos_balance:atlante_heart"
+    }
+  ],
+  "results": [
+    {
+      "id": "comamigos_balance:oleo_de_coracao",
+      "amount": 1000,
+      "components": {
+        "comamigos_balance:oleo_de": "atlante"
+      }
+    }
+  ]
+}

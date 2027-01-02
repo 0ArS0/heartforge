@@ -14,7 +14,7 @@
 		{
 			id: "47FF0B2D7185F617"
 			x: 0.0d
-			y: 2.4000000000000004d
+			y: 3.2d
 			shape: "hexagon"
 			size: 1.25d
 			dependencies: [
@@ -284,43 +284,11 @@
 			]
 		}
 		{
-			id: "6C9CB1287D415BE6"
+			id: "32E56D57387FA8A5"
 			x: 2.0d
 			y: 4.800000000000001d
 			dependencies: [
 				"47FF0B2D7185F617"
-			]
-			tasks: [
-				{
-					id: "329FC6B2F99F01A7"
-					type: "item"
-					item: {
-						count: 1
-						id: "iceandfire:troll_tusk"
-					}
-					count: 1L
-				}
-			]
-			rewards: [
-				{
-					id: "3A640D4F878B843B"
-					type: "xp"
-					xp: 200
-				}
-			]
-			title: "Presa de Troll"
-			description: [
-				"&7Trolls não caçam por fome; caçam por tédio. Uma presa de troll prova que alguém os divertiu primeiro."
-				""
-				"&6Objetivo:&r Derrote um troll (florestas, montanhas e neve) e pegue uma &6Presa de Troll&r. Ingrediente do Coração III."
-			]
-		}
-		{
-			id: "32E56D57387FA8A5"
-			x: 3.6d
-			y: 4.800000000000001d
-			dependencies: [
-				"6C9CB1287D415BE6"
 			]
 			tasks: [
 				{
@@ -349,7 +317,7 @@
 		}
 		{
 			id: "326F030CFD7BB4A5"
-			x: 5.2d
+			x: 3.6d
 			y: 4.800000000000001d
 			dependencies: [
 				"32E56D57387FA8A5"
@@ -381,7 +349,7 @@
 		}
 		{
 			id: "121431B0D78D03DF"
-			x: 6.800000000000001d
+			x: 5.2d
 			y: 4.800000000000001d
 			dependencies: [
 				"326F030CFD7BB4A5"
@@ -415,8 +383,62 @@
 			]
 		}
 		{
+			id: "4DF7E73AA8C6782A"
+			x: 2.0d
+			y: 6.4d
+			dependencies: [
+				"47FF0B2D7185F617"
+			]
+			icon: {
+				count: 1
+				id: "comamigos_balance:frasco_de_oleo_de_coracao"
+			}
+			tasks: [
+				{
+					id: "6FA84A9B6C49B599"
+					type: "kill"
+					entity: "comamigos_balance:cavaleiro_sem_juramento"
+					value: 1L
+				}
+				{
+					id: "0A72770BE47A734F"
+					type: "item"
+					item: {
+						count: 1
+						id: "comamigos_balance:frasco_de_oleo_de_coracao"
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "611091477CC647BC"
+					type: "xp"
+					xp: 400
+				}
+				{
+					id: "0296490E3129B2ED"
+					type: "item"
+					item: {
+						count: 1
+						id: "comamigos_balance:loot_bag_incomum"
+					}
+				}
+			]
+			title: "O Último da Vigília"
+			description: [
+				"&7Na Torre da Última Chama, um cavaleiro ainda monta guarda a um juramento que já não lembra. O coração dele arde por dentro, e o que arde pode ser vertido."
+				""
+				"&6Objetivo:&r Derrote o &6Último da Vigília&r, na &6Torre da Última Chama&r, e esmague o coração dele numa &6Mechanical Press&r sobre uma bacia."
+				"&fEncha um frasco de vidro na própria bacia: um coração dá &6dois frascos&r, e &6um&r basta. O óleo do Último da Vigília é ingrediente do Coração III."
+				""
+				"&8Ninguém o vence por acaso: vá em companhia. A Bússola da Forja acha o lugar (sintonize com um bloco de ouro)."
+				"&8Ele só espera uma vez em cada morada. O outro frasco alimenta uma Candeia da Vigília, que o chama de novo."
+			]
+		}
+		{
 			id: "0B0D6CAF2F6BB19E"
-			x: 8.4d
+			x: 6.800000000000001d
 			y: -1.8d
 			shape: "diamond"
 			size: 1.5d
@@ -476,7 +498,7 @@
 		{
 			id: "2820CCA849119B77"
 			x: 2.0d
-			y: 6.800000000000001d
+			y: 8.4d
 			shape: "rsquare"
 			dependencies: [
 				"47FF0B2D7185F617"
@@ -518,8 +540,8 @@
 		}
 		{
 			id: "7F1988C32BAA160D"
-			x: 10.4d
-			y: 2.4000000000000004d
+			x: 8.8d
+			y: 3.2d
 			shape: "gear"
 			size: 1.75d
 			icon: {
@@ -531,6 +553,7 @@
 				"18236F78CCBF739D"
 				"1E1DF71DE8206BCA"
 				"121431B0D78D03DF"
+				"4DF7E73AA8C6782A"
 				"0B0D6CAF2F6BB19E"
 			]
 			tasks: [
@@ -564,15 +587,15 @@
 				"&7Desta vez o coração é grande demais para uma bacia. Nove braços de ferro o montam, peça por peça."
 				""
 				"&6Objetivo:&r No &6Mechanical Crafter&r, forje o &cCoração do Tier III&r com:"
-				"&fCoração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, presa de troll, eco do cemitério e item de facção II."
+				"&fCoração da Cornelia, latão, precision mechanism, runas, tinta incomum, gema sintonizada, metal sombrio, frasco do óleo do Último da Vigília, eco do cemitério e item de facção II."
 				""
 				"&8Quantidades exatas no livro de receitas."
 			]
 		}
 		{
 			id: "31B1521C66801A23"
-			x: 12.4d
-			y: 2.4000000000000004d
+			x: 10.8d
+			y: 3.2d
 			shape: "heart"
 			size: 1.5d
 			dependencies: [
@@ -614,7 +637,7 @@
 		{
 			id: "4DC75ECEED7BBDB9"
 			x: 2.0d
-			y: 8.600000000000001d
+			y: 10.2d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -672,7 +695,7 @@
 		{
 			id: "56EF694A40DEB1E1"
 			x: 3.6d
-			y: 8.600000000000001d
+			y: 10.2d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -730,7 +753,7 @@
 		{
 			id: "1E9E51C547BAB8D7"
 			x: 5.2d
-			y: 8.600000000000001d
+			y: 10.2d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -788,7 +811,7 @@
 		{
 			id: "091D967851D3CC11"
 			x: 6.800000000000001d
-			y: 8.600000000000001d
+			y: 10.2d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -846,7 +869,7 @@
 		{
 			id: "486721B350780CA1"
 			x: 8.4d
-			y: 8.600000000000001d
+			y: 10.2d
 			shape: "diamond"
 			icon: {
 				count: 1
@@ -904,7 +927,7 @@
 		{
 			id: "1F860F07FAA00A24"
 			x: 10.0d
-			y: 8.600000000000001d
+			y: 10.2d
 			shape: "diamond"
 			icon: {
 				count: 1

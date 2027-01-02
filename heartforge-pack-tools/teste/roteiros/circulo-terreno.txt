@@ -1,0 +1,9 @@
+# O Circulo dos Nomes no terreno de verdade (HF_TERRENO=12345): a borda encontra a terra?
+cmd gamemode spectator
+cmd time set 1000
+cmd gamerule doDaylightCycle false
+cmd weather clear
+hud off
+cmd locate structure comamigos_balance:circulo_dos_nomes
+wait 40
+quit

@@ -1,0 +1,40 @@
+# o oleo: coracao largado na bacia sob a prensa; candeia largada no apoio sob o bico cheio, duas vezes: um coracao enche duas. Precisa do Create.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd gamemode creative
+cmd tp @s 202.5 -58 205.5 180 20
+fly on
+wait 60
+cmd setblock 200 -60 200 create:basin
+cmd setblock 200 -58 200 create:mechanical_press[facing=east]
+cmd setblock 199 -58 200 create:creative_motor[facing=east]{ScrollValue:128}
+cmd setblock 205 -58 200 create:spout
+cmd setblock 205 -60 200 create:depot
+wait 20
+cmd summon item 200.5 -59.2 200.5 {Item:{id:"comamigos_balance:rei_heart",count:1}}
+wait 30
+shot oleo-1
+wait 200
+cmd say BACIA
+cmd data get block 200 -60 200 OutputTanks
+cmd data get block 200 -60 200 InputItems
+cmd data merge block 205 -58 200 {Tanks:[{TankContent:{Fluid:{id:"comamigos_balance:oleo_de_coracao",amount:1000,components:{"comamigos_balance:oleo_de":"sineiro"}}},Level:{Speed:0.25f,Target:1f,Value:1f}}]}
+wait 10
+cmd summon item 205.5 -58.9 200.5 {Item:{id:"comamigos_balance:candeia",count:1}}
+wait 25
+shot oleo-2
+wait 120
+cmd say APOIO
+cmd data get block 205 -60 200 HeldItem
+cmd data get block 205 -58 200 Tanks
+cmd data remove block 205 -60 200 HeldItem
+wait 5
+cmd summon item 205.5 -58.9 200.5 {Item:{id:"comamigos_balance:candeia",count:1}}
+wait 150
+cmd say SEGUNDA
+cmd data get block 205 -60 200 HeldItem
+cmd data get block 205 -58 200 Tanks
+shot oleo-3
+quit

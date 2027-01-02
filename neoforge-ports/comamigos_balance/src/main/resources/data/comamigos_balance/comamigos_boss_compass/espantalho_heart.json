@@ -1,0 +1,18 @@
+{
+  "boss": "espantalho_heart",
+  "entity": "comamigos_balance:guarda_da_seara",
+  "tier": 5,
+  "name": "Fome de Palha",
+  "mode": "structure",
+  "targets": [
+    "comamigos_balance:seara_que_ninguem_colheu"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:hay_block",
+  "attune_text": "A palha se eriça, e um corvo que ninguém vê grita na direção da agulha.",
+  "book": [
+    "A Seara que Ninguém Colheu fica nos campos abertos: trigo alto e cinzento, e no meio dele uma figura que não é de palha.",
+    "Os corvos são dele. O coração que ele deixa, esmagado, dá o óleo que o Coração do Tier VI pede."
+  ],
+  "key": false
+}

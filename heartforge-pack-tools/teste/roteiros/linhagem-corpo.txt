@@ -1,0 +1,26 @@
+# o que a raca e a evolucao dao ao corpo volta sozinho em ate 2 s se faltar, e continua la depois da morte.
+cmd gamerule doMobSpawning false
+cmd gamemode survival
+cmd origin set @s neoorigins:origin neoorigins:draconic
+wait 20
+cmd attribute @s minecraft:generic.max_health get
+cmd origin evolve @s 3
+wait 60
+cmd say ANTES
+cmd attribute @s minecraft:generic.max_health get
+cmd attribute @s minecraft:generic.attack_damage get
+cmd say ARRANCADO
+cmd attribute @s minecraft:generic.max_health modifier remove neoorigins:power_neoorigins_draconic_apex_hp_generic.max_health_add_value_40180000
+cmd attribute @s minecraft:generic.max_health get
+wait 50
+cmd say DEPOIS
+cmd attribute @s minecraft:generic.max_health get
+cmd say MORTE
+cmd gamerule doImmediateRespawn true
+cmd kill @s
+wait 60
+cmd attribute @s minecraft:generic.max_health get
+cmd attribute @s minecraft:generic.attack_damage get
+cmd origin gui @s
+wait 5
+quit

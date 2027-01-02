@@ -771,7 +771,7 @@
   "boss": "obsidilith_heart",
   "entity": "bosses_of_mass_destruction:obsidilith",
   "tier": 8,
-  "name": "Obsidilith (boss final)",
+  "name": "Obsidilith",
   "mode": "structure",
   "targets": [
    "bosses_of_mass_destruction:obsidilith_arena"
@@ -781,7 +781,7 @@
   "attune_text": "A obsidiana pesa como uma promessa, e a agulha aponta para a arena negra nas ilhas exteriores do End.",
   "book": [
    "A Arena do Obsidilith fica nas ilhas exteriores do End. Viaje além do portal de saída para encontrá-la.",
-   "Coloque Olhos do Ender nos quatro Altares de Obsidiana para despertar o Obsidilith. Derrubá-lo no Tier VIII encerra a crônica."
+   "Coloque Olhos do Ender nos quatro Altares de Obsidiana para despertar o Obsidilith. No Tier VIII, quando ele cai, a pedra se abre: não vá embora."
   ]
  },
  {
@@ -816,6 +816,108 @@
   "book": [
    "Sob o mar há ruínas antigas que guardam a passagem para o Labirinto. Um Mecanismo de Antikythera, refeito com coração do mar, fragmentos de eco, conchas de náutilo e uma bússola, revela o portal mais próximo e, lá dentro, aponta o próximo passo.",
    "O Labirinto é um mundo à parte: catacumbas, um braseiro amaldiçoado que guarda o molde da chave, uma forja nas profundezas. O campeão espera no centro do labirinto. O Minotauro é enorme, resistente e derruba portas: entre com armadura de verdade e comida. O coração dele é forjado no Coração do Tier V."
+  ]
+ },
+ {
+  "boss": "cavaleiro_heart",
+  "entity": "comamigos_balance:cavaleiro_sem_juramento",
+  "tier": 2,
+  "name": "Último da Vigília",
+  "mode": "structure",
+  "targets": [
+   "comamigos_balance:torre_ultima_chama"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:gold_block",
+  "attune_text": "O ouro esquenta na mão, e a agulha se vira para uma chama que ninguém mais alimenta.",
+  "book": [
+   "A Torre da Última Chama se ergue em campo aberto, nas planícies e nos altos varridos pelo vento. Lá em cima, um cavaleiro sem senhor ainda guarda o farol.",
+   "Vá em companhia e aprenda os avisos: cada golpe dele tem um. Pela metade da luta ele se transforma. O coração que ele deixa, esmagado, dá o óleo que o Coração do Tier III pede."
+  ]
+ },
+ {
+  "boss": "sineiro_heart",
+  "entity": "comamigos_balance:sineiro_afogado",
+  "tier": 3,
+  "name": "Sino dos Afogados",
+  "mode": "structure",
+  "targets": [
+   "comamigos_balance:capela_afogada"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:bell",
+  "attune_text": "O sino treme sem que ninguém o toque, e a agulha se inclina para a água parada.",
+  "book": [
+   "A Capela Afogada apodrece em terra baixa e alagada: pântanos, beiras de rio, florestas escuras. O sineiro continua lá embaixo, com a corrente na mão.",
+   "Não fique longe achando que é seguro: ele corre, e o sino alcança. O coração que ele deixa, esmagado, dá o óleo que o Coração do Tier IV pede."
+  ]
+ },
+ {
+  "boss": "coroado_heart",
+  "entity": "comamigos_balance:coroado_do_inverno",
+  "tier": 4,
+  "name": "Inverno Cativo",
+  "mode": "structure",
+  "targets": [
+   "comamigos_balance:circulo_dos_nomes"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:snow_block",
+  "attune_text": "A neve não derrete na mão. A agulha congela apontando para um só lado.",
+  "book": [
+   "O Círculo dos Nomes fica nas terras de neve: pedras em pé, cada uma com um nome gravado.",
+   "Ele morde, e morde depressa. O coração que ele deixa, esmagado, dá o óleo que o Coração do Tier V pede."
+  ]
+ },
+ {
+  "boss": "espantalho_heart",
+  "entity": "comamigos_balance:guarda_da_seara",
+  "tier": 5,
+  "name": "Fome de Palha",
+  "mode": "structure",
+  "targets": [
+   "comamigos_balance:seara_que_ninguem_colheu"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:hay_block",
+  "attune_text": "A palha se eriça, e um corvo que ninguém vê grita na direção da agulha.",
+  "book": [
+   "A Seara que Ninguém Colheu fica nos campos abertos: trigo alto e cinzento, e no meio dele uma figura que não é de palha.",
+   "Os corvos são dele. O coração que ele deixa, esmagado, dá o óleo que o Coração do Tier VI pede."
+  ]
+ },
+ {
+  "boss": "rei_heart",
+  "entity": "comamigos_balance:rei_nao_posto",
+  "tier": 6,
+  "name": "Rei da Última Gota",
+  "mode": "structure",
+  "targets": [
+   "comamigos_balance:poco_do_fim_da_estrada"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:golden_helmet",
+  "attune_text": "A coroa pesa mais do que devia, e a agulha segue passos que ainda marcham na areia.",
+  "book": [
+   "O Poço do Fim da Estrada seca no meio dos desertos. É lá que o andor chega todos os dias, e nunca pousa.",
+   "São muitos braços e um só rei. O coração que ele deixa, esmagado, dá o óleo que o Coração do Tier VII pede."
+  ]
+ },
+ {
+  "boss": "atlante_heart",
+  "entity": "comamigos_balance:o_peso_do_ceu",
+  "tier": 7,
+  "name": "Peso do Céu",
+  "mode": "structure",
+  "targets": [
+   "comamigos_balance:praca_onde_o_ceu_caiu"
+  ],
+  "dimension": "minecraft:overworld",
+  "ingredient": "minecraft:chiseled_stone_bricks",
+  "attune_text": "A pedra fica leve na mão, e a agulha sobe antes de apontar.",
+  "book": [
+   "A Praça Onde o Céu Caiu fica no meio das matas claras: o que sobrou de uma cidade, e de pé no meio dela o gigante que era a muralha.",
+   "Ele segura a estrela para que ela não termine de cair. O coração que ele deixa, esmagado, dá o óleo que o Coração do Tier VIII pede."
   ]
  }
 ]

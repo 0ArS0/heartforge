@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "comamigos_balance:circulo_dos_nomes",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 13,
+    "salt": 418203919
+  }
+}

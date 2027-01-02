@@ -1,0 +1,110 @@
+# cada um deixa o coracao no chao quando acaba de cair; e como cada um se levanta no fim da vigilia.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 14000
+cmd weather clear
+cmd difficulty normal
+cmd gamemode creative
+view 0
+cmd tp @s 200 -60 212 180 5
+fly on
+wait 40
+cmd summon comamigos_balance:vigilia 200.5 -60 200.5 {Time:640,Who:"cavaleiro",Lit:31}
+wait 40
+shot fim-cavaleiro-1
+wait 50
+shot fim-cavaleiro-2
+wait 20
+shot fim-cavaleiro-3
+wait 24
+shot fim-cavaleiro-4
+wait 40
+cmd kill @e[type=comamigos_balance:cavaleiro_sem_juramento]
+wait 330
+cmd execute as @e[type=item] run data get entity @s Item
+cmd execute as @e[type=item,nbt={Item:{id:"comamigos_balance:cavaleiro_heart"}}] at @s run tp @p ~ ~0.5 ~3 180 15
+wait 200
+shot coracao-cavaleiro
+cmd kill @e[type=item]
+cmd tp @s 260 -60 212 180 5
+fly on
+wait 40
+cmd summon comamigos_balance:vigilia 260.5 -60 200.5 {Time:640,Who:"sineiro",Lit:31}
+wait 40
+shot fim-sineiro-1
+wait 50
+shot fim-sineiro-2
+wait 20
+shot fim-sineiro-3
+wait 24
+shot fim-sineiro-4
+wait 40
+cmd kill @e[type=comamigos_balance:sineiro_afogado]
+wait 330
+cmd execute as @e[type=item] run data get entity @s Item
+cmd execute as @e[type=item,nbt={Item:{id:"comamigos_balance:sineiro_heart"}}] at @s run tp @p ~ ~0.5 ~3 180 15
+wait 200
+shot coracao-sineiro
+cmd kill @e[type=item]
+cmd tp @s 320 -60 212 180 5
+fly on
+wait 40
+cmd summon comamigos_balance:vigilia 320.5 -60 200.5 {Time:640,Who:"coroado",Lit:31}
+wait 40
+shot fim-coroado-1
+wait 50
+shot fim-coroado-2
+wait 20
+shot fim-coroado-3
+wait 24
+shot fim-coroado-4
+wait 40
+cmd kill @e[type=comamigos_balance:coroado_do_inverno]
+wait 330
+cmd execute as @e[type=item] run data get entity @s Item
+cmd execute as @e[type=item,nbt={Item:{id:"comamigos_balance:coroado_heart"}}] at @s run tp @p ~ ~0.5 ~3 180 15
+wait 200
+shot coracao-coroado
+cmd kill @e[type=item]
+cmd tp @s 380 -60 212 180 5
+fly on
+wait 40
+cmd summon comamigos_balance:vigilia 380.5 -60 200.5 {Time:640,Who:"espantalho",Lit:31}
+wait 40
+shot fim-espantalho-1
+wait 50
+shot fim-espantalho-2
+wait 20
+shot fim-espantalho-3
+wait 24
+shot fim-espantalho-4
+wait 40
+cmd kill @e[type=comamigos_balance:guarda_da_seara]
+wait 330
+cmd execute as @e[type=item] run data get entity @s Item
+cmd execute as @e[type=item,nbt={Item:{id:"comamigos_balance:espantalho_heart"}}] at @s run tp @p ~ ~0.5 ~3 180 15
+wait 200
+shot coracao-espantalho
+cmd kill @e[type=item]
+cmd tp @s 440 -60 212 180 5
+fly on
+wait 40
+cmd summon comamigos_balance:vigilia 440.5 -60 200.5 {Time:640,Who:"rei",Lit:31}
+wait 40
+shot fim-rei-1
+wait 50
+shot fim-rei-2
+wait 20
+shot fim-rei-3
+wait 24
+shot fim-rei-4
+wait 40
+cmd kill @e[type=comamigos_balance:rei_nao_posto]
+wait 330
+cmd execute as @e[type=item] run data get entity @s Item
+cmd execute as @e[type=item,nbt={Item:{id:"comamigos_balance:rei_heart"}}] at @s run tp @p ~ ~0.5 ~3 180 15
+wait 200
+shot coracao-rei
+cmd kill @e[type=item]
+quit

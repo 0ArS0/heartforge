@@ -1,0 +1,32 @@
+# A Praca Onde o Ceu Caiu em terreno de verdade (HF_TERRENO=12345): como assenta, e quem espera nela.
+cmd gamemode creative
+fly on
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd time set 1000
+cmd weather clear
+cmd difficulty normal
+hud off
+cmd tp @s -328 180 -936 180 90
+fly on
+wait 240
+shot praca-0
+cmd execute positioned -328 0 -936 positioned over motion_blocking_no_leaves run tp @s ~44 ~34 ~44 135 32
+fly on
+wait 60
+shot praca-1
+cmd execute as @e[type=comamigos_balance:o_peso_do_ceu,limit=1] at @s run tp @p ~0 ~5 ~34 180 0
+fly on
+wait 30
+shot praca-2
+cmd execute as @e[type=comamigos_balance:o_peso_do_ceu,limit=1] at @s run tp @p ~9 ~3 ~14 147 -12
+fly on
+wait 20
+shot praca-3
+cmd time set 18000
+cmd execute as @e[type=comamigos_balance:o_peso_do_ceu,limit=1] at @s run tp @p ~-10 ~2 ~15 -147 -12
+fly on
+wait 20
+shot praca-4
+cmd execute as @e[type=comamigos_balance:o_peso_do_ceu,limit=1] run data get entity @s Pos
+quit

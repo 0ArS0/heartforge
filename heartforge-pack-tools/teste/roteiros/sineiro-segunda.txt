@@ -1,0 +1,276 @@
+# O Sineiro na segunda fase, e contra quem sobe 4 e 7 blocos.
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd time set 14000
+cmd weather clear
+cmd difficulty normal
+cmd kill @e[type=!player]
+cmd gamemode survival
+cmd attribute @s minecraft:generic.max_health base set 1000
+cmd attribute @s minecraft:generic.knockback_resistance base set 0.6
+cmd effect give @s minecraft:instant_health 1 20
+cmd effect give @s minecraft:saturation infinite 1 true
+cmd effect give @s minecraft:resistance infinite 3 true
+cmd tp @s 0 -60 10 180 0
+view 1
+cmd summon comamigos_balance:sineiro_afogado 0 -60 0
+wait 130
+cmd data merge entity @e[type=comamigos_balance:sineiro_afogado,limit=1] {Health:250f}
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 20 minecraft:player_attack by @s
+wait 200
+cmd tp @e[type=comamigos_balance:sineiro_afogado,limit=1] 0 -60 0
+cmd effect give @s minecraft:instant_health 1 20
+cmd data merge entity @e[type=comamigos_balance:sineiro_afogado,limit=1] {Health:215f}
+cmd say TRECHO segunda, parado
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ^ ^ ^3.2 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ^ ^ ^3.2 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ^ ^ ^3.2 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ^ ^ ^3.2 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ^ ^ ^3.2 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ^ ^ ^3.2 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ^ ^ ^3.2 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ^ ^ ^3.2 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ^ ^ ^3.2 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ^ ^ ^3.2 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 10
+cmd tp @e[type=comamigos_balance:sineiro_afogado,limit=1] 0 -60 0
+cmd effect give @s minecraft:instant_health 1 20
+cmd data merge entity @e[type=comamigos_balance:sineiro_afogado,limit=1] {Health:215f}
+cmd say TRECHO segunda, em volta
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~0.00 ~ ~3.20 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~1.39 ~ ~2.88 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~2.51 ~ ~1.99 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~3.12 ~ ~0.70 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~3.12 ~ ~-0.73 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~2.49 ~ ~-2.01 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~1.37 ~ ~-2.89 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-0.03 ~ ~-3.20 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-1.42 ~ ~-2.87 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-2.52 ~ ~-1.97 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-3.13 ~ ~-0.67 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-3.11 ~ ~0.75 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-2.47 ~ ~2.03 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-1.34 ~ ~2.90 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~0.05 ~ ~3.20 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~1.44 ~ ~2.86 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~2.54 ~ ~1.95 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~3.13 ~ ~0.65 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~3.10 ~ ~-0.78 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~2.46 ~ ~-2.05 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~1.32 ~ ~-2.92 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-0.08 ~ ~-3.20 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-1.46 ~ ~-2.85 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-2.56 ~ ~-1.93 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-3.14 ~ ~-0.62 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-3.10 ~ ~0.81 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-2.44 ~ ~2.07 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-1.29 ~ ~2.93 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~0.11 ~ ~3.20 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~1.49 ~ ~2.83 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~2.57 ~ ~1.90 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~3.14 ~ ~0.60 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~3.09 ~ ~-0.83 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~2.42 ~ ~-2.09 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~1.27 ~ ~-2.94 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-0.13 ~ ~-3.20 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-1.51 ~ ~-2.82 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-2.59 ~ ~-1.88 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-3.15 ~ ~-0.57 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-3.08 ~ ~0.86 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-2.40 ~ ~2.11 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~-1.24 ~ ~2.95 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 2 minecraft:player_attack by @s
+wait 8
+cmd execute at @e[type=comamigos_balance:sineiro_afogado,limit=1] run tp @s ~0.16 ~ ~3.20 facing entity @e[type=comamigos_balance:sineiro_afogado,limit=1]
+wait 10
+cmd say FIM
+cmd kill @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd fill 100 -60 0 100 -57 0 minecraft:stone
+cmd tp @s 100.5 -56 0.5 180 30
+wait 10
+cmd summon comamigos_balance:sineiro_afogado 100.5 -60 9.5
+wait 130
+cmd say TRECHO no alto 4
+cmd tp @s 100.5 -56 0.5
+wait 48
+cmd tp @s 100.5 -56 0.5
+wait 48
+cmd tp @s 100.5 -56 0.5
+wait 48
+cmd tp @s 100.5 -56 0.5
+wait 48
+cmd tp @s 100.5 -56 0.5
+wait 48
+cmd tp @s 100.5 -56 0.5
+wait 48
+cmd tp @s 100.5 -56 0.5
+wait 48
+cmd tp @s 100.5 -56 0.5
+wait 48
+cmd say FIM
+cmd kill @e[type=comamigos_balance:sineiro_afogado,limit=1]
+cmd fill 160 -60 0 160 -54 0 minecraft:stone
+cmd tp @s 160.5 -53 0.5 180 30
+wait 10
+cmd summon comamigos_balance:sineiro_afogado 160.5 -60 9.5
+wait 130
+cmd say TRECHO no alto 7
+cmd tp @s 160.5 -53 0.5
+wait 48
+cmd tp @s 160.5 -53 0.5
+wait 48
+cmd tp @s 160.5 -53 0.5
+wait 48
+cmd tp @s 160.5 -53 0.5
+wait 48
+cmd tp @s 160.5 -53 0.5
+wait 48
+cmd tp @s 160.5 -53 0.5
+wait 48
+cmd tp @s 160.5 -53 0.5
+wait 48
+cmd tp @s 160.5 -53 0.5
+wait 48
+cmd say FIM
+quit

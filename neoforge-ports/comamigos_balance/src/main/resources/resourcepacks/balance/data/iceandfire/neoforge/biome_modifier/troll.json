@@ -10,9 +10,9 @@
   "spawners": [
     {
       "type": "iceandfire:troll",
-      "weight": 6,
+      "weight": 60,
       "minCount": 1,
-      "maxCount": 3
+      "maxCount": 2
     }
   ]
 }
