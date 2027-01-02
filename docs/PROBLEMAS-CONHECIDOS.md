@@ -467,3 +467,11 @@ até seis blocos na direção da pessoa mais perto.
 
 A dimensão `a_forja` tem uma sala só. Ela volta a acender 72000 tiques depois da queda, e só quando não há ninguém lá dentro. Quem sai
 volta ao ponto em que entrou; se não houver registro, vai para onde acordaria.
+
+## Ninguém toma dano, nem de chefe nem de outra pessoa
+
+Veja `active_effects` em `world/playerdata` (ou `/data get entity <nome> active_effects`): Resistência de nível 255, sem ícone, com duração
+perto de 2147483647. A entrada do Kraken dá 5 s disso a todos em volta, a cada tique, e o objeto é sempre o mesmo (estático). O poder do
+clérigo (NeoOrigins, `mod_potion_duration`) dobra a duração mexendo no próprio objeto: em 25 tiques ela bate no teto, para todo mundo. Desde
+02/01/2027 cada pessoa recebe uma cópia só dela (`OwnEffectMixin`), e quem ainda carrega a antiga a perde ao entrar (`EndlessWard`). Na
+hora, leite ou `/effect clear` resolve. Serve para qualquer efeito guardado em campo estático por outro mod.
