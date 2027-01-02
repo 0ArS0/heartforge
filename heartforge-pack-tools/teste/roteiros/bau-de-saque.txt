@@ -1,0 +1,97 @@
+# bau e barril de saque (Lootr): em pe nao quebra e avisa na tela; agachado quebra, tambem depois de aberto. Precisa do Lootr com disable_break = false.
+view 0
+wait 130
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd gamemode survival
+cmd clear @s
+cmd item replace entity @s weapon.mainhand with minecraft:diamond_axe
+cmd tp @s 0.5 -60 0.5 0 35
+cmd kill @e[type=item]
+cmd setblock 0 -60 2 minecraft:air
+wait 5
+cmd setblock 0 -60 2 minecraft:chest{LootTable:"minecraft:chests/simple_dungeon"}
+wait 45
+cmd say bau antes
+cmd execute if block 0 -60 2 #lootr:containers run say convertido
+dig 60
+wait 62
+shot bau-em-pe
+cmd execute if block 0 -60 2 #lootr:containers run say bau em pe INTEIRO
+cmd execute if block 0 -60 2 air run say bau em pe QUEBROU
+sneak on
+wait 10
+dig 60
+wait 64
+cmd execute if block 0 -60 2 #lootr:containers run say bau agachado INTEIRO
+cmd execute if block 0 -60 2 air run say bau agachado QUEBROU
+cmd execute as @e[type=item] run data get entity @s Item
+shot bau-agachado
+sneak off
+wait 10
+cmd data get entity @s Inventory
+cmd clear @s
+cmd item replace entity @s weapon.mainhand with minecraft:diamond_axe
+cmd tp @s 0.5 -60 0.5 0 35
+cmd kill @e[type=item]
+cmd setblock 0 -60 2 minecraft:air
+wait 5
+cmd setblock 0 -60 2 minecraft:barrel{LootTable:"minecraft:chests/simple_dungeon"}
+wait 45
+cmd say barril antes
+cmd execute if block 0 -60 2 #lootr:containers run say convertido
+dig 60
+wait 62
+shot barril-em-pe
+cmd execute if block 0 -60 2 #lootr:containers run say barril em pe INTEIRO
+cmd execute if block 0 -60 2 air run say barril em pe QUEBROU
+sneak on
+wait 10
+dig 60
+wait 64
+cmd execute if block 0 -60 2 #lootr:containers run say barril agachado INTEIRO
+cmd execute if block 0 -60 2 air run say barril agachado QUEBROU
+cmd execute as @e[type=item] run data get entity @s Item
+shot barril-agachado
+sneak off
+wait 10
+cmd data get entity @s Inventory
+cmd clear @s
+cmd item replace entity @s weapon.mainhand with minecraft:diamond_axe
+cmd tp @s 0.5 -60 0.5 0 35
+cmd kill @e[type=item]
+cmd setblock 0 -60 2 minecraft:air
+wait 5
+cmd setblock 0 -60 2 minecraft:chest{LootTable:"minecraft:chests/simple_dungeon"}
+wait 45
+cmd say bauaberto antes
+cmd execute if block 0 -60 2 #lootr:containers run say convertido
+use
+wait 15
+shotgui bauaberto-aberto
+shot fechado
+wait 10
+dig 60
+wait 62
+shot bauaberto-em-pe
+cmd execute if block 0 -60 2 #lootr:containers run say bauaberto em pe INTEIRO
+cmd execute if block 0 -60 2 air run say bauaberto em pe QUEBROU
+sneak on
+wait 10
+dig 60
+wait 64
+cmd execute if block 0 -60 2 #lootr:containers run say bauaberto agachado INTEIRO
+cmd execute if block 0 -60 2 air run say bauaberto agachado QUEBROU
+cmd execute as @e[type=item] run data get entity @s Item
+shot bauaberto-agachado
+sneak off
+wait 10
+cmd data get entity @s Inventory
+cmd clear @s
+cmd item replace entity @s weapon.mainhand with minecraft:diamond_axe
+cmd setblock 0 -60 2 minecraft:chest
+wait 10
+dig 60
+wait 64
+cmd execute if block 0 -60 2 air run say bau comum em pe QUEBROU
+quit

@@ -289,4 +289,4 @@ wakes-1.21.1-NeoForge-1.4.1.jar
 waveycapes-neoforge-1.11.3-mc1.21.1.jar
 weatherglass-0.6.2-1.21.1-neoforge.jar
 
-Configs que tambem vao no servidor: config/comamigos_balance-common.toml, config/moogs_structures.json, config/iceandfire/iaf-common.json, config/neoorigins/content.toml, config/ftbquests/ (pasta inteira: livro de missoes Heartforge), config/too_many_bows.json e config/too_many_bows/ (arcos: saque e dano, de gen_arcos.py --configs), config/simplybows/config.toml (idem), config/serilum/realisticbees.json (abelhas: quantas por colmeia e quanto mel)
+Configs que tambem vao no servidor: config/comamigos_balance-common.toml, config/moogs_structures.json, config/iceandfire/iaf-common.json, config/neoorigins/content.toml, config/ftbquests/ (pasta inteira: livro de missoes Heartforge), config/too_many_bows.json e config/too_many_bows/ (arcos: saque e dano, de gen_arcos.py --configs), config/simplybows/config.toml (idem), config/serilum/realisticbees.json (abelhas: quantas por colmeia e quanto mel), config/lootr-common.toml (baús de saque: quebrar só agachado)

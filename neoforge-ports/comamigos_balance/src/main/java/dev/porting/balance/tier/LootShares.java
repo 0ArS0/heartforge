@@ -8,20 +8,26 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**
  * Lootr gives every player their own copy of a structure container. To keep that from multiplying the loot by the
@@ -39,12 +45,22 @@ public final class LootShares extends SavedData {
     /** container id -> players who already opened it (first entry = the first looter). */
     private final Map<UUID, Set<UUID>> opened = new HashMap<>();
 
+    private static final TagKey<Block> CONTAINERS = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("lootr", "containers"));
+
     private static Method getInfo, getInfoUUID;
 
     public static void register(IEventBus bus) {
         if (!ModList.get().isLoaded("lootr")) return;
         bus.addListener(PlayerContainerEvent.Open.class, e -> {
             if (e.getEntity() instanceof ServerPlayer sp) onOpen(sp, e.getContainer().slots);
+        });
+        // Breaking one is a choice (sneak): it takes the loot from whoever has not been there. Lootr asks for the same
+        // (with disable_break = false in lootr-common.toml), but says it in two chat lines; here it is one, on screen.
+        bus.addListener(EventPriority.HIGHEST, BlockEvent.BreakEvent.class, e -> {
+            if (e.getPlayer() instanceof ServerPlayer sp && !sp.isFakePlayer() && !sp.isShiftKeyDown() && e.getState().is(CONTAINERS)) {
+                e.setCanceled(true);
+                Msg.screen(sp, Component.translatable("comamigos_balance.loot_break").withStyle(ChatFormatting.GOLD));
+            }
         });
     }
 
