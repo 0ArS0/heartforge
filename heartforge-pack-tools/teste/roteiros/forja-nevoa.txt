@@ -1,0 +1,15 @@
+# A nevoa da Forja, sem e com visao noturna.
+cmd gamemode creative
+cmd execute in comamigos_balance:a_forja run tp @s 0.5 80 30.5 180 5
+wait 40
+cmd execute in comamigos_balance:a_forja run place template comamigos_balance:guardian/nave -44 64 -44
+wait 20
+cmd gamemode spectator
+cmd tp @s 0.5 69 32.5 180 -5
+hud off
+wait 60
+shot nevoa-normal
+cmd effect give @s minecraft:night_vision infinite 1 true
+wait 30
+shot nevoa-visao
+quit
