@@ -13,7 +13,9 @@ Se a resposta for sim, a mudança precisa de um custo, de um limite, ou não ent
    inteira. Foi por isso que o equipamento de netherita dos chefes comuns virou diamante.
 2. **Todo poder tem preço.** Recarga, recurso gasto, risco ou uma fraqueza que acompanha. Poder de graça não existe.
 3. **Escala em vez de bloqueio.** Preferimos "funciona pior fora da sua vocação" a "é proibido". Um berserker pode
-   lançar magia; só não pode ser tão bom nisso quanto um mago.
+   lançar magia; só não pode ser tão bom nisso quanto um mago. **Exceção pedida pelo dono (janeiro de 2027):** magia e
+   arma de disparo acima da era do grupo não funcionam, nem pior. O porquê e a tabela estão em
+   [Magias e armas de disparo acima da era](#magias-e-armas-de-disparo-acima-da-era).
 4. **Cada raça e cada classe tem o seu atrativo.** Se uma opção é a única interessante, as outras estão erradas.
    Ao fortalecer uma, compare com todas.
 5. **Comodidade não remove desafio.** Facilitar o chato é bem-vindo; facilitar o difícil não. O encantamento de
@@ -54,7 +56,7 @@ Se o número veio de conta e não de medição em jogo, diga isso.
 |---|---|
 | Era em que cada equipamento libera | `gen_tiers.py` (dicionário `AUDIT` vence as regras automáticas) |
 | Penalidade de usar equipamento acima da era | `tier/TierLocks.java`, `tier/TierEvents.java` |
-| Magias por raridade e era | `tier/` (compatibilidade com Iron's Spells) |
+| Magias por raridade e era | `tier/IssCompat.java` (`tierFor`); `/heartforge auditspells` lista todas com a era de cada nível |
 | Força das criaturas pelo tamanho da companhia | `tier/Company.java` (quem conta como ativo; peso de quem está ausente) e `mixin/DungeonPartySizeMixin.java` |
 | Regras dos chefes-chave (alcance, cura ao fugir, pressa, alimento, fúria) | `tier/BossTrial.java`, tabela `RULES` |
 | Arcos: dano por era, saque e receitas | `gen_arcos.py`; a tabela para o grupo sai em `docs/ARCOS.md` |
@@ -66,6 +68,75 @@ Se o número veio de conta e não de medição em jogo, diga isso.
 | Talentos | `gen_skills.py`, `tier/TalentAffinity.java` |
 | Distância e raridade de estruturas | `rebalance_spacing.py` e a configuração do mod |
 | Recompensas de missão e sacolas | `gen_quests.py`, `gen_bags.py` |
+
+## Magias e armas de disparo acima da era
+
+Penalidade não segura o que não depende de dano direto. Espadas que seguem por dez minutos valiam a náusea; a aura de
+um arco da era VII fere sem flecha nenhuma. Por isso quem não é apto **não lança e não dispara**.
+
+| | Antes | Agora |
+|---|---|---|
+| Magia acima da era | saía com nível menor, dano de 80% a 10%, mana x1,3 a x3 e náusea | não sai; não gasta mana, pergaminho nem recarga |
+| Magia comum em nível alto (ex.: Míssil Mágico 10 na era I) | caía para o nível 1 e era julgada por ele: **sem pena nenhuma** | não sai (nível 10 é lendário: era VI) |
+| Invocar Espadas 1 na era I | três espadas por 10 minutos, com náusea | não sai |
+| Invocação ou recarga aberta sem direito | durava até o fim | se desfaz em até um segundo |
+| Peça adormecida com magia | lançava | não empresta a magia |
+| Cajado adormecido na mão | dava poder mágico, mana e recarga | não dá nada |
+| Arma de disparo acima da era | -25% de dano por era só na flecha; aura, explosão, campo e invocação passavam inteiros | não puxa, não carrega, não dispara, em nenhuma das mãos, nem besta já carregada |
+| Efeito de carregar o arco (vida do Vigor Verdejante, luz do Portador da Tocha) | valia | não vale |
+
+Quem é apto não perde nada. A era é a do nível **escrito** no livro ou pergaminho: anel de afinidade soma nível e não
+tira a magia de quem já podia. A magia de nascença de uma peça única (Misery, Hellrazor, Florete de Ametista...)
+responde junto com a peça, no nível que a era aguenta (75%, 55%, 40%, 25% ou 10% do nível, de uma a cinco eras de
+distância). Poderes de linhagem não passam por esta regra quando não custam mana; os que custam são todos de magia
+comum (era I). Tridente adormecido ainda bate de perto, como arma pesada.
+
+### Magias: nível mais alto que cada era lança
+
+Raridade: comum I, incomum II, rara III, épica V, lendária VI. Lido do jogo com `/heartforge auditspells` (111 magias;
+só o Iron's Spells registra magia neste pack). Traço: a magia ainda não responde.
+
+| Nível mais alto na era: I | II | III e IV | V | VI | Magias |
+|---|---|---|---|---|---|
+| 3 | 5 | 7 | 9 | 10 | Bênção da Vida, Cone de Frio, Círculo de Cura, Eletrocutar, Escudo, Esfera de Raio, Espinhos de Gelo, Estalactite de Gelo, Estalinho, Flecha Venenosa, Fogo-Fátuo, Fortificar, Golpe Voltaico, Golpe de Presas, Investida Flamejante, Míssil Mágico, Raio Sifão, Seta Guiada, Seta de Fogo, Sopro Venenoso, Sopro de Dragão, Sopro de Fogo, Tempestade de Chamas |
+| 2 | 4 | 6 | 7 | 8 | Onda de Choque, Onda de Gelo, Orbe Ácido, Pele de Carvalho, Proteção de Presas |
+| 1 | 3 | 4 | 5 | 6 | Onda de Calor |
+| 1 | 2 | 3 | 4 | 5 | Arremessar, Corte Sombrio, Golpe Divino, Golpe Flamejante, Gula, Invocar Cavalo, Muralha de Fogo, Nuvem de Regeneração (desligada), Raio de Gelo |
+| - | 3 | 6 | 8 | 10 | Agulhas de Sangue, Arremessar Creeper, Chamuscar, Chuva de Estrelas, Corrente de Raios, Crânio de Wither, Devorar, Enraizar, Enxame de Vaga-lumes, Lança Relâmpago, Raio de Sol, Rajada, Salpico Venenoso, Terremoto |
+| - | 2 | 5 | 6 | 8 | Bomba de Magma, Curar, Tumba de Gelo |
+| - | 2 | 3 | 5 | 6 | Creeper em Cadeia, Reanimar os Mortos, Saraivada de Flechas |
+| - | 1 | 3 | 4 | 5 | Bola de Neve, Martelo Espectral, Passo de Sangue, Pisada, Teletransporte |
+| - | 1 | 1 | 2 | 3 | Portal |
+| - | 1 | 1 | 1 | 1 | Retorno |
+| - | - | 4 | 7 | 10 | Acupuntura, Ascensão, Flecha Mágica, Flecha de Fogo, Invocar Urso Polar |
+| - | - | 3 | 6 | 8 | Arcane Shackle, Aspecto da Aranha, Blizzard, Passo de Gelo, Praga, Tempestade de Raios |
+| - | - | 2 | 4 | 6 | Bloco de Gelo, Invisibilidade |
+| - | - | 2 | 3 | 5 | Barragem Flamejante, Bola de Fogo, Golpes Ecoantes, Invocar Espadas, Invocar Vex, Parada Cardíaca, Sacrifício, Talho de Sangue |
+| - | - | 1 | 2 | 3 | Carga, Scapegoat, Toque de Escavação |
+| - | - | 1 | 1 | 1 | Contrafeitiço, Cura Maior, Invocar Baú do Ender |
+| - | - | - | 6 | 10 | Relâmpago |
+| - | - | - | 4 | 8 | Redemoinho de Presas |
+| - | - | - | 3 | 5 | Evasão, Geladura, Gravity Fissure |
+| - | - | - | 2 | 4 | Lento, Pressa |
+| - | - | - | 1 | 1 | Purificar |
+| - | - | - | - | 6 | Buraco Negro |
+| - | - | - | - | 5 | Asas de Anjo, Explosão Ancestral, Invocar o Inferno, Telecinese |
+| - | - | - | - | 4 | Tentáculos de Sculk |
+| - | - | - | - | 3 | Manto Abissal, Onda Sônica, Visão Planar |
+| - | - | - | - | 1 | Dimensão de Bolso, Wololo |
+
+### Armas de disparo por era
+
+Os arcos do Too Many Bows, do Simply Bows e o comum estão em [ARCOS.md](ARCOS.md). As outras (a era vem de `gen_tiers.py`):
+
+| Era | Armas |
+|---|---|
+| I | besta comum, besta básica do Vampirism, estilingue, canhão de batata, bacamarte |
+| II | zarabatana, pistola de pregos, besta dupla básica do Vampirism, Arco de Madeira-Viva, forcado |
+| III | tridente, tridentes da tempestade e da maré, besta automática, bestas técnicas e aprimoradas do Vampirism, pistola de abóbora, arcos de netúnio e de cristal |
+| IV | arma de mana |
+| V | arco de osso de dragão, arco amaldiçoado |
+| VI | canhão e tridente do kraken |
 
 ## Depois de adicionar um mod com equipamento
 

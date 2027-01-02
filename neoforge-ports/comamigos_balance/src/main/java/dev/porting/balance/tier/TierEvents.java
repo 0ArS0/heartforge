@@ -33,8 +33,6 @@ public final class TierEvents {
     private TierEvents() {}
 
     public static final int NETHER_TIER = 4, END_TIER = 7;
-    private static final String ARROW_BREAKS = "heartforge_arrow_breaks";
-    private static final java.util.Map<java.util.UUID, Long> ARROW_MSG = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static void endRefused(ServerPlayer sp) {
         Msg.chat(sp, Component.translatableWithFallback("comamigos_balance.lock.dimension",
@@ -92,6 +90,11 @@ public final class TierEvents {
         }
     }
 
+    /** The piece does not answer this player. Ranged weapons are also refused on the client, so the string never moves. */
+    private static boolean asleepInHand(Player p, ItemStack stack) {
+        return p.level().isClientSide() ? TierLocks.isRanged(stack) && TierLocks.gapAnySide(p, stack) > 0 : TierLocks.locked(p, stack);
+    }
+
     /** 0 heat = no effect; otherwise level 1..6 (VI = Derretimento). */
     public static int levelFor(int heat) {
         return heat <= 0 ? 0 : Math.min(6, heat / HEAT_PER_LEVEL + 1);
@@ -114,18 +117,8 @@ public final class TierEvents {
             Entity direct = e.getSource().getDirectEntity();
             ItemStack w = e.getSource().getWeaponItem();
             if (direct instanceof net.minecraft.world.entity.projectile.Projectile) {
-                // shot/thrown: the weapon that fired it (fallback: a bow/crossbow/trident in the shooter's hands)
-                if (w == null || w.isEmpty()) {
-                    if (TierLocks.isRanged(p.getMainHandItem())) w = p.getMainHandItem();
-                    else if (TierLocks.isRanged(p.getOffhandItem())) w = p.getOffhandItem();
-                }
-                if (w == null || w.isEmpty()) return;
-                int gap = TierLocks.gap(p, w);
-                if (gap <= 0) return;
-                if (!TierLocks.isRanged(w)) { e.setCanceled(true); return; }
-                double kept = TierLocks.damageKept(gap);
-                if (kept <= 0.001) e.setCanceled(true);
-                else e.setAmount((float) (e.getAmount() * kept));
+                // shot/thrown by a weapon that is asleep (fired on a path the locks below do not see): no damage
+                if (w != null && TierLocks.locked(p, w)) e.setCanceled(true);
                 return;
             }
             // melee: only fall back to the held item for direct hits (not spells or other indirect damage)
@@ -140,74 +133,37 @@ public final class TierEvents {
             // melee weapons: the damage cut is already in the item's attack damage attribute (ItemAttributeModifierEvent)
         });
 
-        // --- bows/crossbows/tridents above the tier: weaker, inaccurate shots and arrows that shatter ---
-        bus.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class, e -> {
+        // --- bows/crossbows/guns/tridents above the tier do not shoot at all. The refusal is at the right click below; these
+        // are the last doors, for a shot that comes from anywhere else (the weapon that fired it is what counts) ---
+        bus.addListener(EventPriority.HIGHEST, net.neoforged.neoforge.event.entity.player.ArrowNockEvent.class, e -> {
+            if (asleepInHand(e.getEntity(), e.getBow())) e.setAction(net.minecraft.world.InteractionResultHolder.fail(e.getBow()));
+        });
+        bus.addListener(EventPriority.HIGHEST, net.neoforged.neoforge.event.entity.player.ArrowLooseEvent.class, e -> {
+            if (asleepInHand(e.getEntity(), e.getBow())) e.setCanceled(true);
+        });
+        bus.addListener(EventPriority.HIGHEST, net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class, e -> {
             if (e.getLevel().isClientSide() || e.loadedFromDisk()) return;
-            if (!(e.getEntity() instanceof net.minecraft.world.entity.projectile.Projectile proj)) return;
-            if (!(proj.getOwner() instanceof ServerPlayer sp)) return;
-            ItemStack w = proj instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow ? arrow.getWeaponItem() : null;
-            if (w == null || w.isEmpty()) {
-                if (TierLocks.isRanged(sp.getMainHandItem())) w = sp.getMainHandItem();
-                else if (TierLocks.isRanged(sp.getOffhandItem())) w = sp.getOffhandItem();
-                else return;
-            }
-            if (!TierLocks.isRanged(w)) return;
-            int gap = TierLocks.gap(sp, w);
-            if (gap <= 0) return;
-            var rnd = sp.getRandom();
-            var v = proj.getDeltaMovement();
-            double speed = v.length();
-            double spread = 0.045 * gap * speed;
-            proj.setDeltaMovement(v.scale(Math.max(0.5, 1.0 - 0.1 * gap))
-                    .add(rnd.nextGaussian() * spread, rnd.nextGaussian() * spread, rnd.nextGaussian() * spread));
-            // some arrows are marked to shatter when they hit a block (shown with particles, sound and a message)
-            if (proj instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow
-                    && !(proj instanceof net.minecraft.world.entity.projectile.ThrownTrident)
-                    && arrow.pickup == net.minecraft.world.entity.projectile.AbstractArrow.Pickup.ALLOWED
-                    && rnd.nextDouble() < TierLocks.arrowBreakChance(gap)) {
-                arrow.getPersistentData().putBoolean(ARROW_BREAKS, true);
-            }
-        });
-        bus.addListener(net.neoforged.neoforge.event.entity.ProjectileImpactEvent.class, e -> {
-            if (!(e.getProjectile() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow)) return;
-            if (!(arrow.level() instanceof ServerLevel level) || !arrow.getPersistentData().getBoolean(ARROW_BREAKS)) return;
-            if (e.getRayTraceResult().getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return;
-            var pos = e.getRayTraceResult().getLocation();
-            level.sendParticles(new net.minecraft.core.particles.ItemParticleOption(net.minecraft.core.particles.ParticleTypes.ITEM,
-                    new ItemStack(net.minecraft.world.item.Items.ARROW)), pos.x, pos.y, pos.z, 10, 0.1, 0.1, 0.1, 0.08);
-            level.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, pos.x, pos.y, pos.z, 4, 0.05, 0.05, 0.05, 0.1);
-            level.playSound(null, pos.x, pos.y, pos.z, net.minecraft.sounds.SoundEvents.ITEM_BREAK, net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 1.3f);
-            if (arrow.getOwner() instanceof ServerPlayer owner) {
-                long now = level.getGameTime();
-                Long last = ARROW_MSG.get(owner.getUUID());
-                if (last == null || now - last > 60) {
-                    ARROW_MSG.put(owner.getUUID(), now);
-                    Msg.chat(owner, Component.translatableWithFallback("comamigos_balance.lock.arrow_broke",
-                            "Sua flecha se partiu! (Mira Trêmula)").withStyle(ChatFormatting.GOLD));
-                }
-            }
-            arrow.discard();
-        });
-        // slower draw/charge (deterministic on both sides, so the client animation matches the server)
-        bus.addListener(LivingEntityUseItemEvent.Tick.class, e -> {
-            if (!(e.getEntity() instanceof Player p) || !TierLocks.isRanged(e.getItem())) return;
-            int gap = TierLocks.gapAnySide(p, e.getItem());
-            if (gap <= 0) return;
-            if (p.tickCount % 5 < Math.round(TierLocks.drawPenalty(gap) * 5)) e.setDuration(e.getDuration() + 1);
+            // (a thrown trident is the item itself: it is let out, and hits for nothing, so that it is not lost)
+            if (!(e.getEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow)
+                    || arrow instanceof net.minecraft.world.entity.projectile.ThrownTrident) return;
+            if (!(arrow.getOwner() instanceof ServerPlayer sp)) return;
+            ItemStack w = arrow.getWeaponItem();
+            if (w != null && TierLocks.isRanged(w) && TierLocks.locked(sp, w)) e.setCanceled(true);
         });
 
         // --- right click / charge (bows, crossbows, tridents, staffs, shields, spellbooks...) ---
-        bus.addListener(PlayerInteractEvent.RightClickItem.class, e -> {
+        // First of all listeners: Iron's Spells casts from this same event. On the client too, so nothing is even drawn.
+        bus.addListener(EventPriority.HIGHEST, PlayerInteractEvent.RightClickItem.class, e -> {
             // armor may be equipped (it gets a protection penalty + slowness instead of being blocked)
-            if (TierLocks.isArmor(e.getEntity(), e.getItemStack()) || TierLocks.isRanged(e.getItemStack())) return;
-            if (TierLocks.locked(e.getEntity(), e.getItemStack())) {
+            if (TierLocks.isArmor(e.getEntity(), e.getItemStack())) return;
+            if (asleepInHand(e.getEntity(), e.getItemStack())) {
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.FAIL);
                 TierLocks.refuse(e.getEntity(), e.getItemStack());
             }
         });
         bus.addListener(PlayerInteractEvent.RightClickBlock.class, e -> {
-            if (TierLocks.locked(e.getEntity(), e.getItemStack()) && !TierLocks.isRanged(e.getItemStack())) e.setUseItem(TriState.FALSE);
+            if (asleepInHand(e.getEntity(), e.getItemStack())) e.setUseItem(TriState.FALSE);
         });
         bus.addListener(PlayerInteractEvent.EntityInteract.class, e -> {
             if (TierLocks.locked(e.getEntity(), e.getItemStack())) {
@@ -215,8 +171,8 @@ public final class TierEvents {
                 e.setCancellationResult(InteractionResult.FAIL);
             }
         });
-        bus.addListener(LivingEntityUseItemEvent.Start.class, e -> {
-            if (e.getEntity() instanceof Player p && TierLocks.locked(p, e.getItem()) && !TierLocks.isRanged(e.getItem())) {
+        bus.addListener(EventPriority.HIGHEST, LivingEntityUseItemEvent.Start.class, e -> {
+            if (e.getEntity() instanceof Player p && asleepInHand(p, e.getItem())) {
                 e.setCanceled(true);
                 TierLocks.refuse(p, e.getItem());
             }
@@ -329,6 +285,16 @@ public final class TierEvents {
             }
         });
 
+        // a staff asleep in the hand lends no spell power, mana or cooldown to the caster (last, after the upgrades are added)
+        bus.addListener(EventPriority.LOWEST, net.neoforged.neoforge.event.ItemAttributeModifierEvent.class, e -> {
+            if (RAW_VALUES.get() || TierLocks.required(e.getItemStack()) <= TierSync.known()) return;
+            for (var entry : java.util.List.copyOf(e.getModifiers())) {
+                if (entry.modifier().amount() > 0 && handOnly(entry.slot())
+                        && entry.attribute().unwrapKey().filter(k -> k.location().getNamespace().equals("irons_spellbooks")).isPresent())
+                    e.removeModifier(entry.attribute(), entry.modifier().id());
+            }
+        });
+
         // --- tooltip: which tier the item belongs to and, if above the group's tier, what is being applied ---
         bus.addListener(ItemTooltipEvent.class, e -> {
             ItemStack stack = e.getItemStack();
@@ -355,7 +321,7 @@ public final class TierEvents {
             String kind, text;
             if (ranged) {
                 kind = "ranged";
-                text = "Suas mãos tremem com ela: os disparos saem fracos e tortos, e as flechas se partem.";
+                text = "Ela não obedece às suas mãos: enquanto dormir, não dispara.";
             } else if (tool) {
                 kind = "tool";
                 text = "Você ainda não sabe manejá-la: cansa o braço, mal arranha a pedra e se desgasta depressa.";
@@ -383,6 +349,11 @@ public final class TierEvents {
                         net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, 0);
             }
         });
+    }
+
+    private static boolean handOnly(net.minecraft.world.entity.EquipmentSlotGroup g) {
+        return g == net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND || g == net.minecraft.world.entity.EquipmentSlotGroup.OFFHAND
+                || g == net.minecraft.world.entity.EquipmentSlotGroup.HAND;
     }
 
     /** While true on this thread, the item attributes are read as they are when the piece is awake (no tier cut). */

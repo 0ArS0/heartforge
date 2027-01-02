@@ -54,13 +54,16 @@ public final class TierLocks {
         return need > 1 && need > Tiers.current(sp.server);
     }
 
+    /** Said on the screen, over the hotbar, never in the chat; holding the button does not repeat it every click. */
     public static void refuse(Player player, ItemStack stack) {
+        if (player.level().isClientSide()) return;
         long now = player.level().getGameTime();
         Long last = LAST_MSG.get(player.getUUID());
         if (last != null && now - last < 30) return;
         LAST_MSG.put(player.getUUID(), now);
-        Msg.chat(player, Component.translatableWithFallback("comamigos_balance.lock.item",
-                "%s exige o %s", stack.getHoverName(), Tiers.name(required(stack))).withStyle(ChatFormatting.RED));
+        // one short line: it has to fit over the hotbar at any interface size
+        player.displayClientMessage(Component.translatable(isRanged(stack) ? "comamigos_balance.lock.ranged" : "comamigos_balance.lock.item",
+                stack.getHoverName(), Tiers.ROMAN[Math.min(required(stack), Tiers.ROMAN.length - 1)]).withStyle(ChatFormatting.RED), true);
     }
 
     private static final Map<UUID, Integer> LAST_GAP = new ConcurrentHashMap<>();
@@ -123,21 +126,16 @@ public final class TierLocks {
                 || stack.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.HOE_DIG);
     }
 
+    /** Asleep ranged weapons give nothing while carried either (life, light, auras): see ItemStackTickMixin. */
+    public static boolean sleepingBow(ItemStack stack, net.minecraft.world.entity.Entity holder) {
+        return holder instanceof ServerPlayer sp && isRanged(stack) && locked(sp, stack);
+    }
+
     /** Bows, crossbows and tridents (vanilla classes and modded subclasses): their projectiles remember the weapon. */
     public static boolean isRanged(ItemStack stack) {
         if (stack.isEmpty()) return false;
         return stack.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem
                 || stack.getItem() instanceof net.minecraft.world.item.TridentItem;
-    }
-
-    /** Chance that an arrow shot with a bow above the tier shatters when it hits a block (30% per tier, max 90%). */
-    public static double arrowBreakChance(int gap) {
-        return Math.min(0.9, 0.3 * Math.max(0, gap));
-    }
-
-    /** Fraction of the draw/charge ticks that are lost (gap I 20%, II 40%, III+ 60%). */
-    public static double drawPenalty(int gap) {
-        return Math.min(0.6, 0.2 * Math.max(0, gap));
     }
 
     /** Inexperience level for a tool gap (capped at IV = -80% mining speed, so the tool is never fully useless). */
@@ -177,19 +175,7 @@ public final class TierLocks {
      */
     public static void applyHeldPenalty(ServerPlayer player) {
         ItemStack held = player.getMainHandItem();
-        if (isRanged(held)) {
-            int rg = gap(player, held);
-            int lvl = Math.min(5, rg);
-            if (lvl > 0) player.addEffect(new MobEffectInstance(ModItems.SHAKY_AIM, 25, lvl - 1, false, false, true));
-            Integer lastR = LAST_HELD_GAP.put(player.getUUID(), 100 + rg);
-            if (rg > 0 && (lastR == null || lastR != 100 + rg)) {
-                Msg.chat(player, Component.translatableWithFallback("comamigos_balance.lock.ranged",
-                        "Arma de disparo acima do seu tier (+%s): Mira Trêmula %s, -%s%% de dano, recarga lenta e desgaste x%s",
-                        rg, Tiers.ROMAN[Math.max(1, lvl)], Math.round((1 - damageKept(rg)) * 100), durabilityMultiplier(player, held))
-                        .withStyle(ChatFormatting.GOLD));
-            }
-            return;
-        }
+        if (isRanged(held)) return;   // asleep, it does not shoot at all (TierEvents); the refusal is told on use
         if (isTool(held)) {
             int tg = gap(player, held);
             int lvl = inexperienceLevel(tg);

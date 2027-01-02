@@ -8,6 +8,7 @@
     "TakenSnowMixin",
     "TakenRegenMixin",
     "ItemStackDurabilityMixin",
+    "ItemStackTickMixin",
     "AnvilFreeRepairMixin",
     "ChunkGeneratorStructureStateAccessor",
     "MobTargetSelectorAccessor",

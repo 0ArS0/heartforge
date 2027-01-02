@@ -14,15 +14,11 @@ public final class Msg {
 
     /** Messages that can fire in bursts get a cooldown (ticks), looked up by their translation key. */
     private static final Map<String, Integer> COOLDOWN = Map.ofEntries(
-            Map.entry("comamigos_balance.lock.item", 100),
             Map.entry("comamigos_balance.lock.harvest", 100),
             Map.entry("comamigos_balance.lock.dimension", 100),
-            Map.entry("comamigos_balance.lock.spell", 400),
             Map.entry("comamigos_balance.lock.weapon", 600),
             Map.entry("comamigos_balance.lock.tool", 600),
-            Map.entry("comamigos_balance.lock.ranged", 600),
             Map.entry("comamigos_balance.lock.armor", 600),
-            Map.entry("comamigos_balance.lock.arrow_broke", 100),
             Map.entry("comamigos_balance.reset.sneak", 60),
             Map.entry("comamigos_balance.reset.denied", 60),
             Map.entry("comamigos_balance.boss_heart.sneak", 60),
@@ -57,6 +53,15 @@ public final class Msg {
         if (last != null && now - last < cooldownTicks && now >= last) return;
         LAST.put(k, now);
         p.displayClientMessage(c, false);
+    }
+
+    /** A refusal shown on the screen, over the hotbar; the same one is not sent again within a second and a half. */
+    static void screen(Player p, Component c) {
+        long now = p.level().getGameTime();
+        Long last = LAST.get(p.getUUID() + "|screen");
+        if (last != null && now - last < 30 && now >= last) return;
+        LAST.put(p.getUUID() + "|screen", now);
+        p.displayClientMessage(c, true);
     }
 
     static void forget(UUID id) {

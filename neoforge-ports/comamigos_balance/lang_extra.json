@@ -39,18 +39,6 @@
   "Seus órgãos começam a derreter! Saia do Nether AGORA!",
   "Your organs begin to melt! Leave the Nether NOW!"
  ],
- "comamigos_balance.lock.tooltip_ranged3": [
-  " Recarga %s%% mais lenta, desgaste x%s",
-  " %s%% slower draw, x%s wear"
- ],
- "comamigos_balance.lock.arrow_broke": [
-  "A flecha se partiu na corda trêmula!",
-  "A flecha se partiu na corda trêmula!"
- ],
- "comamigos_balance.lock.tooltip_ranged2": [
-  " Recarga %s%% mais lenta, %s%% das flechas se partem, desgaste x%s",
-  " %s%% slower draw, %s%% of arrows shatter, x%s wear"
- ],
  "comamigos_balance.elixir.tooltip_one": [
   "Cura a maldição do Coração do %s",
   "Cures the curse of the %s Heart"
@@ -104,8 +92,8 @@
   "Tool above your tier: -20% mining speed per level."
  ],
  "effect.comamigos_balance.shaky_aim.description": [
-  "Arco acima do seu tier: menos dano, tiros imprecisos e mais fracos, recarga lenta e flechas que se partem.",
-  "Bow above your tier: less damage, weaker and inaccurate shots, slow draw and arrows that shatter."
+  "As mãos tremem com uma arma que ainda não as reconhece.",
+  "Hands tremble on a weapon that does not know them yet."
  ],
  "comamigos_balance.curse.cure": [
   "Cura: Elixir Purificador %s (Suporte de Poções)",
@@ -436,8 +424,8 @@
   "Esta armadura ainda não aceita o seu corpo: aperta, pesa e mal protege."
  ],
  "comamigos_balance.lock.ranged": [
-  "Suas mãos tremem com esta arma: os disparos saem fracos e tortos.",
-  "Suas mãos tremem com esta arma: os disparos saem fracos e tortos."
+  "%1$s não obedece às suas mãos até a era %2$s.",
+  "%1$s does not obey your hands until era %2$s."
  ],
  "comamigos_balance.lock.tool": [
   "Você ainda não sabe manejar esta ferramenta: ela cansa seu braço e se desgasta depressa.",
@@ -448,12 +436,20 @@
   "Esta pedra resiste a mãos tão inexperientes."
  ],
  "comamigos_balance.lock.item": [
-  "%1$s ainda dorme para você. Só desperta quando a companhia for mais longe.",
-  "%1$s ainda dorme para você. Só desperta quando a companhia for mais longe."
+  "%1$s dorme para você até a era %2$s.",
+  "%1$s sleeps for you until era %2$s."
  ],
  "comamigos_balance.lock.spell": [
-  "Esta magia é grande demais para a sua chama: ela sai fraca, custa caro e a cabeça lateja.",
-  "Esta magia é grande demais para a sua chama: ela sai fraca, custa caro e a cabeça lateja."
+  "As palavras se apagam: esta magia só responde na era %s.",
+  "The words die on your lips: this spell answers in era %s."
+ ],
+ "comamigos_balance.lock.spell_dismissed": [
+  "O que você conjurou não reconhece a sua chama e se desfaz.",
+  "What you conjured does not know your flame, and comes undone."
+ ],
+ "comamigos_balance.lock.spell_tooltip": [
+  "Palavras grandes demais para a sua chama. (%s)",
+  "Words too great for your flame. (%s)"
  ],
  "comamigos_balance.lock.dimension": [
   "Esta terra ainda está selada para a sua companhia. Forjem mais corações.",
@@ -476,8 +472,8 @@
   "Um eco de eras distantes. Seu toque mal arranha o que ela guarda."
  ],
  "comamigos_balance.lock.mystery_ranged": [
-  "Suas mãos tremem com ela: os disparos saem fracos e tortos, e as flechas se partem.",
-  "Suas mãos tremem com ela: os disparos saem fracos e tortos, e as flechas se partem."
+  "Ela não obedece às suas mãos: enquanto dormir, não dispara.",
+  "It does not obey your hands: while it sleeps, it will not shoot."
  ],
  "comamigos_balance.lock.mystery_tool": [
   "Você ainda não sabe manejá-la: cansa o braço, mal arranha a pedra e se desgasta depressa.",
