@@ -71,8 +71,8 @@ Se o número veio de conta e não de medição em jogo, diga isso.
 
 ## Magias e armas de disparo acima da era
 
-Penalidade não segura o que não depende de dano direto. Espadas que seguem por dez minutos valiam a náusea; a aura de
-um arco da era VII fere sem flecha nenhuma. Por isso quem não é apto **não lança e não dispara**.
+Penalidade não segura o que não depende de dano direto. Espadas que seguem por dez minutos valiam a náusea; na
+era I, com o dano da flecha zerado, um tiro do Vaultpiercer (era VI) ainda tirava 34 de vida, contra 7 do arco comum. Por isso quem não é apto **não lança e não dispara**.
 
 | | Antes | Agora |
 |---|---|---|
@@ -82,7 +82,7 @@ um arco da era VII fere sem flecha nenhuma. Por isso quem não é apto **não la
 | Invocação ou recarga aberta sem direito | durava até o fim | se desfaz em até um segundo |
 | Peça adormecida com magia | lançava | não empresta a magia |
 | Cajado adormecido na mão | dava poder mágico, mana e recarga | não dá nada |
-| Arma de disparo acima da era | -25% de dano por era só na flecha; aura, explosão, campo e invocação passavam inteiros | não puxa, não carrega, não dispara, em nenhuma das mãos, nem besta já carregada |
+| Arma de disparo acima da era | -25% de dano por era só na flecha; explosão, raio, sopro e dano mágico passavam inteiros (Cyroheart 30, Gravewire 28, Sopro do Dragão 28 num tiro) | não puxa, não carrega, não dispara, em nenhuma das mãos, nem besta já carregada |
 | Efeito de carregar o arco (vida do Vigor Verdejante, luz do Portador da Tocha) | valia | não vale |
 
 Quem é apto não perde nada. A era é a do nível **escrito** no livro ou pergaminho: anel de afinidade soma nível e não
