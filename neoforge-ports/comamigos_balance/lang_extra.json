@@ -826,5 +826,13 @@
  "comamigos_balance.rite.failed": [
   "O voo tocou o chão. O Rito se apaga por três amanheceres.",
   "The flight touched the ground. The Rite sleeps for three dawns."
+ ],
+ "comamigos_balance.loot_break": [
+  "Agache-se para quebrar. Quem ainda não passou por aqui perde o saque.",
+  "Crouch to break it. Whoever has not been here yet loses the spoils."
+ ],
+ "comamigos_balance.loot_leftovers": [
+  "Alguém já passou por aqui antes de você: só restaram as sobras do saque.",
+  "Someone came through before you: only the leftovers of the plunder remain."
  ]
 }

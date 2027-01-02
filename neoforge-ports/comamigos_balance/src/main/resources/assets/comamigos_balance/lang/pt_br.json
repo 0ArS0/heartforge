@@ -961,5 +961,7 @@
   "comamigos_balance.taken.forja.curse": "Perdido o compasso, o ferro esfria: por 6 s seus golpes ferem 15% menos.",
   "comamigos_balance.taken.forja.gift": "Cada golpe certeiro, sem 3 s de pausa, acelera o compasso: o seguinte fere 3% mais, até 18%.",
   "comamigos_balance.taken.pedra.curse": "Depois de cada uma o olho se fecha: por 4 s você mal enxerga e anda devagar.",
-  "comamigos_balance.taken.pedra.gift": "O que atiram em você pela frente volta a quem atirou. Repousa 8 s."
+  "comamigos_balance.taken.pedra.gift": "O que atiram em você pela frente volta a quem atirou. Repousa 8 s.",
+  "comamigos_balance.loot_break": "Agache-se para quebrar. Quem ainda não passou por aqui perde o saque.",
+  "comamigos_balance.loot_leftovers": "Alguém já passou por aqui antes de você: só restaram as sobras do saque."
 }
