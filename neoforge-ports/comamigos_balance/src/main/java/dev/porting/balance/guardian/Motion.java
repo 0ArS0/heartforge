@@ -15,6 +15,8 @@ import java.util.zip.GZIPInputStream;
  * A sample is an array: root x, root z, light of the eyes, how much of him is gone, then 7 numbers for each bone (place of its pivot, turn) and 3 for each node of cloth.
  */
 public final class Motion {
+    /** Of the time a guard stays broken in the record, how much is lived: the same for every guardian. The fall and the getting up keep their pace. */
+    static final float DOWN = 0.75f;
     public static final int ROOT_X = 0, ROOT_Z = 1, EYES = 2, GONE = 3, BONES = 4;
     private static final Map<String, Motion> READ = new HashMap<>();
 
@@ -27,6 +29,7 @@ public final class Motion {
         public final boolean loop;
         public final float length, warning, floor, openFrom, openTo, trailFrom, trailTo;
         public final Event[] events;
+        private final float cut;
         private final short[] data;
 
         private Clip(DataInputStream in, int index, int wide) throws IOException {
@@ -34,15 +37,18 @@ public final class Motion {
             name = text(in);
             frames = in.readShort();
             loop = in.readUnsignedByte() == 1;
-            length = in.readFloat();
+            float whole = in.readFloat();
             warning = in.readFloat();
             floor = in.readFloat();
             openFrom = in.readFloat();
-            openTo = in.readFloat();
+            float opened = in.readFloat();
+            openTo = name.startsWith("quebra") ? openFrom + (opened - openFrom) * DOWN : opened;
+            cut = opened - openTo;
+            length = whole - cut;
             trailFrom = in.readFloat();
             trailTo = in.readFloat();
             events = new Event[in.readShort()];
-            for (int i = 0; i < events.length; i++) events[i] = new Event(in.readFloat(), text(in), text(in), in.readFloat(), in.readFloat(), in.readFloat(), in.readFloat(), in.readFloat());
+            for (int i = 0; i < events.length; i++) events[i] = new Event(lived(in.readFloat()), text(in), text(in), in.readFloat(), in.readFloat(), in.readFloat(), in.readFloat(), in.readFloat());
             byte[] hi = new byte[wide * frames], lo = new byte[wide * frames];
             in.readFully(hi);
             in.readFully(lo);
@@ -58,6 +64,11 @@ public final class Motion {
                 }
             }
         }
+
+        /** From a time of the record to the time of the clock, and back: between {@code openFrom} and {@code openTo} the clock runs faster. */
+        private float lived(float t) { return cut == 0 || t <= openFrom ? t : t >= openTo + cut ? t - cut : openFrom + (t - openFrom) * DOWN; }
+
+        private float recorded(float t) { return cut == 0 || t <= openFrom ? t : t >= openTo ? t + cut : openFrom + (t - openFrom) / DOWN; }
 
         /**
          * The blows stop for a blink when they land, and then time catches up: this is the time of the pose for a time of the clock.
@@ -140,7 +151,7 @@ public final class Motion {
     }
 
     public void sample(Clip c, float t, float[] out) {
-        float f = Math.max(0, t) * 30;
+        float f = Math.max(0, c.recorded(t)) * 30;
         int i, j;
         if (c.loop) {
             f %= c.frames;

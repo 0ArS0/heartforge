@@ -253,3 +253,16 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   cura; quem ataca de onde ele não alcança não é perseguido para sempre.
 - Como se vence: todo golpe é avisado pelo corpo antes de sair. Tirar 20% da vida dele quebra a guarda, e por um tempo
   ele recebe 1,3 vez o dano. No Sineiro, o sino nas costas segura quase tudo (um quarto do dano): é preciso ir de frente.
+- Por quanto tempo a guarda fica quebrada: um quarto menos do que nasceu (`Motion.DOWN = 0.75`), igual para todos. O tombo e o
+  levantar seguem no mesmo passo; só o tempo caído encurta. A vida a tirar para quebrar (20%) e o dano a mais (1,3 vez) não mudaram.
+
+  | Guardião | Guarda aberta, antes | Agora |
+  |---|---|---|
+  | Cavaleiro montado / a pé | 3,45 s / 2,80 s | 2,59 s / 2,10 s |
+  | Sineiro | 3,85 s | 2,89 s |
+  | Coroado | 3,95 s | 2,96 s |
+  | Guarda da Seara | 3,75 s | 2,81 s |
+  | Rei, primeira / segunda metade | 3,75 s / 3,15 s | 2,81 s / 2,36 s |
+  | Peso do Céu, com a esfera / solto | 3,80 s / 3,15 s | 2,85 s / 2,36 s |
+  | O que dormia na pedra, primeira / segunda metade | 3,60 s / 3,10 s | 2,70 s / 2,33 s |
+  | Forja de Corações, armada / nua | 3,50 s / 3,10 s | 2,63 s / 2,33 s |
