@@ -270,7 +270,7 @@ final class Last {
     private void sky(ServerLevel level, List<Player> near, float t) {
         String clip = g.clip().name;
         Vec3 star = g.place(pose, "star", new float[] {0, 150, -11});
-        boolean out = clip.equals("quebra2") && t > 0.5f && t < 4.2f;                // she went out: for a moment everything weighs what it should
+        boolean out = clip.equals("quebra2") && t > 0.5f && t < g.clip().openTo + 0.3f;                // she went out: for a moment everything weighs what it should
         held.removeIf(p -> { if (near.contains(p) && p.distanceToSqr(g) < 23 * 23) return false; frees(p); return true; });
         for (Player p : near) {
             double d = Math.hypot(p.getX() - star.x, p.getZ() - star.z);
