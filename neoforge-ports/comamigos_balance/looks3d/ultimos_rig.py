@@ -236,7 +236,62 @@ class Forja:
     kind = staticmethod(lambda n: 2 if n == 'cara' else 3)
 
 
-WHO = {'atlante': Atlante, 'pedra': Pedra, 'forja': Forja}
+class Vareth1:
+    """A man in armour, five blocks tall, and a sword that is longer than he is: it is the sword that moves, and the hands go with it."""
+    half, titulo, obra, chao = 112, 'Vareth, o Primeiro Forjado', 'vareth1', 32
+    place, land = 'hall', 'flat'
+    hot = ('lava', 'sangue', 'fenda1', 'fenda2', 'fenda3')
+    metal = ('aco', 'acod', 'relevo', 'ouro', 'ourod', 'lamina', 'gume')
+    fendas = {'fenda1': 5, 'fenda2': 6, 'fenda3': 7}
+    things = [*[(18.5 * s, z, 7.5, 2.1, 44) for s in (1, -1) for z in (-26, -13, 0, 13)], (0, -37, 14, 2.1, 30)]
+    olhos, livre, dois = ('head',), 13, True
+    anim = ('vareth_corpo.js', 'vareth1_anim.js', 'vareth_palco.js')
+
+    def __init__(self):
+        import vareth as A
+        self.A = A
+        A.use()
+        self.tex, self.ids, self.escala = A.textures(), dict(covil_vol.ID), A.GRAO
+        self.pieces = A.pieces()
+        J = lambda *q: [(a + k, None, T3(p[s])) for s, k in SIDES for a, p in q]
+        self.bones = [('root', None, (0, 0, 0)), ('hips', None, (0, 43, 0)), ('belly', 'hips', (0, 47, 0)), ('chest', 'belly', (0, 54, -.5)), ('neck', 'chest', T3(A.NECK)), ('head', 'neck', T3(A.HEAD)), ('coracao', 'chest', T3(A.HEART)),
+                      *J(('up', A.SH), ('fo', A.EL), ('ha', A.HA), ('th', A.HIP), ('sh', A.KNEE), ('ft', A.ANK), ('omb', A.SH)), *[('tas' + k, None, (8.0 * s, 40.0, 1.0)) for s, k in SIDES], ('carneL', None, T3(A.SH[1])), ('arma', None, T3(A.GRIP)),
+                      *[(f + j, None, T3(q)) for s in (1, -1) for f, a, b, c, r in A.fingers(s) for j, q in (('a', a), ('b', b))], ('alvo', None, (0, 0, 0))]
+        q = lambda a: T3(np.asarray(a, float))
+        self.solid = [['hips', [-3, 41, 0], [3, 41, 0], 8], ['belly', [0, 46, 0], [0, 52, 0], 7.6], ['chest', [-5, 58, -.6], [5, 58, -.6], 8.6], ['chest', [-11, 63, -1], [11, 63, -1], 6.5], ['head', [0, 74, 1], [0, 76, 1], 6.4],
+                      *[[a + k, q(p[s]), q(r[s]), w] for s, k in SIDES for a, p, r, w in (('th', A.HIP, A.KNEE, 5.6), ('sh', A.KNEE, A.ANK, 4.6), ('up', A.SH, A.EL, 4.6), ('fo', A.EL, A.HA, 4.2))]]
+        self.extra = {'escala': A.GRAO, 'punho': T3(A.GRIP), 'lamina': [11.5, 11.5 + A.BLADE], 'raio': 4, 'palma': {k: [q(e) for e in A.frame(s)] for s, k in SIDES}, 'dedos': {k: [[f[:2], q(a), q(b), q(c), r] for f, a, b, c, r in A.fingers(s)] for s, k in SIDES}}
+
+    def softs(self):
+        net = lambda top, low, rows: [[T3(np.array(a, float) + (np.array(b, float) - a) * t) for a, b in zip(top, low)] for t in np.linspace(0, 1, rows)]
+        pano = dict(memory=0.003, drag=0.968, wind=0.8, peso=620, pad=1.2)
+        legs = ['thL', 'thR', 'shL', 'shR', 'hips']
+        Soft('tabF', net([(-4.6, 44, 9.2), (0, 44, 9.9), (4.6, 44, 9.2)], [(-5.6, 7, 12.9), (0, 6, 14.2), (5.6, 7, 12.9)], 7), [['hips', 1]], 1, on=legs, **pano)
+        Soft('tabT', net([(-6, 43.5, -8.6), (0, 43.5, -9.4), (6, 43.5, -8.6)], [(-7.4, 7, -12.2), (0, 6, -13.4), (7.4, 7, -12.2)], 6), [['hips', 1]], 1, on=legs, **pano)
+        for s, k in SIDES:
+            Soft('saia' + k, net([(10.4 * s, 41.5, 3.4), (10.8 * s, 41.5, -2), (8.4 * s, 41.5, -7.6)], [(17.4 * s, 8, 6.4), (19 * s, 7, -3), (14 * s, 8, -14.2)], 6), [['hips', 1]], 1, on=legs, **pano)
+        A = [(-13.5, 65.5, -5.6), (-7.5, 66.8, -8.2), (-2.6, 67.3, -9.1), (2.6, 67.3, -9.1), (7.5, 66.8, -8.2), (13.5, 65.5, -5.6)]
+        B = [(-25, 3, -18), (-15.5, 2, -23.6), (-5.4, 1.4, -27.6), (5.4, 1.4, -27.6), (15.5, 2, -23.6), (25, 3, -18)]
+        Soft('capa', net(A, B, 9), [['chest', 1]], 1, on=['chest', 'hips', 'belly', 'thL', 'thR', 'shL', 'shR', 'upL', 'upR', 'foL', 'foR'], **{**pano, 'wind': 1.0, 'drag': 0.975, 'pad': 2.0})
+
+    def bind(self, name, P, PIV):
+        if name[:2] in ('up', 'fo', 'th', 'sh') and name[2:] in ('L', 'R'):
+            return limb(name, P, PIV, 2.0) if name[:2] in ('up', 'th') else blend(P, (name, 1.0))
+        if name == 'belly':
+            a, b = S01(44.5, 48, P[:, 1]), S01(51, 55, P[:, 1])
+            return blend(P, ('hips', 1 - a), ('belly', a * (1 - b)), ('chest', b))
+        if name == 'neck':
+            a, b = S01(64.5, 67, P[:, 1]), S01(69.5, 72, P[:, 1])
+            return blend(P, ('chest', 1 - a), ('neck', a * (1 - b)), ('head', b))
+        return blend(P, ({'gola': 'chest'}.get(name, name), 1.0))
+
+    rough = staticmethod(lambda n: False)
+    apart = staticmethod(lambda n: n if n in ('arma', 'ombL', 'carneL') or n.startswith(('tab', 'saia', 'capa')) else '')
+    alone = staticmethod(lambda n: n in ('arma', 'carneL', 'head') or n.startswith(('tab', 'saia', 'capa', 'd0', 'd1', 'd2', 'd3', 'd4', 'ha', 'ft')))
+    kind = staticmethod(lambda n: 2 if n == 'head' else 3)
+
+
+WHO = {'atlante': Atlante, 'pedra': Pedra, 'forja': Forja, 'vareth1': Vareth1}
 
 
 def paint(b, name, p, whole, hot, metal):
@@ -251,7 +306,10 @@ def paint(b, name, p, whole, hot, metal):
     u, t = np.where(ax == 0, F[:, 2], F[:, 0]) % 16, np.where(ax == 1, F[:, 2], -F[:, 1] - 1) % 16
     rgb, shine = b.tex[mat, t, u], hot[mat]
     rgb = np.where(shine[:, None], rgb, rgb * lit[:, None])
-    return F, rgb, np.where(shine, b.kind(name), np.where(metal[mat], 1, 0))
+    kind = np.where(shine, b.kind(name), np.where(metal[mat], 1, 0))
+    for m, k in getattr(b, 'fendas', {}).items():
+        kind = np.where(mat == b.ids[m], k, kind)
+    return F, rgb, kind
 
 
 def ready(who):
@@ -281,14 +339,14 @@ def pieces(jar, who, out):
 
 def build(jar, who):
     b, nets, whole, hot, metal = ready(who)
-    HALF, v = b.half, b.pieces
+    HALF, v, grain = b.half, b.pieces, getattr(b, 'escala', 1)
     pal, rec, count = R.Palette(), [], {}
     for name, p in v.parts.items():
         if not (p.m > 0).any():
             continue
         F, rgb, kind = paint(b, name, p, whole, hot, metal)
         vox, back = np.unique(F[:, :3], axis=0, return_inverse=True)
-        B, W = nets(name, vox + p.o + 0.5)
+        B, W = nets(name, (vox + 0.5) * grain + p.o)
         G = F.copy()
         G[:, [0, 2]] += HALF - p.m.shape[0] // 2
         assert G.min() >= 0 and G[:, [0, 2]].max() < 2 * HALF and G[:, 1].max() < 256, name
@@ -298,6 +356,9 @@ def build(jar, who):
     m = np.zeros((2 * HALF, 64, 2 * HALF), np.int8)                              # whoever stands before it: 1.8 blocks
     for (x0, x1), (y0, y1), (z0, z1), k in (((-4, 4), (21, 29), (-4, 4), 1), ((-4, 4), (10, 21), (-2, 2), 2), ((-8, -4), (10, 21), (-2, 2), 1), ((4, 8), (10, 21), (-2, 2), 1), ((-4, 4), (0, 10), (-2, 2), 3)):
         m[x0 + HALF:x1 + HALF, y0:y1, z0 + HALF:z1 + HALF] = k
+    if grain != 1:
+        at = [np.clip(((np.arange(n) + .5 - c) * grain + c).astype(int), 0, n - 1) for n, c in zip(m.shape, (HALF, 0, HALF))]
+        m = m[np.ix_(*at)]
     F = R.faces(m)
     rec.append(R.pack(F, pal(np.array(((0, 0, 0), (150, 142, 128), (96, 104, 118), (70, 66, 74)))[m[tuple(F[:, :3].T)]], 0), *blend(F, ('alvo', 1.0))))
     hero = np.concatenate(rec)
@@ -320,7 +381,7 @@ def build(jar, who):
     eyes = []
     for n in b.olhos:
         p = v.parts[n]
-        q = np.argwhere(hot[p.m.astype(int)]) + .5 + p.o
+        q = (np.argwhere(hot[p.m.astype(int)]) + .5) * grain + p.o
         eyes += [[n, T3(np.round(q[on].mean(0) + (0, 0, 2), 2))] for on in ((q[:, 0] > 0, q[:, 0] <= 0) if b.dois else (q[:, 0] > -999,)) if on.any()]
     nodes = sum(s.rows * s.cols for s in Soft.all)
     print('faces', mine, 'lugar', len(far), 'cores', len(pal.rows), 'ossos', len(b.bones) + nodes, {k: n for k, n in sorted(count.items(), key=lambda q: -q[1])[:8]})
@@ -330,7 +391,7 @@ def build(jar, who):
     def pins(s):
         B, W = blend(s.rest[:s.held].reshape(-1, 3), (s.hold[0][0], 1.0))
         return [[list(map(int, i)), [round(float(q), 4) for q in j]] for i, j in zip(B, W)]
-    return {'quem': who, 'bones': [[a, c, list(map(float, q))] for a, c, q in b.bones], 'solid': b.solid, 'half': HALF, 'olhos': eyes, **b.extra,
+    return {'quem': who, **({'anim': b.anim} if hasattr(b, 'anim') else {}), 'bones': [[a, c, list(map(float, q))] for a, c, q in b.bones], 'solid': b.solid, 'half': HALF, 'olhos': eyes, **b.extra,
             'softs': [dict(name=s.name, rows=s.rows, cols=s.cols, first=s.first, held=s.held, pins=pins(s), rest=np.round(s.rest, 3).reshape(-1, 3).tolist(), **s.k) for s in Soft.all],
             'palette': b64(np.array(pal.rows, np.uint8)), 'hero': b64(hero), 'tower': b64(far), 'towerN': [int(q) for q in tv.m.shape], 'things': [[x * 16, z * 16, w * 16, (y - 2) * 16, r * 16] for x, z, r, y, w in b.things]}
 
@@ -338,7 +399,7 @@ def build(jar, who):
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
     who = sys.argv[3]
-    src = [os.path.join(here, f) for f in (who + '.py', 'ultimos_rig.py', 'fim.py')]
+    src = [os.path.join(here, f) for f in (who.rstrip('123') + '.py', 'ultimos_rig.py', 'fim.py')]
     keep = os.path.join(tempfile.gettempdir(), who + '_rig.cache')
     stamp = [os.path.getmtime(f) for f in src]
     old = pickle.load(open(keep, 'rb')) if os.path.exists(keep) else (None, None)
@@ -346,7 +407,8 @@ if __name__ == '__main__':
     pickle.dump((stamp, data), open(keep, 'wb'))
     import sons
     page = open(os.path.join(here, 'ultimos_palco.html'), encoding='utf8').read().replace('TITULO', WHO[who].titulo)
-    for f, g in (('motor.js', 'motor.js'), ('ultimos_motor.js', 'ultimos_motor.js'), ('anim.js', who + '_anim.js'), ('ultimos_palco.js', 'ultimos_palco.js'), ('som_palco.js', 'som_palco.js')):
+    page = page.replace('/*anim.js*/', '\n'.join(open(os.path.join(here, g), encoding='utf8').read() for g in getattr(WHO[who], 'anim', (who + '_anim.js',))))
+    for f, g in (('motor.js', 'motor.js'), ('ultimos_motor.js', 'ultimos_motor.js'), ('ultimos_palco.js', 'ultimos_palco.js'), ('som_palco.js', 'som_palco.js')):
         page = page.replace('/*' + f + '*/', open(os.path.join(here, g), encoding='utf8').read())
     with open(sys.argv[2], 'w', encoding='utf8', newline='\n') as f:
         f.write(page.replace('/*DADOS*/', json.dumps({**data, 'sons': sons.pagina(who)}, separators=(',', ':'))))

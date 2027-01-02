@@ -26,6 +26,7 @@ const TEMA = {
     ceu: 'vec3(.012,.005,.004)', hora: 'vec3(.050,.016,.006)', disco: 'vec3(.0)', halo: 'vec3(.06,.02,.006)'
   }
 };
+for (const k of ['vareth1', 'vareth2', 'vareth3']) TEMA[k] = TEMA[k] || { ...TEMA.forja, olho: 2.2, alto: 46, sombra: 190, brilho: [1.25, 0.40, 0.14] };
 const TM = TEMA[DATA.quem], FOG = TM.fog, MOON = TM.lua, v3 = a => 'vec3(' + a.map(q => q.toFixed(3)).join() + ')';
 const COMMON = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2DShadow;
@@ -42,7 +43,7 @@ flat out float vSeen; out vec3 vPos, vN, vRest; flat out vec4 vC;
 void main(){ int d=int(aP.w), ax=d/2; float s=(d&1)==0?1.:0.; vec3 c=vec3(0); c[ax]=s; c[(ax+1)%3]=float(gl_VertexID&1); c[(ax+2)%3]=float(gl_VertexID>>1); vec3 n=vec3(0); n[ax]=s*2.-1.;
  vec3 p=vec3(aP.xyz)+c; int ci=int(aC.x)+int(aC.y)*256; vC=texelFetch(uPal,ivec2(ci,0),0); vC.a*=255.;
  vSeen=1.; if(uScale>1.){ vPos=p*uScale+uStatic.xyz; vec3 m=(vec3(aP.xyz)+.5)*uScale+vec3(uStatic.x,0.,uStatic.x); for(int i=0;i<HIDES;i++) if((vC.a>7.5?-uOut[i].z:uOut[i].z)>0.&&m.y>uOut[i].w&&distance(m.xz,uOut[i].xy)<abs(uOut[i].z)) vSeen=min(vSeen,uSeen[i]); vN=n; vRest=vec3(aP.xyz); }
- else { p-=vec3(${DATA.half.toFixed(1)},0,${DATA.half.toFixed(1)}); vRest=vec3(aP.xyz); vec4 r0=vec4(0),r1=vec4(0),r2=vec4(0); for(int k=0;k<4;k++){ float w=aW[k]; if(w<=0.) continue; int b=int(aB[k]); r0+=w*texelFetch(uBones,ivec2(0,b),0); r1+=w*texelFetch(uBones,ivec2(1,b),0); r2+=w*texelFetch(uBones,ivec2(2,b),0);} 
+ else { p=(p-vec3(${DATA.half.toFixed(1)},0,${DATA.half.toFixed(1)}))*${(DATA.escala || 1).toFixed(3)}; vRest=vec3(aP.xyz); vec4 r0=vec4(0),r1=vec4(0),r2=vec4(0); for(int k=0;k<4;k++){ float w=aW[k]; if(w<=0.) continue; int b=int(aB[k]); r0+=w*texelFetch(uBones,ivec2(0,b),0); r1+=w*texelFetch(uBones,ivec2(1,b),0); r2+=w*texelFetch(uBones,ivec2(2,b),0);} 
   vec4 q=vec4(p,1); vPos=vec3(dot(r0,q),dot(r1,q),dot(r2,q)); vN=normalize(vec3(dot(r0.xyz,n),dot(r1.xyz,n),dot(r2.xyz,n))); }
  gl_Position=uVP*vec4(vPos,1); }`;
 const SH = `uniform sampler2DShadow uSh; uniform mat4 uSM; float shadow(vec3 p, vec3 n){ vec4 q=uSM*vec4(p+n*1.1,1); vec3 c=q.xyz*.5+.5; if(any(lessThan(c,vec3(0)))||any(greaterThan(c,vec3(1)))) return 1.; float s=0.; for(int i=-1;i<2;i++) for(int j=-1;j<2;j++) s+=texture(uSh,vec3(c.xy+vec2(i,j)*.75/2048.,c.z-.0009)); return s/9.; }`;
@@ -51,11 +52,12 @@ float gone(vec3 r, float a){ return uSome<=0.?1.:h31(floor(r/2.))*.34+r.y/190.*.
 const LIT = `uniform vec3 uEye,uL,uFog; uniform vec4 uFlash,uCor; uniform float uPrim; vec3 fogged(vec3 c, vec3 p, float far){ float d=length(p-uEye); float w=(1.-exp(-d/far))*(.35+.65*exp(-max(p.y,0.)/420.)); return mix(c,uFog*(1.+uPrim*vec3(1.5,1.0,.4)),w); } vec3 tone(vec3 c){ c*=1.5; c=c*(1.+c/5.)/(1.+c); return pow(clamp(c*1.06,0.,1.),vec3(1./2.2)); }
 vec3 heart(vec3 p, vec3 n){ vec3 f=uCor.xyz-p; float d=dot(f,f); return ${v3(TM.brilho)}*min(uCor.w,7.)*(.30+.70*max(dot(n,normalize(f)),0.))*2700./(d+2600.); }
 vec3 burst(vec3 p, vec3 n){ vec3 f=uFlash.xyz-p; return max(dot(n,normalize(f)),0.)*uFlash.w*vec3(1.,.70,.40)*900./(dot(f,f)+300.); }`;
-const pVox = program(VOX, `in vec3 vPos,vN,vRest; flat in float vSeen; flat in vec4 vC; out vec4 o; uniform float uEyeGlow,uFar,uScale,uNear; uniform vec3 uHide; ${SOME}${SH}${LIT}
+const pVox = program(VOX, `in vec3 vPos,vN,vRest; flat in float vSeen; flat in vec4 vC; out vec4 o; uniform vec3 uFenda; uniform float uEyeGlow,uFar,uScale,uNear; uniform vec3 uHide; ${SOME}${SH}${LIT}
 float h(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
 void main(){ vec3 n=normalize(vN); bool far=uScale>1.; float a=floor(vC.a+.5), w=far?0.:floor(a/8.), kd=far?mod(a,8.):a-w*8.; if(far){ float fd=length(vPos-uEye); if(fd<uNear) discard; vec2 to=normalize(uHide.xy-uEye.xz), dd=vPos.xz-uEye.xz; float al=dot(dd,to), sd=abs(dd.x*to.y-dd.y*to.x); if(al<uHide.z-40.&&sd<60.+al*.36&&vPos.y>26.) discard; if(vSeen<.999){ ivec2 d=ivec2(gl_FragCoord.xy)&3; int q=((d.x^d.y)&1)*8+(d.y&1)*4+(((d.x^d.y)>>1)&1)*2+((d.y>>1)&1); if(vSeen<(float(q)+.5)/16.) discard; } } float g=far?1.:gone(vRest,a); if(g<0.) discard;
  vec3 b=pow(vC.rgb,vec3(2.2)); if(far){ vec3 q=floor(vPos-n*.02); b*=.78+.44*h(q)+.10*(h(floor(q/vec3(4.,1.,4.)))-.5); }
  if(kd>1.5&&kd<3.5){ vec3 c; if(far) c=b*(${(TM.fogo || 2.2).toFixed(2)})*(.55+.75*h(floor(vPos/vec3(8.,8.,8.)))); else if(kd<2.5) c=mix(b*.05+.01,b*${TM.olho.toFixed(2)}+.03,min(uEyeGlow,1.))*max(1.,.6+.4*uEyeGlow); else c=mix(b*.02,b*(1.3+1.2*b.g),min(uCor.w*1.2,1.))*(.50+.30*min(uCor.w,7.)); o=vec4(tone(far?fogged(c,vPos,2600.):c),1); return; }
+ bool fd=!far&&kd>4.5; if(fd){ float on=kd<5.5?uFenda.x:kd<6.5?uFenda.y:uFenda.z; vec3 g2=b*(1.1+1.5*b.g)*(.55+.30*min(uCor.w,6.)); if(on>.02){ o=vec4(tone(mix(b*.02,g2,min(on,1.))),1); if(on>.98) return; } b=mix(vec3(.018,.020,.027),b,min(on,1.)*.8); kd=1.; }
  vec3 v=normalize(uEye-vPos); float nl=max(dot(n,uL),0.), s=shadow(vPos,n); vec3 l=${TM.amb}*(.78+.34*n.y); l+=nl*s*${TM.sol}; vec3 r=normalize(vec3(.20,.40,-.90)); l+=max(dot(n,r),0.)*${TM.tras}; l+=max(dot(n,normalize(vec3(.62,.22,.72))),0.)*vec3(.64,.62,.74)*.24; l+=max(-n.y,0.)*${TM.amb};
  if(far) l*=.50; l+=heart(vPos,n)*(kd>3.5?1.4:1.)*.9; vec3 c=b*l*(far?1.20:(kd<.5&&b.r>.30?1.45:1.95)); if(kd>.5&&kd<1.5||kd>3.5){ float ice=kd>3.5?1.:0.; vec3 m=normalize(v+uL); c+=(b*.7+.05)*pow(max(dot(n,m),0.),26.)*s*vec3(1.1,1.,.9)*mix(1.9,1.1,ice); m=normalize(v+r); c+=(b*.7+.05)*pow(max(dot(n,m),0.),18.)*vec3(1.,.62,.3)*.9; c+=ice*(w>.5?1.:.0)*vec3(.05,.13,.20)*(.5+.5*pow(1.-max(dot(n,v),0.),2.)); }
  c+=b*burst(vPos,n); if(!far&&g<.10) c+=vec3(3.0,1.25,.25)*smoothstep(.10,0.,g); o=vec4(tone(fogged(c,vPos,far?1500.:uFar)),1); }`);
@@ -212,7 +214,7 @@ function draw(dt) {
   gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texSh); gl.activeTexture(gl.TEXTURE0); gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.depthMask(false); u = bind(pSky); gl.uniformMatrix4fv(u.uInv, false, X.inv(VP)); gl.bindVertexArray(vaoQuad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.depthMask(true);
   u = bind(pGround); gl.uniform3fv(u.uAt, [S.at[0], 0, S.at[2]]); gl.uniform1f(u.uScroll, S.scroll); const pr = new Float32Array(PRINTS * 4), rg = new Float32Array(RINGS * 4); S.prints.forEach((q, n) => pr.set([q[0], q[1] - S.scroll, q[2], q[3] * (1 - prim)], n * 4)); S.rings.forEach((q, n) => rg.set([q.x, q.z, q.r, q.amp * Math.pow(1 - q.age / q.life, 1.5)], n * 4)); gl.uniform4fv(u.uPrint, pr); gl.uniform4fv(u.uRing, rg); gl.bindVertexArray(vaoQuad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  u = bind(pVox); gl.uniform3f(u.uHide, S.at[0], S.at[2], Math.hypot(eye[0] - S.at[0], eye[2] - S.at[2])); gl.uniform1f(u.uEyeGlow, P.eye === undefined ? 1 : Math.max(0, P.eye)); gl.bindVertexArray(hero.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, hero.n); place(u);
+  u = bind(pVox); gl.uniform3f(u.uHide, S.at[0], S.at[2], Math.hypot(eye[0] - S.at[0], eye[2] - S.at[2])); gl.uniform1f(u.uEyeGlow, P.eye === undefined ? 1 : Math.max(0, P.eye)); if (u.uFenda) gl.uniform3f(u.uFenda, P.fd1 || 0, P.fd2 || 0, P.fd3 || 0); gl.bindVertexArray(hero.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, hero.n); place(u);
   // what glows and what flies
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); const show = (list, round) => { let n = 0; for (const q of list) { if (n >= 1600) break; dots.a.set([...q.p, q.s, ...q.c, q.a], n++ * 8); } if (!n) return; const v = bind(pDot); gl.uniform1f(v.uH, cv.height / Math.tan(22 * rad) / 2); gl.uniform1f(v.uRound, round); gl.bindVertexArray(dots.vao); gl.bindBuffer(gl.ARRAY_BUFFER, dots.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, dots.a.subarray(0, n * 8)); gl.drawArrays(gl.POINTS, 0, n); };
   show(S.parts.filter(q => !q.soft).map(q => ({ p: q.p, s: q.s, c: q.c, a: q.a * (1 - q.age / q.life) })), 0);
