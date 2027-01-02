@@ -17,7 +17,7 @@ PLACE = ['moradas.py', 'morada_palco.html', 'cavaleiro_rig.py', 'covil_vol.py', 
 ULTIMOS = ['ultimos_rig.py', 'ultimos_motor.js', 'ultimos_palco.js', 'ultimos_palco.html', 'fim.py', 'cavaleiro_rig.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py']
 VARETH = ['vareth.py', 'vareth_corpo.js', 'vareth_gestos.js', 'vareth_palco.js', 'catedral.py', 'catedral.js']
 MADE = {  # page: (how to make it, what it is made of)
-    'azhur': (['ultimos_rig.py', '{jar}', '{out}', 'azhur'], ['azhur.py', 'azhur_anim.js', *ULTIMOS]),
+    'azhur': (['ultimos_rig.py', '{jar}', '{out}', 'azhur'], ['azhur.py', 'azhur_anim.js', 'azhur_memoria.js', 'vareth1_anim.js', *VARETH, *ULTIMOS]),
     'vareth1': (['ultimos_rig.py', '{jar}', '{out}', 'vareth1'], ['vareth1_anim.js', *VARETH, *ULTIMOS]),
     'vareth2': (['ultimos_rig.py', '{jar}', '{out}', 'vareth2'], ['vareth2.py', 'vareth2_anim.js', *VARETH, *ULTIMOS]),
     'vareth3': (['ultimos_rig.py', '{jar}', '{out}', 'vareth3'], ['vareth3.py', 'vareth3_anim.js', 'vareth3_palco.js', *VARETH, *ULTIMOS]),
