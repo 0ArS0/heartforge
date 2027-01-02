@@ -477,3 +477,11 @@ morada existia. Renasce com `heartforge-pack-tools/regenerar/` (leia o `LEIA-ME.
   pedaço novo. Por isso `decide.py` guarda também o chunk em que a morada começaria.
 - O painel recusa (429) quem faz mais de uns 200 pedidos por minuto. `traz.py` já espera a vez.
 - Uma cópia do mundo para teste com `playerdata` incompleto não liga: o Asterion lê todos os arquivos da pasta ao abrir.
+
+## Ninguém toma dano, nem de chefe nem de outra pessoa
+
+Veja `active_effects` em `world/playerdata` (ou `/data get entity <nome> active_effects`): Resistência de nível 255, sem ícone, com duração
+perto de 2147483647. A entrada do Kraken dá 5 s disso a todos em volta, a cada tique, e o objeto é sempre o mesmo (estático). O poder do
+clérigo (NeoOrigins, `mod_potion_duration`) dobra a duração mexendo no próprio objeto: em 25 tiques ela bate no teto, para todo mundo. Desde
+02/01/2027 cada pessoa recebe uma cópia só dela (`OwnEffectMixin`), e quem ainda carrega a antiga a perde ao entrar (`EndlessWard`). Na
+hora, leite ou `/effect clear` resolve. Serve para qualquer efeito guardado em campo estático por outro mod.

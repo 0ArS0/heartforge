@@ -1,0 +1,276 @@
+# (os dois que demoram mais) Entre uma fase e a outra nada fere o guardiao. Cada um leva golpes de 12 em 12 tiques antes, durante e depois da transformacao.
+# No registro (GUARDIAN): entre "plays <transformacao>" e o "plays" seguinte nao pode haver nenhum "takes". Conferir com transicao-imune.py
+view 0
+cmd gamerule doMobSpawning false
+cmd gamerule doImmediateRespawn true
+cmd difficulty normal
+cmd time set noon
+cmd kill @e[type=!player]
+cmd gamemode survival
+cmd attribute @s minecraft:generic.max_health base set 1000
+cmd effect give @s minecraft:instant_health 1 20
+cmd effect give @s minecraft:saturation infinite 1 true
+cmd fill -40 0 -40 40 0 40 minecraft:grass_block
+cmd tp @s 0 1 14 180 0
+cmd say CHEFE sineiro_afogado
+cmd summon comamigos_balance:sineiro_afogado 0 1 0
+wait 190
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 110 minecraft:player_attack by @s
+wait 30
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 110 minecraft:player_attack by @s
+wait 30
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 110 minecraft:player_attack by @s
+wait 30
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:sineiro_afogado,limit=1] 1 minecraft:player_attack by @s
+cmd kill @e[type=!player]
+wait 20
+cmd effect give @s minecraft:instant_health 1 20
+cmd tp @s 0 1 14 180 0
+cmd say CHEFE a_forja_de_coracoes
+cmd summon comamigos_balance:a_forja_de_coracoes 0 1 0
+wait 190
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 215 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 190 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+wait 12
+cmd damage @e[type=comamigos_balance:a_forja_de_coracoes,limit=1] 1 minecraft:player_attack by @s
+cmd kill @e[type=!player]
+wait 20
+cmd effect give @s minecraft:instant_health 1 20
+quit
