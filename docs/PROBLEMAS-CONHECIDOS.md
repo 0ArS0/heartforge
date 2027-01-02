@@ -453,6 +453,24 @@ A mata é plantada depois das construções: todo bloco de grama ou terra a céu
 `looks3d/lugar.py`, `square()` cobre a terra da arena com tapete de musgo e pedra musgosa. Terreno plano não mostra isso: confira com
 `HF_TERRENO`.
 
+## Mudar o modelo de uma construção que já nasceu em parte
+
+Uma construção grande nasce pedaço por pedaço, conforme o terreno aparece, e o mundo guarda o **nome** do modelo, não os blocos. Trocar o
+arquivo do modelo com o mesmo nome deixa metade da construção velha e metade nova em quem parou no meio. Por isso as moradas novas estão
+em `structure/moradas/` e as antigas continuam em `structure/guardian/`: não apague nem sobrescreva as antigas. O mesmo cuidado vale
+para campo novo na peça (`Place.java`, `Sunk`): quem não o tem gravado lê zero, e continua igual.
+
+## Gerador que nunca gera
+
+O gerador comum obedece à regra de luz da criatura (zumbi: escuro total). Os das moradas levam `custom_spawn_rules` com luz de bloco até
+7, e as velas que `glimmer` põe nas salas dão no máximo 6. Lanterna a menos de 8 blocos do gerador o deixa fraco ou mudo. Gerador
+com qualquer dado a mais na criatura também não passa pela preparação do jogo: não nasce bebê nem armado, e a roupa vem da tabela
+`moradas/equip/`.
+
+## Ninguém quebra bloco na Forja
+
+Na dimensão `a_forja` segredo atrás de parede é segredo perdido: tem de haver passagem. `python lugar.py nave` avisa "so cavando".
+
 ## O jogo cai ao abrir com `duplicate key`
 
 `Map.ofEntries` e `Map.of` não aceitam a mesma chave duas vezes, e isso só aparece ao carregar, não ao compilar. Antes de acrescentar um

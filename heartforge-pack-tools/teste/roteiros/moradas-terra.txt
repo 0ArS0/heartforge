@@ -1,0 +1,18 @@
+# As moradas no terreno de verdade (HF_TERRENO): acha uma de cada.
+cmd gamemode creative
+cmd difficulty normal
+cmd gamerule doMobSpawning false
+fly on
+cmd locate structure comamigos_balance:torre_ultima_chama
+wait 20
+cmd locate structure comamigos_balance:capela_afogada
+wait 20
+cmd locate structure comamigos_balance:circulo_dos_nomes
+wait 20
+cmd locate structure comamigos_balance:seara_que_ninguem_colheu
+wait 20
+cmd locate structure comamigos_balance:poco_do_fim_da_estrada
+wait 20
+cmd locate structure comamigos_balance:praca_onde_o_ceu_caiu
+wait 20
+quit

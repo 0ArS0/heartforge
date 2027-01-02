@@ -1,0 +1,517 @@
+# As moradas dos guardioes.
+cmd gamemode creative
+cmd difficulty normal
+cmd time set 1000
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule randomTickSpeed 0
+cmd gamerule commandModificationBlockLimit 9000000
+cmd weather clear
+hud off
+fly on
+cmd tp @s 0 -32 70
+wait 60
+cmd fill -62 -60 -62 62 -45 62 minecraft:dirt
+cmd fill -62 -44 -62 62 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:moradas/torre -36 -55 -36
+wait 60
+cmd tp @s 7.0 -54 -18.5 facing 8.5 -55.1 -18.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-torre-comum
+close
+wait 5
+cmd tp @s 22.5 -54 -13.0 facing 22.5 -55.1 -11.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-torre-reserva
+close
+wait 5
+cmd tp @s -16.5 -54 -31.0 facing -16.5 -55.1 -32.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-torre-tesouro
+close
+wait 5
+fly off
+cmd gamemode survival
+cmd effect give @s resistance 600 4 true
+cmd tp @s 4.0 -38 2.5 180 25
+wait 30
+cmd say escada torre de 6 ate -9
+cmd data get entity @s Pos
+stroll on
+wait 114
+stroll off
+cmd data get entity @s Pos
+shot desceu-torre
+cmd execute at @s run tp @s ~ ~ ~ 360 -10
+wait 10
+stroll on
+wait 114
+stroll off
+cmd data get entity @s Pos
+shot subiu-torre
+cmd gamemode creative
+fly on
+cmd say gerador
+cmd scoreboard objectives add c dummy
+cmd scoreboard players set #n c 0
+cmd setblock 0 -4 60 minecraft:repeating_command_block[facing=east]{Command:"execute as @e[type=skeleton,tag=!c] run scoreboard players add #n c 1",auto:1b}
+cmd tp @s -13.5 -54 -17.5 facing -16.5 -53 -17.5
+wait 1000
+cmd execute if entity @e[type=skeleton,distance=..14]
+shot gerador-torre
+wait 600
+cmd execute if entity @e[type=skeleton,distance=..14]
+wait 600
+cmd execute if entity @e[type=skeleton,distance=..14]
+cmd setblock 1 -4 60 minecraft:chain_command_block[facing=east]{Command:"tag @e[type=skeleton,tag=!c] add c",auto:1b}
+cmd setblock 2 -4 60 minecraft:chain_command_block[facing=east]{Command:"kill @e[type=skeleton,tag=c]",auto:1b}
+wait 20
+cmd scoreboard players set #n c 0
+cmd tick sprint 24000
+wait 900
+cmd scoreboard players get #n c
+cmd time query gametime
+cmd say agora como o gerador comum
+cmd data merge block -17 -53 -18 {MinSpawnDelay:200s,MaxSpawnDelay:800s,SpawnCount:4s,MaxNearbyEntities:6s,RequiredPlayerRange:16s}
+cmd scoreboard players set #n c 0
+cmd tick sprint 24000
+wait 900
+cmd scoreboard players get #n c
+cmd setblock 0 -4 60 air
+cmd gamemode survival
+cmd effect give @s resistance 600 4 true
+cmd effect give @s regeneration 600 4 true
+cmd tp @s 3.5 -42 25.5 180 0
+fly off
+wait 200
+cmd say luta torre
+cmd execute as @e[type=!player,type=!item,distance=..45,sort=nearest,limit=2] run data get entity @s Pos
+shot luta-torre-1
+wait 240
+cmd execute as @e[type=!player,type=!item,distance=..45,sort=nearest,limit=2] run data get entity @s Pos
+shot luta-torre-2
+cmd gamemode creative
+fly on
+cmd kill @e[type=!player,distance=..90]
+wait 10
+cmd tp @s 256 -32 70
+wait 60
+cmd fill 194 -60 -62 318 -45 62 minecraft:dirt
+cmd fill 194 -44 -62 318 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:moradas/capela 216 -57 -40
+wait 60
+cmd tp @s 266.5 -40 -12.0 facing 266.5 -41.1 -13.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-capela-comum
+close
+wait 5
+cmd tp @s 238.5 -53 -22.0 facing 238.5 -54.1 -23.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-capela-reserva
+close
+wait 5
+cmd tp @s 222.0 -53 -16.5 facing 220.5 -54.1 -16.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-capela-tesouro
+close
+wait 5
+fly off
+cmd gamemode survival
+cmd effect give @s resistance 600 4 true
+cmd tp @s 270.0 -41 -5.5 180 25
+wait 30
+cmd say escada capela de 3 ate -8
+cmd data get entity @s Pos
+stroll on
+wait 95
+stroll off
+cmd data get entity @s Pos
+shot desceu-capela
+cmd execute at @s run tp @s ~ ~ ~ 360 -10
+wait 10
+stroll on
+wait 95
+stroll off
+cmd data get entity @s Pos
+shot subiu-capela
+cmd gamemode creative
+fly on
+cmd gamemode survival
+cmd effect give @s resistance 600 4 true
+cmd effect give @s regeneration 600 4 true
+cmd tp @s 258.5 -42 28.5 180 0
+fly off
+wait 200
+cmd say luta capela
+cmd execute as @e[type=!player,type=!item,distance=..45,sort=nearest,limit=2] run data get entity @s Pos
+shot luta-capela-1
+wait 240
+cmd execute as @e[type=!player,type=!item,distance=..45,sort=nearest,limit=2] run data get entity @s Pos
+shot luta-capela-2
+cmd gamemode creative
+fly on
+cmd kill @e[type=!player,distance=..90]
+wait 10
+cmd tp @s 512 -32 70
+wait 60
+cmd fill 450 -60 -62 574 -45 62 minecraft:dirt
+cmd fill 450 -44 -62 574 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:moradas/circulo 472 -59 -40
+wait 60
+cmd tp @s 547.0 -55 -11.5 facing 548.5 -56.1 -11.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-circulo-comum
+close
+wait 5
+cmd tp @s 519.0 -55 -37.5 facing 520.5 -56.1 -37.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-circulo-reserva
+close
+wait 5
+cmd tp @s 481.0 -54 -25.5 facing 479.5 -55.1 -25.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-circulo-tesouro
+close
+wait 5
+fly off
+cmd gamemode survival
+cmd effect give @s resistance 600 4 true
+cmd tp @s 529.5 -42 -14.0 -90 25
+wait 30
+cmd say escada circulo de 2 ate -10
+cmd data get entity @s Pos
+stroll on
+wait 100
+stroll off
+cmd data get entity @s Pos
+shot desceu-circulo
+cmd execute at @s run tp @s ~ ~ ~ 90 -10
+wait 10
+stroll on
+wait 100
+stroll off
+cmd data get entity @s Pos
+shot subiu-circulo
+cmd gamemode creative
+fly on
+cmd gamemode survival
+cmd effect give @s resistance 600 4 true
+cmd effect give @s regeneration 600 4 true
+cmd tp @s 512.5 -42 6.5 180 0
+fly off
+wait 200
+cmd say luta circulo
+cmd execute as @e[type=!player,type=!item,distance=..45,sort=nearest,limit=2] run data get entity @s Pos
+shot luta-circulo-1
+wait 240
+cmd execute as @e[type=!player,type=!item,distance=..45,sort=nearest,limit=2] run data get entity @s Pos
+shot luta-circulo-2
+cmd gamemode creative
+fly on
+cmd kill @e[type=!player,distance=..90]
+wait 10
+cmd tp @s 768 -32 70
+wait 60
+cmd fill 706 -60 -62 830 -45 62 minecraft:dirt
+cmd fill 706 -44 -62 830 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:moradas/seara 732 -57 -36
+wait 60
+cmd tp @s 766.0 -54 -26.5 facing 764.5 -55.1 -26.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-seara-comum
+close
+wait 5
+cmd tp @s 741.0 -54 -22.5 facing 739.5 -55.1 -22.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-seara-tesouro
+close
+wait 5
+cmd tp @s 751.0 -54 9.5 facing 752.5 -55.1 9.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-seara-reserva
+close
+wait 5
+fly off
+cmd gamemode survival
+cmd effect give @s resistance 600 4 true
+cmd tp @s 784.5 -42 -25.0 90 25
+wait 30
+cmd say escada seara de 2 ate -9
+cmd data get entity @s Pos
+stroll on
+wait 95
+stroll off
+cmd data get entity @s Pos
+shot desceu-seara
+cmd execute at @s run tp @s ~ ~ ~ 270 -10
+wait 10
+stroll on
+wait 95
+stroll off
+cmd data get entity @s Pos
+shot subiu-seara
+cmd gamemode creative
+fly on
+cmd gamemode survival
+cmd effect give @s resistance 600 4 true
+cmd effect give @s regeneration 600 4 true
+cmd tp @s 768.5 -42 6.5 180 0
+fly off
+wait 200
+cmd say luta seara
+cmd execute as @e[type=!player,type=!item,distance=..45,sort=nearest,limit=2] run data get entity @s Pos
+shot luta-seara-1
+wait 240
+cmd execute as @e[type=!player,type=!item,distance=..45,sort=nearest,limit=2] run data get entity @s Pos
+shot luta-seara-2
+cmd gamemode creative
+fly on
+cmd kill @e[type=!player,distance=..90]
+wait 10
+cmd tp @s 1024 -32 70
+wait 60
+cmd fill 962 -60 -62 1086 -45 62 minecraft:dirt
+cmd fill 962 -44 -62 1086 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:moradas/poco 982 -58 -42
+wait 60
+cmd tp @s 1041.0 -56 -19.5 facing 1042.5 -57.1 -19.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-poco-comum
+close
+wait 5
+cmd tp @s 991.0 -56 -18.5 facing 989.5 -57.1 -18.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-poco-reserva
+close
+wait 5
+cmd tp @s 1025.5 -40 -21.0 facing 1025.5 -41.1 -19.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-poco-tesouro
+close
+wait 5
+fly off
+cmd gamemode survival
+cmd effect give @s resistance 600 4 true
+cmd tp @s 1052.5 -42 7.5 180 25
+wait 30
+cmd say escada poco de 2 ate -11
+cmd data get entity @s Pos
+stroll on
+wait 105
+stroll off
+cmd data get entity @s Pos
+shot desceu-poco
+cmd execute at @s run tp @s ~ ~ ~ 360 -10
+wait 10
+stroll on
+wait 105
+stroll off
+cmd data get entity @s Pos
+shot subiu-poco
+cmd gamemode creative
+fly on
+cmd gamemode survival
+cmd effect give @s resistance 600 4 true
+cmd effect give @s regeneration 600 4 true
+cmd tp @s 1024.5 -42 6.5 180 0
+fly off
+wait 200
+cmd say luta poco
+cmd execute as @e[type=!player,type=!item,distance=..45,sort=nearest,limit=2] run data get entity @s Pos
+shot luta-poco-1
+wait 240
+cmd execute as @e[type=!player,type=!item,distance=..45,sort=nearest,limit=2] run data get entity @s Pos
+shot luta-poco-2
+cmd gamemode creative
+fly on
+cmd kill @e[type=!player,distance=..90]
+wait 10
+cmd tp @s 1280 -32 70
+wait 60
+cmd fill 1218 -60 -62 1342 -45 62 minecraft:dirt
+cmd fill 1218 -44 -62 1342 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:moradas/praca 1236 -59 -44
+wait 60
+cmd tp @s 1251.5 -56 -7.0 facing 1251.5 -57.1 -8.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-praca-comum
+close
+wait 5
+cmd tp @s 1288.5 -56 -30.0 facing 1288.5 -57.1 -31.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-praca-reserva
+close
+wait 5
+cmd tp @s 1313.0 -58 -16.5 facing 1314.5 -59.1 -16.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-praca-tesouro
+close
+wait 5
+fly off
+cmd gamemode survival
+cmd effect give @s resistance 600 4 true
+cmd tp @s 1255.5 -41 13.5 180 25
+wait 30
+cmd say escada praca de 3 ate -11
+cmd data get entity @s Pos
+stroll on
+wait 109
+stroll off
+cmd data get entity @s Pos
+shot desceu-praca
+cmd execute at @s run tp @s ~ ~ ~ 360 -10
+wait 10
+stroll on
+wait 109
+stroll off
+cmd data get entity @s Pos
+shot subiu-praca
+cmd gamemode creative
+fly on
+cmd gamemode survival
+cmd effect give @s resistance 600 4 true
+cmd effect give @s regeneration 600 4 true
+cmd tp @s 1280.5 -42 6.5 180 0
+fly off
+wait 200
+cmd say luta praca
+cmd execute as @e[type=!player,type=!item,distance=..45,sort=nearest,limit=2] run data get entity @s Pos
+shot luta-praca-1
+wait 240
+cmd execute as @e[type=!player,type=!item,distance=..45,sort=nearest,limit=2] run data get entity @s Pos
+shot luta-praca-2
+cmd gamemode creative
+fly on
+cmd kill @e[type=!player,distance=..90]
+wait 10
+cmd tp @s 0 -40 297
+wait 40
+cmd setblock 0 -41 300 stone
+cmd setblock 0 -40 300 comamigos_balance:fenda
+fly off
+cmd tp @s 0.5 -40 300.5
+wait 160
+cmd data get entity @s Dimension
+shot nave-chegada
+cmd execute in comamigos_balance:a_forja run tp @s -38.0 50 -18.5 facing -39.5 48.9 -18.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-nave-comum
+close
+wait 5
+cmd execute in comamigos_balance:a_forja run tp @s 23.5 50 -4.0 facing 23.5 48.9 -5.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-nave-reserva
+close
+wait 5
+cmd execute in comamigos_balance:a_forja run tp @s -19.0 50 23.5 facing -20.5 48.9 23.5
+fly on
+wait 25
+use
+wait 15
+shotgui bau-nave-tesouro
+close
+wait 5
+fly off
+cmd execute in comamigos_balance:a_forja run gamemode survival
+cmd execute in comamigos_balance:a_forja run effect give @s resistance 600 4 true
+cmd execute in comamigos_balance:a_forja run tp @s 35.5 66 -40.5 0 25
+wait 30
+cmd say escada nave de 2 ate -13
+cmd data get entity @s Pos
+stroll on
+wait 114
+stroll off
+cmd data get entity @s Pos
+shot desceu-nave
+cmd execute at @s run tp @s ~ ~ ~ 180 -10
+wait 10
+stroll on
+wait 114
+stroll off
+cmd data get entity @s Pos
+shot subiu-nave
+cmd gamemode creative
+fly on
+cmd gamemode survival
+cmd effect give @s resistance 600 4 true
+cmd effect give @s regeneration 600 4 true
+cmd execute in comamigos_balance:a_forja run tp @s 0.5 66 5.5 180 0
+fly off
+wait 200
+cmd say luta nave
+cmd execute as @e[type=!player,type=!item,distance=..45,sort=nearest,limit=2] run data get entity @s Pos
+shot luta-nave-1
+wait 240
+cmd execute as @e[type=!player,type=!item,distance=..45,sort=nearest,limit=2] run data get entity @s Pos
+shot luta-nave-2
+cmd gamemode creative
+fly on
+cmd kill @e[type=!player,distance=..90]
+wait 10
+quit

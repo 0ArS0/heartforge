@@ -1,0 +1,256 @@
+# As moradas dos guardioes.
+cmd gamemode creative
+cmd difficulty normal
+cmd time set 1000
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule randomTickSpeed 0
+cmd gamerule commandModificationBlockLimit 9000000
+cmd weather clear
+hud off
+fly on
+cmd tp @s 0 -32 70
+fly on
+wait 60
+cmd fill -62 -60 -62 62 -45 62 minecraft:dirt
+cmd fill -62 -44 -62 62 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:moradas/torre -36 -55 -36
+wait 80
+cmd tp @s 3.5 -38 1.5 facing 4.0 -46.2 -6.0
+fly on
+wait 30
+shot torre-escada
+cmd tp @s 8.5 -52 -18.5 facing 4.6 -54.4 -18.0
+fly on
+wait 30
+shot torre-ante
+cmd tp @s 13.5 -54 -16.5 facing 1.2 -54.6 -17.5
+fly on
+wait 30
+shot torre-passo
+cmd tp @s -19.5 -48 -12.5 facing -16.4 -52.9 -18.0
+fly on
+wait 30
+shot torre-cripta
+cmd tp @s 23.5 -51 -11.5 facing 19.1 -54.4 -17.5
+fly on
+wait 30
+shot torre-armas
+cmd tp @s -13.5 -52 -3.5 facing -17.4 -54.3 1.4
+fly on
+wait 30
+shot torre-livros
+cmd tp @s -20.5 -54 -33.5 facing -16.7 -54.2 -33.3
+fly on
+wait 30
+shot torre-selada
+cmd tp @s -29.5 -53 5.5 facing -31.5 -54.5 2.0
+fly on
+wait 30
+shot torre-cela
+cmd tp @s 256 -32 70
+fly on
+wait 60
+cmd fill 194 -60 -62 318 -45 62 minecraft:dirt
+cmd fill 194 -44 -62 318 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:moradas/capela 216 -57 -40
+wait 80
+cmd tp @s 270.5 -41 -5.5 facing 268.1 -41.5 -9.8
+fly on
+wait 30
+shot capela-sacristia
+cmd tp @s 269.5 -41 -6.5 facing 270.0 -47.2 -12.0
+fly on
+wait 30
+shot capela-escada
+cmd tp @s 271.5 -52 -25.5 facing 268.5 -53.6 -22.0
+fly on
+wait 30
+shot capela-ante
+cmd tp @s 260.5 -53 -21.5 facing 257.9 -53.6 -19.6
+fly on
+wait 30
+shot capela-passo
+cmd tp @s 258.5 -53 -26.5 facing 256.4 -53.7 -11.2
+fly on
+wait 30
+shot capela-galeria
+cmd tp @s 233.5 -53 -9.5 facing 239.5 -53.6 -15.0
+fly on
+wait 30
+shot capela-cisterna
+cmd tp @s 256.5 -53 6.5 facing 256.3 -53.2 9.4
+fly on
+wait 30
+shot capela-sino
+cmd tp @s 225.5 -52 -19.5 facing 222.5 -53.6 -15.7
+fly on
+wait 30
+shot capela-seca
+cmd tp @s 512 -32 70
+fly on
+wait 60
+cmd fill 450 -60 -62 574 -45 62 minecraft:dirt
+cmd fill 450 -44 -62 574 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:moradas/circulo 472 -59 -40
+wait 80
+cmd tp @s 530.5 -42 -14.5 facing 536.5 -48.7 -14.0
+fly on
+wait 30
+shot circulo-escada
+cmd tp @s 548.5 -53 -18.5 facing 546.0 -55.5 -14.1
+fly on
+wait 30
+shot circulo-ante
+cmd tp @s 546.5 -53 -25.5 facing 538.3 -55.4 -25.2
+fly on
+wait 30
+shot circulo-passo
+cmd tp @s 517.5 -48 -33.5 facing 516.1 -55.3 -26.4
+fly on
+wait 30
+shot circulo-salao
+cmd tp @s 501.5 -55 -30.5 facing 496.1 -56.3 -22.8
+fly on
+wait 30
+shot circulo-gelo
+cmd tp @s 520.5 -52 -38.5 facing 516.4 -55.1 -37.6
+fly on
+wait 30
+shot circulo-nomes
+cmd tp @s 481.5 -54 -21.5 facing 479.2 -54.6 -25.0
+fly on
+wait 30
+shot circulo-guardado
+cmd tp @s 768 -32 70
+fly on
+wait 60
+cmd fill 706 -60 -62 830 -45 62 minecraft:dirt
+cmd fill 706 -44 -62 830 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:moradas/seara 732 -57 -36
+wait 80
+cmd tp @s 783.5 -42 -25.5 facing 778.0 -48.2 -25.0
+fly on
+wait 30
+shot seara-escada
+cmd tp @s 771.5 -54 -28.5 facing 768.1 -54.6 -24.8
+fly on
+wait 30
+shot seara-ante
+cmd tp @s 778.5 -54 -15.5 facing 772.5 -54.7 -16.6
+fly on
+wait 30
+shot seara-terra
+cmd tp @s 756.5 -51 -26.5 facing 752.8 -53.3 -22.5
+fly on
+wait 30
+shot seara-silo
+cmd tp @s 791.5 -52 -15.5 facing 786.1 -54.3 -14.5
+fly on
+wait 30
+shot seara-mesa
+cmd tp @s 746.5 -54 -12.5 facing 747.2 -55.2 -4.3
+fly on
+wait 30
+shot seara-raiz
+cmd tp @s 743.5 -53 -20.5 facing 741.5 -54.5 -22.5
+fly on
+wait 30
+shot seara-guardado
+cmd tp @s 1024 -32 70
+fly on
+wait 60
+cmd fill 962 -60 -62 1086 -45 62 minecraft:dirt
+cmd fill 962 -44 -62 1086 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:moradas/poco 982 -58 -42
+wait 80
+cmd tp @s 1051.5 -42 6.5 facing 1052.5 -49.2 0.0
+fly on
+wait 30
+shot poco-escada
+cmd tp @s 1048.5 -55 -13.5 facing 1052.5 -56.5 -11.3
+fly on
+wait 30
+shot poco-ante
+cmd tp @s 1043.5 -55 -10.5 facing 1033.5 -56.7 -13.6
+fly on
+wait 30
+shot poco-passo
+cmd tp @s 1018.5 -56 -10.5 facing 1023.5 -56.7 -18.8
+fly on
+wait 30
+shot poco-cisterna
+cmd tp @s 992.5 -53 -11.5 facing 994.6 -56.1 -17.9
+fly on
+wait 30
+shot poco-esquife
+cmd tp @s 1046.5 -55 -29.5 facing 1051.3 -56.4 -25.9
+fly on
+wait 30
+shot poco-oleiro
+cmd tp @s 1280 -32 70
+fly on
+wait 60
+cmd fill 1218 -60 -62 1342 -45 62 minecraft:dirt
+cmd fill 1218 -44 -62 1342 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:moradas/praca 1236 -59 -44
+wait 80
+cmd tp @s 1254.5 -41 12.5 facing 1255.5 -48.7 5.5
+fly on
+wait 30
+shot praca-escada
+cmd tp @s 1259.5 -55 -2.5 facing 1255.5 -56.6 -6.0
+fly on
+wait 30
+shot praca-ante
+cmd tp @s 1254.5 -56 -15.5 facing 1255.5 -56.6 -13.0
+fly on
+wait 30
+shot praca-passo
+cmd tp @s 1296.5 -52 -21.5 facing 1280.3 -56.7 -19.5
+fly on
+wait 30
+shot praca-rua
+cmd tp @s 1250.5 -54 -31.5 facing 1254.4 -56.4 -28.1
+fly on
+wait 30
+shot praca-casa_26
+cmd tp @s 1262.5 -54 -31.5 facing 1266.4 -56.5 -28.0
+fly on
+wait 30
+shot praca-casa_14
+cmd tp @s 1280.5 -54 -30.5 facing 1279.3 -55.7 -28.0
+fly on
+wait 30
+shot praca-casa_2
+cmd tp @s 1294.5 -56 -24.5 facing 1290.5 -56.5 -28.0
+fly on
+wait 30
+shot praca-casa10
+cmd tp @s 1298.5 -54 -31.5 facing 1302.3 -56.5 -28.1
+fly on
+wait 30
+shot praca-casa22
+cmd tp @s 1264.5 -55 -14.5 facing 1268.5 -56.5 -12.0
+fly on
+wait 30
+shot praca-casa_12
+cmd tp @s 1280.5 -54 -8.5 facing 1284.5 -56.5 -11.5
+fly on
+wait 30
+shot praca-casa4
+cmd tp @s 1294.5 -55 -14.5 facing 1298.3 -56.6 -11.7
+fly on
+wait 30
+shot praca-casa18
+cmd tp @s 1311.5 -56 -22.5 facing 1315.5 -57.6 -16.2
+fly on
+wait 30
+shot praca-estrela
+quit

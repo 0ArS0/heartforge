@@ -698,13 +698,21 @@ def high_place(F, S, got, grade, least):
 def finish(name, blocks, extra, half, seat):
     """Everything above, and how deep the template goes now."""
     if name not in ALL: return 0
-    S = lugar_detalhe.Site(blocks, half, 0, 5); F = Fundo(S, extra, name); ALL[name](F, S, seat)
+    S = lugar_detalhe.Site(blocks, half, 0, 5); F = Fundo(S, extra, name); ALL[name](F, S, seat); F.glimmer(colour={'circulo': 'light_blue_', 'nave': 'red_'}.get(name, ''))
     start = (0, 2, lugar_nave.DOOR - 2) if name == 'nave' else (0, max(y for y in range(12) if S.solid(0, y - 1, half - 8) or y == 0), half - 8); got = reach(S, start)
     if name == 'torre': print('  no alto:', high_place(F, S, got, 'reserva', 20))
     beside = lambda q: any((q[0] + dx, q[1] + dy, q[2] + dz) in got for dx, dz in WAY.values() for dy in (-2, -1, 0, 1)) or (q[0], q[1] + 1, q[2]) in got
     for x, y, z, grade in F.marks['bau']: print('  bau', grade, (x, y, z), 'chega' if beside((x, y, z)) else 'so cavando', S.get(x, y + 1, z))
     for g in F.marks['gerador']: print('  gerador', g, 'do assento', round(math.dist(g[:3], (seat[0] - half, seat[1], seat[2] - half)), 1), 'chega' if beside(g[:3]) else 'NAO CHEGA')
     print('  pisavel embaixo:', sum(1 for c in got if c[1] < 0), 'de', sum(1 for c in F.air if F.stands(*c) and c[1] < 0 and F.open(*c)))
+    if name == 'poco':                                                           # half steps one over the other made a saw of every upright edge: dressed stone instead
+        step = lambda q: blocks.get(q, ('', {}))[0].endswith('sandstone_stairs') and blocks[q]
+        for (x, y, z), b in list(blocks.items()):
+            if y < 3 or not step((x, y, z)) or step((x, y - 1, z)) and step((x, y - 1, z))[1].get('facing') == b[1].get('facing'): continue
+            k = 1
+            while step((x, y + k, z)) and step((x, y + k, z))[1].get('facing') == b[1].get('facing'): k += 1
+            if k > 2:
+                for i in range(k): blocks[x, y + i, z] = ('chiseled_sandstone' if i in (0, k - 1) else 'cut_sandstone', {})
     if name == 'praca':                                                          # boards that nothing holds fell long ago
         held, todo = set(), [k for k in blocks if k[1] <= 2 and blocks[k][0] != 'air']; held.update(todo)
         while todo:

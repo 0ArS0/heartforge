@@ -225,6 +225,38 @@ class Fundo:
                     if not self.S.solid(x, y - i, z) or self.get(x + dx, y - i, z + dz) != 'air' or self.S.key(x + dx, y - i, z + dz) not in self.S.b: break
                     self.put(x + dx, y - i, z + dz, 'vine', up=False, **{q: q == BACK[s] for q in WAY})
 
+    def glimmer(self, apart=8, colour=''):
+        """What is left of the light: where nothing at all is seen, two candles on the floor along a wall. Six of light at most, so that no spawner minds."""
+        def gives(n, st):
+            if n.endswith('candle'): return 3 * int(st.get('candles', 1)) if st.get('lit') in (True, 'true') else 0
+            if n == 'sea_pickle': return 3 + 3 * int(st.get('pickles', 1))
+            return {'lantern': 15, 'soul_lantern': 10, 'shroomlight': 15, 'sea_lantern': 15, 'torch': 14, 'wall_torch': 14, 'campfire': 15, 'soul_campfire': 10, 'lava': 15, 'glow_lichen': 7, 'jack_o_lantern': 15, 'amethyst_cluster': 5,
+                    'crying_obsidian': 10, 'end_rod': 14, 'glowstone': 15, 'soul_torch': 10, 'soul_wall_torch': 10, 'magma_block': 3}.get(n, 0)
+        cells = {k for k in self.air if k[1] < 1}; lit = {}; todo = []
+        def spread(q, v):
+            todo.append((q, v))
+            while todo:
+                (x, y, z), v = todo.pop(0)
+                if lit.get((x, y, z), 0) >= v or v <= 0: continue
+                lit[x, y, z] = v
+                for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+                    c = (x + d[0], y + d[1], z + d[2])
+                    if c in cells and not self.S.solid(*c): todo.append((c, v - 1))
+        for q in list(self.S.b):
+            n, st = self.S.b[q][0], self.S.b[q][1]; v = gives(n, st)
+            if v and q[1] < 3: spread((q[0] - self.S.h, q[1], q[2] - self.S.h), v)
+        put = []
+        for c in sorted(cells):
+            x, y, z = c
+            if lit.get(c, 0) > 1 or not self.stands(*c) or any(math.dist(c, q) < apart for q in put): continue
+            near = [s for s, (dx, dz) in WAY.items() if self.wall(x + dx, y, z + dz)]
+            if not 1 <= len(near) <= 2 or len(near) == 2 and abs(WAY[near[0]][0]) == abs(WAY[near[1]][0]) or any('door' in self.get(x + dx, y, z + dz) for dx, dz in WAY.values()): continue
+            if self.get(*c) == 'water': self.put(x, y, z, 'sea_pickle', pickles=1, waterlogged=True)
+            elif self.open(*c): self.put(x, y, z, colour + 'candle', candles=2, lit=True, waterlogged=False)
+            else: continue
+            spread(c, 6); put.append(c)
+        print('  luzes postas no escuro:', len(put))
+
     def line(self, zones):
         """Cells of a zone that stand on the floor, in a fixed order."""
         return sorted(k for k, v in self.air.items() if v in zones and self.open(*k) and self.stands(*k))

@@ -1,0 +1,157 @@
+# As moradas dos guardioes.
+cmd gamemode creative
+cmd difficulty normal
+cmd time set 1000
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule randomTickSpeed 0
+cmd gamerule commandModificationBlockLimit 9000000
+cmd weather clear
+hud off
+fly on
+cmd tp @s 0 -32 70
+fly on
+wait 60
+cmd fill -62 -60 -62 62 -45 62 minecraft:dirt
+cmd fill -62 -44 -62 62 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:guardian/torre -36 -44 -36
+wait 60
+cmd tp @s 25.3 -23.0 69.5 facing 0 -22.4 0
+fly on
+wait 70
+shot torre-1
+cmd tp @s 39.9 -8.0 -47.5 facing 0 -22.4 0
+fly on
+wait 40
+shot torre-2
+cmd tp @s -37.7 7.0 -26.4 facing 0 -22.4 0
+fly on
+wait 40
+shot torre-3
+cmd tp @s 256 -32 70
+fly on
+wait 60
+cmd fill 194 -60 -62 318 -45 62 minecraft:dirt
+cmd fill 194 -44 -62 318 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:guardian/capela 216 -44 -40
+wait 60
+cmd tp @s 274.5 -32.8 50.7 facing 256 -32.5 0
+fly on
+wait 70
+shot capela-1
+cmd tp @s 288.1 -24.8 -38.3 facing 256 -32.5 0
+fly on
+wait 40
+shot capela-2
+cmd tp @s 218.3 -16.8 -26.4 facing 256 -32.5 0
+fly on
+wait 40
+shot capela-3
+cmd tp @s 512 -32 70
+fly on
+wait 60
+cmd fill 450 -60 -62 574 -45 62 minecraft:dirt
+cmd fill 450 -44 -62 574 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:guardian/circulo 472 -44 -40
+wait 60
+cmd tp @s 530.5 -35.6 50.7 facing 512 -35.4 0
+fly on
+wait 70
+shot circulo-1
+cmd tp @s 544.1 -29.6 -38.3 facing 512 -35.4 0
+fly on
+wait 40
+shot circulo-2
+cmd tp @s 474.3 -23.6 -26.4 facing 512 -35.4 0
+fly on
+wait 40
+shot circulo-3
+cmd tp @s 768 -32 70
+fly on
+wait 60
+cmd fill 706 -60 -62 830 -45 62 minecraft:dirt
+cmd fill 706 -44 -62 830 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:guardian/seara 732 -44 -36
+wait 60
+cmd tp @s 786.5 -35.6 50.7 facing 768 -35.4 0
+fly on
+wait 70
+shot seara-1
+cmd tp @s 800.1 -29.6 -38.3 facing 768 -35.4 0
+fly on
+wait 40
+shot seara-2
+cmd tp @s 730.3 -23.6 -26.4 facing 768 -35.4 0
+fly on
+wait 40
+shot seara-3
+cmd tp @s 1024 -32 70
+fly on
+wait 60
+cmd fill 962 -60 -62 1086 -45 62 minecraft:dirt
+cmd fill 962 -44 -62 1086 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:guardian/poco 982 -44 -42
+wait 60
+cmd tp @s 1042.5 -34.2 50.7 facing 1024 -33.9 0
+fly on
+wait 70
+shot poco-1
+cmd tp @s 1056.1 -27.2 -38.3 facing 1024 -33.9 0
+fly on
+wait 40
+shot poco-2
+cmd tp @s 986.3 -20.2 -26.4 facing 1024 -33.9 0
+fly on
+wait 40
+shot poco-3
+cmd tp @s 1280 -32 70
+fly on
+wait 60
+cmd fill 1218 -60 -62 1342 -45 62 minecraft:dirt
+cmd fill 1218 -44 -62 1342 -44 62 minecraft:grass_block
+wait 30
+cmd place template comamigos_balance:guardian/praca 1236 -44 -44
+wait 60
+cmd tp @s 1298.5 -31.4 50.7 facing 1280 -31.0 0
+fly on
+wait 70
+shot praca-1
+cmd tp @s 1312.1 -22.4 -38.3 facing 1280 -31.0 0
+fly on
+wait 40
+shot praca-2
+cmd tp @s 1242.3 -13.4 -26.4 facing 1280 -31.0 0
+fly on
+wait 40
+shot praca-3
+cmd execute in comamigos_balance:a_forja run tp @s 0 90 0
+fly on
+wait 60
+cmd execute in comamigos_balance:a_forja run place template comamigos_balance:guardian/nave -44 64 -44
+wait 80
+cmd execute in comamigos_balance:a_forja run tp @s 0 68 40 facing 0 76 -20
+fly on
+wait 50
+shot nave-porta
+cmd execute in comamigos_balance:a_forja run tp @s 0 74 26 facing 0 80 -38
+fly on
+wait 50
+shot nave-fundo
+cmd execute in comamigos_balance:a_forja run tp @s 30 67 -24 facing -34 76 4
+fly on
+wait 50
+shot nave-lado
+cmd execute in comamigos_balance:a_forja run tp @s -27 69 14 facing -27 71 -30
+fly on
+wait 50
+shot nave-lateral
+cmd execute in comamigos_balance:a_forja run tp @s 0 90 -20 facing 0 76 40
+fly on
+wait 50
+shot nave-volta
+quit
