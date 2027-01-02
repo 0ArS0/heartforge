@@ -5,7 +5,7 @@ const COMPRIDO = /^(p[xyz]|b[xyz]|[xyz]|[ea][xyz]|f[LR][xyz]|h[RL])$/, Z = o => 
 const quadros = (dur, L, loop, home) => poses(dur, L.map(([t, o]) => [t, Z(o)]), loop, home && Z(home));
 const Ga = (x, y, z) => ({ ex: x - 27, ey: y - 19.5, ez: z - 2, ew: 1 });                                                   // the wrist of the claw, from under his feet
 const CURVO = { eye: 1.6, cor: 2, gL: 0, gR: 1, pw: 1, ...W(-21, 34, 9, -22, -20, 10), ...Ga(27, 27, 15), eC: 0.34, eA: 0.5, eX: -0.5, eY: -0.5, eZ: -0.6, eN: 0.6, eF: 10, aC: 0.3, by: -7, bry: 6, tx: 13, cx: 14, cy: 2, nx: -4, hx: -16, hy: -4, fLz: 8, fLx: 4, fLg: 16, fRz: -8, fRx: -3, fRg: -24, fd1: 1, fd2: 0.35, braco: 1, elmo: 2 };
-const REST = Z(CURVO), VOLTAS = ['gi', 'rumo'];
+const REST = { ...Z(CURVO), cora: 0 }, VOLTAS = ['gi', 'rumo'];
 const BAIXO = { by: -14, tx: 20, cx: 18, hx: -26 }, ALTO2 = { by: -1, tx: -4, cx: -8, hx: -4 };
 const PASSO2 = { T: 1.16, duty: 0.62, L: 34, h: 9 }, CORRE = { T: 0.56, duty: 0.44, L: 52, h: 15 }, AVANCA = { T: 0.94, duty: 0.58, L: 38, h: 9 };
 const livra = (P, w) => { for (const q of ['fLz', 'fRz', 'fLx', 'fRx']) P[q] = (P[q] || 0) * (1 - w); };

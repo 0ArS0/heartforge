@@ -1,6 +1,6 @@
 // First body of Vareth: the knight. Noble, exact, in no hurry. What he does with a sword longer than himself, until what he carries begins to show (fd1 fd2 fd3 = the cracks, queb = the shoulder that breaks).
 'use strict';
-const REST = { eye: 1, cor: 1.1, gL: 1, gR: 1, pw: 1, px: -7, py: 43, pz: 15, rumo: 12, el: 50, ro: 0, by: -2.5, bry: -10, cy: -8, hy: 16, fLz: 7, fLx: 1, fLg: 6, fRz: -7, fRx: -1.5, fRg: -32, tx: 2, cx: 3, hx: 1, eC: 0.30, aC: 0.30, eX: -1, aX: -1, eZ: -0.2, aZ: -0.2, eF: 8, aF: 8 };
+const REST = { cora: 0, eye: 1, cor: 1.1, gL: 1, gR: 1, pw: 1, px: -7, py: 43, pz: 15, rumo: 12, el: 50, ro: 0, by: -2.5, bry: -10, cy: -8, hy: 16, fLz: 7, fLx: 1, fLg: 6, fRz: -7, fRx: -1.5, fRg: -32, tx: 2, cx: 3, hx: 1, eC: 0.30, aC: 0.30, eX: -1, aX: -1, eZ: -0.2, aZ: -0.2, eF: 8, aF: 8 };
 const VOLTAS = ['gi', 'rumo'];
 const Ee = (x, y, z) => ({ ex: x - 18, ey: y - 35.5, ez: z - 2, ew: 1 }), Dd = (x, y, z) => ({ ax: x + 18, ay: y - 35.5, az: z - 2, aw: 1 });      // his left wrist, his right one: from under his feet
 const LADO = { gL: 0, ...W(-17, 39, 13, -24, -26.5, 0), ...Ee(18, 36, 3), by: -0.8, bry: -4, cy: -2, hy: 5, fLz: 2, fRz: -3, tx: 0, cx: 0 };                   // at rest: one hand, the point on the floor beside him

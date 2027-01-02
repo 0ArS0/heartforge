@@ -23,10 +23,11 @@ cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spell
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
 shot era1-espadas-invocadas
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -45,10 +46,11 @@ cmd item replace entity @s weapon.mainhand with minecraft:stick[irons_spellbooks
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
 shot era1-espadas-no-livro
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -67,9 +69,10 @@ cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spell
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -87,9 +90,10 @@ cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spell
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -107,10 +111,11 @@ cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spell
 wait 12
 cmd mana get @s
 hold on
-wait 40
+wait 30
 shot era1-continua-sopro-10
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -124,18 +129,21 @@ cmd tp @s 0.5 -60 0.5 0 0
 wait 65
 cmd say ## era1-longa-cura-maior
 cmd mana set @s 5000
+cmd damage @s 12
 cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spellbooks:casting_implement={},irons_spellbooks:spell_container={maxSpells:1,spellWheel:true,mustEquip:false,data:[{id:"irons_spellbooks:greater_heal",index:0,level:1}]}]
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
 cmd data get entity @s active_effects
 cmd data get entity @s SelectedItem.id
+cmd data get entity @s Health
 cmd kill @e[type=!minecraft:player,tag=!alvo]
 cmd clear @s
 cmd effect clear @s
@@ -148,9 +156,10 @@ cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spell
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -168,10 +177,11 @@ cmd item replace entity @s weapon.mainhand with irons_spellbooks:scroll[irons_sp
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
 shot era1-pergaminho-bola-de-fogo
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -184,21 +194,45 @@ cmd effect clear @s
 cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
 cmd tp @s 0.5 -60 0.5 0 0
 wait 65
-cmd say ## era1-arma-propria-misery
+cmd say ## era1-arma-propria-misery-tecla
 cmd mana set @s 5000
 cmd item replace entity @s weapon.mainhand with irons_spellbooks:misery
 wait 12
 cmd mana get @s
-hold on
-wait 12
-shot era1-arma-propria-misery
+key key.irons_spellbooks.spellbook_cast
+wait 30
+shot era1-arma-propria-misery-tecla
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
 cmd data get entity @s active_effects
 cmd data get entity @s SelectedItem.id
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 65
+cmd say ## era1-espadas-no-livro-atalho-1
+cmd mana set @s 5000
+cmd curios replace spellbook 0 @s with irons_spellbooks:copper_spell_book[irons_spellbooks:spell_container={maxSpells:1,spellWheel:true,mustEquip:true,data:[{id:"irons_spellbooks:summon_swords",index:0,level:1}]}]
+cmd item replace entity @s weapon.mainhand with minecraft:stick
+wait 12
+cmd mana get @s
+key key.irons_spellbooks.spell_quick_cast_1
+wait 30
+wait 20
+hold off
+wait 40
+cmd mana get @s
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd data get entity @s active_effects
+cmd data get entity @s SelectedItem.id
+cmd curios clear @s
 cmd kill @e[type=!minecraft:player,tag=!alvo]
 cmd clear @s
 cmd effect clear @s
@@ -211,9 +245,10 @@ cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spell
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -231,9 +266,10 @@ cmd item replace entity @s weapon.mainhand with irons_spellbooks:scroll[irons_sp
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -252,9 +288,10 @@ cmd item replace entity @s weapon.mainhand with irons_spellbooks:graybeard_staff
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -274,9 +311,9 @@ cmd gamemode creative
 cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spellbooks:casting_implement={},irons_spellbooks:spell_container={maxSpells:1,spellWheel:true,mustEquip:false,data:[{id:"irons_spellbooks:summon_swords",index:0,level:1}]}]
 wait 12
 hold on
-wait 12
+wait 50
 hold off
-wait 45
+wait 20
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
 cmd gamemode survival
@@ -305,10 +342,11 @@ cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spell
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
 shot era3-espadas-invocadas
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -327,10 +365,11 @@ cmd item replace entity @s weapon.mainhand with minecraft:stick[irons_spellbooks
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
 shot era3-espadas-no-livro
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -349,9 +388,10 @@ cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spell
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -369,9 +409,10 @@ cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spell
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -389,10 +430,11 @@ cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spell
 wait 12
 cmd mana get @s
 hold on
-wait 40
+wait 30
 shot era3-continua-sopro-10
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -406,18 +448,21 @@ cmd tp @s 0.5 -60 0.5 0 0
 wait 65
 cmd say ## era3-longa-cura-maior
 cmd mana set @s 5000
+cmd damage @s 12
 cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spellbooks:casting_implement={},irons_spellbooks:spell_container={maxSpells:1,spellWheel:true,mustEquip:false,data:[{id:"irons_spellbooks:greater_heal",index:0,level:1}]}]
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
 cmd data get entity @s active_effects
 cmd data get entity @s SelectedItem.id
+cmd data get entity @s Health
 cmd kill @e[type=!minecraft:player,tag=!alvo]
 cmd clear @s
 cmd effect clear @s
@@ -430,9 +475,10 @@ cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spell
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -450,10 +496,11 @@ cmd item replace entity @s weapon.mainhand with irons_spellbooks:scroll[irons_sp
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
 shot era3-pergaminho-bola-de-fogo
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -466,21 +513,45 @@ cmd effect clear @s
 cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
 cmd tp @s 0.5 -60 0.5 0 0
 wait 65
-cmd say ## era3-arma-propria-misery
+cmd say ## era3-arma-propria-misery-tecla
 cmd mana set @s 5000
 cmd item replace entity @s weapon.mainhand with irons_spellbooks:misery
 wait 12
 cmd mana get @s
-hold on
-wait 12
-shot era3-arma-propria-misery
+key key.irons_spellbooks.spellbook_cast
+wait 30
+shot era3-arma-propria-misery-tecla
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
 cmd data get entity @s active_effects
 cmd data get entity @s SelectedItem.id
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 65
+cmd say ## era3-espadas-no-livro-atalho-1
+cmd mana set @s 5000
+cmd curios replace spellbook 0 @s with irons_spellbooks:copper_spell_book[irons_spellbooks:spell_container={maxSpells:1,spellWheel:true,mustEquip:true,data:[{id:"irons_spellbooks:summon_swords",index:0,level:1}]}]
+cmd item replace entity @s weapon.mainhand with minecraft:stick
+wait 12
+cmd mana get @s
+key key.irons_spellbooks.spell_quick_cast_1
+wait 30
+wait 20
+hold off
+wait 40
+cmd mana get @s
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd data get entity @s active_effects
+cmd data get entity @s SelectedItem.id
+cmd curios clear @s
 cmd kill @e[type=!minecraft:player,tag=!alvo]
 cmd clear @s
 cmd effect clear @s
@@ -493,9 +564,10 @@ cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spell
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -513,9 +585,10 @@ cmd item replace entity @s weapon.mainhand with irons_spellbooks:scroll[irons_sp
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -534,9 +607,10 @@ cmd item replace entity @s weapon.mainhand with irons_spellbooks:graybeard_staff
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -557,10 +631,11 @@ cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spell
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
 shot era3-lendaria-recusada
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -579,10 +654,11 @@ cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spell
 wait 12
 cmd mana get @s
 hold on
-wait 12
+wait 30
 shot era3-com-anel
+wait 20
 hold off
-wait 45
+wait 20
 cmd mana get @s
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
@@ -591,4 +667,17 @@ cmd data get entity @s SelectedItem.id
 wait 60
 cmd data get entity @e[tag=alvo,limit=1] Health
 cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 65
+cmd heartforge tier set 1
+cmd item replace entity @s weapon.mainhand with minecraft:iron_sword[irons_spellbooks:casting_implement={},irons_spellbooks:spell_container={maxSpells:1,spellWheel:true,mustEquip:false,data:[{id:"irons_spellbooks:summon_swords",index:0,level:1}]}]
+wait 260
+hold on
+wait 10
+shot recusa-limpa
+hold off
 quit

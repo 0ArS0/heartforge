@@ -10,6 +10,13 @@ cmd summon minecraft:iron_golem 0.5 -60 7.5 {Tags:["alvo"],NoAI:1b,Silent:1b,Per
 cmd tp @s 0.5 -60 0.5 0 0
 wait 140
 cmd heartforge auditgear
+cmd give @s minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:crimson_nexus
+wait 260
+hold on
+wait 20
+shot recusa-limpa
+hold off
 cmd kill @e[type=!minecraft:player,tag=!alvo]
 cmd clear @s
 cmd effect clear @s

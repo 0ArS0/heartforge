@@ -14,11 +14,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 NBT = '../src/main/resources/data/comamigos_balance/structure/guardian/%s.nbt'
 PLACE = ['moradas.py', 'morada_palco.html', 'cavaleiro_rig.py', 'covil_vol.py', 'torre.py']
+ULTIMOS = ['ultimos_rig.py', 'ultimos_motor.js', 'ultimos_palco.js', 'ultimos_palco.html', 'fim.py', 'cavaleiro_rig.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py']
+VARETH = ['vareth.py', 'vareth_corpo.js', 'vareth_gestos.js', 'vareth_palco.js', 'catedral.py', 'catedral.js']
 MADE = {  # page: (how to make it, what it is made of)
+    'azhur': (['ultimos_rig.py', '{jar}', '{out}', 'azhur'], ['azhur.py', 'azhur_anim.js', *ULTIMOS]),
+    'vareth1': (['ultimos_rig.py', '{jar}', '{out}', 'vareth1'], ['vareth1_anim.js', *VARETH, *ULTIMOS]),
+    'vareth2': (['ultimos_rig.py', '{jar}', '{out}', 'vareth2'], ['vareth2.py', 'vareth2_anim.js', *VARETH, *ULTIMOS]),
     **{b: ([b + '_rig.py', '{jar}', '{out}'], [b + '.py', b + '_rig.py', b + '_anim.js', b + '_foice.js', b + '_palco.js', b + '_palco.html', p + '.py', 'cavaleiro_rig.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py'])
        for b, p in (('cavaleiro', 'torre'), ('sineiro', 'capela'), ('coroado', 'circulo'), ('espantalho', 'seara'))},
     'rei': (['rei_rig.py', '{jar}', '{out}'], ['andor.py', 'rei_rig.py', 'rei_anim.js', 'rei_palco.js', 'rei_palco.html', 'poco.py', 'cavaleiro_rig.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py']),
-    **{b: (['ultimos_rig.py', '{jar}', '{out}', b], [b + '.py', b + '_anim.js', 'ultimos_rig.py', 'ultimos_motor.js', 'ultimos_palco.js', 'ultimos_palco.html', 'fim.py', 'cavaleiro_rig.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py']) for b in ('atlante', 'pedra', 'forja')},
+    **{b: (['ultimos_rig.py', '{jar}', '{out}', b], [b + '.py', b + '_anim.js', *ULTIMOS]) for b in ('atlante', 'pedra', 'forja')},
     'andante': (['cavaleiro_rig.py', '{jar}', '{out}', 'andante'], ['cavaleiro.py', 'cavaleiro_rig.py', 'cavaleiro_anim.js', 'andante_anim.js', 'cavaleiro_palco.js', 'cavaleiro_palco.html', 'torre.py', 'motor.js', 'covil_vol.py', 'som_palco.js', 'sons.json', 'sons.py']),
     'torre': (['moradas.py', '{jar}', '{out}', 'torre'], PLACE + [NBT % 'torre', 'cavaleiro.py']),
     'capela': (['moradas.py', '{jar}', '{out}', 'capela'], PLACE + [NBT % 'capela', 'sineiro.py']),
@@ -27,8 +32,15 @@ MADE = {  # page: (how to make it, what it is made of)
     'praca': (['moradas.py', '{jar}', '{out}', 'praca'], PLACE + [NBT % 'praca', 'atlante.py']),
     'nave': (['moradas.py', '{jar}', '{out}', 'nave'], PLACE + [NBT % 'nave', 'forja.py']),
     'poco': (['moradas.py', '{jar}', '{out}', 'poco'], PLACE + [NBT % 'poco', 'andor.py'])}
-GAME, DRAWN = 'Pronto no jogo de teste, ainda não publicado', 'Só desenho e animação, ainda não está no jogo'
+GAME = 'Já está no jogo'
+NOVO, ANTIGO = 'Para você validar: ainda não está no jogo', 'Versão antiga, sai do jogo quando a nova for aprovada'
 TEXT = {  # name, where it stands, what it is, facts, the other half
+    'azhur': ('O Olho do Abismo', NOVO, 'Azhur, a Testemunha do Primeiro Pecado. Viu cair a primeira companhia e nunca mais pôde fechar. Agora olha quem chega carregando um coração.',
+              [('Onde vive', 'No Abismo, preso por quatro correntes'), ('Primeira fase', 'Preso nos anéis: olhar, memória e lágrimas'), ('Segunda fase', 'Os anéis caem e ele caça, com nervos e olhos menores'), ('Terceira fase', 'O céu de dentro dele toma o lugar do céu de fora'), ('Quando cai', 'Mostra a última coisa que viu: um homem com uma espada')], None),
+    'vareth1': ('Vareth, 1ª fase', NOVO, 'O Primeiro Forjado. O martelo para, as portas abrem, e antes dele chega o som da espada no chão.',
+                [('Onde vive', 'A catedral dentro da montanha, onde a Forja trabalha'), ('Arma', 'A espada maior que ele'), ('Ao longo da fase', 'A armadura racha, a ombreira quebra, a mão treme'), ('Como termina', 'Crava a espada e tenta segurar o próprio coração')], None),
+    'vareth2': ('Vareth, 2ª fase', NOVO, 'O Coração Insaciável. Ele arranca o elmo, e o braço que cresce já não é dele.',
+                [('Arma', 'A espada em uma mão, a garra na outra'), ('O que muda', 'Corre, agarra, rasga, bebe da fornalha'), ('Como termina', 'A espada se parte, e a Forja responde'), ('Terceira fase', 'HEARTFORGE ainda está sendo feita')], None),
     'cavaleiro': ('O Último da Vigília', GAME, 'Jurou guardar a torre até que alguém viesse rendê-lo. Ninguém veio, e a chama ainda queima. Ele e o cavalo já são uma coisa só.',
                   [('Onde vive', 'Torre da Última Chama'), ('Arma', 'Alabarda, e o peso do cavalo'), ('Na metade da vida', 'A chama da torre desce pela arma')], 'torre'),
     'andante': ('O Último da Vigília, a pé', GAME, 'O cavalo cai antes. Ele se levanta das cinzas, tira a lança do chão e continua: o juramento nunca foi do cavalo.',
@@ -43,9 +55,9 @@ TEXT = {  # name, where it stands, what it is, facts, the other half
             [('Onde vive', 'Poço do Fim da Estrada'), ('Arma', 'A espada que sai do andor, os jarros e a sede'), ('Na metade da vida', 'O andor cai, e ele vem rastejando'), ('Quando cai', 'A água volta ao poço')], 'poco'),
     'atlante': ('O Peso do Céu', GAME, 'Uma cidade inteira morreria esmagada, e ele ergueu os braços. Está segurando desde então. Ninguém nunca perguntou o que aconteceria se largasse.',
                 [('Onde vive', 'A Praça Onde o Céu Caiu'), ('Arma', 'A estrela, e o peso de tudo em volta'), ('Na metade da vida', 'Ele larga. Ela não cai'), ('Quando cai', 'Ele a põe no chão, devagar')], 'praca'),
-    'pedra': ('O Que Dormia na Pedra', GAME, 'A pedra que todos achavam que era o fim era só uma pálpebra.',
+    'pedra': ('O Que Dormia na Pedra', ANTIGO, 'A pedra que todos achavam que era o fim era só uma pálpebra.',
               [('Onde vive', 'Nas ilhas do fim, dentro da pedra negra'), ('Arma', 'As próprias lajes: muro, lança, jaula, roda'), ('Na metade da vida', 'O olho deita, e vira boca'), ('Quando cai', 'As mãos dela o fecham, e pela rachadura se vê uma forja acesa')], None),
-    'forja': ('A Forja de Corações', GAME, 'Foi aqui que todos eles foram feitos. Ela ainda trabalha.',
+    'forja': ('A Forja de Corações', ANTIGO, 'Foi aqui que todos eles foram feitos. Ela ainda trabalha.',
               [('Onde vive', 'Do outro lado da pedra'), ('Arma', 'Martelo, punho, e as armas de quem já caiu'), ('Segunda fase', 'Tira do próprio peito a lança, o sino, a foice e a espada'), ('Terceira fase', 'Arranca o coração e luta com ele na mão'), ('Quando cai', 'Dá a última martelada, e é nela mesma')], 'nave'),
     'torre': ('A Torre da Última Chama', GAME, 'O último farol aceso da estrada velha. A fogueira no topo se vê de muito longe; quem chega perto vê também quem a guarda.',
               [('Onde nasce', 'Campos, estepes e colinas de vento'), ('Tamanho', '72 × 72 blocos, 62 de altura'), ('Quem guarda', 'O Último da Vigília')], 'cavaleiro'),
@@ -89,7 +101,7 @@ def refresh(out, jar=None):
         else:
             h = was.get('hash')
         nome, estado, texto, fatos, par = TEXT[k]
-        return k, html and {'hash': h, 'pagina': html, 'nome': nome, 'estado': estado, 'pronto': estado is GAME, 'texto': texto, 'fatos': fatos, 'par': par, 'tipo': 'lugar' if make[0] == 'moradas.py' else 'chefe'}
+        return k, html and {'hash': h, 'pagina': html, 'nome': nome, 'estado': estado, 'pronto': estado in (GAME, ANTIGO), 'texto': texto, 'fatos': fatos, 'par': par, 'tipo': 'lugar' if make[0] == 'moradas.py' else 'chefe'}
     with ThreadPoolExecutor(3) as pool:
         new = {k: v for k, v in pool.map(one, MADE) if v}
     with open(out + '.tmp', 'w', encoding='utf8') as f:
