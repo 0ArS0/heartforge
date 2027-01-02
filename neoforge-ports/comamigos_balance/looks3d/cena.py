@@ -13,6 +13,7 @@ import covil_vol  # noqa: E402
 import torre  # noqa: E402
 
 ID = None
+FAINT = 0.004                                                                     # below this a lamp is not worth following
 
 MOON = np.array((-0.55, 0.52, 0.42)) / np.linalg.norm((-0.55, 0.52, 0.42))
 
@@ -97,7 +98,7 @@ def trace(things, O, D, lamps, mist, moon, fogc):
         q = ((O[w] + D[w] * t[w][:, None] - th.at) @ th.R - th.lo) * 16
         tu, tv = np.where(a == 0, q[:, 2], q[:, 0]), np.where(a == 1, q[:, 2], -q[:, 1])
         base[w] = (th.tex[m, np.floor(tv).astype(int) % 16, np.floor(tu).astype(int) % 16] / 255) ** 2.2
-        shade[w], emit[w], shine[w] = th.sh[i[:, 0], i[:, 1], i[:, 2]], th.glow[m], th.shine
+        shade[w], emit[w], shine[w] = th.sh[i[:, 0], i[:, 1], i[:, 2]], th.glow[m], th.shine[m] if th.shine.ndim == 2 else th.shine
         nn = np.zeros((len(w), 3))
         nn[np.arange(len(w)), a] = -np.sign((D[w] @ th.R)[np.arange(len(w)), a])
         N[w] = nn @ th.R.T
@@ -125,7 +126,7 @@ def trace(things, O, D, lamps, mist, moon, fogc):
         d = np.linalg.norm(to, axis=1)
         to /= d[:, None]
         nd = (to * N[on]).sum(1)
-        q = np.nonzero((nd > 0) & (power / (d * d + 2) > 0.004))[0]
+        q = np.nonzero((nd > 0) & (power / (d * d + 2) > FAINT))[0]
         ok = np.ones(len(q), bool)
         for th in things:
             ok &= ~(th.march(P[q], to[q], 1e9)[0] < d[q] - hide)
