@@ -475,3 +475,21 @@ perto de 2147483647. A entrada do Kraken dá 5 s disso a todos em volta, a cada 
 clérigo (NeoOrigins, `mod_potion_duration`) dobra a duração mexendo no próprio objeto: em 25 tiques ela bate no teto, para todo mundo. Desde
 02/01/2027 cada pessoa recebe uma cópia só dela (`OwnEffectMixin`), e quem ainda carrega a antiga a perde ao entrar (`EndlessWard`). Na
 hora, leite ou `/effect clear` resolve. Serve para qualquer efeito guardado em campo estático por outro mod.
+
+## Magia fora da era que saía sem pena nenhuma
+
+A pena era calculada no fim, com a raridade do nível, depois de o nível já ter sido reduzido. Míssil Mágico 10 virava nível 1, que é comum,
+e a conta dava zero. Ao julgar uma magia, use o nível escrito no item (`getBaseLevel` de `ModifySpellLevelEvent`), nunca o que chega nos
+eventos seguintes.
+
+## Reduzir o dano não segura arma com poder próprio
+
+Cortar o dano da flecha não toca em aura, explosão, campo, invocação nem no que o item faz só de estar na mão (`inventoryTick`). Se alguém
+não deve usar uma peça, barre o uso na entrada (`RightClickItem`, prioridade mais alta: o Iron's Spells lança magia nesse mesmo evento) e o
+tique do item, em vez de descontar no fim.
+
+## Roteiro que lança magia
+
+Com o botão preso (`hold on` e espera), o roteiro clica de novo a cada quatro tiques, e o segundo clique cancela a magia que estava sendo
+conjurada: parece que ela foi barrada. Dê um clique só (`hold on` seguido de `hold off`) e espere a conjuração. Os atalhos do Iron's Spells
+só respondem a `holdkey <nome>`, não a `key`. E a mana volta depressa demais para provar gasto se o máximo for alto.

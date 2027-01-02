@@ -240,7 +240,7 @@ P.q('travas', 'O Peso do Aço Proibido', 2, -1, [check()], D([
     "- &cArmas&f: menos dano e &cArma Pesada&f.",
     "- &cArmaduras&f: menos proteção e &cLentidão&f.",
     "- &cFerramentas&f: &cInexperiência&f, não colhem os blocos mais duros.",
-    "- &cArcos&f: &cMira Trêmula&f.",
+    "- &cArcos, bestas e tridentes&f: &cnão disparam&f.",
     "Em todos os casos a durabilidade se gasta muito mais rápido."],
     ["A descrição de cada item (tooltip) mostra o tier dele."]), [xp(50)], deps=['bemvindo'])
 P.q('magias', 'Magias e Terras Seladas', 2, 1, [check()], D([

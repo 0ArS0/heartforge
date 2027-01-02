@@ -1,0 +1,957 @@
+# um tiro de cada arco do Too Many Bows e do Simply Bows acima da era I, por quem esta na era I: nenhum pode ferir o alvo, gastar flecha nem deixar nada no mundo.
+cmd gamerule doMobSpawning false
+cmd gamerule naturalRegeneration false
+cmd time set 6000
+cmd weather clear
+cmd heartforge tier set 1
+cmd gamemode survival
+cmd effect give @s minecraft:saturation infinite 0 true
+cmd summon minecraft:iron_golem 0.5 -60 7.5 {Tags:["alvo"],NoAI:1b,Silent:1b,PersistenceRequired:1b,attributes:[{id:"minecraft:generic.max_health",base:1000d},{id:"minecraft:generic.knockback_resistance",base:1d}],Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 140
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era2-sentinels_wrath
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:sentinels_wrath
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era2-spectral_whisper
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:spectral_whisper
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era2-astral_bound
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:astral_bound
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era2-ancient_sage_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:ancient_sage_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era2-ethereal_hunter
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:ethereal_hunter
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era2-twin_shadows
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:twin_shadows
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era2-vine_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with simplybows:vine_bow/vine_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era2-wind_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:wind_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era2-vitality_weaver
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:vitality_weaver
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era2-verdant_vigor
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:verdant_vigor
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era3-ice_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with simplybows:ice_bow/ice_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era3-bubble_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with simplybows:bubble_bow/bubble_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era3-verdant_viper
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:verdant_viper
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era3-webstring
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:webstring
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era3-arcane_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:arcane_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era3-beacon_beam_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:beacon_beam_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era3-solar_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:solar_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era3-demons_grasp
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:demons_grasp
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era4-flame_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:flame_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era4-frostbite
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:frostbite
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era4-torchbearer
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:torchbearer
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era4-arc_heavens
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:arc_heavens
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era4-earth_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with simplybows:earth_bow/earth_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era4-dusk_reaper
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:dusk_reaper
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era4-scatter_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:scatter_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era5-aethers_call
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:aethers_call
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era5-radiance
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:radiance
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era5-necro_flame_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:necro_flame_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era5-cyroheart_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:cyroheart_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era5-crimson_nexus
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:crimson_nexus
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era5-burnt_relic
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:burnt_relic
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era5-blossom_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with simplybows:blossom_bow/blossom_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era6-gravewire_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:gravewire_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era6-soulhoard
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:soulhoard
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era6-auroras_grace
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:auroras_grace
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era6-vaultpiercer
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:vaultpiercer
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era7-blunted_edge
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:blunted_edge
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era7-dark_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:dark_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era7-echo_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with simplybows:echo_bow/echo_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era7-dragons_breath
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:dragons_breath
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era7-shulker_blast
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:shulker_blast
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era7-godsplitter
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:godsplitter
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era7-eventide
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:eventide
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era7-dormant_celestial_bow
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:dormant_celestial_bow
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+cmd kill @e[type=!minecraft:player,tag=!alvo]
+cmd clear @s
+cmd effect clear @s
+cmd effect give @s minecraft:instant_health 1 5 true
+cmd data merge entity @e[tag=alvo,limit=1] {Health:1000f}
+cmd tp @s 0.5 -60 0.5 0 0
+wait 25
+cmd say ## era7-worldeater
+cmd item replace entity @s inventory.0 with minecraft:arrow 64
+cmd item replace entity @s weapon.mainhand with too_many_bows:worldeater
+wait 12
+cmd data get entity @s Health
+hold on
+wait 30
+hold off
+wait 70
+cmd data get entity @e[tag=alvo,limit=1] Health
+cmd execute at @s as @e[type=!minecraft:player,type=!minecraft:item,tag=!alvo,distance=..40] run say presente
+cmd clear @s minecraft:arrow 0
+cmd attribute @s minecraft:generic.max_health get
+cmd data get entity @s active_effects
+quit

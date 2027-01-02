@@ -280,9 +280,6 @@ bp = {'O': (45, 30, 20, 255), 'B': (150, 100, 55, 255), 'S': (225, 225, 230, 255
 png(os.path.join(A, 'textures/mob_effect/shaky_aim.png'), [[bp[c] for c in row] for row in BOW])
 for k, a_, b_ in [
     ('effect.comamigos_balance.shaky_aim', 'Mira Trêmula', 'Shaky Aim'),
-    ('comamigos_balance.lock.ranged', 'Arma de disparo acima do seu tier (+%s): Mira Trêmula %s, -%s%% de dano, recarga lenta e desgaste x%s', 'Ranged weapon above your tier (+%s): Shaky Aim %s, -%s%% damage, slow draw and x%s wear'),
-    ('comamigos_balance.lock.tooltip_ranged', ' Mira Trêmula %s: -%s%% de dano, disparo impreciso e %s%% mais fraco', ' Shaky Aim %s: -%s%% damage, inaccurate and %s%% weaker shots'),
-    ('comamigos_balance.lock.tooltip_ranged2', ' Recarga %s%% mais lenta, %s%% das flechas quebram, desgaste x%s', ' %s%% slower draw, %s%% of arrows break, x%s wear'),
 ]:
     pt[k], en[k] = a_, b_
 

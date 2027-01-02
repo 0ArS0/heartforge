@@ -4,8 +4,8 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 
 /**
- * "Mira Trêmula": holding a bow/crossbow/trident above the group's tier. The penalties themselves (less damage,
- * slower draw, weaker and inaccurate shots, arrows that break) are applied in TierEvents; this is the visible marker.
+ * "Mira Trêmula": marked a ranged weapon above the group's tier while it could still shoot, badly. It no longer shoots
+ * (TierEvents), so nothing applies this effect; it stays registered because saved worlds and clients know its id.
  */
 public class ShakyAimEffect extends MobEffect {
     public ShakyAimEffect() {
