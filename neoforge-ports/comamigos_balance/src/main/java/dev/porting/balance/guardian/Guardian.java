@@ -149,7 +149,7 @@ public final class Guardian extends Monster {
     static final float OPEN = 1.3f, BELL = 0.25f;                                 // harm he takes with the guard broken; harm that the bell on his back lets through
     static final float POSTURE = 0.20f, POSTURE_GROWS = 1.2f;                     // share of his life, in blows without a pause, that breaks his guard
     private static final boolean TELLS = System.getProperty("heartforge.photo") != null;   // the test rig wants to know what each blow did
-    static final float CHANGING = 0.2f, FEEDS = 0.08f;                            // harm that reaches him while he changes; share of his life that each fallen gives back
+    static final float FEEDS = 0.08f;                                              // share of his life that each fallen gives back
 
     private static final EntityDataAccessor<Integer> CLIP = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);   // movement + 64 * turn of the wheel
     private static final EntityDataAccessor<Integer> SINCE = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);  // game time of its start
@@ -669,7 +669,7 @@ public final class Guardian extends Monster {
     void stagger(float harm, Player by) {
         invulnerableTime = 0;
         hurt(damageSources().playerAttack(by), harm);
-        if (isAlive() && !clip.name.startsWith("quebra") && !turning) { posture += getMaxHealth() * 0.05f; lose(30); }
+        if (isAlive() && !clip.name.startsWith("quebra") && !turning && !changing()) { posture += getMaxHealth() * 0.05f; lose(30); }
     }
 
     // ---- what obeys him ----------------------------------------------------------------------------------------------------------------------------
@@ -1533,8 +1533,12 @@ public final class Guardian extends Monster {
     /** He fell with the bell towards them: until he is up, his face is on the other side. */
     private boolean away() { return clip.name.equals("tombo") && time(0) > 1.35f && time(0) < 4.25f; }
 
-    /** The guard is down: kneeling, open to every blow; or just fallen from the saddle. */
-    private boolean open() { return (clip.name.startsWith("quebra") || dismounts()) && time(0) >= clip.openFrom && time(0) <= clip.openTo; }
+    /** From one of his bodies to the next, fall from the saddle included: until the movement ends nothing wounds him. */
+    public boolean changing() { return clip != null && (clip.name.equals(kind.change) || dismounts()); }
+    private int lastDull;
+
+    /** The guard is down: kneeling, open to every blow. */
+    private boolean open() { return clip.name.startsWith("quebra") && time(0) >= clip.openFrom && time(0) <= clip.openTo; }
 
     @Override public boolean hurt(DamageSource source, float amount) {
         if (level().isClientSide || isDeadOrDying()) return false;
@@ -1549,8 +1553,14 @@ public final class Guardian extends Monster {
         if (buried() || entityData.get(RISES) != 0 && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         boolean rings = false;
         if (clip.name.equals("desperta")) return false;
+        if (changing()) {                                                             // nothing reaches him until he has finished becoming what he becomes
+            if (source.getEntity() instanceof Player && tickCount - lastDull >= 8) {
+                lastDull = tickCount;
+                playSound(SoundEvents.SHIELD_BLOCK, 0.9f, 0.55f + random.nextFloat() * 0.1f);
+            }
+            return false;
+        }
         if (last != null) amount *= last.lets(source, through);
-        if (clip.name.equals(kind.change)) amount *= CHANGING;
         if (open()) amount *= OPEN;
         else if (kind == Kind.RINGER && source.getSourcePosition() != null && (away() ? Math.abs(side(source.getSourcePosition())) < 62 : Math.abs(side(source.getSourcePosition())) > 118) && !source.is(DamageTypeTags.BYPASSES_ARMOR)) {
             amount *= BELL;
@@ -1594,6 +1604,7 @@ public final class Guardian extends Monster {
 
     /** While the horse falls he does not: that is the only moment in which his life stops at the last drop. */
     @Override public void setHealth(float h) {
+        if (kind != null && !whole && !level().isClientSide && changing()) h = Math.max(h, getHealth());      // not even what does not go through hurt()
         if (kind != null && kind.last() && !whole && held == null && !level().isClientSide && kind.gives() > 0 && awake) h = Math.max(h, getMaxHealth() * (kind.gives() - PASSES));     // what he still has to become is never skipped
         super.setHealth(clip != null && !whole && !level().isClientSide && h < 1 && (dismounts() || carried()) ? 1 : h);
     }
