@@ -124,13 +124,16 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   Sineiro faz a água subir sob quem subiu já na primeira fase; o Rei toma a distância do machado. Visto no cliente leve, 20 s em
   cada altura: Cavaleiro a 3, 4, 5, 6 e 7 blocos, 3 a 6 golpes, quase todos certeiros; Coroado e Guarda a 3 e 6, 4 a 6; Sineiro a
   3, 5 e 7, 1 a 3; Rei a 3, 5 golpes, e a 6 e 8, 2 golpes (o menos perigoso para quem sobe).
-- **Chamar de novo (a Vigília)**: cada guardião deixa o coração quando cai. Ou se come (dom e preço), ou se usa para levantá-lo
-  outra vez. A Candeia custa 4 blocos de osso, 2 blocos de ouro, 1 lanterna das almas, 1 corrente e 1 obsidiana chorona, e nunca
-  se gasta. Cada noite queima 1000 de óleo, que é um coração inteiro esmagado na prensa do Create: **uma volta custa dois corações**
-  (um de óleo, um do próprio guardião) e devolve um, então ninguém repete a luta sem parar. Depois ela esfria 5 dias do mundo
-  (1 h 40). Só à noite, sob o céu, em chão plano, a mais de 64 blocos de camas e do ponto inicial, e de 128 de outro guardião.
-  O óleo anda em cano ou em balde (da bacia ao ralo do Create); não se derrama no mundo.
-- **Ovos geradores** dos cinco e uma Candeia já cheia: só no criativo, sem receita.
+- **Chamar de novo (a Vigília)**: cada guardião deixa o coração quando cai. Ou se come (dom e preço), ou vira chamado. A Candeia
+  custa o coração, 4 blocos de osso, 2 blocos de ouro, 1 lanterna das almas e 1 corrente, já sai com uma carga (500 de óleo) e
+  nunca se gasta. O óleo guarda de quem é (componente `oleo_de`), e é esse guardião que se levanta; óleos diferentes não se
+  misturam. Um coração esmagado na prensa do Create dá 1000 de óleo, **duas cargas**. Conta: cada volta gasta meio coração e
+  devolve um, sobra meio; antes gastava dois e devolvia um. O freio passa a ser a espera: 5 dias do mundo (1 h 40) por candeia
+  depois de uma vigília cumprida, 10 minutos depois de uma que falhou (a carga fica). Mais candeias encurtam a espera, e cada
+  uma custa um coração. Durante a vigília a Candeia está no chão, no meio das chamas; no fim volta para a mão de quem a
+  acendeu, ou espera no chão sem sumir. Só à noite, sob o céu, em chão plano, a mais de 64 blocos de camas e do ponto
+  inicial, e de 128 de outro guardião. O óleo anda em cano ou em balde (da bacia ao ralo do Create); não se derrama no mundo.
+- **Ovos geradores** dos cinco, uma Candeia e um balde de cada um: só no criativo.
 - **Cavaleiro, primeira fase mais dura**: ficar na frente batendo e recuar um passo não custava nada. Duas causas: golpe
   só com aviso longo e uma zona morta (a ceifada era escolhida a partir de 1,4 bloco e só acertava a partir de 3,5).
   Entraram golpes de aviso curto (0,32 a 0,44 s): mordida (0,5 do golpe), patada de quem cola no peito (0,8), ombrada de
@@ -158,6 +161,17 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   até 1,6 s antes entre golpes emendados, anda 14% mais rápido. O dano de cada golpe não muda, todo aviso continua do mesmo
   tamanho e sobra sempre ao menos 1,1 s depois do último golpe da sequência. Medido em 25 s, a 45%, 20% e 5% da vida:
   Cavaleiro 6, 9 e 9 golpes; Sineiro 4, 6 e 7; Coroado 5, 9 e 9.
+- **Sineiro, mais perigoso** (mesma vida e mesmo golpe da tabela). Era o único sem golpe de aviso curto, e por isso também nunca
+  interrompia o descanso; andava a 1,4 bloco/s e todo golpe caía sempre no mesmo instante. Entraram: Mão aberta (parte 0,6,
+  aviso 0,36 s), Pisão (0,5 em volta, até 3,8 blocos, aviso 0,42 s), Ombrada, que vai atrás de quem recua (0,8, aviso 0,40 s) e
+  Queda do Sino (1,5, pesado, aviso 1,75 s): salta de 5,5 a 15,5 blocos, também contra quem subiu, e cai de costas. Preço: uns 3 s
+  caído, com o sino cobrindo o lado de onde a pessoa veio e a frente dele aberta do outro. Segunda fase: Ressaca (0,6 + 0,6 + 1,0 e
+  uma onda), e a Queda do Sino também solta uma onda (0,7). Corre a 3,4 blocos/s quando a pessoa está a mais de 6. Gira 3,2
+  graus por instante andando e 5,6 no golpe (antes 2,4 e 4,5); segura ou apressa martelo, arrasto, giro, punho e sentada;
+  recompõe-se até 0,3 s antes. O arrasto só é escolhido até 6,7 blocos (era 8,6, onde não chegava).
+  Medido no cliente leve, primeira fase, 25 s de cada, antes e agora, em golpes cheios recebidos: parado batendo 5,1 e 7,8;
+  andando em volta 4,7 e 4,8; batendo e recuando 4,4 e 6,0; a 11 blocos 1,8 e 4,8. Total: 21 e 32 golpes, 18 e 30 acertos.
+  Uma rodada de cada, sem ninguém desviando: serve para comparar, não é a luta real.
 - **Coroado do Inverno** (mesma vida e mesmo golpe da tabela). Nove blocos de ponta a ponta: a cabeça e a garupa também
   recebem golpe. Parte do dano de cada golpe: dentada 0,7; mordida para cada lado 0,8; cabeçada que salta atrás de quem recua 0,85;
   bocada 1,1 (fecha e sacode); galhada que ara o chão 1,4 (pesado); cauda 0,9 (todo o lado de trás); inverno (pancada 1,0 e uma fila de gelo

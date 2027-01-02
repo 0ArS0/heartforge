@@ -174,7 +174,7 @@ def build(jar, keep=None):
     pal, rec = R.Palette(), []
 
     def painted(p, tex, world, glow, dim=None):
-        F = R.faces(p.m)
+        F = R.skin(p)
         i = tuple(F[:, :3].T)
         mat = p.m[i].astype(int)
         own = R.blur(np.pad((p.m > 0).astype(np.float32), 3), 3)[3:-3, 3:-3, 3:-3]

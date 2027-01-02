@@ -28,8 +28,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * The wake itself. The oil runs out into a ring, five flames stand on it, and the wind comes for them: one shivers for a while, and if nobody is beside it
- * when the gust arrives, it goes out. Whoever stands by a dead flame lights it again. Three dark at the same time and it is over: the heart stays on the
- * ground, half of the oil is lost. Held to the end, the heart beats, the five go out by themselves, and he stands up.
+ * when the gust arrives, it goes out. Whoever stands by a dead flame lights it again. Three dark at the same time and it is over, and the oil
+ * is still in the lamp. Held to the end, the heart beats, the five go out by themselves, and he stands up. The lamp is here, not in anybody's hands, until it ends.
  */
 public final class Vigil extends Entity {
     /** Ticks: the oil runs and the five are lit; the watch; the last beats. */
@@ -44,6 +44,7 @@ public final class Vigil extends Entity {
     private int time, next = -1, gust, empty, ending;
     private final int[] near = new int[LIGHTS];
     private UUID owner;
+    private ItemStack lamp = ItemStack.EMPTY;
     /** The client's own count, and what it keeps to draw. */
     public int shownTime, shownParticles = -1;
     public Object shown;
@@ -60,7 +61,8 @@ public final class Vigil extends Entity {
         b.define(WHO, 0);
     }
 
-    void begin(BlockPos at, String who, ServerPlayer by) {
+    void begin(BlockPos at, String who, ServerPlayer by, ItemStack lamp) {
+        this.lamp = lamp;
         moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Mth.wrapDegrees(by.getYRot() + 180), 0);
         entityData.set(WHO, Wake.NAMES.indexOf(who));
         owner = by.getUUID();
@@ -229,6 +231,7 @@ public final class Vigil extends Entity {
                 g.rises();
                 level.addFreshEntity(g);
             }
+            gives(level, false);
         }
         if (t >= CLOSES - 1) discard();
     }
@@ -249,22 +252,24 @@ public final class Vigil extends Entity {
         heard(level, SoundEvents.FIRE_EXTINGUISH, 1.6f, 0.5f);
         heard(level, SoundEvents.PHANTOM_FLAP, 1.4f, 0.4f);
         shine(level, false);
-        ItemEntity heart = new ItemEntity(level, getX(), getY() + 1.2, getZ(), new ItemStack(Wake.heart(who())), 0, 0.1, 0);
-        heart.setUnlimitedLifetime();
-        heart.setGlowingTag(true);
-        heart.setDefaultPickUpDelay();
-        level.addFreshEntity(heart);
-        if (owner != null && level.getServer().getPlayerList().getPlayer(owner) instanceof ServerPlayer p) {                    // half of the oil was still in the lamp
-            for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-                ItemStack s = p.getInventory().getItem(i);
-                if (!(s.getItem() instanceof WakeLamp) || Wake.oil(s) > 0 || s.getOrDefault(Wake.COLD_AT, 0L) <= level.getGameTime() + Wake.COOLS_FAILED) continue;
-                Wake.oil(s, Wake.LEFT);
-                s.set(Wake.COLD_AT, level.getGameTime() + Wake.COOLS_FAILED);
-                break;
-            }
-        }
+        gives(level, true);
         for (ServerPlayer p : who) p.displayClientMessage(WakeLamp.text("apagou"), true);
         ending = 30;
+    }
+
+    /** The lamp goes back to the hands that lit it; if they are not here any more, it waits on the ground for as long as it takes. */
+    private void gives(ServerLevel level, boolean oil) {
+        ItemStack s = lamp;
+        lamp = ItemStack.EMPTY;
+        if (s.isEmpty()) return;
+        if (!oil) s.remove(Wake.HOLDS);
+        s.set(Wake.COLD_AT, level.getGameTime() + (oil ? Wake.COOLS_FAILED : Wake.COOLS));
+        if (owner != null && level.getPlayerByUUID(owner) instanceof ServerPlayer p && p.isAlive() && p.distanceToSqr(this) < 4 * AROUND * AROUND && p.getInventory().add(s)) return;
+        ItemEntity left = new ItemEntity(level, getX(), getY() + 1.2, getZ(), s, 0, 0.1, 0);
+        left.setUnlimitedLifetime();
+        left.setGlowingTag(true);
+        left.setDefaultPickUpDelay();
+        level.addFreshEntity(left);
     }
 
     /** A little light that is really there, while the lamp burns. */
@@ -285,6 +290,7 @@ public final class Vigil extends Entity {
         t.putString("Who", who());
         t.putInt("Ending", ending);
         if (owner != null) t.putUUID("Owner", owner);
+        if (!lamp.isEmpty()) t.put("Lamp", lamp.save(registryAccess()));
     }
 
     @Override protected void readAdditionalSaveData(CompoundTag t) {
@@ -294,6 +300,7 @@ public final class Vigil extends Entity {
         entityData.set(LIT, t.getInt("Lit"));
         entityData.set(WHO, Math.max(0, Wake.NAMES.indexOf(t.getString("Who"))));
         if (t.hasUUID("Owner")) owner = t.getUUID("Owner");
+        if (t.contains("Lamp")) lamp = ItemStack.parseOptional(registryAccess(), t.getCompound("Lamp"));
     }
 
     @Override public boolean hurt(DamageSource s, float amount) { return false; }

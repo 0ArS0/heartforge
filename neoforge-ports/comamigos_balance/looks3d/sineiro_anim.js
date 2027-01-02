@@ -141,10 +141,10 @@ const Hang = {
 
 // ------------------------------------------------------------------------------------------------ his walk
 // Every step is a fall he stops with his leg: the foot hangs, comes down all at once, the body drops onto it, and only then he rises again.
-const PASSO = { T: 2.7, duty: 0.66, L: 34, h: 10 };
+const PASSO = { T: 2.7, duty: 0.66, L: 34, h: 10 }, CORRE = { T: 1.3, duty: 0.56, L: 42, h: 13 };      // he does not run: he falls forward, and keeps arriving in time
 const fall = (q, d) => { q = ((q - (d || 0)) % 1 + 1) % 1; return q < 0.11 ? ease(0, 0.11, q) : q < 0.24 ? 1 - 0.22 * ease(0.11, 0.24, q) : q < 0.36 ? 0.78 + 0.07 * ease(0.24, 0.36, q) : 0.85 * (1 - ease(0.36, 0.96, q)); };   // 0 up, 1 all his weight down
-function walk(P, ph, k) {
-  const G = PASSO, add = (c, v) => P[c] = (P[c] || 0) + v * k, off = { L: 0, R: 0.5 }, mid = { L: -4, R: 4 };
+function walk(P, ph, k, G = PASSO) {
+  const add = (c, v) => P[c] = (P[c] || 0) + v * k, off = { L: 0, R: 0.5 }, mid = { L: -4, R: 4 };
   for (const l in off) {
     const q = ((ph - off[l]) % 1 + 1) % 1; let z, y = 0, p = 0;
     if (q < G.duty) { const s = q / G.duty; z = G.L * (0.5 - s); p = s > 0.76 ? 32 * ease(0.76, 1, s) : -4 * (1 - ease(0, 0.05, s)); y = s > 0.76 ? 2.9 * ease(0.76, 1, s) : 0; }
@@ -330,5 +330,72 @@ Object.assign(CLIPS, {
   }
 });
 
+// ------------------------------------------------------------------------------------------------ what keeps them from walking around him
+// Short ones, with the free hand, a foot and a shoulder, and the one that crosses the whole field: he throws himself into the air, turns, and lands on the bell.
+const chega = (P, z, L, R) => { P.z = z; P.Lz = L - z; P.Rz = R - z; };                // he goes forward over feet that stay where they stepped: L and R are places on the ground
+const degrau = (t, a, b, h) => t <= a || t >= b ? 0 : h * Math.sin(Math.PI * Math.pow((t - a) / (b - a), 0.8));
+Object.assign(CLIPS, {
+  corrida: {
+    nome: 'Corrida', texto: 'Ele se deixa cair para a frente e não para mais de cair. O sino vem batendo atrás.', dur: CORRE.T * 4, loop: true, chao: CORRE.L / (CORRE.duty * CORRE.T), cam: [-40, 7, 215],
+    c: { gx: k([0, -38]), gz: k([0, -30]), gd: k([0, 190]), ax: k([0, -4]), ay: k([0, 5]), az: k([0, -20]), elR: k([0, 10]), eye: k([0, 1.5]) },
+    f: (t, P) => { const ph = t / CORRE.T; walk(P, ph, 1, CORRE); P.tx += 6; P.cx += 7; P.hx -= 11; P.by -= 2.5; P.bz = 3; P.ey += 6; P.ez += 5; P.gd += 5 * wave(ph, 0.2); P.az += 3 * wave(ph, 0.1); },
+    ev: [0, 1, 2, 3].flatMap(i => [[CORRE.T * i + 0.02, 'pe', 'L', 3.0], [CORRE.T * (i + 0.5) + 0.02, 'pe', 'R', 3.0]]), arrasta: true
+  },
+  tapa: {
+    nome: 'Mão aberta', texto: 'Para quem fica na frente batendo. A mão livre varre de um lado ao outro, quase sem aviso.', dur: 1.9, aviso: 0.36, lugar: 'frente', cam: [26, 8, 205], alvo: [10, 46, 130],
+    c: {
+      ex: k([0, 0], [0.20, 16], [0.25, 16], [0.36, 5], [0.47, -22], [0.58, -33], [0.72, -33], [1.4, -6], [1.9, 0]), ey: k([0, 0], [0.22, 20], [0.27, 20], [0.37, 15], [0.47, 15], [0.58, 20], [0.72, 21], [1.4, 4], [1.9, 0]), ez: k([0, 0], [0.20, -10], [0.25, -8], [0.36, 20], [0.47, 28], [0.58, 20], [0.72, 17], [1.4, 4], [1.9, 0]),
+      elL: k([0, 0], [0.24, 24], [0.5, 24], [0.7, 24], [1.5, 0], [1.9, 0]), eR: k([0, 0], [0.24, 14], [0.4, -20], [0.7, -26], [1.5, 0], [1.9, 0]),
+      ty: k([0, 0], [0.24, 12], [0.42, -8], [0.6, -14], [0.75, -13], [1.5, 0], [1.9, 0]), cy: k([0, 0], [0.24, 17], [0.42, -10], [0.6, -20], [0.75, -18], [1.5, 0], [1.9, 0]), tx: k([0, 0], [0.24, -3], [0.44, 7], [0.75, 6], [1.5, 0], [1.9, 0]), cx: k([0, 0], [0.24, -5], [0.44, 7], [0.75, 6], [1.5, 0], [1.9, 0]), cz: k([0, 0], [0.24, 4], [0.5, -5], [1.5, 0], [1.9, 0]),
+      hy: k([0, 0], [0.24, -12], [0.45, 10], [0.75, 14], [1.5, 0], [1.9, 0]), hx: k([0, 3], [0.24, 5], [0.45, -10], [0.8, -9], [1.5, 2], [1.9, 4]),
+      by: k([0, 0], [0.24, -3], [0.4, -4], [0.52, -6.5], [0.8, -5], [1.5, 0], [1.9, 0]), bz: k([0, 0], [0.24, -4], [0.44, 5], [0.8, 5], [1.5, 0], [1.9, 0]), bx: k([0, 0], [0.24, 2.5], [0.5, -2], [1.5, 0], [1.9, 0]), bry: k([0, 0], [0.24, 7], [0.5, -8], [0.8, -7], [1.5, 0], [1.9, 0]),
+      Lz: k([0, 0], [0.14, 0], [0.36, 10], [1.1, 10], [1.4, 0], [1.9, 0]), Ly: k([0, 0], [0.14, 0], [0.25, 5], [0.36, 0], [1.1, 0], [1.25, 4], [1.4, 0], [1.9, 0]),
+      ax: k([0, 0], [0.3, -3], [0.6, -5], [1.5, 0], [1.9, 0]), az: k([0, 0], [0.3, -4], [0.6, -6], [1.5, 0], [1.9, 0]), ay: k([0, 0], [0.5, 3], [1.5, 0], [1.9, 0]), eye: k([0, 1], [0.24, 2.2], [0.8, 1.5], [1.9, 1])
+    }, f: (t, P) => { breath(P, t, ease(1.2, 1.7, t)); }, ev: [[0.28, 'corte'], [0.36, 'pe', 'L', 1.1], [0.42, 'golpe', 0.8, 0.05], [1.4, 'pe', 'L', 0.5]]
+  },
+  pisao: {
+    nome: 'Pisão', texto: 'Para quem anda colado nele, de qualquer lado. Um pé sobe, e a água inteira pula.', dur: 1.7, aviso: 0.42, lugar: 'colado', cam: [-30, 8, 205], alvo: [-30, 20, 110],
+    c: {
+      Ry: k([0, 0], [0.22, 21], [0.31, 23], [0.42, 0], [1.7, 0]), Rz: k([0, 0], [0.22, 11], [0.31, 12], [0.42, 6], [1.0, 6], [1.3, 0], [1.7, 0]), Rp: k([0, 0], [0.22, 8], [0.31, -10], [0.42, 0], [1.7, 0]),
+      bx: k([0, 0], [0.24, 7.5], [0.31, 7], [0.44, -2], [0.9, -1], [1.4, 0], [1.7, 0]), brz: k([0, 0], [0.24, 6], [0.31, 6], [0.44, -3], [0.9, -1], [1.4, 0], [1.7, 0]), by: k([0, 0], [0.12, -2], [0.28, 1.2], [0.42, -8], [0.5, -10], [0.68, -7], [0.95, -7.5], [1.4, -1], [1.7, 0]),
+      tx: k([0, 0], [0.28, -5], [0.44, 9], [0.52, 11], [0.95, 8], [1.45, 0], [1.7, 0]), cx: k([0, 0], [0.28, -8], [0.44, 7], [0.54, 11], [0.95, 8], [1.45, 0], [1.7, 0]), cz: k([0, 0], [0.28, -6], [0.48, 4], [1.3, 0], [1.7, 0]), hx: k([0, 3], [0.28, 8], [0.42, -2], [0.56, 12], [0.8, -6], [1.4, 2], [1.7, 4]),
+      ex: k([0, 0], [0.28, 11], [0.46, 7], [1.3, 0], [1.7, 0]), ey: k([0, 0], [0.28, 15], [0.46, -2], [0.56, -4], [0.95, -2], [1.4, 0], [1.7, 0]), ez: k([0, 0], [0.28, -4], [0.46, 5], [1.4, 0], [1.7, 0]),
+      ax: k([0, 0], [0.28, -6], [0.5, -5], [1.4, 0], [1.7, 0]), ay: k([0, 0], [0.28, 8], [0.48, -2], [1.4, 0], [1.7, 0]), elR: k([0, 0], [0.28, 12], [0.6, 4], [1.4, 0], [1.7, 0]), eye: k([0, 1], [0.28, 2.2], [0.8, 1.4], [1.7, 1])
+    }, f: (t, P) => { if (t > 1.0 && t < 1.3) P.Ry = Math.max(P.Ry || 0, degrau(t, 1.0, 1.3, 4)); breath(P, t, ease(1.1, 1.6, t)); }, ev: [[0.42, 'pe', 'R', 1.9], [0.43, 'pisa', 1, 0.06], [1.3, 'pe', 'R', 0.5]]
+  },
+  ombro: {
+    nome: 'Ombrada', texto: 'Para quem bate e recua. Ele deixa o peso ir, e o ombro chega antes dos pés.', dur: 2.3, aviso: 0.40, lugar: 'recuando', cam: [48, 8, 225], alvo: [6, 84, 180],
+    c: {
+      ty: k([0, 0], [0.24, 9], [0.44, -20], [0.9, -18], [1.6, 0], [2.3, 0]), cy: k([0, 0], [0.24, 12], [0.44, -28], [0.9, -24], [1.6, 0], [2.3, 0]), tx: k([0, 0], [0.24, 7], [0.46, 9], [0.8, 11], [1.7, 1], [2.3, 0]), cx: k([0, 0], [0.24, 6], [0.46, 9], [0.8, 12], [1.7, 1], [2.3, 0]), cz: k([0, 0], [0.24, -3], [0.46, -7], [0.9, -4], [1.6, 0], [2.3, 0]),
+      hy: k([0, 0], [0.24, -10], [0.46, 26], [0.9, 22], [1.7, 0], [2.3, 0]), hx: k([0, 3], [0.24, -6], [0.46, -14], [0.9, -14], [1.7, 2], [2.3, 4]),
+      by: k([0, 0], [0.22, -8], [0.36, -4], [0.52, -6], [0.66, -10], [0.9, -8], [1.7, -1], [2.3, 0]), bz: k([0, 0], [0.22, -5], [0.44, 6], [0.9, 4], [1.6, 0], [2.3, 0]), brx: k([0, 0], [0.22, 3], [0.46, 8], [0.9, 5], [1.7, 0], [2.3, 0]),
+      ex: k([0, 0], [0.24, 9], [0.46, 2], [0.9, 2], [1.7, 0], [2.3, 0]), ey: k([0, 0], [0.24, 15], [0.46, 22], [0.9, 13], [1.7, 0], [2.3, 0]), ez: k([0, 0], [0.24, -6], [0.46, -2], [0.9, 3], [1.7, 0], [2.3, 0]), elL: k([0, 0], [0.24, 10], [0.46, 34], [0.9, 24], [1.7, 0], [2.3, 0]),
+      ax: k([0, 0], [0.46, -7], [1.0, -6], [1.8, 0], [2.3, 0]), ay: k([0, 0], [0.46, 5], [1.0, 3], [1.8, 0], [2.3, 0]), az: k([0, 0], [0.46, -14], [1.0, -12], [1.8, 0], [2.3, 0]), gz: k([0, 42], [0.5, 8], [1.2, 2], [2.3, 30]), gx: k([0, -33], [0.5, -37], [2.3, -35]), eye: k([0, 1], [0.24, 2.3], [0.9, 1.5], [2.3, 1])
+    }, f: (t, P) => {
+      const z = curve(k([0, 0], [0.2, 0], [0.34, 9], [0.56, 40], [0.72, 46], [2.3, 46]), t); chega(P, z, 56 * ease(0.24, 0.50, t) - 10 * ease(1.45, 1.75, t), 46 * ease(0.34, 0.68, t));
+      P.Ly = degrau(t, 0.24, 0.50, 8) + degrau(t, 1.45, 1.75, 3); P.Ry = degrau(t, 0.34, 0.68, 9); P.Rp = 26 * ease(0.28, 0.42, t) * (1 - ease(0.5, 0.66, t)); breath(P, t, ease(1.4, 2.0, t));
+    }, ev: [[0.26, 'corte'], [0.44, 'golpe', 1.1, 0.06], [0.50, 'pe', 'L', 1.6], [0.68, 'pe', 'R', 1.0], [1.75, 'pe', 'L', 0.5]]
+  }
+});
+const TOMBO = [[0, 'sentada', 0, 1], [0.95, 'sentada', 0.95, 0.3125, 0.05], [1.75, 'sentada', 1.2, 1, 0.05]];
+const RESSACA = [[0, 'tapa', 0, 1], [0.70, 'tapa', 0.62, -0.95, 0.06], [1.10, 'punho', 0.55, 1, 0.22]];
+Object.assign(CLIPS, {
+  tombo: {
+    nome: 'Queda do Sino', texto: 'Para quem está longe ou no alto. Ele salta, vira no ar e cai de costas: o sino chega primeiro.', dur: 5.3, aviso: 1.75, lugar: 'longe', cam: [-66, 9, 330], alvo: [0, 182, 90], chega: 0.5, olha: 90, fase: 1, c: {},
+    f: (t, P) => {
+      Object.assign(P, emenda(t, TOMBO)); const air = salta(t, 0.95, 1.75), g = ease(0.97, 1.66, t), v = ease(3.95, 4.75, t);
+      P.z = 120 * clamp((t - 0.95) / 0.8, 0, 1); P.y = 60 * air; P.bry = 180 * g + 180 * v;
+      P.Lr = 180 * g + 180 * ease(4.22, 4.5, t); P.Rr = 180 * g + 90 * ease(3.95, 4.18, t) + 90 * ease(4.54, 4.78, t);
+      P.Ly = (P.Ly || 0) + 7 * air + degrau(t, 4.22, 4.5, 6); P.Ry = (P.Ry || 0) + 4 * air + degrau(t, 3.95, 4.18, 5) + degrau(t, 4.54, 4.78, 5); P.Lp = (P.Lp || 0) + 24 * air; P.Rp = (P.Rp || 0) + 30 * air;
+      P.eye = Math.max(1.6, P.eye || 0);
+    }, ev: [[0.9, 'corte'], [0.97, 'pe', 'L', 1.8], [1.3, 'corte'], [1.75, 'baque', 1.6, 0.12], [1.78, 'onda2'], [2.65, 'mao', 'L'], [4.18, 'pe', 'R', 0.8], [4.5, 'pe', 'L', 1], [4.78, 'pe', 'R', 0.8]]
+  },
+  ressaca: {
+    nome: 'Ressaca', texto: 'A mão vai, volta, e desce fechada. A água corre do lugar onde ela caiu.', dur: 3.45, aviso: 0.36, lugar: 'frente', cam: [28, 9, 215], alvo: [20, 46, 125], fase: 2, c: {},
+    f: (t, P) => { Object.assign(P, emenda(t, RESSACA)); P.eye = Math.max(1.8, P.eye || 0); },
+    ev: [[0.28, 'corte'], [0.36, 'pe', 'L', 1.1], [0.42, 'golpe', 0.8, 0.04], [0.82, 'corte'], [0.94, 'golpe', 0.8, 0.04], [1.51, 'pe', 'L', 1.2], [1.55, 'punho', 1.1, 0.08], [1.57, 'onda'], [2.9, 'pe', 'L', 0.6]]
+  }
+});
+
 // the heavy ones: seen coming, and whoever they catch goes down and rolls
-for (const n of ['martelo', 'sentada', 'arrasto']) CLIPS[n].pesado = 1;
+for (const n of ['martelo', 'sentada', 'arrasto', 'tombo']) CLIPS[n].pesado = 1;

@@ -110,7 +110,7 @@ def build(jar, keep=None):
     softs()
     pal, rec, count = R.Palette(), [], {}
     for name, p in v.parts.items():
-        F = R.faces(p.m)
+        F = R.skin(p)
         if not len(F):
             continue
         i = tuple(F[:, :3].T)

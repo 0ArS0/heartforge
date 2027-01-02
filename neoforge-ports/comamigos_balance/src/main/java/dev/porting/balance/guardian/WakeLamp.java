@@ -19,7 +19,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
-/** The Lamp of the Unburied: lit on open ground at night, with the heart of one of them in the other hand. Never used up; it cools, and it needs oil. */
+/** The Lamp of the Unburied: lit on open ground at night, and whose oil burns in it is who comes. It stands on the ground through the wake and goes back to whoever lit it. Never used up; it cools. */
 public final class WakeLamp extends Item {
     /** How far from where somebody sleeps, and from another of them. */
     static final int HOMES = 64, OTHERS = 128;
@@ -31,25 +31,20 @@ public final class WakeLamp extends Item {
     @Override public InteractionResult useOn(UseOnContext c) {
         Player p = c.getPlayer();
         if (p == null) return InteractionResult.PASS;
-        InteractionHand other = c.getHand() == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
-        ItemStack lamp = c.getItemInHand(), heart = p.getItemInHand(other);
+        ItemStack lamp = c.getItemInHand();
         if (!(c.getLevel() instanceof ServerLevel level) || !(p instanceof ServerPlayer sp)) return InteractionResult.CONSUME;
-        String who = Wake.whose(heart);
+        String who = Wake.whose(lamp);
         BlockPos at = c.getClickedPos().above();
-        Component no = who == null ? text("sem_coracao") : refuses(level, at, lamp);
+        Component no = refuses(level, at, lamp);
         if (no != null) {
             sp.displayClientMessage(no, true);
             return InteractionResult.CONSUME;
         }
         Vigil v = Wake.VIGIL.get().create(level);
         if (v == null) return InteractionResult.CONSUME;
-        v.begin(at, who, sp);
+        v.begin(at, who, sp, p.hasInfiniteMaterials() ? ItemStack.EMPTY : lamp.copyWithCount(1));
         if (!level.addFreshEntity(v)) return InteractionResult.CONSUME;
-        heart.consume(1, p);
-        if (!p.hasInfiniteMaterials()) {
-            Wake.oil(lamp, 0);
-            lamp.set(Wake.COLD_AT, level.getGameTime() + Wake.COOLS);
-        }
+        lamp.consume(1, p);
         return InteractionResult.CONSUME;
     }
 
@@ -57,7 +52,7 @@ public final class WakeLamp extends Item {
     private static Component refuses(ServerLevel level, BlockPos at, ItemStack lamp) {
         long hot = lamp.getOrDefault(Wake.COLD_AT, 0L) - level.getGameTime();
         if (hot > 0) return text("quente", rest(hot));
-        if (!Wake.full(lamp)) return text(Wake.oil(lamp) > 0 ? "pouco_oleo" : "sem_oleo");
+        if (!Wake.full(lamp)) return text("sem_oleo");
         if (level.getDifficulty() == Difficulty.PEACEFUL) return text("pacifico");
         if (level.dimension() != Level.OVERWORLD || !level.canSeeSky(at)) return text("sem_ceu");
         long hour = level.getDayTime() % 24000;
@@ -92,19 +87,14 @@ public final class WakeLamp extends Item {
         ItemStack lamp = p.getItemInHand(hand);
         if (!level.isClientSide) {
             long hot = lamp.getOrDefault(Wake.COLD_AT, 0L) - level.getGameTime();
-            p.displayClientMessage(hot > 0 ? text("quente", rest(hot)) : text(Wake.full(lamp) ? "pronta" : Wake.oil(lamp) > 0 ? "pouco_oleo" : "sem_oleo"), true);
+            p.displayClientMessage(hot > 0 ? text("quente", rest(hot)) : Wake.full(lamp) ? text("pronta", Wake.name(Wake.whose(lamp))) : text("sem_oleo"), true);
         }
         return InteractionResultHolder.consume(lamp);
     }
 
-    /** The little line under it: how much oil there is. */
-    @Override public boolean isBarVisible(ItemStack s) { return Wake.oil(s) > 0 && !Wake.full(s); }
-    @Override public int getBarWidth(ItemStack s) { return Math.round(13f * Wake.oil(s) / Wake.FULL); }
-    @Override public int getBarColor(ItemStack s) { return 0xC8281C; }
-
     @Override public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> out, TooltipFlag flag) {
         out.add(text("lore").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
-        out.add(text(Wake.full(s) ? "cheia" : Wake.oil(s) > 0 ? "meia" : "seca").withStyle(Wake.full(s) ? ChatFormatting.GOLD : ChatFormatting.DARK_RED));
+        out.add(Wake.full(s) ? text("cheia", Wake.name(Wake.whose(s))).withStyle(ChatFormatting.GOLD) : text("seca").withStyle(ChatFormatting.DARK_RED));
         Level l = ctx.level();
         long hot = l == null ? 0 : s.getOrDefault(Wake.COLD_AT, 0L) - l.getGameTime();
         if (hot > 0) out.add(text("quente", rest(hot)).withStyle(ChatFormatting.DARK_AQUA));

@@ -1,10 +1,11 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
+  "group": "candeia",
   "pattern": [
     "BCB",
     "GLG",
-    "BOB"
+    "BHB"
   ],
   "key": {
     "B": {
@@ -19,12 +20,21 @@
     "L": {
       "item": "minecraft:soul_lantern"
     },
-    "O": {
-      "item": "minecraft:crying_obsidian"
+    "H": {
+      "item": "comamigos_balance:rei_heart"
     }
   },
   "result": {
     "id": "comamigos_balance:candeia",
-    "count": 1
+    "count": 1,
+    "components": {
+      "comamigos_balance:candeia_oleo": {
+        "id": "comamigos_balance:oleo_de_coracao",
+        "amount": 500,
+        "components": {
+          "comamigos_balance:oleo_de": "rei"
+        }
+      }
+    }
   }
 }

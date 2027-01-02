@@ -8,13 +8,16 @@
   "type": "create:compacting",
   "ingredients": [
     {
-      "tag": "comamigos_balance:unburied_hearts"
+      "item": "comamigos_balance:espantalho_heart"
     }
   ],
   "results": [
     {
       "id": "comamigos_balance:oleo_de_coracao",
-      "amount": 1000
+      "amount": 1000,
+      "components": {
+        "comamigos_balance:oleo_de": "espantalho"
+      }
     }
   ]
 }

@@ -144,7 +144,7 @@ def build(jar, keep=None):
     for name, p in v.parts.items():
         if not (p.m > 0).any():
             continue
-        F = R.faces(p.m)
+        F = R.skin(p)
         i = tuple(F[:, :3].T)
         mat = p.m[i].astype(int)
         own = R.blur(np.pad((p.m > 0).astype(np.float32), 3), 3)[3:-3, 3:-3, 3:-3]

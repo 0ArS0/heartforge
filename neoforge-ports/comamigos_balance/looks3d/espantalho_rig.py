@@ -128,7 +128,7 @@ def build(jar, keep=None):
     metal = np.isin(np.arange(len(covil_vol.MATS)), [at[m] for m in ('steel', 'edge')])
 
     def painted(p, tex, world, glow, dim=None):
-        F = R.faces(p.m)
+        F = R.skin(p)
         i = tuple(F[:, :3].T)
         mat = p.m[i].astype(int)
         own = R.blur(np.pad((p.m > 0).astype(np.float32), 3), 3)[3:-3, 3:-3, 3:-3]

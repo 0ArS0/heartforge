@@ -1,4 +1,4 @@
-# a vigilia: recusas, falha (ninguem junto das chamas), vigilia cumprida por um so, e o rei de pe no fim.
+# a candeia feita com o coracao (no montador), recusas, falha (a carga volta), vigilia cumprida por um so, e o sineiro de pe no fim.
 cmd gamerule doDaylightCycle false
 cmd gamerule doMobSpawning false
 cmd gamerule doImmediateRespawn true
@@ -7,17 +7,23 @@ cmd weather clear
 cmd difficulty normal
 cmd tp @s 200.5 -60 206.5 180 20
 wait 60
+cmd setblock 230 -60 200 minecraft:crafter{Items:[{Slot:0b,id:"minecraft:bone_block",count:1},{Slot:1b,id:"minecraft:chain",count:1},{Slot:2b,id:"minecraft:bone_block",count:1},{Slot:3b,id:"minecraft:gold_block",count:1},{Slot:4b,id:"minecraft:soul_lantern",count:1},{Slot:5b,id:"minecraft:gold_block",count:1},{Slot:6b,id:"minecraft:bone_block",count:1},{Slot:7b,id:"comamigos_balance:coroado_heart",count:1},{Slot:8b,id:"minecraft:bone_block",count:1}]}
+wait 5
+cmd setblock 230 -60 201 minecraft:redstone_block
+wait 20
+cmd say MONTADA
+cmd execute positioned 230 -60 200 as @e[type=item,distance=..6] run data get entity @s Item
+cmd data get block 230 -60 200 Items
 cmd gamemode survival
 cmd effect give @s minecraft:saturation infinite 1 true
 cmd effect give @s minecraft:resistance infinite 4 true
 cmd item replace entity @s weapon.mainhand with comamigos_balance:candeia
-cmd item replace entity @s weapon.offhand with comamigos_balance:rei_heart
 cmd tp @s 200.5 -60 202.5 180 50
 wait 10
 tip
 use
 wait 10
-cmd item replace entity @s weapon.mainhand with comamigos_balance:candeia[comamigos_balance:candeia_oleo={id:"comamigos_balance:oleo_de_coracao",amount:1000}]
+cmd item replace entity @s weapon.mainhand with comamigos_balance:candeia[comamigos_balance:candeia_oleo={id:"comamigos_balance:oleo_de_coracao",amount:500,components:{"comamigos_balance:oleo_de":"sineiro"}}]
 cmd time set 6000
 wait 10
 tip
@@ -30,20 +36,22 @@ use
 wait 15
 shot rito-abre
 wait 60
+cmd say NA MAO DURANTE
+cmd data get entity @s SelectedItem
 shot rito-acesas
 wait 200
 shot rito-apagando
 wait 200
 shot rito-falhou
+cmd say FALHOU
 cmd data get entity @s Inventory
-cmd execute as @e[type=item,limit=1] run data get entity @s Item
+cmd execute as @e[type=item] run data get entity @s Item
 wait 60
 tip
 view 0
 cmd kill @e[type=item]
 cmd clear @s
-cmd item replace entity @s weapon.mainhand with comamigos_balance:candeia[comamigos_balance:candeia_oleo={id:"comamigos_balance:oleo_de_coracao",amount:1000}]
-cmd item replace entity @s weapon.offhand with comamigos_balance:rei_heart
+cmd item replace entity @s weapon.mainhand with comamigos_balance:candeia[comamigos_balance:candeia_oleo={id:"comamigos_balance:oleo_de_coracao",amount:500,components:{"comamigos_balance:oleo_de":"sineiro"}}]
 cmd tp @s 200.5 -60 202.5 180 50
 wait 10
 use
@@ -123,7 +131,8 @@ wait 20
 shot rito-de-pe
 wait 80
 shot rito-chama
-cmd execute as @e[type=comamigos_balance:rei_nao_posto] run data get entity @s Home
-cmd data get entity @s SelectedItem
+cmd execute as @e[type=comamigos_balance:sineiro_afogado] run data get entity @s Home
+cmd say CUMPRIDA
+cmd data get entity @s Inventory
 tip
 quit

@@ -177,6 +177,28 @@ def faces(m):
     return np.concatenate(out)
 
 
+LIGHT = os.environ.get('HF_LEVE', '')                                              # the same body with the small bumps and pits smoothed away: fewer faces to draw
+
+
+def skin(p):
+    """The faces of a piece; in the light version, of the piece after its surface is smoothed. What is thin, and what burns, stays as it is."""
+    if LIGHT:
+        for _ in range(int(LIGHT)):
+            a = np.pad(p.m > 0, 2)
+            n = np.round(blur(a.astype(np.float32), 1) * 27)
+            big = n >= 14
+            grow = lambda q: blur(q.astype(np.float32), 1) > 0.01
+            far = a & ~big & ~grow(big)                                               # points, chains, plates: nothing of the smoothed body is near them
+            new = (big | far | (a & grow(far)) | (np.pad(p.m, 2) == covil_vol.ID['lava']))[2:-2, 2:-2, 2:-2]
+            m, src = p.m.copy(), np.pad(p.m, 1)
+            for d in DIRS:                                                            # what fills a pit is of what is around it
+                nb = src[1 + d[0]:src.shape[0] - 1 + d[0], 1 + d[1]:src.shape[1] - 1 + d[1], 1 + d[2]:src.shape[2] - 1 + d[2]]
+                m = np.where((m == 0) & new & (nb != covil_vol.ID['lava']), nb, m)
+            m[~new] = 0
+            p.m = m
+    return faces(p.m)
+
+
 def blur(a, r):
     for ax in range(3):
         c = np.cumsum(np.pad(a, [(r + 1, r) if q == ax else (0, 0) for q in range(3)]), axis=ax)
@@ -234,7 +256,7 @@ def build(jar, keep=None):
     softs()
     pal, rec, count = Palette(), [], {}
     for name, p in v.parts.items():
-        F = faces(p.m)
+        F = skin(p)
         i = tuple(F[:, :3].T)
         C = F[:, :3] + p.o + 0.5
         mat = p.m[i].astype(int)

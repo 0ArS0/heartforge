@@ -90,13 +90,16 @@ for n, full in (('candeia', False), ('candeia_acesa', True)):
     write(os.path.join(A, 'models/item', n + '.json'), m)
 
 # ---- recipes
-write(os.path.join(D, 'recipe/wake/candeia.json'), {
-    'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['BCB', 'GLG', 'BOB'],
-    'key': {'B': {'item': 'minecraft:bone_block'}, 'C': {'item': 'minecraft:chain'}, 'G': {'item': 'minecraft:gold_block'}, 'L': {'item': 'minecraft:soul_lantern'}, 'O': {'item': 'minecraft:crying_obsidian'}},
-    'result': {'id': 'comamigos_balance:candeia', 'count': 1}})
-write(os.path.join(D, 'recipe/wake/oleo_de_coracao.json'), {
-    'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': 'create'}],
-    'type': 'create:compacting', 'ingredients': [{'tag': 'comamigos_balance:unburied_hearts'}], 'results': [{'id': 'comamigos_balance:oleo_de_coracao', 'amount': 1000}]})
+# One for each of the five: the lamp is made around his heart and comes out with one night of his oil; a heart under the press gives two.
+def oil(who, amount): return {'id': 'comamigos_balance:oleo_de_coracao', 'amount': amount, 'components': {'comamigos_balance:oleo_de': who}}
+for who in ('cavaleiro', 'sineiro', 'coroado', 'espantalho', 'rei'):
+    write(os.path.join(D, 'recipe/wake/candeia_%s.json' % who), {
+        'type': 'minecraft:crafting_shaped', 'category': 'misc', 'group': 'candeia', 'pattern': ['BCB', 'GLG', 'BHB'],
+        'key': {'B': {'item': 'minecraft:bone_block'}, 'C': {'item': 'minecraft:chain'}, 'G': {'item': 'minecraft:gold_block'}, 'L': {'item': 'minecraft:soul_lantern'}, 'H': {'item': 'comamigos_balance:%s_heart' % who}},
+        'result': {'id': 'comamigos_balance:candeia', 'count': 1, 'components': {'comamigos_balance:candeia_oleo': oil(who, 500)}}})
+    write(os.path.join(D, 'recipe/wake/oleo_%s.json' % who), {
+        'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': 'create'}],
+        'type': 'create:compacting', 'ingredients': [{'item': 'comamigos_balance:%s_heart' % who}], 'results': [oil(who, 1000)]})
 print('ok')
 
 # ---- the bucket of oil, and an egg of each of the five for who builds

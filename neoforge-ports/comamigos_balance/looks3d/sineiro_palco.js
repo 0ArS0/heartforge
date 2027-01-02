@@ -114,7 +114,8 @@ function happen(e, B) {
   if (kind === 'punho') { const p = M.at(B.haL, Rig.piv.haL); splash(p, 2.4); ring(p[0], p[2], 1.1, 105, 1.3); flash(p, 0.9); shake(4.6); S.stop = stop; hit(p, arg); }
   if (kind === 'golpe') { const c = CLIPS[S.nome]; let p = M.at(B.chest, [0, 52, 22]); if (c.alvo) { if (!S.foe || !S.boneco) return; p = [S.foe.at[0], 20, S.foe.at[1]]; hit(p, arg); } sparks(p, 26 * arg, 165); flash(p, 1.5 * arg); S.stop = stop; shake(3.2 * arg); }
   if (kind === 'dobre') { const p = B.ball; Hang.va += 130 * arg; sparks(p, 30, 150, [1.5, 2.2, 1.7]); flash(p, 2.0 * arg); shake(3.6 * arg); S.stop = 0.07; ring(0 + S.origin[0], S.origin[1], 1.0 * arg, 150, 1.7); ring(S.origin[0], S.origin[1], 0.6 * arg, 105, 1.7); }
-  if (kind === 'onda') S.waves.push({ x: S.origin[0], z: S.origin[1], r: 12, age: 0 });
+  if (kind === 'pisa') { const p = M.at(B.ftR, [Rig.piv.ftR[0], 0, Rig.piv.ftR[2]]); splash(p, 2.6); ring(p[0], p[2], 1.1, 105, 1.3); shake(4); S.stop = stop; hit(p, arg); }
+  if (kind === 'onda' || kind === 'onda2') S.waves.push({ x: S.origin[0], z: S.origin[1], r: 12, age: 0 });
   if (kind === 'baque') { const p = [lip[0], 1, lip[2] - 10]; splash(p, 4); ring(p[0], p[2], 1.4, 140, 1.6); ring(p[0], p[2], 0.8, 95, 1.6); flash(p, 1.2); shake(7.5); S.stop = stop; hit(p, arg); }
   if (kind === 'solta') { const p = M.at(B.chest, Rig.piv.bell); sparks(p, 26, 130); shake(1.5); }
   if (kind === 'sino') { splash([lip[0], 1, lip[2]], 4.2); ring(lip[0], lip[2], 1.4, 130, 1.8); shake(7); flash([lip[0], 14, lip[2]], 1.0); S.stop = 0.09; }
@@ -149,7 +150,7 @@ function tick(h) { // one step of 1/120 s of his time
   if (S.foe && S.foe.hit) { const f = S.foe; f.v[1] -= 560 * h; f.at[0] += f.v[0] * h; f.at[1] += f.v[2] * h; f.y += f.v[1] * h; if (!(f.puxa > 0)) f.r = Math.min(88, f.r + 260 * h); else if ((f.puxa -= h) <= 0) { f.hit = false; f.v = [0, 0, 0]; f.y = 0; } if (f.y < 0) { f.y = 0; if (f.v[1] < -60) splash([f.at[0], 1, f.at[1]], 0.9); f.v[1] = 0; f.v[0] *= 0.90; f.v[2] *= 0.90; } }
   S.shake *= Math.pow(0.0016, h * 1.6); S.flash[3] *= Math.pow(0.00002, h);
 }
-const DEMO = ['vigilia', 'desafio', 'passo', 'martelo', 'giro', 'punho', 'sentada', 'dobre', 'quebra', 'cheia', 'carrilhao', 'arrasto', 'afogados', 'queda'];
+const DEMO = ['vigilia', 'desafio', 'passo', 'martelo', 'giro', 'punho', 'sentada', 'dobre', 'tapa', 'pisao', 'ombro', 'tombo', 'quebra', 'cheia', 'carrilhao', 'arrasto', 'afogados', 'ressaca', 'queda'];
 function advance(dt) {
   if (!S.play) return; let left = dt * S.speed; if (S.stop > 0) { const u = Math.min(S.stop, left); S.stop -= u; left -= u; for (const q of S.parts) q.age += u * 0.2; }
   const h = 1 / 120; S.acc = (S.acc || 0) + left; let n = 0; while (S.acc >= h && n < 14) { S.acc -= h; tick(h); n++; if (S.stop > 0) { S.acc = 0; break; } } if (n === 14) S.acc = 0;

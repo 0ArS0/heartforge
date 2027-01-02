@@ -39,6 +39,7 @@ public final class Wave {
         Vec3 here = g.position();
         return switch (e.kind()) {
             case "onda" -> List.of(new Wave(false, false, here, null, 0.3f, 9, 18, 0.9f));
+            case "onda2" -> g.second() ? List.of(new Wave(false, false, here, null, 0.3f, 9, 14, 0.7f)) : List.of();      // the bell on the water: only once the water has come with him
             case "roda" -> List.of(new Wave(true, false, here.add(g.turned(e.x(), 0, e.z())), null, 0.5f, 10.3f, 1.9f + 8.1f * e.force(), 0.6f));
             case "brasa" -> {
                 float[] to = e.force() < 0.5f ? new float[] {-44, -22, 0, 22, 44} : new float[] {-33, -11, 11, 33};

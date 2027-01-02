@@ -49,7 +49,8 @@ public final class Guardian extends Monster {
     public enum Kind {
         KNIGHT("cavaleiro", "juramento", Blow.KNIGHT, Blow.KNIGHT_LATER, 1.25f, 3.2f, 6.5f, BossEvent.BossBarColor.YELLOW, 3.0f, new float[] {-1.7f, 0, 1.6f}, 0.75f,
                 Map.of("ceifada", new float[] {0.80f, 0.15f}, "esmagar", new float[] {1.10f, 0.20f}, "escudada", new float[] {0.38f, 0.14f}, "luas", new float[] {0.80f, 0.15f}, "rastro", new float[] {0.92f, 0.18f}, "salto", new float[] {1.00f, 0.16f})),
-        RINGER("sineiro", "cheia", Blow.RINGER, Blow.RINGER_LATER, 1.2f, 2.4f, 4.5f, BossEvent.BossBarColor.BLUE, 3.6f, new float[] {-0.9f, 0.5f}, 1.35f, Map.of()),
+        RINGER("sineiro", "cheia", Blow.RINGER, Blow.RINGER_LATER, 1.35f, 3.2f, 5.6f, BossEvent.BossBarColor.BLUE, 3.4f, new float[] {-0.9f, 0.5f}, 1.35f,
+                Map.of("martelo", new float[] {0.96f, 0.18f}, "arrasto", new float[] {0.96f, 0.18f}, "giro", new float[] {1.08f, 0.26f}, "punho", new float[] {0.77f, 0.08f}, "sentada", new float[] {0.70f, 0.09f})),
         CROWNED("coroado", "eterno", Blow.CROWNED, Blow.CROWNED_LATER, 1.6f, 3.2f, 5.5f, BossEvent.BossBarColor.WHITE, 4.3f, new float[] {-2.3f, -1.0f, 0.4f, 1.6f}, 0.95f,
                 Map.of("bocada", new float[] {0.84f, 0.14f}, "arado", new float[] {1.06f, 0.10f}, "cauda", new float[] {0.66f, 0.10f}, "investida", new float[] {1.20f, 0.14f}, "inverno", new float[] {1.44f, 0.14f},
                         "bote", new float[] {1.10f, 0.14f}, "furia", new float[] {0.84f, 0.14f})),
@@ -95,7 +96,7 @@ public final class Guardian extends Monster {
         /** How he stands, walks and runs. */
         public String still() { return this == CRAWL ? "chao" : "vigilia"; }
         String walks() { return this == CRAWL ? "rasto" : "passo"; }
-        String runs() { return this == STRAW || this == KING ? "corrida" : "galope"; }
+        String runs() { return this == STRAW || this == KING || this == RINGER ? "corrida" : "galope"; }
         /** He has another body in the second half of the fight, or when something falls from under him. */
         Kind after() { return this == KNIGHT ? FOOT : this == KING ? CRAWL : this; }
         Kind before() { return this == FOOT ? KNIGHT : this == CRAWL ? KING : this; }
@@ -458,14 +459,15 @@ public final class Guardian extends Monster {
 
     /** When he is free again. In his fury he no longer puts himself back together after each blow, but what the blow still has to do is always done. */
     private float recovers() {
-        float end = clip.length - (chains ? 0.7f : 0.25f);
-        if (blow == null || fury() == 0) return end;
+        float end = clip.length - (chains ? 0.7f : 0.25f), hurry = kind == Kind.RINGER ? Math.max(fury(), second() ? 0.6f : 0.4f) : fury();      // the ringer takes long to straighten up: some of it is always left out
+        if (blow == null || hurry == 0) return end;
         float over = 0;
         for (Blow.Part p : blow.parts()) over = Math.max(over, p.to());
         if (blow.burst() != null) over = Math.max(over, blow.burst().at());
         for (Motion.Event e : clip.events) if (LOOSE.contains(e.kind())) over = Math.max(over, e.at());
         if (clip.name.equals("sopro")) over = BREATH[1];
-        return Math.min(end, Math.max(over + (chains ? 0.35f : 0.7f), end - (chains ? 1.6f : 0.8f) * fury()));
+        if (clip.name.equals("tombo")) return end;                                // he is lying on the bell, and has to turn round: it is the price of it
+        return Math.min(end, Math.max(over + (chains ? 0.35f : 0.7f), end - (chains ? 1.6f : 0.8f) * hurry));
     }
 
     /** The blow itself: what moves him, whom it finds. */
@@ -970,8 +972,8 @@ public final class Guardian extends Monster {
             return;
         }
         if (d > kind.stop) {
-            boolean ride = kind != Kind.RINGER && (tickCount > around ? Math.abs(side) < 50 : path != null && tickCount > bumped + 14)
-                    && (straw() ? clip.name.equals(kind.runs()) ? d > 5.4 : d > 7.5 - 1.5f * fury() : kind == Kind.KING ? clip.name.equals(kind.runs()) ? d > 7 : d > 9.5
+            boolean ride = (tickCount > around ? Math.abs(side) < 50 : path != null && tickCount > bumped + 14)
+                    && (kind == Kind.RINGER ? clip.name.equals(kind.runs()) ? d > 4.4 : d > 6.2 - fury() : straw() ? clip.name.equals(kind.runs()) ? d > 5.4 : d > 7.5 - 1.5f * fury() : kind == Kind.KING ? clip.name.equals(kind.runs()) ? d > 7 : d > 9.5
                     : crawls() ? clip.name.equals(kind.runs()) ? d > 4.6 : d > 6.5 - 1.5f * fury() : crowned() ? clip.name.equals("galope") ? d > 5.6 : d > 7.5 - 1.2f * fury() : afoot() ? clip.name.equals("galope") ? d > 3.6 : d > 5.5 - fury() : clip.name.equals("galope") ? d > 4.8 : d > (second() ? 7 - 1.5f * fury() : 8));
             walk(target.position(), ride);
         } else if (Math.abs(side) > 16) {
@@ -1021,7 +1023,7 @@ public final class Guardian extends Monster {
                 if (off && (leap ? up > HIGHEST || up < -4 : !Reach.finds(kind.look, motion, b, d, up))) continue;
                 if (b.near() > 4 && !hasLineOfSight(p)) continue;
                 if (b.clip().equals("corvos") && second()) continue;              // they fled the fire
-                if ((b.clip().equals("investida") || b.clip().equals("salto") || b.clip().equals("machado") && b.step() != null || b.clip().equals("bote") || b.clip().equals("redemoinho")) && !(off && leap ? over(position(), p, b) : clear(p))) continue;
+                if ((b.clip().equals("investida") || b.clip().equals("salto") || b.clip().equals("tombo") || b.clip().equals("machado") && b.step() != null || b.clip().equals("bote") || b.clip().equals("redemoinho")) && !(off && leap ? over(position(), p, b) : clear(p))) continue;
                 can.add(b);
                 whom.add(p);
                 how.add(weight(b, p));
@@ -1325,6 +1327,9 @@ public final class Guardian extends Monster {
 
     private boolean dismounts() { return clip.name.equals("desmonta"); }
 
+    /** He fell with the bell towards them: until he is up, his face is on the other side. */
+    private boolean away() { return clip.name.equals("tombo") && time(0) > 1.35f && time(0) < 4.25f; }
+
     /** The guard is down: kneeling, open to every blow; or just fallen from the saddle. */
     private boolean open() { return (clip.name.startsWith("quebra") || dismounts()) && time(0) >= clip.openFrom && time(0) <= clip.openTo; }
 
@@ -1342,7 +1347,7 @@ public final class Guardian extends Monster {
         boolean rings = false;
         if (clip.name.equals(kind.change)) amount *= CHANGING;
         if (open()) amount *= OPEN;
-        else if (kind == Kind.RINGER && source.getSourcePosition() != null && Math.abs(side(source.getSourcePosition())) > 118 && !source.is(DamageTypeTags.BYPASSES_ARMOR)) {
+        else if (kind == Kind.RINGER && source.getSourcePosition() != null && (away() ? Math.abs(side(source.getSourcePosition())) < 62 : Math.abs(side(source.getSourcePosition())) > 118) && !source.is(DamageTypeTags.BYPASSES_ARMOR)) {
             amount *= BELL;
             rings = true;
         }

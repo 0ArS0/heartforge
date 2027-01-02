@@ -91,8 +91,8 @@ public final class ModItems {
                 for (DeferredItem<BossHeartItem> i : BOSS_HEART_ITEMS) out.accept(i.get());
                 for (DeferredItem<ElixirItem> i : ELIXIRS) out.accept(i.get());
                 out.accept(dev.porting.balance.guardian.Wake.LAMP.get());
-                out.accept(dev.porting.balance.guardian.Wake.ready());
-                out.accept(dev.porting.balance.guardian.Wake.BUCKET.get());
+                for (String who : dev.porting.balance.guardian.Wake.NAMES) out.accept(dev.porting.balance.guardian.Wake.lamp(who));
+                for (String who : dev.porting.balance.guardian.Wake.NAMES) out.accept(dev.porting.balance.guardian.Wake.bucket(who));
                 for (var egg : dev.porting.balance.guardian.Guardians.EGGS) out.accept(egg.get());
                 out.accept(BOSS_COMPASS.get());
                 for (DeferredItem<BagItem> i : BAGS) out.accept(i.get());

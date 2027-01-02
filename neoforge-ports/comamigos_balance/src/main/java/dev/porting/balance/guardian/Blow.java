@@ -65,7 +65,7 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
     boolean quick() { return aims <= 0.45f; }
 
     /** It gets to who has just stepped back. */
-    boolean chases() { return clip.equals("estocada") || clip.equals("investida") || clip.equals("rastro") || clip.equals("salto") || clip.equals("pontada") || clip.equals("machado") || clip.equals("cabecada") || clip.equals("bote") || clip.equals("redemoinho") || clip.equals("some"); }
+    boolean chases() { return clip.equals("estocada") || clip.equals("investida") || clip.equals("rastro") || clip.equals("salto") || clip.equals("pontada") || clip.equals("machado") || clip.equals("cabecada") || clip.equals("bote") || clip.equals("redemoinho") || clip.equals("some") || clip.equals("ombro"); }
 
     /** Seconds in which he is off the ground, in the blows that are a leap: in them he also goes up to where they stand. */
     static float[] air(String look, String clip) {
@@ -75,6 +75,7 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
             case "coroado/bote" -> new float[] {1.36f, 2.18f};
             case "espantalho/salto" -> new float[] {0.80f, 1.42f};
             case "rei/bote" -> new float[] {0.78f, 1.30f};
+            case "sineiro/tombo" -> new float[] {0.95f, 1.75f};
             default -> null;
         };
     }
@@ -116,7 +117,15 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
                     new Burst(1.01f, "haL", p(27, 18, 21), 2.6f, 0.45f, 0.7f)),
             new Blow("sentada", 0, 5.6f, 180, 62, 180, 15, 80, 0.60f, List.of(part("bell", p(0, 82, -14), p(0, 62, -14), 1.02f, 1.28f, 1.7f, 1.5f, 1.0f, 0.4f, true)),
                     new Burst(1.20f, "bell", p(0, 60, -14), 4.2f, 0.5f, 1.0f)),
-            new Blow("dobre", 5.0f, 17f, 0, 180, 0, 9, 170, 1.60f, List.of(), null));
+            new Blow("dobre", 5.0f, 17f, 0, 180, 0, 9, 170, 1.60f, List.of(), null),
+            new Blow("tapa", 0, 4.3f, 0, 62, 2, 14, 34, 0.30f, List.of(palm(0.29f, 0.56f, 0.6f, 1.1f), part("foL", p(30, 43, 9), p(27, 24, 20), 0.29f, 0.56f, 0.7f, 0.6f, 1.1f, 0.25f, false)), null),
+            new Blow("pisao", 0, 3.3f, 0, 180, 0, 9, 64, 0.30f, List.of(), new Burst(0.42f, "body", p(0, 30, 2), 3.8f, 0.5f, 0.9f)),
+            new Blow("ombro", 2.0f, 6.6f, 0, 34, -4, 12, 70, 0.34f, List.of(new Part("upL", p(24, 62, 10), "chest", p(0, 62, 16), 0.34f, 0.66f, 0.95f, 0.8f, 1.5f, 0.3f, false, false),
+                    new Part("foL", p(30, 42, 9), "haL", p(27, 20, 20), 0.34f, 0.66f, 0.9f, 0.8f, 1.5f, 0.3f, false, false)), null).step(0.34f, 0.25f, 2.6f, 2.9f, 0.15f, 1.4f),
+            new Blow("tombo", 5.5f, 15.5f, 0, 50, 0, 14, 210, 0.95f, List.of(part("bell", p(0, 82, -14), p(0, 62, -14), 1.56f, 1.84f, 1.7f, 1.5f, 1.0f, 0.4f, true)),
+                    new Burst(1.76f, "bell", p(0, 60, -14), 4.4f, 0.6f, 1.0f)).step(0.95f, 0.8f, 3.9f, 7.5f, 0.2f, 1.55f));
+
+    private static Part palm(float from, float to, float harm, float push) { return part("haL", p(27, 26, 20), p(27, 12, 23), from, to, 1.0f, harm, push, 0.25f, false); }
 
     // ---- only after the half of his life ----
 
@@ -179,8 +188,10 @@ record Blow(String clip, float near, float far, float side, float wide, float fa
 
     static final List<Blow> RINGER_LATER = List.of(
             new Blow("carrilhao", 3.5f, 17f, 0, 180, 0, 12, 260, 1.60f, List.of(), null),
-            new Blow("arrasto", 3.0f, 8.6f, -19, 50, -19, 16, 110, 1.30f, List.of(part("tongue", p(0, 34, 0), p(0, 22, 0), 1.34f, 1.62f, 1.0f, 0.8f, 0, 0, true).heavy(false),
+            new Blow("arrasto", 3.0f, 6.7f, -19, 50, -19, 16, 110, 1.30f, List.of(part("tongue", p(0, 34, 0), p(0, 22, 0), 1.34f, 1.62f, 1.0f, 0.8f, 0, 0, true).heavy(false),
                     part("haL", p(27, 24, 20), p(27, 14, 22), 2.63f, 2.82f, 1.0f, 1.2f, 0.5f, 0.35f, true)), new Burst(2.76f, "haL", p(27, 18, 21), 2.9f, 0.6f, 0.7f), new float[] {1.9f}, new float[] {1.75f, 2.5f, -38}),
+            new Blow("ressaca", 0, 4.3f, 0, 62, 2, 15, 120, 0.30f, List.of(palm(0.29f, 0.56f, 0.6f, 0.3f), palm(0.76f, 1.10f, 0.6f, 0.3f), palm(1.43f, 1.61f, 1.0f, 0.5f)), new Burst(1.56f, "haL", p(27, 18, 21), 2.8f, 0.5f, 0.7f),
+                    new float[] {0.68f, 1.25f}, new float[] {1.12f, 1.42f, -34}),
             new Blow("afogados", 2f, 20f, 0, 180, -38, 13, 240, 0.80f, List.of(part("haL", p(27, 24, 20), p(27, 14, 22), 0.88f, 1.06f, 0.95f, 0.9f, 0.5f, 0.35f, false)), null));
 
     // ---- the warden of the harvest: he keeps them at the length of a scythe, and where he is not he comes out of the ground ----

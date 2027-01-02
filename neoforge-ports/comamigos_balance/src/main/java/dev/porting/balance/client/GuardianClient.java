@@ -325,6 +325,7 @@ public final class GuardianClient {
                 }
             }
             case "pancada" -> { burst(g, x, z, 26); shake(at, 1.8f, 28); }
+            case "pisa" -> { burst(g, x, z, 38); shake(at, 2.2f, 30); }
             default -> {}
         }
     }
