@@ -324,6 +324,42 @@ def train(v):
         small_heart(v, P(*b) + (0, -7, 0), 1.15, 'ash', False)
 
 
+GRIP = {'alabarda': 62, 'sino': 40, 'foice': 62, 'espada': 30}
+
+
+def arms_of_old(v):
+    """What it makes of those who came before: out of its own chest, still hot. Each stands upright at the middle, held at GRIP."""
+    seam = lambda pts, w=1.3: burn(v, [P(*q) for q in pts], w, 'lava')
+    v.to('alabarda')
+    v.tube([(0, 6, 0), (0, 150, 0)], 3.4, 3.2, 'iron', (.6, 1.4))
+    ringed(v, [P(0, 6, 0), P(0, 78, 0), P(0, 150, 0)], 2.8, 2.6, (.05, .3, .5, .8), w=2, fat=1.5)
+    v.where((-4, 108, 0), (4, 162, 40), lambda x, y, z: (z > 1) & (((y - 135) / 27) ** 2 + ((z - 2) / 33) ** 2 < 1) & (((y - 135) / 15) ** 2 + ((z - 42) / 20) ** 2 > 1) & (abs(x) < 3.0 - .060 * z), lambda x, y, z: np.where(((y - 135) / 27) ** 2 + ((z - 2) / 33) ** 2 > .80, ID['hot'], np.where(((y - 135) / 27) ** 2 + ((z - 2) / 33) ** 2 > .58, ID['lava'], ID['iron'])), .8)
+    v.tube([(0, 142, -2), (0, 146, -14), (0, 138, -25)], 3.6, .8, 'lava', (.2, 1))
+    v.tube([(0, 148, 0), (0, 162, 0), (0, 190, 0)], 4.2, .7, 'hot', (.2, 1.2), flat=(.6, 1, 1))
+    seam([(0, 120, 10), (0, 134, 18), (0, 150, 9)], 2.2)
+    v.to('sino')
+    v.tube([(0, 6, 0), (0, 112, 0)], 3.8, 3.6, 'iron', (.6, 1.4))
+    ringed(v, [P(0, 6, 0), P(0, 56, 0), P(0, 112, 0)], 3.4, 3.2, (.06, .5, .85), w=2, fat=1.5)
+    prof = lambda y: np.interp(y, (100, 104, 112, 128, 140, 148, 152), (32, 30, 24, 20, 18, 12, 4))
+    v.where((-34, 100, -34), (34, 153, 34), lambda x, y, z: (np.hypot(x, z) < prof(y)) & (np.hypot(x, z) > prof(y) - 5) | (np.hypot(x, z) < prof(y)) & (y > 145), 'brass', lambda x, y, z: 1.2 * (abs(y - 107) < 2) + 1.0 * (abs(y - 132) < 1.5) + .8 * (N3(x, y, z, 8.0) > .6) - .4)
+    v.where((-30, 101, -30), (30, 145, 30), lambda x, y, z: (np.hypot(x, z) < prof(y) - 4.5) & (y > 118), 'lava')
+    v.ball((0, 108, 0), 8, 'hot')
+    seam([(20, 104, 20), (16, 122, 14), (17, 134, 8), (9, 146, 7)], 2.0)
+    v.to('foice')
+    v.tube([(0, 6, 0), (0, 70, -5), (0, 150, 0)], 3.4, 3.1, 'wood', (.8, 1.6))
+    ringed(v, [P(0, 6, 0), P(0, 70, -5), P(0, 150, 0)], 2.9, 2.6, (.06, .4, .9), w=2, fat=1.5)
+    v.tube([(0, 148, -6), (0, 160, 14), (0, 160, 42), (0, 146, 66), (0, 122, 82)], 9, .8, 'iron', (.3, 1.2), flat=(.28, 1, 1))
+    v.tube([(0, 150, 6), (0, 153, 40), (0, 140, 64), (0, 120, 81)], 2.6, .8, 'hot', (1, 1.4), flat=(.9, 1, 1))
+    seam([(0, 156, 8), (0, 158, 36), (0, 147, 60)], 1.9)
+    v.to('espada')
+    v.tube([(0, 8, 0), (0, 46, 0)], 2.8, 2.8, 'wood', (.2, .7))
+    v.ball((0, 7, 0), 5, 'brass', .6)
+    v.tube([(0, 50, -20), (0, 46, 0), (0, 50, 20)], 3.4, 2.4, 'brass', (.4, 1))
+    w = lambda y: np.interp(y, (48, 56, 150, 186), (7, 10, 8, .5))
+    v.where((-4, 48, -12), (4, 187, 12), lambda x, y, z: (abs(z) < w(y)) & (abs(x) < 2.8 * (1 - .75 * abs(z) / np.maximum(w(y), .1)) + .5), lambda x, y, z: np.where(abs(z) > w(y) - 2.0, ID['hot'], np.where(abs(z) > w(y) - 4.2, ID['lava'], ID['iron'])), .8)
+    seam([(0, 56, 0), (0, 110, 1), (0, 158, 0)], 1.7)
+
+
 def pieces(wide=14, high=14):
     v = Layers(wide, high, 91)
     train(v)

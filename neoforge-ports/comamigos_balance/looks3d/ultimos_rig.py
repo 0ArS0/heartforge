@@ -175,7 +175,62 @@ class Pedra:
     kind = staticmethod(lambda n: 2 if n in ('olho', 'iris') else 3)
 
 
-WHO = {'atlante': Atlante, 'pedra': Pedra}
+class Forja:
+    """An anvil dragged by two arms. Four thin ones work without ever stopping; what it forges comes out of its own chest."""
+    half = 112
+    titulo, obra, chao = 'A Forja de Corações', 'forja', 32
+    place, land = 'hall', 'flat'
+    hot, metal = ('lava', 'hot', *['s%d' % (i + 1) for i in range(8)]), ('edge', 'brass', 'iron')
+    things = [*[(18.5 * s, z, 7.5, 2.1, 44) for s in (1, -1) for z in (-26, -13, 0, 13)], (0, -37, 14, 2.1, 30)]
+    olhos, livre, dois = ('cara',), 13, True
+
+    def __init__(self):
+        import forja as A
+        self.A = A
+        A.use()
+        self.tex, self.ids = A.textures(), dict(covil_vol.ID)
+        v = self.pieces = A.pieces()
+        A.arms_of_old(v)
+        crumbs(v)
+        W = {s: A.HA[s] + (0, 10, -3) for s in (1, -1)}
+        self.bones = [('root', None, (0, 0, 0)), ('base', None, (0, 0, -4)), ('torso', 'base', (0, 56, -8)), ('cara', 'torso', (0, 126, 4)), ('coracao', None, T3(A.HEART)),
+                      *[(a + k, None, T3(p)) for s, k in ((1, 'R'), (-1, 'L')) for a, p in (('br', A.SH[s]), ('an', A.EL[s]), ('ma', W[s]))],
+                      *[(n + k, None, T3(p)) for n, q in A.ARMS.items() for k, p in zip(('a', 'b', 'c'), q)], *[(n, None, (0, g, 0)) for n, g in A.GRIP.items()], ('alvo', None, (0, 0, 0))]
+        self.solid = [['base', [0, 22, -24], [0, 22, 14], 29], ['base', [0, 46, 26], [0, 48, 60], 9], ['torso', [0, 86, -6], [0, 110, -5], 31], ['cara', [0, 122, 20], [0, 152, 18], 13],
+                      *[[a + k, T3(p), T3(q), r] for s, k in ((1, 'R'), (-1, 'L')) for a, p, q, r in (('br', A.SH[s], A.EL[s], 15), ('an', A.EL[s], W[s], 14))]]
+        self.extra = {'armas': {n: g for n, g in A.GRIP.items()}, 'punho': {k: T3(A.HA[s] - W[s]) for s, k in ((1, 'R'), (-1, 'L'))}, 'raio': 18}
+
+    def softs(self):
+        for i, x in enumerate((-26, -13, 0, 14, 27)):
+            q = np.array([(x * .5, 84 - 6 * abs(i - 2), -24), (x * .9, 60, -48), (x * 1.3, 18, -56), (x * 1.7, 5, -74), (x * 2.1, 3, -96)], float)
+            from cavaleiro import spline
+            C, _ = spline([np.array(k) for k in q], 0.5)
+            pts = [C[int(t * (len(C) - 1))] for t in np.linspace(0, 1, 9)]
+            Soft('veia%d' % i, [[T3(p)] for p in pts], [['torso', 1]], 2, memory=0.002, drag=0.955, wind=0.05, peso=760, on=['base'], pad=5)
+        for i, (a, b) in enumerate((((-37, 42, 12), (-41, 14, 20)), ((-36, 42, -20), (-44, 18, -28)), ((37, 42, 6), (43, 16, 12)), ((36, 42, -22), (43, 20, -30)), ((-16, 36, 31), (-19, 18, 37)), ((17, 36, 31), (20, 20, 37)))):
+            a, b = np.array(a, float), np.array(b, float)
+            pts = [a + (b + (0, -9, 0) - a) * t for t in np.linspace(0, 1, 5)]
+            Soft('preso%d' % i, [[T3(p)] for p in pts], [['base', 1]], 1, memory=0.0, drag=0.985, wind=0.05, peso=900, on=['base'], pad=3)
+
+    def bind(self, name, P, PIV):
+        if name in ('t1', 't2', 't3', 't4'):
+            a, b, c = (PIV[name + k] for k in 'abc')
+            d, e = unit(c - a), S01(-4, 4, (P - c) @ unit(c - b) + 5)
+            w = S01(-3, 3, (P - b) @ d)
+            return blend(P, (name + 'a', 1 - w), (name + 'b', w * (1 - e)), (name + 'c', w * e))
+        if name in ('brR', 'brL', 'anR', 'anL'):
+            k = name[2]
+            w = S01(-4, 4, (P - PIV['an' + k]) @ unit(PIV['ma' + k] - PIV['br' + k])) if name[:2] == 'an' else np.zeros(len(P))
+            return blend(P, ('br' + k, 1 - w), ('an' + k, w))
+        if name.startswith('chamine'):
+            return blend(P, ('torso', 1.0))
+        return blend(P, ({'anvil': 'base', 'martelo': 't1c', 'tenaz': 't2c', 'concha': 't3c', 'chave': 't4c'}.get(name, name), 1.0))
+
+    alone = staticmethod(lambda n: n not in ('torso', 'anvil', 'coracao', 'cara'))
+    kind = staticmethod(lambda n: 2 if n == 'cara' else 3)
+
+
+WHO = {'atlante': Atlante, 'pedra': Pedra, 'forja': Forja}
 
 
 def build(jar, who):

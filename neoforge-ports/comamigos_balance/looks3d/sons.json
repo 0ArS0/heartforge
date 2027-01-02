@@ -398,5 +398,57 @@
       "furia": [[0.47, "foice", 1, 0.7], [0.9, "foice", 1, 0.65]]
     },
     "sempre": ["sino_surdo", 0.12, 0.4, 7]
+  },
+  "forja": {
+    "ev": {
+      "bum": [["coracao", 1, 0.7, 0, 110], ["longe", 0.7, 0.5, 0, 120]],
+      "bum_fraco": [["coracao", 0.75, 0.75, 0, 70]],
+      "batida": [["longe", 0.9, 0.6, 0, 130], ["baque", 0.5, 0.6]],
+      "malha": [["ferro", 0.8, 0.95, 0, 70], ["brasas", 0.25, 1.3]],
+      "malha_fraco": [["ferro", 0.4, 1.05]],
+      "punho": [["baque", 0.95, 0.62, 0, 100], ["ferro", 0.5, 0.55]],
+      "punho_fraco": [["baque", 0.7, 0.75, 0, 70], ["ferro", 0.25, 0.6]],
+      "martelo": [["baque", 1, 0.5, 0, 130], ["ferro", 1, 0.45, 0, 110], ["longe", 1, 0.6, 0, 150]],
+      "martelo_": [["ferro", 1, 0.4, 0, 140]],
+      "raspa": [["arrasto", 0.7, 0.7], ["risco", 0.5, 0.6]],
+      "raspa_fraco": [["arrasto", 0.4, 0.75]],
+      "arrasta": [["arrasto", 0.9, 0.5, 0, 80], ["corrente", 0.4, 0.7]],
+      "tomba": [["baque", 1, 0.42, 0, 150], ["ferro", 1, 0.38, 0, 130], ["longe", 1, 0.5, 0, 170], ["parte", 0.9, 0.55]],
+      "brado": [["bramido", 1, 0.55, 0, 160], ["trompa", 0.7, 0.5, 0, 140], ["fogo", 0.8, 0.6]],
+      "ronca": [["ronco", 0.9, 0.6, 0, 80], ["chama", 0.5, 0.7]],
+      "ronca_fraco": [["ronco", 0.6, 0.65]],
+      "clique": [["ferro", 0.6, 1.5], ["sineta", 0.3, 0.8]],
+      "golpe": [["carne", 0.9, 0.75]],
+      "quebra": [["ferro", 0.9, 0.6, 0, 80], ["carne", 0.9, 0.6]],
+      "entorna": [["jorro", 0.8, 0.7], ["fogo", 0.6, 0.9]],
+      "jorro": [["fogo", 0.7, 1.1], ["brasas", 0.5, 1]],
+      "pinga": [["brasas", 0.5, 1.1]],
+      "atira": [["foice", 0.9, 0.7], ["fogo", 0.6, 0.9]],
+      "explode": [["baque", 1, 0.55, 0, 120], ["fogo", 1, 0.65, 0, 110], ["longe", 1, 0.6, 0, 150]],
+      "correntes": [["corrente", 1, 0.75, 0, 90], ["parte", 0.7, 0.8]],
+      "corre": [["corrente", 0.9, 0.85, 0, 70]],
+      "fere": [["baque", 1, 0.5, 0, 130], ["ferro", 0.9, 0.55, 0, 110], ["parte", 0.9, 0.6], ["longe", 1, 0.55, 0, 150]],
+      "sino": [["sino", 1, 0.6, 0, 170], ["baque", 1, 0.5, 0, 130], ["longe", 1, 0.5, 0, 160]],
+      "ressoa": [["sino", 0.8, 0.56, 0, 150], ["longe", 0.7, 0.6, 0, 120]],
+      "saca": [["fogo", 1, 0.7, 0, 100], ["risco", 0.9, 0.6], ["espada", 0.8, 0.6]],
+      "parte": [["caco", 0.9, 0.7, 0, 70], ["ferro", 0.6, 0.9]],
+      "arranca": [["parte", 1, 0.5, 0, 110], ["carne", 1, 0.5, 0, 90], ["fogo", 1, 0.55, 0, 120]],
+      "arranca_fraco": [["parte", 0.8, 0.65], ["fogo", 0.6, 0.8]],
+      "apaga": [["longe", 1, 0.42, 0, 180], ["fogo", 1, 0.5, 0, 140], ["baque", 1, 0.45, 0, 140]],
+      "corte": [["foice", 1, 0.6, 0, 80]]
+    },
+    "falas": {
+      "soco": [[0.6, "corte", 1, 0.5]],
+      "martelo": [[1.07, "foice", 1, 0.5, 90]],
+      "martelo3": [[0.8, "foice", 1, 0.5, 90]],
+      "varre": [[0.86, "foice", 1, 0.5, 80]],
+      "alabarda": [[1.66, "foice", 1, 0.55, 90]],
+      "sino": [[1.76, "foice", 1, 0.5, 90]],
+      "esmaga": [[0.78, "foice", 1, 0.5, 90]],
+      "crescendo": [[6.18, "foice", 1, 0.45, 100]],
+      "furia": [[0.7, "foice", 1, 0.5, 90], [1.88, "foice", 1, 0.5, 90], [3.18, "foice", 1, 0.5, 90]],
+      "queda": [[10.42, "foice", 1, 0.45, 90]]
+    },
+    "sempre": ["chama", 0.16, 0.6, 5]
   }
 }

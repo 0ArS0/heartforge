@@ -6,7 +6,8 @@ vm.runInThisContext(['motor.js', 'ultimos_motor.js', data.quem + '_anim.js'].map
 Rig.load(data); Nets.load(data, Rig.names);
 const near = (p, a, b) => { const ab = V.sub(b, a), t = clamp(V.dot(V.sub(p, a), ab) / (V.dot(ab, ab) || 1), 0, 1); return V.len(V.sub(p, V.add(a, V.mul(ab, t)))); };
 const NAME = { hips: 'quadril', belly: 'cintura', chest: 'peito', head: 'cabeça', thL: 'coxa E', thR: 'coxa D', shL: 'canela E', shR: 'canela D', upL: 'braço E', upR: 'braço D', foL: 'antebraço E', foR: 'antebraço D' };
-const WATCH = [['haL', 24, 'mão E salta'], ['haR', 24, 'mão D salta'], ['foL', 18, 'cotovelo E salta'], ['foR', 18, 'cotovelo D salta'], ['head', 15, 'cabeça salta'], ['shL', 16, 'joelho E salta'], ['shR', 16, 'joelho D salta']];
+const WATCH = [['haL', 24, 'mão E salta'], ['haR', 24, 'mão D salta'], ['foL', 18, 'cotovelo E salta'], ['foR', 18, 'cotovelo D salta'], ['head', 15, 'cabeça salta'], ['shL', 16, 'joelho E salta'], ['shR', 16, 'joelho D salta'],
+  ['maR', 30, 'punho D salta'], ['maL', 30, 'punho E salta'], ['anR', 22, 'cotovelo D salta'], ['anL', 22, 'cotovelo E salta'], ['cara', 14, 'cara salta'], ['base', 16, 'bigorna salta'], ['palmaR', 30, 'mão D salta'], ['palmaL', 30, 'mão E salta'], ['olho', 20, 'olho salta']];
 for (const n in CLIPS) {
   if (process.argv[3] && process.argv[3] !== n) continue;
   const c = CLIPS[n], worst = {}, note = (k, v, t) => { const w = worst[k] = worst[k] || [0, 0, 0]; w[2]++; if (v > w[0]) { w[0] = v; w[1] = t; } }; let prev = null, ready = false;
