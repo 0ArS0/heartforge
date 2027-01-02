@@ -86,8 +86,22 @@ public final class Guardians {
         return s == null ? null : s.get();
     }
 
+    // ---- for who builds: an egg for each, only in creative ----
+
+    private static final net.neoforged.neoforge.registries.DeferredRegister.Items ITEMS = net.neoforged.neoforge.registries.DeferredRegister.createItems(ComamigosBalance.MOD_ID);
+    public static final java.util.List<net.neoforged.neoforge.registries.DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem>> EGGS = java.util.List.of(
+            egg(KNIGHT, 0x2A2D35, 0xE08A2C), egg(RINGER, 0x24444C, 0xB9742F), egg(CROWNED, 0xD5D9DE, 0x7C1E1E), egg(STRAW, 0xB48D3A, 0x38281A), egg(KING, 0x5A5662, 0xD6AE48));
+
+    private static net.neoforged.neoforge.registries.DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> egg(DeferredHolder<EntityType<?>, EntityType<Guardian>> who, int shell, int spots) {
+        return ITEMS.register(who.getId().getPath() + "_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(who, shell, spots, new net.minecraft.world.item.Item.Properties()));
+    }
+
     public static void register(IEventBus modBus) {
         ENTITIES.register(modBus);
+        ITEMS.register(modBus);
+        modBus.addListener(net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent.class, e -> {
+            if (e.getTabKey() == net.minecraft.world.item.CreativeModeTabs.SPAWN_EGGS) EGGS.forEach(i -> e.accept(i.get()));
+        });
         SOUNDS.register(modBus);
         BLOCKS.register(modBus);
         TYPES.register(modBus);

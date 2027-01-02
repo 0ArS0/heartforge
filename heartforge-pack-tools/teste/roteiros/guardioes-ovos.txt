@@ -1,0 +1,46 @@
+# os ovos no criativo, um de cada guardiao.
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd difficulty normal
+cmd gamemode creative
+cmd tp @s 0 -60 0 0 60
+wait 40
+cmd item replace entity @s weapon.mainhand with comamigos_balance:cavaleiro_sem_juramento_spawn_egg
+wait 5
+use
+wait 10
+cmd tp @s 20 -60 0 0 60
+cmd item replace entity @s weapon.mainhand with comamigos_balance:sineiro_afogado_spawn_egg
+wait 5
+use
+wait 10
+cmd tp @s 40 -60 0 0 60
+cmd item replace entity @s weapon.mainhand with comamigos_balance:coroado_do_inverno_spawn_egg
+wait 5
+use
+wait 10
+cmd tp @s 60 -60 0 0 60
+cmd item replace entity @s weapon.mainhand with comamigos_balance:guarda_da_seara_spawn_egg
+wait 5
+use
+wait 10
+cmd tp @s 80 -60 0 0 60
+cmd item replace entity @s weapon.mainhand with comamigos_balance:rei_nao_posto_spawn_egg
+wait 5
+use
+wait 20
+cmd say OVOS
+cmd execute as @e[type=!player,type=!item] run say sou
+cmd give @s comamigos_balance:cavaleiro_sem_juramento_spawn_egg
+cmd give @s comamigos_balance:sineiro_afogado_spawn_egg
+cmd give @s comamigos_balance:coroado_do_inverno_spawn_egg
+cmd give @s comamigos_balance:guarda_da_seara_spawn_egg
+cmd give @s comamigos_balance:balde_de_oleo_de_coracao
+cmd give @s comamigos_balance:candeia
+cmd recipe give @s comamigos_balance:wake/candeia
+cmd tp @s 40 -55 -14 0 15
+fly on
+wait 200
+shot ovos-1
+quit

@@ -1,0 +1,35 @@
+# o oleo levado em balde: da bacia ao ralo do Create (o tanque nao aceita balde na mao), sem nunca ser derramado no chao. Precisa do Create.
+cmd gamerule doMobSpawning false
+cmd time set 6000
+cmd weather clear
+cmd gamemode survival
+cmd setblock 0 -60 2 create:basin
+cmd setblock 6 -60 2 create:item_drain
+cmd data merge block 0 -60 2 {OutputTanks:[{TankContent:{Fluid:{id:"comamigos_balance:oleo_de_coracao",amount:1000}},Level:{Speed:0.25f,Target:1f,Value:1f}},{TankContent:{},Level:{Speed:0.25f,Target:0f,Value:0f}}]}
+cmd tp @s 0.5 -60 1.4 0 42
+cmd item replace entity @s weapon.mainhand with minecraft:bucket
+wait 30
+shot balde-1
+use
+wait 10
+cmd say DA BACIA
+cmd data get entity @s SelectedItem
+cmd data get block 0 -60 2 OutputTanks[0]
+cmd data get block 0 -60 2 Filter
+cmd tp @s 0.5 -60 -6 180 60
+wait 10
+use
+wait 10
+cmd say NO CHAO
+cmd data get entity @s SelectedItem
+shot balde-2
+cmd item replace entity @s weapon.mainhand with comamigos_balance:balde_de_oleo_de_coracao
+cmd tp @s 6.5 -60 1.4 0 48
+wait 10
+use
+wait 15
+cmd say NO RALO
+cmd data get entity @s SelectedItem
+cmd data get block 6 -60 2 Tanks
+shot balde-3
+quit

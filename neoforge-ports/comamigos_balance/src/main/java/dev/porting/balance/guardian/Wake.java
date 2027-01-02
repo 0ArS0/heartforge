@@ -14,7 +14,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.material.Fluid;
@@ -56,8 +64,8 @@ public final class Wake {
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> OIL = FLUIDS.register("oleo_de_coracao", () -> new BaseFlowingFluid.Source(oil()));
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> OIL_FLOWING = FLUIDS.register("oleo_de_coracao_corrente", () -> new BaseFlowingFluid.Flowing(oil()));
 
-    /** It is only ever carried in pipes, basins and lamps: there is no such liquid lying in the world, nor in a bucket. */
-    private static BaseFlowingFluid.Properties oil() { return new BaseFlowingFluid.Properties(OIL_TYPE, OIL, OIL_FLOWING); }
+    /** It is only ever carried in pipes, basins, buckets and lamps: there is no such liquid lying in the world. */
+    private static BaseFlowingFluid.Properties oil() { return new BaseFlowingFluid.Properties(OIL_TYPE, OIL, OIL_FLOWING).bucket(() -> Wake.BUCKET.get()); }
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>> HOLDS = PARTS.register("candeia_oleo",
             () -> DataComponentType.<SimpleFluidContent>builder().persistent(SimpleFluidContent.CODEC).networkSynchronized(SimpleFluidContent.STREAM_CODEC).build());
@@ -66,6 +74,11 @@ public final class Wake {
             () -> DataComponentType.<Long>builder().persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG).build());
 
     public static final DeferredItem<WakeLamp> LAMP = ITEMS.registerItem("candeia", WakeLamp::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
+    /** For who has no pipes: it goes from the basin to the spout, and is not poured on the ground. */
+    public static final DeferredItem<BucketItem> BUCKET = ITEMS.registerItem("balde_de_oleo_de_coracao", p -> new BucketItem(OIL.get(), p) {
+        @Override public InteractionResultHolder<ItemStack> use(Level level, Player who, InteractionHand hand) { return InteractionResultHolder.pass(who.getItemInHand(hand)); }
+        @Override public boolean emptyContents(Player who, Level level, BlockPos at, BlockHitResult hit, ItemStack bucket) { return false; }
+    }, new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
     public static final DeferredHolder<EntityType<?>, EntityType<Vigil>> VIGIL = ENTITIES.register("vigilia", () ->
             EntityType.Builder.<Vigil>of(Vigil::new, MobCategory.MISC).sized(0.6f, 2.4f).fireImmune().clientTrackingRange(6).updateInterval(4).build("vigilia"));
 
@@ -99,6 +112,13 @@ public final class Wake {
         else lamp.set(HOLDS, SimpleFluidContent.copyOf(new FluidStack(OIL.get(), Math.min(FULL, amount))));
     }
 
+    /** A lamp ready for the night, for who builds. */
+    public static ItemStack ready() {
+        ItemStack lamp = new ItemStack(LAMP.get());
+        oil(lamp, FULL);
+        return lamp;
+    }
+
     static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ComamigosBalance.MOD_ID, path); }
 
     public static void register(IEventBus modBus) {
@@ -107,6 +127,7 @@ public final class Wake {
         PARTS.register(modBus);
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
+        modBus.addListener(RegisterCapabilitiesEvent.class, e -> e.registerItem(Capabilities.FluidHandler.ITEM, (stack, none) -> new net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper(stack) {}, BUCKET.get()));   // a class of its own: Create refuses the plain one in a bucket that is not plain
         modBus.addListener(RegisterCapabilitiesEvent.class, e -> e.registerItem(Capabilities.FluidHandler.ITEM, (stack, none) -> new FluidHandlerItemStack(HOLDS, stack, FULL) {
             @Override public boolean isFluidValid(int tank, FluidStack f) { return f.is(OIL.get()); }
             @Override public boolean canFillFluidType(FluidStack f) { return f.is(OIL.get()); }

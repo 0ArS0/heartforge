@@ -124,6 +124,13 @@ A força acompanha a era do mundo no momento em que o guardião acorda. Valores 
   Sineiro faz a água subir sob quem subiu já na primeira fase; o Rei toma a distância do machado. Visto no cliente leve, 20 s em
   cada altura: Cavaleiro a 3, 4, 5, 6 e 7 blocos, 3 a 6 golpes, quase todos certeiros; Coroado e Guarda a 3 e 6, 4 a 6; Sineiro a
   3, 5 e 7, 1 a 3; Rei a 3, 5 golpes, e a 6 e 8, 2 golpes (o menos perigoso para quem sobe).
+- **Chamar de novo (a Vigília)**: cada guardião deixa o coração quando cai. Ou se come (dom e preço), ou se usa para levantá-lo
+  outra vez. A Candeia custa 4 blocos de osso, 2 blocos de ouro, 1 lanterna das almas, 1 corrente e 1 obsidiana chorona, e nunca
+  se gasta. Cada noite queima 1000 de óleo, que é um coração inteiro esmagado na prensa do Create: **uma volta custa dois corações**
+  (um de óleo, um do próprio guardião) e devolve um, então ninguém repete a luta sem parar. Depois ela esfria 5 dias do mundo
+  (1 h 40). Só à noite, sob o céu, em chão plano, a mais de 64 blocos de camas e do ponto inicial, e de 128 de outro guardião.
+  O óleo anda em cano ou em balde (da bacia ao ralo do Create); não se derrama no mundo.
+- **Ovos geradores** dos cinco e uma Candeia já cheia: só no criativo, sem receita.
 - **Cavaleiro, primeira fase mais dura**: ficar na frente batendo e recuar um passo não custava nada. Duas causas: golpe
   só com aviso longo e uma zona morta (a ceifada era escolhida a partir de 1,4 bloco e só acertava a partir de 3,5).
   Entraram golpes de aviso curto (0,32 a 0,44 s): mordida (0,5 do golpe), patada de quem cola no peito (0,8), ombrada de

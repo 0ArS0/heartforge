@@ -98,3 +98,8 @@ write(os.path.join(D, 'recipe/wake/oleo_de_coracao.json'), {
     'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': 'create'}],
     'type': 'create:compacting', 'ingredients': [{'tag': 'comamigos_balance:unburied_hearts'}], 'results': [{'id': 'comamigos_balance:oleo_de_coracao', 'amount': 1000}]})
 print('ok')
+
+# ---- the bucket of oil, and an egg of each of the five for who builds
+write(os.path.join(A, 'models/item/balde_de_oleo_de_coracao.json'), {'parent': 'neoforge:item/bucket', 'loader': 'neoforge:fluid_container', 'fluid': 'comamigos_balance:oleo_de_coracao'})
+for who in ('cavaleiro_sem_juramento', 'sineiro_afogado', 'coroado_do_inverno', 'guarda_da_seara', 'rei_nao_posto'):
+    write(os.path.join(A, 'models/item/%s_spawn_egg.json' % who), {'parent': 'minecraft:item/template_spawn_egg'})
