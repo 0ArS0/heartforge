@@ -291,17 +291,85 @@ class Vareth1:
     kind = staticmethod(lambda n: 2 if n == 'head' else 3)
 
 
-WHO = {'atlante': Atlante, 'pedra': Pedra, 'forja': Forja, 'vareth1': Vareth1}
+class Vareth3:
+    """What the forge made out of him: two legs, four arms and no two alike, on all fours because of what he weighs. The two great arms carry him; the other two do the harm."""
+    half, titulo, obra, chao = 120, 'HEARTFORGE', 'vareth3', 32
+    place, land = 'hall', 'flat'
+    hot = ('lava', 'sangue', 'fenda1', 'fenda2', 'fenda3', 'primor', 'fundo')
+    metal = ('aco', 'acod', 'relevo', 'ouro', 'ourod', 'lamina', 'gume')
+    things = Vareth1.things
+    olhos, livre, dois = ('head',), 20, True
+    anim = ('vareth3_anim.js', 'vareth3_palco.js')
+    fica = ('hum', 'primordial', 'esp', 'porta', 'head', 'mC', 'mL', 'mR', 'foD', 'haD', 'd', 'mart')                 # what does not go to ashes with the rest
+
+    def __init__(self):
+        import vareth3 as A
+        self.A = A
+        A.use()
+        self.tex, self.ids, self.escala = A.textures(), dict(covil_vol.ID), A.GRAO
+        self.pieces = A.pieces()
+        q = lambda a: T3(np.asarray(a, float))
+        o = np.zeros(3)
+        self.bones = [('root', None, (0, 0, 0)), ('hips', None, q(A.PEL)), ('belly', None, q(A.CIN)), ('chest', None, q(A.PEI)), ('neck', None, q(A.PES)), ('head', None, q(A.CAB)), *[('m' + k, None, q(A.JAW[k])) for k in 'CLR'],
+                      *[('porta' + k, None, q(A.DOOR[k])) for k in 'LR'], *[('c%d' % i, None, q(c)) for i, (c, r) in enumerate(A.HEARTS)], ('maoh', None, q(A.MAO_H + (4, -12, -14))),
+                      *[(a + k, None, q(p[s])) for s, k in SIDES for a, p in (('th', A.HIP), ('sh', A.KNEE), ('ft', A.ANK))], *[(a + k, None, q(A.ARM[k][i])) for k in 'GDMF' for i, a in enumerate(('up', 'fo', 'ha'))], ('ombD', None, q(A.ARM['D'][0])),
+                      *[(n + j, None, q(c)) for k in 'GDF' for n, a, b, e, r in A.dedos(k) for j, c in (('a', a), ('b', b))], *[(n, None, q(A.ARM['M'][2] + unit(A.ARM['M'][2] - A.ARM['M'][1]) * 8 + (11 * s, 0, 0))) for n, s in (('mp0', 1), ('mp1', -1))],
+                      *[('cr%d%d' % (i, j), None, (0, 38.0, 0)) for i in range(8) for j in range(6)], ('humT', None, q(o)), ('humH', None, q(o + (0, 57, 5))), *[('humA' + k, None, q(o + (12.5 * s, 50, 2))) for s, k in SIDES], ('humE', None, q(o + (0, 31.5, 20.5))),
+                      ('primordial', None, (0, 16, 0)), ('esp1', None, q(2 * np.array(A.V1.GRIP, float))), ('esp2', None, q(2 * np.array(A.V1.GRIP, float) + (0, 105, 0))), ('mart', None, (0, 30, 0)), ('fornalha', None, (0, 0, 0)), ('alvo', None, (0, 0, 0))]
+        c = lambda b, p, r, w: [b, q(p), q(r), w]
+        self.solid = [c('hips', (-9, 88, -38), (9, 88, -38), 17), c('belly', (0, 100, -30), (0, 112, -22), 18), c('chest', (-13, 145, -8), (13, 145, -8), 30), c('chest', (0, 160, -24), (0, 158, -30), 24), c('head', (0, 172, 36), (0, 170, 54), 15),
+                      *[c('th' + k, A.HIP[s], A.KNEE[s], 13) for s, k in SIDES], *[c('sh' + k, A.KNEE[s], A.ANK[s], 9) for s, k in SIDES],
+                      *[c(a + k, A.ARM[k][i], A.ARM[k][i + 1], r[i]) for k, r in (('G', (18, 17)), ('D', (14, 13)), ('M', (9, 9)), ('F', (5, 4))) for i, a in enumerate(('up', 'fo'))]]
+        self.extra = {'escala': A.GRAO, 'raio': 14, 'bracos': {k: [q(e) for e in A.ARM[k]] for k in 'GDMF'}, 'dedos': {k: [[n, q(a), q(b), q(e), r] for n, a, b, e, r in A.dedos(k)] for k in 'GDF'}, 'coracoes': [[q(e), r] for e, r in A.HEARTS],
+                      'tomada': [q(e) for e in A.TOMADA], 'chamine': [[q(b), q(d), r] for a, b, d, r in A.CHIM], 'homem': q(o)}
+
+    def softs(self):
+        A = self.A
+        net = lambda top, low, rows: [[T3(np.array(a, float) + (np.array(b, float) - a) * t) for a, b in zip(top, low)] for t in np.linspace(0, 1, rows)]
+        pano = dict(memory=0.003, drag=0.975, wind=1.0, peso=560, pad=2)
+        legs = ['thL', 'thR', 'shL', 'shR', 'hips']
+        f = lambda x, y, z: ((x) * 2.1, (y - 44) * 2.1 + 95, (z - 9.6) * 2.1 - 11)
+        Soft('tabF', net([f(-5, 44, 9.2), f(0, 44, 9.9), f(5, 44, 9.2)], [f(-5.8, 8, 12.8), f(0, 6, 14.2), f(5.8, 8, 12.8)], 7), [['hips', 1]], 1, on=legs, **pano)
+        for s, k in SIDES:
+            Soft('capa' + k, net([(8 * s, 176, -24), (24 * s, 172, -30), (40 * s, 160, -24)], [(12 * s, 72 if s < 0 else 92, -84), (34 * s, 66 if s < 0 else 96, -84), (58 * s, 84 if s < 0 else 104, -66)], 7), [['chest', 1]], 2, on=['chest', 'hips', 'belly', 'thL', 'thR'], **{**pano, 'pad': 3})
+        for i, pts in enumerate(A.ARRASTA):                                       # chains, and they weigh
+            C, _ = covil_vol.spline([np.array(k, float) for k in pts], 0.5)
+            ln = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]
+            Soft('pende%d' % i, [[T3(C[min(len(C) - 1, int(np.searchsorted(ln, t * ln[-1])))])] for t in np.linspace(0, 1, 10)], [['chest' if i < 2 else 'hips', 1]], 1, memory=0.0, drag=0.988, wind=0.04, peso=900, on=['hips', 'belly', 'thL', 'thR', 'shL', 'shR'], pad=5)
+
+    def bind(self, name, P, PIV):
+        if name[:2] in ('up', 'fo', 'th', 'sh') and name[2:] in tuple('GDMFLR'):
+            return limb(name, P, PIV, {'G': 7.0, 'F': 2.0, 'M': .1}.get(name[2], 5.0)) if name[:2] in ('up', 'th') else blend(P, (name, 1.0))
+        if name == 'belly':
+            d = (P - self.A.PEL) @ unit(self.A.PEI - self.A.PEL)
+            a, b = S01(2, 14, d), S01(26, 38, d)
+            return blend(P, ('hips', 1 - a), ('belly', a * (1 - b)), ('chest', b))
+        if name == 'neck':
+            a, b = S01(4, 16, P[:, 2]), S01(26, 36, P[:, 2])
+            return blend(P, ('chest', 1 - a), ('neck', a * (1 - b)), ('head', b))
+        return blend(P, (name, 1.0))
+
+    rough = staticmethod(lambda n: False)
+    apart = staticmethod(lambda n: n if n.startswith(('pende', 'cr', 'esp', 'mart', 'fornalha', 'primordial', 'tab', 'capa')) else '')
+    alone = staticmethod(lambda n: n not in ('hips', 'belly', 'chest', 'neck', 'upG', 'upD', 'thL', 'thR', 'portaL', 'portaR'))
+    kind = staticmethod(lambda n: 2 if n == 'head' else 3)
+
+
+WHO = {'atlante': Atlante, 'pedra': Pedra, 'forja': Forja, 'vareth1': Vareth1, 'vareth3': Vareth3}
 
 
 def paint(b, name, p, whole, hot, metal):
     """Every face of a piece with its colour and what it is (1 metal, 2 and 3 what burns)."""
-    F = R.faces(p.m)
+    on = p.m > 0                                                                 # only where there is something of it
+    box = tuple(slice(max(0, q[0] - 1), q[-1] + 2) for q in (np.flatnonzero(on.any(a)) for a in ((1, 2), (0, 2), (0, 1))))
+    m = p.m[box]
+    F = R.faces(m)
     i = tuple(F[:, :3].T)
-    mat = p.m[i].astype(int)
-    own = R.blur(np.pad((p.m > 0).astype(np.float32), 3), 3)[3:-3, 3:-3, 3:-3]
-    dark = (own if b.alone(name) else np.maximum(own, 0.5 * own + 0.5 * whole))[i]
-    lit = np.round(np.clip(1.02 - 0.72 * (dark - 0.40) + 0.085 * p.l[i], 0.30, 1.35) * 12) / 12
+    mat = m[i].astype(int)
+    own = R.blur(np.pad((m > 0).astype(np.float32), 3), 3)[3:-3, 3:-3, 3:-3]
+    dark = (own if b.alone(name) else np.maximum(own, 0.5 * own + 0.5 * whole[box]))[i]
+    lit = np.round(np.clip(1.02 - 0.72 * (dark - 0.40) + 0.085 * p.l[box][i], 0.30, 1.35) * 12) / 12
+    F[:, :3] += [q.start for q in box]
     ax = F[:, 3] // 2
     u, t = np.where(ax == 0, F[:, 2], F[:, 0]) % 16, np.where(ax == 1, F[:, 2], -F[:, 1] - 1) % 16
     rgb, shine = b.tex[mat, t, u], hot[mat]
@@ -309,6 +377,8 @@ def paint(b, name, p, whole, hot, metal):
     kind = np.where(shine, b.kind(name), np.where(metal[mat], 1, 0))
     for m, k in getattr(b, 'fendas', {}).items():
         kind = np.where(mat == b.ids[m], k, kind)
+    if name.startswith(getattr(b, 'fica', '-')):
+        kind = kind + 8
     return F, rgb, kind
 
 
@@ -384,7 +454,7 @@ def build(jar, who):
         q = (np.argwhere(hot[p.m.astype(int)]) + .5) * grain + p.o
         eyes += [[n, T3(np.round(q[on].mean(0) + (0, 0, 2), 2))] for on in ((q[:, 0] > 0, q[:, 0] <= 0) if b.dois else (q[:, 0] > -999,)) if on.any()]
     nodes = sum(s.rows * s.cols for s in Soft.all)
-    print('faces', mine, 'lugar', len(far), 'cores', len(pal.rows), 'ossos', len(b.bones) + nodes, {k: n for k, n in sorted(count.items(), key=lambda q: -q[1])[:8]})
+    print('faces', mine, 'lugar', len(far), 'cores', len(pal.rows), 'ossos', len(b.bones) + nodes, {k: n for k, n in sorted(count.items(), key=lambda q: -q[1])[:int(os.environ.get("TUDO", 8))]})
     assert len(b.bones) + nodes <= 256 and len(pal.rows) < 16384
     b64 = lambda a: R.base64.b64encode(a.tobytes()).decode()
 
@@ -399,7 +469,7 @@ def build(jar, who):
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
     who = sys.argv[3]
-    src = [os.path.join(here, f) for f in (who.rstrip('123') + '.py', 'ultimos_rig.py', 'fim.py')]
+    src = [os.path.join(here, f) for f in (who.rstrip('123') + '.py', who + '.py', 'ultimos_rig.py', 'fim.py') if os.path.exists(os.path.join(here, f))]
     keep = os.path.join(tempfile.gettempdir(), who + '_rig.cache')
     stamp = [os.path.getmtime(f) for f in src]
     old = pickle.load(open(keep, 'rb')) if os.path.exists(keep) else (None, None)

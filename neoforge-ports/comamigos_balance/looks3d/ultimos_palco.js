@@ -27,6 +27,7 @@ const TEMA = {
   }
 };
 for (const k of ['vareth1', 'vareth2', 'vareth3']) TEMA[k] = TEMA[k] || { ...TEMA.forja, olho: 2.2, alto: 46, sombra: 190, brilho: [1.25, 0.40, 0.14] };
+Object.assign(TEMA.vareth3, { alto: 112, sombra: 340 });
 const TM = TEMA[DATA.quem], FOG = TM.fog, MOON = TM.lua, v3 = a => 'vec3(' + a.map(q => q.toFixed(3)).join() + ')';
 const COMMON = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2DShadow;
@@ -48,7 +49,7 @@ void main(){ int d=int(aP.w), ax=d/2; float s=(d&1)==0?1.:0.; vec3 c=vec3(0); c[
  gl_Position=uVP*vec4(vPos,1); }`;
 const SH = `uniform sampler2DShadow uSh; uniform mat4 uSM; float shadow(vec3 p, vec3 n){ vec4 q=uSM*vec4(p+n*1.1,1); vec3 c=q.xyz*.5+.5; if(any(lessThan(c,vec3(0)))||any(greaterThan(c,vec3(1)))) return 1.; float s=0.; for(int i=-1;i<2;i++) for(int j=-1;j<2;j++) s+=texture(uSh,vec3(c.xy+vec2(i,j)*.75/2048.,c.z-.0009)); return s/9.; }`;
 const SOME = `uniform float uSome; float h31(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
-float gone(vec3 r, float a){ return uSome<=0.?1.:h31(floor(r/2.))*.34+r.y/190.*.9+.02-uSome*1.35; }`;
+float gone(vec3 r, float a){ return uSome<=0.||a>7.5?1.:h31(floor(r/2.))*.34+r.y/190.*.9+.02-uSome*1.35; }`;
 const LIT = `uniform vec3 uEye,uL,uFog; uniform vec4 uFlash,uCor; uniform float uPrim; vec3 fogged(vec3 c, vec3 p, float far){ float d=length(p-uEye); float w=(1.-exp(-d/far))*(.35+.65*exp(-max(p.y,0.)/420.)); return mix(c,uFog*(1.+uPrim*vec3(1.5,1.0,.4)),w); } vec3 tone(vec3 c){ c*=1.5; c=c*(1.+c/5.)/(1.+c); return pow(clamp(c*1.06,0.,1.),vec3(1./2.2)); }
 vec3 heart(vec3 p, vec3 n){ vec3 f=uCor.xyz-p; float d=dot(f,f); return ${v3(TM.brilho)}*min(uCor.w,7.)*(.30+.70*max(dot(n,normalize(f)),0.))*2700./(d+2600.); }
 vec3 burst(vec3 p, vec3 n){ vec3 f=uFlash.xyz-p; return max(dot(n,normalize(f)),0.)*uFlash.w*vec3(1.,.70,.40)*900./(dot(f,f)+300.); }`;
@@ -63,12 +64,12 @@ void main(){ vec3 n=normalize(vN); bool far=uScale>1.; float a=floor(vC.a+.5), w
  c+=b*burst(vPos,n); if(!far&&g<.10) c+=vec3(3.0,1.25,.25)*smoothstep(.10,0.,g); o=vec4(tone(fogged(c,vPos,far?1500.:uFar)),1); }`);
 const pShadow = program(VOX, `in vec3 vPos,vN,vRest; flat in vec4 vC; ${SOME} void main(){ if(gone(vRest,floor(vC.a+.5))<0.) discard; }`);
 const FIELD = `float h(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); } float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }`;
-const pGround = program(`layout(location=0) in vec2 a; uniform mat4 uVP; out vec3 vPos; uniform vec3 uAt; void main(){ vPos=vec3(a.x*5200.+uAt.x,0,a.y*5200.+uAt.z); gl_Position=uVP*vec4(vPos,1); }`, `in vec3 vPos; out vec4 o; uniform float uScroll; uniform vec4 uPrint[${PRINTS}], uRing[${RINGS}]; ${SH}${LIT}${FIELD}
+const pGround = program(`layout(location=0) in vec2 a; uniform mat4 uVP; out vec3 vPos; uniform vec3 uAt; void main(){ vPos=vec3(a.x*5200.+uAt.x,0,a.y*5200.+uAt.z); gl_Position=uVP*vec4(vPos,1); }`, `in vec3 vPos; out vec4 o; uniform float uScroll, uTime; uniform vec4 uPoca[24]; uniform vec4 uPrint[${PRINTS}], uRing[${RINGS}]; ${SH}${LIT}${FIELD}
 void main(){ vec2 p=vPos.xz+vec2(0,uScroll), px=floor(p), bl=floor(p/16.), b2=bl+.5, wp=floor(vPos.xz)+.5; float far=length(vPos-uEye), lod=smoothstep(500.,1500.,far), r=mix(h(px),.5,lod), R=length(b2), an=atan(b2.x,b2.y), road=0.;
  vec2 cw=p/34., ci=floor(cw); float d1=9., d2=9.; for(int i=-1;i<2;i++) for(int j=-1;j<2;j++){ vec2 g=ci+vec2(i,j); float d=length(cw-g-vec2(h(g),h(g+7.))); if(d<d1){ d2=d1; d1=d; } else d2=min(d2,d); }
  vec3 b=vec3(0), q=vec3(0); ${TM.chao} b*=.92+.14*h(bl);
  float press=0.; for(int i=0;i<${PRINTS};i++){ vec4 k=uPrint[i]; if(k.w<=0.) continue; vec2 d=wp-k.xy; float e=length(d)+2.2*(h(px+float(i))-.5); press=max(press,k.w*(1.-smoothstep(k.z*.72,k.z,e))); b=mix(b,b*1.3+.01,k.w*.8*smoothstep(k.z*.8,k.z,e)*(1.-smoothstep(k.z*1.1,k.z*1.5,e))); } b=mix(b,b*.36,press);
- float s=shadow(vPos,vec3(0,1,0)); vec3 n=vec3(0,1,0), l=${TM.amb}*1.15+max(uL.y,0.)*s*${TM.sol}+${TM.tras}*.35; l+=heart(vPos,n)*1.2; vec3 c=b*l*.95+q;
+ float po=0.; for(int i=0;i<24;i++){ vec4 k=uPoca[i]; if(k.w<=0.) continue; float e=length(wp-k.xy)+(ns(wp*.11+float(i)*7.)-.5)*k.z*.55; po=max(po,k.w*(1.-smoothstep(k.z-2.5,k.z,e))); b=mix(b,vec3(.012,.008,.008),min(k.w*1.5,1.)*(1.-smoothstep(k.z,k.z+5.,e))); } if(po>0.){ float fl=ns(wp*.085+vec2(uTime*.22,uTime*.13))*.65+ns(wp*.21-vec2(uTime*.3))*.35; q=mix(q,mix(vec3(.16,.016,.003),vec3(1.25,.30,.022),smoothstep(.30,.74,fl))*min(po,1.),min(po*1.6,1.)); } float s=shadow(vPos,vec3(0,1,0)); vec3 n=vec3(0,1,0), l=${TM.amb}*1.15+max(uL.y,0.)*s*${TM.sol}+${TM.tras}*.35; l+=heart(vPos,n)*1.2; vec3 c=b*l*.95+q;
  for(int i=0;i<${RINGS};i++){ vec4 k=uRing[i]; if(k.w<=0.) continue; float e=(length(wp-k.xy)-k.z+3.*(h(px)-.5))/(3.+k.z*.05); c+=${v3(TM.brilho)}*.9*k.w*exp(-e*e); }
  c+=b*burst(vPos,n); o=vec4(tone(fogged(c,vPos,1500.)),1); }`);
 const pSky = program(`layout(location=0) in vec2 a; uniform mat4 uInv; out vec3 vD; void main(){ vec4 p=uInv*vec4(a,1,1), q=uInv*vec4(a,-1,1); vD=p.xyz/p.w-q.xyz/q.w; gl_Position=vec4(a,.99999,1); }`, `in vec3 vD; out vec4 o; uniform float uTime; uniform vec3 uMoon; ${LIT}${FIELD}
@@ -150,7 +151,7 @@ function happen(e, B) {
   if (Rig.faz) Rig.faz(kind, B, arg, x, { S, put, dust, sparks, stones, ring, print, quake, flash, wheel, rnd, low });
 }
 function start(nome, soft) {
-  const c = CLIPS[nome]; if (soft && S.P) { S.was = { ...S.P }; S.w = 0; const z = S.P.z || 0; S.origin = [S.origin[0], S.origin[1] + z]; S.was.z = 0; } else { S.was = null; S.w = 1; S.origin = [0, 0]; S.scroll = c.chao ? -2.35 * c.chao : 0; S.cutNow = true; S.at = [0, TM.alto, 0]; S.parts = []; S.prints = []; }
+  const c = CLIPS[nome]; if (soft && S.P) { S.was = { ...S.P }; S.w = 0; const z = S.P.z || 0; S.origin = [S.origin[0], S.origin[1] + z]; S.was.z = 0; } else { S.was = null; S.w = 1; S.origin = [0, 0]; S.scroll = c.chao ? -2.35 * c.chao : 0; S.cutNow = true; S.at = [0, TM.alto, 0]; S.parts = []; S.prints = []; S.pocas = []; }
   S.nome = nome; S.t = 0; S.trails = [[], [], []]; S.rings = []; S.stop = 0; S.onda = null; S.fresh = !soft; S.foe = c.alvo ? { at: [S.origin[0] + c.alvo[0], S.origin[1] + c.alvo[1]], y: 0, v: [0, 0, 0], r: 0, hit: false } : null;
   if (S.auto !== false) { S.goal = c.cam; if (!soft) { [S.yaw, S.pitch, S.dist] = c.cam; S.drag = [0, 0, 1]; } } label();
 }
@@ -205,7 +206,7 @@ function draw(dt) {
   const want = [B.root.t[0], (CLIPS[S.nome].mira || TM.alto) + 0.45 * Math.max(0, P.y || 0), B.root.t[2] + (CLIPS[S.nome].olha || 10)]; S.at = V.mix(S.at, want, S.snap ? 1 : 1 - Math.exp(-dt * 6));
   const baixo = 0.06 * S.dist; const narrow = Math.max(1, 1.35 * cv.height / cv.width), ya = (S.yaw + S.drag[0]) * rad, pi = clamp(S.pitch + S.drag[1], -4, 80) * rad, D = S.dist * S.drag[2] * narrow, sk = S.shake, T = S.clock * 60; const at = V.add(V.sub(S.at, [0, baixo, 0]), [sk * 0.34 * Math.sin(T * 1.9), sk * 0.42 * Math.sin(T * 2.7 + 1), sk * 0.2 * Math.sin(T * 2.2)]);
   const eye = V.add(at, [Math.sin(ya) * Math.cos(pi) * D, Math.sin(pi) * D, Math.cos(ya) * Math.cos(pi) * D]); eye[1] = Math.max(9, eye[1]); S.eye = eye;
-  const VP = X.mul(X.persp(44, cv.width / cv.height, 4, 7000), X.look(eye, at)), SM = X.mul(X.ortho(TM.sombra, 10, 1300), X.look(V.add(S.at, V.mul(LIGHT, 560)), S.at)), prim = 0, cor = [...B.fogo, S.cor * (1 - ease(0, 0.5, P.some || 0))];
+  const VP = X.mul(X.persp(44, cv.width / cv.height, 4, 7000), X.look(eye, at)), SM = X.mul(X.ortho(TM.sombra, 10, 1300), X.look(V.add(S.at, V.mul(LIGHT, 560)), S.at)), prim = 0, cor = [...B.fogo, S.cor * (1 - ease(0, 0.5, P.some || 0)) + 2.6 * (P.pv || 0)];
   const bind = p => { gl.useProgram(p.p); const u = p.u; u.uVP && gl.uniformMatrix4fv(u.uVP, false, VP); u.uSM && gl.uniformMatrix4fv(u.uSM, false, SM); u.uEye && gl.uniform3fv(u.uEye, eye); u.uL && gl.uniform3fv(u.uL, LIGHT); u.uFog && gl.uniform3fv(u.uFog, FOG); u.uFlash && gl.uniform4fv(u.uFlash, S.flash); u.uCor && gl.uniform4fv(u.uCor, cor); u.uPrim && gl.uniform1f(u.uPrim, prim); u.uBones && gl.uniform1i(u.uBones, 0); u.uPal && gl.uniform1i(u.uPal, 1); u.uSh && gl.uniform1i(u.uSh, 2); u.uSome && gl.uniform1f(u.uSome, P.some || 0); u.uMoon && gl.uniform3fv(u.uMoon, MOON); u.uScale && gl.uniform1f(u.uScale, 1); u.uFar && gl.uniform1f(u.uFar, 4200); u.uNear && gl.uniform1f(u.uNear, 26); u.uTime && gl.uniform1f(u.uTime, S.clock); return u; };
   clear(dt, eye);
   const th = DATA.towerN[0] * 4, tw = [-th, -32, -th - S.scroll], place = (u, vp) => { gl.uniform1f(u.uScale, 8); gl.uniform4f(u.uStatic, tw[0], tw[1], tw[2], 0); if (u.uOut) { gl.uniform4fv(u.uOut, hides.o); gl.uniform1fv(u.uSeen, hides.v); } gl.bindVertexArray(tower.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, tower.n); };
@@ -213,7 +214,7 @@ function draw(dt) {
   gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, 2048, 2048); gl.clear(gl.DEPTH_BUFFER_BIT); let u = bind(pShadow); gl.uniformMatrix4fv(u.uVP, false, SM); gl.bindVertexArray(hero.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, hero.n); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texSh); gl.activeTexture(gl.TEXTURE0); gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.depthMask(false); u = bind(pSky); gl.uniformMatrix4fv(u.uInv, false, X.inv(VP)); gl.bindVertexArray(vaoQuad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.depthMask(true);
-  u = bind(pGround); gl.uniform3fv(u.uAt, [S.at[0], 0, S.at[2]]); gl.uniform1f(u.uScroll, S.scroll); const pr = new Float32Array(PRINTS * 4), rg = new Float32Array(RINGS * 4); S.prints.forEach((q, n) => pr.set([q[0], q[1] - S.scroll, q[2], q[3] * (1 - prim)], n * 4)); S.rings.forEach((q, n) => rg.set([q.x, q.z, q.r, q.amp * Math.pow(1 - q.age / q.life, 1.5)], n * 4)); gl.uniform4fv(u.uPrint, pr); gl.uniform4fv(u.uRing, rg); gl.bindVertexArray(vaoQuad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  u = bind(pGround); gl.uniform3fv(u.uAt, [S.at[0], 0, S.at[2]]); gl.uniform1f(u.uScroll, S.scroll); const pr = new Float32Array(PRINTS * 4), rg = new Float32Array(RINGS * 4); S.prints.forEach((q, n) => pr.set([q[0], q[1] - S.scroll, q[2], q[3] * (1 - prim)], n * 4)); S.rings.forEach((q, n) => rg.set([q.x, q.z, q.r, q.amp * Math.pow(1 - q.age / q.life, 1.5)], n * 4)); gl.uniform4fv(u.uPrint, pr); gl.uniform4fv(u.uRing, rg); const pc = new Float32Array(96); (S.pocas || []).slice(-24).forEach((q, n) => pc.set([q.x, q.z - S.scroll, q.r, q.k], n * 4)); gl.uniform4fv(u.uPoca, pc); gl.bindVertexArray(vaoQuad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   u = bind(pVox); gl.uniform3f(u.uHide, S.at[0], S.at[2], Math.hypot(eye[0] - S.at[0], eye[2] - S.at[2])); gl.uniform1f(u.uEyeGlow, P.eye === undefined ? 1 : Math.max(0, P.eye)); if (u.uFenda) gl.uniform3f(u.uFenda, P.fd1 || 0, P.fd2 || 0, P.fd3 || 0); gl.bindVertexArray(hero.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, hero.n); place(u);
   // what glows and what flies
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); const show = (list, round) => { let n = 0; for (const q of list) { if (n >= 1600) break; dots.a.set([...q.p, q.s, ...q.c, q.a], n++ * 8); } if (!n) return; const v = bind(pDot); gl.uniform1f(v.uH, cv.height / Math.tan(22 * rad) / 2); gl.uniform1f(v.uRound, round); gl.bindVertexArray(dots.vao); gl.bindBuffer(gl.ARRAY_BUFFER, dots.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, dots.a.subarray(0, n * 8)); gl.drawArrays(gl.POINTS, 0, n); };
@@ -222,6 +223,7 @@ function draw(dt) {
   const chaff = FLAKES.slice(0, 150).map(q => { const c = S.clock * q[3], w = (v, n) => ((v % n) + n) % n; return { p: [S.at[0] - 260 + w(q[0] * 520 + c * 17 + 9 * Math.sin(c * 1.3 + q[2] * 9), 520), w(q[1] * 190 + c * 3 + 5 * Math.sin(c * 0.9 + q[0] * 20), 190), S.at[2] - 260 + w(q[2] * 520 - c * 9, 520)], s: 0.9 * q[3], c: TM.flocos, a: 0.20 + 0.2 * Math.sin(c * 4 + q[2] * 40) }; }).filter(q => V.len(V.sub(q.p, eye)) > 60); show(chaff, 0);
   for (const [b, q] of DATA.olhos) soft.push({ p: M.at(B[b], q), s: 7 * (0.7 + 0.3 * e), c: TM.brilho, a: 0.26 * Math.min(e, 2.4) * faded });
   soft.push({ p: B.fogo, s: 2.2 * (Rig.raio || 12) + 9 * Math.min(S.cor, 7), c: TM.brilho, a: Math.min(0.55, 0.03 + 0.055 * S.cor) * Math.min(1, S.cor * 2) * faded });
+  for (const q of B.luzes || []) soft.push({ p: q.p, s: q.s, c: q.c || TM.brilho, a: q.a * (q.fixo ? 1 : faded) });
   if (S.flash[3] > 0.05) soft.push({ p: S.flash.slice(0, 3), s: 60, c: [1.1, 0.72, 0.36], a: Math.min(0.55, S.flash[3] * 0.4) }); show(soft, 1);
   for (const q of B.raios || []) { // a line of light, seen from wherever it is seen
     const d = V.sub(q.b, q.a), s = V.mul(V.norm(V.cross(d, V.sub(eye, V.mix(q.a, q.b, 0.3)))), q.w * (1 + 0.14 * Math.sin(S.clock * 50))), n = 0, pts = [q.a, q.b], v = bind(pTrail), col = q.c || TM.brilho; gl.uniform1f(v.uHot, 1); gl.disable(gl.CULL_FACE); gl.bindVertexArray(strip.vao); gl.bindBuffer(gl.ARRAY_BUFFER, strip.b); gl.uniform3fv(v.uTom, V.mul(col, 2.2 * q.k));
